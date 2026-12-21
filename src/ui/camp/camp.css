@@ -1,0 +1,91 @@
+/* The camp scene (src/ui/camp/CampScene.tsx). The scene is a drawn backdrop with four places over it; the
+   places are real buttons (at least 44 px, so a thumb hits them), lit when the held item fits, dimmed when it does not.
+   The colours of the scene itself stay dark in every theme: it is a night. */
+.camp-win { width: min(980px, 100%); max-height: 100%; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+/* a flex column shrinks its children when the window is short: that squashed the picture and cut the sleep buttons; the window scrolls instead */
+.camp-win > * { flex: none; }
+.camp-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.camp-head h2 { margin: 0; }
+.camp-head .btn { margin-left: auto; }
+.camp-sub { color: var(--muted, #9aa0a6); font-size: 13px; margin: 4px 0; }
+/* --r is the picture's width over its height (set in CampScene from the board's view); the picture takes the height the window has left, so the window does not scroll */
+.camp-scene { position: relative; width: min(100%, calc((100vh - var(--camp-rest, 270px)) * var(--r, 1.3))); min-width: min(100%, 320px); margin: 0 auto; border-radius: 10px; background: #0d1424; border: 1px solid #0007; touch-action: manipulation; }
+.camp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; border-radius: inherit; }
+.camp-spotbox, .camp-fire, .camp-reserved, .camp-mate { position: absolute; transform: translate(-50%, -50%); }
+.camp-spotbox { width: 10%; min-width: 48px; max-width: 84px; }
+.camp-spot { position: relative; display: block; width: 100%; aspect-ratio: 1; min-height: 48px; padding: 0; border: 2px dashed #f3c67755; border-radius: 50%; background: transparent; color: #f3e6c8; cursor: pointer; }
+.camp-spot:hover:not(:disabled), .camp-spot:focus-visible { border-color: #f3c677cc; outline: none; }
+.camp-spot.filled { border-color: #f3c67788; background: #f3c67718; }
+.camp-spot.on { border-color: #5be0a0; background: #5be0a02a; }
+.camp-spot.token { display: grid; place-items: center; background: #1b1610cc; border: 2px solid #f3c67766; box-shadow: 0 2px 6px #0009; }
+.camp-spot.token .camp-icon { margin: 0; }
+.camp-fire { width: 10%; aspect-ratio: 1; pointer-events: none; }
+.camp-reserved { width: 7%; min-width: 34px; aspect-ratio: 1; display: grid; place-items: center; color: #e6d8b8; font-size: 11.5px; text-align: center; line-height: 1.1; border-radius: 50%; pointer-events: auto; cursor: help; }
+.camp-reserved span { padding: 1px 6px; border-radius: 8px; background: #120d09a6; white-space: nowrap; text-shadow: 0 1px 1px #000; }
+/* the names on the scene sit on a dark chip: the picture behind them is busy */
+.camp-label { position: absolute; left: 50%; bottom: -21px; transform: translateX(-50%); padding: 1px 7px; border-radius: 9px; background: #120d09c4; color: #f6ecd4; font-size: 12.5px; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 1px #000; }
+.camp-cue { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); width: max-content; max-width: 190px; padding: 5px 8px; border-radius: 8px; background: #f6ecd4; color: #2c1d0e; font-size: 12px; line-height: 1.25; box-shadow: 0 2px 6px #0008; z-index: 2; }
+.camp-mate { display: flex; flex-direction: column; align-items: center; color: #f6ecd4; font-size: 11.5px; text-shadow: 0 1px 1px #000; transform: translate(-50%, 6px); pointer-events: none; }
+.camp-mate .camp-name { padding: 1px 6px; border-radius: 8px; background: #120d09b0; }
+.camp-mate .camp-cue { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); margin-bottom: 52px; }
+.camp-note { min-height: 1.3em; margin: 0; font-size: 13px; }
+.camp-sleep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.camp-sleep .btn { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; height: auto; min-height: 56px; padding: 8px 12px; text-align: left; }
+.camp-cost { font-size: 12px; opacity: 0.85; }
+@media (max-width: 640px) {
+  .camp-win { border-radius: 14px 14px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .camp-sleep { grid-template-columns: 1fr; }
+  /* the picture is small on a phone: the menu opens over its middle, never past the window */
+  .camp-menu { left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; width: min(260px, 92%); }
+  .camp-cue { max-width: 150px; font-size: 11px; }
+  .camp-reserved span, .camp-mate .camp-name { display: none; }
+  .camp-label { font-size: 11.5px; padding: 0 6px; bottom: -19px; }
+}
+/* the stamina bar and the hunger mark in the HUD */
+.km-sta { display: inline-flex; align-items: center; gap: 4px; }
+.km-sta i { display: inline-block; width: 38px; height: 6px; border-radius: 3px; background: #ffffff22; overflow: hidden; }
+.km-sta i b { display: block; height: 100%; background: #5be0a0; }
+.km-sta.warn i b { background: #f3c677; }
+.km-sta.spent i b { background: #fb7185; }
+.km-sta.over i { box-shadow: inset 0 0 0 1px #fb7185; }
+.km-sta.over i b { margin-left: auto; background: #ef4444; }
+.km-sta.rested i { box-shadow: 0 0 5px 1px #5be0a099; }
+.km-hungry { color: #f3c677; }
+.km-skip { font-size: 12px; padding: 0 8px; }
+
+/* the painted pieces of the camp interface (scripts/camp-art.py): icons, the sleep plate, the frame of the stamina bar */
+.camp-icon { display: inline-block; flex: none; vertical-align: middle; background-repeat: no-repeat; }
+.camp-win .btn .camp-icon { margin-right: 6px; }
+.camp-sleep .btn.cta { background: transparent; color: #f6ecd4; border: 0 solid transparent; border-image: url("../art/camp/plate-sleep.webp") 44 fill / 16px; padding: 16px 22px; text-shadow: 0 1px 2px #000c; filter: drop-shadow(0 3px 5px #0009); }
+.camp-sleep .btn.cta:hover { filter: brightness(1.12) drop-shadow(0 3px 5px #0009); }
+.camp-sleep .btn strong { display: flex; align-items: center; }
+.camp-bar { display: flex; align-items: center; gap: 8px; margin: 2px 0 6px; }
+.camp-barframe { position: relative; flex: 1; height: 28px; border: 0 solid transparent; border-image: url("../art/camp/bar-frame.webp") 26 fill / 11px; }
+.camp-barframe i { position: absolute; left: 12px; top: 9px; bottom: 9px; width: calc((100% - 24px) * var(--p)); border-radius: 3px; background: linear-gradient(#8ff0b8, #3aa56a); box-shadow: 0 0 6px #5be0a080; }
+.camp-barframe.warn i { background: linear-gradient(#f7d98a, #d09a3a); box-shadow: 0 0 6px #f3c67780; }
+.camp-barframe.over i { left: auto; right: 12px; background: linear-gradient(#f87171, #b91c1c); box-shadow: 0 0 6px #ef444480; }
+.km-sta .camp-icon { margin-right: 2px; }
+.camp-morning { width: min(560px, 100%); }
+.camp-vignette { display: block; width: 100%; max-height: 52vh; object-fit: cover; border-radius: 10px; border: 1px solid #0007; }
+.camp-splash { position: absolute; inset: 0; border-radius: inherit; width: 100%; height: 100%; object-fit: cover; z-index: 5; pointer-events: none; animation: camp-splash 2.2s ease-in forwards; }
+@keyframes camp-splash { 0%, 35% { opacity: 1; } 100% { opacity: 0; } }
+
+/* the places are real buttons: a tap opens a small menu of who does it (CampScene.tsx) */
+.camp-badge { position: absolute; right: -8px; top: -8px; width: 28px; height: 28px; border-radius: 50%; background: #1b1610; border: 1px solid #f3c677; overflow: hidden; display: grid; place-items: center; }
+.camp-badge .km-face { width: 100%; height: 100%; display: block; }
+.camp-veil { position: absolute; inset: 0; z-index: 6; }
+.camp-menu { position: absolute; z-index: 7; width: min(250px, 78%); padding: 10px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 8px 24px #000a; display: flex; flex-direction: column; gap: 6px; }
+.camp-menu h3 { margin: 0; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.camp-menu .camp-sub { margin: 0; font-size: 12px; }
+.camp-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.camp-person { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.camp-person:hover, .camp-person:focus-visible { border-color: #5be0a0; outline: none; }
+.camp-person.on { border-color: #5be0a0; background: #5be0a01f; }
+.camp-person .km-face { width: 30px; height: 30px; flex: none; border-radius: 50%; }
+.camp-pname { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.camp-pjob { font-size: 12px; opacity: 0.8; white-space: nowrap; }
+.camp-status { display: flex; align-items: center; gap: 10px; }
+.camp-status .camp-barframe { flex: 0 0 190px; }
+.camp-status .camp-sub { margin: 0; }
+.camp-note { display: flex; align-items: center; gap: 8px; }
+.camp-note.warn { color: #f3c677; }

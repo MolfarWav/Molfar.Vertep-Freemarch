@@ -1,0 +1,7 @@
+{
+  "name": "Battle",
+  "version": "0.4.0",
+  "description": "The grid battle as code: a hex board, five fighter types, morale and rout. No model call. Keeps the pictures of the party's figures.",
+  "origin": "local",
+  "permissions": ["routes", "fs"]
+}

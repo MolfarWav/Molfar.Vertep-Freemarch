@@ -1,0 +1,7 @@
+{
+  "name": "World builder",
+  "version": "0.1.0",
+  "description": "Builds a world for a new reign from a direction, one step per call, with a plain fallback when no model answers.",
+  "origin": "local",
+  "permissions": ["routes", "fs", "llm"]
+}

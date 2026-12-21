@@ -1,0 +1,145 @@
+// The pause: the world stops, the plain scene text shows at once, and the model's text replaces it if it arrives.
+import { useEffect, useRef } from "react";
+import * as L from "@/shared/land.js";
+import { backToChoices, bandName, chooseEncounter, closeEncounter, encounterOdds, failBattle, finishBattle, personName, setToEnd, useGame } from "@/game/store";
+import { currentLang, translate as t } from "@/lib/i18n";
+import { useBackClose } from "@/lib/use-back-close";
+import { TalkView } from "@/ui/Panels";
+import { BattleScreen } from "@/ui/battle/BattleScreen";
+import { QuestView } from "@/ui/QuestView";
+import { FoeScene } from "@/ui/enc/FoeScene";
+import { QuestScene } from "@/ui/enc/QuestScene";
+import { SitePicture } from "@/ui/MapSites";
+import { Icon, type IconName } from "@/ui/icons";
+import { inviteOf } from "@/game/quest";
+
+export function Encounter() {
+  const g = useGame();
+  const enc = g.encounter;
+  const box = useRef<HTMLDivElement>(null);
+  // What "leave this" means in each phase. While the encounter waits for a choice nothing leaves it: back and Escape do
+  // nothing (the back hook keeps the layer when its close answers false).
+  const leave = (): void | false => {
+    if (!enc || enc.phase === "choose" || enc.phase === "battle" || enc.phase === "wait" || enc.phase === "quest") return false;
+    if (enc.phase === "outcome") return closeEncounter();
+    if (enc.kind !== "band") return closeEncounter();
+    backToChoices();
+    return false; // the encounter goes on (back to its choices), so its layer stays
+  };
+  useBackClose(!!enc, leave);
+  const open = !!enc;
+  useEffect(() => {
+    if (!open) return;
+    const before = document.activeElement as HTMLElement | null;
+    box.current?.focus();
+    return () => before?.focus?.();
+  }, [open]);
+  // a phase swaps the buttons, so the one that had focus is gone: keep focus (and Escape) inside the dialog
+  const phase = enc?.phase;
+  useEffect(() => {
+    if (open) box.current?.focus();
+  }, [open, phase]);
+  if (!enc) return null;
+  if (enc.phase === "battle") return <BattleScreen onDone={finishBattle} onFail={failBattle} />;
+  const st = g.st;
+  const kind = enc.kind;
+  const odds = encounterOdds();
+  const toll = L.tollOf(st);
+  // the wild things met are named by their family
+  const family = st.pause?.kind === "beasts" && st.pause.family && st.pause.family !== "wolves" ? `.${st.pause.family}` : "";
+  // a place to search has no foe; an attack on somebody else may be walked past
+  const site = kind === "site" ? L.siteById(st, st.pause?.site || enc.site) : null;
+  const rescue = !!st.pause?.rescue;
+  const noFoe = kind === "traveller" || kind === "site";
+  const title = kind === "site" ? site?.name || "" : rescue ? t(`enc.rescue.${st.pause.victim}`) : kind === "quest" && st.pause?.kind === "quest" ? inviteOf(st.pause).title : kind === "band" ? t("enc.band", { name: bandName() }) : kind === "raid" ? t("enc.raid") : st.pause?.lair && kind === "robbers" ? t("enc.lairRobbers") : st.pause?.lair && kind === "beasts" ? t("enc.lair", { name: t(`enc.beasts.name${family}`) }) : kind === "robbers" ? t("enc.robbers") : kind === "beasts" ? t(`enc.beasts${family}`) : t("enc.traveller");
+  const vsBand = kind === "band" || kind === "raid";
+  // a named monster leads the pack: its name before its kind
+  const monster = kind === "beasts" && st.pause ? L.monsterName(L.namedMonster(st), currentLang()) : null;
+  const foeName0 = vsBand ? bandName() : kind === "robbers" ? t("enc.robbers") : t(`enc.beasts.name${family}`);
+  const foeName = monster ? `${monster} · ${foeName0}` : foeName0;
+  // only the choosing screen shows this line, and only it still has a pause: a settled one is null
+  // a roaming party's level, after the count when it is past the first
+  const lvl = !st.pause ? 1 : vsBand || st.pause.kind === "raid" ? L.roamLevel(st, st.band) : st.pause.level || 1;
+  const foeLine = (lvl > 1 ? (x: string) => `${x} · ${t("map.level", { n: lvl })}` : (x: string) => x)(!st.pause ? "" : vsBand ? t("enc.bandSize", { n: st.band.size }) : kind === "robbers" ? t("enc.robbers.count", { n: st.pause.count ?? st.pause.size }) : `${t(`enc.beasts.str${family}`)} · ${t("enc.beasts.count", { n: st.pause.count ?? (st.pause.strength >= 6 ? 4 : st.pause.strength <= 4 ? 3 : 4) })}`);
+  const out = enc.phase === "outcome" && enc.outcome ? enc.outcome : null;
+  // one button of the choices: an icon, the words, and `cta` for the one the scene leans toward
+  const choice = (id: string, icon: IconName, label: string, opts: { cta?: boolean; disabled?: boolean } = {}) => (
+    <button key={id} className={`btn${opts.cta ? " cta" : ""}`} disabled={opts.disabled} onClick={() => chooseEncounter(id)}>
+      <Icon name={icon} size={20} line />
+      <span>{label}</span>
+    </button>
+  );
+  return (
+    <div className="km-modal" role="dialog" aria-modal="true" aria-label={out ? out.title : title} onKeyDown={(e) => { if (e.key === "Escape") leave(); }}>
+      <div className="km-dialog en" ref={box} tabIndex={-1}>
+        {enc.phase === "talk" ? (
+          <TalkView inEncounter onBack={kind === "band" ? backToChoices : closeEncounter} />
+        ) : kind === "quest" && enc.phase !== "outcome" ? (
+          <QuestView />
+        ) : (
+          <div className="en-body">
+            {kind === "site" && site ? <div className="km-sitestage"><SitePicture kind={site.kind} id={site.id} width={180} /></div> : kind === "quest" || kind === "site" ? <QuestScene t={enc.t} tone={out?.tone} /> : <FoeScene kind={kind} family={st.pause?.family} t={enc.t} tone={out?.tone} />}
+            <div className="en-main">
+              <h2 className="en-title"><span>{out ? out.title : title}</span></h2>
+              {enc.phase === "choose" && (
+                <>
+                  <section className="en-words" aria-label={t("enc.scene")}>
+                    <span className="en-label"><Icon name="quill" size={16} line />{t("enc.scene")}</span>
+                    <p>{enc.text}</p>
+                    {enc.line && <p className="en-quote">“{enc.line}”</p>}
+                  </section>
+                  {!noFoe && (
+                    <div className="en-vs">
+                      <div><Icon name="hero" size={20} line /><span><strong>{t("enc.you")}</strong><small>{t("enc.hp", { a: st.party.hp, b: st.party.hpMax })} · {t("enc.coins", { n: st.party.purse })}</small></span></div>
+                      <div className="foe"><Icon name="foe" size={20} line /><span><strong>{foeName}</strong><small>{foeLine}</small></span></div>
+                    </div>
+                  )}
+                  {!noFoe && (
+                    <div className="km-toend">
+                      <label>
+                        <input type="checkbox" checked={enc.toEnd} onChange={(e) => setToEnd(e.target.checked)} />
+                        <span>{t("enc.toEnd")}</span>
+                      </label>
+                      <span className="km-sub">{enc.toEnd ? t("enc.toEndOn", { n: Math.round(odds.lose * 100) }) : t("enc.toEndOff")}</span>
+                    </div>
+                  )}
+                  <div className="en-choices">
+                    {kind === "band" && choice("talk", "talk", t("enc.talk"))}
+                    {kind === "band" && choice("pay", "pay", t("enc.pay", { n: toll }), { disabled: st.party.purse < toll })}
+                    {kind === "raid" && choice("hide", "hide", t("enc.hide"))}
+                    {!noFoe && !rescue && choice("flee", "run", t("enc.flee"))}
+                    {rescue && choice("pass", "run", t("enc.pass"))}
+                    {!noFoe && choice("battle", "fight", t(kind === "raid" ? "enc.fieldRaid" : "enc.field"), { cta: true })}
+                    {kind === "raid" && choice("defend", "defend", t("enc.defend", { word: odds.word }))}
+                    {!noFoe && kind !== "raid" && choice("fight", "quick", t("enc.fight", { word: odds.word }))}
+                    {kind === "traveller" && choice("talk", "talk", t("enc.speak", { name: enc.talkWith ? personName(enc.talkWith) : "" }), { cta: true })}
+                    {kind === "traveller" && choice("pass", "run", t("enc.pass"))}
+                    {kind === "site" && choice("explore", "quill", t("enc.site.explore"), { cta: true })}
+                    {kind === "site" && choice("pass", "run", t("enc.pass"))}
+                  </div>
+                  {kind === "raid" && <p className="km-note">{t("enc.raidNote")}</p>}
+                  {!noFoe && odds.perks > 0 && <p className="km-note">{t("enc.perkEdge", { n: odds.perks })}</p>}
+                  {!noFoe && odds.foes !== 0 && <p className="km-note">{t(odds.foes > 0 ? "enc.foeEdge" : "enc.foeHard", { n: Math.abs(odds.foes) })}</p>}
+                  {kind === "band" && st.party.purse < toll && <p className="km-note">{t("enc.cantPay", { n: toll })}</p>}
+                  {kind === "band" && <p className="km-note">{t("enc.bandStance", { word: L.standingWord(L.factionStanding(st, "band"), currentLang()) })}</p>}
+                </>
+              )}
+              {out && (
+                <>
+                  {out.lines.length > 0 && (
+                    <section className={`en-words ${out.tone || ""}`} aria-label={t("enc.result")}>
+                      <span className="en-label"><Icon name={out.tone === "win" || out.tone === "hard" ? "win" : out.tone === "loss" ? "loss" : out.tone === "flee" ? "run" : "quill"} size={16} line />{t("enc.result")}</span>
+                      {out.lines.map((l, i) => <p key={i}>{l}</p>)}
+                    </section>
+                  )}
+                  <div className="en-vs one"><div><Icon name="hero" size={20} line /><span><strong>{t("enc.you")}</strong><small>{t("enc.hp", { a: st.party.hp, b: st.party.hpMax })} · {t("enc.coins", { n: st.party.purse })}</small></span></div></div>
+                  <div className="en-choices"><button className="btn cta" onClick={closeEncounter}>{t("common.continue")}</button></div>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

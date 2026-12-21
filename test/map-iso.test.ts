@@ -1,0 +1,141 @@
+// The isometric province map: the projection, the matrix that lays the flat layers on it, which view a device
+// starts in, and the list of things that stand up.
+import { describe, expect, test } from "bun:test";
+import { HH, HW, TOP, autoView, boardSize, groundMatrix, proj, unproj } from "../src/ui/map-iso";
+import { standingThings } from "../src/ui/map-tiles";
+import * as L from "../plugins/land/plugin.js";
+
+const grid = { w: 64, h: 48 };
+
+describe("projection", () => {
+  test("a cell's corners stay inside the board and the top corner is the origin of the diamond", () => {
+    const { width, height } = boardSize(grid);
+    for (const [x, y] of [[0, 0], [grid.w, 0], [0, grid.h], [grid.w, grid.h]]) {
+      const [px, py] = proj(grid, x, y);
+      expect(px).toBeGreaterThanOrEqual(0);
+      expect(px).toBeLessThanOrEqual(width);
+      expect(py).toBeGreaterThanOrEqual(TOP);
+      expect(py).toBeLessThanOrEqual(height);
+    }
+    expect(proj(grid, 0, 0)).toEqual([grid.h * HW, TOP]);
+  });
+  test("unproj undoes proj, so a tap finds the cell that was drawn", () => {
+    for (const [x, y] of [[0.5, 0.5], [10.5, 3.5], [63.5, 47.5], [20.2, 30.9]]) {
+      const [gx, gy] = unproj(grid, ...proj(grid, x, y));
+      expect(gx).toBeCloseTo(x, 9);
+      expect(gy).toBeCloseTo(y, 9);
+    }
+  });
+  test("one step east goes right and down, one step south goes left and down, by half a cell each", () => {
+    const [x0, y0] = proj(grid, 5, 5), [x1, y1] = proj(grid, 6, 5), [x2, y2] = proj(grid, 5, 6);
+    expect([x1 - x0, y1 - y0]).toEqual([HW, HH]);
+    expect([x2 - x0, y2 - y0]).toEqual([-HW, HH]);
+  });
+  test("the matrix puts a flat layer's pixel where proj puts its cell", () => {
+    const cell = 16, m = groundMatrix(grid, cell).match(/-?[\d.]+(?:e-?\d+)?/g)!.map(Number);
+    const [a, b, c, d, e, f] = m;
+    for (const [x, y] of [[0, 0], [7, 3], [63, 47]]) {
+      const [px, py] = proj(grid, x, y);
+      expect(a * x * cell + c * y * cell + e).toBeCloseTo(px, 6);
+      expect(b * x * cell + d * y * cell + f).toBeCloseTo(py, 6);
+    }
+  });
+});
+
+describe("which view a device starts in", () => {
+  test("a computer starts isometric", () => expect(autoView({ coarse: false })).toBe("iso"));
+  test("a strong phone starts isometric", () => expect(autoView({ coarse: true, memory: 8, cores: 8 })).toBe("iso"));
+  test("a weak phone, or one that does not say, starts flat", () => {
+    expect(autoView({ coarse: true, memory: 4, cores: 8 })).toBe("flat");
+    expect(autoView({ coarse: true, memory: 8, cores: 6 })).toBe("flat");
+    expect(autoView({ coarse: true })).toBe("flat");
+  });
+});
+
+describe("what stands up", () => {
+  const { grid: g, state } = L.newWorld({ seed: "iso-map", lang: "en" }) as any;
+  test("the same world always stands the same things, farthest row first, and none on a road or a place", () => {
+    const places = state.places.map((p: any) => ({ x: p.x, y: p.y, kind: p.kind }));
+    const a = standingThings(g, places), b = standingThings(g, places);
+    expect(a.length).toBeGreaterThan(0);
+    expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+    for (let i = 1; i < a.length; i++) expect(a[i].cy).toBeGreaterThanOrEqual(a[i - 1].cy);
+    const blocked = new Set<number>(places.map((p: any) => p.y * g.w + p.x));
+    for (const road of g.roads || []) for (const i of road) blocked.add(i);
+    for (const s of a) expect(blocked.has(Math.floor(s.cy) * g.w + Math.floor(s.cx))).toBe(false);
+  });
+});
+
+describe("settlements drawn as buildings", () => {
+  test("every people has a picture for every kind of building the layouts use, its own or a stand-in", async () => {
+    const { PEOPLES } = await import("../src/ui/town/packs");
+    const { missingKinds, layoutOf, drawnKinds } = await import("../src/ui/map-settle");
+    for (const people of Object.keys(PEOPLES)) expect({ people, missing: missingKinds(people) }).toEqual({ people, missing: [] });
+    expect(drawnKinds.sort()).toEqual(["castle", "fortress", "town", "village"]);
+    // a town is bigger than a village and keeps its buildings close to its cell
+    expect(layoutOf("town").length).toBeGreaterThan(layoutOf("village").length);
+    for (const kind of drawnKinds) for (const s of layoutOf(kind)) expect(Math.max(Math.abs(s.dx), Math.abs(s.dy))).toBeLessThanOrEqual(1.5);
+  });
+  test("trees leave the cells round a settlement bare", () => {
+    const { grid: g, state } = L.newWorld({ seed: "iso-map", lang: "en" }) as any;
+    const places = state.places.map((p: any) => ({ x: p.x, y: p.y, kind: p.kind }));
+    const bare = standingThings(g, places, 1);
+    for (const p of places.filter((q: any) => q.kind === "village" || q.kind === "town"))
+      for (const s of bare) expect(Math.abs(Math.floor(s.cx) - p.x) <= 1 && Math.abs(Math.floor(s.cy) - p.y) <= 1).toBe(false);
+  });
+});
+
+describe("the isometric pictures (sheets I1 to I7)", () => {
+  const world = () => L.newWorld({ seed: "iso-art", lang: "en" }) as any;
+  test("the atlas is one page and every picture lies inside it", async () => {
+    const art = await import("../src/ui/map-iso-art");
+    const meta = await import("../src/ui/art/map-iso.json");
+    expect(art.PAGE_COUNT).toBe(1);
+    const page = meta.pages[0];
+    for (const [pool, list] of Object.entries(art.POOLS)) for (const p of list) {
+      expect({ pool, ok: p.x >= 0 && p.y >= 0 && p.x + p.w <= page.w && p.y + p.h <= page.h }).toEqual({ pool, ok: true });
+      expect(p.fx).toBeGreaterThan(0);
+      expect(p.fy).toBeLessThanOrEqual(1);
+    }
+  });
+  test("every pool the board draws from has pictures, and enough of them to vary (four runs of each sheet)", async () => {
+    const art = await import("../src/ui/map-iso-art");
+    for (const pool of ["trees", "groves", "hills", "peaks", "snowPeaks", "bushes", "reeds", "waterPlants", "waterRocks", "islets", "shore", "field", "ruins", "dungeon", "camp", "bridge", "ford", "roadside"])
+      expect({ pool, n: art.pics(pool).length >= 8 }).toEqual({ pool, n: true });
+    for (const kind of Object.keys(art.PLACE_POOL)) expect(art.pics(art.PLACE_POOL[kind]).length).toBeGreaterThan(0);
+    // both directions of a crossing exist
+    for (const pool of ["bridge", "ford"]) for (const side of ["A", "B"]) expect(art.pics(pool).some((p) => p.tag.endsWith(side))).toBe(true);
+  });
+  test("a world always draws the same pictures, farthest first, none on a road, a river or a settlement's bare ring", async () => {
+    const { isoThings } = await import("../src/ui/map-iso-art");
+    const { grid: g, state } = world();
+    const places = state.places.map((p: any) => ({ x: p.x, y: p.y, kind: p.kind }));
+    const a = isoThings(g, places, 1), b = isoThings(g, places, 1);
+    expect(a.length).toBeGreaterThan(50);
+    expect(JSON.stringify(a)).toBe(JSON.stringify(b));
+    for (let i = 1; i < a.length; i++) expect(a[i].depth).toBeGreaterThanOrEqual(a[i - 1].depth);
+    const road = new Set<number>(), river = new Set<number>();
+    for (const r of g.roads || []) for (const i of r) road.add(i);
+    for (const r of g.rivers || []) for (const [x, y] of r) river.add(y * g.w + x);
+    const crossing = new Set<number>((g.crossings || []).map((c: any) => c.y * g.w + c.x));
+    for (const t of a) {
+      const cell = Math.floor(t.cy) * g.w + Math.floor(t.cx);
+      if (crossing.has(cell)) continue;
+      if (t.pic.w && t.depth > -1e8) expect({ cell, onRiver: river.has(cell) }).toEqual({ cell, onRiver: false });
+    }
+    for (const p of places.filter((q: any) => q.kind === "village" || q.kind === "town"))
+      for (const t of a) expect(Math.abs(Math.floor(t.cx) - p.x) <= 1 && Math.abs(Math.floor(t.cy) - p.y) <= 1).toBe(false);
+  });
+  test("different worlds are not drawn alike, and a wood draws more than one kind of tree", async () => {
+    const { isoThings } = await import("../src/ui/map-iso-art");
+    const one = world(), two = L.newWorld({ seed: "another-iso-art", lang: "en" }) as any;
+    const pl = (s: any) => s.state.places.map((p: any) => ({ x: p.x, y: p.y, kind: p.kind }));
+    const a = isoThings(one.grid, pl(one), 1), b = isoThings(two.grid, pl(two), 1);
+    expect(JSON.stringify(a.map((t) => [t.pic.tag, t.pic.run]))).not.toBe(JSON.stringify(b.map((t) => [t.pic.tag, t.pic.run])));
+    const trees = new Set(a.filter((t) => ["oak", "pine", "pine2", "spruce", "fir", "linden", "birch", "autumn"].includes(t.pic.tag)).map((t) => t.pic.tag));
+    expect(trees.size).toBeGreaterThan(2);
+    // the runs are mixed: the same tag shows pictures of more than one run
+    const runs = new Set(a.filter((t) => t.pic.tag === "oak" || t.pic.tag === "spruce").map((t) => t.pic.run));
+    expect(runs.size).toBeGreaterThan(1);
+  });
+});

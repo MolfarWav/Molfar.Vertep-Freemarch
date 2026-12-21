@@ -1,0 +1,112 @@
+/* The Journal's book (src/ui/journal/Book.tsx): the painted cover and pages (src/ui/art/journal/, cut by
+   scripts/journal-art.py, prompts in the art notes), bookmarks on top. The painting is stretched by
+   its corners, so it has no fold of its own: the fold is a strip over a two-page spread. The paper and the ink keep
+   their own colours in every theme; the page's variables are set again on the paper so the lists,
+   which use them, read as ink. A filter chip is tinted like the medallions of its events. */
+.bk-window { position: absolute; top: 76px; bottom: 92px; left: 12px; right: 12px; max-width: 1200px; margin: 0 auto; z-index: 24; display: flex; flex-direction: column; min-height: 0; }
+/* the book stands over the middle of the map: the zoom buttons and the companions' rings step out of its way */
+.km-mid:has(> .bk-window) .km-zoom, .km-mid:has(> .bk-window) .km-mates { display: none; }
+.bk { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.km-body:has(> .bk) { display: flex; flex-direction: column; overflow: hidden; padding: 0 8px 8px; }
+
+.bk-head { display: flex; align-items: flex-end; gap: 8px; padding: 0 18px; min-height: 46px; }
+.bk-tabs { flex: 1; display: flex; align-items: flex-end; gap: 4px; min-width: 0; }
+.bk-tabs button { --c: #4fd08f; flex: 0 1 auto; min-width: 0; height: 38px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 0 16px; border-radius: 10px 10px 0 0; border: 1px solid rgba(232, 182, 90, 0.35); border-bottom: 0; font-size: 13px; font-weight: 600; color: #e8d9b4; background: color-mix(in srgb, var(--c) 18%, #2a1a0e); }
+.bk-tabs button span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bk-tabs button svg { flex: none; color: var(--c); }
+.bk-tabs button b { font-size: 11px; font-weight: 800; padding: 0 6px; border-radius: 999px; color: #2a1d12; background: #fbbf24; }
+.bk-tabs button.on { height: 46px; color: #fff6df; border-color: var(--c); background: linear-gradient(180deg, color-mix(in srgb, var(--c) 45%, #3a2012), #3a2012); }
+.bk-tabs button[data-tab="chronicle"] { --c: #6cc8f0; }
+.bk-tabs button[data-tab="quests"] { --c: #fb7185; }
+.bk-tabs button[data-tab="people"] { --c: #a78bfa; }
+.bk-x { flex: none; align-self: center; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid rgba(232, 182, 90, 0.35); color: #e8d9b4; background: #2a1a0e; }
+
+.bk-cover { position: relative; flex: 1; min-height: 0; display: flex; padding: 24px 30px 26px; border: 0 solid transparent; border-image: url("../art/journal/book.webp") 90 fill / 46px; filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.7)); }
+.bk-cover:has(> .bk-body.paged)::before { content: ""; position: absolute; top: 15px; bottom: 20px; left: 50%; width: 104px; transform: translateX(-50%); background: url("../art/journal/fold.webp") center / 100% 100% no-repeat; pointer-events: none; }
+.bk-body {
+  --ink: #2c1d0e; --muted: #6e5030; --faint: #8a6a3c; --line: rgba(90, 60, 20, 0.28); --raised: rgba(255, 250, 235, 0.45); --panel: #f0dfb4; --cta: #9a6a1c; --ctaink: #fff6df; --acct: #8a5412; --hover: rgba(120, 80, 20, 0.1); --gutter: 64px;
+  position: relative; flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 4px 4px 0; color: var(--ink);
+}
+.bk-body.paged { padding: 6px 16px 0; }
+.bk-window-area { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: rgba(120, 80, 30, 0.5) transparent; }
+.bk-body.paged .bk-window-area { overflow: clip; }
+.bk-body.paged .bk-flow { height: 100%; columns: 2; column-gap: var(--gutter); column-fill: auto; transition: transform 0.3s ease; }
+.bk-flow li { break-inside: avoid; }
+.bk-flow h3 { break-after: avoid; color: #7a5326; }
+.bk-flow .km-empty, .bk-flow .km-sub, .bk-flow .km-note { color: var(--muted); }
+.bk-flow .link { color: #8a5412; min-height: 0; }
+.bk-turn { flex: none; display: flex; align-items: center; justify-content: space-between; font-family: var(--serif); font-size: 13px; color: var(--muted); }
+/* the count sits over the fold, so it has its own scrap of paper; with one spread there is nothing to turn */
+.bk-turn span { position: relative; z-index: 1; padding: 0 10px; border-radius: 999px; background: rgba(250, 234, 190, 0.92); }
+.bk-turn:has(button:first-child:disabled):has(button:last-child:disabled) { visibility: hidden; }
+.bk-turn button { width: 40px; height: 32px; display: grid; place-items: center; padding: 0; border-radius: 8px; border: 1px solid rgba(90, 60, 20, 0.4); color: #6e5030; background: rgba(255, 250, 235, 0.45); }
+.bk-turn button:first-child svg { transform: scaleX(-1); }
+.bk-turn button:hover:not(:disabled) { background: rgba(255, 250, 235, 0.85); }
+.bk-turn button:disabled { opacity: 0.3; }
+
+.jr-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.jr-chip { --c: #d8c9a8; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px 0 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #e8d9b4; background: #3a2012; border: 1px solid rgba(232, 182, 90, 0.3); }
+.jr-chip svg { color: var(--c); }
+.jr-chip:not(.on) span { display: none; }
+.jr-chip:not(.on) { padding: 0 10px 0 9px; }
+.jr-chip b { font-size: 11px; font-weight: 700; opacity: 0.65; }
+.jr-chip:hover:not(:disabled) { background: #4a2a17; }
+.jr-chip.on { color: #fff6df; border-color: var(--c); background: color-mix(in srgb, var(--c) 26%, #2a1a0e); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent); }
+.jr-chip:disabled { opacity: 0.4; }
+.jr-chip[data-cat="travel"] { --c: #4fd08f; } .jr-chip[data-cat="fights"] { --c: #f2877a; } .jr-chip[data-cat="jobs"] { --c: #f0c35a; }
+.jr-chip[data-cat="people"] { --c: #b49cf2; } .jr-chip[data-cat="growth"] { --c: #6cc8f0; } .jr-chip[data-cat="goods"] { --c: #f0a05a; }
+
+.jr-day h3 { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #7a5326; }
+.jr-day:first-child h3 { margin-top: 2px; }
+.jr-day h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(90, 60, 20, 0.45), transparent); }
+.jr-log { list-style: none; margin: 0; padding: 0; }
+.jr-ev { --c: #6e5030; display: flex; align-items: center; gap: 11px; padding: 7px 2px; border-bottom: 1px dashed rgba(90, 60, 20, 0.25); }
+.jr-ev:last-child { border-bottom: 0; }
+.jr-ico { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; color: var(--c); border: 1.5px solid color-mix(in srgb, var(--c) 70%, #5a3a14);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 14%, #f8ecc9), color-mix(in srgb, var(--c) 30%, #d9bf8a)); box-shadow: 0 1px 2px rgba(60, 36, 12, 0.35); }
+.jr-ev.big .jr-ico { width: 40px; height: 40px; border-width: 2.5px; box-shadow: 0 0 0 2px rgba(232, 182, 90, 0.7), 0 2px 4px rgba(60, 36, 12, 0.4); }
+.jr-ev.big .jr-line { font-weight: 700; }
+.jr-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.jr-line { font-family: var(--serif); font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+.jr-time { font-size: 11px; color: var(--muted); }
+.jr-times { font-family: var(--sans, inherit); font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.jr-ev[data-cat="travel"] { --c: #1f7a4f; } .jr-ev[data-cat="fights"] { --c: #a8321f; } .jr-ev[data-cat="jobs"] { --c: #a0701a; }
+.jr-ev[data-cat="people"] { --c: #6a45b0; } .jr-ev[data-cat="growth"] { --c: #1c6f9a; } .jr-ev[data-cat="goods"] { --c: #b4621c; }
+
+/* the people page: chips by kind (their words always shown), a search and a place */
+.pp-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pp-bar .jr-chip:not(.on) span { display: inline; }
+.jr-chip[data-kind="near"] { --c: #4fd08f; } .jr-chip[data-kind="fighters"] { --c: #f2877a; } .jr-chip[data-kind="locals"] { --c: #6cc8f0; } .jr-chip[data-kind="notables"] { --c: #f0c35a; }
+.pp-find { flex: 1 1 260px; display: flex; gap: 6px; justify-content: flex-end; min-width: 0; }
+.pp-search, .pp-place { height: 32px; box-sizing: border-box; padding: 0 10px; border-radius: 8px; border: 1px solid rgba(90, 60, 20, 0.4); background: rgba(255, 250, 235, 0.65); color: var(--ink); font: inherit; font-size: 13px; }
+.pp-search { flex: 1 1 140px; min-width: 0; max-width: 260px; }
+.pp-place { flex: 0 1 160px; min-width: 0; }
+@media (max-width: 767px) {
+  .pp-bar .jr-chip:not(.on) span { display: none; }
+  .pp-search, .pp-place { height: 40px; font-size: 16px; }
+}
+
+/* a page with nothing on it yet has a traveller's sketch under its words */
+.bk-flow .km-empty { break-inside: avoid; }
+.bk-flow .km-empty::after { content: ""; display: block; width: min(250px, 70%); aspect-ratio: 1; margin: 6px auto 0; background: url("../art/journal/sketch.webp") center / contain no-repeat; opacity: 0.75; }
+
+/* the people the party knows: the figurine, the words, what may be done */
+.bk-flow .km-people li.focus { border-color: #9a6a1c; box-shadow: 0 0 0 2px rgba(232, 182, 90, 0.8); }
+
+/* a short screen keeps the pages: the book covers the clock instead */
+@media (max-height: 640px) { .bk-window { top: 28px; } }
+@media (max-width: 899px) {
+  .bk-body.paged .bk-flow { columns: 1; }
+  .bk-cover:has(> .bk-body.paged)::before { display: none; }
+  .bk-tabs button:not(.on) span { display: none; }
+}
+@media (max-width: 767px) {
+  .bk-head { padding: 0 8px; }
+  .bk-tabs button { flex: 1 1 0; padding: 0 6px; }
+  .bk-tabs button.on { flex: 2 1 0; }
+  .bk-cover { padding: 16px 19px 18px; border-image-width: 30px; }
+  .bk-body { padding: 0; }
+  .jr-filters { flex: none; flex-wrap: nowrap; overflow-x: auto; }
+  .jr-chip { flex: none; height: 40px; }
+  .jr-line { font-size: 14.5px; }
+}

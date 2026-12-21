@@ -1,0 +1,7 @@
+{
+  "name": "Memory",
+  "version": "0.3.0",
+  "description": "The party's memory, after Roleplay's Litopys: the deeds from land's log, one chapter per closed span of the world and the notes a model takes out of the talks, in memory.json; vectors of notes and chapters when the engine can embed. Decides nothing; a failed model files the plain chapter.",
+  "origin": "local",
+  "permissions": ["routes", "fs", "llm"]
+}

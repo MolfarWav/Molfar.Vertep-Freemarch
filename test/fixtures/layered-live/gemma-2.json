@@ -1,0 +1,156 @@
+{
+ "title": "Ніч біля млина",
+ "premise": "Неля Погожа просить оберігати млин від підпальничого. Вирушаючи до Яблуніва, ви помічаєте дивну активність навколо господарства мірошника.",
+ "layers": [
+  {
+   "scene": "Світанок застав вас у відкритому полі біля Яблуніва. Попереду видніється млин, а біля нього хтось нишком пересувається у високій траві.",
+   "only_if": null,
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Підкрастися непомітно",
+     "approach": "stealth",
+     "stake": "clue",
+     "gives": "clue",
+     "risks": "noticed",
+     "needs": null
+    },
+    {
+     "label": "Вийти відкрито й запитати",
+     "approach": "oratory",
+     "stake": "standing",
+     "gives": "heard",
+     "risks": "suspected",
+     "needs": null
+    },
+    {
+     "label": "Повернутися до Нелі",
+     "approach": "none",
+     "stake": "giver_trust",
+     "gives": null,
+     "risks": null,
+     "needs": null,
+     "refuse": true
+    }
+   ]
+  },
+  {
+   "scene": "Ви помітили чоловіка з розпаленою смолою в руках. Це Олаф, молодший брат мірошника, який виглядає дуже нервовим.",
+   "only_if": "clue",
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Загрозливо перехопити",
+     "approach": "intimidation",
+     "stake": "clue",
+     "gives": "truth",
+     "risks": "sour",
+     "needs": null
+    },
+    {
+     "label": "Спробувати домовитися",
+     "approach": "haggling",
+     "stake": "coins",
+     "gives": "deal",
+     "risks": "shaken",
+     "needs": null
+    }
+   ]
+  },
+  {
+   "scene": "Олаф помітив вас і почав заперечувати, що хоче нашкодити брату. Він стверджує, що просто шукав свої речі біля стіни.",
+   "only_if": "noticed",
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Розпитати про стосунки з братом",
+     "approach": "oratory",
+     "stake": "clue",
+     "gives": "lead",
+     "risks": "suspected",
+     "needs": null
+    },
+    {
+     "label": "Оглянути місце на предмет слідів",
+     "approach": "scouting",
+     "stake": "time",
+     "gives": "clue",
+     "risks": "tired",
+     "needs": null
+    }
+   ]
+  },
+  {
+   "scene": "Ви помітили в траві папери з розписками про борги. Олаф бачить, що ви знайшли докази, і його обличчя блідне.",
+   "only_if": "lead",
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Притиснути його фактами",
+     "approach": "leadership",
+     "stake": "clue",
+     "gives": "truth",
+     "risks": "rift",
+     "needs": null
+    },
+    {
+     "label": "Запропонувати допомогу в обмін на правду",
+     "approach": "deceit",
+     "stake": "giver_trust",
+     "gives": "truth",
+     "risks": "sour",
+     "needs": null
+    }
+   ]
+  },
+  {
+   "scene": "Олаф зізнається, що хоче спалити млин, щоб отримати його за борги брата. Він готується кинути смолу в сіно.",
+   "only_if": "truth",
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Знезброїти чоловіка",
+     "approach": "tactics",
+     "stake": "wound",
+     "gives": "won",
+     "risks": "noticed",
+     "needs": null
+    },
+    {
+     "label": "Переконати залишити вогонь",
+     "approach": "oratory",
+     "stake": "time",
+     "gives": "won",
+     "risks": "shaken",
+     "needs": null
+    }
+   ]
+  }
+ ],
+ "final": {
+  "scene": "Млин залишився цілим, але Олаф у відчаї. Ви маєте вирішити, як передати цю новину Нелі Погожій та що робити з підпальником.",
+  "options": [
+   {
+    "label": "Здати Олафа та розповісти правду",
+    "approach": "none",
+    "kind": "risk"
+   },
+   {
+    "label": "Приховати правду і просто сказати, що загрози немає",
+    "approach": "deceit",
+    "kind": "safe"
+   },
+   {
+    "label": "Забрати боргові розписки собі, шантажуючи Олафа",
+    "approach": "thievery",
+    "kind": "dark"
+   }
+  ]
+ },
+ "endings": {
+  "win": "Неля Погожа вдячна вам за чесність. Сім'я мірошника вирішила свої справи, а млин працює й надалі.",
+  "part": "Млин врятовано, але таємниці залишилися при собі. Неля задоволена, хоча відчуває, що ви щось недоговорили.",
+  "fail": "Олафу вдалося підпалити будівлю. Неля в розпачі, а ви втратили її довіру.",
+  "dark": "Ви отримали прибуток від шантажу, але Олаф тепер ваш вічний ворог, а Неля підозрює вас у підступності."
+ }
+}

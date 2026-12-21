@@ -1,0 +1,5 @@
+/* Companions: the buttons go under the name, so a narrow card does not squeeze it. */
+.km-people li .km-rowbtns { flex-wrap: wrap; align-items: center; }
+.km-why { flex-basis: 100%; }
+.km-parting { display: flex; flex-direction: column; gap: 10px; }
+.km-parting h2, .km-parting p { margin: 0; }

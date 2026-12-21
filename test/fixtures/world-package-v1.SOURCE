@@ -1,0 +1,3 @@
+world-package-v1.json: copied unchanged from MolfarWav/Molfar.Vertep-Roleplay, commit 57dd4de
+(test/fixtures/world-package-v1.json; the contract is docs/WORLD-PACKAGE.md there). Used by
+test/campaign-export.test.ts to check the export's contract checker against Roleplay's own example.

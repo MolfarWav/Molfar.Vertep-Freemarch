@@ -1,0 +1,156 @@
+{
+ "title": "Таємниця зниклих курей",
+ "premise": "Неля Погожа просить знайти злодія, що краде птицю в селі Яблунів. Поки сусіди підозрюють одне одного, ви маєте розібратися, чому собаки мовчать і куди зникають кури.",
+ "layers": [
+  {
+   "scene": "Світанок застав вас на відкритих полях біля Яблуніва. Олександр Терен помітив дивні сліди, що ведуть від курників до старого лісу.",
+   "only_if": null,
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Простежити сліди",
+     "approach": "survival",
+     "stake": "time",
+     "gives": "lead",
+     "risks": "tired",
+     "needs": null
+    },
+    {
+     "label": "Опитати місцевих",
+     "approach": "oratory",
+     "stake": "standing",
+     "gives": "clue",
+     "risks": "suspected",
+     "needs": null
+    },
+    {
+     "label": "Повернутися до Нелі",
+     "approach": "none",
+     "stake": "giver_trust",
+     "gives": null,
+     "risks": null,
+     "needs": null,
+     "refuse": true
+    }
+   ]
+  },
+  {
+   "scene": "Ви помітили, як старенька пані Олена швидко йде в бік хати на околиці, прикриваючи щось під великим шалом. Собаки навколо лише виляють хвостами.",
+   "only_if": "lead",
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Стежити потайки",
+     "approach": "stealth",
+     "stake": "time",
+     "gives": "inside",
+     "risks": "noticed",
+     "needs": null
+    },
+    {
+     "label": "Зупинити жінку",
+     "approach": "none",
+     "stake": "standing",
+     "gives": "heard",
+     "risks": "sour",
+     "needs": null
+    }
+   ]
+  },
+  {
+   "scene": "Олена помітила вас і злякано притисла до себе кошик. Вона запекла, що просто збирала трави, але з-під тканини чути куряче квохкання.",
+   "only_if": "noticed",
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Заспокоїти жінку",
+     "approach": "oratory",
+     "stake": "time",
+     "gives": "honest",
+     "risks": "sour",
+     "needs": null
+    },
+    {
+     "label": "Забрати кошик силою",
+     "approach": "intimidation",
+     "stake": "standing",
+     "gives": "truth",
+     "risks": "shaken",
+     "needs": null
+    }
+   ]
+  },
+  {
+   "scene": "Мирослава Вельд відчуває магічний відлуск від хатини. Там, за низьким парканом, ховаються двоє голодних дітей, які радісно вітають бабусю з «вечерєю».",
+   "only_if": "inside",
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Поговорити з дітьми",
+     "approach": "none",
+     "stake": "time",
+     "gives": "truth",
+     "risks": "shaken",
+     "needs": null
+    },
+    {
+     "label": "Оглянути господарство",
+     "approach": "scouting",
+     "stake": "time",
+     "gives": "clue",
+     "risks": "noticed",
+     "needs": null
+    }
+   ]
+  },
+  {
+   "scene": "Пані Олена плаче, зізнаючись, що дітям немає чого їсти, а сусіди забули про їхнє горе. Вона просить не розповідати Нелі Погожій.",
+   "only_if": "truth",
+   "otherwise": false,
+   "options": [
+    {
+     "label": "Пообіцяти допомогу",
+     "approach": "none",
+     "stake": "coins",
+     "gives": "deal",
+     "risks": null,
+     "needs": null
+    },
+    {
+     "label": "Вимагати повернення птиці",
+     "approach": "intimidation",
+     "stake": "standing",
+     "gives": "truth",
+     "risks": "sour",
+     "needs": null
+    }
+   ]
+  }
+ ],
+ "final": {
+  "scene": "Ви повертаєтесь до Нелі Погожі. Вона з радістю чекає на звістку про «злочинця», щоб нарешті заспокоїти село.",
+  "options": [
+   {
+    "label": "Розповісти правду і попросити допомогти вдові",
+    "approach": "oratory",
+    "kind": "risk"
+   },
+   {
+    "label": "Сказати, що крадіжки припинилися самі собою",
+    "approach": "deceit",
+    "kind": "safe"
+   },
+   {
+    "label": "Звинувати когось іншого, щоб отримати нагороду",
+    "approach": "deceit",
+    "kind": "dark"
+   }
+  ]
+ },
+ "endings": {
+  "win": "Неля Погожа розчулилася і організувала збір їжі для дітей. Село Яблунів знову живе в мирі.",
+  "part": "Кури перестали зникати, але таємниця Олени залишилася при вас. Неля задоволена, хоч і не отримала чіткої відповіді.",
+  "fail": "Ваша брехня розкрилася, а вдова залишилася без підтримки. Довіра Нелі до вас остаточно зникла.",
+  "dark": "Ви отримали гроші від Нелі, але одна несправедливо звинувачена родина покинула село."
+ }
+}

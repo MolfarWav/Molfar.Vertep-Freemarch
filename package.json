@@ -1,0 +1,24 @@
+{
+  "name": "molfar-vertep-freemarch",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "test": "bun test",
+    "simulate": "bun scripts/simulate.ts",
+    "headless": "bun scripts/headless.ts",
+    "sync": "bun scripts/sync-shared.ts",
+    "typecheck": "bunx --package typescript@5.9.3 tsc --noEmit -p tsconfig.json",
+    "preview:build": "bun scripts/sync-shared.ts && bun build ./index.html --outdir dist",
+    "preview": "bun run preview:build && bunx --bun serve dist -l 4174"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "typescript": "5.9.3"
+  }
+}

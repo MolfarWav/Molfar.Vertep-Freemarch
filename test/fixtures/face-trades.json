@@ -1,0 +1,59 @@
+{
+  "note": "Who each face of the pool can be, by its clothes (looked at by eye, 2026-12-12). `looks` says which file numbers wear which kind of dress; `trades` says which kinds of dress suit a trade or a role. scripts/portrait-cut.py turns both into a set's `kinds`. `added` lists the later rounds (from 16 and o05 on) set by set, one look per number, key <people>-<sex>[-o]. A new number wants an entry here, or the set suits anyone.",
+  "looks": {
+    "m": { "poor": [1, 2], "pack": [3], "apron": [4], "craft": [5], "hunter": [6], "armed": [7], "trader": [8], "sage": [9], "bard": [10], "noble": [11, 13, 14, 15], "captain": [12] },
+    "f": {
+      "human": { "noble": [1, 2, 13, 15], "poor": [3, 4, 5], "apron": [6], "craft": [7], "hunter": [8], "armed": [9], "trader": [10], "sage": [11], "bard": [12], "captain": [14] },
+      "elf": { "noble": [1, 14, 15], "hunter": [2, 7, 8], "apron": [3, 6], "poor": [3, 4, 5], "armed": [9], "trader": [10], "sage": [11], "bard": [12], "captain": [13] },
+      "dwarf": { "noble": [1, 13, 15], "craft": [2], "poor": [3, 4, 5], "apron": [6], "hunter": [7, 8], "armed": [9], "trader": [10], "sage": [11], "bard": [12], "captain": [14] },
+      "demon": { "noble": [1, 13, 15], "captain": [2, 14], "poor": [3, 4, 5], "apron": [6], "craft": [7], "hunter": [8], "armed": [9], "trader": [10], "sage": [11], "bard": [12] },
+      "beastfolk": { "noble": [1, 2, 13, 15], "poor": [3, 4, 5], "apron": [6, 7], "hunter": [8], "armed": [9], "trader": [10], "sage": [11], "bard": [12], "captain": [14] }
+    },
+    "o": { "poor": [1], "craft": [2], "trader": [3], "noble": [4] }
+  },
+  "added": {
+    "human-f": "apron apron armed noble craft armed noble craft armed herbs armed apron apron trader herbs armed apron armed hunter armed pack apron armed hunter trader armed poor herbs captain noble",
+    "human-m": "armed poor armed craft craft armed noble apron armed herbs armed apron apron trader herbs poor apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "elf-f": "hunter herbs armed noble craft armed noble craft armed herbs armed apron craft hunter noble hunter apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "elf-m": "craft hunter hunter noble craft armed noble craft armed herbs armed apron apron hunter noble noble apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "dwarf-f": "craft armed hunter sage craft armed noble craft armed herbs armed apron craft craft armed armed apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "dwarf-m": "pack craft hunter noble craft armed noble craft armed herbs armed apron apron apron armed hunter apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "demon-f": "armed craft armed noble craft armed noble craft armed herbs armed apron apron armed craft armed apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "demon-m": "craft armed hunter craft craft armed noble craft armed herbs armed apron apron armed craft poor apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "beastfolk-f": "poor hunter armed trader craft armed noble apron armed herbs armed apron craft poor noble hunter apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "beastfolk-m": "armed apron armed craft craft armed noble craft armed herbs armed apron apron poor noble trader apron armed hunter armed pack hunter armed hunter trader armed poor herbs captain noble",
+    "human-f-o": "herbs craft armed trader herbs armed trader armed",
+    "human-m-o": "poor craft armed trader poor armed trader armed",
+    "elf-f-o": "herbs craft armed trader herbs armed trader armed",
+    "elf-m-o": "poor craft armed trader poor armed trader armed",
+    "dwarf-f-o": "apron craft armed trader herbs armed trader armed",
+    "dwarf-m-o": "poor craft armed trader poor armed trader armed",
+    "demon-f-o": "poor craft armed noble herbs armed trader armed",
+    "demon-m-o": "hunter craft armed noble poor armed trader armed",
+    "beastfolk-f-o": "poor craft armed trader herbs armed trader armed",
+    "beastfolk-m-o": "poor craft armed trader poor armed trader armed"
+  },
+  "trades": {
+    "folk-beggar": ["poor", "pack"],
+    "folk-porter": ["poor", "craft", "pack"],
+    "folk-farmer": ["poor", "apron", "hunter", "herbs"],
+    "folk-man": ["poor", "pack", "apron", "craft", "hunter", "trader", "herbs"],
+    "folk-woman": ["poor", "pack", "apron", "craft", "hunter", "trader", "herbs"],
+    "folk-elder": ["poor", "craft", "trader", "sage", "noble", "herbs"],
+    "folk-smith": ["craft", "poor", "pack"],
+    "folk-innkeeper": ["apron", "trader", "craft"],
+    "folk-merchant": ["trader", "pack", "sage", "apron"],
+    "folk-traveller": ["pack", "hunter", "trader", "poor", "herbs"],
+    "folk-guard": ["armed", "captain", "hunter"],
+    "folk-soldier": ["armed", "captain", "hunter"],
+    "folk-bard": ["bard", "pack", "trader", "apron"],
+    "folk-priest": ["sage", "apron", "trader", "herbs"],
+    "folk-noble": ["noble", "captain"],
+    "lord": ["noble", "captain"],
+    "guildmaster": ["trader", "sage", "captain", "noble"],
+    "head": ["craft", "apron", "poor", "sage", "trader"],
+    "bandit": ["hunter", "armed", "poor", "pack"],
+    "fighter": ["armed", "hunter", "trader"],
+    "traveller": ["pack", "hunter", "trader", "poor", "herbs"]
+  }
+}

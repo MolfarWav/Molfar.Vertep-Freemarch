@@ -1,0 +1,7 @@
+{
+  "name": "Dungeon",
+  "version": "0.2.0",
+  "description": "Dungeon interiors: seeded plans of rooms, doors, chests and traps, and the rules of walking them.",
+  "origin": "local",
+  "permissions": []
+}

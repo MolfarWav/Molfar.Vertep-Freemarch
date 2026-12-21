@@ -1,0 +1,7 @@
+{
+  "name": "Court",
+  "version": "0.1.0",
+  "description": "The words of a reign: the report of a turn, its chronicle with rumours and a diary line, and scenes with one person. Decides nothing; words what the rules wrote.",
+  "origin": "local",
+  "permissions": ["routes", "fs", "llm"]
+}

@@ -1,0 +1,28 @@
+/* The dungeon screen: a square board drawn by code, the party's light and a short log, over the same place the
+   map and the town take. Colours are stone and torchlight; buttons are the shell's own (btn, btn cta). */
+.dg-stage { flex: 1; min-width: 0; position: relative; overflow: hidden; background: #0c0a09; touch-action: none; user-select: none; }
+.dg-stage canvas.dg-board { position: absolute; inset: 0; display: block; width: 100%; height: 100%; cursor: pointer; }
+.dg-mini { position: absolute; right: 8px; top: calc(var(--hud, 0px) + 58px); z-index: 3; border: 1px solid #5b5148; border-radius: 6px; background: rgba(12, 10, 9, 0.8); pointer-events: none; }
+.dg-top { position: absolute; left: 8px; right: 8px; top: calc(var(--hud, 0px) + 6px); z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-right: 50px; pointer-events: none; }
+.dg-top > * { pointer-events: auto; }
+.dg-chip { display: inline-flex; gap: 6px; align-items: center; padding: 4px 9px; border-radius: 999px; background: rgba(23, 17, 12, 0.82); color: #f0e4c8; font-size: 12px; white-space: nowrap; }
+.dg-light { position: relative; width: 74px; height: 8px; border-radius: 4px; background: #2d2118; overflow: hidden; }
+.dg-light i { position: absolute; left: 0; top: 0; bottom: 0; background: #e8a850; }
+.dg-light.dark i { background: #5b5148; }
+.dg-x { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(23, 17, 12, 0.82); color: #f0e4c8; display: grid; place-items: center; }
+.dg-foot { position: absolute; left: 8px; right: 8px; bottom: calc(var(--dock, 0px) + 6px); z-index: 3; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.dg-foot > * { pointer-events: auto; }
+.dg-log { align-self: flex-start; max-width: min(100%, 620px); margin: 0; padding: 10px 16px; list-style: none; border-radius: 12px; border: 1px solid rgba(232, 182, 90, 0.35); background: rgba(23, 17, 12, 0.92); color: #f6ecd2; font-size: 17px; font-weight: 600; line-height: 1.45; text-shadow: 0 1px 2px #000a; }
+.dg-log li + li { margin-top: 2px; }
+@media (max-width: 600px) { .dg-log { font-size: 16px; padding: 8px 12px; } }
+.dg-log li.good { color: #a9e8a2; }
+.dg-log li.bad { color: #ffa797; }
+.dg-log li.roll { color: #f2cf86; font-weight: 500; font-variant-numeric: tabular-nums; }
+.dg-log.more { max-height: 40vh; overflow: auto; }
+.dg-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.dg-acts .btn { min-height: 44px; }
+.dg-keys { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.dg-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 600px) { .dg-top { top: calc(var(--hud, 0px) + 50px); } .dg-mini { top: calc(var(--hud, 0px) + 140px); } }
+.dg-zoom { position: absolute; right: 8px; top: 52%; transform: translateY(-50%); z-index: 3; display: flex; flex-direction: column; gap: 6px; }
+.dg-round { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(23, 17, 12, 0.82); color: #f0e4c8; font-size: 22px; line-height: 1; display: grid; place-items: center; }

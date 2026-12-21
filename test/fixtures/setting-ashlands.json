@@ -1,0 +1,59 @@
+{
+  "id": "ashlands",
+  "en": {
+    "kind": {
+      "town": "haven",
+      "village": "outpost",
+      "castle": "stronghold",
+      "fortress": "border bunker",
+      "ruins": "wreck",
+      "dungeon": "vault entrance",
+      "camp": "raider camp"
+    },
+    "role": {
+      "lord": "overseer",
+      "guildmaster": "contract broker",
+      "head": "outpost elder",
+      "bandit": "gang boss",
+      "traveller": "wanderer",
+      "fighter": "gun hand",
+      "townsfolk": "settler"
+    },
+    "place": {
+      "town": "haven with the contract hall",
+      "village": "outpost",
+      "castle": "overseer's stronghold",
+      "fortress": "border bunker",
+      "ruins": "wreck",
+      "dungeon": "vault entrance",
+      "camp": "hidden raider camp"
+    },
+    "ui": {
+      "top.coins": "{n} {n|scrap|scraps}",
+      "rest.lodge": "Bunk - price {n}",
+      "rest.lodgeHint": "Bunk: full health and a safe night until dawn.",
+      "rest.atInn": "In the bunkhouse until {h}",
+      "rest.err.not_here": "There is no bunkhouse here.",
+      "rest.err.no_coins": "Not enough scrap for the bunk.",
+      "dg.loot": "Found: {coins} scrap, {items} things.",
+      "town.leave": "Leave the haven",
+      "mate.terms.hired": "hired, {n} scrap a week",
+      "mate.err.no_coins": "Not enough scrap.",
+      "guild.title": "Contract hall, {town}",
+      "guild.reward": "{n} {n|scrap|scraps}",
+      "guild.settle.half": "Take {n} {n|scrap|scraps} now",
+      "guild.kind.clear": "Gangs",
+      "trade.err.no_coins": "Not enough scrap.",
+      "enc.raid": "Gangers in the outpost",
+      "enc.thanks": "The settlers thank you with {n} {n|scrap|scraps}.",
+      "enc.coins": "{n} {n|scrap|scraps}",
+      "quest.cost": "costs {n} {n|scrap|scraps}",
+      "quest.paid": "paid {n} {n|scrap|scraps}",
+      "quest.gotCoins": "+{n} {n|scrap|scraps}"
+    },
+    "group": {
+      "band": "gangers",
+      "guild": "hall of contract workers and brokers"
+    }
+  }
+}

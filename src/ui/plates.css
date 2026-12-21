@@ -1,0 +1,132 @@
+/* Painted plates for the dock and the town's buttons: the sheet (src/ui/art/dock-ui/, cut by scripts/dock-art.py,
+   prompts in the art notes). The bar and the tag keep their own proportions. The wood stays dark in
+   every theme, so the words and icon hues on it do not follow the theme. A plate is stretched by its corners and takes
+   no room of its own: the border has no width. */
+.km-dock.km-glass {
+  --h-map: #34d399; --h-hero: #fb923c; --h-party: #f472b6; --h-people: #a78bfa; --h-journal: #38bdf8; --h-quests: #fb7185; --h-guild: #fbbf24; --h-more: #d4d4d8;
+  background: transparent; border: 0 solid transparent; border-image: url("./art/dock-ui/bar.webp") 34 fill / 17px; backdrop-filter: none; border-radius: 0;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); box-shadow: none;
+}
+.km-dock button { position: relative; color: #d8c9a8; text-shadow: 0 1px 2px #000c; }
+.km-dock button:hover:not(:disabled) { background: rgba(255, 232, 184, 0.1); }
+.km-dock button.on { color: #fbf0d4; background: transparent; box-shadow: none; border: 0 solid transparent; border-image: url("./art/dock-ui/button-on.webp") 32 fill / 11px; }
+.km-dock button.on::after { content: ""; position: absolute; top: 3px; left: 24%; right: 24%; height: 3px; border-radius: 2px; background: var(--accent); }
+.km-dock .km-dot { border-color: #2a1d12; }
+
+.town-foot .btn { height: 42px; padding: 0 18px; background: transparent; color: #fbf0d4; border: 0 solid transparent; border-radius: 8px; text-shadow: 0 1px 2px #000c; border-image: url("./art/dock-ui/button.webp") 32 fill / 12px; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)); }
+.town-foot .btn:hover { border-image-source: url("./art/dock-ui/button-on.webp"); }
+@media (pointer: coarse), (max-width: 767px) { .town-foot .btn { min-height: 44px; } }
+
+/* The place card (PlaceCard in src/ui/Panels.tsx): wood plate buttons with an icon and the figurines of the people known
+   there; beside the pin on a wide screen the card is the encounter's plate, with light words in every theme. */
+.btn.plate-btn { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 16px; background: transparent; color: #fbf0d4; text-shadow: 0 1px 2px #000c; border: 0 solid transparent; border-image: url("./art/dock-ui/button.webp") 32 fill / 12px; border-radius: 0; }
+.btn.plate-btn svg { flex: none; color: #f3c677; }
+.btn.plate-btn:hover:not(:disabled) { border-image-source: url("./art/dock-ui/button-on.webp"); }
+.btn.plate-btn.cta { color: #eafcff; background: transparent; border-image: url("./art/battle-ui/plate-go.webp") 44 fill / 14px; }
+.btn.plate-btn.cta svg { color: #eafcff; }
+.btn.plate-btn.cta:hover:not(:disabled) { filter: brightness(1.1); }
+.pl .en-title { margin-bottom: 4px; }
+/* the dark ink by name: --en-ink lives on the encounter window only, and the phone sheet is not one */
+.pl .en-words { margin-top: 10px; color: #2c1d0e; }
+.pl-folk h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pl-folk h3 .link { min-height: 0; text-transform: none; letter-spacing: 0; }
+.pl-folk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: 8px; }
+.pl-folk li button { width: 64px; min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 6px 4px; border-radius: 10px; border: 1px solid rgba(232, 182, 90, 0.3); color: inherit; background: rgba(12, 8, 5, 0.3); font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; }
+.pl-folk li button.more { justify-content: center; gap: 8px; }
+.pl-folk .dots { display: flex; gap: 4px; }
+.pl-folk .dots i { width: 7px; height: 7px; border-radius: 50%; background: #f3c677; }
+.pl .km-sub { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+.pl-folk li button:hover { border-color: #e8b65a; background: rgba(232, 182, 90, 0.16); }
+.km-fig { flex: none; overflow: hidden; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45)); }
+.km-pop.pl-pop { --ink: #fbf0d4; --muted: #cdbb97; color: #fbf0d4; padding: 20px; border: 0 solid transparent; border-image: url("./art/battle-ui/plate.webp") 44 fill / 20px; border-radius: 0; filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.65)); scrollbar-width: thin; scrollbar-color: rgba(232, 182, 90, 0.4) transparent; }
+.km-pop.pl-pop { width: 380px; max-width: calc(100% - 24px); }
+.km-pop.pl-pop .km-x { color: #fbf0d4; top: 14px; right: 14px; }
+.km-pop.pl-pop .link { color: #f3c677; }
+
+/* A painted emblem (Icon in src/ui/icons.tsx): one cell of the dock atlas, scaled by --s. */
+.km-pic { display: inline-block; flex: none; width: var(--s); height: var(--s); background-repeat: no-repeat; background-size: calc(var(--s) * var(--cols)) calc(var(--s) * var(--rows)); background-position: calc(var(--s) * var(--ix) * -1) calc(var(--s) * var(--iy) * -1); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)); }
+.km-dock button:hover:not(:disabled) .km-pic { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)) brightness(1.12); }
+.town-foot .btn { display: inline-flex; align-items: center; gap: 8px; }
+
+/* The settlement's name sits on the parchment tag; the wood buttons beside it stay wood. The tag keeps its own
+   proportions (384 x 147), so its leather frame is cut at 36 px of the picture and drawn 14 px wide. */
+.town-foot .btn.town-name { color: #3b2616; text-shadow: 0 1px 0 rgba(255, 244, 214, 0.6); border-image: url("./art/dock-ui/tag.webp") 36 fill / 14px; padding: 0 22px; font-weight: 700; }
+.town-foot .btn.town-name:hover { border-image-source: url("./art/dock-ui/tag.webp"); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)) brightness(1.08); }
+.town-foot .btn.town-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* A notice (Toasts in src/ui/App.tsx): the parchment tag with ink on it, so it reads apart from the dark wood of the dock and of
+   the party's barks. A find carries its place's icon and a wood "Show" button; the line at the foot runs down while it stays. */
+.km-toast { position: relative; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px 13px 12px; background: none; border: 0 solid transparent; border-radius: 0;
+  border-image: url("./art/dock-ui/tag.webp") 36 fill / 14px; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55)); color: #3b2616; font-family: var(--serif); font-size: 15px; line-height: 1.25; text-shadow: 0 1px 0 rgba(255, 244, 214, 0.55);
+  animation: km-toast-in 220ms ease-out; }
+.km-toast-ico { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: #7a5326; overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, #f8ecc9, #d9bf8a); box-shadow: inset 0 0 0 1.5px rgba(90, 60, 20, 0.5), 0 1px 2px rgba(60, 36, 12, 0.4); }
+.km-toast-ico img, .km-toast-ico .km-place-art { width: 32px; height: 32px; object-fit: contain; }
+.km-toast-ico .km-emoji { font-size: 22px; line-height: 1; text-shadow: none; }
+.km-toast.find .km-toast-ico { box-shadow: inset 0 0 0 1.5px rgba(90, 60, 20, 0.5), 0 0 0 2px rgba(232, 182, 90, 0.75), 0 1px 3px rgba(60, 36, 12, 0.45); }
+.km-toast-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.km-toast.find .km-toast-text { font-weight: 700; }
+.km-toast-go { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px 0 10px; color: #fbf0d4; font: 700 12px/1 var(--sans, inherit); text-shadow: 0 1px 2px #000c;
+  background: none; border: 0 solid transparent; border-image: url("./art/dock-ui/button.webp") 32 fill / 12px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); }
+.km-toast-go:hover { border-image-source: url("./art/dock-ui/button-on.webp"); }
+.km-toast-go svg { color: var(--h-guild, #fbbf24); }
+.km-toast-x { flex: none; width: 30px; height: 30px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #6e5030; background: none; }
+.km-toast-x:hover { background: rgba(90, 60, 20, 0.16); color: #3b2616; }
+.km-toast-life { position: absolute; left: 18px; right: 18px; bottom: 8px; height: 2px; border-radius: 2px; background: rgba(138, 84, 18, 0.55); transform-origin: left; animation: km-toast-life var(--life, 6000ms) linear forwards; }
+@keyframes km-toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes km-toast-life { to { transform: scaleX(0); } }
+@media (pointer: coarse), (max-width: 767px) { .km-toast-go { height: 44px; } .km-toast-x { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .km-toast { animation: none; } .km-toast-life { animation: none; transform: none; opacity: 0.5; } }
+
+/* A settlement's plate and its market of lots (src/ui/econ/Province.tsx): the chips' colours of people.css,
+   a line for the place's word of the party in its tone, the goods short in red and cheap in green. */
+.pv-plate, .pv-market { margin-top: 12px; }
+.pv-plate-open { justify-content: center; margin-top: 10px; }
+.pv-plate-open .btn.plate-btn { flex: 0 1 auto; min-width: 200px; }
+.info-popup { outline: 0; }
+.info-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.pv-plate-dialog .pv-plate { margin-top: 0; }
+.pv-plate h3, .pv-market h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.pv-market h3 .link { min-height: 0; text-transform: none; letter-spacing: 0; }
+.pv-market h4 { margin: 10px 0 4px; font-size: 14px; } /* the party's stakes (phase 7): works, shares, the plot */
+.pv-plate .km-chips { margin: 6px 0; }
+.pv-att { margin: 0; font-weight: 600; }
+.pv-att-2, .pv-att-1 { color: #e07a64; }
+.pv-att1, .pv-att2 { color: #8fcf7e; }
+.pv-lord { margin: 6px 0 0; }
+.pv-tier.bad, .pv-goods.bad { color: #e07a64; }
+.pv-tier.good, .pv-goods.good { color: #8fcf7e; }
+.pv-tier.mid { color: #e3ae4c; }
+.pv-goods { margin: 4px 0 0; font-weight: 600; }
+.pv-facts { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.pv-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 6px; }
+.pv-qty { margin: 6px 0; }
+.pv-lots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pv-lots li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(232, 182, 90, 0.3); background: rgba(12, 8, 5, 0.3); }
+.pv-lots .pv-good { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pv-lots .pv-good .km-sub { font-size: 13px; }
+.pv-lots .btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+@media (pointer: coarse), (max-width: 767px) { .pv-lots .btn { min-height: 44px; } }
+
+/* The province layer of the map (MapBoard): rings round the pins by the place's word of the party, roads of
+   trade by their tie, dashed lines from a village to its lord's seat, and small marks of trouble. */
+.km-pin.pv-friend { box-shadow: 0 0 0 3px #4f8a55, 0 0 10px #4f8a55aa; border-radius: 50%; }
+.km-pin.pv-cool { box-shadow: 0 0 0 3px #a8473a, 0 0 10px #a8473aaa; border-radius: 50%; }
+.pv-road { fill: none; stroke-linecap: round; }
+.pv-road.good { stroke: #8fcf7e; }
+.pv-road.mid { stroke: #e3ae4c; }
+.pv-road.bad { stroke: #e07a64; }
+.pv-liege { fill: none; stroke-dasharray: 4 5; stroke-linecap: round; opacity: 0.85; }
+.pv-liege.good { stroke: #b5cde3; }
+.pv-liege.mid { stroke: #cbbbe8; }
+.pv-liege.bad { stroke: #e07a64; }
+.pv-mark { pointer-events: none; }
+.pv-mark circle { stroke: #1a1008; stroke-width: 1.5; }
+.pv-mark.hungry circle { fill: #e3ae4c; }
+.pv-mark.lost circle { fill: #e07a64; }
+.pv-mark.front circle { fill: #cbbbe8; }
+.pv-mark text { fill: #1a1008; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.pv-key { display: flex; flex-wrap: wrap; gap: 6px; }
+.km-provkey { position: absolute; left: 12px; top: 12px; z-index: 6; max-width: min(320px, calc(100% - 80px)); display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 10px; border: 1px solid var(--glass-line); background: color-mix(in srgb, var(--panel) 88%, transparent); }
+.km-mid.phone .km-provkey { top: var(--hud); }
+.km-zoom .ib.km-provbtn.on { border-color: #e3ae4c; color: #e3ae4c; box-shadow: 0 0 0 2px #e3ae4c66; }

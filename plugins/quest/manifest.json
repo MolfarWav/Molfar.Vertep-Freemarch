@@ -1,0 +1,7 @@
+{
+  "name": "Quest",
+  "version": "0.3.0",
+  "description": "Text quests as code: closed lists, a strict check of a quest graph, a seeded runner, plain quests for when no model answers, and quests assembled from blocks. No model call and no routes.",
+  "origin": "local",
+  "permissions": []
+}

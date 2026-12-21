@@ -1,0 +1,78 @@
+/* A person's card (PersonRow and the guild town's recruits): parchment with ink on it in every theme, the figure as an
+   avatar, the facts as coloured chips. */
+.km-people li.km-person { flex-direction: row; flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: 8px 10px; --ink: #2c1d0e; --muted: #6b5236; color: #2c1d0e;
+  border: 1px solid rgba(60, 36, 12, 0.5); border-radius: 10px; background: linear-gradient(172deg, #f6e8c4, #e6cf9b); box-shadow: inset 0 0 18px rgba(120, 80, 25, 0.22), 0 2px 6px rgba(0, 0, 0, 0.35); }
+.km-person .km-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.km-person .km-who > strong { font-family: var(--serif); font-size: 16px; line-height: 1.2; }
+.km-person .km-sub { color: #6b5236; }
+.km-person .link { color: #8a4b12; min-height: 0; }
+.km-person .km-rowbtns { flex: 1 0 100%; display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; margin: 0; }
+.km-person .btn.plate-btn { height: 40px; padding: 0 10px; font-size: 13px; }
+@media (pointer: coarse), (max-width: 767px) { .km-person .btn.plate-btn { min-height: 44px; } }
+
+.km-ava { flex: none; width: 50px; height: 58px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; border-radius: 10px; border: 1px solid rgba(90, 60, 20, 0.55);
+  background: radial-gradient(circle at 50% 30%, #7c93a8, #3b4a5c); box-shadow: inset 0 0 0 1px rgba(255, 244, 214, 0.25); }
+.km-ava .km-fig { max-width: 100%; }
+.km-ava img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transform: scale(1.55); transform-origin: 50% 28%; }
+
+.km-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.km-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.35; border: 1px solid; }
+.km-chip svg { flex: none; }
+/* Solid, deep tints on parchment so the words read at a glance (the pale ones were hard to see). A
+   person's card stays parchment inside the town's dark plate too, so its chips keep these over the light-ink ones below. */
+.km-chip.role, .tw .km-person .km-chip.role { color: #0f2c47; border-color: #4c7398; background: #b5cde3; }
+.km-chip.place, .tw .km-person .km-chip.place { color: #321d5c; border-color: #7b63a9; background: #cbbbe8; }
+.km-chip.good, .tw .km-person .km-chip.good { color: #0f4019; border-color: #4f8a55; background: #b3d8a3; }
+.km-chip.bad, .tw .km-person .km-chip.bad { color: #6a1009; border-color: #a8473a; background: #edb0a2; }
+.km-chip.mid, .tw .km-person .km-chip.mid { color: #553103; border-color: #a26e1b; background: #ebc176; }
+.km-chip.gold, .tw .km-person .km-chip.gold { color: #2e1d0c; border-color: #8a5c14; background: #e3ae4c; }
+.km-weapon { flex: none; display: inline-block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }
+.km-seal { flex: none; width: 26px; height: 26px; background-size: contain; background-repeat: no-repeat; background-position: center; }
+
+/* The town's card of a building, a gate or a townsman (TownPanel): in a window in the middle of a wide screen
+   (.tw-window), in the sheet on a phone. */
+.tw-window { position: absolute; top: 76px; bottom: 92px; left: 12px; right: 12px; z-index: 24; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.tw-plate { pointer-events: auto; width: min(720px, 100%); max-height: 100%; display: flex; flex-direction: column; min-height: 0; padding: 18px 8px 28px 18px; --ink: #fbf0d4; --muted: #cdbb97; color: #fbf0d4;
+  border: 0 solid transparent; border-image: url("./art/battle-ui/plate.webp") 44 fill / 20px; filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.7)); }
+.tw-plate.small { width: min(440px, 100%); }
+.tw-scroll { min-height: 0; overflow: auto; padding-right: 10px; scrollbar-width: thin; scrollbar-color: rgba(232, 182, 90, 0.4) transparent; }
+@media (max-height: 640px) { .tw-window { top: 44px; bottom: 80px; } }
+
+.tw { display: flex; flex-direction: column; gap: 10px; }
+.tw h3 { margin: 4px 0 0; }
+.tw .town-portrait { margin-bottom: 0; }
+.tw-head { position: relative; display: flex; flex-direction: column; gap: 6px; padding-right: 48px; }
+.tw-head .en-title { font-size: 20px; }
+.tw-head .tw-line { margin: 0; color: #d9c7a3; font-family: var(--serif); font-style: italic; }
+.tw-head .tw-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.tw-head .km-chips { margin: 0; }
+/* the chips are tinted for parchment; on the dark plate itself (not on a person's card in it) they take light ink */
+.tw .km-chip.role { color: #b9d6f2; border-color: rgba(150, 195, 235, 0.6); background: rgba(70, 120, 165, 0.38); }
+.tw .km-chip.place { color: #d6c8f5; border-color: rgba(190, 170, 240, 0.6); background: rgba(120, 90, 175, 0.38); }
+.tw .km-chip.good { color: #b8ecc6; border-color: rgba(130, 215, 160, 0.6); background: rgba(52, 140, 80, 0.38); }
+.tw .km-chip.bad { color: #ffc4bb; border-color: rgba(240, 140, 125, 0.6); background: rgba(185, 60, 40, 0.38); }
+.tw .km-chip.mid { color: #ffd9a0; border-color: rgba(235, 180, 90, 0.6); background: rgba(200, 135, 30, 0.38); }
+.tw .km-chip.gold { color: #fbe8b8; border-color: rgba(232, 182, 90, 0.7); background: rgba(232, 182, 90, 0.3); }
+.km-folkline { display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.tw-head .town-close { color: var(--ink); top: -8px; right: -4px; }
+.tw .km-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.tw > .km-people { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 8px; }
+.tw-board { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; text-align: left; font: inherit; color: #fbf0d4; text-shadow: 0 1px 2px #000c; cursor: pointer;
+  background: none; border: 0 solid transparent; border-image: url("./art/dock-ui/button.webp") 32 fill / 13px; }
+.tw-board:hover { border-image-source: url("./art/dock-ui/button-on.webp"); }
+.tw-board > span { display: block; }
+.tw-board strong { display: block; font-family: var(--serif); font-size: 16px; }
+.tw-board .km-sub { color: #cdbb97; }
+.tw-board .km-pic { --s: 44px; }
+.tw-board .town-unpaid { margin-left: auto; flex: none; color: #ffb38a; font-size: 12px; font-weight: 700; }
+
+/* a building's or a place's offer, as a game shows it: an inset strip with an icon, the facts as
+   chips, a flavour line and a warning; the long sentence is the hover text */
+.gf { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0 0; padding: 8px 10px; border: 1px solid rgba(232, 182, 90, 0.3); border-radius: 9px; background: linear-gradient(180deg, rgba(28, 18, 10, 0.72), rgba(18, 11, 6, 0.72)); box-shadow: inset 0 1px 0 rgba(255, 236, 196, 0.07), 0 1px 2px rgba(0, 0, 0, 0.4); }
+.gf-icon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(232, 182, 90, 0.45); background: radial-gradient(circle at 50% 35%, rgba(232, 182, 90, 0.22), rgba(232, 182, 90, 0.04)); color: var(--gold); }
+.gf-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.gf-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.gf-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 7px; border-radius: 11px; border: 1px solid rgba(232, 182, 90, 0.32); background: rgba(232, 182, 90, 0.1); color: #f3e3c3; font-size: 12.5px; line-height: 18px; white-space: nowrap; }
+.gf-chip svg, .gf-chip img { color: var(--gold); opacity: 0.9; }
+.gf-line { margin: 0; color: #d9c7a3; font-family: var(--serif); font-style: italic; font-size: 13.5px; line-height: 1.4; }
+.gf-warn { margin: 0; color: var(--bad); font-size: 12.5px; font-weight: 600; }

@@ -1,0 +1,7 @@
+{
+  "name": "Town",
+  "version": "0.2.0",
+  "description": "Villages and towns as maps: quarters, plans and walking rules.",
+  "origin": "local",
+  "permissions": []
+}

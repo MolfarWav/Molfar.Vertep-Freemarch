@@ -1,0 +1,7 @@
+{
+  "name": "Realm",
+  "version": "0.1.0",
+  "description": "The rules of a reign: resources, matters, checks, fronts, the court, the ladder, the fall. No model calls.",
+  "origin": "local",
+  "permissions": ["routes", "fs"]
+}

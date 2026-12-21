@@ -1,0 +1,40 @@
+/* The field book (src/ui/book/FieldBook.tsx): a grid of cards per section (creatures, people, groups, places), phone
+   first, and one entry at a time, on the pages of the Journal's painted book (src/ui/journal/journal.css). */
+.bk-tabs button[data-tab="field"] { --c: #e8b65a; }
+.bk-tabs button[data-tab="fb-people"] { --c: #a78bfa; }
+.bk-tabs button[data-tab="fb-groups"] { --c: #fb7185; }
+.bk-tabs button[data-tab="fb-places"] { --c: #4fd08f; }
+.bk-body .fb { --gold: #7a5326; }
+.bk-flow .fb-grid > *, .bk-flow .fb-head, .bk-flow .fb-facts li { break-inside: avoid; }
+.bk-flow .fb-entry h3 { break-after: avoid; }
+.fb { display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 12px; color: var(--ink); }
+.fb-empty { margin: 0; line-height: 1.45; }
+.fb-search { width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); font: inherit; }
+.fb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.fb-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 6px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); text-align: center; cursor: pointer; }
+.fb-card:hover { background: var(--hover); }
+.fb-card b { font-size: 13px; line-height: 1.2; }
+.fb-card .km-sub { font-size: 11px; }
+.fb-card.lv1 { border-color: color-mix(in srgb, var(--gold) 30%, var(--line)); }
+.fb-card.lv2 { border-color: color-mix(in srgb, var(--gold) 60%, var(--line)); }
+.fb-card.lv3 { border-color: var(--gold); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 40%, transparent); }
+.fb-pic { display: grid; place-items: center; width: 64px; height: 64px; }
+.fb-pic.big { width: 96px; height: 96px; flex: none; }
+.fb-face .km-ava { width: 52px; height: 60px; }
+.fb-face.big .km-ava { width: 80px; height: 92px; }
+.fb-pic .fb-place { width: 56px; height: 56px; }
+.fb-pic.big .fb-place { width: 84px; height: 84px; }
+.fb-story { font-style: italic; }
+.fb-entry .km-actions { margin: 0; }
+.fb-new { position: absolute; top: 6px; right: 6px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-style: normal; font-weight: 800; color: #2a1d12; background: var(--gold); }
+.fb-back { align-self: flex-start; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0; border-radius: 8px; background: var(--hover); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; }
+.fb-back svg { transform: scaleX(-1); }
+.fb-head { display: flex; align-items: center; gap: 12px; }
+.fb-head h2 { margin: 0 0 2px; font-size: 18px; }
+.fb-level { margin: 4px 0 2px; font-weight: 700; color: var(--gold); }
+.fb-entry h3 { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--gold); }
+.fb-entry p { margin: 0; line-height: 1.45; }
+.fb-facts { margin: 0; padding-left: 18px; line-height: 1.5; }
+.fb-locked { display: flex; align-items: center; gap: 6px; }
+.fb-bonus { color: var(--ok); }
+[data-h="book"] .km-ico { color: var(--gold); }

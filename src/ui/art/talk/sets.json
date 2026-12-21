@@ -1,0 +1,9516 @@
+{
+  "backdrop": "backdrop",
+  "sets": [
+    {
+      "id": "beastfolk-f-01",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-02",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-03",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-04",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-05",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-06",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-07",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-08",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-09",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-10",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-11",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-12",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "beastfolk-f-13",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-14",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-15",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-16",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-17",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-18",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-19",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-20",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-21",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-22",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-23",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-24",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-25",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-26",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-27",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-28",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-29",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-30",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-31",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-32",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-33",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-34",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-35",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-36",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-37",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-38",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-39",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-40",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-41",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-42",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-43",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-44",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-45",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-c01",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-f-c02",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-f-c03",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-f-c04",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-f-c05",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-f-c06",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-f-o01",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o02",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o03",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o04",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o05",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o06",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o07",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o08",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o09",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o10",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o11",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-f-o12",
+      "people": "beastfolk",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-01",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-02",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-03",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-04",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-05",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-06",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-07",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-08",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-09",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-10",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "beastfolk-m-11",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-12",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-13",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-14",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-15",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-16",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-17",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-18",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-19",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-20",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-21",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-22",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-23",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-24",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-25",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-26",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-27",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-28",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-29",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-30",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-31",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-32",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-33",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-34",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-35",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-36",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-37",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-38",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-39",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-40",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-41",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-42",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-43",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-44",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-45",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-c01",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-m-c02",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-m-c03",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-m-c04",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-m-c05",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-m-c06",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "beastfolk-m-o01",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o02",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o03",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o04",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o05",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o06",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o07",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o08",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o09",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o10",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o11",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "beastfolk-m-o12",
+      "people": "beastfolk",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-01",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-02",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-03",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-04",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-05",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-06",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-07",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-08",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-09",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-10",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-11",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-12",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "demon-f-13",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-14",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-15",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-16",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-17",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-18",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-19",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-20",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-21",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-22",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-23",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-24",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-25",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-26",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-27",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-28",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-29",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-30",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-31",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-32",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-33",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-34",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-35",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-36",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-37",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-38",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-39",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-40",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-41",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-42",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-43",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-44",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-45",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-c01",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-f-c02",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-f-c03",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-f-c04",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-f-c05",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-f-c06",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-f-o01",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-o02",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-o03",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-o04",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-o05",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-o06",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-f-o07",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-o08",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-f-o09",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-o10",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-f-o11",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-f-o12",
+      "people": "demon",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-01",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-02",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-03",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-04",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-05",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-06",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-07",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-08",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-09",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-10",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "demon-m-11",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-12",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-13",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-14",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-15",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-16",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-17",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-18",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-19",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-20",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-21",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-22",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-23",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-24",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-25",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-26",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-27",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-28",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-29",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-30",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-31",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-32",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-33",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-34",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-35",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-36",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-37",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-38",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-39",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-40",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-41",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-42",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-43",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-44",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-45",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-c01",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-m-c02",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-m-c03",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-m-c04",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-m-c05",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-m-c06",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "demon-m-o01",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-o02",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-o03",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-o04",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-o05",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-o06",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "demon-m-o07",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-o08",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "demon-m-o09",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-o10",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "demon-m-o11",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "demon-m-o12",
+      "people": "demon",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-01",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-f-02",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-03",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-04",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-05",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-06",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-07",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-08",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-09",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-10",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-11",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-12",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "dwarf-f-13",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-f-14",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-f-15",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-f-16",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-17",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-18",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-19",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-20",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-21",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-22",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-f-23",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-24",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-25",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-26",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-27",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-28",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-29",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-30",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-31",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-32",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-33",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-34",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-35",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-36",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-37",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-38",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-39",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-40",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-41",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-42",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-43",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-44",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-f-45",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-f-c01",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-f-c02",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-f-c03",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-f-c04",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-f-c05",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-f-c06",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-f-o01",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-o02",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-o03",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-o04",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-f-o05",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-o06",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-f-o07",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-o08",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-o09",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-o10",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-f-o11",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-f-o12",
+      "people": "dwarf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-01",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-02",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-03",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-04",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-05",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-06",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-07",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-08",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-09",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-10",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "dwarf-m-11",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-12",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-13",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-14",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-15",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-16",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-17",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-18",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-19",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-20",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-21",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-22",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-23",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-24",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-25",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-26",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-27",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-28",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-29",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-30",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-31",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-32",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-33",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-34",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-35",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-36",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-37",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-38",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-39",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-40",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-41",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-42",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-43",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-44",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-45",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-c01",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-m-c02",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-m-c03",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-m-c04",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-m-c05",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-m-c06",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "dwarf-m-o01",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-o02",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-o03",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-o04",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "dwarf-m-o05",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-o06",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "dwarf-m-o07",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-o08",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-o09",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-o10",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "dwarf-m-o11",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "dwarf-m-o12",
+      "people": "dwarf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-01",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-02",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-03",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-priest",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-04",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-05",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-06",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-07",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-08",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-09",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-10",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-11",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-12",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "elf-f-13",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-14",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-15",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-16",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-17",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-18",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-19",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-20",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-21",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-22",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-23",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-24",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-25",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-26",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-27",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-28",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-29",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-30",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-31",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-32",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-33",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-34",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-35",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-36",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-37",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-38",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-39",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-40",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-41",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-42",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-43",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-44",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-45",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-c01",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-f-c02",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-f-c03",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-f-c04",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-f-c05",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-f-c06",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-f-o01",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-o02",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-o03",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-o04",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-f-o05",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-o06",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-f-o07",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-o08",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-o09",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-o10",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-f-o11",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-f-o12",
+      "people": "elf",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-01",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-02",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-03",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-04",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-05",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-06",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-07",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-08",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-09",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-10",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "elf-m-11",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-12",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-13",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-14",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-15",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-16",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-17",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-18",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-19",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-20",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-21",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-22",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-23",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-24",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-25",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-26",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-27",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-28",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-29",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-30",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-31",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-32",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-33",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-34",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-35",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-36",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-37",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-38",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-39",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-40",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-41",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-42",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-43",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-44",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-45",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-c01",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-m-c02",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-m-c03",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-m-c04",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-m-c05",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-m-c06",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "elf-m-o01",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-o02",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-o03",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-o04",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "elf-m-o05",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-o06",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "elf-m-o07",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-o08",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-o09",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-o10",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "elf-m-o11",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "elf-m-o12",
+      "people": "elf",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-01",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-02",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-03",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-04",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-05",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-06",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-07",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-08",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-09",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-10",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-11",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-12",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "human-f-13",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-14",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-15",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-16",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-17",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-18",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-19",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-20",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-21",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-22",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-23",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-24",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-25",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-26",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-27",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-28",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-29",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-30",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-31",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-32",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-33",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-34",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-35",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-36",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-37",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-38",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-39",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-40",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-41",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-42",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-43",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-44",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-45",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-c01",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-f-c02",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-f-c03",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-f-c04",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-f-c05",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-f-c06",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-f-o01",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-o02",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-o03",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-o04",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-f-o05",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-o06",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-f-o07",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-o08",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-o09",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-o10",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-f-o11",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-f-o12",
+      "people": "human",
+      "sex": "f",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-01",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-02",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-03",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-04",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-05",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-06",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-07",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-08",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-09",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-merchant",
+        "folk-priest",
+        "guildmaster",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-10",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard"
+      ]
+    },
+    {
+      "id": "human-m-11",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-12",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-13",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-14",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-15",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-16",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-17",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-18",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-19",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-20",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-21",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-22",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-23",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-24",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-25",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-26",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-27",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-28",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-29",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-30",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-31",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-32",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-bard",
+        "folk-farmer",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-33",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-34",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-35",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-36",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-bard",
+        "folk-beggar",
+        "folk-man",
+        "folk-merchant",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-37",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-38",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-39",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-farmer",
+        "folk-guard",
+        "folk-man",
+        "folk-soldier",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-40",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-41",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-42",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-43",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-44",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-guard",
+        "folk-noble",
+        "folk-soldier",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-45",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 18,
+      "ageTo": 50,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-c01",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-m-c02",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-m-c03",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-m-c04",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-m-c05",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-m-c06",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 0,
+      "ageTo": 17
+    },
+    {
+      "id": "human-m-o01",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-o02",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-o03",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-o04",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-noble",
+        "guildmaster",
+        "lord"
+      ]
+    },
+    {
+      "id": "human-m-o05",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-o06",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-woman",
+        "head"
+      ]
+    },
+    {
+      "id": "human-m-o07",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-o08",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-o09",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "folk-beggar",
+        "folk-elder",
+        "folk-farmer",
+        "folk-man",
+        "folk-porter",
+        "folk-smith",
+        "folk-traveller",
+        "folk-woman",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-o10",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    },
+    {
+      "id": "human-m-o11",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "fighter",
+        "folk-bard",
+        "folk-elder",
+        "folk-innkeeper",
+        "folk-man",
+        "folk-merchant",
+        "folk-priest",
+        "folk-traveller",
+        "folk-woman",
+        "guildmaster",
+        "head",
+        "traveller"
+      ]
+    },
+    {
+      "id": "human-m-o12",
+      "people": "human",
+      "sex": "m",
+      "ageFrom": 51,
+      "ageTo": 120,
+      "kinds": [
+        "bandit",
+        "fighter",
+        "folk-guard",
+        "folk-soldier"
+      ]
+    }
+  ]
+}
