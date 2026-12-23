@@ -10,6 +10,7 @@ import miniF from "@/ui/art/doll-mini-f.webp";
 import miniM from "@/ui/art/doll-mini-m.webp";
 import silF from "@/ui/art/doll-silhouette-f.webp";
 import silM from "@/ui/art/doll-silhouette-m.webp";
+import { spellImage } from "@/ui/spell-art";
 
 export const DOLL_ART = { sil: { f: silF, m: silM }, mini: { f: miniF, m: miniM } };
 
@@ -17,9 +18,11 @@ export const DOLL_ART = { sil: { f: silF, m: silM }, mini: { f: miniF, m: miniM 
 // their own to take one from); a drawn picture of their own replaces the borrowed one when it is added to the atlas.
 const BORROWED: Record<string, string> = { tactics: "orders", hunting: "hunter", bestiary: "beast_lore" };
 
-/** One painted icon by id; an id with no picture shows the wrapped parcel. */
+/** One icon by id: the painted one, else a spell's or a school's drawn one; an id with no picture shows the wrapped parcel. */
 export function SheetIcon({ id, size }: { id: string; size?: number }) {
   const at = icons.icons as Record<string, number>;
+  const drawn = at[id] === undefined ? spellImage(id) : null;
+  if (drawn) return <span className="hs-pi" aria-hidden="true" style={{ ...(size ? { width: size, height: size } : {}), backgroundImage: drawn, backgroundSize: "contain" }} />;
   const i = at[id] ?? at[BORROWED[id]] ?? at.unknown;
   const col = i % icons.cols, row = Math.floor(i / icons.cols);
   return (

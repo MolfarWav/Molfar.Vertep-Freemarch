@@ -1,0 +1,179 @@
+{
+  "id": "the-stream-that-went-away",
+  "size": "adventure",
+  "doors": ["board", "road"],
+  "title": { "en": "The stream that walked off", "uk": "Струмок, що пішов геть" },
+  "asker": { "en": "A fisherman with a dry net", "uk": "Рибалка із сухим саком" },
+  "trouble": {
+    "en": "My stream has gone. Yesterday I stood in it up to my knees. Today there is mud, a smell and a few crayfish looking as surprised as I am. Water doesn't just get up and leave. Go and see who took it.",
+    "uk": "Мій струмок пропав. Учора я стояв у ньому по коліна. А сьогодні саме багно, сморід і кілька раків, здивованих не менше за мене. Вода сама не встає й не йде. Підіть гляньте, хто її забрав."
+  },
+  "truth": {
+    "en": "The hamlet upstream turned the water aside because it was washing away their graveyard, and they were too ashamed to ask anyone for help.",
+    "uk": "Хутір вище за течією відвів воду, бо вона розмивала їхній цвинтар, а просити когось про допомогу їм було соромно."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The fisherman stands in the bed of his stream holding a perfectly dry net. Crayfish stalk about in the mud, waving their claws at him as if he had done it. Higher up, the bed winds off between willows.",
+        "uk": "Рибалка стоїть посеред русла з геть сухим саком. Раки никають по багні й сварливо вимахують на нього клешнями, наче то його робота. Далі вгору русло петляє поміж вербами."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the mud on the way up the bed", "uk": "Піти руслом угору й читати мул" },
+          "approach": "survival", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The mud is still soft underneath: the water left in one night, all at once. Drought is never so punctual.", "uk": "Під кіркою мул іще м'який: вода зникла за одну ніч і відразу вся. Посуха такою пунктуальною не буває." },
+          "bad": { "en": "You follow a side gully for a long stretch and end up in somebody's nettles, which were never a stream.", "uk": "Ви довго прошкуєте боковим рівчаком і виходите в чиюсь кропиву, яка струмком ніколи не була." }
+        },
+        {
+          "label": { "en": "Carry the crayfish to the last puddle", "uk": "Перенести раків в останню калюжу" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "The fisherman watches you rescue his supper and is moved. “Decent folk,” he says, and lends you his best stick.", "uk": "Рибалка дивиться, як ви рятуєте його вечерю, і розчулюється. «Порядні люди», каже й позичає вам найкращу палицю." }
+        },
+        { "label": { "en": "Tell him that rain will mend it", "uk": "Порадити йому дочекатися дощу" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A bend further up, the banks tell tales. Willow stakes have been cut with a sharp axe, a barrow has left a deep rut, and in the reeds stands a mule still harnessed to an empty cart, chewing and unclaimed.",
+        "uk": "За поворотом береги вже дещо розказують. Вербові кілки стесані гострою сокирою, тачка проорала глибоку колію, а в очереті стоїть запряжений у порожній віз мул, жує й нікого не чекає."
+      },
+      "options": [
+        {
+          "label": { "en": "Coax the mule into walking home", "uk": "Умовити мула вертатися додому" },
+          "approach": "taming", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "Scratched behind the ear, he sighs and sets off up a path that no stranger would have noticed.", "uk": "Почуханий за вухом, він зітхає й рушає стежкою, якої чужинець нізащо б не помітив." },
+          "bad": { "en": "He kicks the cart, then your shin, and settles down among the reeds for the foreseeable future.", "uk": "Він хвицає воза, тоді вашу гомілку й усім виглядом показує, що з очерету вийде нескоро." }
+        },
+        {
+          "label": { "en": "Study the axe cuts on the stakes", "uk": "Роздивитися зарубки на кілках" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Each stake carries a little notched cross, as people mark wood meant for a fence round sacred ground.", "uk": "На кожному кілку вирізано хрестик: так мітять дерево, призначене на огорожу для освяченої землі." },
+          "bad": { "en": "They are notches. You can say with confidence that somebody cut them, and there your learning ends.", "uk": "Це зарубки. Можна впевнено сказати, що їх хтось зробив, і на цьому ваша вченість закінчується." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The mule halts behind a barn and brays for supper. Spades stand along the wall, still wet. Inside, somebody is soaking sore feet in a tub and complaining in a low voice about backs, stones and the elder.",
+        "uk": "Мул стає за чиєюсь клунею й реве, вимагаючи вечері. Під стіною рядком стоять іще мокрі лопати. Усередині хтось парить у цебрі натруджені ноги й півголосом нарікає на спину, каміння та старосту."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen at a gap in the boards", "uk": "Приникнути вухом до щілини в стіні" },
+          "approach": "stealth", "stake": "time", "gives": "heard", "risks": "noticed",
+          "good": { "en": "“If the fellow below finds out,” says the voice, “I'll die of shame, and there's no dry place to bury me.”", "uk": "«Як той знизу дізнається», каже голос, «я згорю від сорому, а поховати мене тут нема де сухо»." },
+          "bad": { "en": "The mule finds you at the gap and announces it. The tub tips over and a door is barred.", "uk": "Мул знаходить вас біля щілини й радісно про це сповіщає. Цебро перекидається, двері беруть на засув." }
+        },
+        {
+          "label": { "en": "Return the mule and ask for a drink", "uk": "Повернути мула й попросити напитися" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "They pour from a jug, and the housewife says quickly that they have water to spare just now, then bites her lip.", "uk": "Вам наливають із глека, і господиня бовкає, що води в них тепер аж забагато, а тоді прикушує губу." },
+          "bad": { "en": "You praise the taste of their well a little too warmly. They take the mule and shut the gate.", "uk": "Ви хвалите їхню криницю аж надто гаряче. Мула забирають, хвіртку зачиняють." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Without a guide you follow the bed until dusk, losing it twice in the burdocks. Then comes the sound of iron on stone and a weary voice counting heaves. A lantern bobs beyond the willows.",
+        "uk": "Без провідника ви бредете руслом до сутінків і двічі губите його в лопухах. Аж ось чути, як залізо скрегоче об камінь і втомлений голос рахує: раз, два, взяли. За вербами гойдається ліхтар."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl up close among the willows", "uk": "Підповзти ближче під вербами" },
+          "approach": "stealth", "stake": "wound", "gives": "heard", "risks": "noticed",
+          "good": { "en": "A man lowers a stone and mutters that nobody below need ever learn what drove them to it.", "uk": "Чоловік опускає брилу й бурмоче, що внизу ніхто не мусить знати, що їх до цього довело." },
+          "bad": { "en": "A shovel load of clay lands on your heads. They did not see you, which makes it no softer.", "uk": "Вам на голови летить повна лопата глини. Вас не бачили, але від того не м'якше." }
+        },
+        {
+          "label": { "en": "Walk up openly and wish them well", "uk": "Підійти відкрито й побажати помочі" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "They freeze like boys in an orchard. An old man begins to say it is a drain for frogs and cannot finish.", "uk": "Вони завмирають, як хлопчаки в чужому саду. Дід заводить, що це канава для жаб, і не годен доказати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The new ditch leads the stream off sideways into a meadow, and people are still at work in it with spades. Beside the old course, where the bank has slumped, wooden grave markers lie in a careful row on sacking. A small old woman sits with them, holding one in her lap.",
+        "uk": "Свіжий рів відводить струмок убік, на луг, і в ньому ще хтось орудує лопатами. А біля старого русла, де обвалився берег, на ряднині акуратно викладені дерев'яні намогильні хрести. Коло них сидить маленька бабуся й тримає один на колінах."
+      },
+      "options": [
+        {
+          "label": { "en": "Take a spade beside them and dig", "uk": "Узяти лопату й копати разом із ними" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "Nobody asks who you are. By the second spell someone shares bread and calls you by the name of the job: the wheelers.", "uk": "Ніхто не питає, хто ви. На другому перепочинку з вами ділять хліб і звуть по роботі: тачечники." }
+        },
+        {
+          "label": { "en": "Say the words for the dead with her", "uk": "Пом'янути покійних разом із бабусею" },
+          "approach": "rites", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "She follows your words and names each marker. “The water took my man's feet first,” she says. “He always complained of cold feet.”", "uk": "Услід за вами вона називає кожен хрест. «Моєму старому вода спершу підмила ноги», каже. «А вони в нього й так мерзли»." },
+          "bad": { "en": "You muddle the order of the words. She takes the marker inside her shawl and says strangers may stand further off.", "uk": "Ви плутаєте порядок слів. Вона ховає хрест під хустку й просить чужих стати подалі." }
+        },
+        {
+          "label": { "en": "Lay before them what you have found out", "uk": "Викласти їм усе, що ви довідалися" },
+          "needs": "clue", "stake": "time", "gives": "won",
+          "good": { "en": "The carpenter listens, looks at his blisters and gives up pretending. Yes, the ditch is theirs, and the stakes were to fence the new plots.", "uk": "Тесля слухає, дивиться на свої мозолі й кидає прикидатися. Так, рів їхній, а кілки мали обгородити нові могили." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder of the hamlet comes out with a lantern, in his nightshirt and boots. The bank could be faced with stone, he admits, and the stream sent back. That takes more hands than he has. Ask downhill? He would sooner eat the lantern.",
+        "uk": "Виходить староста з ліхтарем, у нічній сорочці та чоботах. Берег, визнає він, можна вимостити камінням і пустити струмок назад. Та рук на це в нього бракує. Просити тих, що внизу? Та він радше ліхтар з'їсть."
+      },
+      "options": [
+        {
+          "label": { "en": "Fetch the fisherman to see the crosses", "uk": "Привести рибалку, хай побачить хрести" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "The fisherman arrives ready to roar, sees the old woman, takes off his hat and stands holding it for a long while.", "uk": "Рибалка прибігає з наміром горлати, бачить бабусю, знімає шапку й довго стоїть, мнучи її в руках." }
+        },
+        {
+          "label": { "en": "Find a rite for moving the graves higher", "uk": "Пригадати обряд перенесення могил" },
+          "approach": "rites", "stake": "time", "gives": "opened", "risks": "sour",
+          "good": { "en": "Bread, salt and telling the dead where they are going. The old woman allows that her man might move, if told.", "uk": "Хліб, сіль і чемно сказати покійному, куди його несуть. Бабуся згодна: якщо попередити, чоловік переїде." },
+          "bad": { "en": "The rite you recall turns out to be for moving hens to a new coop. The elder goes back to fetch his trousers, offended.", "uk": "Обряд, який ви пригадали, виявляється для переселення курей у новий курник. Ображений староста йде по штани." }
+        },
+        {
+          "label": { "en": "Promise that their dead will stay dry", "uk": "Пообіцяти, що покійні лежатимуть сухо" },
+          "needs": "truth", "stake": "standing", "gives": "won",
+          "good": { "en": "The old woman sets the cross down at last and tells the elder to stop being a turkey and accept.", "uk": "Бабуся нарешті відкладає хрест і велить старості не надиматися, як індик, а погоджуватися." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Morning finds both hamlets glaring across the ditch. Below, the nets are dry and the cows are thirsty. Above, the bank still crumbles. The stream runs sideways into the meadow and waits for no one's pride.",
+      "uk": "Ранок застає обидва кутки по різні боки рову, і дивляться вони вовком. Унизу сухі саки й спраглі корови. Угорі далі сиплеться берег. Струмок тече собі на луг і не чекатиме, доки хтось поступиться пихою."
+    },
+    "options": [
+      { "label": { "en": "Get both hamlets hauling stone together", "uk": "Підняти обидва кутки разом возити камінь" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Share the water, days below and nights above", "uk": "Поділити воду: день униз, ніч на луг" }, "kind": "safe" },
+      { "label": { "en": "Breach the dam at night and claim the fee", "uk": "Прорвати гатку вночі й узяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Stone goes down the slope hand to hand, and the elder and the fisherman argue about who is carrying less. When the ditch is closed the stream comes home behind a sound bank. Both ends of it pay you, mostly in coin.",
+      "uk": "Каміння йде з рук у руки, а староста з рибалкою сперечаються, хто несе менше. Коли рів засипають, струмок вертається додому вздовж міцного берега. Платять вам з обох його кінців, здебільшого монетою."
+    },
+    "part": {
+      "en": "The water takes turns, which confuses the crayfish. The bank holds for now, the old woman keeps watch, and the fisherman learns to fish by the clock. A modest purse is made up between the two of them.",
+      "uk": "Вода тепер ходить по черзі, і раки нічого не розуміють. Берег поки тримається, бабуся пильнує, а рибалка вчиться ловити за годинником. На скромний капшук вам скидаються обидві сторони."
+    },
+    "fail": {
+      "en": "The talk turns to who insulted whose grandfather. Spades are raised and lowered again, and everyone goes home. The stream stays in the meadow, the net stays dry, and nobody thinks your walk was worth anything.",
+      "uk": "Розмова перескакує на те, чий дід кого образив. Лопатами помахали й розійшлися. Струмок лишився на лузі, сак сухий, і ніхто не вважає, що за вашу прогулянку щось належить."
+    },
+    "dark": {
+      "en": "The dam goes with a sigh and the fisherman counts out your coins, delighted. Upstream, markers float among the willows. The old woman wades after them, and she will know your faces next time.",
+      "uk": "Гатка осідає, і щасливий рибалка відлічує вам монети. А вгорі між вербами пливуть хрести. Бабуся бреде за ними по пояс у воді, і ваші обличчя вона тепер не забуде."
+    },
+    "refused": {
+      "en": "You leave him squinting at a cloudless sky. A crayfish follows you a little way down the road, then thinks better of it.",
+      "uk": "Ви лишаєте його мружитися на безхмарне небо. Один рак трохи проводжає вас дорогою, а тоді передумує."
+    }
+  }
+}

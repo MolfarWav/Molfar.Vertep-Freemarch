@@ -1,0 +1,80 @@
+{
+  "id": "the-kissing-toll",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The ribbon toll", "uk": "Мито за стрічкою" },
+  "asker": { "en": "A girl holding a ribbon", "uk": "Дівчина зі стрічкою" },
+  "trouble": {
+    "en": "Stop! The road is ours today. Over the ribbon you pay with a kiss, a song or a coin, then pass. No? Then stand and wait. We have all day, and our pot is still hungry.",
+    "uk": "Стійте! Сьогодні дорога наша. За стрічку платять поцілунком, піснею або монетою, тоді й проходять. Ні? То стійте й чекайте. Ми маємо цілий день, а наш горщик ще голодний."
+  },
+  "truth": {
+    "en": "The girls are collecting a dowry for a poor friend. Her shy sweetheart drives this road and has no idea who the toll is for; he thinks himself too poor to ask for her.",
+    "uk": "Дівчата збирають посаг для бідної подруги. Її сором'язливий милий їздить цією дорогою й гадки не має, для кого мито: він вважає себе надто бідним, щоб сватати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A red ribbon hangs across the road between two willows, held by giggling girls. On the verge stands a clay pot with a few coins in the bottom. Behind you a cart has stopped, and a young carter, red to the ears, studies his horse's hoof with great attention. One girl, the plainest dressed, stands apart and does not laugh.",
+        "uk": "Поперек дороги між двома вербами натягнуто червону стрічку, тримають її дівчата й хихочуть. На узбіччі глиняний горщик, на дні кілька монет. Позаду вас спинився віз, і молодий візник, червоний аж до вух, дуже уважно розглядає копито свого коня. Одна дівчина, вбрана найпростіше, стоїть осторонь і не сміється."
+      },
+      "options": [
+        {
+          "label": { "en": "Sing for your passage", "uk": "Заспівати за прохід" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "The girls take up the chorus, and from the cart behind comes a low voice that knows every word. It stops dead the moment you turn round.", "uk": "Дівчата підхоплюють приспів, а з воза позаду озивається низький голос, що знає кожне слово. Щойно ви обертаєтеся, він замовкає." },
+          "bad": { "en": "You start too high and cannot get down. The girls laugh so hard the ribbon drops to the ground, and still it does not count as paid.", "uk": "Ви берете зависоко й уже не можете злізти. Дівчата так регочуть, що стрічка падає на землю, а платою це однаково не вважається." }
+        },
+        {
+          "label": { "en": "Drop a coin in the pot", "uk": "Кинути монету в горщик" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "The girl with the pot leans close: it is all for her, the quiet one. She is to be married, if the lad on that cart ever opens his mouth.", "uk": "Дівчина з горщиком нахиляється до вас: це все для неї, для тихої. Її віддаватимуть, якщо той хлопець на возі колись таки розтулить рота." }
+        },
+        { "label": { "en": "Walk round the willows and go on", "uk": "Обійти верби й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The girls are in no hurry to let you go: you are the best toll of the day. They whisper over your heads, and you catch the gist. The pot is a dowry for the quiet one. The carter is the one she waits for. Nobody has told him, because he would die of shame, and she would die of it right after him.",
+        "uk": "Дівчата не поспішають вас відпускати: ви найкраще мито за день. Вони шепочуться у вас над головами, і ви вловлюєте головне. Горщик це посаг для тихої. Візник той, на кого вона чекає. Йому ніхто не сказав, бо він згорить від сорому, а вона слідом за ним."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the carter talking on some pretext", "uk": "Під якимось приводом розговорити візника" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Over a loose linchpin he admits he has saved for a ring for ages. But a ring is cheap and a dowry is not, and she would only laugh at a carter.", "uk": "Над розхитаною чекою він зізнається, що давно відкладає на перстеник. Та перстеник дешевий, а посаг ні, і вона ж тільки засміє візника." },
+          "bad": { "en": "He sees through you before you finish, goes redder still and starts on his horse's other hoof.", "uk": "Він розкушує вас іще до кінця речення, червоніє дужче й береться за друге копито." }
+        },
+        {
+          "label": { "en": "Strike a bargain with the girls", "uk": "Домовитися з дівчатами" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "The girls agree: for the carter alone the ribbon will go up as high as a horse, and his toll will not be a coin.", "uk": "Дівчата згоджуються: для одного тільки візника стрічку піднімуть на висоту коня, і мито з нього буде не монетою." },
+          "bad": { "en": "The girls fall to quarrelling over whether strangers should meddle at all, and the ribbon sags while they do.", "uk": "Дівчата сваряться, чи годиться чужим устрявати, і поки сваряться, стрічка провисає." }
+        },
+        {
+          "label": { "en": "Ask the quiet girl what she wants", "uk": "Спитати тиху дівчину, чого вона хоче" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "“For him to stop looking at hooves,” she says, and goes as red as he is.", "uk": "«Щоб він перестав дивитися на копита», каже вона й червоніє не гірше за нього." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The carter clicks to his horse at last and drives up to the ribbon. The girls hold it tight. “A kiss, a song or a coin.” He goes through his pockets and finds only a small ring wrapped in a rag. The quiet girl stares at the dust. Everybody looks at you, because somebody has to say something.",
+      "uk": "Візник нарешті цмокає до коня й під'їздить до стрічки. Дівчата тримають її міцно. «Поцілунок, пісня або монета». Він мацає по кишенях і знаходить тільки перстеник, загорнутий у ганчірку. Тиха дівчина дивиться в порох. Усі дивляться на вас, бо хтось же мусить щось сказати."
+    },
+    "options": [
+      { "label": { "en": "Call it a betrothal, as old custom allows", "uk": "Оголосити це заручинами, як велить давній звичай" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Pay his toll and wave him through", "uk": "Заплатити за нього мито й пропустити" }, "kind": "safe" },
+      { "label": { "en": "Slip off with the pot in the fuss", "uk": "Під шумок забрати горщик" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The ring goes onto the quiet girl's finger right over the ribbon, and the girls tie the ribbon round both their wrists to make sure. The carter says not a word and grins like a fool. The pot is pushed into the bride's hands, and the girls pay you out of it whether you like it or not.", "uk": "Перстеник опиняється на пальці тихої просто над стрічкою, а дівчата для певності зав'язують стрічку на обох зап'ястках. Візник не каже ні слова й усміхається, як дурний. Горщик тицяють нареченій у руки, а вам дівчата платять із нього, хоч-не-хоч." },
+    "part": { "en": "The carter drives through with a burning face and the ring still in his pocket. But beyond the willows he stops and goes no further. The girls give you a little for the trouble and send the quiet one after him with a jug of water.", "uk": "Візник проїздить, палаючи лицем, а перстеник так і лишається в кишені. Та за вербами він спиняється й далі не їде. Дівчата дають вам трохи за клопіт і посилають тиху за ним із глечиком води." },
+    "fail": { "en": "Something you say makes the carter whip up his horse. He is under the ribbon and round the bend before anyone can stop him. The quiet girl walks off into the field, and from you the toll is now a kiss, a song and a coin.", "uk": "Від якогось вашого слова візник шмагає коня. Він пролітає попід стрічкою й зникає за поворотом, поки ніхто не встиг його спинити. Тиха дівчина йде в поле, а мито з вас тепер і поцілунок, і пісня, і монета." },
+    "dark": { "en": "In all the fuss nobody watches the pot, and then it is gone, and so are you. Behind the willows somebody is crying, and it is not the carter.", "uk": "У тій метушні ніхто не стежить за горщиком, а потім його вже нема, як і вас. За вербами хтось плаче, і це не візник." },
+    "refused": { "en": "Behind you the girls strike up a song about stingy travellers. It has a great many verses.", "uk": "Позаду дівчата заводять пісню про скупих подорожніх. Куплетів у ній страх як багато." }
+  }
+}

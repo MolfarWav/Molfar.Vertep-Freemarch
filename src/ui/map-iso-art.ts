@@ -2,52 +2,38 @@
 // made of the sheets I1 to I7 (scripts/iso-atlas.py, the art notes), four runs of each, so the same kind of
 // ground looks different from cell to cell. Everything follows a hash of the cell and the world's seed, so a world always
 // looks the same; a picture is only ever picked by what the grid says is under it. The older flat sprites stay for the flat view.
-import atlasJson from "@/ui/art/map-iso.json";
-import pageUrl from "@/ui/art/map-iso-0.webp";
 import { hashId } from "@/lib/icons";
 import { hasherOf, type Extra, type TilePlace } from "@/ui/map-tiles";
 import { HH, HW } from "@/ui/map-iso";
+import type { Front } from "@/ui/map-depth";
+import { TEMPERATE, loadPage, type Country, type Pic, type Wood } from "@/ui/map-country";
 
-/** One picture of the atlas: its place on the page, and where the ground under it is (fractions of its size). */
-export interface Pic { tag: string; run: number; page: number; x: number; y: number; w: number; h: number; fx: number; fy: number }
-export const POOLS = atlasJson.sprites as unknown as Record<string, Pic[]>;
-export const PAGE_COUNT = atlasJson.pages.length;
 const CELL = HW * 2; // world pixels across one cell
 
 /** What is drawn: a picture, the grid point its ground is at, how wide it is on the board (world pixels), and its depth. */
 export interface IsoThing { pic: Pic; cx: number; cy: number; width: number; depth: number }
 
-let page: Promise<HTMLImageElement | null> | null = null;
-/** The atlas page; resolves to null when it cannot be loaded (the map then keeps the flat pictures). */
-export function loadIsoPage(): Promise<HTMLImageElement | null> {
-  page ??= new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = pageUrl; });
-  return page;
-}
-
 const listed = new Map<string, Pic[]>();
-/** The pictures of a pool, optionally only some tags. */
-export function pics(pool: string, tags?: string[]): Pic[] {
-  const key = `${pool}:${tags ? tags.join() : ""}`;
+/** The pictures of a country's pool, optionally only some tags. */
+export function pics(country: Country, pool: string, tags?: string[]): Pic[] {
+  const key = `${country.id}:${pool}:${tags ? tags.join() : ""}`;
   let found = listed.get(key);
-  if (!found) listed.set(key, (found = (POOLS[pool] || []).filter((p) => !tags || tags.includes(p.tag))));
+  if (!found) listed.set(key, (found = (country.pools[pool] || []).filter((p) => !tags || tags.includes(p.tag))));
   return found;
 }
 const choose = (list: Pic[], k: number): Pic | undefined => list[Math.min(list.length - 1, Math.floor(k * list.length))];
 
-// Woods come in patches of one kind (broadleaf, pine, birch, autumn), the way they grow.
-const WOODS = [
-  { trees: ["oak", "linden", "birch", "oak", "linden"], groves: ["broadleaf", "oak", "mossy", "mixed"] },
-  { trees: ["pine", "pine2", "spruce", "fir", "spruce"], groves: ["pine", "spruce", "darkspruce"] },
-  { trees: ["birch", "birch", "linden", "sapling"], groves: ["birch", "young"] },
-  { trees: ["autumn", "birch", "oak"], groves: ["autumn", "mixed"] },
-];
-const woodOf = (k: number) => (k < 0.4 ? 0 : k < 0.75 ? 1 : k < 0.9 ? 2 : 3);
+/** The kind of wood at a share `k` (0 to 1) of the country's woods. */
+export function woodOf(country: Country, k: number): Wood {
+  let sum = 0;
+  return country.woods.find((w) => k < (sum += w.share)) || country.woods[country.woods.length - 1];
+}
 const FIELDS = ["wheat", "wheat", "wheat", "plough", "plough", "crop", "crop", "hay", "orchard", "garden", "sheep", "cows", "paddock", "hops", "bees"];
 const YARDS = ["cart", "wood", "graves", "market"];
 
 /** Everything that stands, lies or floats on the board, farthest first. `clear` cells round a settlement are left bare, for its
  *  buildings. `size` is the longest side of a picture in cells (a field's is its diamond: one cell). */
-export function isoThings(grid: any, places: TilePlace[], clear = 1): IsoThing[] {
+export function isoThings(grid: any, places: TilePlace[], clear = 1, country: Country = TEMPERATE): IsoThing[] {
   const w: number = grid.w, h: number = grid.h;
   const hash = hasherOf(grid);
   const at = (x: number, y: number): string => grid.rows[Math.max(0, Math.min(h - 1, y))][Math.max(0, Math.min(w - 1, x))];
@@ -75,7 +61,7 @@ export function isoThings(grid: any, places: TilePlace[], clear = 1): IsoThing[]
 
   const list: IsoThing[] = [];
   const put = (pool: string, tags: string[] | undefined, k: number, cx: number, cy: number, size: number, depthShift = 0, flat = false) => {
-    const pic = choose(pics(pool, tags), k);
+    const pic = choose(pics(country, pool, tags), k);
     if (!pic) return;
     const width = flat ? CELL * 1.04 : size * CELL * (pic.w >= pic.h ? 1 : pic.w / pic.h);
     list.push({ pic, cx, cy, width, depth: cx + cy + depthShift });
@@ -92,7 +78,7 @@ export function isoThings(grid: any, places: TilePlace[], clear = 1): IsoThing[]
     const side = Math.abs(sx) < 1e-6 ? (hash(c.x, c.y, 90) < 0.5 ? "A" : "B") : sx * sy < 0 ? "A" : "B";
     const ofKind = c.kind === "bridge" ? ["stone", "wood", "wood", "foot"].map((t) => `${t}-${side}`) : [side];
     const pool = c.kind === "bridge" ? "bridge" : "ford";
-    const pic = choose(pics(pool, ofKind), hash(c.x, c.y, 91));
+    const pic = choose(pics(country, pool, ofKind), hash(c.x, c.y, 91));
     if (pic) list.push({ pic, cx: c.x + 0.5, cy: c.y + 0.5, width: CELL * 1.25, depth: c.x + c.y + 1 - 0.4 });
     taken.add(c.y * w + c.x);
   }
@@ -118,7 +104,7 @@ export function isoThings(grid: any, places: TilePlace[], clear = 1): IsoThing[]
       continue;
     }
     if (t === "f") {
-      const fam = WOODS[woodOf(hash(x >> 2, y >> 2, 75))];
+      const fam = woodOf(country, hash(x >> 2, y >> 2, 75));
       const r = hash(x, y, 20);
       if (r < 0.03) put("groves", ["burned"], hash(x, y, 22), cx, cy, 1.55);
       else if (r < 0.4) put("groves", fam.groves, hash(x, y, 23), cx + j(24) * 0.3, cy + j(25) * 0.3, 1.65);
@@ -163,17 +149,27 @@ export function drawPic(ctx: CanvasRenderingContext2D, img: HTMLImageElement, pi
   ctx.drawImage(img, pic.x, pic.y, pic.w, pic.h, x * res - pic.fx * pic.w * k, y * res - pic.fy * pic.h * k, pic.w * k, pic.h * k);
 }
 
+/** The same picture as something a figure can stand behind. */
+const frontOf = (img: HTMLImageElement, pic: Pic, x: number, y: number, width: number, depth: number): Front => {
+  const h = pic.h * (width / pic.w), x0 = x - pic.fx * width, y0 = y - pic.fy * h;
+  return { depth, x0, y0, x1: x0 + width, y1: y0 + h, draw: (c) => drawPic(c, img, pic, x, y, width, 1) };
+};
+
 /** Paints the whole board's pictures on the canvas of what stands up. `at` maps a point of the grid to a board pixel.
  *  Resolves to false when the atlas page cannot be loaded. */
-export async function paintIso(cv: HTMLCanvasElement, grid: any, places: TilePlace[], at: (x: number, y: number) => number[], res: number, clear = 1): Promise<boolean> {
-  const img = await loadIsoPage();
+export async function paintIso(cv: HTMLCanvasElement, grid: any, places: TilePlace[], at: (x: number, y: number) => number[], res: number, clear = 1, country: Country = TEMPERATE, live: () => boolean = () => true, keep?: (list: Front[]) => void): Promise<boolean> {
+  const img = await loadPage(country.page.url);
+  if (!live()) return true; // another country is shown by now: its own call paints
   if (!img) return false;
   const ctx = cv.getContext("2d")!;
   ctx.clearRect(0, 0, cv.width, cv.height);
-  for (const t of isoThings(grid, places, clear)) {
+  const list: Front[] = [];
+  for (const t of isoThings(grid, places, clear, country)) {
     const [x, y] = at(t.cx, t.cy);
     drawPic(ctx, img, t.pic, x, y, t.width, res);
+    list.push(frontOf(img, t.pic, x, y, t.width, t.depth));
   }
+  keep?.(list);
   return true;
 }
 
@@ -182,17 +178,17 @@ export const PLACE_POOL: Record<string, string> = { ruins: "ruins", dungeon: "du
 
 /** The ruins, dungeon mouths and camps of the places given, as extras for the canvas over the fog (a place that was found shows
  *  through it), and the ids of the places they stand for. The picture is picked from the place's id. */
-export async function placeExtras(places: { id: string; x: number; y: number; kind: string }[], at: (x: number, y: number) => number[]): Promise<{ extras: Extra[]; drawn: Set<string> }> {
+export async function placeExtras(places: { id: string; x: number; y: number; kind: string }[], at: (x: number, y: number) => number[], country: Country = TEMPERATE): Promise<{ extras: Extra[]; drawn: Set<string> }> {
   const extras: Extra[] = [], drawn = new Set<string>();
-  const img = await loadIsoPage();
+  const img = await loadPage(country.page.url);
   if (!img) return { extras, drawn };
   for (const p of places) {
     const pool = PLACE_POOL[p.kind];
-    const pic = pool && choose(pics(pool), (hashId(p.id) % 1000) / 1000);
+    const pic = pool && choose(pics(country, pool), (hashId(p.id) % 1000) / 1000);
     if (!pic) continue;
     drawn.add(p.id);
     const cx = p.x + 0.5, cy = p.y + 0.5, width = CELL * 1.6;
-    extras.push({ depth: cx + cy, draw: (ctx, res) => { const [x, y] = at(cx, cy); drawPic(ctx, img, pic, x, y, width, res); } });
+    extras.push({ depth: cx + cy, box: [cx, cy, width], draw: (ctx, res) => { const [x, y] = at(cx, cy); drawPic(ctx, img, pic, x, y, width, res); } });
   }
   return { extras, drawn };
 }

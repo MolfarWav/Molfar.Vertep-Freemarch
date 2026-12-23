@@ -1,0 +1,108 @@
+{
+  "id": "somebody-opens-the-snares",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "Somebody opens the snares", "uk": "Хто розпускає сильця" },
+  "asker": { "en": "A furrier", "uk": "Кушнір" },
+  "trouble": {
+    "en": "Somebody goes round my snares. He does not break or steal them, he neatly undoes every loop, and the game is gone. I have not fur enough for a collar. Find me this thief and I'll pay. I should very much like to see him.",
+    "uk": "Хтось ходить по моїх сильцях. Не рве, не краде, а охайно розпускає петлі, і здобичі нема. Уже й на комір не назбираю. Знайдіть мені цього злодія, я заплачу. Дуже хочу на нього глянути."
+  },
+  "truth": {
+    "en": "It is his own small daughter. She lets the hares out of the snares, carries them under the barn and feeds them on his cabbage.",
+    "uk": "Це робить його менша донька: випускає зайців із петель, тягає їх під стодолу й годує батьковою капустою."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The furrier leads you from snare to snare: he wants to know who lets his catch go. No loop is torn. Each has been undone, smoothed out and tied in a bow. “He is mocking me,” says the furrier. In the grass by the last snare lies a carrot with a bite out of it.",
+        "uk": "Кушнір веде вас від сильця до сильця: він хоче знати, хто випускає його здобич. Петлі цілі, але кожна розпущена, розправлена й зав'язана бантиком. «Знущається», каже кушнір. У траві біля крайнього сильця лежить надгризена морквина."
+      },
+      "options": [
+        {
+          "label": { "en": "Look for tracks around the loops", "uk": "Пошукати коло петель слідів" },
+          "approach": "hunting", "stake": "time", "gives": "clue",
+          "good": { "en": "Among the hares' tracks there are others, very small. One foot is shod and the other bare: a shoe must have stuck somewhere.", "uk": "Поміж заячих слідів є ще одні, дрібненькі. Одна нога взута, друга боса: видно, черевик десь загруз." },
+          "bad": { "en": "The furrier has stamped about here so angrily that, by the tracks, the thief is the furrier.", "uk": "Кушнір тут так натупцяв зі злості, що за слідами виходить, ніби злодій він сам." }
+        },
+        {
+          "label": { "en": "Hide in the bushes near a fresh snare", "uk": "Засісти в кущах коло свіжого сильця" },
+          "approach": "stealth", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "The branches part at about the height of your belt. Somebody says “oh!” and runs. A little basket of cabbage leaves stays on the path.", "uk": "Гілки розсуваються десь на висоті вашого пояса. Хтось ойкає й тікає. На стежці лишається кошичок із капустяним листям." },
+          "bad": { "en": "You hide so well that your foot finds one more snare. No thief comes, and your ankle hurts.", "uk": "Ви ховаєтеся так старанно, що ногою знаходите ще одне сильце. Злодій не прийшов, а щиколотка болить." }
+        },
+        { "label": { "en": "Decline: ask the hares who the thief is here", "uk": "Відмовитися: зайцям видніше, хто тут злодій" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The furrier sits you down to eat. The younger daughter, her fingers scratched, is pushing bread up her sleeve and thinks nobody sees. “Cabbage goes from our cellar too,” he complains. “What will you do to the thief?” the child asks very politely. “Pull his arms off,” says her father cheerfully. She puts her hands under the table.",
+        "uk": "Кушнір садовить вас за стіл. Менша донька, з подряпаними пальцями, соває хліб у рукав і думає, що ніхто не бачить. «У нас і капуста з льоху зникає», скаржиться кушнір. «А що ви зробите злодієві?» дуже ввічливо питає мала. «Руки повідриваю», весело каже батько. Мала ховає руки під стіл."
+      },
+      "options": [
+        {
+          "label": { "en": "Bandage the child's scratched fingers", "uk": "Перев'язати малій подряпані пальці" },
+          "approach": "healing", "stake": "standing", "gives": "honest",
+          "good": { "en": "The scratches are thin, from snare line. She watches you wind the linen and asks whether it would go round a paw as well.", "uk": "Подряпини тонкі, від волосіні. Мала стежить, як ви мотаєте полотно, і питає, чи на лапу таке теж можна." },
+          "bad": { "en": "She pulls her hand away and cries that it was the cat. Her mother frowns: they never had a cat, and now here are strangers grabbing the child by the hand.", "uk": "Мала висмикує руку й кричить, що то кіт. Мати хмуриться: кота в них зроду не було, а тепер ще й чужі дитину за руки хапають." }
+        },
+        {
+          "label": { "en": "Step out and see where the cabbage leaves lead", "uk": "Вийти надвір і простежити, куди веде капустяне листя" },
+          "approach": "scouting", "stake": "wound", "gives": "inside",
+          "good": { "en": "A leaf, another leaf, and then a hole under the barn wall. It smells of hay in there, and somebody is crunching very fast.", "uk": "Листок, ще листок, а далі дірка під стіною стодоли. Звідти тягне сіном, і хтось там дрібно хрумкає." },
+          "bad": { "en": "The leaves lead you behind the barn and straight onto a rake. Your forehead hums, and there are no more leaves.", "uk": "Листя веде вас за стодолу, просто на граблі. Лоб гуде, а листя далі нема." }
+        },
+        {
+          "label": { "en": "Praise the thief's cleverness out loud", "uk": "Уголос похвалити злодія за спритність" },
+          "approach": "deceit", "stake": "time", "gives": "heard",
+          "good": { "en": "“And hungry too, I expect,” you add. “He isn't hungry!” bursts from the child. “I mean, probably.”", "uk": "«Він же, мабуть, ще й голодний», підкидаєте ви. «Він не голодний!» вихоплюється в малої. «Тобто, мабуть»." },
+          "bad": { "en": "The furrier takes it for mockery and explains at length how clever his loops really are. The soup goes cold.", "uk": "Кушнір сприймає це за глузи й довго пояснює, які хитрі насправді його петлі. Юшка холоне." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "After the meal the child herself pulls you by the sleeve behind the barn. Half a dozen hares sit in the straw. One has a paw tied up with ribbon, the rest are merely fat. “They haven't finished,” she says and stands before them with her arms out. From the yard you can hear the furrier: he is looking for you.",
+        "uk": "Після обіду мала сама тягне вас за рукав за стодолу. У соломі сидить пів десятка зайців. В одного лапа перев'язана стрічкою, решта просто гладкі. «Вони ще не доїли», каже вона й стає перед ними, розставивши руки. З двору вже чути кушніра: він шукає вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Head the furrier off and haggle over a hat", "uk": "Перехопити кушніра й торгуватися за шапку" },
+          "approach": "haggling", "stake": "coins", "gives": "won",
+          "good": { "en": "You quarrel over every seam. The furrier is happy, flushed, and has quite forgotten where he was going.", "uk": "Ви сваритеся за кожен шов. Кушнір щасливий, розчервонілий і геть забув, куди йшов." },
+          "bad": { "en": "He gives in at once. You have paid for a hat that comes apart in your hands, and the furrier is walking to the barn again.", "uk": "Він поступається одразу. Ви заплатили за шапку, яка розлазиться ще в руках, а кушнір знову йде до стодоли." }
+        },
+        {
+          "label": { "en": "See which of the hares are fit to run", "uk": "Глянути, котрі зайці вже можуть бігти" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue",
+          "good": { "en": "All are sound but one. The rest could have left long ago, but here they are fed three times a day.", "uk": "Здорові всі, крім одного. Решта могла б давно піти, але тут годують тричі на день." },
+          "bad": { "en": "The fattest hare kicks like a good horse. You have two long scratches on your arm, and he goes on eating.", "uk": "Найгладший заєць б'є задніми лапами, як добрий кінь. На руці лишаються дві довгі подряпини, а він собі їсть далі." }
+        },
+        {
+          "label": { "en": "Advise the child to go to her father first", "uk": "Порадити малій вийти до батька першою" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "She thinks for a long time, brushes the straw off her knees and takes the smallest hare under her arm. “But you come too,” she says.", "uk": "Вона довго думає, обтрушує солому з колін і бере найменшого зайця під пахву. «Тільки ви зі мною», каже вона." },
+          "bad": { "en": "Her face crumples and she howls for the whole yard to hear. A neighbour looks over the fence at you as at a pack of ogres.", "uk": "Мала кривиться й реве на весь двір. Сусідка визирає через тин і дивиться на вас, як на людожерів." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The furrier stands round the corner of the barn. One more step and he will see it all. “Well?” he asks. “Have you found my thief?” The child has hold of your coat from behind.",
+      "uk": "Кушнір стоїть за рогом стодоли. Ще крок, і він усе побачить. «Ну то як?» питає він. «Знайшли мені злодія?» Мала тримає вас ззаду за полу."
+    },
+    "options": [
+      { "label": { "en": "Tell the truth and speak up for the child", "uk": "Сказати правду й заступитися за малу" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Say that the thief is scared off and will not come again", "uk": "Сказати, що злодія сполохали й сюди він більше не прийде" }, "kind": "safe" },
+      { "label": { "en": "Point at the neighbour's herd boy and take the pay", "uk": "Показати на сусідського пастушка й узяти платню" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The furrier cannot take his eyes off the ribbon on the hare's paw. “Bows,” he says at last. “I taught her to tie them myself.” He takes down the near snares, and from now on cabbage has to be signed for. The thief has been found, so he pays fairly and is even sorry it is not more.", "uk": "Кушнір довго дивиться на стрічку на заячій лапі. «Бантики», каже він нарешті. «Я ж сам її вчив зав'язувати». Ближні сильця він знімає, а капусту відтепер видає під розписку. Злодія знайдено, тож платить він чесно, ще й вибачається, що мало." },
+    "part": { "en": "The furrier hears you out and does not ask the question on the tip of his tongue. He pays less than he promised and moves the snares beyond the gully. A lock appears on the cellar. Its key hangs on a nail, rather low, where a small child could reach it.", "uk": "Кушнір слухає вас і не ставить того запитання, яке крутиться в нього на язиці. Платить менше, ніж обіцяв, а сильця переносить за яр. На льоху з'являється замок. Ключ від нього висить на цвяшку, низенько, щоб дістала й мала дитина." },
+    "fail": { "en": "The furrier does not hear you out and moves you aside. The hares pour between his legs, across the yard and into the field. The child howls, he shouts that he hired you to catch a thief and not to teach him how to live, and you see no money.", "uk": "Кушнір не дослухує й відсуває вас з дороги. Зайці летять у нього попід ногами через подвір'я в поле. Мала реве, він кричить, що наймав вас ловити злодія, а не вчити його жити, і грошей ви не бачите." },
+    "dark": { "en": "The furrier pays in full. The herd boy is chased through every yard and never understands what for. The child watches you from behind the barn. From now on the snares stay as they were set.", "uk": "Кушнір платить сповна. Пастушка женуть через усі двори, і він так і не може второпати, за що. Мала дивиться на вас з-за стодоли. Сильця відтепер стоять, як поставлені." },
+    "refused": { "en": "On your way you pass one more snare. It is tied in a bow, very even, with two little ears.", "uk": "Дорогою ви минаєте ще одне сильце. Воно зав'язане бантиком, рівненько, на два вушка." }
+  }
+}

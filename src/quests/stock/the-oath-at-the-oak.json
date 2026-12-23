@@ -1,0 +1,158 @@
+{
+  "id": "the-oath-at-the-oak",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The oath at the oak", "uk": "Присяга під дубом" },
+  "asker": { "en": "A grandmother who heads her family", "uk": "Бабуся, що верховодить родом" },
+  "trouble": {
+    "en": "Every year our family and the one across the ditch swear peace under the old oak, with bread and salt and the old words. This year they won't come. No oath, and the old feud wakes up. Go and ask them why.",
+    "uk": "Щороку наш рід і той, що за ровом, присягаються на мир під старим дубом, із хлібом, сіллю й давніми словами. Цього року вони не йдуть. Не буде присяги, прокинеться давня ворожнеча. Підіть і спитайте, чому."
+  },
+  "truth": {
+    "en": "The old man who said the words each year has died, and nobody knows what the feud was about. His widow knows he forgot it long ago and made the words up fresh each year. Both families fear the oath is empty.",
+    "uk": "Помер дід, що щороку казав присягу, і ніхто не знає, через що була ворожнеча. Вдова знає, що він і сам давно забув і щоразу складав слова наново. Обидва роди бояться, що присяга порожня."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The old oak stands right on the boundary ditch. On its stump lie a round loaf and a dish of salt, and on this side the grandmother's whole family waits in its best shirts. On the other side the gates are shut and the dogs bark. The oak's bark is covered with old carvings, half grown over.",
+        "uk": "Старий дуб росте просто на межовому рові. На пеньку лежать паляниця й миска з сіллю, а по цей бік чекає весь бабусин рід у святкових сорочках. По той бік ворота зачинені, гавкають собаки. Кора дуба вкрита давніми різьбленнями, наполовину зарослими."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk across and knock at their gate", "uk": "Перейти на той бік і постукати в ворота" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "A young man opens a crack and says, before you can speak, that the one who knew the words is dead. Then the gate shuts again, gently.", "uk": "Молодий хлопець прочиняє щілину й, не давши вам і рота розтулити, каже, що той, хто знав слова, помер. Тоді ворота знову зачиняються, тихенько." }
+        },
+        {
+          "label": { "en": "Read the old carvings on the oak", "uk": "Роздивитися давні різьблення на дубі" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Every year has its notch, two clasped hands, row after row. And the lowest carving of all is a pig. Just a pig, cut deep and angry.", "uk": "Кожен рік має свою зарубку, дві стиснуті руки, ряд за рядом. А найнижче вирізано свиню. Просто свиню, глибоко й сердито." },
+          "bad": { "en": "The carvings have grown into lumps and bumps. After a long squint you can say for certain that somebody here once owned a knife.", "uk": "Різьблення позаростали в гулі й нарости. Довго примружуючись, ви можете певно сказати одне: колись тут хтось мав ніж." }
+        },
+        { "label": { "en": "Leave the two families to their ditch", "uk": "Лишити обидва роди з їхнім ровом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the other family's yard the dogs strain at their chains, and behind the dogs stand the sons, all frowning the same frown. The eldest says the old man who spoke the words was buried not long ago. Who will speak them now? Without the words, he says, an oath is just bread.",
+        "uk": "У дворі іншого роду собаки рвуться з ланцюгів, а за собаками стоять сини, і всі супляться однаково. Найстарший каже, що діда, який казав слова, поховали зовсім недавно. Хто ж тепер їх скаже? Без слів, каже він, присяга лише хліб."
+      },
+      "options": [
+        {
+          "label": { "en": "Get past the dogs to the house", "uk": "Пробратися повз собак до хати" },
+          "approach": "taming", "stake": "wound", "gives": "inside",
+          "good": { "en": "The dogs decide you smell of the other side's bread, and they like it. They let you through, and the sons are too surprised to stop you.", "uk": "Собаки вирішують, що від вас пахне хлібом із того боку, і він їм до смаку. Вони вас пропускають, а сини так дивуються, що й не зупиняють." },
+          "bad": { "en": "The dogs have their own oath, and it does not include you. You reach the porch with a torn hem and teeth marks on your calf.", "uk": "Собаки мають свою присягу, і вас вона не стосується. До ґанку ви добираєтеся з подертою полою й слідами зубів на литці." }
+        },
+        {
+          "label": { "en": "Shout over the fence till the family comes out", "uk": "Гукати через паркан, доки не вийде вся родина" },
+          "approach": "intimidation", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "Out they come, cross at first, then curious. One of the daughters-in-law admits that nobody in the house knows the words, and they are ashamed to say so.", "uk": "Вони виходять, спершу сердиті, потім зацікавлені. Одна з невісток зізнається, що в хаті ніхто не знає слів, і всім соромно це визнати." },
+          "bad": { "en": "They come out with brooms. The oak, it seems, has not seen such a quarrel in years.", "uk": "Вони виходять із мітлами. Схоже, такої сварки дуб не бачив уже багато років." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By the stove in the dead man's house his widow sits spinning, and she does not stop for you. She is the only one, people say, who knows anything. “Sit,” she says. “Hold this.” And she hands you a hank of wool, as though you had been expected.",
+        "uk": "Біля печі в домі покійного сидить його вдова й пряде, і заради вас не зупиняється. Тільки вона, кажуть люди, хоч щось знає. «Сідайте», каже вона. «Тримайте». І дає вам моток вовни, наче на вас тут чекали."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the wool and wait for her to speak", "uk": "Тримати вовну й чекати, поки вона заговорить" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "She spins a long while, then says very low that her husband forgot what the feud was about before their children were born. Every year he made the old words up fresh.", "uk": "Вона довго пряде, а тоді тихо-тихо каже, що чоловік забув, через що та ворожнеча, ще до того, як у них народилися діти. Щороку він складав давні слова наново." }
+        },
+        {
+          "label": { "en": "Ask her straight what the feud was about", "uk": "Спитати навпростець, через що ворожнеча" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "“The pig,” she says at once. “Or the well. Or my sister. It varied.” And she spins on, smiling at something of her own.", "uk": "«Через свиню», відповідає вона одразу. «Або через криницю. Або через мою сестру. По-різному було». І пряде далі, усміхаючись чомусь своєму." },
+          "bad": { "en": "“About people who ask too much,” she says, and turns her back on you, wheel and all.", "uk": "«Через людей, які забагато питають», каже вона й повертається до вас спиною разом із прядкою." }
+        },
+        {
+          "label": { "en": "Bring her a honey cake from the other side", "uk": "Принести їй медяник із того боку" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "She eats it slowly. “They always did bake better over there,” she says. “Never tell them.”", "uk": "Вона їсть повільно. «Там завжди пекли краще», каже вона. «Тільки їм не кажіть»." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The widow lays down her spindle. Nobody knows the reason, she says, not on either side; he made it up so they would not quarrel over that as well. Now that he is gone, they will find out, and she is afraid they will fight just to have something to remember.",
+        "uk": "Вдова відкладає веретено. Причини не знає ніхто, каже вона, ні з того боку, ні з цього; він вигадував, щоб не сварилися ще й через це. Тепер, коли його нема, усі дізнаються, і вона боїться, що битимуться, аби хоч щось пам'ятати."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to keep the secret", "uk": "Пообіцяти зберегти таємницю" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "She nods and tells you the first line he always used, the one part that never changed: bread on this side, salt on that.", "uk": "Вона киває й переказує вам перший рядок, з якого він завжди починав, єдине, що ніколи не мінялося: хліб по цей бік, сіль по той." }
+        },
+        {
+          "label": { "en": "Persuade her to come to the oak herself", "uk": "Умовити її самій прийти до дуба" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "She gets up, takes her best shawl out of the chest and ties it twice. “Somebody has to tell them what to say,” she says.", "uk": "Вона підводиться, дістає зі скрині найкращу хустку й зав'язує її двічі. «Хтось же мусить підказати їм, що казати», мовить вона." },
+          "bad": { "en": "She says she has buried one oath keeper and does not mean to be the next. Her sons hear it and look at you darkly.", "uk": "Вона каже, що вже поховала одного присяжника й не збирається бути наступною. Сини це чують і дивляться на вас похмуро." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Back at the oak you ask the grandmother's family what the feud was about. A cousin says a stolen bride, an uncle says a moved boundary stone, the grandmother says a pig. They begin to argue, and for a moment it looks as if a feud will start over the reason for the feud.",
+        "uk": "Повернувшись до дуба, ви питаєте бабусин рід, через що була ворожнеча. Двоюрідний брат каже, що через украдену наречену, дядько, що через пересунутий межовий камінь, бабуся, що через свиню. Вони починають сперечатися, і якоїсь миті здається, що ворожнеча спалахне через саму причину ворожнечі."
+      },
+      "options": [
+        {
+          "label": { "en": "Gather every tale and lay them side by side", "uk": "Зібрати всі розповіді й покласти поруч" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Side by side, the tales share nothing but the oak and the ditch. Nobody here knows; everybody remembers someone else who knew.", "uk": "Покладені поруч, ці розповіді не мають нічого спільного, крім дуба й рову. Тут ніхто не знає, зате кожен пам'ятає когось, хто знав." },
+          "bad": { "en": "Every tale grows as you take it down. Soon there are two stolen brides, three pigs and one offended cousin.", "uk": "Кожна розповідь росте, поки ви її записуєте. Невдовзі вже маєте дві вкрадені наречені, три свині й одного ображеного двоюрідного брата." }
+        },
+        {
+          "label": { "en": "Dig at the roots where the boundary stone stood", "uk": "Покопати під корінням, де стояв межовий камінь" },
+          "approach": "scouting", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Under the roots lies the old stone on its side, worn smooth, with nothing on it at all. The oak has been sitting on the reason all this time, and it was nothing.", "uk": "Під корінням лежить на боці старий камінь, витертий до гладкого, і на ньому зовсім нічого нема. Весь цей час дуб сидів на тій причині, а вона виявилася нічим." },
+          "bad": { "en": "The roots are thick and the spade is old. You turn up a lot of stones, all of them perfectly ordinary, and blisters.", "uk": "Коріння товсте, а лопата стара. Ви викопуєте купу каміння, цілком звичайного, і мозолі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end both families come out, each to its own side of the ditch, as they always have, but without the words. The young ones are already lobbing clods across for fun, and the clods are getting bigger. The grandmother stands at the oak with the loaf and waits.",
+        "uk": "Зрештою обидва роди виходять, кожен на свій бік рову, як завжди, тільки без слів. Молодь уже жбурляє через рів грудки, для забави, і грудки стають дедалі більшими. Бабуся стоїть біля дуба з паляницею й чекає."
+      },
+      "options": [
+        {
+          "label": { "en": "Step in between the young ones and their clods", "uk": "Стати між молоддю та їхніми грудками" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You catch one clod, dodge two and lob the last one back gently. The young ones laugh, on both sides, which is a start.", "uk": "Одну грудку ви ловите, від двох ухиляєтеся, а останню легенько кидаєте назад. Молодь сміється, з обох боків, а це вже початок." },
+          "bad": { "en": "All the clods find you at once, from both sides, which is at least one thing the families agree on.", "uk": "Усі грудки влучають у вас одночасно, з обох боків, і хоч у цьому обидва роди одностайні." }
+        },
+        {
+          "label": { "en": "Get the two eldest to break the bread first", "uk": "Змусити двох найстарших першими переломити хліб" },
+          "stake": "standing", "gives": "ally",
+          "good": { "en": "The grandmother and the other family's eldest son break the loaf between them before anyone can object. The clods drop. Everyone looks at the oak.", "uk": "Бабуся й найстарший син іншого роду ламають паляницю навпіл, перш ніж хтось устигає заперечити. Грудки падають на землю. Усі дивляться на дуб." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Both families stand at the ditch, the loaf on the stump between them, the salt waiting. Every eye goes to the oak and then to you: the words must be spoken, and the one who knew them is gone.",
+      "uk": "Обидва роди стоять біля рову, між ними на пеньку паляниця, поруч чекає сіль. Усі дивляться на дуб, а тоді на вас, бо хтось мусить сказати слова, а той, хто їх знав, уже пішов."
+    },
+    "options": [
+      { "label": { "en": "Lead the oath with new words of your own", "uk": "Повести присягу власними новими словами" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Tell them nobody remembers, and let them swear anyway", "uk": "Сказати, що ніхто не пам'ятає, і хай присягаються все одно" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Let them shake hands over the ditch without words", "uk": "Хай потиснуть руки через рів без слів" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The words come out plain and short, and both sides repeat them louder than ever. Somebody laughs, then everyone does, at a feud with no reason left in it. A new notch goes on the oak, and the two families chip in together to pay you.", "uk": "Слова виходять прості й короткі, і обидва боки повторюють їх гучніше, ніж будь-коли. Хтось сміється, а за ним усі, з ворожнечі, в якій не лишилося жодної причини. На дубі з'являється нова зарубка, а обидва роди скидаються вам на плату." },
+    "part": { "en": "They shake hands over the ditch, stiffly, and go home without the old words. The peace holds for this year, as far as anyone can tell. The grandmother pays you, though less than she promised; words, she says, cost extra.", "uk": "Вони скуто тиснуть руки через рів і розходяться без давніх слів. Мир на цей рік, наскільки можна судити, тримається. Бабуся вам платить, хоч і менше, ніж обіцяла: слова, каже, коштують окремо." },
+    "fail": { "en": "The words come out wrong, or the truth does, and somebody takes offence. A clod flies, then a stick. Both families go home angrier than they came, and the oak gets no notch this year. Nobody pays.", "uk": "Слова виходять не ті, чи правда не та, і хтось ображається. Летить грудка, тоді палиця. Обидва роди розходяться злішими, ніж прийшли, і цього року дуб зарубки не отримує. Ніхто не платить." },
+    "refused": { "en": "You leave the two families staring at each other across the ditch. The loaf sits on the stump, and by the time you are out of sight the crows have started on it.", "uk": "Ви лишаєте обидва роди, що втупилися одне в одного через рів. Паляниця лежить на пеньку, і ви ще не встигаєте зникнути з очей, як її вже клюють ворони." }
+  }
+}

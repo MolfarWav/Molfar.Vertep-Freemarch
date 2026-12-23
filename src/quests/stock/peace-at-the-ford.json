@@ -1,0 +1,250 @@
+{
+  "id": "peace-at-the-ford",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The herald who got thrown in", "uk": "Вісник, якого кинули в річку" },
+  "asker": { "en": "A herald nobody believes", "uk": "Вісник, якому ніхто не вірить" },
+  "trouble": {
+    "en": "Peace was signed days ago! I told one captain and went into the river. I told the other and went in again. Tomorrow they fight, and I have no dry breeches left to be thrown in.",
+    "uk": "Мир підписано ще кілька днів тому! Сказав одному сотникові, і мене кинули в річку. Сказав другому, кинули вдруге. Завтра вони б'ються, а сухих штанів у мене вже нема."
+  },
+  "truth": {
+    "en": "Both captains know the peace is real. It ends the soldiers' pay, and each has promised his men money he does not have.",
+    "uk": "Обидва сотники знають, що мир справжній. З ним кінчається платня, а кожен пообіцяв своїм людям грошей, яких не має."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A herald sits by the ford wringing out his tabard. Peace is signed, he says, but neither camp will hear it, and they mean to fight tomorrow. His letter has been in the water twice. It now looks mostly like a pancake.",
+        "uk": "Біля броду сидить вісник і викручує свою накидку. Мир, каже, підписано, та жоден табір і слухати не хоче, а завтра бій. Грамота двічі побувала в річці й тепер більше скидається на млинець."
+      },
+      "options": [
+        {
+          "label": { "en": "Dry the letter and read what survived", "uk": "Висушити грамоту й прочитати вціліле" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Most of the ink has swum away, but the great seal is whole, and under it you can still make out “peace” and “at once”.", "uk": "Чорнило майже все спливло, та велика печать ціла, а під нею ще можна розібрати «мир» і «негайно»." },
+          "bad": { "en": "The page parts along the fold. The herald now carries two halves of a peace and looks at you.", "uk": "Аркуш розлазиться по згину. Тепер вісник має дві половинки миру й дивиться на вас." }
+        },
+        {
+          "label": { "en": "Warm the herald with a herb brew", "uk": "Відпоїти вісника гарячим зіллям" },
+          "approach": "herbalism", "stake": "time", "gives": "heard",
+          "good": { "en": "Over the second cup he recalls something odd. Neither captain looked surprised. Each only glanced about to see who else was listening.", "uk": "За другим кухлем він пригадує дивну річ: жоден сотник не здивувався. Кожен тільки озирнувся, чи не чує хто сторонній." },
+          "bad": { "en": "The brew comes out stronger than you meant. The herald sleeps through half the day and wakes hoarse.", "uk": "Відвар виходить міцнішим, ніж треба. Вісник просипає пів дня й прокидається зовсім захриплим." }
+        },
+        { "label": { "en": "Leave the war to sort itself out", "uk": "Хай ця війна розбирається без вас" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On this bank the camp does not look like the eve of a battle. Men patch shirts and argue over a ladle. The captain's tent is laced shut, and the sentry before it is cutting a plug of very good tobacco, a kind nobody sells on this side.",
+        "uk": "Табір на цьому березі зовсім не схожий на переддень битви. Вояки латають сорочки й сваряться за ополоник. Намет сотника зашнурований, а вартовий перед ним ріже добрячий тютюн, якого по цей бік ніхто не продає."
+      },
+      "options": [
+        {
+          "label": { "en": "Stride in as if sent by someone important", "uk": "Зайти так, ніби вас прислав хтось поважний" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The sentry salutes before he has time to wonder why. By noon two sergeants are asking you where to put the spare kettles.", "uk": "Вартовий віддає честь, не встигнувши замислитися навіщо. Опівдні двоє десятників уже питають вас, куди поставити зайві казани." },
+          "bad": { "en": "Somebody important, it turns out, is expected to know the password. You guess “victory”. It is “turnip”.", "uk": "Виявляється, поважні люди мають знати гасло. Ви кажете «перемога». А треба було «ріпа»." }
+        },
+        {
+          "label": { "en": "Slip behind the tents and look around", "uk": "Прослизнути поза наметами й роззирнутися" },
+          "approach": "evasion", "stake": "wound", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Behind the captain's tent lies a slate covered in sums. Every column ends in a smudge, rubbed hard with a thumb.", "uk": "За наметом сотника лежить грифельна дошка з підрахунками. Кожен стовпчик кінчається брудною плямою, затертою пальцем." },
+          "bad": { "en": "A tent rope takes your ankle. You land among the washed foot rags, and somebody shouts for the guard.", "uk": "Мотузка намету хапає вас за ногу. Ви падаєте просто в випрані онучі, і хтось гукає варту." }
+        },
+        {
+          "label": { "en": "Buy some of the sentry's tobacco", "uk": "Купити у вартового трохи тютюну" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He weighs your coins and winks. A man over the water grows it, he says, and they meet after dark, war or no war.", "uk": "Він зважує ваші монети на долоні й підморгує. Росте цей тютюн у чоловіка за річкою, і бачаться вони поночі, війна там чи не війна." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "The guard has parked you in the cook's wagon until somebody decides what you are. Nobody is in a hurry to decide. The cook peels onions, weeps, and says he has not seen his wages since the last full moon but one.",
+        "uk": "Варта посадила вас у кухарів віз, доки хтось не вирішить, хто ви такі. Вирішувати ніхто не поспішає. Кухар чистить цибулю, плаче й каже, що платні не бачив уже з позаминулої повні."
+      },
+      "options": [
+        {
+          "label": { "en": "Peel beside him and let him complain", "uk": "Чистити разом з ним і слухати скарги" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "All of it is promised for the day of victory, he says, and the captain promises louder each week.", "uk": "Усе обіцяно на день перемоги, каже він, і сотник щотижня обіцяє дедалі гучніше." }
+        },
+        {
+          "label": { "en": "Slip out while he wipes his eyes", "uk": "Вислизнути, поки він витирає очі" },
+          "approach": "evasion", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "You drop off the tailboard without a sound and find a trampled path leading down to the reeds.", "uk": "Ви нечутно зіслизаєте з задка й натрапляєте на витоптану стежку, що веде вниз до очерету." },
+          "bad": { "en": "The tailboard drops with a crash and a sack of onions follows you. So does the cook, at a gallop.", "uk": "Задок гепає на всю округу, а за вами сиплеться мішок цибулі. І кухар теж, бігом." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Toward evening the camp grows quiet. One corporal sits apart, carving a wooden spoon with enormous care. He holds it up to judge the curve, and every time his eyes go past it, over the water.",
+        "uk": "Надвечір табір стихає. Один капрал сидить осторонь і дуже дбайливо вирізає дерев'яну ложку. Підіймає її, щоб перевірити вигин, і щоразу дивиться повз неї, за воду."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask whom the spoon is for", "uk": "Спитати, для кого та ложка" },
+          "approach": "oratory", "stake": "time", "gives": "lead", "risks": "sour",
+          "good": { "en": "For a fellow over there whose own spoon broke. “Enemy,” he adds quickly, and then tells you which way he wades.", "uk": "Для одного з того боку, в нього своя зламалася. «Ворог», поспішно додає капрал, а тоді показує, де той бреде через річку." },
+          "bad": { "en": "He hears an accusation, sits on the spoon and does not speak again until it begins to hurt.", "uk": "Йому чується звинувачення. Він сідає на ложку й мовчить, аж доки вона йому не намуляє." }
+        },
+        {
+          "label": { "en": "Offer to take the spoon across yourselves", "uk": "Взятися передати ложку на той берег" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He gives the bowl one last rub on his sleeve and hands it over with directions, and a greeting to a mother.", "uk": "Він востаннє тре ложку об рукав і віддає разом із дорогою та вітанням чиїйсь мамі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the dark, men from both banks wade out to a sandbar and swap sausage for tobacco, speaking in whispers, each with his back to his own fires. They know one another's children by name. None of them has heard of any peace.",
+        "uk": "Потемки вояки з обох берегів бредуть на піщану косу й міняють ковбасу на тютюн. Говорять пошепки, кожен спиною до своїх багать. Дітей одне в одного знають на ймення. Про мир жоден не чув."
+      },
+      "options": [
+        {
+          "label": { "en": "Hand the spoon to the corporal's friend", "uk": "Віддати ложку капраловому приятелеві" },
+          "needs": "ally", "stake": "time", "gives": "won",
+          "good": { "en": "The man turns it over, swallows, and says anyone who carries spoons may speak in their camp.", "uk": "Той крутить ложку в руках, ковтає й каже: хто носить ложки, той у їхньому таборі має слово." }
+        },
+        {
+          "label": { "en": "Join the swapping in a borrowed coat", "uk": "Пристати до міняння в чужій свитці" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "Trading a heel of cheese, you learn that both captains have lately taken to whispering with their paymasters.", "uk": "Вимінюючи шматок сиру, ви дізнаєтеся, що обидва сотники останнім часом шепочуться зі своїми скарбниками." },
+          "bad": { "en": "The coat's owner arrives and wants it back, loudly, along with whatever was in the pockets.", "uk": "Приходить господар свитки й гучно вимагає її назад разом з усім, що було в кишенях." }
+        },
+        {
+          "label": { "en": "Stand up and announce that it is over", "uk": "Встати й оголосити, що війні кінець" },
+          "approach": "leadership", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "They want it to be true so badly that they send their sharpest lad to walk with you to the far camp.", "uk": "Їм так кортить, щоб це була правда, що вони дають вам у провідники найметкішого хлопця з того берега." },
+          "bad": { "en": "They take you for drunk and put your heads under the water to help. Very neighbourly of them.", "uk": "Вас мають за п'яних і по-сусідськи, щоб допомогти, вмочують головами у воду." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The far captain receives you with a goose under his arm. It is the regiment's goose and nobody else may hold it. He says the herald was a trick and he is no fool. He says this twice, and the goose watches the paymaster's chest.",
+        "uk": "Тамтешній сотник приймає вас із гускою під пахвою. То полкова гуска, і тримати її не сміє більш ніхто. Вісник, каже, то підступ, а він не дурень. Повторює це двічі, а гуска дивиться на скриню скарбника."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay the herald's letter before him", "uk": "Викласти перед ним грамоту вісника" },
+          "needs": "clue", "stake": "time", "gives": "honest",
+          "good": { "en": "He reads, strokes the goose, and sends everyone out. “Suppose it were true,” he says. “Suppose.”", "uk": "Він читає, гладить гуску й усіх виганяє. «Припустімо, що це правда», каже. «Лише припустімо»." }
+        },
+        {
+          "label": { "en": "Ask what he will tell his men next week", "uk": "Спитати, що він скаже людям за тиждень" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "His mouth opens and closes, and then he asks the goose to step outside. The goose refuses. He talks anyway.", "uk": "Він розтуляє рота, стуляє й просить гуску вийти. Гуска не виходить. Він говорить і при ній." },
+          "bad": { "en": "He says that first he will have you flogged. It takes some talking to get that withdrawn.", "uk": "Каже, що спершу звелить вас відшмагати. Доводиться довго вмовляти, щоб передумав." }
+        },
+        {
+          "label": { "en": "Play knucklebones and talk between throws", "uk": "Зіграти в кості й говорити між кидками" },
+          "approach": "haggling", "stake": "time", "gives": "deal",
+          "good": { "en": "He plays for buttons, and only buttons. By the last throw he allows that a delay could be discussed.", "uk": "Грає він на ґудзики, і тільки на них. На останньому кидку визнає, що про відстрочку можна й побалакати." },
+          "bad": { "en": "The goose eats a knucklebone. The rest of the evening belongs to getting it back.", "uk": "Гуска ковтає кісточку, і решта вечора йде на те, щоб її повернути." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "The captain unlocks the chest and turns it upside down. A button falls out, and a dead moth. He promised every man double pay after the victory, he says. With peace there is no victory, and no loot to pay it from.",
+        "uk": "Сотник відмикає скриню й перевертає догори дном. Випадають ґудзик і дохла міль. Кожному, каже, він обіцяв подвійну платню після перемоги. А з миром нема ні перемоги, ні здобичі, щоб її виплатити."
+      },
+      "options": [
+        {
+          "label": { "en": "Work out with him what he truly owes", "uk": "Порахувати з ним, скільки він винен" },
+          "approach": "lore", "stake": "time", "gives": "truth",
+          "good": { "en": "It comes to less than he feared and more than a goose would fetch. His shoulders come down at last.", "uk": "Виходить менше, ніж він боявся, і більше, ніж дають за гуску. Плечі в нього нарешті опускаються." },
+          "bad": { "en": "You carry one wrong and double his debt. He needs water and a long lie down.", "uk": "Ви десь помиляєтеся й подвоюєте йому борг. Сотникові треба води й трохи полежати." }
+        },
+        {
+          "label": { "en": "Give your word the chest stays secret", "uk": "Пообіцяти нікому не казати про скриню" },
+          "stake": "standing", "gives": "truth",
+          "good": { "en": "He grips your hand and says the other captain's paymaster drinks from worry too. Same trouble, he would wager.", "uk": "Він тисне вам руку й каже, що скарбник того берега теж п'є з горя. Біда, гадає, там однакова." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The captain declares the talk finished and lies down on his cot in his boots. The goose settles on his chest. Beside them stands the paymaster's chest, locked, and the snoring begins almost at once, far too loud to be honest.",
+        "uk": "Сотник оголошує, що розмову скінчено, і вмощується на ліжко в чоботях. Гуска лягає йому на груди. Поряд стоїть замкнена скриня скарбника, а хропіння починається одразу, надто гучне, щоб бути щирим."
+      },
+      "options": [
+        {
+          "label": { "en": "Pick the lock and look inside", "uk": "Відімкнути замок і зазирнути" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Nothing but a heap of notes in the captain's hand: “double after the victory”, one for every man.", "uk": "Там тільки стос розписок сотниковою рукою: «подвійно після перемоги», кожному вояку по одній." },
+          "bad": { "en": "The goose has not been asleep at all. It has your finger before you have the lid.", "uk": "Гуска й не думала спати. Вона ловить ваш палець раніше, ніж ви беретеся за віко." }
+        },
+        {
+          "label": { "en": "Lift one end of the chest and listen", "uk": "Підняти скриню за край і послухати" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "It comes up like an empty hive. Something small rattles once. Nobody guards an empty box like that out of habit.", "uk": "Вона йде вгору легко, як порожній вулик. Щось дрібне раз торохкає. Порожню скриню просто зі звички не стережуть." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Before dawn each captain creeps down to the water, sure that nobody sees him. They stand on opposite banks. First one and then the other whispers to you: does that fellow believe it yet? Neither will be the first to believe.",
+        "uk": "Перед світанком кожен сотник крадеться до води, певен, що його не бачать. Стоять на різних берегах. То один, то другий пошепки питає вас: а той уже повірив? Першим вірити не хоче жоден."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell each that the other cannot pay either", "uk": "Сказати кожному, що й той не має чим платити" },
+          "needs": "truth", "stake": "time", "gives": "deal",
+          "good": { "en": "Two long silences. Then both ask, at the same moment and much too loudly, whether the other has any idea what to do.", "uk": "Дві довгі мовчанки. Тоді обидва водночас і зовсім не пошепки питають, чи той хоч знає, що робити." }
+        },
+        {
+          "label": { "en": "Threaten to fetch the men to hear this", "uk": "Пригрозити, що розбудите вояків послухати" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "Nothing frightens a captain like an audience. Both agree to stand by whatever you propose at sunrise.", "uk": "Сотника ніщо так не лякає, як глядачі. Обидва згодні пристати на те, що ви запропонуєте на сході сонця." },
+          "bad": { "en": "Both draw themselves up and remember their dignity. It takes a while to coax them out of it again.", "uk": "Обидва випростуються й пригадують про гідність. Умовляти їх злізти з неї доводиться довгенько." }
+        },
+        {
+          "label": { "en": "Wait until they are too cold to pose", "uk": "Почекати, доки змерзнуть і кинуть величатися" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "Toes give out before pride does, but not long before. They sit down and pull off their wet boots.", "uk": "Ноги здаються раніше за гонор, хоч і ненабагато. Обидва сідають і стягують мокрі чоботи." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The sun is up. Two lines stand at the ford, yawning, with their pikes. Both captains look at you and so does the goose. The herald holds up what is left of his letter. Say it now, in a way that leaves a captain his face.",
+      "uk": "Сонце зійшло. Біля броду стоять дві лави з піками й позіхають. Обидва сотники дивляться на вас, гуска теж. Вісник тримає рештки грамоти. Кажіть зараз, та так, щоб жоден сотник не зганьбився."
+    },
+    "options": [
+      { "label": { "en": "Cry peace and share the war stores as pay", "uk": "Оголосити мир і роздати обоз за платню" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Bargain the captains into paying in kind", "uk": "Виторгувати, щоб сотники платили натурою" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Sell each captain your silence and let them fight", "uk": "Продати сотникам мовчанку, і хай б'ються" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Tents, kettles, spare boots and a barrel of nails go down the lines as wages, and not one man complains aloud. The captains embrace knee-deep in the ford. The herald is thrown in once more, out of joy, and you are paid from what is left.",
+      "uk": "Намети, казани, запасні чоботи й барило цвяхів ідуть по лавах замість платні, і вголос ніхто не нарікає. Сотники обіймаються по коліна у воді. Вісника з радощів купають ще раз, а вам платять із того, що лишилося."
+    },
+    "part": {
+      "en": "There is no battle. There is a great deal of grumbling, and an agreement to settle the money by instalments that nobody believes in. Still, the pikes go back on the carts, and somebody presses a small purse on you.",
+      "uk": "Битви не буде. Буде багато бурчання й домовленість виплатити борги частинами, в яку ніхто не вірить. Та піки вертаються на вози, а вам тицяють невеликий гаманець."
+    },
+    "fail": {
+      "en": "A drummer mistakes your pause for a signal. The lines charge, meet in the middle, recognise their tobacco friends and mill about in confusion while the captains shout. You leave before anyone remembers who spoke last.",
+      "uk": "Барабанщик сприймає вашу паузу за сигнал. Лави кидаються в брід, посередині впізнають тютюнових приятелів і товчуться, поки сотники репетують. Ви йдете, доки ніхто не згадав, хто говорив останнім."
+    },
+    "dark": {
+      "en": "Two purses change hands behind two tents. The herald is sat on until noon, and the fight goes ahead so that someone may win some loot. You are far down the road when the noise starts.",
+      "uk": "Два гаманці міняють господарів за двома наметами. На віснику сидять до полудня, а бій таки починається, щоб хоч хтось здобув поживу. Коли зчиняється гамір, ви вже далеко."
+    },
+    "refused": {
+      "en": "The herald watches you go, pulls on his wet breeches and starts back toward the water, rehearsing a politer way of saying it.",
+      "uk": "Вісник дивиться вам услід, натягає мокрі штани й бреде назад до води, повторюючи собі чемніший спосіб це сказати."
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "three-heirs-one-riddle",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Three heirs, one riddle", "uk": "Троє спадкоємців, одна загадка" },
+  "asker": { "en": "A dead miser's niece", "uk": "Небога покійного скнари" },
+  "trouble": {
+    "en": "Uncle left everything to “the one who knows what I regretted”. There are three of us, and we've searched so well that of four floors in the house one is still whole. Help us find the answer while there's something left to stand on.",
+    "uk": "Дядько заповів усе тому, «хто знає, про що я шкодував». Нас троє, і шукаємо ми так ретельно, що з чотирьох підлог у хаті ціла одна. Допоможіть знайти відповідь, поки ще є на чому стояти."
+  },
+  "truth": {
+    "en": "The miser left nothing but debts, and what he regretted was a fourth person: the servant he never paid.",
+    "uk": "Скнара лишив самі борги, а шкодував про четверту людину: про служницю, якій так і не заплатив."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the miser's house three heirs are prising off whatever is nailed down. The niece is tapping the walls, her brother is upending barrels, and a distant cousin simply shouts out answers: “His youth! His teeth! Me!” The scribe with the will sits on the last chair and writes it all down.",
+        "uk": "У хаті скнари троє спадкоємців віддирають усе, що прибите. Небога простукує стіни, її брат перевертає бочки, а далекий родич просто вигукує відповіді: «Про молодість! Про зуби! Про мене!» Писар із заповітом сидить на останньому стільці й усе це записує."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the will from the first word to the seal", "uk": "Прочитати заповіт від першого слова до печатки" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "It does say “all that is mine”, but not what the “all” consists of. And there is a tiny note in the margin: “They might at least ask who cooked my porridge.”", "uk": "«Усе моє» там є, а що саме входить в «усе», не сказано. Зате з краю дрібно приписано: «Спитали б хоч, хто мені кашу варив»." },
+          "bad": { "en": "The miser saved on paper and wrote his will on top of an old bill. You read both at once and learn what nails used to cost.", "uk": "Папір скнара беріг і писав заповіт поверх старого рахунку. Ви читаєте обидва зразу й дізнаєтеся, почому колись були цвяхи." }
+        },
+        {
+          "label": { "en": "Put each heir in a separate room", "uk": "Розвести спадкоємців по різних кімнатах" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "For the first time that day you can hear the house creak. The niece says a quiet thank you and puts down her crowbar.", "uk": "Уперше за весь день чути, як рипить хата. Небога тихо каже «дякую» і відкладає лом." },
+          "bad": { "en": "Each is sure of having got the worst room. The crowbar goes from hand to hand, and everyone points it at you.", "uk": "Кожен певен, що йому дісталася найгірша кімната. Лом ходить із рук у руки, і всі показують ним на вас." }
+        },
+        { "label": { "en": "Say that he would have regretted the floors", "uk": "Сказати, що він шкодував би за підлогою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the corner stands uncle's writing desk, with three locks on it. Behind the stove there is also a closet: a clean bed, one spoon, a broom. All three are quarrelling over the desk. Nobody has mentioned the closet. “Oh, the servant slept there,” says the brother, and climbs up to the attic.",
+        "uk": "У кутку стоїть дядьків письмовий стіл із трьома замками. За піччю є ще комірчина: чисте ліжко, одна ложка, віник. За стіл сваряться всі троє. Про комірчину ніхто й не згадав. «А, там служниця спала», каже брат і лізе на горище."
+      },
+      "options": [
+        {
+          "label": { "en": "Pick the desk open before somebody takes an axe to it", "uk": "Відімкнути стіл, поки його не розрубали" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "There are three locks and none of them is locked: the miser was sparing his keys. The drawer slides out by itself.", "uk": "Замків три, але жоден не замкнений: скнара беріг ключі. Шухляда виїжджає сама." },
+          "bad": { "en": "The third lock has a spring in it, and on the spring uncle spared no expense. Your finger throbs, the drawer stays shut.", "uk": "Третій замок із пружиною, і на пружину дядько не поскупився. Палець гуде, шухляда на місці." }
+        },
+        {
+          "label": { "en": "Look round the closet behind the stove", "uk": "Роздивитися комірчину за піччю" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "There are notches on the doorpost, neat ones, twelve to a row. There are twenty-eight rows. That is how one counts months. Or wages.", "uk": "На одвірку зарубки, рівні, по дванадцять у рядку. Рядків двадцять вісім. Так лічать місяці. Або платню." },
+          "bad": { "en": "It is so clean that there is nothing to find. You come out tidier than you went in.", "uk": "Там так чисто, що нема чого й знайти. Виходите ви охайніші, ніж зайшли." }
+        }
+      ]
+    },
+    {
+      "only_if": "opened",
+      "scene": {
+        "en": "There is no silver in the drawer, and no gold. There are uncle's own notes of debt: to the miller for flour, to the furrier for a coat, to the gravedigger in advance. He owes the whole neighbourhood. And under them lies a notebook where every year ends with the same line: “I'll pay her next year.”",
+        "uk": "У шухляді ні срібла, ні золота. Там дядькові розписки: мельникові за борошно, кушнірові за кожух, гробареві наперед. Він винен усій окрузі. А під ними зошит, де наприкінці кожного року той самий рядок: «Їй заплачу наступного»."
+      },
+      "options": [
+        {
+          "label": { "en": "Leaf through to the end of the notebook", "uk": "Догорнути зошит до кінця" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "The last line is different: “Too late to pay her now. That was badly done.” There the ink ran out, and he had been too mean to buy more.", "uk": "Останній рядок інший: «Уже не заплачу. Недобре вийшло». Далі скінчилося чорнило, а на нове він не розщедрився." }
+        },
+        {
+          "label": { "en": "Hide the notes before the heirs see them", "uk": "Сховати розписки, поки їх не побачили спадкоємці" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "You cover the papers with a bowl. The niece looks in, says that even uncle's bowls are chipped, and goes away.", "uk": "Ви накриваєте папери мискою. Небога заглядає, каже, що й миска в дядька щербата, і йде собі." },
+          "bad": { "en": "“Money!” shouts the brother when he sees the papers. Then he reads them. Then he shouts again, in another tone and at you.", "uk": "«Гроші!» кричить брат, побачивши папери. Тоді читає їх. Тоді кричить знову, вже інакше й на вас." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "There is a knock, and it is the miller with a note of debt: the miser owed him for flour. Behind the miller stands the furrier, and behind the furrier the gravedigger, both with notes of their own. “We hear there's an inheritance being shared out,” says the miller kindly. “We'd like our share.” The heirs are suddenly very busy with the wall.",
+        "uk": "У двері стукає мельник із розпискою: скнара винен йому за борошно. За мельником стоїть кушнір, за кушніром гробар, теж із розписками. «Кажуть, тут спадок ділять», озивається мельник ласкаво. «То нам би своє». Спадкоємці раптом дуже зайняті стіною."
+      },
+      "options": [
+        {
+          "label": { "en": "Persuade them to wait until there is an heir", "uk": "Умовити їх зачекати, доки знайдеться спадкоємець" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "They agree to sit outside, if there is something to sit on. You take them out the cellar door, which is off its hinges anyway.", "uk": "Вони згодні посидіти надворі, якщо буде на чому. Ви виносите їм двері від льоху, вони однаково вже зняті." },
+          "bad": { "en": "The gravedigger says he is in no hurry, people always come to him in the end. And he sits down on the doorstep, where everyone has to climb over him.", "uk": "Гробар каже, що йому поспішати нікуди, до нього самі приходять. І сідає на порозі, щоб усі через нього переступали." }
+        },
+        {
+          "label": { "en": "Write all the debts out in one column", "uk": "Переписати всі борги в один стовпчик" },
+          "stake": "clue",
+          "good": { "en": "The column is longer than the table. “Put the servant down too,” says the furrier. “He never paid her either. That one was a real disgrace.”", "uk": "Стовпчик довший за стіл. «Ще служницю допишіть», радить кушнір. «Він і їй не платив. То вже зовсім сором»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The old servant comes in with a bowl for the cat. She walks round the hole in the floor as if it had always been there, feeds the cat and takes up her broom. The heirs ask her not to sweep: what if there is something in the rubbish? “There is,” she says. “Rubbish.” Nobody has asked her about anything.",
+        "uk": "Приходить стара служниця з мискою для кота. Обминає діру в підлозі так, наче та завжди там була, годує кота й береться за віник. Спадкоємці просять не мести: ану ж у смітті щось є. «Є», каже вона. «Сміття». Її саму ніхто ні про що не питав."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her straight out how much she is owed", "uk": "Спитати прямо, скільки їй винні" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“Twenty-eight years,” she says. “I'm not complaining, I'm counting.” And she asks you not to tell those three, for they might take offence.", "uk": "«За двадцять вісім років», каже вона. «Я не дорікаю, я лічу». І просить не казати тим трьом, бо ще образяться." },
+          "bad": { "en": "She answers that in this house one doesn't ask about money, and sweeps you out over the doorstep.", "uk": "Вона відповідає, що в цій хаті про гроші не питають, і вимітає вас аж за поріг." }
+        },
+        {
+          "label": { "en": "Take a rag and clean the house beside her", "uk": "Узяти ганчірку й прибирати разом із нею" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "By the third room she starts talking of her own accord. Every year the old man said “later”. On his last evening he looked at her for a long time and begged pardon. Of the cat.", "uk": "На третій кімнаті вона починає говорити сама. Старий щороку казав «потім». А останнього вечора довго на неї дивився й попросив пробачення. У кота." }
+        },
+        {
+          "label": { "en": "Point to the notches and ask nothing", "uk": "Показати на зарубки й нічого не питати" },
+          "stake": "time", "gives": "won", "needs": "lead",
+          "good": { "en": "She strokes the doorpost the way one strokes a horse. “He let me do that,” she says. “Wood was cheaper than paper, he said.”", "uk": "Вона гладить одвірок, як гладять коня. «То він дозволив», каже. «Казав, що дерево дешевше за папір»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The news has got about: the inheritance is all debts, and the miller, the furrier and the gravedigger are waiting to be paid. Now the heirs are guessing the other way. “I know nothing!” cries the niece. “I know even less!” cries her brother. The distant cousin is silently climbing out of the window with a pillow. The scribe dips his pen and says that nobody leaves here without an answer.",
+        "uk": "Новина вже розійшлася: спадок то самі борги, а мельник, кушнір і гробар уже чекають свого. Тепер спадкоємці вгадують навпаки. «Я нічого не знаю!» кричить небога. «А я ще менше!» кричить брат. Далекий родич мовчки лізе у вікно з подушкою. Писар умочує перо й каже, що без відповіді ніхто звідси не піде."
+      },
+      "options": [
+        {
+          "label": { "en": "Block the door and the window", "uk": "Заступити двері й вікно" },
+          "approach": "intimidation", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "They all stay. The cousin puts the pillow back: it turns out to be pawned as well.", "uk": "Лишаються всі. Далекий родич повертає подушку на місце, бо й вона, як виявилося, в заставі." },
+          "bad": { "en": "They get away through the hole in the floor. The gravedigger leads them back up from the cellar, and everyone is cross, with you above all.", "uk": "Вони тікають крізь діру в підлозі. З льоху їх виводить гробар, і всі сердиті, а надто на вас." }
+        },
+        {
+          "label": { "en": "Ask the scribe which debts are paid first", "uk": "Розпитати писаря, які борги платять першими" },
+          "approach": "tactics", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "“Wages first, then everything else,” says the scribe. Then he looks at the servant and for some reason spends a long while cleaning his pen.", "uk": "«Спершу платня, тоді все інше», каже писар. Тоді дивиться на служницю й чомусь довго чистить перо." },
+          "bad": { "en": "The scribe begins with his great-grandfather, who was also a scribe. The cat walks out first. You envy it.", "uk": "Писар починає від свого прадіда, який теж був писарем. Кіт виходить першим. Ви йому заздрите." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The servant is finishing her sweeping. The answer is right in front of you: it was her he regretted, and twenty-eight years without wages. But whoever names her will be giving her “everything”, and “everything” is debts and a cat. The miller, the furrier and the gravedigger stand in the doorway. The heirs are studying the ceiling, while there is one.",
+      "uk": "Служниця домітає. Відповідь у вас перед очима: шкодував він про неї, про двадцять вісім років без платні. Але хто її назве, той віддасть їй «усе», а «все» це борги і кіт. Мельник, кушнір і гробар стоять на порозі. Спадкоємці дивляться у стелю, поки вона є."
+    },
+    "options": [
+      { "label": { "en": "Bargain for her to be paid before anyone else", "uk": "Виторгувати, щоб найперше заплатили їй" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Leave her name out and have the debts split three ways", "uk": "Змовчати про неї, і хай борги поділять на трьох" }, "kind": "safe" },
+      { "label": { "en": "Name her aloud, and take the relatives' silver for it", "uk": "Назвати її вголос, узявши за це срібло в родичів" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The scribe agrees: whoever served in the house is paid first. The miller buys the place, and it is enough for all of her twenty-eight years, with some left for the furrier. The heirs inherit the embarrassment, in equal shares. She counts your silver out twice, so as to be fair, and takes the cat.", "uk": "Писар згоден: хто служив у хаті, тому платять першому. Хату купує мельник, і служниці вистачає на всі двадцять вісім років, та ще й лишається кушнірові. Спадкоємцям дістається сором, порівну. Срібло вам вона відлічує двічі, щоб без помилки, і забирає кота." },
+    "part": { "en": "The debts are split three ways, and at last the heirs agree about something: uncle was a bad man. The servant gets the cat and a part of her wages, which the niece takes from her own pocket without looking up. The scribe pays you for your help, out of his fee for the will.", "uk": "Борги ділять на трьох, і спадкоємці нарешті в чомусь згодні: дядько був поганий чоловік. Служниці дістається кіт і частина платні, яку небога виймає з власної кишені, не підводячи очей. Вам за поміч дає писар, із того, що взяв за заповіт." },
+    "fail": { "en": "You talk, everyone nods, and then the miller asks if you are family by any chance. While they work out who is whose, the house is carried off board by board. The servant leaves with the cat under her arm. The broom she leaves to you.", "uk": "Ви говорите, усі кивають, а тоді мельник питає, чи ви часом не родичі. Поки з'ясовують, хто кому хто, хату розносять по дошці. Служниця йде з котом під пахвою. Віник вона лишає вам." },
+    "dark": { "en": "The scribe writes the servant down as the heir, and the three relatives are so glad that they pay you without counting. The miller, the furrier and the gravedigger close in on the old woman with their notes. She listens, nods, and then asks if they will be taking the cat too.", "uk": "Писар записує служницю спадкоємицею, і троє родичів на радощах платять вам не рахуючи. Мельник, кушнір і гробар обступають стару з розписками. Вона слухає, киває, а тоді питає, чи кота теж заберуть." },
+    "refused": { "en": "Behind you another board cracks. “His teeth!” somebody shouts. “We've had teeth,” replies the scribe.", "uk": "За спиною тріщить іще одна дошка. «Про зуби!» кричить хтось. «Зуби вже були», відповідає писар." }
+  }
+}

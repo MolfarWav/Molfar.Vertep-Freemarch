@@ -1,0 +1,95 @@
+{
+  "id": "win-back-my-boots",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "Win back my boots", "uk": "Відіграйте мої чоботи" },
+  "asker": { "en": "A barefoot carter", "uk": "Босий візник" },
+  "trouble": {
+    "en": "I've lost my whip, my belt and my boots at dice, and the road ahead is all stones. That man always wins. He swears the dice are honest, and I swore I would stop. Win me back my boots! One at a time will do.",
+    "uk": "Програв я в кості батіг, пояс і чоботи, а далі на дорозі саме каміння. Той чоловік завжди виграє. Божиться, що кості чесні, і я божився, що спинюся. Відіграйте мені чоботи! Можна по одному."
+  },
+  "truth": {
+    "en": "The dice are honest. The carter's own partner signals to the gambler what he is going to stake: the carter has long since lost the partner's wages too.",
+    "uk": "Кості чесні. Напарник візника подає гравцеві знаки, скільки той поставить: візник давно програв і його платню."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "They play on an upturned barrel. Each man hides his stake under a cap, and whoever has staked more throws twice. A stranger in a good coat wins without even looking pleased. The carter's boots stand beside him, polished already. The carter shifts from one bare foot to the other, and behind him his partner stands and looks bored.",
+        "uk": "Грають на перекинутій діжці. Кожен ховає ставку під шапку, і хто поставив більше, той кидає двічі. Чужинець у доброму каптані виграє й навіть не радіє. Біля нього стоять візникові чоботи, вже начищені. Сам візник переступає з ноги на ногу, а за спиною в нього нудиться напарник."
+      },
+      "options": [
+        {
+          "label": { "en": "Roll the dice between your fingers", "uk": "Покрутити кості в пальцях" },
+          "approach": "thievery", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Even, light, no lead and no wax. The dice are honest. The stranger waits patiently until you have seen enough.", "uk": "Рівні, легкі, ні свинцю, ні воску. Кості чесні. Чужинець терпляче чекає, поки ви надивитеся." },
+          "bad": { "en": "One of the dice drops into your sleeve. By accident, but everyone saw it, and everyone takes half a step back.", "uk": "Одна кістка падає вам у рукав. Ненароком, але бачили всі, і всі роблять пів кроку назад." }
+        },
+        {
+          "label": { "en": "Play a round or two yourselves", "uk": "Зіграти самим раз чи два" },
+          "stake": "coins", "gives": "lead",
+          "good": { "en": "You lose, you win, you lose again. A game like any other. So the stranger does know how to lose. Only not to the carter.", "uk": "Ви програєте, виграєте й знову програєте. Гра як гра. Отже, програвати чужинець уміє. Просто не візникові." }
+        },
+        { "label": { "en": "Tell him that walking barefoot is healthy", "uk": "Сказати, що босоніж ходити корисно" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The carter begs a few coppers from somebody and sits down again. He breathes hard and hides his stake. The stranger hides his. The caps come up: the stranger has exactly one copper more. The next time it is one copper again. And again. Behind the carter his partner yawns and scratches his ear.",
+        "uk": "Візник випрошує в когось мідяки й сідає знову. Довго сопе, ховає ставку. Чужинець ховає свою. Шапки підіймають: у чужинця рівно на мідяк більше. Наступного разу теж на мідяк. І ще раз. Напарник за візниковою спиною позіхає й чухає вухо."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the onlookers instead of the game", "uk": "Дивитися не на гру, а на глядачів" },
+          "approach": "scouting", "stake": "time", "gives": "truth",
+          "good": { "en": "The carter hides three coppers, and his partner pulls his ear three times. And that is just where the stranger is looking.", "uk": "Візник ховає три мідяки, і напарник тричі тягне себе за вухо. А чужинець саме туди й дивиться." },
+          "bad": { "en": "You watch so closely that people begin to watch you. A woman tucks her purse further down.", "uk": "Ви придивляєтеся так пильно, що починають придивлятися до вас. Якась тітка ховає гаманець глибше." }
+        },
+        {
+          "label": { "en": "Send the partner off for water", "uk": "Послати напарника по воду" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "The partner goes unwillingly, looking back at each step. Without him the carter wins a round, his first, and it frightens him.", "uk": "Напарник іде неохоче, раз у раз озирається. Без нього візник виграє кін, перший за весь час, і сам лякається." },
+          "bad": { "en": "“Fetch it yourselves,” says the partner, and does not stir. The carter takes his side: he stands there for luck.", "uk": "«Самі принесіть», каже напарник і не рушає з місця. Візник заступається за нього: він же стоїть тут на щастя." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Behind the cart the partner does not deny it. “He lost my wages two months ago,” he says. “And he keeps promising to win them back. The stranger gives me a third.” He picks at the wheel. “I'd have given him the boots back. Later. One of them for certain.”",
+        "uk": "За возом напарник не відпирається. «Мою платню він програв ще два місяці тому», каже. «І кожного разу обіцяє відіграти. А чужинець дає мені третину». Він колупає колесо. «Чоботи я б йому віддав. Потім. Один точно»."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to bring up the matter of his wages", "uk": "Пообіцяти, що про платню ви нагадаєте" },
+          "approach": "oratory", "stake": "standing", "gives": "ally",
+          "good": { "en": "He sighs and gives you the whole of the science: ear for a copper, nose for silver, and a cough means everything down to the shirt.", "uk": "Він зітхає й відкриває всю науку: вухо це мідяк, ніс це срібло, а як закашляється, то ставлять усе до нитки." },
+          "bad": { "en": "“He promised me too,” says the partner, and goes back to his place. The people round the barrel notice that you have been whispering.", "uk": "«Він мені теж обіцяв», каже напарник і йде назад, на своє місце. Люди коло діжки помічають, що ви шепталися." }
+        },
+        {
+          "label": { "en": "Threaten that the carter will hear of it right now", "uk": "Пригрозити, що візник дізнається зараз же" },
+          "approach": "intimidation", "stake": "time", "gives": "deal",
+          "good": { "en": "The partner goes pale and swears to stand like a post: hands in his pockets, mouth shut, even with a fly on his nose.", "uk": "Напарник блідне й присягається стояти, як стовп: руки в кишені, рота не розтуляти, хай там хоч муха на носі." },
+          "bad": { "en": "Fright gives him the hiccups. By the time they pass, the stranger has moved the bench to where it suits him better.", "uk": "Від страху на нього нападає гикавка. Поки вона минає, чужинець устигає переставити лаву, як йому зручніше." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The stranger pushes the dice over to you. Everything goes on one round: whip, belt and boots against whatever you put down. The carter breathes on your neck. His partner stands where he always stands and looks at the sky.",
+      "uk": "Чужинець підсуває кості вам. На кін іде все разом: батіг, пояс і чоботи проти того, що покладете ви. Візник дихає вам у потилицю. Його напарник стоїть там, де й завжди, і дивиться в небо."
+    },
+    "options": [
+      { "label": { "en": "Let them see one stake and hide another", "uk": "Показати одну ставку, а під шапку сховати іншу" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Seat the stranger with his back to the onlookers", "uk": "Пересадити чужинця спиною до глядачів" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Bargain for the boots alone, without a game", "uk": "Сторгувати самі чоботи, без гри" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "This time it is the stranger who is a copper short, and the two throws are yours. The carter pulls his boots on, sitting on the barrel. His partner looks on, and looks on, and then owns up by himself. A long silence. Then the carter counts out his wages from the winnings and shares the rest with you.", "uk": "Цього разу на мідяк менше в чужинця, і два кидки ваші. Візник узувається, сидячи на діжці. Напарник дивиться на це, дивиться, та й признається сам. Довга мовчанка. Потім візник відлічує йому платню з виграного, а решту ділить із вами." },
+    "part": { "en": "The boots go back to the carter; the whip and the belt travel on with the stranger. The carter gives you a few coins that he had been hiding even from himself. His partner climbs on the cart and scratches his ear for a long time, though nobody is looking now.", "uk": "Чоботи вертаються до візника, а батіг і пояс їдуть далі з чужинцем. Візник тицяє вам кілька монет, які ховав навіть від себе. Напарник вилазить на воза й довго чухає вухо, хоч дивитися вже нікому." },
+    "fail": { "en": "The dice are honest, and this time they are honestly against you. The stranger puts his winnings in a sack, bows and leaves. The carter asks his partner for the loan of some footcloths. For some reason the man gives him both pairs, and his own slippers.", "uk": "Кості чесні, і цього разу вони чесно проти вас. Чужинець складає виграш у мішок, кланяється й іде. Візник позичає в напарника онучі. Той чомусь віддає обидві пари й свої капці." },
+    "refused": { "en": "You walk away to the rattle of dice. Then comes a shout of joy, and a moment later the same voice asks if anybody could lend him a hat.", "uk": "Ви йдете, кості стукотять. Потім чути радісний крик, а за мить той самий голос питає, чи не позичить хтось капелюха." }
+  }
+}

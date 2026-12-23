@@ -439,7 +439,8 @@ describe("a survey against the real dungeon plugin", () => {
       const plan = D.dungeonPlan(input), run = D.newRun(plan, { light: 100 });
       if (kind === "survey") {
         const need = Math.ceil(plan.rooms.length * L.RULES.board.surveyShare);
-        const ids = plan.rooms.filter((r: any) => r.kind !== "boss").map((r: any) => r.id);
+        // the entry is seen from the start, so it counts among the first rooms wherever the plan lists it
+        const ids = plan.rooms.filter((r: any) => r.kind !== "boss").map((r: any) => r.id).sort((a: any, b: any) => Number(!!run.r[b]) - Number(!!run.r[a]));
         for (const id of ids.slice(0, need - 1)) run.r[id] = run.r[id] || "visited";
         L.applyDungeon(state, grid, place.id, {}, { rank: plan.rank, floor: 1, status: D.status(plan, run) });
         expect(state.guild.board.find((x: any) => x.id === c.id).done).toBe(false);

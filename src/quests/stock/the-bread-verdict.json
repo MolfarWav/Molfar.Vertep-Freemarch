@@ -1,0 +1,116 @@
+{
+  "id": "the-bread-verdict",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The bread verdict", "uk": "Суд за хлібину" },
+  "asker": { "en": "A baker", "uk": "Пекар" },
+  "trouble": { "en": "I have caught a thief. The third loaf this week! I call the neighbours to judge, and one has a cow calving, another has a bad back. You judge him. You are strangers, it is all one to you. I will pay what is proper.", "uk": "Упіймав злодія. Третя хлібина за тиждень! Кличу сусідів розсудити, а в них то корова телиться, то поперек болить. Судіть ви. Ви чужі, вам однаково. Заплачу як годиться." },
+  "truth": { "en": "The thief is his own son, whom he never acknowledged. The neighbours know it, the baker knows it too, and everybody is waiting for somebody else to say it first.", "uk": "Злодій його рідний син, якого він не визнав. Сусіди це знають, пекар теж, і кожен чекає, щоб першим сказав хтось інший." },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the bakery a boy sits on a sack of flour, his hands tied with an apron string. The proof lies on the table: a loaf with a bite out of the edge. The baker, peel in hand, asks you to judge what is due for a third theft. Half the village stands at the window, studying its own boots.",
+        "uk": "У пекарні на мішку з борошном сидить хлопець, руки зв'язані поворозкою від фартуха. На столі доказ: хлібина, надкушена з краю. Пекар із лопатою в руках просить вас розсудити, що належиться за третю крадіжку. Під вікном стоїть пів села і розглядає свої чоботи."
+      },
+      "options": [
+        {
+          "label": { "en": "Question the boy in front of everybody", "uk": "Допитати хлопця при всіх" },
+          "approach": "intimidation", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "He denies nothing. “I took them. Only the burnt ones.” The honey cakes on the shelf are indeed untouched. He speaks to you, but he looks at the baker.", "uk": "Він не відмагається: «Брав. Тільки підгорілі». Медяники на полиці справді цілі. Говорить він до вас, а очей не зводить із пекаря." },
+          "bad": { "en": "You raise your voices, and the boy goes quite silent. Outside, somebody says loudly that they will take anyone for a judge these days.", "uk": "Ви гримаєте, і хлопець замовкає зовсім. За вікном хтось голосно каже, що в судді тепер беруть кого попало." }
+        },
+        {
+          "label": { "en": "Go out to the people at the window", "uk": "Вийти до людей під вікном" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "They all praise the weather. Only one woman with a yoke says: “Come and help me with the water.” Her buckets are full.", "uk": "Усі хвалять погоду. Тільки одна жінка з коромислом каже: «Ходіть, поможете мені з водою». Відра в неї повні." },
+          "bad": { "en": "You are told a great deal about the cow, the back and the price of tar. By the time you return the baker has mixed a new batch of dough.", "uk": "Вам докладно розповідають про корову, про поперек і про ціну на дьоготь. Коли ви вертаєтеся, пекар уже встиг замісити нове тісто." }
+        },
+        { "label": { "en": "Decline to judge", "uk": "Відмовитися судити" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "At the well the woman empties her full buckets and fills them again, to have time. The boy's mother used to knead dough for the baker, two winters. Then she left, all of a sudden. The boy turned up last year, without her. “I won't tell you anything more,” says the woman, and waits for you to ask.",
+        "uk": "Біля криниці жінка виливає повні відра й набирає знову, щоб мати час. Мати того хлопця колись місила тісто в пекаря, дві зими. Потім раптом пішла. Хлопець з'явився торік, уже без неї. «Більше я вам нічого не скажу», каже жінка й чекає, щоб ви спитали."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her straight out whose he is", "uk": "Спитати навпростець, чий він" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“The baker's, whose else! Everybody knows. Only nobody has told the baker that we know.” It does her good, and while she is at it you learn who in the village has whose ears.", "uk": "«Та пекарів же! Усі знають. Тільки пекареві ніхто не казав, що ми знаємо». Їй легшає, і заразом ви дізнаєтеся, в кого в селі чиї вуха." }
+        },
+        {
+          "label": { "en": "Ask her to come into the bakery with you", "uk": "Попросити її зайти до пекарні з вами" },
+          "approach": "leadership", "stake": "standing", "gives": "ally",
+          "good": { "en": "She takes off the yoke, shakes out her skirt and says she has long wanted to. Two more come after her, for bread, or so they say.", "uk": "Вона знімає коромисло, обтрушує спідницю і каже, що давно хотіла. За нею рушають ще двоє, нібито по хліб." },
+          "bad": { "en": "She remembers at once that she has a cow. At the window they are already whispering that strangers are stirring people up.", "uk": "Вона одразу пригадує, що в неї корова. Під вікном уже шепочуться, що чужі баламутять людей." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The baker does not know how to stand idle. He unties the boy and puts him to a kneading trough: let the thief be of use while you think. He takes the other one himself. The dough smacks, and at the window nobody says a word.",
+        "uk": "Стояти без діла пекар не вміє. Він розв'язує хлопцеві руки й ставить його до діжі: хай і злодій буде при роботі, доки ви думаєте. Сам стає до другої. Тісто чвакає, під вікном мовчать."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the two of them knead", "uk": "Придивитися, як вони місять" },
+          "approach": "scouting", "stake": "time", "gives": "truth",
+          "good": { "en": "Both are left-handed. Both slap the dough twice and then blow the flour off the wrist. The baker sees what you are looking at and puts his hand under his apron.", "uk": "Обидва шульги. Обидва ляскають по тісту двічі, а тоді здувають борошно із зап'ястка. Пекар помічає ваш погляд і ховає руку під фартух." },
+          "bad": { "en": "You come too close and get a cloud of flour in the eyes. By the time you have wiped them, the dough is under a cloth.", "uk": "Ви підходите заблизько й дістаєте хмару борошна в очі. Доки протираєте, тісто вже накрите рушником." }
+        },
+        {
+          "label": { "en": "Look into the boy's bag", "uk": "Зазирнути в хлопцеву торбу" },
+          "approach": "thievery", "stake": "standing", "gives": "clue",
+          "good": { "en": "A spoon, a shirt and an old wooden stamp for marking bread. On the baker's shelf every loaf has the same mark.", "uk": "Ложка, сорочка і стара дерев'яна печатка, якою мітять хліб. На полиці в пекаря кожна хлібина з таким самим знаком." },
+          "bad": { "en": "The boy sees your hand in his bag and asks if people are judged for that too. At the window they laugh, and not at him.", "uk": "Хлопець бачить вашу руку в своїй торбі й питає, чи за це теж судять. Під вікном сміються, і не з нього." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The baker says, louder than he needs to: “He could have asked! When a man asks, he is given.” “I did ask,” says the boy. “Last year. I came and told you who my mother was, and whose I am.” The peel stops in the baker's hands. “You said you didn't remember any such woman.”",
+        "uk": "Пекар каже гучніше, ніж треба: «Хоч би попросив! Коли людина просить, їй дають». «Я просив», озивається хлопець. «Торік. Прийшов і сказав, хто моя мати й чий я». Пекар завмирає з лопатою. «А ви сказали, що такої не пам'ятаєте»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the baker if he remembers now", "uk": "Спитати пекаря, чи пам'ятає тепер" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "The baker scrapes the trough, though it is clean. “I remember,” he says to the trough. For the first time the boy looks away from him.", "uk": "Пекар шкребе діжу, хоч вона чиста. «Пам'ятаю», каже він до діжі. Хлопець уперше відводить від нього очі." },
+          "bad": { "en": "“That has nothing to do with the loaf!” roars the baker, and a sieve falls off the shelf. You are advised to judge what you are paid for.", "uk": "«Це до хлібини не стосується!» гримає пекар, аж решето падає з полиці. Вам радять судити те, за що платять." }
+        },
+        {
+          "label": { "en": "Shout that there is a cow in the cabbages", "uk": "Гукнути у вікно, що корова в капусті" },
+          "approach": "deceit", "stake": "time", "gives": "opened",
+          "good": { "en": "In a moment there is nobody at the window. Without an audience the baker grows half a head shorter and sits down on the sack, next to the boy.", "uk": "За мить під вікном нікого. Без глядачів пекар нижчає на пів голови й сідає на мішок, поруч із хлопцем." },
+          "bad": { "en": "Nobody believes it: here everyone knows his own cow by sight, and they are all in the byre. The crowd at the window only grows.", "uk": "Ніхто не вірить: свою корову тут кожен знає в обличчя, і всі вони в хліві. Людей під вікном стає ще більше." }
+        },
+        {
+          "label": { "en": "Tell the baker that the village has long known", "uk": "Сказати пекареві, що село давно знає" },
+          "stake": "standing", "gives": "won", "needs": "truth",
+          "good": { "en": "The baker turns to the window. One after another they take off their hats. You get some dark looks: such things are not said aloud here.", "uk": "Пекар обертається до вікна. Там один по одному знімають шапки. На вас дивляться косо: такого тут уголос не кажуть." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The loaf lies on the table. The baker puts the judge's silver down beside it and grumbles: “Well, judge, then.” The boy looks at the door, the baker looks at the boy. At the window somebody is breathing again.",
+      "uk": "Хлібина лежить на столі. Пекар кладе поруч срібло за суд і бурчить: «Ну, присуджуйте». Хлопець дивиться на двері, пекар дивиться на хлопця. Під вікном знову хтось сопе."
+    },
+    "options": [
+      { "label": { "en": "Rule that he work it off here, at the oven", "uk": "Присудити: хай відробляє тут, біля печі" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Give him the loaf and let him go", "uk": "Віддати йому хлібину й відпустити" }, "kind": "safe" },
+      { "label": { "en": "Take the silver and rule as the baker wishes", "uk": "Узяти срібло й присудити, як скаже пекар" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Three loaves, so three years at the oven, and the master feeds him. The baker grumbles that it is rather he who is being punished. But he has a second apron already: it hangs behind the door, washed, and it is just the boy's size. You are paid for the judging, as promised, and given a loaf for the road. Not a burnt one.", "uk": "Три хлібини, отже, три роки біля печі, на господаревих харчах. Пекар бурчить, що караєте ви радше його. Але другий фартух у нього вже є: висить за дверима, випраний, і якраз на хлопця. За суд вам платять, як обіцяли, та ще й дають хлібину на дорогу. Не підгорілу." },
+    "part": { "en": "The boy goes out with the loaf under his arm, and nobody stops him. The baker counts out your fee and looks somewhere past you. Then he takes the key to the back door, turns it over in his hands and hangs it on its nail again. The door stays unlocked.", "uk": "Хлопець виходить із хлібиною під пахвою, і ніхто його не спиняє. Пекар відраховує вам за суд і дивиться кудись повз вас. Потім бере ключ від задніх дверей, крутить його в руках і вішає назад на цвях. Двері лишаються незамкнені." },
+    "fail": { "en": "They hear you out, and then everybody speaks at once: the baker, the window and some woman with a yoke. Under cover of the noise the boy gets up and walks out. The loaf stays on the table, and nobody takes it. The baker sweeps the silver back into his apron, and it does not seem the moment to mention your fee.", "uk": "Вас вислухали, а тоді заговорили всі разом: пекар, вікно і якась жінка з коромислом. Хлопець під той галас устає і виходить. Хлібина лежить на столі, ніхто її не бере. Срібло пекар згрібає назад у фартух, і нагадати йому про плату якось не випадає." },
+    "dark": { "en": "You rule that he be driven out of the village, loudly and for money. The boy takes an old bread stamp from his bag, lays it on the table and goes. The baker pays twice what he promised and asks you not to come here again. The stamp stays shut in his fist.", "uk": "Ви присуджуєте гнати його із села, голосно й за гроші. Хлопець виймає з торби стару печатку для хліба, кладе її на стіл і йде. Пекар платить удвічі більше, ніж обіцяв, і просить більше сюди не заходити. Печатка лишається в нього в кулаці." },
+    "refused": { "en": "“Everybody is wise until there is judging to be done,” says the baker. From the doorstep you hear him ask the boy if he has eaten anything today. You do not hear the answer.", "uk": "«Усі мудрі, доки судити не треба», каже пекар. Уже з порога ви чуєте, як він питає хлопця, чи той сьогодні хоч щось їв. Відповіді не чути." }
+  }
+}

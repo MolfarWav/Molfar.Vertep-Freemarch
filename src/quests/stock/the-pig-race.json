@@ -1,0 +1,100 @@
+{
+  "id": "the-pig-race",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The favourite lies down", "uk": "Фаворитка лягла" },
+  "asker": { "en": "The warden of the fair", "uk": "Наглядач ярмарку" },
+  "trouble": {
+    "en": "Our pig race is the pride of the fair, and the favourite has lain down in the middle of the track and will not rise. Her owner shouts poison and points at a widow. Find out who did it before the rerun and before the fists.",
+    "uk": "Свинячі перегони в нас окраса ярмарку, а фаворитка лягла посеред доріжки й не встає. Господар кричить, що отруїли, і тицяє на вдову. З'ясуйте, хто це зробив, поки не почався повторний забіг і поки не почались кулаки."
+  },
+  "truth": {
+    "en": "The winner goes on the spit for the feast. The owner's young son fed his sow beer so she would lose and live; she sleeps in his bed when it is cold.",
+    "uk": "Переможницю смажать на бенкет. Малий син господаря напоїв свою льоху пивом, щоб вона програла й лишилася жити; у холоди вона спить у нього в ліжку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A rope track, a crowd and a big spotted sow lying across it with her legs in the air. Now and then she grunts something tender. Her owner, a broad farmer, is pulling her ear and blaming the widow from the next street, whose thin black pig is the only rival. The warden wants it settled before the rerun.",
+        "uk": "Доріжка, обведена мотузкою, юрба, а впоперек лежить велика плямиста льоха, ногами догори. Час від часу вона щось ніжно рохкає. Господар, кремезний хазяїн, смикає її за вухо й винуватить вдову з сусідньої вулиці: її худа чорна свинка тут єдина суперниця. Наглядач хоче розібратися до повторного забігу."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the sow over, snout to tail", "uk": "Оглянути льоху від рильця до хвоста" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Her eyes are merry, her belly round, her breath sweet with malt. This pig has not been poisoned. She has been treated.", "uk": "Очі веселі, черево кругле, дух солодкий, солодовий. Цю свиню не труїли. Її пригощали." },
+          "bad": { "en": "The sow takes you for a pillow and rolls over. You get out from under her slowly and with help.", "uk": "Льоха бере вас за подушку й перевертається. Вибираєтеся ви з-під неї довго і з чужою поміччю." }
+        },
+        {
+          "label": { "en": "Hear what the widow says to the charge", "uk": "Вислухати, що скаже на це вдова" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“Poison my rival? I would pay her to win,” the widow says, and nods at her bony pig. “Look at this one. Who would roast her?”", "uk": "«Труїти суперницю? Та я б їй доплатила, аби виграла», каже вдова й киває на свою кощаву свинку. «Гляньте на цю. Хто її смажитиме?»" },
+          "bad": { "en": "The widow hears only that strangers have come to judge her. Half the crowd sides with her, and the other half now dislikes you too.", "uk": "Вдова чує тільки, що прийшли чужі її судити. Пів юрби стає за неї, а друга половина тепер не любить і вас." }
+        },
+        { "label": { "en": "Leave the fair to its pigs", "uk": "Лишити ярмарок із його свиньми" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Over the sty hangs a garland: the winner, the warden explains with pride, goes on the spit for the evening feast. A small boy stands by the pen with straw in his hair and an air of great innocence. Every time his father says “poison”, the boy looks at his shoes.",
+        "uk": "Над кошарою висить вінок: переможницю, з гордістю пояснює наглядач, увечері смажать на бенкет. Біля загону стоїть малий хлопець, у волоссі солома, а на виду превелика невинність. Щоразу, коли батько каже «отрута», малий дивиться собі на черевики."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig about in the straw of the pen", "uk": "Порити солому в загоні" },
+          "approach": "scouting", "stake": "wound", "gives": "truth",
+          "good": { "en": "Under the trough lies an empty beer jug, licked clean. The boy sees you find it and turns the colour of a beetroot.", "uk": "Під коритом лежить порожній глек з-під пива, вилизаний до блиску. Малий бачить знахідку й стає кольору буряка." },
+          "bad": { "en": "The pen has other tenants, and one of them is a goose. You leave with a pinched hand and nothing in it.", "uk": "У загоні є й інші мешканці, зокрема гусак. Ви виходите з ущипнутою рукою, і в руці нічого." }
+        },
+        {
+          "label": { "en": "Take the boy aside, away from his father", "uk": "Відвести малого вбік, подалі від батька" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He holds out for as long as it takes to eat an apple. Then he says that the sow is called after his granny and he is not giving her to any feast.", "uk": "Він тримається рівно стільки, скільки треба, щоб з'їсти яблуко. Тоді каже, що льоху назвали на честь бабусі і він її ні на який бенкет не віддасть." }
+        },
+        {
+          "label": { "en": "Buy the warden a mug and ask about the prize", "uk": "Почастувати наглядача й розпитати про приз" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Over the mug the warden admits he hates the roast: the cook burns it every year, and he has to praise it.", "uk": "За кухлем наглядач признається, що сам не любить тієї печені: кухар щороку її пересмажує, а він мусить хвалити." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "The boy leads you into the pen. The sow lifts her head, knows him and tries to stand, which ends badly for the fence. “Just so she loses,” the boy whispers. “Can she lose and still be sober?”",
+        "uk": "Малий заводить вас у загін. Льоха підводить голову, впізнає його й пробує встати, що погано кінчається для огорожі. «Аби тільки програла», шепоче малий. «А можна програти й бути тверезою?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the sow round the pen till her head clears", "uk": "Поводити льоху по загону, щоб вихмелилася" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "Three rounds, a bucket of cold water, and she stands on four legs again. She looks at the boy as if he owes her a lot.", "uk": "Три кола, відро холодної води, і вона знову стоїть на чотирьох. На малого дивиться так, ніби він їй багато винен." },
+          "bad": { "en": "She walks fine. You walk less fine: she stepped on your foot at the first turn and stayed there.", "uk": "Вона ходить добре. Ви гірше: на першому ж повороті вона стала вам на ногу й там і лишилася." }
+        },
+        {
+          "label": { "en": "Promise the boy to think of something", "uk": "Пообіцяти малому щось вигадати" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "The boy spits on his palm and holds it out. You shake it. The sow belches, which also counts.", "uk": "Малий плює на долоню й простягає. Ви тиснете руку. Льоха гикає, і це теж рахується." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The warden rings for the rerun. The farmer pushes his sow to the line, the widow carries her pig there under her arm. The cook is already sharpening the spit. Everybody looks at you, because you were the ones meant to find out who did it.",
+      "uk": "Наглядач дзвонить на повторний забіг. Хазяїн штовхає льоху до старту, вдова несе свою свинку під пахвою. Кухар уже гострить рожен. Усі дивляться на вас, бо це ж ви мали з'ясувати, хто винен."
+    },
+    "options": [
+      { "label": { "en": "Talk the warden into a wreath for the winner, not a spit", "uk": "Умовити наглядача: переможниці вінок, а не рожен" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Say it was spoiled mash and let the race run", "uk": "Сказати, що то зіпсована бражка, і хай біжать" }, "kind": "safe" },
+      { "label": { "en": "Bet on the black pig and say nothing", "uk": "Поставити на чорну свинку й промовчати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The warden announces a new custom: the winner gets a wreath and lives as the pig of the fair. The spotted sow wins by a snout, sober and offended. The cook fries sausages, the boy hugs his granny's namesake, and the warden pays you gladly.", "uk": "Наглядач оголошує новий звичай: переможниця дістає вінок і живе як ярмаркова свиня. Плямиста льоха виграє на рильце, твереза й ображена. Кухар смажить ковбаси, малий обіймає бабусину тезку, а наглядач радо вам платить." },
+    "part": { "en": "The spotted sow comes in last and falls asleep at the line. The black pig wins, the cook takes one look at her and sends for sausages. The farmer grumbles about luck, the boy beams, and you get a few coins for keeping order.", "uk": "Плямиста приходить остання й засинає просто на фініші. Виграє чорна, кухар раз на неї глипає й посилає по ковбаси. Хазяїн бурчить про невезіння, малий сяє, а вам дають трохи грошей за лад." },
+    "fail": { "en": "The sow, now wide awake, wins with half the track to spare. The garland goes round her neck, the cook comes for her, and the boy cries so loudly that the warden pays nobody and leaves the fair early.", "uk": "Льоха, тепер уже геть бадьора, виграє із запасом у пів доріжки. На шию їй чіпляють вінок, кухар іде по неї, а малий так голосить, що наглядач нікому не платить і йде з ярмарку раніше." },
+    "dark": { "en": "You take the bet at fine odds, and the drunk sow loses as planned. The bookmaker pays, the boy gets his sow, but the farmer hears who bet against her and says so to the whole fair.", "uk": "Ставку ви берете за добрим розкладом, і п'яна льоха програє, як і задумано. Вам платять, малий лишає свою льоху, але хазяїн чує, хто ставив проти неї, і розповідає про це всьому ярмарку." },
+    "refused": { "en": "Behind you the crowd is still arguing about poison. The sow sings to herself in the dust, quite happy, and has no idea how much depends on her.", "uk": "Позаду юрба ще сперечається про отруту. Льоха наспівує собі в поросі, цілком щаслива, і гадки не має, скільки від неї залежить." }
+  }
+}

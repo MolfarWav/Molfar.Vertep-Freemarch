@@ -1,0 +1,145 @@
+{
+  "id": "the-hungry-patrol",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "A tax that does not exist", "uk": "Мито, якого нема" },
+  "asker": { "en": "A carter with a load of apples", "uk": "Візник із возом яблук" },
+  "trouble": {
+    "en": "A patrol holds my cart at the bridge for a road tax. There's no such tax, I've driven this road since I had teeth. They're very polite about it, which is worse. Talk to them before my apples go soft.",
+    "uk": "Патруль тримає мій віз біля мосту через мито. Нема такого мита, я цією дорогою їжджу, відколи зуби маю. Вони дуже чемні, а це ще гірше. Поговоріть із ними, поки мої яблука не помліли."
+  },
+  "truth": {
+    "en": "The patrol has gone unpaid for months. The sergeant is too ashamed to beg, so he invented a tax, and all the while the village has been feeding his men in secret.",
+    "uk": "Патрулю місяцями не платять. Сержантові соромно просити, тож він вигадав мито, а село весь цей час потай годує його людей."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A pole across the bridge, three soldiers in patched coats, and a sergeant with a polished buckle and boots that let in the daylight. He writes the tax into a book with great care: payable in apples, bread, or anything that can be eaten. The soldiers look at the cart the way dogs look at a table.",
+        "uk": "Через міст жердина, троє вояків у латаних каптанах і сержант із начищеною пряжкою та чоботами, крізь які видно світ. Він старанно записує мито в книгу: платити яблуками, хлібом або чимось, що можна з'їсти. Вояки дивляться на віз, як собаки на стіл."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask to see the order for this tax", "uk": "Попросити показати наказ про це мито" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "There is no order. The book is a list of everything taken since the tax began, down to the last apple, with a promise to pay it all back written at the top.", "uk": "Наказу нема. Книга це перелік усього, що взято, відколи почалося мито, до останнього яблука, а вгорі написано обіцянку все повернути." },
+          "bad": { "en": "The sergeant shows you a paper with a fine seal. By the time you see it is an old order about roadside ditches, he has put it away.", "uk": "Сержант показує папір із гарною печаткою. Поки ви розгледіли, що це старий наказ про придорожні рови, він його вже сховав." }
+        },
+        {
+          "label": { "en": "Ask the soldiers when they last ate", "uk": "Спитати вояків, коли вони востаннє їли" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The youngest speaks before the sergeant can stop him: “Properly? When we were last paid.” The sergeant shuts his book.", "uk": "Наймолодший розтуляє рота раніше, ніж сержант устигає його спинити: «По-людськи? Тоді, як востаннє платили». Сержант закриває книгу." },
+          "bad": { "en": "They take it for mockery. The pole stays down, and now they are polite to you as well.", "uk": "Вони сприймають це як глузування. Жердина лишається, а тепер вони чемні й з вами." }
+        },
+        { "label": { "en": "Leave the carter to his apples", "uk": "Лишити візника з його яблуками" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The sergeant draws himself up and says his men want for nothing. Nobody believes him, and he knows it. The youngest soldier studies his boots. The carter, who came here to quarrel, has quietly put three apples on the pole.",
+        "uk": "Сержант випрямляється й каже, що його люди забезпечені всім. Ніхто йому не вірить, і він це знає. Наймолодший вояк розглядає свої чоботи. Візник, що йшов сваритися, нишком поклав на жердину три яблука."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the sergeant straight when pay last came", "uk": "Спитати сержанта прямо, коли востаннє була платня" },
+          "approach": "leadership", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "Long ago. He has written to his captain, many times. The captain does not write back. “We are not beggars,” he says. “So we are a tax.”", "uk": "Давно. Він писав капітанові, багато разів. Капітан не відповідає. «Ми не жебраки», каже він. «Тож ми мито»." },
+          "bad": { "en": "He orders you off the bridge, and his voice cracks halfway. His men look away.", "uk": "Він наказує вам зійти з мосту, і голос зривається на півслові. Його люди відводять очі." }
+        },
+        {
+          "label": { "en": "Share out your own bread without a word", "uk": "Мовчки роздати свій хліб" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "The soldiers eat standing, fast, as men eat who are not sure of the next time. The sergeant takes his share last and turns his back to eat it.", "uk": "Вояки їдять стоячи й швидко, як їдять ті, хто не певен, коли буде наступного разу. Сержант бере свою частку останнім і їсть, одвернувшись." }
+        },
+        {
+          "label": { "en": "Pretend you heard nothing", "uk": "Удати, що нічого не чули" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "The sergeant gives you a short, grateful nod and goes back to his book, very slowly.", "uk": "Сержант коротко й вдячно киває вам і повертається до книги, дуже повільно." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The sergeant reads the tax out again, properly: so many apples a wheel, and a few more for the horse. The carter goes the colour of a beetroot. The soldiers stand in a row and look past you at something far away and edible.",
+        "uk": "Сержант знову зачитує мито, як годиться: стільки-то яблук із колеса й іще кілька за коня. Візник буряковіє. Вояки стоять рядком і дивляться повз вас, на щось далеке й їстівне."
+      },
+      "options": [
+        {
+          "label": { "en": "Haggle the tax down", "uk": "Виторгувати мито меншим" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "You get it down to a hatful, and the sergeant writes it in his book with a note: “by agreement”. The carter grumbles, but he is already eyeing his hat.", "uk": "Ви збиваєте його до повного капелюха, і сержант записує в книгу з приміткою «за згодою». Візник бурчить, але вже приміряється до капелюха." },
+          "bad": { "en": "Every time you bring the price down, the sergeant adds the horse back on. The carter starts haggling with you instead.", "uk": "Щоразу, як ви збиваєте ціну, сержант знову додає коня. Візник починає торгуватися вже з вами." }
+        },
+        {
+          "label": { "en": "Sit on the cart and wait them out", "uk": "Сісти на віз і пересидіти їх" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "You wait. They wait. One soldier sits down. Then another. The sergeant pretends not to notice, and that is how you see how tired they are.", "uk": "Ви чекаєте. Вони чекають. Один вояк сідає. Тоді другий. Сержант удає, що не помічає, і саме з цього видно, які вони втомлені." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Beyond the bridge lies a village. A woman comes out of the last yard with a covered pot and a loaf under her arm, looks round as if she were carrying stolen goods, and creeps along the hedges towards the soldiers' hut. The smell of the pot reaches the bridge before she does.",
+        "uk": "За мостом село. З останнього двору виходить жінка з накритим горщиком і хлібиною під пахвою, озирається, ніби несе крадене, і йде попід тинами до хатини вояків. Запах із горщика долітає до мосту раніше за неї."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the pot without being seen", "uk": "Непомітно піти за горщиком" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "She sets the pot on the sill of the hut, knocks twice and runs. Another pot, from another yard, is there already.", "uk": "Вона ставить горщик на підвіконня хатини, стукає двічі й тікає. Там уже стоїть інший горщик, з іншого двору." },
+          "bad": { "en": "She sees you, takes fright and walks straight home with the pot, as if she had only stepped out for air.", "uk": "Вона помічає вас, лякається й несе горщик просто назад додому, наче вийшла подихати." }
+        },
+        {
+          "label": { "en": "Offer to carry the pot for her", "uk": "Запропонувати донести горщик" },
+          "stake": "wound", "gives": "truth",
+          "good": { "en": "The handle burns. The whole village feeds them, she says, since the sergeant drove a band off the ford. But he must not know, he would die of shame. So they knock and run.", "uk": "Ручка гаряча. Усе село їх годує, каже вона, відколи сержант прогнав ватагу від броду. Тільки йому знати не можна, згорить від сорому. Тож стукають і тікають." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the hut the sergeant sits writing yet another letter to his captain, crossing out more than he keeps. Two pots stand on the sill, and he has not touched them. On the wall hangs a list of his men with a space beside each for pay, and every space is empty.",
+        "uk": "У хатині сержант пише ще одного листа капітанові й закреслює більше, ніж лишає. На підвіконні два горщики, і він їх не торкається. На стіні список його людей, біля кожного місце для платні, і всі місця порожні."
+      },
+      "options": [
+        {
+          "label": { "en": "Help him write a letter the captain can't ignore", "uk": "Допомогти написати листа, якого капітан не знехтує" },
+          "approach": "lore", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "You keep it short: the bridge, the men, the empty spaces, and what becomes of a road when its patrol goes home. He reads it twice and signs it hard.", "uk": "Ви пишете коротко: міст, люди, порожні місця і що буває з дорогою, коли патруль іде додому. Він перечитує двічі й підписує з натиском." },
+          "bad": { "en": "Your letter comes out longer and angrier than his. He reads it, shakes his head and goes back to his own.", "uk": "Ваш лист виходить довший і сердитіший за його власний. Він читає, хитає головою й повертається до свого." }
+        },
+        {
+          "label": { "en": "Tell him the village knows", "uk": "Сказати йому, що село знає" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "shaken",
+          "good": { "en": "He sits very still. Then he lifts the lid off one of the pots, smells it, and laughs once: not happily, but not badly either.", "uk": "Він сидить нерухомо. Тоді знімає накривку з одного горщика, нюхає й коротко сміється: невесело, але й не зле." },
+          "bad": { "en": "He flushes up to his hairline and orders the pots returned to every yard. His men look at you as if you had eaten their supper.", "uk": "Він червоніє до самого волосся й наказує рознести горщики по дворах. Його люди дивляться на вас так, наче це ви з'їли їхню вечерю." }
+        },
+        {
+          "label": { "en": "Bring the woman with the pot inside", "uk": "Завести до хатини жінку з горщиком" },
+          "stake": "standing", "gives": "ally", "needs": "truth",
+          "good": { "en": "She stands in the doorway with her pot and tells him plainly that he chased off a band and the village has a long memory. He has nothing to say to that.", "uk": "Вона стає в дверях із горщиком і прямо каже йому, що він прогнав ватагу, а село пам'ятає добро довго. На це йому нема що сказати." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The carter waits by his cart, the soldiers wait by the pole, and a few village women have come to the end of the bridge, very obviously carrying nothing at all. The sergeant stands in the middle with his book. Whatever is settled at this bridge, he will have to live with it in front of everyone.",
+      "uk": "Візник чекає біля воза, вояки біля жердини, а на край мосту вийшло кілька сільських жінок, дуже показово з порожніми руками. Сержант стоїть посередині з книгою. Хоч що тут вирішать, йому з цим жити в усіх на очах."
+    },
+    "options": [
+      { "label": { "en": "Turn the tax into a fair bargain: food for guarding", "uk": "Обернути мито на чесну угоду: харчі за охорону" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Pay the carter's tax and drive on", "uk": "Заплатити за візника мито й рушати далі" }, "kind": "safe" },
+      { "label": { "en": "Report the patrol to the captain as cart robbers", "uk": "Донести капітанові, що патруль грабує вози" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The women and the sergeant strike their bargain out loud, so that nobody need pretend any more: the village feeds the patrol, the patrol keeps the road and the ford. The pole comes up for good. The carter, oddly cheerful, pays you and leaves a sack of apples by the hut, for the tax.", "uk": "Жінки й сержант домовляються вголос, щоб нікому більше не вдавати: село годує патруль, а патруль стереже дорогу й брід. Жердину піднімають назовсім. Візник, на диво веселий, платить вам і лишає біля хатини мішок яблук, на мито." },
+    "part": { "en": "The carter's apples pay the tax, and the cart rolls over the bridge. The sergeant writes it all down carefully, with a promise to pay it back. The carter gives you a little, and a little less than he meant to, because of the apples.", "uk": "Мито сплачено візниковими яблуками, і віз перекочується через міст. Сержант старанно записує все в книгу, з обіцянкою повернути. Візник дає вам трохи, і трохи менше, ніж збирався, через яблука." },
+    "fail": { "en": "Voices rise, and the pole stays down. The carter turns round and goes the long way, cursing you as heartily as the patrol. The sergeant writes in his book that the tax was refused, and underlines it twice.", "uk": "Слова дедалі гучнішають, а жердина так і лежить. Візник завертає й їде в обхід, клянучи вас не менше, ніж патруль. Сержант записує в книгу, що мита не сплачено, і підкреслює двічі." },
+    "dark": { "en": "The captain's men pay you for the report and march the patrol away in a line. The pole is gone from the bridge, and so is the patrol. In the village the women watch you pass and say nothing at all.", "uk": "Капітанові люди платять вам за донос і відводять патруль рядочком. Жердини на мосту більше нема, як і патруля. У селі жінки мовчки дивляться, як ви проходите." },
+    "refused": { "en": "The carter begins counting his apples aloud, as slowly as he can, to spite somebody.", "uk": "Візник починає вголос лічити яблука, якомога повільніше, комусь на зло." }
+  }
+}

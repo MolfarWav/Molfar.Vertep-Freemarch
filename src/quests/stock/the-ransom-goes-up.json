@@ -1,0 +1,167 @@
+{
+  "id": "the-ransom-goes-up",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The ransom goes up", "uk": "Викуп дорожчає" },
+  "asker": { "en": "A merchant with a strongbox", "uk": "Купець зі скринькою" },
+  "trouble": { "en": "Robbers are holding my son. First they wanted the price of a horse, then of two, and now of a whole shop. The moment I have scraped it together, a new letter comes. Come with me, for I no longer understand who it is I am bargaining with.", "uk": "Розбійники тримають мого сина. Спершу хотіли, як за коня, потім, як за двох, а тепер, як за цілу крамницю. Щойно назбираю, приходить новий лист. Ходіть зі мною, бо я вже не розумію, з ким торгуюся." },
+  "truth": { "en": "The son writes the letters himself. He has joined the robbers and raises the price each time, because he wants to learn at what sum his father will say: too dear.", "uk": "Листи пише сам син. Він пристав до розбійників і щоразу піднімає ціну, бо хоче дізнатися, на якій сумі батько скаже: задорого." },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the middle of a crossroads a merchant sits on an iron box. The robbers who hold his son have sent a third letter, and again they want more. He asks you to go with him to hand over the money. The letters are wrapped in clean linen and smoothed flat, like the deeds of a house.",
+        "uk": "Посеред роздоріжжя на залізній скриньці сидить купець. Розбійники, що тримають його сина, прислали вже третього листа і знову правлять більше. Він просить піти з ним, коли віддаватиме гроші. Листи загорнуті в чисту тканину й розгладжені, як папери на хату."
+      },
+      "options": [
+        {
+          "label": { "en": "Compare the three letters", "uk": "Порівняти всі три листи" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The lines are straight, the sums stand in a column, and below there is a stroke and a total. Somewhere this robber has learned to keep accounts.", "uk": "Рядки рівні, суми стовпчиком, унизу риска й підсумок. Десь цей розбійник навчився вести рахунки." },
+          "bad": { "en": "Half of the words the merchant has blurred with tears, and the other half you smudge with a wet finger. He takes the letters back and lays them out to dry.", "uk": "Половину слів розмив сльозами купець, другу половину ви розтираєте мокрим пальцем. Він забирає листи й розкладає сушитися." }
+        },
+        {
+          "label": { "en": "Count over with him what is in the box", "uk": "Перелічити з ним, що є в скриньці" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Silver, two rings, and at the bottom a bill of sale: the shop is gone. “Don't tell my son when you see him. He never asked.” The counting takes a long time.", "uk": "Срібло, два персні, а на дні купча: крамницю продано. «Синові не кажіть, як побачите. Він не питав». Лічите ви довго." }
+        },
+        { "label": { "en": "Advise him to stop paying", "uk": "Порадити йому більше не платити" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The money is to be put in the hollow of a dead oak, and then everybody is to go away. The oak can be seen for miles, and the hollow is neatly lined with a clean rag. The merchant holds his box with both hands. “And if they do it again?” he asks. “I have no more.”",
+        "uk": "Гроші велено покласти в дупло сухого дуба й піти геть. Дуб видно звідусіль, дупло дбайливо вистелене чистою ганчіркою. Купець тримає скриньку обома руками. «А як вони знову?» питає він. «У мене більше нема»."
+      },
+      "options": [
+        {
+          "label": { "en": "Lie in wait in the bushes by the oak", "uk": "Засісти в кущах навпроти дупла" },
+          "approach": "hunting", "stake": "wound", "gives": "lead", "risks": "noticed",
+          "good": { "en": "A man in a cook's apron comes for the money, looks into the hollow, sighs and goes back. He leaves a trail like a cow's.", "uk": "По гроші приходить чоловік у кухарському фартусі, зазирає в дупло, зітхає і йде назад. Слід після нього, як після корови." },
+          "bad": { "en": "You have sat down on an anthill. Nobody sits on an anthill in silence for long, and the bushes opposite say: “Aha.”", "uk": "Ви сіли на мурашник. Мовчки на мурашнику довго не всидиш, і кущі навпроти кажуть: «Ага»." }
+        },
+        {
+          "label": { "en": "Follow the path that leads from the oak", "uk": "Піти стежкою, що веде від дуба" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "The path was trodden by people who do not fear visitors: apple cores, a button, a fresh notch at every turn so as not to get lost.", "uk": "Стежку втоптали люди, які гостей не бояться: недогризки, ґудзик, на кожному повороті свіжа зарубка, щоб не заблукати." },
+          "bad": { "en": "The path brings you straight to two sentries playing at dice. They do not at all want to notice you, but they have to.", "uk": "Стежка виводить просто на двох чатових, які грають у кості. Їм страшенно не хочеться вас помічати, але доводиться." }
+        },
+        {
+          "label": { "en": "Put a note in the hollow instead of money", "uk": "Покласти в дупло записку замість грошей" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "You had to wait. The answer is one word: “How much?” The hand is the same as in the letters, only this time it shook.", "uk": "Чекати довелося. У відповіді одне слово: «Скільки?» Рука та сама, що в листах, тільки цього разу вона тремтіла." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "You are taken prisoner, but not with much conviction. Two men with cudgels discuss whether to blindfold you, but they have only one kerchief between them. “You had better just walk,” begs the elder. “Only don't remember the way, or we shall catch it.”",
+        "uk": "Вас беруть у полон, але якось невпевнено. Двоє з кийками радяться, чи не зав'язати вам очі, та хустка в них одна. «Ідіть краще самі», просить старший. «Тільки дорогу не запам'ятовуйте, бо нам перепаде»."
+      },
+      "options": [
+        {
+          "label": { "en": "Remember the way", "uk": "Запам'ятовувати дорогу" },
+          "approach": "survival", "stake": "time", "gives": "opened",
+          "good": { "en": "A brook, a fallen birch, smoke behind the rise. Now you can find your way back without any guides.", "uk": "Струмок, повалена береза, дим за горбом. Назад ви тепер дійдете й без провідників." },
+          "bad": { "en": "You look about you so hard that you cross the same brook twice. The escort waits and is sorry for you.", "uk": "Ви так роздивляєтеся довкола, що двічі переходите той самий струмок. Конвой чекає і співчуває." }
+        },
+        {
+          "label": { "en": "Ask them about their captive", "uk": "Розпитати їх про бранця" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "“About who? Oh, the clerk!” The elder digs the younger with his elbow. “The captive, that's right. He sits there. He suffers.”", "uk": "«Про кого? А, про писаря!» Старший штовхає меншого ліктем. «Про бранця, еге ж. Сидить. Страждає»." },
+          "bad": { "en": "They look at each other and say not another word, even between themselves. From here on you are led as is proper, with cudgels at the ready.", "uk": "Вони перезираються і більше не кажуть ні слова, навіть один одному. Далі вас ведуть, як належить, із кийками напоготові." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The camp is quite near, over the rise. Washing dries on a line, somebody is swearing over a cauldron, and the sentry has left his post to do his shirts. In the tent a young voice is patiently explaining to somebody that “at once” is two words.",
+        "uk": "Табір зовсім близько, за горбом. На мотузці сохне білизна, хтось лається над казаном, а чатовий покинув пост і пере. У наметі молодий голос терпляче пояснює комусь, що «негайно» пишеться разом."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl right up to the tent", "uk": "Підповзти до самого намету" },
+          "approach": "stealth", "stake": "wound", "gives": "truth",
+          "good": { "en": "Through a hole you can see an inkpot, a pile of paper and a clean shirt. You cannot see a chain. You can see a bowl with a second helping in it.", "uk": "Крізь дірку видно каламар, стос паперу й чисту сорочку. Ланцюга не видно. Видно миску з добавкою." },
+          "bad": { "en": "Nettles. You can see just what you saw from a distance, only now it stings as well.", "uk": "Кропива. Ви бачите те саме, що бачили й здалеку, тільки тепер воно ще й пече." }
+        },
+        {
+          "label": { "en": "Walk up to the cauldron and say good day", "uk": "Вийти до казана й привітатися" },
+          "approach": "leadership", "stake": "standing", "gives": "inside",
+          "good": { "en": "The cook, taken by surprise, fills a bowl for you too. Once a guest has a bowl in his hands, it is awkward to ask who he is.", "uk": "Кухар із несподіванки наливає й вам. Коли гість уже з мискою, питати, хто він такий, якось незручно." },
+          "bad": { "en": "The cook shouts, the line comes down, and the whole camp runs up. They are all angry with you, mostly about the washing.", "uk": "Кухар кричить, мотузка падає, і збігається весь табір. Сердяться на вас усі, і здебільшого через білизну." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The merchant's son sits at a barrel, not tied to anything, making a fair copy of the fourth letter. When he sees you, he covers the sum with his palm. The chief, a man with tired eyes, sits down beside you. “It's all his doing, we never asked,” he says. “Take him away, will you? He has started us an account book.”",
+        "uk": "Купців син сидить за бочкою, нічим не прив'язаний, і переписує начисто четвертого листа. Побачивши вас, накриває суму долонею. Ватажок, чоловік із утомленими очима, підсідає до вас. «Це він сам, ми не просили», каже він. «Заберіть його, га? Він завів нам книгу видатків»."
+      },
+      "options": [
+        {
+          "label": { "en": "Bargain with the chief for the lad", "uk": "Поторгуватися з ватажком за хлопця" },
+          "approach": "haggling", "stake": "coins", "gives": "ally",
+          "good": { "en": "The chief will let him go for less, then for nothing, then with a sack of groats thrown in. The lad hears it and turns red.", "uk": "Ватажок згоден віддати його дешевше, потім задарма, потім із мішком крупи на додачу. Хлопець чує це й червоніє." },
+          "bad": { "en": "The chief had agreed already, but you began to bargain, and that woke the robber in him. He takes something from your purse “for the conversation”.", "uk": "Ватажок і так був згоден, але ви почали торгуватися, і в ньому прокинувся розбійник. Дещо з гаманця він бере «за розмову»." }
+        },
+        {
+          "label": { "en": "Slip the letter from under his hand", "uk": "Потягти в нього з-під руки листа" },
+          "approach": "thievery", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The sum has been struck out five times, and each time it is bigger. And under it, in small letters, for himself: “And this much, father?”", "uk": "Суму закреслено п'ять разів, і щоразу вона більша. А під нею дрібно, для себе: «Тату, а стільки?»" },
+          "bad": { "en": "You pull, he holds on, and the letter tears. You are left with a scrap that says “at once”. The camp is indignant: somebody is stealing from them!", "uk": "Ви тягнете, він тримає, і лист рветься. У вас лишається клапоть зі словом «негайно». Табір гуде: в них крадуть!" }
+        },
+        {
+          "label": { "en": "Ask the lad what he needs such money for", "uk": "Спитати хлопця, навіщо йому такі гроші" },
+          "approach": "oratory", "stake": "time", "gives": "truth",
+          "good": { "en": "“The money? For nothing.” He twirls the pen in his fingers. “My father knows the price of everything. I want to know it too.”", "uk": "«Гроші? Ні для чого». Він крутить у пальцях перо. «Батько всьому знає ціну. Я теж хочу знати»." },
+          "bad": { "en": "“That is no concern of yours,” he says in the merchant's very voice. “Every day like that,” nods the chief.", "uk": "«То не ваш клопіт», каже він точнісінько купцевим голосом. «Отак щодня», киває ватажок." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lad tells it himself. Once, in the shop, he said that he would go off to the robbers, and then let somebody pay for him. His father was weighing nails and did not look up: “Don't ask too much.” “I dare say he doesn't remember,” says the lad. “When he writes that it's too dear, I'll go back. Or not. I haven't decided.”",
+        "uk": "Хлопець розповідає сам. Якось у крамниці він сказав, що піде до розбійників і хай тоді за нього платять. Батько важив цвяхи й не підвів голови: «Багато не проси». «Він, мабуть, і не пам'ятає», каже хлопець. «Як напише, що задорого, я вернуся. Або ні. Ще не вирішив»."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him that the shop has been sold", "uk": "Сказати, що крамницю вже продано" },
+          "stake": "standing", "gives": "opened", "needs": "heard",
+          "good": { "en": "“What shop?” he asks. “All of it?” And he pushes the fourth letter away from him. The merchant had asked you to be silent, and now the lad knows that too.", "uk": "«Яку крамницю?» перепитує він. «Усю?» І відсуває від себе четвертого листа. Купець просив вас мовчати, і тепер хлопець знає й це." }
+        },
+        {
+          "label": { "en": "Tell him how his father carries the letters", "uk": "Розказати, як батько носить його листи" },
+          "approach": "oratory", "stake": "time", "gives": "deal",
+          "good": { "en": "In clean linen, smoothed flat. The lad says there are two mistakes in them, they ought to be put right. His voice has gone hoarse.", "uk": "У чистій тканині, розгладжені. Хлопець каже, що там дві помилки, треба було б виправити. Голос у нього сідає." },
+          "bad": { "en": "“That is how he carries all his bills,” says the lad. You are silent, for you are not sure that it is untrue.", "uk": "«Він так усі рахунки носить», каже хлопець. Ви мовчите, бо не певні, що це неправда." }
+        },
+        {
+          "label": { "en": "Take him by the collar and march him home", "uk": "Узяти його за комір і вести додому" },
+          "approach": "intimidation", "stake": "wound", "gives": "inside", "risks": "rift",
+          "good": { "en": "He comes, and quite easily, but at the edge of the camp he digs in his heels. He has long been waiting, it seems, to be taken by the collar. By somebody else.", "uk": "Він іде, і навіть легко, але на краю табору впирається. Здається, він давно чекав, щоб хтось просто взяв його за комір. Хтось інший." },
+          "bad": { "en": "He may be a clerk, but his elbows are sharp. The robbers look on with interest and do not interfere.", "uk": "Він хоч і писар, а лікті має гострі. Розбійники дивляться з цікавістю й не втручаються." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The merchant could not sit still under the oak and has found the camp by himself, covered in burrs. He puts the box on the ground between himself and his son. “That is everything. There is no more.” The son looks at the box. The chief and the cook are looking at it too.",
+      "uk": "Купець не всидів під дубом і знайшов табір сам, весь у реп'яхах. Він ставить скриньку на землю між собою і сином. «Тут усе. Більше нема». Син дивиться на скриньку. Ватажок і кухар теж на неї дивляться."
+    },
+    "options": [
+      { "label": { "en": "Sit on the box, so they must face each other", "uk": "Сісти на скриньку: хай дивляться один на одного" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Haggle the price down, from the shop to nothing", "uk": "Торгуватися за сина вниз, від крамниці до нуля" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Take the box while the two of them are silent", "uk": "Забрати скриньку, доки ті двоє мовчать" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The merchant is the first to give in: for a clerk like that, he says, a shop is too little. The son says there are two mistakes in the letters. They walk home together, arguing about the price of nails. The account book stays with the chief. And the merchant counts out your share from the box without haggling, and his son watches this in wonder.", "uk": "Купець не витримує перший: за такого писаря, каже, й крамниці мало. Син каже, що в листах дві помилки. Додому вони йдуть удвох і сперечаються про ціну на цвяхи. Книгу видатків лишили ватажкові. А вам купець відраховує зі скриньки, не торгуючись, і син дивиться на це з подивом." },
+    "part": { "en": "The son goes back, but he walks ten steps behind, and the merchant keeps turning round to see if he is coming. The robbers took something from the box “for his keep”, against a receipt that the captive wrote out himself. You were given a little as well. The father does not ask about the letters. The son seems to be waiting for him to.", "uk": "Син вертається, але йде на десять кроків позаду, і купець раз у раз озирається, чи той іде. Розбійники взяли зі скриньки «за харчі», під розписку, яку писав сам бранець. Вам теж дещо відрахували. Про листи батько не питає. Син, здається, чекає, коли той спитає." },
+    "fail": { "en": "They all spoke at once, the box went over, and the silver rolled into the grass. At that the robbers remembered who they were. When the noise dies down, they are gone, and so are the silver and the lad. The account book lies on a stump. The last entry is neat, in its column: “From father. Everything.”", "uk": "Усі заговорили разом, скринька перекинулася, і срібло покотилося в траву. Тут розбійники згадали, хто вони такі. Коли галас ущух, немає ні їх, ні срібла, ні хлопця. На пеньку лежить книга видатків. Останній запис рівний, стовпчиком: «Від батька. Усе»." },
+    "dark": { "en": "The box is heavy, but you manage. At first nobody comes after you: father and son have only just begun to talk. But now both the merchant and the robbers are looking for you, and, people say, together. The description of you that they hand about is very neat, all in a column.", "uk": "Скринька важка, але ви даєте собі раду. Погоні спершу немає: батько з сином саме почали говорити. Зате тепер вас шукають і купець, і розбійники, і, кажуть, разом. Ваші прикмети в них записані рівненько, стовпчиком." },
+    "refused": { "en": "The merchant nods, as if you had made a remark about the weather, gets up and takes the box in his arms. He walks to the oak alone, carefully, the way you walk with a full bowl.", "uk": "Купець киває, наче ви сказали щось про погоду, підводиться і бере скриньку на руки. Іде він до дуба сам, обережно, як ходять із повною мискою." }
+  }
+}

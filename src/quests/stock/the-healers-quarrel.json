@@ -1,0 +1,160 @@
+{
+  "id": "the-healers-quarrel",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "Two healers across the road", "uk": "Двоє лікарів через дорогу" },
+  "asker": { "en": "A carpenter with a bandaged hand", "uk": "Тесля з перев'язаною рукою" },
+  "trouble": {
+    "en": "Our village has an old herb-woman and a young barber who sets bones. Each says the other kills people. Go to one and the other won't touch you. My hand is going bad while they argue whose fault it is.",
+    "uk": "У нас є стара зіллярка й молодий цирульник, що вправляє кістки. Кожне каже, що друге людей морить. Підеш до одного, то другий тебе й пальцем не торкне. А мені рука гниє, поки вони з'ясовують, хто винен."
+  },
+  "truth": {
+    "en": "They are mother and son. He left for the town to learn the knife against her will, and she told him not to come back. He came back and set up across the road. Neither will speak first.",
+    "uk": "Вони мати й син. Він подався до міста вчитися різати всупереч її волі, і вона сказала, щоб не вертався. Він вернувся й осів через дорогу. Ніхто не хоче заговорити першим."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "One street, two doors facing each other. Over one hang bundles of drying herbs, over the other a polished brass basin. On a bench between them the sick sit in the sun and wait, afraid to choose. The carpenter unwraps his hand for you: a splinter wound, red and hot, with a line creeping up the wrist.",
+        "uk": "Одна вулиця, двоє дверей навпроти. Над одними висять в'язки сухого зілля, над другими начищений мідний таз. На лавці між ними сидять на сонці хворі й чекають, боячись вибрати. Тесля розмотує перед вами руку: рана від скалки, червона й гаряча, і вгору по зап'ястку повзе смужка."
+      },
+      "options": [
+        {
+          "label": { "en": "Clean the carpenter's wound yourselves", "uk": "Самим почистити теслі рану" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "shaken",
+          "good": { "en": "You draw out a sliver of oak that her poultice missed and his lancet never reached. The carpenter swears with relief and looks at you as at his own folk.", "uk": "Ви витягаєте дубову скалочку, яку пропустила її припарка й до якої не дістався його ланцет. Тесля полегшено лається й дивиться на вас, як на своїх." },
+          "bad": { "en": "The wound is deeper than it looks. The carpenter faints on the bench, and the sick shuffle away from you.", "uk": "Рана глибша, ніж здавалося. Тесля непритомніє просто на лавці, а хворі відсуваються від вас подалі." }
+        },
+        {
+          "label": { "en": "Ask the waiting sick whom they trust", "uk": "Спитати хворих на лавці, кому вони вірять" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The old trust her, the young trust him, and everyone trusts neither. An old man adds that the barber frowns exactly the way she does, and spits.", "uk": "Старі вірять їй, молоді йому, а всі разом не вірять нікому. Один дід додає, що цирульник хмуриться точнісінько як вона, і спльовує." },
+          "bad": { "en": "Everyone has a story, and every story ends with somebody dead. The bench falls to quarrelling, and the carpenter sighs.", "uk": "Кожен має що розповісти, і кожна історія кінчається чиєюсь смертю. Лавка починає сваритися сама з собою, а тесля зітхає." }
+        },
+        { "label": { "en": "Say they will make it up without you", "uk": "Сказати, що вони помиряться й без вас" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The herb-woman's hut smells of mint and smoke. She pounds roots with a heavy pestle and calls the barber “the butcher over the way” without looking up. On a shelf among the jars stands a small wooden horse, worn smooth long ago by a child's hands.",
+        "uk": "У хаті зіллярки пахне м'ятою й димом. Вона товче коріння важким товкачем і, не підводячи очей, зве цирульника «різником навпроти». На полиці між глечиками стоїть маленький дерев'яний коник, давно вичовганий дитячими руками."
+      },
+      "options": [
+        {
+          "label": { "en": "Help her sort the herbs and talk", "uk": "Допомогти їй перебрати зілля й побалакати" },
+          "approach": "herbalism", "stake": "time", "gives": "inside",
+          "good": { "en": "She warms to anyone who knows yarrow from tansy. She tells you how she once set every bone in the village, before “that one” came with his knives and his books.", "uk": "Вона відтає до кожного, хто відрізняє деревій від пижма. Розповідає, як колись сама вправляла кістки всьому селу, доки не прийшов «отой» зі своїми ножами й книжками." },
+          "bad": { "en": "You put the tansy in with the yarrow. She takes the basket from you without a word, which is a word in itself.", "uk": "Ви кладете пижмо до деревію. Вона мовчки забирає в вас кошика, і це мовчання промовистіше за слова." }
+        },
+        {
+          "label": { "en": "Tell her the barber praises her salves", "uk": "Сказати їй, що цирульник хвалить її мазі" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The pestle stops. “He said that?” she asks, too quickly, then pounds twice as hard. But she has put the kettle on for you.", "uk": "Товкач завмирає. «Він таке казав?» питає вона надто швидко, а тоді товче вдвічі завзятіше. Але чайник для вас уже поставила." },
+          "bad": { "en": "“He never said a kind word in his life,” she says, “not even as a little one.” Then she bites her lip and shows you the door.", "uk": "«Він за все життя доброго слова не сказав», каже вона, «навіть малим». Тоді прикушує губу й показує вам на двері." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The barber's room is clean as a plate. Sharp tools lie in rows, and a book lies open on the table. He mocks the old witch's weeds, yet the same herbs grow in pots on his sill, well watered. When he rubs his chin, his crooked thumb bends just like hers.",
+        "uk": "У цирульника чисто, як на тарілці. Рядами лежать гострі інструменти, на столі розгорнута книжка. Він кепкує з бур'янів старої відьми, а на його підвіконні в горщиках ростуть ті самі трави, добре политі. Коли він тре підборіддя, його кривий великий палець вигинається точно як у неї."
+      },
+      "options": [
+        {
+          "label": { "en": "Look round his room while he works", "uk": "Роздивитися в нього, поки він працює" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Among his tools lies a little wooden rider with no horse, worn smooth just like the toy on her shelf across the road.", "uk": "Серед його інструментів лежить маленький дерев'яний вершник без коня, вичовганий так само, як іграшка на її полиці через дорогу." },
+          "bad": { "en": "You knock a tray of lancets to the floor. He picks them up one by one in a silence aimed straight at you.", "uk": "Ви перекидаєте тацю з ланцетами. Він збирає їх по одному в мовчанні, націленому просто на вас." }
+        },
+        {
+          "label": { "en": "Talk learning with him, book by book", "uk": "Поговорити з ним про науку, книжку за книжкою" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "He studied in the town for years, against everyone's wishes. “Against hers,” he says, and nods at the window across the road. Then he hears what he said.", "uk": "Він роками вчився в місті, всупереч усім. «Всупереч їй», каже він і киває на вікно через дорогу. А тоді чує, що сказав." },
+          "bad": { "en": "He knows more long words than you do and is happy to prove it, at length. You leave with a headache and no answers.", "uk": "Довгих слів він знає більше за вас і охоче це доводить, довго. Ви виходите з головним болем і без відповідей." }
+        },
+        {
+          "label": { "en": "Pay him to look at the carpenter's hand", "uk": "Заплатити, щоб він оглянув теслину руку" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He looks and frowns. Her poultice was right but not enough, he says, and his knife alone would not be enough either. He says it as if it hurt.", "uk": "Він оглядає й хмуриться. Її припарка була правильна, але замало, каже він, та й самого його ножа теж буде замало. Каже так, ніби це йому болить." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "He sits down heavily. She is his mother. When he went to learn the knife, she said that if he went he need not come back. So he came back across the road. Every morning he sees her light. Every evening she sees his.",
+        "uk": "Він важко сідає. Вона його мати. Коли він ішов учитися різати, вона сказала: як підеш, то можеш не вертатися. Тож він вернувся через дорогу. Щоранку він бачить її світло. Щовечора вона бачить його."
+      },
+      "options": [
+        {
+          "label": { "en": "Carry a word from him across the road", "uk": "Перенести від нього слово через дорогу" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "The word is short and gruff: “The carpenter needs both of us.” She hears it with her back to you, and her pestle stops.", "uk": "Слово коротке й буркотливе: «Теслі потрібні ми обоє». Вона слухає, стоячи до вас спиною, і товкач її зупиняється." }
+        },
+        {
+          "label": { "en": "Tell him to cross the road himself", "uk": "Сказати, щоб сам перейшов дорогу" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He gets as far as the middle of the street, stands there like a post and comes back. But that is further than he has gone in years.", "uk": "Він доходить до середини вулиці, стоїть там стовпом і вертається. Але це далі, ніж він заходив за всі ці роки." },
+          "bad": { "en": "“Who are you to tell me?” He shuts the door, and the basin over it swings in your face.", "uk": "«А ви хто такі, щоб мені казати?» Він зачиняє двері, і таз над ними гойдається вам перед носом." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "At the well a toothless old woman, delighted to be asked, tells you what everyone past a certain age knows and nobody says: the herb-woman once had a boy, clever and stubborn, with a crooked thumb. He went to the town. A barber came back.",
+        "uk": "Біля криниці беззуба бабця, рада, що її питають, розповідає те, що знає кожен старший і ніхто не каже: колись у зіллярки був хлопчик, розумний і впертий, із кривим пальцем. Він подався до міста. А вернувся цирульник."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her why nobody says it aloud", "uk": "Спитати, чому ніхто не скаже цього вголос" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“Because they would both bite,” she says. “And who would treat us then?” She has been waiting, she adds, for some strangers simple enough to ask.", "uk": "«Бо покусають обоє», каже вона. «А хто нас тоді лікуватиме?» Вона, додає, давно чекала, коли приїдуть чужі, досить простакуваті, щоб спитати." }
+        },
+        {
+          "label": { "en": "Find them in the elder's book of births", "uk": "Пошукати їх у старостиній книзі народжених" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "There it is, in faded ink: a boy born to the herb-woman, and in the margin, in her own clumsy hand, a little drawing of a horse.", "uk": "Ось воно, вицвілим чорнилом: у зіллярки народився хлопчик, а на берегах її власною незграбною рукою намальовано маленького коника." },
+          "bad": { "en": "The book is long and the elder's writing worse than a hen's. You read until your eyes swim and find only cows.", "uk": "Книга товста, а староста пише гірше за курку. Ви читаєте, аж поки не пливе в очах, і знаходите самих корів." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "That night the carpenter's fever climbs. His wife runs out into the street, and both doors open at once: the herb-woman with her basket, the barber with his bag. They reach the carpenter's threshold together and stop dead, each waiting for the other to step back.",
+        "uk": "Уночі в теслі піднімається гарячка. Його жінка вибігає на вулицю, і обоє дверей відчиняються разом: зіллярка з кошиком, цирульник із торбою. До теслиного порога вони доходять одночасно й завмирають, кожне чекає, що друге поступиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the carpenter steady while they stare", "uk": "Тримати теслю, поки вони меряються поглядами" },
+          "approach": "healing", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "You keep him still and the wound clean, and you call out what you see. Both of them answer at once, and both say the same thing.", "uk": "Ви не даєте йому смикатися, бережете рану в чистоті й уголос кажете, що бачите. Вони обоє відповідають одразу, і обоє кажуть одне й те саме." },
+          "bad": { "en": "In his fever the carpenter fights you, and a flailing elbow catches your mouth. The two at the door do not move a step.", "uk": "У гарячці тесля пручається, і його лікоть влучає вам у губу. Двоє на порозі не ступають і кроку." }
+        },
+        {
+          "label": { "en": "Seat them on one bench by the bed", "uk": "Посадити їх на одну лавку коло ліжка" },
+          "approach": "tactics", "stake": "time", "gives": "won", "risks": "rift",
+          "good": { "en": "There is only one bench, you explain, and the stool is broken. They sit at its two ends, as far apart as wood allows, but they sit.", "uk": "Лавка тільки одна, пояснюєте ви, а стільчик зламаний. Вони сідають на двох її кінцях, так далеко, як дозволяє дерево, але сідають." },
+          "bad": { "en": "She takes the bench, he takes the floor, and both take offence. The carpenter moans between them.", "uk": "Вона сідає на лавку, він на долівку, і обоє ображаються. Тесля стогне між ними." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hand needs her poultice to draw the poison and his knife to open the wound, and it needs them now. They stand on either side of the bed, two crooked thumbs on two bags, and neither moves first.",
+      "uk": "Руці потрібна її припарка, щоб витягти отруту, і його ніж, щоб розкрити рану, і потрібні вони зараз. Вони стоять обабіч ліжка, два криві пальці на двох торбах, і ніхто не рушає першим."
+    },
+    "options": [
+      { "label": { "en": "Make them work on the hand together", "uk": "Змусити їх лікувати руку вдвох" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Do it yourselves, with her herbs and his knife", "uk": "Зробити все самим, з її травами й його ножем" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Let each treat the hand in turn, back to back", "uk": "Хай лікують по черзі, спиною одне до одного" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "By dawn the red line on the wrist has begun to fade. At the door the barber says “Mother” as if trying the word for size. She says he still holds a knife like a spoon, and takes his arm on the step. The carpenter pays you with his good hand, and for once the bench in the street is empty.", "uk": "До світанку червона смужка на зап'ястку починає блякнути. На порозі цирульник каже «мамо», ніби приміряє слово. Вона каже, що ніж він досі тримає, як ложку, і на сходинці бере його під руку. Тесля платить вам здоровою рукою, а лавка на вулиці вперше порожня." },
+    "part": { "en": "The carpenter keeps his hand, though it will heal slowly. The two go back to their two doors, but late that night someone sees the herb-woman's light still burning and the barber's window standing open. The carpenter pays you what he can.", "uk": "Руку тесля зберігає, хоч гоїтиметься вона довго. Двоє вертаються до своїх дверей, але пізно вночі хтось бачить, що в зіллярки ще світиться, а в цирульника відчинене вікно. Тесля платить вам, скільки може." },
+    "fail": { "en": "Over the bed they quarrel about whose way is right, until the carpenter throws them both out, and you with them. He will walk to a healer in the next village, a long way with a bad hand. Nobody pays.", "uk": "Над ліжком вони сваряться, чий спосіб правильний, аж поки тесля не виганяє обох, а з ними й вас. Він піде до знахаря в сусіднє село, далеко, з хворою рукою. Ніхто не платить." },
+    "refused": { "en": "Behind you the two doors stay shut, and the sick on the bench go on waiting to see which will open first.", "uk": "За вами обоє дверей лишаються зачиненими, а хворі на лавці й далі чекають, котрі відчиняться першими." }
+  }
+}

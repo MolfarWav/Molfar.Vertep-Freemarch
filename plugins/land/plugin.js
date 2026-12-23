@@ -194,7 +194,7 @@ export const RULES = {
   // A and S are a first guess on the old pace of F to B: rank A takes about twice the XP of rank B, S about
   // twice that of A. The pace stays; new ways to earn XP come later.
   xpRankSteps: [0, 210, 760, 2500, 5400, 10900, 19900],
-  xpContract: { carry: 25, scout: 30, clear: 40, remove: 40, quest: 10, hunt: 20, survey: 30, delve: 40, haul: 25, tax: 20 }, // a board quest also pays the quest's own XP (`questXp`)
+  xpContract: { carry: 25, scout: 30, clear: 40, remove: 40, quest: 10, hunt: 20, survey: 30, delve: 40, haul: 25, tax: 20, escort: 40 }, // a board quest also pays the quest's own XP (`questXp`)
   // contracts' XP by the contract's rank, F to S: scaled down at F, where the sources that one province
   // runs out of (the map, the places) pay out, so the first ranks do not speed up; later ranks keep the old pace
   // (measured, STATE.md). A growing map changes this.
@@ -220,6 +220,7 @@ export const RULES = {
   questMinutesMax: 1440, // most world time one quest can take
   questSizes: ["trifle", "adventure"], // the sizes with a plain quest (matter has none yet)
   questGenSizes: ["trifle", "adventure", "matter"], // the sizes of a quest assembled from blocks (frame "gen")
+  questStockShare: 0.25, // how many strangers bring a quest written in advance while the models work
   // What an assembled quest may move beyond coins, health and XP, per size: the limits of the quest
   // plugin's QUEST_RULES.sizes (plugins/quest/plugin.js), held again here whatever the page sends. A companion's
   // health is a share of their whole; trust is in deeds, one per step; gratitude in points; items one each way.
@@ -330,6 +331,57 @@ export const RULES = {
   // Places of interest and attacks on the road. First guesses, to be tuned in play.
   sites: { count: 16, finds: 6, away: 8, spacing: 5, fromPlace: 3, sight: 2, occupy: 0.03, dens: 4, settle: 8, kept: 60, cd: 240, items: 0.2, deepItems: 0.4, wrecks: 3, wreckDays: 5 },
   waylay: { help: 3, heard: 6, gone: 2880, rest: 1440, reward: 8 },
+  // Crimes on the road and the guards who answer them (the road stage; first guesses).
+  // The party may set upon a caravan, a village's outing or a pilgrim it stands next to (`rob`, by kind: the guards'
+  // strength, a `count` of one to three or a `size` of a gang, the coins they carry as `coins` [lo, hi], and for a caravan
+  // `perLoad` coins more for each load of goods, at most `cap`). Threatening (`threat`) rolls 2d6 + Intimidation + one
+  // for each companion against `need`; it pays `threatShare` of the coins and starts a fight when it fails. Every crime is
+  // a deed (`standing`): the places the victims belong to and their lords take it badly; a failed attack counts
+  // `tried` of it. Nobody is a witness yet: every crime counts.
+  // With an ill name (`RULES.fame.bad`) the road answers: of the road's foe rolls, `guards.base` plus `guards.per` for
+  // each point of repute under the ill line (at most `guards.max`) are a lord's guards; a patrol or a lord's men within
+  // `guards.reach` cells, in sight, fall on the party themselves. Their strength and size are `guards.strength` and
+  // `guards.size`. The party may pay a fine (`fine.base` + `fine.per` a point under the line, at most `fine.cap`), which
+  // the lord takes kindly (`fine.back` standing); beating the guards is a deed against their lord (`standing.guards`);
+  // losing to them is a defeat, and they take `fine.taken` of the purse. After a meeting they leave the party alone for
+  // `guards.letBe` minutes.
+  crime: {
+    rob: {
+      caravan: { strength: 5, size: [3, 5], coins: [20, 40], perLoad: 2, cap: 80, need: 9 },
+      villagers: { strength: 3, count: 2, coins: [2, 8], need: 7 },
+      pilgrim: { strength: 2, count: 1, coins: [3, 12], need: 6 },
+    },
+    threatShare: 0.6,
+    standing: { caravan: { place: -6, lord: -5 }, villagers: { place: -6, lord: -3 }, pilgrim: { place: -4, lord: -2 }, guards: { lord: -6 }, town: { place: -15, lord: -10 }, extort: { place: -4, lord: -3 }, jail: { place: -3, lord: -6 }, tried: 0.5 },
+    guards: { base: 0.25, per: 0.01, max: 0.6, reach: 1, strength: 5, size: [3, 5], letBe: 720 },
+    fine: { base: 15, per: 1, cap: 80, back: 6, taken: 0.33 },
+    // Stage 3: a patrol or a lord's men who see a party with an ill name within `chase.see` cells
+    // leave their round and give chase (at most `chase.max` at once), at `chase.pace` of the party's pace, so it can get
+    // away; out of sight for `chase.lose` minutes they give up and go back. A lord whose standing toward the party is
+    // `bounty.from` or lower, while the name is ill, puts a price on the hero (`bounty.base` plus `bounty.per` for each
+    // point under it, at most `bounty.cap`); `bounty.take` days later a company of the province takes it and seeks the
+    // party wherever it is, at `bounty.pace`. Meeting them: a fight, a flight (they keep after the party, `letBe`
+    // minutes later) or the price paid to them, which ends the bounty. Losing to them is a defeat in which they take the
+    // fine's share of the purse, and the bounty is claimed; beating them breaks or weakens their company, and another may
+    // take it `bounty.gap` days later. A lord who comes up to `bounty.ends` or above calls it off.
+    chase: { see: 4, max: 3, pace: 0.8, lose: 240, repath: 30 },
+    bounty: { from: -20, ends: -10, base: 30, per: 2, cap: 150, take: 2, gap: 4, pace: 0.8, repath: 60 },
+    // Stage 4. Capture: losing a fight to guards, bounty hunters or a settlement's watch (not one
+    // fought to the end, which is death) puts the hero in the jail of the nearest castle or fortress for `jail.days` (the
+    // first, plus one for each `jail.per` points of repute under the ill line, at most the second); the guards' fine has
+    // already taken its third of the purse, the gear stays. On the way in one roll, 2d6 + Stealth against `jail.escape`:
+    // a success is out when night falls (`RULES.nightStart`), a deed against the jail and its lord (`standing.jail`); a
+    // failure adds `jail.fail` days. Attack in a settlement: a townsman's talk offers it; the watch comes, `town.militia`
+    // in a village, `town.guards` (at the lord's household level) in a town, and the battle board has houses in the way.
+    // Winning breaks out (`standing.town`, the person attacked turns hostile: trust, respect and affection at most
+    // `town.hostile`); losing is capture. Extortion (a village's page, a merchant's talk): 2d6 + Intimidation + one a
+    // companion, by the four bands: they pay (`extort.village` or `extort.merchant` coins), pay half and bear a grudge,
+    // refuse (the party loses face: `extort.face` gratitude of the place) or call the watch (the fight of an attack).
+    // Every attempt is a deed (`standing.extort`); the same village or merchant can be squeezed once in `extort.gap` days.
+    town: { militia: { strength: 3, count: [2, 3] }, guards: { strength: 5, size: [4, 6] }, hostile: -80 },
+    extort: { village: [20, 60], merchant: [10, 25], face: -2, gap: 3 },
+    jail: { days: [1, 7], per: 5, escape: 9, fail: 2 },
+  },
   // Levels of roaming parties, 1 to 10 (first guesses): a prowler or a lair's
   // raiding party is level 1 when it turns up and gains one every `days` days on the map, the band one every `bandDays`;
   // each attack that takes somebody (a traveller, a village) adds one. The battle plugin adds the health and attack of a
@@ -355,7 +407,7 @@ export const RULES = {
   // as the clock's, without the party, for at most `capDays` world days (the economy's own catch-up is 30); a longer gap
   // skips its start. `told`: what of those days reaches the party's log, stamped at the return; the rest is the
   // province's own news, heard through the DM's facts as always.
-  away: { capDays: 30, told: ["expired", "jobexpired", "fame", "repute", "title", "titlelost", "nick"] },
+  away: { capDays: 30, told: ["expired", "jobexpired", "vowbroken", "fame", "repute", "title", "titlelost", "nick"] },
   lairs: {
     count: 7, // lairs standing on a map of 64 by 40 cells
     spacing: 8, // cells between two lairs
@@ -464,6 +516,20 @@ export const RULES = {
   // the pay (`reward` per size, times the rank's step: owner "5 to 10 coins or more, by the quest's length") and the days
   // (`days` per size and one more for every `perDay` cells). One job at a time, and `gap` minutes of quiet after one ends.
   // `rich`: the pay of a job a fond or charmed giver offered (the talk's vibe at `talk.vibe.richFrom`) is multiplied by it.
+  // Seeing somebody to a place (every number is a first guess). `find`: how often a search of a place of
+  // interest that finds nothing finds a person instead; `ask`: how often somebody in a town or village asks when the party
+  // arrives, not within `gap` minutes of the last guest or asking, and they wait `wait` minutes. `near`: how far an
+  // asked-for place may lie, in cells, of the `places` nearest. The pay is a small errand's (`job.reward.trifle`), `hurt`
+  // of it for a guest who came to harm; the days are `days` plus one per `job.perDay` cells. `standing`: what the place
+  // they were bound for makes of it: brought home, lost, not brought in time, parted with in a settlement, left on the road.
+  guest: { find: 0.6, ask: 0.3, gap: 4320, wait: 1440, near: [4, 22], places: 5, days: 2, hurt: 0.75, standing: { home: 3, lost: -3, late: -1, parted: -1, left: -4 } },
+  // Escorting a caravan. `attacks`: how many the way brings, by the band of the one roll at the start (0 and 4
+  // and the ranges between are). The rest are first guesses. `minCells`: a shorter way needs no
+  // escort. `wants`: how often a caravan met on the road wants swords beside it, by caravan and day; `board`: how often a
+  // posting day has the job. The pay is `reward` plus `perCell` a cell, times the rank step. `robbers`: the share of attackers
+  // who are men; `strength`: the attackers' at rank F, one more a rank (and one more in `hard` of the attacks). `tire`: how
+  // much of a march's weariness a walk by the wagon costs. `standing`: what both ends of the road make of it.
+  escort: { attacks: { full: [0, 0], yesbut: [1, 2], nobut: [2, 3], miss: [4, 4] }, minCells: 6, wants: 0.6, board: 0.3, reward: [16, 24], perCell: 0.5, days: [4, 7], robbers: 0.6, strength: 3, hard: 0.3, tire: 0.5, standing: { home: 3, lost: -4, left: -3 } },
   job: { trust: 1, gap: 1440, near: [3, 22], places: 5, reward: { trifle: [5, 10], adventure: [10, 20] }, days: { trifle: 4, adventure: 6 }, perDay: 4, rich: 1.5, part: 0.5 },
   // A settled person's patience (idea B1 "Patience"): lines they will talk in one world day.
   // `base`, plus `tier` per section of standing (a good acquaintance talks longer, a disliked one less), plus `trait`
@@ -486,8 +552,26 @@ export const RULES = {
   // seven good, varied lines. Below `jobFrom` (warm, no errand trusted to a stranger after the third
   // line) no job is offered, nor before `jobAfter` exchanges of this talk; from `richFrom` a job pays `job.rich` times more.
   // `mod` is the check's modifier per word.
+  // The other intents (passes B49 and B13, first guesses). A threat is weighed by what the person sees (`threat`): one a
+  // companion up to `mates`, `armed` for a weapon with armour and `bare` for neither, `feared` with an ill name, `hurt`
+  // under half health; against it the person's nerve (confidence less shyness, a point per `nerve`, held to `nerveMax`)
+  // and `guarded` for a lord or the guild master. Neither liking nor the vibe helps a threat. A lie (`lie`) is helped by
+  // both, by a trusting person (a point per `trusting` from 50, held to `trustMax`), and hurt by a lie caught before.
+  // A miss brings one complication (`twist`, weights per intent): the person tells the place (`gossip` standing), ends the
+  // talk for the day (`shut`), calls the watch, who take a `fine`, or warns somebody else (`heard` trust).
+  // A promise to a person (pass A4): at most `max` open, one a person; `gap` minutes before a return counts; `place` is
+  // what the person's place thinks of a kept and a broken one; `heard` days others there speak of a broken word.
+  vow: { max: 6, days: [1, 14], back: 3, bring: 5, pay: [5, 10], payMax: 200, gap: 360, place: { kept: 1, broken: -2 }, heard: 14, words: 60 },
   talk: {
-    persuade: 0, tierStep: 1, tierMax: 2,
+    persuade: 0, intimidate: 1, deceive: 0, tierStep: 1, tierMax: 2,
+    threat: { mates: 2, armed: 1, bare: -1, feared: 1, hurt: -1, nerve: 20, nerveMax: 2, guarded: -1 },
+    lie: { trusting: 20, trustMax: 1, caught: -1 },
+    twist: { persuade: { shut: 2, gossip: 1, heard: 1 }, intimidate: { fine: 2, gossip: 2, shut: 1 }, deceive: { heard: 2, gossip: 1, shut: 1 } },
+    gossip: -3, heard: -2, fine: [5, 12],
+    // what the hero may ask for before a check: a yes gives it, by code. `mod` makes the dearer ones harder;
+    // one granted ask a person in `days`, one piece of news a place in as long; an item up to `itemMax` coins; a loan of
+    // half the trader's purse up to `loanMax`, paid back with `interest` on a "yes, but"
+    ask: { mod: { item: -1, loan: -1 }, days: 7, itemMax: 12, loanMin: 10, loanMax: 40, loanDays: 7, interest: 0.25 },
     vibe: {
       min: -5, max: 5, start: 0.5, startMax: 2, rise: 0.75, fall: 2, fade: 0.5, taste: [-1, 2], harsh: 0.25, jobFrom: 2, jobAfter: 4, richFrom: 4,
       tone: { warm: 0.5, honest: 0.25, interest: 0.5, rude: -0.75, threat: -1.5, flirt: 0.5 },
@@ -658,7 +742,7 @@ export const RULES = {
     jungle: 0.5, // the share of warm coastal provinces that are jungle
     lavaPer: 60, // one patch of lava (with ash around it) for so many provinces, at least one
     // what a climate does to a province drawn today: the terrain card it bends and the weights of the
-    // economy's archetypes; `yield` scales the households a record expects. Its own tiles are not drawn yet.
+    // economy's archetypes; `yield` scales the households a record expects. Its own tiles: src/ui/map-country.ts.
     climate: {
       snow: { shape: { mountains: "many", forest: "sparse", hills: "many" }, arche: { mining: 3, wild: 2, border: 1 }, yield: 0.6 },
       taiga: { shape: { forest: "dense", wetness: "wet" }, arche: { wild: 3, mining: 1, border: 1 }, yield: 0.75 },
@@ -1066,19 +1150,27 @@ const riverCache = new WeakMap();
 function riverData(grid) {
   let data = riverCache.get(grid);
   if (!data) {
-    const cells = new Set();
-    for (const river of grid.rivers || []) for (const [x, y] of river) cells.add(y * grid.w + x);
+    // a mask, not a set: every step of every path search asks it
+    const cells = new Uint8Array(grid.w * grid.h);
+    for (const river of grid.rivers || []) for (const [x, y] of river) cells[y * grid.w + x] = 1;
     const crossings = new Map((grid.crossings || []).map((c) => [c.y * grid.w + c.x, c.kind]));
     data = { cells, crossings };
     riverCache.set(grid, data);
   }
   return data;
 }
-const isRiver = (grid, x, y) => riverData(grid).cells.has(y * grid.w + x);
+const isRiver = (grid, x, y) => riverData(grid).cells[y * grid.w + x] === 1;
 const inGrid = (grid, x, y) => x >= 0 && y >= 0 && x < grid.w && y < grid.h;
 export const terrainAt = (grid, x, y) => (inGrid(grid, x, y) ? grid.rows[y][x] : "w");
 export const isRoad = (grid, x, y) => roadSet(grid).has(y * grid.w + x);
-export const passable = (grid, x, y) => inGrid(grid, x, y) && !BLOCKED.includes(grid.rows[y][x]) && (!isRiver(grid, x, y) || riverData(grid).crossings.has(y * grid.w + x));
+export function passable(grid, x, y) {
+  if (!inGrid(grid, x, y)) return false;
+  const c = grid.rows[y][x];
+  if (c === "w" || c === "^") return false; // water and peaks
+  const river = riverData(grid);
+  const i = y * grid.w + x;
+  return river.cells[i] !== 1 || river.crossings.has(i);
+}
 function cellMinutes(grid, x, y) {
   if (!passable(grid, x, y)) return Infinity;
   const crossing = riverData(grid).crossings.get(y * grid.w + x);
@@ -1086,10 +1178,8 @@ function cellMinutes(grid, x, y) {
   return isRoad(grid, x, y) ? RULES.step.road : RULES.step[grid.rows[y][x]];
 }
 // minutes to step from cell a into the neighbouring cell b
-export function stepCost(grid, a, b) {
-  const diag = a[0] !== b[0] && a[1] !== b[1];
-  return Math.max(1, Math.round(cellMinutes(grid, b[0], b[1]) * (diag ? 1.4142 : 1)));
-}
+const stepInto = (grid, x, y, diag) => Math.max(1, Math.round(cellMinutes(grid, x, y) * (diag ? 1.4142 : 1)));
+export const stepCost = (grid, a, b) => stepInto(grid, b[0], b[1], a[0] !== b[0] && a[1] !== b[1]);
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
 function neighbours(grid, x, y, known) {
   const open = (a, b) => inGrid(grid, a, b) && (known && !known(a, b) || passable(grid, a, b));
@@ -1118,34 +1208,41 @@ export function findPath(grid, from, to, known, stepForParty) {
   const g = new Float64Array(N).fill(Infinity);
   const prev = new Int32Array(N).fill(-1);
   const done = new Uint8Array(N);
-  const heap = []; // [f, idx]
-  const less = (a, b) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+  // the heap in two lists side by side, the smallest f first and of equal ones the smaller cell
+  const hf = [];
+  const hi = [];
   const push = (f, i) => {
-    heap.push([f, i]);
-    let k = heap.length - 1;
+    let k = hf.length;
+    hf.push(f);
+    hi.push(i);
     while (k > 0) {
       const p = (k - 1) >> 1;
-      if (!less(heap[k], heap[p])) break;
-      [heap[k], heap[p]] = [heap[p], heap[k]];
+      if (f > hf[p] || (f === hf[p] && i >= hi[p])) break;
+      hf[k] = hf[p];
+      hi[k] = hi[p];
       k = p;
     }
+    hf[k] = f;
+    hi[k] = i;
   };
   const pop = () => {
-    const top = heap[0];
-    const last = heap.pop();
-    if (heap.length) {
-      heap[0] = last;
+    const top = hi[0];
+    const f = hf.pop();
+    const i = hi.pop();
+    const n = hf.length;
+    if (n) {
       let k = 0;
       for (;;) {
-        const l = 2 * k + 1;
-        const r = l + 1;
-        let m = k;
-        if (l < heap.length && less(heap[l], heap[m])) m = l;
-        if (r < heap.length && less(heap[r], heap[m])) m = r;
-        if (m === k) break;
-        [heap[k], heap[m]] = [heap[m], heap[k]];
+        let m = 2 * k + 1;
+        if (m >= n) break;
+        if (m + 1 < n && (hf[m + 1] < hf[m] || (hf[m + 1] === hf[m] && hi[m + 1] < hi[m]))) m += 1;
+        if (f < hf[m] || (f === hf[m] && i <= hi[m])) break;
+        hf[k] = hf[m];
+        hi[k] = hi[m];
         k = m;
       }
+      hf[k] = f;
+      hi[k] = i;
     }
     return top;
   };
@@ -1156,22 +1253,29 @@ export function findPath(grid, from, to, known, stepForParty) {
   };
   g[start] = 0;
   push(hcost(from[0], from[1]), start);
-  while (heap.length) {
-    const [, cur] = pop();
+  while (hf.length) {
+    const cur = pop();
     if (done[cur]) continue;
     done[cur] = 1;
     if (cur === goal) break;
     const cx = cur % W;
     const cy = (cur - cx) / W;
-    for (const nb of neighbours(grid, cx, cy, known)) {
-      const ni = nb[1] * W + nb[0];
-      if (done[ni]) continue;
-      const estimated = known && !known(nb[0], nb[1]);
-      const cost = g[cur] + (estimated ? Math.round(RULES.unknownStep * (cx !== nb[0] && cy !== nb[1] ? 1.4142 : 1)) : stepForParty ? stepForParty([cx, cy], nb) : stepCost(grid, [cx, cy], nb));
+    // the cells `neighbours` gives, in its order, without a list for each
+    for (let d = 0; d < 8; d++) {
+      const dx = DIRS[d][0];
+      const dy = DIRS[d][1];
+      const nx = cx + dx;
+      const ny = cy + dy;
+      const ni = ny * W + nx;
+      if (!inGrid(grid, nx, ny) || done[ni] || !open(nx, ny)) continue;
+      const diag = dx !== 0 && dy !== 0;
+      if (diag && (!open(nx, cy) || !open(cx, ny))) continue;
+      const estimated = known && !known(nx, ny);
+      const cost = g[cur] + (estimated ? Math.round(RULES.unknownStep * (diag ? 1.4142 : 1)) : stepForParty ? stepForParty([cx, cy], [nx, ny]) : stepInto(grid, nx, ny, diag));
       if (cost < g[ni]) {
         g[ni] = cost;
         prev[ni] = cur;
-        push(cost + hcost(nb[0], nb[1]), ni);
+        push(cost + hcost(nx, ny), ni);
       }
     }
   }
@@ -1192,6 +1296,14 @@ export function pathMinutes(grid, from, path) {
 }
 
 // ---------- terrain generation ----------
+// The noise's lattice points of one seed, by tag: cells near each other ask for the same ones again and again.
+let lattice = { seed: null, tags: new Map() };
+function latticeOf(seed, tag) {
+  if (lattice.seed !== seed) lattice = { seed, tags: new Map() };
+  let points = lattice.tags.get(tag);
+  if (!points) lattice.tags.set(tag, (points = new Map()));
+  return points;
+}
 function vnoise(seed, tag, x, y, scale) {
   const fx = x / scale;
   const fy = y / scale;
@@ -1200,7 +1312,13 @@ function vnoise(seed, tag, x, y, scale) {
   const sm = (t) => t * t * (3 - 2 * t);
   const u = sm(fx - x0);
   const w = sm(fy - y0);
-  const v = (ix, iy) => hash(`${seed}|${tag}|${ix}|${iy}`) / 4294967296;
+  const points = latticeOf(seed, tag);
+  const v = (ix, iy) => {
+    const at = (ix + 32768) * 65536 + iy + 32768;
+    let n = points.get(at);
+    if (n === undefined) points.set(at, (n = hash(`${seed}|${tag}|${ix}|${iy}`) / 4294967296));
+    return n;
+  };
   return (v(x0, y0) * (1 - u) + v(x0 + 1, y0) * u) * (1 - w) + (v(x0, y0 + 1) * (1 - u) + v(x0 + 1, y0 + 1) * u) * w;
 }
 const fbm = (seed, tag, x, y) => 0.5 * vnoise(seed, tag, x, y, 10) + 0.32 * vnoise(seed, tag, x, y, 5) + 0.18 * vnoise(seed, tag, x, y, 2.5);
@@ -1515,7 +1633,7 @@ export function freeName(r, race, lang, sex, taken, n = 2) {
   }
   return mixed.length ? pick(r, mixed) : `${pick(r, list)} ${n}`;
 }
-const everyName = (st) => new Set([...(st.people || []), ...(st.fighters || []), ...(st.folk || [])].map((x) => x.name));
+const everyName = (st) => new Set([...(st.people || []), ...(st.fighters || []), ...(st.folk || []), ...(st.guest ? [st.guest] : [])].map((x) => x.name));
 /** The sex a person has: the saved one; else the one of the face the player has already seen on them (`look.sex`); else a
  *  townsman's trade word; else the table name's; else the seed's. Code keeps it: the model's names and the
  *  page's guesses from a name never decide it, so the figurine and the portrait of a person always agree. */
@@ -2063,6 +2181,7 @@ export function newWorld(opts) {
   st.econ = buildEcon(st, grid); // the province economy, after the places and people it names
   if (spec && spec.warm) warmProvince(st, grid, spec.warm); // a generated province starts lived in (phase 8)
   emit(st, [], { k: "start", a: town.id });
+  syncField(st); // the field book opens with what the party starts with
   return { grid, state: st };
 }
 
@@ -2690,7 +2809,7 @@ export function noteDrawn(world, pid, st) {
 // (`idBaseOf`), and the world's counters (the `seq`s below) are never reset, so a lair, site, fact or passer-by made in one
 // province never takes an id another holds. World-level files (words, book, memory, talks, towns) keep bare ids.
 /** The parts of the state that belong to the province the party is in: saved with it on a crossing, loaded with the next. */
-export const PROVINCE_KEYS = ["province", "places", "people", "band", "guild", "seen", "dm", "lairs", "lairNext", "raids", "prowlers", "sites", "econ", "folk", "shops", "lost", "job", "jobAt", "jobFrom", "debts", "stays", "persuaded", "flirted", "askedOut", "gifted", "patience", "standing", "dungeons", "companies", "houses"];
+export const PROVINCE_KEYS = ["province", "places", "people", "band", "guild", "seen", "dm", "lairs", "lairNext", "raids", "prowlers", "sites", "econ", "folk", "shops", "lost", "job", "jobAt", "jobFrom", "guest", "guestAsk", "guestAt", "escort", "debts", "stays", "persuaded", "flirted", "askedOut", "gifted", "favours", "vows", "words", "patience", "standing", "dungeons", "companies", "houses", "chasers", "bounties"];
 /** The party's own records that point at one province's places and goods. */
 export const PARTY_LOCAL = ["leads", "visited", "holdings", "seenPaid"];
 /** The counters that name new things; they stay with the world and only grow. */
@@ -2805,6 +2924,8 @@ export function crossInto(st, grid, world, to, load) {
   if (!rec || !provinceOf(world, to) || !(rec.neighbours || []).includes(to)) return { error: "not_a_neighbour" };
   if (st.dead) return { error: "dead" };
   if (st.pause) return { error: "paused_by_event" };
+  if (st.guest) return { error: "with_guest" }; // whoever they see home is bound for a place of this province
+  if (st.escort) return { error: "with_escort" }; // the caravan they guard stays on this side
   ensureExits(st, grid, world);
   const exit = (st.province.exits || []).find((e) => e.to === to);
   if (!exit || cheb([exit.x, exit.y], st.party.at) > 1) return { error: "not_at_the_border" };
@@ -2813,6 +2934,10 @@ export function crossInto(st, grid, world, to, load) {
   if (dangerOf(st) != null) rec.danger = dangerOf(st);
   const out = { v: 1, t: st.clock.t, part: pickKeys(st, PROVINCE_KEYS), party: pickKeys(st.party, PARTY_LOCAL) };
   out.part.province = { ...out.part.province, id: here };
+  // a townsman who walks with the party comes along, and so does one the party parted with away from their
+  // home, until it comes to the province they live in
+  const along = (st.folk || []).filter((p) => mateOf(st, p.id) || !placeById(st, p.folk.home));
+  if (along.length) out.part.folk = st.folk.filter((p) => !along.includes(p));
   const outGrid = grid;
   // word of the party's deeds reaches the provinces near the one it earned them in, weaker the farther
   const away = fameAwayAfter(st, world, here, to);
@@ -2820,10 +2945,12 @@ export function crossInto(st, grid, world, to, load) {
   const next = kept || drawProvince(world, to, st);
   if (!next) return { error: "not_a_neighbour" };
   const seqs = seqsOf(st);
+  freezeField(st); // the field book goes with the party: whom and what it knew here stays in it
   for (const k of PROVINCE_KEYS) {
     if (next.part[k] !== undefined) st[k] = next.part[k];
     else delete st[k];
   }
+  if (along.length) st.folk = [...(st.folk || []).filter((p) => !along.some((x) => x.id === p.id)), ...along];
   for (const k of PARTY_LOCAL) {
     if (next.party && next.party[k] !== undefined) st.party[k] = next.party[k];
     else delete st.party[k];
@@ -2856,6 +2983,7 @@ export function crossInto(st, grid, world, to, load) {
   const nrec = provinceOf(world, to);
   nrec.seen = true;
   if (lived.days && dangerOf(st) != null) nrec.danger = dangerOf(st);
+  syncField(st);
   return { grid: next.grid, out, outGrid, from: here, lived: lived.days };
 }
 
@@ -2884,7 +3012,7 @@ export const ATTRS = ["mig", "agi", "end", "wit", "pre", "wil"];
 export const SKILLS = ["blades", "axes", "maces", "twohanded", "polearms", "knives", "brawl", "bows", "crossbows", "thrown", "shields", "armour", "evasion", "fire", "water", "earth", "air", "arcana", "curses", "leadership", "tactics", "scouting", "survival", "hunting", "cooking", "taming", "healing", "herbalism", "alchemy", "smithing", "tailoring", "haggling", "oratory", "intimidation", "deceit", "music", "stealth", "thievery", "lore", "bestiary", "rites"];
 export const SKILL_ATTR = {"blades": "mig", "axes": "mig", "maces": "mig", "twohanded": "mig", "polearms": "mig", "knives": "agi", "brawl": "mig", "bows": "agi", "crossbows": "agi", "thrown": "agi", "shields": "end", "armour": "end", "evasion": "agi", "fire": "wil", "water": "wil", "earth": "wil", "air": "wil", "arcana": "wil", "curses": "wil", "leadership": "pre", "tactics": "wit", "scouting": "wit", "survival": "end", "hunting": "agi", "cooking": "wit", "taming": "pre", "healing": "wit", "herbalism": "wit", "alchemy": "wit", "smithing": "mig", "tailoring": "agi", "haggling": "pre", "oratory": "pre", "intimidation": "pre", "deceit": "pre", "music": "pre", "stealth": "agi", "thievery": "agi", "lore": "wit", "bestiary": "wit", "rites": "wil"};
 export const SKILL_KIND = {"blades": "combat", "axes": "combat", "maces": "combat", "twohanded": "combat", "polearms": "combat", "knives": "combat", "brawl": "combat", "bows": "combat", "crossbows": "combat", "thrown": "combat", "shields": "combat", "armour": "combat", "evasion": "combat", "fire": "combat", "water": "combat", "earth": "combat", "air": "combat", "arcana": "combat", "curses": "combat", "leadership": "combat", "tactics": "combat", "scouting": "world", "survival": "world", "hunting": "world", "cooking": "world", "taming": "world", "healing": "world", "herbalism": "world", "alchemy": "world", "smithing": "world", "tailoring": "world", "haggling": "world", "oratory": "world", "intimidation": "world", "deceit": "world", "music": "world", "stealth": "world", "thievery": "world", "lore": "world", "bestiary": "world", "rites": "world"};
-export const SKILL_READY = {"blades": true, "axes": true, "maces": true, "twohanded": true, "polearms": true, "knives": true, "brawl": true, "bows": true, "crossbows": true, "thrown": true, "shields": true, "armour": false, "evasion": false, "fire": true, "water": true, "earth": true, "air": true, "arcana": true, "curses": true, "leadership": true, "tactics": true, "scouting": true, "survival": true, "hunting": true, "cooking": false, "taming": false, "healing": true, "herbalism": false, "alchemy": false, "smithing": false, "tailoring": false, "haggling": true, "oratory": true, "intimidation": false, "deceit": false, "music": false, "stealth": true, "thievery": false, "lore": true, "bestiary": true, "rites": false};
+export const SKILL_READY = {"blades": true, "axes": true, "maces": true, "twohanded": true, "polearms": true, "knives": true, "brawl": true, "bows": true, "crossbows": true, "thrown": true, "shields": true, "armour": false, "evasion": false, "fire": true, "water": true, "earth": true, "air": true, "arcana": true, "curses": true, "leadership": true, "tactics": true, "scouting": true, "survival": true, "hunting": true, "cooking": false, "taming": false, "healing": true, "herbalism": false, "alchemy": false, "smithing": false, "tailoring": false, "haggling": true, "oratory": true, "intimidation": true, "deceit": true, "music": false, "stealth": true, "thievery": false, "lore": true, "bestiary": true, "rites": false};
 export const SKILL_NAMES = {"blades": {"en": "Swords", "uk": "Мечі"}, "axes": {"en": "Axes", "uk": "Сокири"}, "maces": {"en": "Maces and hammers", "uk": "Булави й молоти"}, "twohanded": {"en": "Two-handed weapons", "uk": "Дворучна зброя"}, "polearms": {"en": "Polearms", "uk": "Древкова зброя"}, "knives": {"en": "Knives", "uk": "Ножі"}, "brawl": {"en": "Brawling", "uk": "Кулачний бій і боротьба"}, "bows": {"en": "Bows", "uk": "Луки"}, "crossbows": {"en": "Crossbows", "uk": "Арбалети"}, "thrown": {"en": "Thrown weapons", "uk": "Метальна зброя"}, "shields": {"en": "Shields", "uk": "Щити"}, "armour": {"en": "Heavy armour", "uk": "Важка броня"}, "evasion": {"en": "Evasion", "uk": "Ухиляння"}, "fire": {"en": "Fire", "uk": "Вогонь"}, "water": {"en": "Water and frost", "uk": "Вода й холод"}, "earth": {"en": "Earth", "uk": "Земля"}, "air": {"en": "Air and storm", "uk": "Повітря й буря"}, "arcana": {"en": "Wards", "uk": "Обереги"}, "curses": {"en": "Curses", "uk": "Прокляття"}, "leadership": {"en": "Leadership", "uk": "Проводир"}, "tactics": {"en": "Tactics", "uk": "Тактика"}, "scouting": {"en": "Scouting", "uk": "Розвідка"}, "survival": {"en": "Survival", "uk": "Виживання"}, "hunting": {"en": "Hunting", "uk": "Полювання"}, "cooking": {"en": "Cooking", "uk": "Куховарство"}, "taming": {"en": "Animal handling", "uk": "Дресирування"}, "healing": {"en": "Healing", "uk": "Лікування"}, "herbalism": {"en": "Herbalism", "uk": "Травництво"}, "alchemy": {"en": "Alchemy", "uk": "Алхімія"}, "smithing": {"en": "Smithing", "uk": "Ковальство"}, "tailoring": {"en": "Leather and cloth", "uk": "Чинбарство й шиття"}, "haggling": {"en": "Haggling", "uk": "Торг"}, "oratory": {"en": "Oratory", "uk": "Красномовство"}, "intimidation": {"en": "Intimidation", "uk": "Залякування"}, "deceit": {"en": "Deceit", "uk": "Обман"}, "music": {"en": "Music and tales", "uk": "Музика й оповідь"}, "stealth": {"en": "Stealth", "uk": "Скрадання"}, "thievery": {"en": "Thievery", "uk": "Злодійство"}, "lore": {"en": "Antiquity", "uk": "Старовина"}, "bestiary": {"en": "Bestiary", "uk": "Бестіарій"}, "rites": {"en": "Rites", "uk": "Обряди"}};
 // The magic schools: an item of one of them in hand makes a mage figure, which keeps every school's spells.
 export const MAGIC_SCHOOLS = ["fire", "water", "earth", "air", "arcana", "curses"];
@@ -2923,23 +3051,34 @@ export const PERKS = [
   {"id": "ward", "skill": "arcana", "rank": 3, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Ward", "uk": "Оберіг"}, "line": {"en": "an ally takes half damage until your next turn, uses 2", "uk": "Союзник отримує половину шкоди до наступного ходу; два використання."}},
   {"id": "deep_well", "skill": "arcana", "rank": 4, "where": "battle", "kind": "passive", "ready": true, "name": {"en": "Deep well", "uk": "Глибоке джерело"}, "line": {"en": "+1 use of every Arcana active", "uk": "Ще одне використання кожної активної навички оберегів."}},
   {"id": "ember_sight", "skill": "arcana", "rank": 4, "where": "battle", "kind": "passive", "ready": true, "name": {"en": "Ember sight", "uk": "Зір жарин"}, "line": {"en": "night and fog do not hide foes within 3", "uk": "Ніч і туман не ховають ворогів у трьох клітинках."}},
+  {"id": "circle_of_wards", "skill": "arcana", "rank": 4, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Circle of wards", "uk": "Коло оберегів"}, "line": {"en": "you and every ally within 2 take half damage until your next turn, uses 1", "uk": "Ви й кожен союзник у двох клітинках отримуєте половину шкоди до вашого наступного ходу; одне використання."}},
   {"id": "flame_wall", "skill": "arcana", "rank": 5, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Flame wall", "uk": "Стіна полум’я"}, "line": {"en": "a line of 3 burning cells for 2 rounds, uses 1", "uk": "Три палаючі клітинки на два раунди; одне використання."}},
   // Spells: learned by school rank alone, battle actives of the mage figure only.
   {"id": "fire_bolt", "skill": "fire", "rank": 1, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Fire bolt", "uk": "Вогняна стріла"}, "line": {"en": "a fire blow at up to 3 cells, damage ×1.2, uses 2", "uk": "Удар вогнем до трьох клітинок, шкода ×1,2; два використання."}},
   {"id": "fireball", "skill": "fire", "rank": 2, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Fireball", "uk": "Вогняна куля"}, "line": {"en": "fire at up to 3 cells, ×0.9, half to foes beside the target, the cell burns, uses 1", "uk": "Вогонь до трьох клітинок, ×0,9, половина шкоди сусідам цілі, клітинка горить; одне використання."}},
   {"id": "immolate", "skill": "fire", "rank": 3, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Immolation", "uk": "Спопеління"}, "line": {"en": "fire at up to 3 cells, ×1.5, −6 morale, the cell burns, uses 1", "uk": "Вогонь до трьох клітинок, ×1,5, −6 моралі, клітинка горить; одне використання."}},
+  {"id": "wildfire", "skill": "fire", "rank": 4, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Wildfire", "uk": "Пожежа"}, "line": {"en": "fire at up to 3 cells, ×1.1, the target's cell and those around it burn, uses 1", "uk": "Вогонь до трьох клітинок, ×1,1, горять клітинка цілі й сусідні; одне використання."}},
+  {"id": "firestorm", "skill": "fire", "rank": 5, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Firestorm", "uk": "Вогняна буря"}, "line": {"en": "fire at up to 3 cells, ×1.3, 80% to foes beside the target, −6 morale to all of them, the cell burns, uses 1", "uk": "Вогонь до трьох клітинок, ×1,3, 80% шкоди сусідам цілі, −6 моралі кожному, клітинка горить; одне використання."}},
   {"id": "frost_shard", "skill": "water", "rank": 1, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Frost shard", "uk": "Крижаний уламок"}, "line": {"en": "a frost blow at up to 3 cells, ×1.1, uses 2", "uk": "Удар холодом до трьох клітинок, ×1,1; два використання."}},
   {"id": "frost_bind", "skill": "water", "rank": 2, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Frost bind", "uk": "Крижані пута"}, "line": {"en": "frost at up to 3 cells, ×0.7, the target cannot move next turn, uses 2", "uk": "Холод до трьох клітинок, ×0,7, ціль не рухається наступного ходу; два використання."}},
   {"id": "healing_tide", "skill": "water", "rank": 3, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Healing tide", "uk": "Цілюща хвиля"}, "line": {"en": "an ally within 3 heals 35% of one man's health and +5 morale, uses 2", "uk": "Союзник у трьох клітинках лікує 35% здоров’я одного бійця й отримує +5 моралі; два використання."}},
+  {"id": "ice_storm", "skill": "water", "rank": 4, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Ice storm", "uk": "Крижана буря"}, "line": {"en": "frost at up to 3 cells, ×0.8, 80% to foes beside the target, those hit cannot move next turn, uses 1", "uk": "Холод до трьох клітинок, ×0,8, 80% шкоди сусідам цілі, уражені не рухаються наступного ходу; одне використання."}},
+  {"id": "wellspring", "skill": "water", "rank": 5, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Wellspring", "uk": "Живе джерело"}, "line": {"en": "you and every ally within 3 heal 35% of one man's health and +10 morale, uses 1", "uk": "Ви й кожен союзник у трьох клітинках лікуєте 35% здоров’я одного бійця й отримуєте +10 моралі; одне використання."}},
   {"id": "stone_shot", "skill": "earth", "rank": 1, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Stone shot", "uk": "Кам’яний снаряд"}, "line": {"en": "an earth blow at up to 3 cells, ×1.0, pushes the target a cell back, uses 2", "uk": "Удар землею до трьох клітинок, ×1,0, відкидає ціль на клітинку; два використання."}},
   {"id": "shatter", "skill": "earth", "rank": 2, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Shatter", "uk": "Розкол"}, "line": {"en": "earth at up to 3 cells, ×0.8, takes a tier off the target's armour, uses 2", "uk": "Земля до трьох клітинок, ×0,8, знімає один ступінь броні цілі; два використання."}},
   {"id": "rockfall", "skill": "earth", "rank": 3, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Rockfall", "uk": "Каменепад"}, "line": {"en": "earth at up to 3 cells, ×1.0, 60% to foes beside the target, −4 morale, uses 1", "uk": "Земля до трьох клітинок, ×1,0, 60% шкоди сусідам цілі, −4 моралі; одне використання."}},
+  {"id": "stone_skin", "skill": "earth", "rank": 4, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Stone skin", "uk": "Кам’яна шкіра"}, "line": {"en": "an ally within 3 gains 4 tiers of armour for the battle, once each, uses 2", "uk": "Союзник у трьох клітинках отримує чотири ступені броні до кінця бою, кожен лише раз; два використання."}},
+  {"id": "earthquake", "skill": "earth", "rank": 5, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Earthquake", "uk": "Землетрус"}, "line": {"en": "every foe within 2: ×0.8, −4 morale, those hit cannot move next turn, uses 1", "uk": "Кожен ворог у двох клітинках: ×0,8, −4 моралі, уражені не рухаються наступного ходу; одне використання."}},
   {"id": "gust", "skill": "air", "rank": 1, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Gust", "uk": "Порив вітру"}, "line": {"en": "an air blow at up to 3 cells, ×0.8, pushes the target back, −4 morale, uses 2", "uk": "Удар повітрям до трьох клітинок, ×0,8, відкидає ціль, −4 моралі; два використання."}},
   {"id": "lightning", "skill": "air", "rank": 2, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Lightning", "uk": "Блискавка"}, "line": {"en": "air at up to 3 cells, ×1.3, uses 2", "uk": "Повітря до трьох клітинок, ×1,3; два використання."}},
   {"id": "chain_lightning", "skill": "air", "rank": 3, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Chain lightning", "uk": "Ланцюгова блискавка"}, "line": {"en": "air at up to 3 cells, ×1.1, 60% to foes beside the target, uses 1", "uk": "Повітря до трьох клітинок, ×1,1, 60% шкоди сусідам цілі; одне використання."}},
+  {"id": "thunderclap", "skill": "air", "rank": 4, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Thunderclap", "uk": "Громовиця"}, "line": {"en": "every foe within 2: ×0.7, −6 morale, pushed a cell away, uses 1", "uk": "Кожен ворог у двох клітинках: ×0,7, −6 моралі, відкидає на клітинку; одне використання."}},
+  {"id": "tempest", "skill": "air", "rank": 5, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Tempest", "uk": "Буревій"}, "line": {"en": "lightning at up to 3 foes within 3 cells, ×1.2 each, uses 1", "uk": "Блискавки до трьох ворогів у трьох клітинках, ×1,2 кожному; одне використання."}},
   {"id": "evil_eye", "skill": "curses", "rank": 1, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Evil eye", "uk": "Вроки"}, "line": {"en": "a curse at up to 3 cells, ×0.9, −8 morale, uses 2", "uk": "Прокляття до трьох клітинок, ×0,9, −8 моралі; два використання."}},
   {"id": "wither", "skill": "curses", "rank": 2, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Wither", "uk": "Гниль"}, "line": {"en": "a curse at up to 3 cells, ×0.7, poisons for 3 rounds, uses 1", "uk": "Прокляття до трьох клітинок, ×0,7, отруює на три раунди; одне використання."}},
   {"id": "dread", "skill": "curses", "rank": 3, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Dread", "uk": "Жах"}, "line": {"en": "every foe within 3 loses morale (less with Will), uses 1", "uk": "Кожен ворог у трьох клітинках втрачає мораль (менше з Волею); одне використання."}},
+  {"id": "life_drain", "skill": "curses", "rank": 4, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Life drain", "uk": "Висмоктати життя"}, "line": {"en": "a curse at up to 3 cells, ×1.2, half the damage heals you, uses 2", "uk": "Прокляття до трьох клітинок, ×1,2, половина шкоди лікує вас; два використання."}},
+  {"id": "pestilence", "skill": "curses", "rank": 5, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Pestilence", "uk": "Мор"}, "line": {"en": "a curse at up to 3 cells, ×0.9, 60% to foes beside the target; those hit are poisoned for 3 rounds and lose 6 morale, uses 1", "uk": "Прокляття до трьох клітинок, ×0,9, 60% шкоди сусідам цілі; уражені отруєні на три раунди й втрачають 6 моралі; одне використання."}},
   {"id": "rally", "skill": "leadership", "rank": 2, "where": "battle", "kind": "passive", "ready": true, "name": {"en": "Rally", "uk": "Збір"}, "line": {"en": "routed allies within 3 return at the start of your turn with 30% chance", "uk": "Союзники, що тікають, у радіусі трьох повертаються з шансом 30%."}},
   {"id": "drill", "skill": "leadership", "rank": 2, "where": "battle", "kind": "passive", "ready": true, "name": {"en": "Drill", "uk": "Вишкіл"}, "line": {"en": "companions' initiative +2", "uk": "Ініціатива супутників +2."}},
   {"id": "hold_the_line", "skill": "leadership", "rank": 3, "where": "battle", "kind": "active", "ready": true, "name": {"en": "Hold the line!", "uk": "Тримати стрій!"}, "line": {"en": "all allies +10 morale, uses 1", "uk": "Усі союзники отримують 10 моралі; одне використання."}},
@@ -4746,8 +4885,8 @@ function processLiving(st, events) {
   }
 }
 // Old saves start their ledger at the purse they already have; historical transactions are unknown.
-const LEDGER_IN = ["contract", "loot", "thanks", "debt", "quest", "sale", "job", "trade", "invest", "work"]; // "job": an errand's reward; without it the sum went NaN and the ledger reset at the next load; "work": an odd job's pay
-const LEDGER_OUT = ["toll", "inn", "living", "hide", "robbed", "downed", "quest", "training", "wages", "shop", "trade", "invest", "dues", "bribe", "food", "repair", "healer"]; // "bribe": Buy them off in a grid battle; "food": party rations; "repair" and "healer"
+const LEDGER_IN = ["contract", "loot", "thanks", "debt", "quest", "sale", "job", "trade", "invest", "work", "extort"]; // "job": an errand's reward; without it the sum went NaN and the ledger reset at the next load; "work": an odd job's pay
+const LEDGER_OUT = ["toll", "inn", "living", "hide", "robbed", "downed", "quest", "training", "wages", "shop", "trade", "invest", "dues", "bribe", "food", "repair", "healer", "fine", "debt"]; // "debt": a sum promised to a person (pass A4); "fine": paid to a lord's guards; "bribe": Buy them off in a grid battle; "food": party rations; "repair" and "healer"
 const emptyLedger = (opening) => ({ opening, in: Object.fromEntries(LEDGER_IN.map((k) => [k, 0])), out: Object.fromEntries(LEDGER_OUT.map((k) => [k, 0])) });
 function cleanLedger(raw, purse) {
   if (!raw || typeof raw !== "object") return emptyLedger(purse);
@@ -4794,6 +4933,8 @@ function migrateProgress(st) {
   ensureSexes(st); // a world from before this was added: everyone gets a saved sex (before the names, so a new name fits it)
   ensureNames(st); // a numbered or twin name from before `freeName` is replaced
   ensureCompanies(st); // a save from before this was added gets its companies and households
+  // a save from before the field book kept records: their days are not known
+  syncField(st, null, !isRec(st.field) || !isRec(st.field.people));
   ensureTroubles(st); // a townsman of the two old troubles (a lender, a goat) gets a premise of the catalogue
   // a world from before peoples: every town and village is human; an unknown people is human; only settlements have one
   for (const pl of st.places || []) {
@@ -4981,7 +5122,7 @@ export function settleQuest(st, grid, done, opts) {
     const hidden = st.places.filter((x) => !x.found && ["ruins", "dungeon"].includes(x.kind));
     if (hidden.length) {
       const place = hidden[Math.floor(rng(st.seed, "quest-clue", ps.id)() * hidden.length)];
-      foundByWord(st, events, place, "rumour");
+      foundByWord(st, events, place, "rumour", { by: "quest" });
       clue = place.id;
     }
   }
@@ -5010,8 +5151,10 @@ export function settleQuest(st, grid, done, opts) {
 }
 export const seenCount = (st) => st.seen.reduce((n, row) => n + row.split("1").length - 1, 0);
 // a place found from what someone said: found now, and worth `xpLead` more once the party gets there
-function foundByWord(st, events, place, src) {
+function foundByWord(st, events, place, src, from) {
   place.found = true;
+  openEntry(st, "places", place.id, "heard", from || { by: src }); // the field book keeps who told it, and where
+  openFound(st, place);
   emit(st, events, { k: "found", a: place.id });
   awardXp(st, events, foundXp(place), src);
   const p = st.party;
@@ -5057,6 +5200,7 @@ function discover(st, grid, events) {
     if (p.found) continue;
     if (cheb(st.party.at, [p.x, p.y]) <= RULES.radius[p.kind]) {
       p.found = true;
+      openFound(st, p);
       emit(st, events, { k: "found", a: p.id });
       awardXp(st, events, foundXp(p), "found");
       if (RARE_PLACES.includes(p.kind)) markSkill(st, events, "scouting");
@@ -5066,6 +5210,7 @@ function discover(st, grid, events) {
   for (const l of st.lairs || []) {
     if (!l.found && cheb(st.party.at, [l.x, l.y]) <= RULES.lairs.sight) {
       l.found = true;
+      openEntry(st, "places", l.id, "found");
       emit(st, events, { k: "lairfound", a: l.id });
       markSkill(st, events, "scouting");
     }
@@ -5130,13 +5275,14 @@ export function wildness(grid, x, y) {
 }
 // The foes of a road or camp fight, as the pause keeps them. A small group has `count`; a full gang has `size`; a full
 // pack has neither, so the battle builds it with its big one.
-export function roadFoe(st, grid, t, from, strength) {
+// `men`: the share of human foes.
+export function roadFoe(st, grid, t, from, strength, men = RULES.smallHumanShare) {
   const G = RULES.group;
   const [x, y] = st.party.at;
   const w = wildness(grid, x, y);
   const r = rng(st.seed, `${from}-group`, t);
   const big = r() < G.big[w];
-  const kind = rng(st.seed, `${from}-foe`, t)() < RULES.smallHumanShare ? "robbers" : "beasts";
+  const kind = rng(st.seed, `${from}-foe`, t)() < men ? "robbers" : "beasts";
   const str = big ? Math.max(G.strength, strength) : strength;
   const pause = { kind, t, strength: str, terrain: terrainAt(grid, x, y), ...(kind === "beasts" ? { family: foeFamily(st.seed, t, str) } : {}) };
   if (!big) {
@@ -5159,6 +5305,7 @@ const CONTRACT_WORDS = {
     hunt: (t, c) => `${LAIR_FOES.en[c.foe && c.foe.family] || "Beasts"} trouble the land near ${t}. Hunt ${c.need} of them inside the circle on the map (${c.got || 0} so far).`,
     haul: (t, c) => `${t} is short of ${econGoodName(c.good, "en")}: bring ${c.need} lots of it and sell them there. The guild pays on top of the market.`,
     tax: (t) => `The lord of ${t} wants the dues it owes collected. Go there; the coins go to the lord.`,
+    escort: (t) => `A caravan bound for ${t} wants guards. It leaves this town when you are ready, you walk beside the wagon to the end, and the merchant pays on arrival.`,
   },
   uk: {
     carry: (t) => `Віднести запечатаного листа: ${t}.`,
@@ -5171,6 +5318,7 @@ const CONTRACT_WORDS = {
     hunt: (t, c) => `Поблизу: ${t}. У колі на мапі треба вполювати: ${LAIR_FOES.uk[c.foe && c.foe.family] || "звірі"}, ${c.need}. Здобуто: ${c.got || 0}.`,
     haul: (t, c) => `Бракує товару (${econGoodName(c.good, "uk")}): ${t}. Привези партій: ${c.need}, і продай їх там. Гільдія доплатить понад ринок.`,
     tax: (t) => `Пан хоче зібрати данину, яку винне поселення: ${t}. Піди туди; монети підуть панові.`,
+    escort: (t) => `Каравану потрібна охорона. Куди: ${t}. Він рушає з міста, коли ви готові, ви йдете поруч із возом до кінця, а купець платить на місці.`,
   },
 };
 // The foes of a lair, in the subject's case, for the words of a contract.
@@ -5219,7 +5367,7 @@ const PAY_KINDS = [
       const hidden = st.places.filter((p) => !p.found && ["ruins", "dungeon"].includes(p.kind));
       if (!hidden.length) return false;
       const p = hidden[Math.floor(rng(st.seed, "pay-rumour", c.id)() * hidden.length)];
-      foundByWord(st, events, p, "rumour");
+      foundByWord(st, events, p, "rumour", { by: "guild" });
       return true;
     } },
   { kind: "debt", en: "coins and an IOU", uk: "монети та боргова розписка", weight: () => RULES.payShares.debt, eligible: () => true,
@@ -5283,6 +5431,15 @@ export function refillBoard(st, grid) {
   const tries = [];
   for (const v of trouble) if (!have("clear", v.id)) tries.push({ kind: "clear", target: v.id, reward: between(r, 20, 30), days: 5 });
   if (st.econ) tries.push(...econErrands(st, town, r)); // errands from the province's flows
+  // a caravan that wants guards: its own stream, so the other kinds' dice stay where they were
+  if (!open("escort")) {
+    const er = rng(st.seed, "board-escort", day);
+    const ways = er() < RULES.escort.board ? escortWays(st, grid) : [];
+    if (ways.length) {
+      const w = pick(er, ways);
+      tries.push({ kind: "escort", target: w.to, road: w.id, reward: between(er, ...RULES.escort.reward) + Math.round(w.cells * RULES.escort.perCell), days: between(er, ...RULES.escort.days) });
+    }
+  }
   const found = st.places.filter((p) => p.found);
   const rankIndex = Math.max(0, RULES.ranks.indexOf(st.party.rank));
   const distance = 5 + rankIndex * RULES.rankDistance;
@@ -5332,7 +5489,7 @@ export function refillBoard(st, grid) {
     if (g.board.length >= RULES.boardMaxSaved || g.board.filter((x) => !x.done).length >= RULES.boardSize) break;
     // a fair's hauls come up to `fair.hauls` at once and need no posting day
     const fairRoom = c.fair && g.board.filter((x) => x.kind === "haul" && !x.done).length < RULES.econ.fair.hauls;
-    if (have(c.kind, c.target) || (["remove", "quest", "hunt", "survey", "delve", "haul", "tax"].includes(c.kind) && open(c.kind) && !fairRoom)) continue;
+    if (have(c.kind, c.target) || (["remove", "quest", "hunt", "survey", "delve", "haul", "tax", "escort"].includes(c.kind) && open(c.kind) && !fairRoom)) continue;
     if (c.kind !== "clear" && !c.fair && allowance <= 0) continue;
     if (c.kind !== "clear" && !c.fair) allowance--;
     st.seq += 1;
@@ -5357,6 +5514,7 @@ export function refillBoard(st, grid) {
     }
     if (c.kind === "haul") Object.assign(contract, { good: c.good, need: c.need + contractRank });
     if (c.kind === "tax") contract.lord = c.lord;
+    if (c.kind === "escort") contract.road = c.road;
     contract.pay = contractPay(st, contract);
     g.board.push(contract);
   }
@@ -5526,7 +5684,7 @@ export function raidsStep(st, grid, events, away) {
   }
   if (Array.isArray(st.raids)) st.raids = st.raids.filter((r) => r.phase !== "gone");
   // a party that comes within a cell of a raiding party meets it (not one asleep at an inn); none while it is away
-  if (!away && !st.pause && !(st.party.rest && st.party.rest.kind === "inn")) {
+  if (!away && !st.pause && !st.escort && !(st.party.rest && st.party.rest.kind === "inn")) {
     const r = (st.raids || []).find((x) => (x.cd || 0) <= t && cheb(st.party.at, x.at) <= 1);
     if (r) {
       r.cd = t + RULES.lairs.sortieGap;
@@ -5582,7 +5740,10 @@ function addSite(st, at, kind, found) {
   st.sites.push(site);
   // the oldest finds that are gone make room
   for (let i = 0; st.sites.length > RULES.sites.kept && i < st.sites.length; ) {
-    if (st.sites[i].gone) st.sites.splice(i, 1);
+    if (st.sites[i].gone) {
+      freezeEntry(st, "places", st.sites[i].id); // the field book remembers it
+      st.sites.splice(i, 1);
+    }
     else i++;
   }
   return site;
@@ -5644,6 +5805,7 @@ function seeSites(st, events) {
   for (const s of st.sites || []) {
     if (s.found || s.gone || cheb(st.party.at, [s.x, s.y]) > RULES.sites.sight) continue;
     s.found = true;
+    openEntry(st, "places", s.id, "found");
     siteNote(st, s, "found");
     emit(st, events, { k: "sitefound", a: s.id });
     markSkill(st, events, "scouting");
@@ -5687,6 +5849,7 @@ function searchSite(st, events, s) {
   const K = SITE_KINDS[s.kind], S = RULES.sites;
   const r = rng(st.seed, "search-site", s.id, st.clock.t);
   s.used = true;
+  openEntry(st, "places", s.id, "searched");
   if (!K.lasting) s.gone = true;
   siteNote(st, s, "searched");
   awardXp(st, events, RULES.xpEnter, "enter");
@@ -5719,7 +5882,8 @@ const siteQuest = (st, events) => {
 const TRAVELLERS = ["caravan", "villagers", "pilgrim", "company", "patrol", "warband"];
 // Every half hour a prowler or the band that stands by somebody peaceful falls on them. A party close enough is asked to
 // step in against prowlers; otherwise they are lost for a while and leave a broken cart behind.
-function loseTraveller(st, grid, events, id) {
+// `quiet`: the party did it itself, and the log tells of it in its own words.
+function loseTraveller(st, grid, events, id, quiet) {
   const v = travellers(st, grid).find((m) => m.id === id);
   if (!v) return;
   if (v.kind === "caravan") econCartLost(st, id); // what it carried is gone
@@ -5734,7 +5898,7 @@ function loseTraveller(st, grid, events, id) {
     if (st.sites.filter((s) => !s.gone && s.until).length < RULES.sites.wrecks) addSite(st, at, "wreck", false).until = st.clock.t + RULES.sites.wreckDays * 1440;
   }
   // only what happens close by is heard of: far attacks would crowd the party's own story out of the log
-  if (cheb(st.party.at, at) <= RULES.waylay.heard) emit(st, events, { k: "waylaid", a: v.kind });
+  if (!quiet && cheb(st.party.at, at) <= RULES.waylay.heard) emit(st, events, { k: "waylaid", a: v.kind });
 }
 function waylay(st, grid, events, away) {
   const t = st.clock.t, W = RULES.waylay, b = st.band;
@@ -5744,7 +5908,7 @@ function waylay(st, grid, events, away) {
   if (!foes.length) return;
   const folk = travellers(st, grid);
   for (const f of foes) {
-    const v = folk.find((m) => !(st.lost || {})[m.id] && cheb([Math.round(m.at[0]), Math.round(m.at[1])], f.at) <= 1);
+    const v = folk.find((m) => !(st.lost || {})[m.id] && !(st.escort && st.escort.id === m.id) && cheb([Math.round(m.at[0]), Math.round(m.at[1])], f.at) <= 1);
     if (!v) continue;
     const prowler = f !== b;
     // a patrol, a lord's men or a company stand and fight; who wins is a roll on both sides' strength
@@ -5762,7 +5926,7 @@ function waylay(st, grid, events, away) {
       continue;
     }
     f.fed = t + W.rest;
-    if (prowler && !away && !st.pause && !st.dead && cheb(st.party.at, f.at) <= W.help && !(st.party.rest && st.party.rest.kind === "inn")) {
+    if (prowler && !away && !st.pause && !st.escort && !st.dead && cheb(st.party.at, f.at) <= W.help && !(st.party.rest && st.party.rest.kind === "inn")) {
       st.party.rest = null;
       f.cd = t + RULES.prowlers.gap;
       st.pause = { kind: f.foe.kind, t, strength: f.foe.strength, level: roamLevel(st, f), terrain: terrainAt(grid, st.party.at[0], st.party.at[1]), count: f.count, prowler: f.id, rescue: v.id, victim: v.kind, ...(f.foe.kind === "beasts" ? { family: f.foe.family } : {}) };
@@ -5938,6 +6102,10 @@ export function travellers(st, grid) {
   const out = [];
   for (const r of rounds(st, grid)) {
     const stops = r.tour.stops;
+    if (st.escort && st.escort.id === r.id) {
+      out.push(escortedCaravan(st, grid, t)); // the one the party guards is where the party is
+      continue;
+    }
     if (r.home && troubled(placeById(st, r.home) || {}, t)) continue;
     if (((st.lost || {})[r.id] || 0) > t) continue;
     // a broken company leaves its round empty until a new one forms
@@ -6044,7 +6212,7 @@ export function prowlersStep(st, grid, events, away) {
   const t = st.clock.t;
   const party = st.party;
   // a party away in another province is hunted by nobody here
-  const open = !away && !placeAtCell(st, party.at[0], party.at[1]) && safeCellFor(st, party.at, 1);
+  const open = !away && !st.escort && !placeAtCell(st, party.at[0], party.at[1]) && safeCellFor(st, party.at, 1);
   for (const w of st.prowlers || []) {
     const hunts = open && w.cd <= t && cheb(w.at, party.at) <= P.sense + (cartLoaded(st) ? RULES.econ.lot.sense : 0);
     if (hunts && t % 30 === 0) {
@@ -6212,6 +6380,7 @@ function companyLair(st, events, rec, l) {
   const near = nearest(st.places.filter((x) => SETTLED.includes(x.kind)), [l.x, l.y]);
   roamWon(rec);
   logDeed(rec, "lair", t, near ? near.id : null);
+  lairFell(st, l, "gone");
   st.lairs = st.lairs.filter((x) => x.id !== l.id);
   st.raids = (st.raids || []).filter((r) => r.lair !== l.id);
   st.guild.board = st.guild.board.filter((c) => !(c.kind === "remove" && c.lairId === l.id && !c.taken));
@@ -6361,6 +6530,7 @@ export function sweepDay(st, events) {
   const near = st.lairs.filter((l) => !(st.pause && st.pause.lair === l.id) && seats.some((p) => cheb([p.x, p.y], [l.x, l.y]) <= W.range) && !st.guild.board.some((c) => c.kind === "remove" && c.lairId === l.id && c.taken && !c.done));
   if (!near.length) return;
   const l = near[Math.floor(rng(st.seed, "sweep-pick", day)() * near.length)];
+  lairFell(st, l, "gone");
   st.lairs = st.lairs.filter((x) => x.id !== l.id);
   st.raids = (st.raids || []).filter((r) => r.lair !== l.id);
   st.guild.board = st.guild.board.filter((c) => !(c.kind === "remove" && c.lairId === l.id && !c.taken));
@@ -6423,6 +6593,7 @@ function lairSpoils(st, l) {
 // The party has beaten a lair: the stash is paid, the lair leaves the map and its days start. The contracts that named it
 // are done when taken, and drop off the board when not.
 function clearLair(st, events, l, spoils) {
+  lairFell(st, l, "cleared");
   st.lairs = st.lairs.filter((x) => x.id !== l.id);
   stirDanger(st, "lairdone");
   awardXp(st, events, spoils.xp, "lair");
@@ -6452,11 +6623,17 @@ export function takeContract(st, id) {
   const events = [];
   // the lair a contract names is marked on the map from now on
   const named = c.kind === "remove" && c.lairId ? lairById(st, c.lairId) : null;
-  if (named) named.found = true;
+  if (named) {
+    if (!named.found) openEntry(st, "places", named.id, "heard", { by: "guild" });
+    named.found = true;
+    openEntry(st, "places", named.id, "found");
+  }
   // a scout's place that the guild has marked: it is on the map from now on, and found as it would be on the road
   const place = c.kind === "scout" && c.hint && c.hint.k === "exact" ? placeById(st, c.target) : null;
   if (place && !place.found) {
     place.found = true;
+    openEntry(st, "places", place.id, "heard", { by: "guild" });
+    openFound(st, place);
     emit(st, events, { k: "found", a: place.id });
     awardXp(st, events, foundXp(place), "found");
   }
@@ -6465,6 +6642,7 @@ export function takeContract(st, id) {
 export function dropContract(st, id) {
   const c = st.guild.board.find((x) => x.id === id);
   if (!c || !c.taken) return { ok: false, error: "not taken" };
+  if (st.escort && st.escort.contract === id) return { ok: false, error: "escorting" }; // on the road it is given up by leaving the caravan
   c.taken = false;
   st.party.active = st.party.active.filter((x) => x !== id);
   deedTo(st, roleHolder(st, "guildmaster"), "broke_promise");
@@ -6575,6 +6753,7 @@ function pathfinderStepCost(grid, from, to) {
   return road ? cost : Math.max(1, Math.round(cost / RULES.pathfinderSpeed));
 }
 export function partyStepCost(st, grid, from, to) {
+  if (st.escort) return stepCost(grid, from, to); // the wagon sets the pace
   const cost = partyHasPerk(st, "pathfinder") ? pathfinderStepCost(grid, from, to) : stepCost(grid, from, to);
   return cartLoaded(st) ? Math.round(cost * RULES.econ.lot.cart.slow) : cost; // a loaded cart
 }
@@ -6583,6 +6762,7 @@ export const planPath = (st, grid, to) => findPath(grid, st.party.at, to, (x, y)
 export function travelTo(st, grid, x, y) {
   if (st.dead) return { ok: false, error: "dead" };
   if (st.pause) return { ok: false, error: "paused_by_event" };
+  if (st.escort) return { ok: false, error: "escorting" }; // the party goes where the wagon goes
   if (st.party.collapsed) return { ok: false, error: "collapsed" };
   const f = planPath(st, grid, [x, y]);
   if (!f) return { ok: false, error: "unreachable" };
@@ -6647,7 +6827,8 @@ function endRest(st) {
 // party. Past zero the companions lose trust step by step, and at -max the party can go no further.
 function wearOut(st, at, events) {
   const p = st.party, K = RULES.stamina;
-  p.stamina = Math.max(-K.max, staminaOf(p) - K.walkHour * RULES.substep / 60 * (nightAt(at) ? K.nightMul : 1) * (p.hungry ? K.hungryMul : p.rested ? K.restedMul : 1));
+  if (st.escort && staminaOf(p) <= 0) return; // whoever is spent rides in the wagon
+  p.stamina = Math.max(-K.max, staminaOf(p) - (st.escort ? RULES.escort.tire : 1) * K.walkHour * RULES.substep / 60 * (nightAt(at) ? K.nightMul : 1) * (p.hungry ? K.hungryMul : p.rested ? K.restedMul : 1));
   if (p.stamina <= 0) p.rested = false;
   if (p.stamina <= 0 && (p.tired || 0) < 2) {
     p.tired = 2;
@@ -6680,6 +6861,7 @@ function wearOut(st, at, events) {
 function mealClock(st, events) {
   const p = st.party;
   if (!Number.isFinite(p.ate)) p.ate = st.clock.t;
+  if (st.escort) return fed(st); // the caravan feeds its guards
   const here = placeAtCell(st, p.at[0], p.at[1]);
   if (here && here.kind in RULES.inn) {
     p.ate = st.clock.t;
@@ -6988,7 +7170,7 @@ const ANIMALS = ["wolves", "boars", "vermin"];
 // ---------- the field book: creatures ----------
 // The player's book of what the party has learned; this is its Creatures section (holds the whole book). Code
 // alone writes it, from fights: an entry opens when the party first meets a creature, and more of it opens with wins.
-// Kept in `st.field.creatures`, one record per creature id: `met` (the time of the first meeting), `fights`, `wins`,
+// Kept in `st.field.creatures` (the other sections: `openEntry` below), one record per creature id: `met` (the time of the first meeting), `fights`, `wins`,
 // `ground` (terrain letters it was met on; "d" for a dungeon), `day` and `night` (meetings by the clock), `lo` and `hi`
 // (the fewest and the most of it seen at once). Nothing from it goes into a prompt.
 export const BOOK_LEVELS = ["met", "known", "studied", "full"];
@@ -7282,7 +7464,7 @@ TITLE_ROWS.forEach(([id, group, who, earn, w, b, en, uk], order) => {
 // The journal events counted for titles: those some title reads.
 const TITLE_EVENTS = new Set(Object.values(TITLES).flatMap((t) => t.earn.flatMap((x) => [x.path, x.by || []]).filter((p) => p[0] === "ev").map((p) => p[1])));
 export const SLAIN_KEYS = [...FAMILIES, "men"];
-const MET_KEYS = ["band", "beasts", "robbers", "raid"];
+const MET_KEYS = ["band", "beasts", "robbers", "raid", "guards", "victims"]; // guards and victims
 // The plain counts; `streak` (wins in a row) is the one that can fall, and `best` keeps its top.
 const FEAT_COUNTS = ["won", "lost", "fled", "clean", "close", "night", "raids", "deep", "lairs", "big", "small", "named", "best", "talks", "persuaded", "rebuffed", "charmed"];
 const WIN_KINDS = ["clean", "close", "night", "raids", "deep", "lairs", "big", "small", "named", "best"];
@@ -7366,9 +7548,10 @@ export function namedMonster(st, ps = st.pause) {
 // One fight, counted for the hero and for every companion in it. `how`: "won", "lost" or "fled"; `ctx.kind` and
 // `ctx.family` say whom it was against; `more`: { band, strength } of a fight that was fought.
 function tallyFight(st, events, ctx, how, more = {}) {
+  if (how !== "won" && !ctx.dungeon) harmGuest(st, events); // whoever they see home was there too; at a dungeon they wait outside
   const key = ctx.kind === "beasts" ? (FAMILIES.includes(ctx.family) ? ctx.family : "wolves") : "men";
   const raid = !!(st.pause && st.pause.kind === "raid");
-  const met = raid ? "raid" : ctx.kind === "beasts" ? "beasts" : ctx.kind === "robbers" ? "robbers" : "band";
+  const met = raid ? "raid" : ctx.kind === "beasts" ? "beasts" : ctx.rob ? "victims" : ctx.guards !== undefined || ctx.town ? "guards" : ctx.kind === "robbers" ? "robbers" : "band";
   const strength = num(more.strength);
   const named = how === "won" && !ctx.dungeon && ctx.kind === "beasts" && !!namedMonster(st);
   const T = RULES.titles;
@@ -7447,12 +7630,335 @@ function cleanField(raw, stored, oldT, newT) {
   }
   return { creatures };
 }
+// ---------- the field book: people, groups and places ----------
+// The book's own records, so what the party has learned stays when the world lets go of it: a townsman the full list
+// forgets, a band whose number drifted to 0, a lair that fell, everyone on the far side of a border. Written by code when
+// the thing happens; the page's cards (src/game/field-book.ts) read the record first and the live state for what is
+// current. `st.field.people | groups | places`, each `{ <id>: { opened: [{ t, how, by?, who?, at? }], last? } }`:
+//   `opened`  one line for each way the entry opened further (`BOOK_HOWS`), the first time only: `t` the world's minute
+//             (null: a save from before the record, the day is not known), `by` where it came from (`BOOK_BY`), `who`
+//             told it, `at` which settlement it was heard in.
+//   `last`    what the party last knew, frozen when the thing leaves the state (`freezeEntry`); not read while it is there.
+// Nothing is ever dropped (no hidden cap). `st.field.news` keeps the rumours heard at a gate and
+// `st.field.notes` the player's own notes. None of it goes into a prompt by itself: the page may send an entry's open
+// lines to be worded once (plugins/voice, `entry`), never a note.
+export const KNOWN_TALKS = 3; // talks before a person's manner is written down (a first guess)
+export const BOOK_HOWS = {
+  people: ["heard", "met", "talked", "known"],
+  groups: ["heard", "leader", "dealt", "visited"],
+  places: ["heard", "found", "visited", "searched", "seen", "cleared", "gone"], // the last four: sites and lairs
+};
+export const BOOK_BY = ["rumour", "talk", "recall", "guild", "quest"];
+const BOOK_SECTIONS = Object.keys(BOOK_HOWS);
+const BOOK_ID = /^[a-z][a-z0-9._-]{0,60}$/;
+const isRec = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+const everyone = (st) => [...(st.people || []), ...(st.fighters || []), ...(st.folk || [])];
+/** The key in the book of what every province has one of its own (its band, its guild hall): the start province's is the
+ *  plain word, another's has the province after it. */
+export const bookKey = (st, what) => {
+  const pv = st.province || {};
+  return pv.id && pv.world && pv.id !== pv.world.start ? `${what}.${pv.id}` : what;
+};
+const own = (o, k) => (isRec(o) && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
+function bookSection(st, sec) {
+  if (!isRec(st.field)) st.field = {};
+  if (!isRec(st.field[sec])) st.field[sec] = {};
+  return st.field[sec];
+}
+/** Opens an entry one step further, the first time it happens that way. `from`: `{ by, who, at }`. True when it was news. */
+export function openEntry(st, sec, id, how, from, t = st.clock.t) {
+  if (!BOOK_HOWS[sec] || !BOOK_HOWS[sec].includes(how) || typeof id !== "string" || !BOOK_ID.test(id)) return false;
+  const book = bookSection(st, sec);
+  const e = Object.prototype.hasOwnProperty.call(book, id) ? book[id] : (book[id] = { opened: [] });
+  if (e.opened.some((o) => o.how === how)) return false;
+  const f = from || {};
+  e.opened.push({ t, how, ...(f.by ? { by: f.by } : {}), ...(f.who ? { who: f.who } : {}), ...(f.at ? { at: f.at } : {}) });
+  return true;
+}
+// A person met; meeting a leader also opens their household or band.
+function openMet(st, p, t) {
+  openEntry(st, "people", p.id, "met", null, t);
+  if (p.role === "lord") openEntry(st, "groups", p.id, "leader", null, t);
+  if (p.role === "guildmaster") openEntry(st, "groups", bookKey(st, "guild"), "leader", null, t);
+  if (st.band && st.band.leader === p.id) openEntry(st, "groups", bookKey(st, "band"), "leader", null, t);
+}
+// The lord whose place it is: the economy's liege, or who sits in the castle.
+const holderOf = (st, place) => {
+  const node = st.econ && st.econ.nodes && st.econ.nodes[place.id];
+  const seat = place.kind === "castle" || place.kind === "fortress" ? (st.people || []).find((x) => x.role === "lord" && x.place === place.id) : null;
+  return (node && node.liege) || (seat && seat.id) || null;
+};
+// A place found: its entry opens, and that of the household that holds it.
+function openFound(st, place, t) {
+  openEntry(st, "places", place.id, "found", null, t);
+  const lord = holderOf(st, place);
+  if (lord) openEntry(st, "groups", lord, "heard", null, t);
+}
+// The party stands in a place: the entry opens, its people's too, and a rumour that was wrong about it is found out.
+function openVisit(st, place) {
+  const t = st.clock.t;
+  openEntry(st, "places", place.id, "visited");
+  if (SETTLED.includes(place.kind)) openEntry(st, "groups", `people.${raceOf(place.race)}`, "visited");
+  for (const n of (st.field && st.field.news) || []) if (n.real && n.fixed == null && (n.place === place.id || n.real === place.id)) n.fixed = t;
+}
+/**
+ * Every entry the state itself shows to be open, opened: a save from before the record, and whatever an event missed.
+ * `t` is the day written for it (null: not known). `log`: the band's lines in the log count too, for a save from before the
+ * record only (the log goes along over a border, and every province has a band of its own).
+ */
+export function syncField(st, t = st.clock.t, log = false) {
+  if (!st || !st.party || !st.clock) return st;
+  const mates = new Set((st.party.mates || []).map((m) => m.id));
+  for (const p of everyone(st)) {
+    if (!p.met) continue;
+    const talks = p.seen ? num(p.seen.n) : 0;
+    openMet(st, p, talks ? num(p.seen.first) : t);
+    if (talks) openEntry(st, "people", p.id, "talked", null, num(p.seen.first));
+    if (talks >= KNOWN_TALKS || mates.has(p.id)) openEntry(st, "people", p.id, "known", null, t);
+  }
+  const f = (st.standing && st.standing.f) || {};
+  if (f.guild != null) openEntry(st, "groups", bookKey(st, "guild"), "dealt", null, t);
+  if (st.band && (f.band != null || (log && st.log || []).some((e) => e && e.a === "band" && ["fight", "paid", "fled", "waved"].includes(e.k)))) openEntry(st, "groups", bookKey(st, "band"), "dealt", null, t);
+  const visited = new Set(st.party.visited || []);
+  for (const pl of st.places || []) {
+    if (!pl.found) continue;
+    openFound(st, pl, t);
+    if (!visited.has(pl.id)) continue;
+    openEntry(st, "places", pl.id, "visited", null, t);
+    if (SETTLED.includes(pl.kind)) openEntry(st, "groups", `people.${raceOf(pl.race)}`, "visited", null, t);
+  }
+  for (const l of lordsOf(st)) if (f[l.id] != null) openEntry(st, "groups", l.id, "dealt", null, t);
+  for (const s of st.sites || []) {
+    if (!s.found) continue;
+    openEntry(st, "places", s.id, "found", null, t);
+    if (s.used) openEntry(st, "places", s.id, "searched", null, t);
+  }
+  for (const l of st.lairs || []) if (l.found) openEntry(st, "places", l.id, "found", null, t);
+  return st;
+}
+/** The thing an entry is about, while the state holds it, else null. */
+export function bookLive(st, sec, id) {
+  if (sec === "people") return personById(st, id);
+  if (sec === "places") return placeById(st, id) || siteById(st, id) || lairById(st, id);
+  if (id === bookKey(st, "band")) return st.band || null;
+  if (id === bookKey(st, "guild")) return st.guild || null;
+  return (st.people || []).find((p) => p.id === id && p.role === "lord") || null;
+}
+// What the party last knew of a thing, in the shape the card needs once the thing itself is out of the state.
+function lastOf(st, sec, id) {
+  const x = bookLive(st, sec, id);
+  if (!x) return null;
+  const pv = st.province || {};
+  const out = { t: st.clock.t, name: text(x.name, 60), ...(pv.id ? { pv: pv.id } : {}), ...(pv.name ? { land: text(pv.name, 60) } : {}) };
+  if (sec === "people") {
+    const home = x.place || (x.folk && x.folk.home) || null;
+    const hp = home ? placeById(st, home) : null;
+    const talks = x.seen ? num(x.seen.n) : 0;
+    const known = talks >= KNOWN_TALKS || !!mateOf(st, id);
+    Object.assign(out, { role: x.role, sex: x.sex === "f" ? "f" : "m", talks, traits: known ? (x.traits || []).slice(0, 2) : [] });
+    if (x.folk) {
+      out.trade = x.folk.kind;
+      if (x.folk.fig) out.fig = x.folk.fig;
+      if (x.folk.old) out.old = 1;
+    }
+    if (home) Object.assign(out, { home, homeName: text(hp && hp.name, 60) });
+    if (hp) out.race = raceOf(hp.race);
+    if (talks) Object.assign(out, { first: num(x.seen.first), last: num(x.seen.last), tier: standingOf(x.bond).tier });
+    if (x.look) out.look = x.look;
+    return out;
+  }
+  if (sec === "groups") {
+    const guild = x === st.guild, band = x === st.band;
+    const leader = band ? personById(st, x.leader) : guild ? roleHolder(st, "guildmaster") : x;
+    if (leader && leader.met) Object.assign(out, { leader: leader.id, leaderName: text(leader.name, 60) });
+    const hall = guild ? placeById(st, x.place) : null;
+    return { ...out, ...(hall && hall.found ? { home: hall.id, homeName: text(hall.name, 60) } : {}), mood: factionStanding(st, band ? "band" : guild ? "guild" : id) };
+  }
+  if (lairById(st, id)) return { ...out, name: "", kind: "lair", foe: x.foe.kind === "robbers" ? "robbers" : FAMILIES.includes(x.foe.family) ? x.foe.family : "wolves" };
+  if (siteById(st, id)) return { ...out, kind: x.kind, site: 1 };
+  const lord = holderOf(st, x);
+  const lp = lord && personById(st, lord);
+  return {
+    ...out, kind: x.kind, ...(lord ? { lord, lordName: text(lp && lp.name, 60) } : {}), ...(x.cleared ? { cleared: 1 } : {}),
+    ...(SETTLED.includes(x.kind) ? { race: raceOf(x.race), att: placeAttitude(st, id) } : {}),
+  };
+}
+// An entry keeps what is known of a thing about to leave the state. Only an entry that is open: nothing new is told.
+function freezeEntry(st, sec, id) {
+  const e = st.field && st.field[sec] && st.field[sec][id];
+  const last = e && lastOf(st, sec, id);
+  if (last) e.last = last;
+}
+// The party leaves the province: everything of it that the book holds is kept as it was last known.
+function freezeField(st) {
+  syncField(st);
+  for (const sec of BOOK_SECTIONS) for (const id of Object.keys((st.field && st.field[sec]) || {})) freezeEntry(st, sec, id);
+}
+// A lair that fell: by the party's hand, or gone when others took it. The party knows only of one it had found.
+function lairFell(st, l, how) {
+  if (!l.found && how !== "cleared") return;
+  openEntry(st, "places", l.id, "found");
+  if (how === "cleared") openEntry(st, "places", l.id, "seen");
+  openEntry(st, "places", l.id, how);
+  freezeEntry(st, "places", l.id);
+}
+/**
+ * What was told at a settlement's gate, written into the book: `ids` are the DM's facts the page showed
+ * (voice's `gateFacts`). A lord named in one is heard of from then on, and so are the raiders once they are talked about by
+ * name. The line keeps the place it was told of; when the talk had it wrong (`reach.w`) the true one waits beside it
+ * (`real`, never shown) until the party sees for itself (`openVisit`) or hears it told right (`fixed`, the time of it).
+ */
+// The kinds whose words name a lord, and those whose words name no place (voice's `RUMOUR_WORDS`): the book writes down only
+// what was said.
+const NEWS_LORD = ["burn", "muster", "hunt", "tax_raise", "relief", "extort", "pact"];
+const NEWS_NO_PLACE = ["muster", "hunt", "recruit", "swell", "pact"];
+export function hearNews(st, placeId, ids) {
+  const at = placeById(st, placeId);
+  if (!at || !st.dm) return 0;
+  const t = st.clock.t;
+  if (!isRec(st.field)) st.field = {};
+  const news = Array.isArray(st.field.news) ? st.field.news : [];
+  let n = 0;
+  for (const id of Array.isArray(ids) ? ids : []) {
+    const f = st.dm.facts.find((x) => x.id === id);
+    const r = f && f.reach && f.reach[placeId];
+    if (!r || r.t > t || t > r.u || (f.k === "clue" && r.g)) continue;
+    const place = NEWS_NO_PLACE.includes(f.k) ? null : f.k === "clue" ? f.clue : r.w || f.where || null;
+    const real = place && r.w && r.w !== f.where ? f.where : null;
+    if (real && place === placeId) continue; // told in the very village it is wrong about: nobody there believes it
+    if (!real) for (const x of news) if (x.id === id && x.real && x.fixed == null) x.fixed = t; // told right at last
+    if (news.some((x) => x.id === id && x.place === place)) continue;
+    const who = f.who && personById(st, f.who);
+    const co = f.co ? companyById(st, f.co) : null;
+    const told = who && NEWS_LORD.includes(f.k);
+    news.push({ id, t, at: placeId, k: f.k, place, ...(told ? { who: who.id } : {}), ...(f.good ? { good: f.good } : {}), ...(co ? { co: text(co.name, 60) } : {}), ...(real ? { real } : {}) });
+    const from = { by: "rumour", at: placeId };
+    if (told && who.role === "lord") {
+      openEntry(st, "people", who.id, "heard", from);
+      openEntry(st, "groups", who.id, "heard", from);
+    }
+    if (f.k === "recruit" || f.k === "swell") openEntry(st, "groups", bookKey(st, "band"), "heard", from);
+    n += 1;
+  }
+  if (news.length) st.field.news = news;
+  return n;
+}
+export const BOOK_NOTE = 2000; // characters of a note the player writes into the book; the page's box says the same
+const NOTE_KEY = /^(creature|person|group|place):[a-z][a-z0-9._-]{0,60}$/;
+const cleanNote = (v) => String(v == null ? "" : v).replace(/[\u0000-\u0009\u000b-\u001f]/g, " ").trim().slice(0, BOOK_NOTE);
+/** The player's private note on an entry; an empty one takes it away. No rule reads it and no prompt carries it. */
+export function setNote(st, key, value) {
+  if (typeof key !== "string" || !NOTE_KEY.test(key)) return false;
+  const v = cleanNote(value);
+  if (!isRec(st.field)) st.field = {};
+  if (!isRec(st.field.notes)) st.field.notes = {};
+  if (v) st.field.notes[key] = v;
+  else delete st.field.notes[key];
+  return true;
+}
+// ---------- the book in a page's snapshot ----------
+const timeOf = (v, now) => (v == null ? null : clamp(v, 0, now));
+function cleanLast(raw, now) {
+  if (!isRec(raw)) return null;
+  const id = (v) => (typeof v === "string" && ID.test(v) ? v : null);
+  const out = { t: clamp(raw.t, 0, now), name: text(raw.name, 60) };
+  for (const k of ["pv", "home", "leader", "lord"]) if (id(raw[k])) out[k] = raw[k];
+  for (const k of ["land", "homeName", "leaderName", "lordName"]) if (text(raw[k], 60)) out[k] = text(raw[k], 60);
+  for (const k of ["role", "trade", "fig", "race", "kind", "foe"]) if (typeof raw[k] === "string" && /^[a-z0-9:_-]{1,30}$/i.test(raw[k])) out[k] = raw[k];
+  for (const k of ["old", "site", "cleared"]) if (raw[k]) out[k] = 1;
+  if (raw.sex) out.sex = raw.sex === "f" ? "f" : "m";
+  if (raw.talks != null) out.talks = clamp(raw.talks, 0, 1e5);
+  if (Array.isArray(raw.traits)) out.traits = raw.traits.filter((x) => TRAITS.includes(x)).slice(0, 2);
+  for (const k of ["first", "last"]) if (raw[k] != null) out[k] = clamp(raw[k], 0, now);
+  if (raw.tier != null) out.tier = clamp(raw.tier, -RULES.soul.tiers, RULES.soul.tiers);
+  if (raw.mood != null) out.mood = clamp(raw.mood, RULES.standing.min, RULES.standing.max);
+  if (raw.att != null) out.att = clamp(raw.att, -2, 2);
+  const look = cleanLook(raw.look, null);
+  if (look) out.look = look;
+  return out;
+}
+// Whether something with this id has been in the world, though the state holds it no more: the counters say so.
+const wasHere = (st, sec, id) => {
+  const m = /^([txl])(\d{1,7})$/.exec(id);
+  if (!m) return false;
+  if (sec === "people") return m[1] === "t" && Number(m[2]) <= num(st.folkSeq);
+  return sec === "places" && ((m[1] === "x" && Number(m[2]) <= num(st.siteSeq)) || (m[1] === "l" && Number(m[2]) <= num(st.lairSeq)));
+};
+/**
+ * The book's records from a page's snapshot, against bugs and stale pages only. `prev` is the stored state,
+ * `st` the merged one. What was stored stays, with its first days; a new line counts when the world shows it (or, for a
+ * thing that came and went between two saves, when its number was given out); what left the state is kept as last known.
+ */
+function cleanBook(raw, prev, st) {
+  const now = st.clock.t;
+  const was = (prev && prev.field) || {};
+  const sent = isRec(raw) ? raw : {};
+  // what the merged world itself shows to be open
+  const shown = { ...st, field: {} };
+  syncField(shown, now);
+  for (const sec of BOOK_SECTIONS) {
+    const a = own(was, sec), b = own(sent, sec), sh = shown.field[sec];
+    const out = {};
+    for (const id of new Set([...Object.keys(isRec(a) ? a : {}), ...Object.keys(isRec(b) ? b : {})])) {
+      if (!BOOK_ID.test(id)) continue;
+      const s = own(a, id), r = isRec(own(b, id)) ? b[id] : null;
+      const live = !!bookLive(st, sec, id);
+      const past = !live && (!!s || wasHere(st, sec, id));
+      const opened = s ? s.opened.map((o) => ({ ...o })) : [];
+      for (const o of r && Array.isArray(r.opened) ? r.opened.slice(0, 20) : []) {
+        if (!isRec(o) || !BOOK_HOWS[sec].includes(o.how) || opened.some((x) => x.how === o.how)) continue;
+        const seen = own(sh, id) && sh[id].opened.some((x) => x.how === o.how);
+        if (!(seen || past || (live && (o.how === "heard" || o.how === "seen")))) continue;
+        opened.push({ t: timeOf(o.t, now), how: o.how, ...(BOOK_BY.includes(o.by) ? { by: o.by } : {}), ...(typeof o.who === "string" && ID.test(o.who) ? { who: o.who } : {}), ...(typeof o.at === "string" && ID.test(o.at) ? { at: o.at } : {}) });
+      }
+      if (!opened.length) continue;
+      const e = { opened };
+      if (live) {
+        if (s && s.last) e.last = s.last;
+      } else {
+        // gone since the last save: the page wrote what it last knew; else the stored state still has it
+        const just = !!bookLive(prev, sec, id);
+        const last = just || !(s && s.last) ? cleanLast(r && r.last, now) || lastOf(prev, sec, id) || (s && s.last) : s.last;
+        if (last) e.last = last;
+      }
+      out[id] = e;
+    }
+    if (Object.keys(out).length) st.field[sec] = out;
+    else delete st.field[sec];
+  }
+  // rumours: a stored line stays, and once it is found out to be wrong it stays found out
+  const news = (Array.isArray(was.news) ? was.news : []).map((n) => ({ ...n }));
+  for (const n of Array.isArray(sent.news) ? sent.news : []) {
+    if (!isRec(n) || !FACT_ID.test(n.id) || Number(n.id.slice(1)) > num(st.dm && st.dm.seq) || !FACT_KINDS.includes(n.k)) continue;
+    const place = typeof n.place === "string" && placeById(st, n.place) ? n.place : null;
+    const old = news.find((x) => x.id === n.id && x.place === (n.place || null));
+    if (old) {
+      if (old.real && old.fixed == null && n.fixed != null) old.fixed = clamp(n.fixed, old.t, now);
+      continue;
+    }
+    if (!placeById(st, n.at)) continue;
+    const t = clamp(n.t, 0, now);
+    news.push({
+      id: n.id, t, at: n.at, k: n.k, place, ...(typeof n.who === "string" && personById(st, n.who) ? { who: n.who } : {}), ...(ECON_GOODS.includes(n.good) ? { good: n.good } : {}),
+      ...(text(n.co, 60) ? { co: text(n.co, 60) } : {}), ...(typeof n.real === "string" && placeById(st, n.real) ? { real: n.real, ...(n.fixed != null ? { fixed: clamp(n.fixed, t, now) } : {}) } : {}),
+    });
+  }
+  if (news.length) st.field.news = news;
+  else delete st.field.news;
+  // the player's notes are the page's to change; a page that sends none leaves the stored ones
+  const notes = {};
+  for (const [k, v] of Object.entries(isRec(sent.notes) ? sent.notes : isRec(was.notes) ? was.notes : {})) if (NOTE_KEY.test(k) && cleanNote(v)) notes[k] = cleanNote(v);
+  if (Object.keys(notes).length) st.field.notes = notes;
+  else delete st.field.notes;
+  syncField(st, now);
+}
 export const roadChance = (st, grid, t) => RULES.danger[dangerAt(st, grid, st.party.at[0], st.party.at[1])] * (nightAt(t) ? RULES.nightDanger : 1) * (staminaOf(st.party) <= 0 ? RULES.stamina.spentDanger : 1);
 function nextDawn(t) { return (Math.floor(t / 1440) + 1) * 1440; }
 export function campParty(st, hours) {
   if (st.dead) return { ok: false, error: "dead" };
   if (st.pause) return { ok: false, error: "paused_by_event" };
   if (st.party.rest) return { ok: false, error: "resting" };
+  if (st.escort) return { ok: false, error: "escorting" };
   const duration = hours == null ? nextDawn(st.clock.t) - st.clock.t : clamp(hours, 1, RULES.campMaxHours) * 60;
   stopParty(st);
   st.party.rested = false;
@@ -7584,6 +8090,7 @@ export function lodge(st) {
   if (st.dead) return { ok: false, error: "dead" };
   if (st.pause) return { ok: false, error: "paused_by_event" };
   if (st.party.rest) return { ok: false, error: "resting" };
+  if (st.escort) return { ok: false, error: "escorting" };
   const at = placeAtCell(st, st.party.at[0], st.party.at[1]);
   if (!at || innPrice(st, at) == null) return { ok: false, error: "not_here" }; // a castle too, for the lord's bastard
   const stay = (st.stays || []).some((x) => x.place === at.id && x.until > st.clock.t);
@@ -7605,6 +8112,7 @@ export function bathe(st) {
   if (st.dead) return { ok: false, error: "dead" };
   if (st.pause) return { ok: false, error: "paused_by_event" };
   if (st.party.rest) return { ok: false, error: "resting" };
+  if (st.escort) return { ok: false, error: "escorting" };
   const at = placeAtCell(st, st.party.at[0], st.party.at[1]);
   if (!at || !(at.kind in RULES.inn)) return { ok: false, error: "not_here" };
   const B = RULES.bath;
@@ -7927,7 +8435,7 @@ function hearClues(st, at, events) {
     if (f.k !== "clue") continue;
     const r = f.reach[at.id];
     const place = r && !r.g && r.t <= t && t <= r.u ? placeById(st, f.clue) : null;
-    if (place && !place.found) foundByWord(st, events, place, "rumour");
+    if (place && !place.found) foundByWord(st, events, place, "rumour", { by: "rumour", at: at.id });
   }
 }
 
@@ -9574,6 +10082,7 @@ function shiftFaction(st, key, by) {
   const S = RULES.standing;
   const so = ensureStanding(st);
   so.f[key] = clamp(num(so.f[key]) + by, S.min, S.max);
+  openEntry(st, "groups", key === "band" || key === "guild" ? bookKey(st, key) : key, "dealt"); // the number drifts back to 0; the field book does not forget
 }
 function shiftPlace(st, placeId, by, quiet) {
   const S = RULES.standing;
@@ -9824,7 +10333,7 @@ export function quickFightMod(st, strength, company) {
 // `GEAR_TYPES`), as plugins cannot import each other; the spells appended in the same order. test/quick-fight-perks.test.ts
 // keeps them equal.
 export const QUICK_BATTLE_PERKS = {"twin_blades":{"skill":"knives","rank":2,"types":["line","skirm"]},"riposte":{"skill":"blades","rank":2,"types":["line","skirm"]},"cleave":{"skill":"blades","rank":2,"types":["line","skirm"]},"duellist":{"skill":"blades","rank":4,"types":["line","skirm"]},"butcher":{"skill":"blades","rank":4,"types":["line","skirm"]},"phalanx":{"skill":"polearms","rank":2,"types":["spear"]},"steady_aim":{"skill":"bows","rank":2,"types":["arch"]},"quick_draw":{"skill":"bows","rank":2,"types":["arch"]},"unbreakable":{"skill":"shields","rank":4,"types":["line"]},"cover_the_fallen":{"skill":"shields","rank":4,"types":["line"]},"drill":{"skill":"leadership","rank":2,"types":["line","spear","skirm","arch","mage"]},"inspiring":{"skill":"leadership","rank":4,"types":["line","spear","skirm","arch","mage"]},"iron_discipline":{"skill":"leadership","rank":4,"types":["line","spear","skirm","arch","mage"]},"beast_lore":{"skill":"lore","rank":2,"types":["line","spear","skirm","arch","mage"]},"rally":{"skill":"leadership","rank":2,"types":["line","spear","skirm","arch","mage"]},"long_guard":{"skill":"polearms","rank":2,"types":["spear"]},"set_for_charge":{"skill":"polearms","rank":4,"types":["spear"]},"bulwark":{"skill":"shields","rank":2,"types":["line"]},"warm_hearth":{"skill":"arcana","rank":2,"types":["mage"]},"kindle":{"skill":"arcana","rank":2,"types":["mage"]},"deep_well":{"skill":"arcana","rank":4,"types":["line","spear","skirm","arch","mage"]},"hook":{"skill":"polearms","rank":4,"types":["spear"]},"fire_arrows":{"skill":"bows","rank":4,"types":["arch"]},"skirmisher_s_eye":{"skill":"bows","rank":4,"types":["arch"]},"shield_bearer":{"skill":"shields","rank":2,"types":["line"]},"ember_sight":{"skill":"arcana","rank":4,"types":["line","spear","skirm","arch","mage"]},"ambusher":{"skill":"scouting","rank":4,"world":true,"types":["line","spear","skirm","arch","mage"]},"unseen":{"skill":"stealth","rank":4,"world":true,"types":["line","spear","skirm","arch","mage"]},"warded":{"skill":"lore","rank":4,"types":["line","spear","skirm","arch","mage"]}};
-export const QUICK_BATTLE_ACTIVES = {"lunge":{"skill":"blades","rank":3,"types":["line","skirm"]},"whirlwind":{"skill":"blades","rank":5,"types":["line","skirm"]},"pin":{"skill":"polearms","rank":3,"types":["spear"]},"hedge_of_points":{"skill":"polearms","rank":5,"types":["spear"]},"aimed_shot":{"skill":"bows","rank":3,"types":["arch"]},"rain_of_arrows":{"skill":"bows","rank":5,"types":["arch"]},"shield_bash":{"skill":"shields","rank":3,"types":["line"]},"last_stand":{"skill":"shields","rank":5,"types":["line"]},"ward":{"skill":"arcana","rank":3,"types":["line","spear","skirm","arch","mage"]},"hold_the_line":{"skill":"leadership","rank":3,"types":["line","spear","skirm","arch","mage"]},"bind_wounds":{"skill":"healing","rank":3,"types":["line","spear","skirm","arch","mage"]},"flame_wall":{"skill":"arcana","rank":5,"types":["mage"]},"orders":{"skill":"leadership","rank":5,"types":["line","spear","skirm","arch","mage"]},"buy_them_off":{"skill":"haggling","rank":5,"types":["line","spear","skirm","arch","mage"]},"slip_away":{"skill":"stealth","rank":3,"types":["line","spear","skirm","arch","mage"]},"pull_them_back":{"skill":"healing","rank":5,"types":["line","spear","skirm","arch","mage"]},"fire_bolt":{"skill":"fire","rank":1,"types":["mage"]},"fireball":{"skill":"fire","rank":2,"types":["mage"]},"immolate":{"skill":"fire","rank":3,"types":["mage"]},"frost_shard":{"skill":"water","rank":1,"types":["mage"]},"frost_bind":{"skill":"water","rank":2,"types":["mage"]},"healing_tide":{"skill":"water","rank":3,"types":["mage"]},"stone_shot":{"skill":"earth","rank":1,"types":["mage"]},"shatter":{"skill":"earth","rank":2,"types":["mage"]},"rockfall":{"skill":"earth","rank":3,"types":["mage"]},"gust":{"skill":"air","rank":1,"types":["mage"]},"lightning":{"skill":"air","rank":2,"types":["mage"]},"chain_lightning":{"skill":"air","rank":3,"types":["mage"]},"evil_eye":{"skill":"curses","rank":1,"types":["mage"]},"wither":{"skill":"curses","rank":2,"types":["mage"]},"dread":{"skill":"curses","rank":3,"types":["mage"]},"arcane_bolt":{"skill":"arcana","rank":1,"types":["mage"]},"hearth_glow":{"skill":"arcana","rank":2,"types":["mage"]}};
+export const QUICK_BATTLE_ACTIVES = {"lunge":{"skill":"blades","rank":3,"types":["line","skirm"]},"whirlwind":{"skill":"blades","rank":5,"types":["line","skirm"]},"pin":{"skill":"polearms","rank":3,"types":["spear"]},"hedge_of_points":{"skill":"polearms","rank":5,"types":["spear"]},"aimed_shot":{"skill":"bows","rank":3,"types":["arch"]},"rain_of_arrows":{"skill":"bows","rank":5,"types":["arch"]},"shield_bash":{"skill":"shields","rank":3,"types":["line"]},"last_stand":{"skill":"shields","rank":5,"types":["line"]},"ward":{"skill":"arcana","rank":3,"types":["line","spear","skirm","arch","mage"]},"hold_the_line":{"skill":"leadership","rank":3,"types":["line","spear","skirm","arch","mage"]},"bind_wounds":{"skill":"healing","rank":3,"types":["line","spear","skirm","arch","mage"]},"flame_wall":{"skill":"arcana","rank":5,"types":["mage"]},"orders":{"skill":"leadership","rank":5,"types":["line","spear","skirm","arch","mage"]},"buy_them_off":{"skill":"haggling","rank":5,"types":["line","spear","skirm","arch","mage"]},"slip_away":{"skill":"stealth","rank":3,"types":["line","spear","skirm","arch","mage"]},"pull_them_back":{"skill":"healing","rank":5,"types":["line","spear","skirm","arch","mage"]},"fire_bolt":{"skill":"fire","rank":1,"types":["mage"]},"fireball":{"skill":"fire","rank":2,"types":["mage"]},"immolate":{"skill":"fire","rank":3,"types":["mage"]},"frost_shard":{"skill":"water","rank":1,"types":["mage"]},"frost_bind":{"skill":"water","rank":2,"types":["mage"]},"healing_tide":{"skill":"water","rank":3,"types":["mage"]},"stone_shot":{"skill":"earth","rank":1,"types":["mage"]},"shatter":{"skill":"earth","rank":2,"types":["mage"]},"rockfall":{"skill":"earth","rank":3,"types":["mage"]},"gust":{"skill":"air","rank":1,"types":["mage"]},"lightning":{"skill":"air","rank":2,"types":["mage"]},"chain_lightning":{"skill":"air","rank":3,"types":["mage"]},"evil_eye":{"skill":"curses","rank":1,"types":["mage"]},"wither":{"skill":"curses","rank":2,"types":["mage"]},"dread":{"skill":"curses","rank":3,"types":["mage"]},"arcane_bolt":{"skill":"arcana","rank":1,"types":["mage"]},"hearth_glow":{"skill":"arcana","rank":2,"types":["mage"]},"wildfire":{"skill":"fire","rank":4,"types":["mage"]},"firestorm":{"skill":"fire","rank":5,"types":["mage"]},"ice_storm":{"skill":"water","rank":4,"types":["mage"]},"wellspring":{"skill":"water","rank":5,"types":["mage"]},"stone_skin":{"skill":"earth","rank":4,"types":["mage"]},"earthquake":{"skill":"earth","rank":5,"types":["mage"]},"thunderclap":{"skill":"air","rank":4,"types":["mage"]},"tempest":{"skill":"air","rank":5,"types":["mage"]},"life_drain":{"skill":"curses","rank":4,"types":["mage"]},"pestilence":{"skill":"curses","rank":5,"types":["mage"]},"circle_of_wards":{"skill":"arcana","rank":4,"types":["mage"]}};
 export const QUICK_GEAR_TYPES = {"blades":"line","axes":"line","maces":"line","twohanded":"line","brawl":"line","polearms":"spear","bows":"arch","crossbows":"arch","knives":"skirm","thrown":"skirm","fire":"mage","water":"mage","earth":"mage","air":"mage","arcana":"mage","curses":"mage"};
 const ownKey = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k);
 // a battle perk with no partner at its skill and rank works without a pick (the battle's `LONE_PERKS`)
@@ -10134,6 +10643,8 @@ function quickSpare(st) {
 }
 function downed(st, grid, events) {
   const p = st.party;
+  loseGuest(st, events);
+  loseEscort(st, grid, events);
   const town = placeById(st, st.guild.place);
   p.at = [town.x, town.y];
   stopParty(st);
@@ -10150,6 +10661,8 @@ function downed(st, grid, events) {
 // The party dies: only from a fight the player chose to fight to the end. The world stays as it is.
 function die(st, events, ctx) {
   const p = st.party;
+  loseGuest(st, events);
+  st.escort = null; // `settleFight` has already told of the caravan
   stopParty(st);
   p.rest = null;
   p.hp = 0;
@@ -10168,7 +10681,7 @@ export function restartParty(st, grid, spec) {
   const town = placeById(st, st.guild.place);
   Object.assign(p, { rank: "F", level: 1, xp: 0, sheet: heroSheet("F", 1), kit: startKit("sellsword"), at: [town.x, town.y], dest: null, path: [], leg: 0, walked: 0, rest: null, stamina: RULES.stamina.max, tired: 0, over: 0, collapsed: false, rested: false, hungry: false, ate: st.clock.t, rations: RULES.rations.start, hp: RULES.hpMax, hpMax: RULES.hpMax, purse: RULES.purse, active: [], pts: 0, whetstone: false });
   st.ledger = emptyLedger(RULES.purse);
-  st.debts = []; st.stays = [];
+  st.debts = []; st.stays = []; st.vows = []; st.words = {}; st.favours = {};
   // the new hero is a stranger to everyone: attitudes start again from the role
   for (const person of st.people) {
     if (person.soul) person.bond = bondFrom(person.soul);
@@ -10176,6 +10689,8 @@ export function restartParty(st, grid, spec) {
   }
   p.living = initialLiving(st.clock.t);
   // nobody follows an unknown: the new hero starts alone, and the fighters at the guild are strangers again
+  syncField(st);
+  for (const f of st.fighters || []) freezeEntry(st, "people", f.id); // the field book keeps those who walked with the fallen one
   p.mates = [];
   st.fighters = [];
   refreshFighters(st);
@@ -10209,10 +10724,18 @@ function settleFight(st, grid, events, band, total, ctx, hpLeft) {
     p.hp = Math.max(0, p.hp - n);
     res.dHp -= n;
   };
+  // a lord's guards who beat the party take their fine, a share of the purse; travellers who drive off an
+  // attack take nothing
+  // (and a settlement's watch,  stage 4: both take the fine's share, and a lost fight against either is capture)
+  const guards = ctx.guards !== undefined || !!ctx.town;
   const lose = (frac) => {
-    if (ctx.dungeon) return; // nobody robs a party in a dungeon: it pays in wounds
-    const d = Math.ceil(p.purse * frac);
-    money(st, "out", "robbed", d);
+    if (ctx.dungeon || ctx.rob) return; // nobody robs a party in a dungeon: it pays in wounds
+    const d = Math.ceil(p.purse * (guards ? RULES.crime.fine.taken : frac));
+    money(st, "out", guards ? "fine" : "robbed", d);
+    if (guards) {
+      res.fined = d;
+      emit(st, events, { k: "fined", n: d });
+    }
     res.dPurse -= d;
     res.lots = loseCargo(st, events, frac); // what was in the cart goes with the purse
   };
@@ -10235,8 +10758,8 @@ function settleFight(st, grid, events, band, total, ctx, hpLeft) {
     lose(0.2);
   } else if (band === "yesbut") {
     hurt(1);
-    res.loot = ["band", "robbers"].includes(ctx.kind) ? between(r, 5, 15) : 0;
-  } else res.loot = ["band", "robbers"].includes(ctx.kind) ? between(r, 10, 25) : 0;
+    res.loot = ["band", "robbers"].includes(ctx.kind) && !ctx.rob ? between(r, 5, 15) : 0;
+  } else res.loot = ["band", "robbers"].includes(ctx.kind) && !ctx.rob ? between(r, 10, 25) : 0;
   const won = band === "yesbut" || band === "full";
   // the counts titles are read from
   tallyFight(st, events, ctx, ctx.fled ? "fled" : won ? "won" : "lost", { band, strength: ctx.strength != null ? ctx.strength : st.pause ? st.pause.strength : st.band && st.band.strength });
@@ -10333,6 +10856,24 @@ function settleFight(st, grid, events, band, total, ctx, hpLeft) {
       emit(st, events, { k: "rescued", a: ctx.victim });
     } else loseTraveller(st, grid, events, ctx.rescue);
   }
+  // the caravan the party guards: an attack beaten off, or, after any fight not won, a caravan lost
+  if (st.escort) {
+    if (!won || ctx.fled) {
+      loseEscort(st, grid, events);
+      res.escort = "lost";
+    } else if (ctx.escort) {
+      st.escort.held = num(st.escort.held) + 1;
+      res.escort = "held";
+      emit(st, events, { k: "escortheld", a: st.escort.to });
+    }
+  }
+  // a crime on the road: a win takes what they carry, a failure lets them go and tell of it
+  if (ctx.rob) {
+    if (won && !ctx.fled) res.loot += robDone(st, grid, events, { rob: ctx.rob }, 1, false);
+    else robFailed(st, grid, events, { rob: ctx.rob });
+  }
+  if (ctx.guards !== undefined) guardsAfter(st, events, ctx, won && !ctx.fled);
+  if (ctx.town) townAfter(st, events, ctx, won && !ctx.fled);
   if (won && ctx.site) {
     const s = siteById(st, ctx.site);
     if (s && s.foe) {
@@ -10361,17 +10902,380 @@ function settleFight(st, grid, events, band, total, ctx, hpLeft) {
     const wounds = woundFallen(st, events, falls, hpLeft === null && falls.length ? quickSpare(st) : 0);
     if (wounds.length) res.injuries = wounds;
   }
-  if (deadly || p.hp <= 0) {
-    if (ctx.toEnd) {
-      res.died = true;
-      die(st, events, ctx);
-    } else {
-      res.downed = true;
-      downed(st, grid, events);
-    }
+  // a fight lost to guards, hunters or a settlement's watch ends in their jail, unless it was fought
+  // to the end and lost outright, which is death
+  const caught = guards && !won && !ctx.fled;
+  if (deadly || (p.hp <= 0 && ctx.toEnd)) {
+    res.died = true;
+    die(st, events, ctx);
+  } else if (caught && jailOf(st)) {
+    res.jailed = jail(st, grid, events);
+  } else if (p.hp <= 0) {
+    res.downed = true;
+    downed(st, grid, events);
   }
   return res;
 }
+// ---------- seeing somebody to a place ----------
+// A guest, not a companion: they fight no battles, eat their own bread, have no share of the pay and no say. One at a time.
+// Someone found at a place of interest goes to the nearest town (the pause `guest`); someone in a town or village asks to
+// be taken to another place (`st.guestAsk`, on the settlement's page, no pause). Code picks who, where, the pay and the
+// days; a model may give the name and the story (`tellGuest`), and the table's stand when it does not.
+// `st.guest`: { id, kind, sex, name, story, from, site, to, reward, hurt, t, due }.
+// Each kind: `how` they are met, the trade's word by sex, and their story, told so that no word shows a sex.
+export const GUEST_KINDS = {
+  pilgrim: { how: "found", en: ["a pilgrim", "a pilgrim"], uk: ["прочанка", "прочанин"], story: { en: "I was counting the stones on the road, and one of them was a hole. My ankle is the size of a loaf. I can walk, only not fast, and not alone.", uk: "Лічу я камінці на дорозі, а один виявився ямою. Кісточка тепер завбільшки з хлібину. Іти можу, тільки поволі й не на самоті." } },
+  peddler: { how: "found", en: ["a peddler", "a peddler"], uk: ["крамарка", "крамар"], story: { en: "Two men offered to help me with my box. They have the box now. I know the way to town, I just do not care to walk it without company again.", uk: "Двоє людей узялися допомогти мені з коробом. Короб тепер у них. Дорогу до міста я знаю, але йти нею без товариства вже не кортить." } },
+  herder: { how: "found", en: ["a shepherdess", "a shepherd"], uk: ["вівчарка", "вівчар"], story: { en: "One sheep strayed, and I went after it. The sheep must be home by now. Where home is, I could no longer tell you.", uk: "Одна вівця відбилася, і я за нею. Вівця, певно, вже вдома. А де той дім, я вам уже й не скажу." } },
+  woodcutter: { how: "found", en: ["a woodcutter", "a woodcutter"], uk: ["лісорубка", "лісоруб"], story: { en: "The axe jumped. It is a good axe, my boot did not stop it. The leg is bound up, but it wants a healer, and healers live in town.", uk: "Сокира відскочила. Добра сокира, чобіт її не спинив. Ногу перев'язано, але їй треба лікаря, а лікарі живуть у місті." } },
+  copyist: { how: "found", en: ["a copyist", "a copyist"], uk: ["переписувачка", "переписувач"], story: { en: "I was sent to copy the old signs. The signs are all here, in my bag. It is the way back that I have mislaid.", uk: "Мене послали переписати старі знаки. Знаки всі тут, у торбі. А от дорога назад кудись поділася." } },
+  cook: { how: "found", en: ["a caravan cook", "a caravan cook"], uk: ["куховарка з каравану", "кухар із каравану"], story: { en: "The caravan did not care for my soup. In the night they drove off, quietly, so as not to wake me. I would like to get to town: people eat there too.", uk: "Каравану не сподобалася моя юшка. Уночі вони поїхали, тихенько, щоб мене не будити. Мені б до міста: там теж люди їдять." } },
+  midwife: { how: "asks", sex: "f", en: ["a midwife", "a midwife"], uk: ["повитуха", "повитуха"], story: { en: "There is a child due there any day, and there are wolves on the road. The child will not wait. I walk fast and talk little.", uk: "Там ось-ось народиться дитина, а на дорозі вовки. Дитина чекати не стане. Ходжу я швидко, говорю мало." } },
+  elder: { how: "asks", en: ["an old woman", "an old man"], uk: ["старенька", "дідусь"], story: { en: "My daughter has been asking me to come for nine years, and I have run out of excuses. I am slow on a hill, but I know where to sit down.", uk: "Дочка дев'ять років кличе мене до себе, і відмовки скінчилися. На горбах я йду поволі, зате знаю, де сісти." } },
+  apprentice: { how: "asks", en: ["an apprentice", "an apprentice"], uk: ["учениця майстра", "учень майстра"], story: { en: "A new master will take me on, if I get there in time. I have a letter and a loaf. The world past the mill I know only from stories.", uk: "Новий майстер візьме мене в науку, якщо встигну вчасно. Маю листа й хлібину. А світ за млином знаю тільки з розповідей." } },
+  fiddler: { how: "asks", en: ["a fiddler", "a fiddler"], uk: ["скрипалька", "скрипаль"], story: { en: "They are waiting for me at a wedding. No fiddle, no wedding, says the bride's father, and half of my pay is already spent.", uk: "На мене чекають на весіллі. Без скрипки, каже батько нареченої, весілля не буде. А половини моєї платні вже нема." } },
+  heir: { how: "asks", en: ["an heiress", "an heir"], uk: ["спадкоємиця", "спадкоємець"], story: { en: "My brother left me his house, and my cousins are on their way to it as well. I want to be there before them, and with a whole head.", uk: "Брат лишив мені хату, і туди вже їдуть двоюрідні. Хочу бути там раніше за них, і щоб голова була ціла." } },
+  courier: { how: "asks", en: ["a messenger", "a messenger"], uk: ["посланниця", "посланець"], story: { en: "I carry a letter that has to go from hand to hand. Whose hands, I may not say. Twice already somebody has offered to carry it for me.", uk: "Несу листа, якого треба віддати з рук у руки. Чиї то руки, казати не можна. Мені вже двічі пропонували понести його замість мене." } },
+};
+const GUEST_IDS = Object.keys(GUEST_KINDS);
+const GUEST_ID = /^g\d{1,7}$/;
+/** Who the guest is, as the event line keeps it (`kind:sex`) or as the guest itself: "a midwife". */
+export function guestWord(g, lang) {
+  const [kind, sex] = typeof g === "string" ? g.split(":") : [g.kind, g.sex];
+  const K = Object.prototype.hasOwnProperty.call(GUEST_KINDS, kind) ? GUEST_KINDS[kind] : GUEST_KINDS.pilgrim;
+  return K[langOf(lang)][sex === "f" ? 0 : 1];
+}
+/** The same as a title, with no article: "midwife". */
+export const guestTitle = (g, lang) => guestWord(g, lang).replace(/^an? /, "");
+/** Their own words: the model's when it told them, else the table's. */
+export const guestStory = (g, lang) => g.story || GUEST_KINDS[g.kind].story[langOf(lang)];
+/** What the guest pays on arrival now. */
+export const guestPay = (g) => Math.max(1, Math.round(g.reward * (g.hurt ? RULES.guest.hurt : 1)));
+/** The days the way may take, from where the party stands. */
+export const guestDays = (st, g) => {
+  const to = placeById(st, g.to);
+  return RULES.guest.days + (to ? Math.ceil(cheb(st.party.at, [to.x, to.y]) / RULES.job.perDay) : 0);
+};
+function makeGuest(st, how, to, more) {
+  st.seq += 1;
+  const id = `g${st.seq}`;
+  const r = rng(st.seed, "guest", id);
+  const kind = pick(r, GUEST_IDS.filter((k) => GUEST_KINDS[k].how === how));
+  const sex = GUEST_KINDS[kind].sex || pick(r, ["f", "m"]);
+  const name = freeName(r, raceOf(to.race), langOf(st.lang), sex, everyName(st));
+  const step = Math.max(0, RULES.ranks.indexOf(st.party.rank || "F")) + 1;
+  return { id, kind, sex, name, to: to.id, reward: Math.round(between(r, ...RULES.job.reward.trifle) * step), t: st.clock.t, ...more };
+}
+// Somebody at a place of interest, bound for the nearest town the party knows.
+function offerFound(st, s) {
+  if (st.guest || st.dead) return false;
+  const known = (kinds) => st.places.filter((p) => p.found && kinds.includes(p.kind)).sort((a, b) => cheb([s.x, s.y], [a.x, a.y]) - cheb([s.x, s.y], [b.x, b.y]))[0];
+  const to = known(["town"]) || known(SETTLED);
+  if (!to) return false;
+  st.pause = { kind: "guest", t: st.clock.t, guest: makeGuest(st, "found", to, { site: s.id }) };
+  return true;
+}
+// Somebody in the town or village the party has come to, bound for another it knows: no pause, it waits on the page.
+function offerAsked(st, events, at) {
+  const G = RULES.guest, t = st.clock.t;
+  if (!SETTLED.includes(at.kind) || st.guest || st.guestAsk || st.pause || st.dead) return;
+  if (st.guestAt != null && t - st.guestAt < G.gap) return;
+  const r = rng(st.seed, "guest-ask", at.id, Math.floor(t / 1440));
+  if (r() >= G.ask) return;
+  const far = (p) => cheb([at.x, at.y], [p.x, p.y]);
+  const list = st.places.filter((p) => p.found && p.id !== at.id && SETTLED.includes(p.kind) && far(p) >= G.near[0] && far(p) <= G.near[1]).sort((a, b) => far(a) - far(b)).slice(0, G.places);
+  if (!list.length) return;
+  const to = pick(r, list);
+  st.guestAt = t;
+  st.guestAsk = makeGuest(st, "asks", to, { from: at.id, until: t + G.wait });
+  emit(st, events, { k: "guestask", a: at.id, b: to.id, c: `${st.guestAsk.kind}:${st.guestAsk.sex}` });
+}
+/** Whoever asks for company in the settlement the party stands in, or null. */
+export const guestAskHere = (st) => (st.guestAsk && !st.guest && !st.dead && st.guestAsk.until > st.clock.t && inPlace(st, st.guestAsk.from) ? st.guestAsk : null);
+function joinGuest(st, events, g) {
+  const { until, ...guest } = g;
+  st.guest = { ...guest, hurt: false, t: st.clock.t, due: st.clock.t + guestDays(st, g) * 1440 };
+  st.guestAt = st.clock.t;
+  emit(st, events, { k: "guestjoin", a: g.to, c: g.name });
+}
+/** Take along the one who asks in this settlement. */
+export function takeGuest(st) {
+  const g = guestAskHere(st);
+  if (!g) return fail(st.guest ? "with_guest" : "no_guest");
+  if (st.pause) return fail("busy");
+  const events = [];
+  st.guestAsk = null;
+  joinGuest(st, events, g);
+  return { ok: true, events };
+}
+/** The model's name and story for a guest (`id`), checked here. The name changes only while they are still asking. */
+export function tellGuest(st, id, raw) {
+  const met = st.pause && st.pause.kind === "guest" ? st.pause.guest : null;
+  const g = [met, st.guestAsk, st.guest].find((x) => x && x.id === id);
+  if (!g || !raw || typeof raw !== "object") return false;
+  const name = text(raw.name, 40), story = text(raw.story, 240);
+  if (g !== st.guest && name && !/[\d<>{}[\]]/.test(name) && !everyName(st).has(name)) g.name = name;
+  if (story) g.story = story;
+  return true;
+}
+// The guest is gone, whatever the reason; the place they were bound for hears of it.
+function endGuest(st, events, k, by) {
+  const g = st.guest;
+  st.guest = null;
+  st.guestAt = st.clock.t;
+  shiftPlace(st, g.to, by);
+  emit(st, events, { k, a: g.to, c: g.name });
+}
+function guestHome(st, events) {
+  const g = st.guest, n = guestPay(g);
+  st.guest = null;
+  st.guestAt = st.clock.t;
+  money(st, "in", "job", n);
+  shiftPlace(st, g.to, RULES.guest.standing.home);
+  emit(st, events, { k: "guesthome", a: g.to, c: g.name, n });
+  awardXp(st, events, questXp("trifle"), "guest");
+}
+// A fight lost or run from: the guest comes to harm, and the second time they are gone.
+function harmGuest(st, events) {
+  const g = st.guest;
+  if (!g) return;
+  if (g.hurt) return loseGuest(st, events);
+  g.hurt = true;
+  emit(st, events, { k: "guesthurt", a: g.to, c: g.name });
+}
+// The party was carried off, jailed or killed, or ran once too often.
+function loseGuest(st, events) {
+  if (st.guest) endGuest(st, events, "guestlost", RULES.guest.standing.lost);
+}
+/** Part with the guest before the end of the way: in a settlement they are safe and only the promise is broken. */
+export function dropGuest(st) {
+  if (!st.guest) return fail("no_guest");
+  if (st.pause) return fail("busy");
+  const S = RULES.guest.standing, events = [];
+  const at = placeAtCell(st, st.party.at[0], st.party.at[1]);
+  endGuest(st, events, "guestleft", at && SETTLED.includes(at.kind) ? S.parted : S.left);
+  return { ok: true, events };
+}
+// A page's guest, clamped against bugs only. `how`: "with" (walks with the party), "asks" (in a settlement) or "found"
+// (a pause at a place of interest).
+function cleanGuest(raw, st, how) {
+  if (!raw || typeof raw !== "object" || !GUEST_ID.test(String(raw.id)) || !Object.prototype.hasOwnProperty.call(GUEST_KINDS, raw.kind)) return null;
+  const settled = (id) => (typeof id === "string" && st.places.some((x) => x.id === id && SETTLED.includes(x.kind)) ? id : null);
+  const to = settled(raw.to), from = settled(raw.from), name = text(raw.name, 40), story = text(raw.story, 240);
+  if (!to || !name || (how === "asks" && !from)) return null;
+  const now = st.clock.t, t = clamp(raw.t, 0, now);
+  return {
+    id: raw.id, kind: raw.kind, sex: raw.sex === "f" ? "f" : "m", name, ...(story ? { story } : {}), to,
+    ...(from ? { from } : {}), ...(typeof raw.site === "string" && siteById(st, raw.site) ? { site: raw.site } : {}),
+    reward: Math.round(clamp(raw.reward, 1, RULES.job.reward.trifle[1] * RULES.ranks.length)), t,
+    ...(how === "with" ? { hurt: raw.hurt === true, due: clamp(raw.due, t, t + 60 * 1440) } : {}),
+    ...(how === "asks" ? { until: clamp(raw.until, t, t + RULES.guest.wait) } : {}),
+  };
+}
+
+// ---------- escorting a caravan ----------
+// A caravan of the roads (`cv<i>`, the life of the roads) hires the party to the end of its way: from the guild board (it
+// leaves the guild's town when the party says so) or where the party meets it. While `st.escort` stands the party is not
+// the player's to move: it walks the caravan's road at the caravan's pace, sleeps where the caravan halts (21:00 to 06:00)
+// and eats at its pot. The way has its own attacks, from one roll in code at the start, on cells picked then; nothing else
+// of the road stops the wagon (the band, prowlers, lairs, places of interest and the road's own dice leave it be), so a
+// roll of none is a quiet way. An attack beaten off lets it go on; a fight lost or run from loses the caravan and the job.
+// `st.escort`: { id (the caravan), from, to, rank, reward, contract? (the board's), spots: [[x, y]] (attacks to come),
+// held (beaten off), t, slept (the last night's day) }.
+const CARAVAN_ID = /^cv\d{1,3}$/;
+const roadTour = (st, grid, id) => { const r = rounds(st, grid).find((x) => x.id === id && x.kind === "caravan"); return r ? r.tour.stops.map((s) => s.place) : null; };
+/** The caravans that could leave the guild's town for a settlement the party knows: `{ id, to, cells }`. */
+function escortWays(st, grid) {
+  const t = st.clock.t, town = placeById(st, st.guild.place), out = [];
+  if (!town || troubled(town, t)) return out;
+  for (const r of rounds(st, grid)) {
+    if (r.kind !== "caravan" || ((st.lost || {})[r.id] || 0) > t) continue;
+    const ends = r.tour.stops.map((s) => s.place);
+    if (!ends.includes(town.id)) continue;
+    const to = placeById(st, ends.find((x) => x !== town.id));
+    if (!to || !to.found || troubled(to, t)) continue;
+    const way = route(grid, cellOfPlace(town), cellOfPlace(to));
+    if (way && way.cells.length - 1 >= RULES.escort.minCells) out.push({ id: r.id, to: to.id, cells: way.cells.length - 1 });
+  }
+  return out;
+}
+/** What guarding `id` (a contract's id, or a caravan's on the road) asks and pays: `{ id, from, to, cells, minutes, days,
+ *  reward, rank, contract? }`, or `{ error }`: "no_one", "not_here" (the contract's caravan waits in the guild's town),
+ *  "troubled" (raided or burnt at its end), "too_near", "no_need" (it has guards enough today), "ill_name", "far",
+ *  "unseen", "busy", "dead", "escorting". */
+export function escortOffer(st, grid, id) {
+  const t = st.clock.t, E = RULES.escort;
+  if (st.dead) return { error: "dead" };
+  if (st.escort) return { error: "escorting" };
+  if (st.pause) return { error: "busy" };
+  const c = st.guild.board.find((x) => x.id === id && x.kind === "escort" && x.taken && !x.done) || null;
+  let cv, to, reward, rank;
+  if (c) {
+    if (!atGuild(st)) return { error: "not_here" };
+    cv = c.road;
+    to = c.target;
+    rank = c.rank;
+    reward = c.pay ? c.pay.coins : contractCoins("coins", c.reward); // the coins of the guild's pay; what comes with them is told by the contract
+    if (!(roadTour(st, grid, cv) || []).includes(to)) return { error: "no_one" };
+  } else {
+    const m = CARAVAN_ID.test(String(id)) ? travellers(st, grid).find((x) => x.id === id) : null;
+    const block = m ? roadBlock(st, grid, m) : "no_one";
+    if (block) return { error: block };
+    cv = m.id;
+    to = m.to;
+    if (!to) return { error: "no_one" };
+    if (rng(st.seed, "escort-wants", cv, Math.floor(t / 1440))() >= E.wants) return { error: "no_need" };
+    rank = st.party.rank || "F";
+  }
+  if (fameNow(st).bad) return { error: "ill_name" }; // nobody hires a robber to guard a wagon
+  const end = placeById(st, to);
+  if (!end || troubled(end, t)) return { error: "troubled" };
+  const way = route(grid, st.party.at, cellOfPlace(end));
+  if (!way) return { error: "no_one" };
+  const cells = way.cells.length - 1;
+  if (cells < E.minCells) return { error: "too_near" };
+  if (reward == null) {
+    const r = rng(st.seed, "escort-pay", cv, Math.floor(t / 1440));
+    reward = (between(r, ...E.reward) + Math.round(cells * E.perCell)) * (Math.max(0, RULES.ranks.indexOf(rank)) + 1);
+  }
+  const minutes = Math.round(way.total / RULES.traffic.caravanPace);
+  return { id: cv, from: roadTour(st, grid, cv).find((x) => x !== to) || null, to, cells, minutes, days: Math.max(1, Math.ceil(minutes / RULES.traffic.day)), reward, rank, ...(c ? { contract: c.id } : {}) };
+}
+/** Set out with the caravan of `escortOffer(id)`. */
+export function startEscort(st, grid, id) {
+  const o = escortOffer(st, grid, id);
+  if (o.error) return fail(o.error);
+  const E = RULES.escort, p = st.party, events = [];
+  const end = placeById(st, o.to);
+  const way = route(grid, p.at, cellOfPlace(end));
+  // the owner's roll: how many attacks the way brings. Whoever reads the land well leads the wagon past some.
+  const band = bandOf(roll2d6(st, "escort") + checkMod(p.sheet, "scouting"));
+  const r = rng(st.seed, "escort-way", o.id, st.clock.t);
+  const open = way.cells.slice(1, -1).filter(([x, y]) => !placeAtCell(st, x, y));
+  const n = Math.min(open.length, between(r, ...E.attacks[band]));
+  const spots = [];
+  // one in each stretch of the way, so they do not come on each other's heels
+  for (let i = 0; i < n; i++) spots.push(open[between(r, Math.floor((i * open.length) / n), Math.floor(((i + 1) * open.length) / n) - 1)].slice());
+  endRest(st);
+  stopParty(st);
+  st.escort = { id: o.id, from: o.from, to: o.to, rank: o.rank, reward: o.reward, ...(o.contract ? { contract: o.contract } : {}), spots, held: 0, t: st.clock.t, slept: -1 };
+  escortPath(st, grid);
+  emit(st, events, { k: "escortgo", a: o.to });
+  return { ok: true, events, minutes: o.minutes };
+}
+// The party's way is the caravan's: laid at the start, and again if anything took it away.
+function escortPath(st, grid) {
+  const p = st.party, end = placeById(st, st.escort.to);
+  const way = end && route(grid, p.at, cellOfPlace(end));
+  if (!way) return;
+  p.path = way.cells.slice(1, 1 + RULES.pathMax).map((c) => c.slice());
+  p.dest = { x: end.x, y: end.y, place: end.found ? end.id : null };
+}
+// The caravan walks from 06:00 to 21:00 and halts where it is; the party camps by its wagon, once a night (a party that
+// gets up earlier waits). True while it stands. `t`: the minute the step starts at.
+function escortHalt(st, grid, events, t) {
+  const p = st.party, e = st.escort;
+  if (!p.path.length) escortPath(st, grid);
+  if (((t % 1440) + 1440) % 1440 < RULES.traffic.day) return false;
+  const day = Math.floor(t / 1440);
+  if (!p.rest && e.slept !== day && nextDawn(t) > st.clock.t) {
+    e.slept = day;
+    p.rested = false;
+    p.rest = { kind: "camp", started: st.clock.t, until: nextDawn(t), units: 0, supper: { how: "provisions", ok: true } };
+    events.push({ t: st.clock.t, k: "escortnight" }); // for the screen: the log does not keep every halt
+  }
+  return true;
+}
+// The guarded caravan among the travellers: half a cell ahead of the party on the same road, the step's share walked.
+function escortedCaravan(st, grid, t) {
+  const p = st.party, e = st.escort;
+  const line = [p.at, ...p.path.slice(0, 2)];
+  const share = p.path.length ? Math.min(1, num(p.leg) / Math.max(1, stepCost(grid, p.at, p.path[0]))) : 0;
+  const s = Math.min(line.length - 1, share + 0.5), i = Math.min(Math.max(0, line.length - 2), Math.floor(s)), a = line[i], b = line[i + 1] || a, f = s - i;
+  const cargo = econCargo(st, e.id, t);
+  return { id: e.id, kind: "caravan", at: [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], next: b, moving: p.path.length > 0 && !p.rest, to: e.to, home: null, n: 0, escorted: true, ...(cargo ? { cargo } : {}) };
+}
+// An attack the start's roll put on this cell: the ordinary pause of a road fight, with `escort`.
+function escortAttack(st, grid, events) {
+  const p = st.party, e = st.escort, E = RULES.escort;
+  const i = e.spots.findIndex(([x, y]) => x === p.at[0] && y === p.at[1]);
+  if (i < 0 || st.pause || st.dead) return;
+  e.spots.splice(i, 1);
+  const t = st.clock.t;
+  const strength = clamp(E.strength + Math.max(0, RULES.ranks.indexOf(e.rank)) + (rng(st.seed, "escort-hard", t)() < E.hard ? 1 : 0), 1, 12);
+  p.rest = null;
+  st.pause = { ...roadFoe(st, grid, t, "escort", strength, E.robbers), escort: 1 };
+  emit(st, events, { k: st.pause.kind });
+}
+const escortEnds = (st, e, by) => { for (const id of [e.from, e.to]) if (id && placeById(st, id)) shiftPlace(st, id, by); };
+// The merchant of the caravan, if the hero has spoken to them, keeps how it ended.
+const escortDeed = (st, e, k) => { const m = roadFolk(st, e); if (m) deedTo(st, m, k, "significant"); };
+// Brought to the end of its way: paid on the spot, a guild contract too.
+function escortHome(st, events) {
+  const e = st.escort;
+  st.escort = null;
+  escortEnds(st, e, RULES.escort.standing.home);
+  escortDeed(st, e, "kept_promise");
+  const c = e.contract ? st.guild.board.find((x) => x.id === e.contract && x.taken) : null;
+  emit(st, events, { k: "escorthome", a: e.to, ...(c ? {} : { n: e.reward }) });
+  if (c) {
+    finishContract(st, events, c);
+    payContract(st, events, c);
+    return;
+  }
+  money(st, "in", "job", e.reward);
+  jobWithMates(st, events);
+  shareOut(st, events, e.reward);
+  awardXp(st, events, contractXp({ kind: "escort", rank: e.rank, reward: e.reward }), "escort");
+}
+// The guild takes a failed escort off the board and counts it as a job not kept.
+function escortFailed(st, e) {
+  stopParty(st);
+  escortDeed(st, e, "broke_promise");
+  if (!e.contract) return;
+  st.guild.board = st.guild.board.filter((c) => c.id !== e.contract);
+  st.party.active = st.party.active.filter((x) => x !== e.contract);
+  shiftFaction(st, "guild", RULES.standing.guild.expired);
+  deedTo(st, roleHolder(st, "guildmaster"), "broke_promise");
+}
+// The attackers have the wagon: the caravan is off the road for a while and its goods are gone, as after any waylay.
+function loseEscort(st, grid, events) {
+  const e = st.escort;
+  if (!e) return;
+  loseTraveller(st, grid, events, e.id, true);
+  st.escort = null;
+  escortEnds(st, e, RULES.escort.standing.lost);
+  escortFailed(st, e);
+  emit(st, events, { k: "escortlost", a: e.to });
+}
+/** Leave the caravan on its way: it goes on alone, and the job is not kept. */
+export function leaveEscort(st) {
+  const e = st.escort;
+  if (!e) return fail("no_escort");
+  if (st.pause) return fail("busy");
+  const events = [];
+  st.escort = null;
+  endRest(st);
+  escortEnds(st, e, RULES.escort.standing.left);
+  escortFailed(st, e);
+  emit(st, events, { k: "escortleft", a: e.to });
+  return { ok: true, events };
+}
+// A page's escort, clamped against bugs only. A contract that is gone takes the escort with it.
+function cleanEscort(raw, st, grid) {
+  if (!raw || typeof raw !== "object" || !CARAVAN_ID.test(String(raw.id)) || st.dead) return null;
+  const settled = (id) => (typeof id === "string" && placeById(st, id) ? id : null);
+  const to = settled(raw.to), now = st.clock.t;
+  if (!to) return null;
+  const c = raw.contract == null ? null : st.guild.board.find((x) => x.id === raw.contract && x.kind === "escort" && x.taken);
+  if (raw.contract != null && !c) return null;
+  return {
+    id: raw.id, from: settled(raw.from), to, rank: RULES.ranks.includes(raw.rank) ? raw.rank : "F", reward: Math.round(clamp(raw.reward, 0, 500)), ...(c ? { contract: c.id } : {}),
+    spots: cells(grid, Array.isArray(raw.spots) ? raw.spots.slice(0, RULES.escort.attacks.miss[1]) : []), held: Math.round(clamp(raw.held, 0, RULES.escort.attacks.miss[1])),
+    t: clamp(raw.t, 0, now), slept: Math.round(clamp(raw.slept, -1, Math.floor(now / 1440))),
+  };
+}
+
 // A quest's size fits its frame: an assembled quest (frame "gen") may be a matter, a hand-written frame has no matter yet.
 export const questSizeFits = (frame, size) => (frame === "gen" ? RULES.questGenSizes : RULES.questSizes).includes(size);
 // The player's choice at a pause. Returns what happened for the screen. Clears the pause.
@@ -10394,7 +11298,17 @@ export function resolve(st, grid, choice, opts) {
     }
     const got = searchSite(st, events, s);
     if (got.found === "quest") siteQuest(st, events);
+    // no thing, but maybe a person who cannot get home alone; its own stream, so the finds stay as they were
+    else if (got.found === "nothing" && rng(st.seed, "site-guest", s.id)() < RULES.guest.find && offerFound(st, s)) got.found = "guest";
     return { ok: true, result: { kind: "site", site: s.id, ...got }, events };
+  }
+  // somebody at a place of interest asks to be seen to the nearest town
+  if (ps.kind === "guest") {
+    if (choice !== "accept" && choice !== "pass") return { ok: false, error: "bad choice" };
+    const events = [];
+    st.pause = null;
+    if (choice === "accept") joinGuest(st, events, ps.guest);
+    return { ok: true, result: { kind: choice === "accept" ? "guest" : "pass" }, events };
   }
   if (ps.rescue && choice === "pass") {
     const events = [];
@@ -10449,6 +11363,51 @@ export function resolve(st, grid, choice, opts) {
       }
     } else if (choice === "fight") result = { kind: "fight", fight: applyFight(st, grid, events, b.strength, 0, { kind: "band", toEnd }) };
     else return { ok: false, error: "bad choice" };
+  } else if (ps.kind === "robbers" && ps.rob) {
+    // the party sets upon travellers: a threat, a fight, or it thinks better of it
+    if (choice === "pass") {
+      st.pause = null;
+      return { ok: true, result: { kind: "pass" }, events };
+    }
+    if (choice === "threaten") result = threaten(st, grid, events, ps, toEnd);
+    else if (choice === "fight") result = { kind: "fight", fight: applyFight(st, grid, events, ps.strength, 0, robCtx(ps, toEnd)) };
+    else return { ok: false, error: "bad choice" };
+    if (choice === "threaten" && result.ok) markSkill(st, events, "intimidation", ps.t);
+  } else if (ps.kind === "robbers" && ps.town) {
+    // the watch of a settlement: after an attack the party may still think better of it; called by
+    // an extortion gone wrong, it may only run or fight
+    if (choice === "pass" && !ps.extort) {
+      st.pause = null;
+      return { ok: true, result: { kind: "pass" }, events };
+    }
+    if (choice === "flee" && ps.extort) {
+      const dice = [];
+      const total = roll2d6(st, "flee", dice) + 1 + checkMod(p.sheet, "stealth") + titleWorld(st, "flee");
+      const roll = rollOf("flee", dice, total, 7);
+      if (total >= 7) {
+        st.guardsCd = st.clock.t + RULES.crime.guards.letBe;
+        tallyFight(st, events, robCtx(ps, toEnd), "fled");
+        result = { kind: "flee", ok: true, total, roll };
+      } else result = { kind: "flee", ok: false, total, roll, fight: applyFight(st, grid, events, ps.strength, 1, robCtx(ps, toEnd)) };
+    } else if (choice === "fight") result = { kind: "fight", fight: applyFight(st, grid, events, ps.strength, 0, robCtx(ps, toEnd)) };
+    else return { ok: false, error: "bad choice" };
+  } else if (ps.kind === "robbers" && ps.guards !== undefined) {
+    // a lord's guards on the road: a fine, a flight or a fight
+    if (choice === "fine") {
+      result = payFine(st, events, ps);
+      if (!result) return { ok: false, error: "cannot_pay" };
+    } else if (choice === "flee") {
+      const dice = [];
+      const total = roll2d6(st, "flee", dice) + 1 + checkMod(p.sheet, "stealth") + titleWorld(st, "flee");
+      const roll = rollOf("flee", dice, total, 7);
+      if (total >= 7) {
+        st.guardsCd = st.clock.t + RULES.crime.guards.letBe;
+        chaseAfter(st, events, ps, "fled");
+        tallyFight(st, events, robCtx(ps, toEnd), "fled");
+        result = { kind: "flee", ok: true, total, roll };
+      } else result = { kind: "flee", ok: false, total, roll, fight: applyFight(st, grid, events, ps.strength, 1, robCtx(ps, toEnd)) };
+    } else if (choice === "fight") result = { kind: "fight", fight: applyFight(st, grid, events, ps.strength, 0, robCtx(ps, toEnd)) };
+    else return { ok: false, error: "bad choice" };
   } else if (ps.kind === "beasts" || ps.kind === "robbers") {
     if (choice === "flee") {
       const dice = [];
@@ -10457,9 +11416,14 @@ export function resolve(st, grid, choice, opts) {
       if (total >= 7) {
         tallyFight(st, events, { kind: ps.kind, family: ps.family }, "fled");
         result = { kind: "flee", ok: true, total, roll };
+        // the party got away, and the wagon did not
+        if (ps.escort && st.escort) {
+          loseEscort(st, grid, events);
+          result.escort = "lost";
+        }
       }
-      else result = { kind: "flee", ok: false, total, roll, fight: applyFight(st, grid, events, ps.strength, 1, { kind: ps.kind, family: ps.family, toEnd, lair: ps.lair, sortie: ps.sortie, prowler: ps.prowler, rescue: ps.rescue, victim: ps.victim, site: ps.site, hunt: ps.hunt, foes: ps.count }) };
-    } else if (choice === "fight") result = { kind: "fight", fight: applyFight(st, grid, events, ps.strength, 0, { kind: ps.kind, family: ps.family, toEnd, lair: ps.lair, sortie: ps.sortie, prowler: ps.prowler, rescue: ps.rescue, victim: ps.victim, site: ps.site, hunt: ps.hunt, foes: ps.count }) };
+      else result = { kind: "flee", ok: false, total, roll, fight: applyFight(st, grid, events, ps.strength, 1, { kind: ps.kind, family: ps.family, toEnd, lair: ps.lair, sortie: ps.sortie, prowler: ps.prowler, rescue: ps.rescue, victim: ps.victim, site: ps.site, hunt: ps.hunt, escort: ps.escort, foes: ps.count }) };
+    } else if (choice === "fight") result = { kind: "fight", fight: applyFight(st, grid, events, ps.strength, 0, { kind: ps.kind, family: ps.family, toEnd, lair: ps.lair, sortie: ps.sortie, prowler: ps.prowler, rescue: ps.rescue, victim: ps.victim, site: ps.site, hunt: ps.hunt, escort: ps.escort, foes: ps.count }) };
     else return { ok: false, error: "bad choice" };
   } else if (ps.kind === "raid") {
     const cool = (h) => { b.cooldown = Math.max(b.cooldown, st.clock.t + h * 60); };
@@ -10562,6 +11526,8 @@ function addMate(st, p, terms, extra) {
   st.party.mates.push(m);
   p.place = null;
   p.met = true;
+  openMet(st, p);
+  openEntry(st, "people", p.id, "known");
   p.fighter.offer = null;
   return m;
 }
@@ -10591,6 +11557,7 @@ export function refreshFighters(st) {
   const known = (p) => p.met || p.fighter.jobs > 0;
   const idle = st.fighters.filter((p) => !mateOf(st, p.id));
   const old = new Set(idle.filter(known).slice(0, Math.max(0, idle.filter(known).length - RULES.mates.knownMax)).map((p) => p.id));
+  for (const id of old) freezeEntry(st, "people", id); // the field book remembers them
   st.fighters = st.fighters.filter((p) => mateOf(st, p.id) || (known(p) ? !old.has(p.id) : p.fighter.until > t && p.fighter.rank === st.party.rank));
   let fresh = st.fighters.filter((p) => !mateOf(st, p.id) && !known(p)).length;
   for (; fresh < RULES.mates.candidates; fresh++) {
@@ -10626,6 +11593,7 @@ export function haggleMate(st, id) {
   markSkill(st, events, "haggling");
   p.fighter.offer = { w: total >= RULES.mates.haggle ? 1 : RULES.mates.ask, t: st.clock.t };
   p.met = true;
+  openMet(st, p);
   return { ok: true, events, total, w: p.fighter.offer.w, roll: rollOf("share", dice, total, RULES.mates.haggle) };
 }
 // Take them on a trial job for the share just settled.
@@ -10954,8 +11922,11 @@ function meetFolkAt(st, place, key, kind, fig, figure) {
   // a full list forgets the oldest passer-by the hero never helped
   if (st.folk.length >= RULES.folk.max) {
     // a keeper's key has a hyphen (`smithy-old:0`, from the page's `talkToKeeper`): a shop's trader stays
-    const drop = st.folk.find((p) => !p.folk.helps && !mateOf(st, p.id) && !p.folk.key.includes("-"));
-    if (drop) st.folk = st.folk.filter((p) => p !== drop);
+    const drop = st.folk.find((p) => !p.folk.helps && !mateOf(st, p.id) && !vowOf(st, p.id) && !p.folk.key.includes("-"));
+    if (drop) {
+      freezeEntry(st, "people", drop.id); // the field book remembers them
+      st.folk = st.folk.filter((p) => p !== drop);
+    }
   }
   st.folkSeq = (st.folkSeq || 0) + 1;
   const id = `t${st.folkSeq}`;
@@ -10975,6 +11946,7 @@ function meetFolkAt(st, place, key, kind, fig, figure) {
   p.soul = rollSoul(st.seed, p);
   p.bond = bondFrom(p.soul);
   st.folk.push(p);
+  openMet(st, p);
   return id;
 }
 // ---------- people on the road ----------
@@ -11026,6 +11998,432 @@ export function meetTraveller(st, grid, id) {
   p.folk.road = { id: m.id, at: st.party.at.slice(), t: st.clock.t, ...(m.rec ? { co: m.rec } : {}) }; // which company they ride with
   return { ok: true, events: [], id: p.id };
 }
+// ---------- crimes on the road and the guards (the road stage) ----------
+// Code decides: who may be set upon, what they carry, what the crime does to standing, when guards come and what a
+// fine costs. The battle is the usual one against men (`kind: "robbers"` with `rob` or `guards` in the pause).
+const CRIME_KINDS = ["caravan", "villagers", "pilgrim"];
+/** Whether the party can set upon traveller `m` now: null, or the reason it cannot. */
+export function robBlock(st, grid, m) {
+  if (st.escort && m && m.id === st.escort.id) return "no_one"; // not the one they guard
+  if (!m || !CRIME_KINDS.includes(m.kind)) return "no_one";
+  return roadBlock(st, grid, m);
+}
+// The settled places a traveller belongs to: a caravan's two ends, a village's outing its village, a pilgrim the
+// settlement nearest; and the lords of those places (a village's liege, a seat's lord), each once.
+function victimsOf(st, grid, m) {
+  const r = rounds(st, grid).find((x) => x.id === m.id);
+  const ends = m.kind === "caravan" && r ? r.tour.stops.map((s) => s.place).filter((id) => id && placeById(st, id)) : [];
+  const home = roadHome(st, grid, m);
+  const places = [...new Set(ends.length ? ends : home ? [home.id] : [])];
+  const lords = [];
+  for (const id of places) {
+    const l = villageLord(st, id) || seatLord(st, id);
+    if (l && !lords.includes(l.id)) lords.push(l.id);
+  }
+  return { places, lords };
+}
+/** A crime as a deed: the places and lords of `who` ({ places, lords }) take `kind`'s standing, times `share`
+ *  (a failed attempt counts `RULES.crime.standing.tried`). */
+export function crimeDeed(st, kind, who, share = 1) {
+  const S = RULES.crime.standing[kind];
+  if (!S) return;
+  for (const id of who.places || []) if (S.place) shiftPlace(st, id, Math.round(S.place * share));
+  for (const id of who.lords || []) if (S.lord && personById(st, id)) shiftFaction(st, id, Math.round(S.lord * share));
+}
+/** What traveller `m` carries in coins (a caravan more for its goods), seeded by them and the day. */
+export function robPurse(st, m) {
+  const R = RULES.crime.rob[m.kind];
+  if (!R) return 0;
+  const r = rng(st.seed, "rob-purse", m.id, Math.floor(st.clock.t / 1440));
+  let n = between(r, R.coins[0], R.coins[1]);
+  if (m.kind === "caravan") {
+    const cargo = econCargo(st, m.id, st.clock.t) || {};
+    n += Math.round(Object.values(cargo).reduce((a, x) => a + num(x), 0) * R.perLoad);
+    n = Math.min(R.cap, n);
+  }
+  return n;
+}
+/** Set upon traveller `id`: the pause of a fight against their guards, with `rob` naming them. Returns `{ ok, events }`. */
+export function robTraveller(st, grid, id) {
+  const m = ROAD_ID.test(String(id)) ? travellers(st, grid).find((x) => x.id === id) : null;
+  const block = m ? robBlock(st, grid, m) : "no_one";
+  if (block) return fail(block);
+  const R = RULES.crime.rob[m.kind];
+  const t = st.clock.t;
+  st.party.rest = null;
+  st.pause = { kind: "robbers", t, strength: R.strength, terrain: terrainAt(grid, st.party.at[0], st.party.at[1]), rob: m.id, victim: m.kind, ...(R.size ? { size: between(rng(st.seed, "rob-size", m.id, t), R.size[0], R.size[1]) } : { count: R.count }) };
+  return { ok: true, events: [] };
+}
+// The traveller of a rob pause, if they are still on the road.
+const robbed = (st, grid, ps) => (ps && ps.rob ? travellers(st, grid).find((x) => x.id === ps.rob) || null : null);
+/** A crime done: the coins taken (`share` of what they carry), the traveller off the road (a caravan's goods lost, as
+ *  after a waylay) unless `spare`, and the deed. Returns the coins. */
+function robDone(st, grid, events, ps, share, spare) {
+  const m = robbed(st, grid, ps);
+  if (!m) return 0;
+  const who = victimsOf(st, grid, m);
+  const coins = Math.round(robPurse(st, m) * share);
+  money(st, "in", "loot", coins);
+  if (!spare) loseTraveller(st, grid, events, m.id, true);
+  crimeDeed(st, m.kind, who);
+  emit(st, events, { k: "robbed", a: m.kind, n: coins });
+  return coins;
+}
+/** A failed attack: the traveller got away and tells of it. */
+function robFailed(st, grid, events, ps) {
+  const m = robbed(st, grid, ps);
+  if (!m) return;
+  crimeDeed(st, m.kind, victimsOf(st, grid, m), RULES.crime.standing.tried);
+  emit(st, events, { k: "robfailed", a: m.kind });
+}
+/** Threaten the travellers of a rob pause: 2d6 + Intimidation + one a companion against the kind's `need`. A success
+ *  takes `threatShare` of their coins without a blow; a failure starts the fight. */
+function threaten(st, grid, events, ps, toEnd) {
+  const R = RULES.crime.rob[ps.victim] || RULES.crime.rob.pilgrim;
+  const dice = [];
+  const total = roll2d6(st, "threaten", dice) + checkMod(st.party.sheet, "intimidation") + (st.party.mates || []).length;
+  const roll = rollOf("threaten", dice, total, R.need);
+  if (total >= R.need) return { kind: "threaten", ok: true, total, roll, coins: robDone(st, grid, events, ps, RULES.crime.threatShare, true) };
+  return { kind: "threaten", ok: false, total, roll, fight: applyFight(st, grid, events, ps.strength, 1, robCtx(ps, toEnd)) };
+}
+const robCtx = (ps, toEnd) => ({ kind: "robbers", toEnd, rob: ps.rob, victim: ps.victim, guards: ps.guards, chaser: ps.chaser, bounty: ps.bounty, co: ps.co, town: ps.town, target: ps.target, extort: ps.extort, foes: ps.count });
+/** How far the party's repute is under the ill line (0 when the name is not ill). */
+const illBy = (st) => { const f = fameNow(st); return f.bad ? Math.max(0, RULES.fame.bad - f.repute) : 0; };
+/** The share of the road's foe rolls that are guards: none for a good or plain name. */
+export function guardsChance(st) {
+  if (!fameNow(st).bad) return 0;
+  const G = RULES.crime.guards;
+  return Math.min(G.max, G.base + G.per * illBy(st));
+}
+/** The fine the guards ask: more the worse the name. */
+export const fineOf = (st) => Math.min(RULES.crime.fine.cap, RULES.crime.fine.base + Math.round(RULES.crime.fine.per * illBy(st)));
+// The lord whose guards are met on the road: a patrol's or a lord's men's own, else the lord of the nearest seat.
+function roadLord(st, at) {
+  const seats = st.places.filter((p) => (p.kind === "castle" || p.kind === "fortress") && seatLord(st, p.id));
+  seats.sort((a, b) => cheb(at, cellOfPlace(a)) - cheb(at, cellOfPlace(b)) || (a.id < b.id ? -1 : 1));
+  return seats.length ? seatLord(st, seats[0].id) : null;
+}
+/** A meeting with a lord's guards at world minute `t` (`v`: the patrol or the lord's men who fell on the party). */
+export function guardsPause(st, grid, t, v) {
+  const G = RULES.crime.guards;
+  const lord = (v && v.lord && personById(st, v.lord)) || roadLord(st, st.party.at);
+  const level = v ? v.level || 1 : roamLevel(st, lord && houseOf(st, lord.id));
+  return { kind: "robbers", t, strength: G.strength, terrain: terrainAt(grid, st.party.at[0], st.party.at[1]), size: between(rng(st.seed, "guards-size", t), G.size[0], G.size[1]), guards: lord ? lord.id : "", ...(level > 1 ? { level } : {}) };
+}
+// A patrol or a lord's men next to a party with an ill name, in sight, fall on it (once in `letBe`).
+export function guardsNear(st, grid, t) {
+  // the repute alone: this runs every step, and the whole of `fameNow` (titles, fame points) is too dear for that
+  if (num(st.guardsCd) > t || fameRepute(st) > RULES.fame.bad) return null;
+  return travellers(st, grid).find((m) => (m.kind === "patrol" || m.kind === "warband") && !(st.lost || {})[m.id] && cheb(st.party.at, [Math.round(m.at[0]), Math.round(m.at[1])]) <= RULES.crime.guards.reach && inSight(st, grid, m.at)) || null;
+}
+/** Pay the guards' fine: the lord takes it kindly, and they let the party go. */
+function payFine(st, events, ps) {
+  // bounty hunters ask the price on the hero's head (stage 3), guards the fine
+  const n = ps.bounty ? Math.round(num(ps.bounty)) : fineOf(st);
+  if (st.party.purse < n) return null;
+  money(st, "out", "fine", n);
+  if (ps.guards && personById(st, ps.guards)) shiftFaction(st, ps.guards, RULES.crime.fine.back);
+  st.guardsCd = st.clock.t + RULES.crime.guards.letBe;
+  emit(st, events, { k: "finepaid", n });
+  chaseAfter(st, events, ps, "paid");
+  return { kind: "fine", n, ...(ps.bounty ? { bounty: true } : {}) };
+}
+/** A fight with the guards is over: beating them angers their lord and costs his household a level. */
+// (losing to them costs the fine taken from the purse, in `settleFight`)
+function guardsAfter(st, events, ctx, won) {
+  st.guardsCd = st.clock.t + RULES.crime.guards.letBe;
+  if (ctx.chaser) chaseAfter(st, events, ctx, won ? "won" : ctx.fled ? "fled" : "lost");
+  if (!won || ctx.co) return; // a bounty's company counts its own loss (chaseAfter)
+  if (ctx.guards && personById(st, ctx.guards)) shiftFaction(st, ctx.guards, RULES.crime.standing.guards.lord);
+  const rec = ctx.guards ? houseOf(st, ctx.guards) : null;
+  if (rec) guardLost(st, rec);
+}
+// ---------- capture, and crimes in a settlement ----------
+/** The jail the party is taken to: the nearest castle or fortress that has a lord, or null. */
+export function jailOf(st) {
+  const seats = st.places.filter((p) => (p.kind === "castle" || p.kind === "fortress") && seatLord(st, p.id));
+  seats.sort((a, b) => cheb(st.party.at, cellOfPlace(a)) - cheb(st.party.at, cellOfPlace(b)) || (a.id < b.id ? -1 : 1));
+  return seats[0] || null;
+}
+/** The days in jail: the worse the name, the longer. */
+export const jailDays = (st) => clamp(RULES.crime.jail.days[0] + Math.floor(illBy(st) / RULES.crime.jail.per), RULES.crime.jail.days[0], RULES.crime.jail.days[1]);
+/** Capture: the party is taken to the jail of the nearest seat. One escape roll on the way in (2d6 + Stealth): out when
+ *  night falls, a deed against the jail and its lord; else the days served, two more for the try. The gear stays; the
+ *  fine was taken with the fight. Returns { place, days (served), escaped, roll }. */
+function jail(st, grid, events) {
+  const J = RULES.crime.jail;
+  loseGuest(st, events);
+  loseEscort(st, grid, events);
+  const seat = jailOf(st);
+  const lord = seatLord(st, seat.id);
+  const p = st.party;
+  const dice = [];
+  const total = roll2d6(st, "escape", dice) + checkMod(p.sheet, "stealth");
+  const roll = rollOf("escape", dice, total, J.escape);
+  const escaped = total >= J.escape;
+  const days = escaped ? 0 : jailDays(st) + J.fail;
+  const day0 = clockOf(st.clock.t).day;
+  p.at = [seat.x, seat.y];
+  stopParty(st);
+  p.rest = null;
+  emit(st, events, { k: "jailed", a: seat.id });
+  if (escaped) {
+    // out the first time night falls
+    const minute = (st.clock.t + 360) % 1440;
+    st.clock.t += (RULES.nightStart * 60 - minute + 1440) % 1440;
+    p.hp = Math.max(1, p.hp);
+    crimeDeed(st, "jail", { places: [seat.id], lords: lord ? [lord.id] : [] });
+    markSkill(st, events, "stealth", st.clock.t);
+    emit(st, events, { k: "escaped", a: seat.id });
+  } else {
+    st.clock.t += days * 1440;
+    p.hp = Math.max(p.hp, Math.ceil(p.hpMax / 2)); // the days in a cell let the wounds close a little
+    emit(st, events, { k: "released", a: seat.id, n: days });
+  }
+  if (clockOf(st.clock.t).day !== day0) dayStart(st, grid, events);
+  st.guardsCd = st.clock.t + RULES.crime.guards.letBe;
+  reveal(st, grid, seat.x, seat.y);
+  return { place: seat.id, days, escaped, roll };
+}
+// The lord a settlement answers to: a village's liege, else the lord of the nearest seat.
+const townLord = (st, placeId) => { const pl = placeById(st, placeId); return pl ? villageLord(st, pl.id) || seatLord(st, pl.id) || roadLord(st, cellOfPlace(pl)) : null; };
+/** The watch of settlement `place` comes for the party: a village's militia, or a town's guards at its lord's level. */
+function townPause(st, grid, place, extra) {
+  const T = RULES.crime.town;
+  const t = st.clock.t;
+  const village = place.kind === "village";
+  const r = rng(st.seed, "town-watch", place.id, t);
+  const lord = townLord(st, place.id);
+  const level = village ? 1 : roamLevel(st, lord && houseOf(st, lord.id));
+  return { kind: "robbers", t, strength: village ? T.militia.strength : T.guards.strength, terrain: terrainAt(grid, place.x, place.y), ...(village ? { count: between(r, T.militia.count[0], T.militia.count[1]) } : { size: between(r, T.guards.size[0], T.guards.size[1]) }), ...(level > 1 ? { level } : {}), town: place.id, ...extra };
+}
+const townsman = (st, id) => (st.folk || []).find((x) => x.id === id && x.role === "townsfolk") || null;
+/** Why townsman `id` cannot be attacked now (a key of `folk.err`), or null. */
+export function attackBlock(st, id) {
+  if (st.dead) return "dead";
+  if (st.pause) return "busy";
+  const man = townsman(st, id);
+  if (!man) return "no_one";
+  if (mateOf(st, man.id)) return "mate";
+  if (!inPlace(st, man.folk.home)) return "not_here";
+  return null;
+}
+/** Attack a townsman: the settlement's watch comes, and the pause is their fight (`target` names the person). */
+export function attackFolk(st, grid, id) {
+  const block = attackBlock(st, id);
+  if (block) return fail(block);
+  const man = townsman(st, id);
+  st.party.rest = null;
+  st.pause = townPause(st, grid, placeById(st, man.folk.home), { target: man.id });
+  return { ok: true, events: [] };
+}
+/** A settlement's fight is over: a deed against the place and its lord (a share of it when the party lost or ran), the
+ *  person attacked turned hostile; beating a town's guards costs the lord's household a level. */
+function townAfter(st, events, ctx, won) {
+  st.guardsCd = st.clock.t + RULES.crime.guards.letBe;
+  const place = placeById(st, ctx.town);
+  if (!place) return;
+  const lord = townLord(st, place.id);
+  crimeDeed(st, "town", { places: [place.id], lords: lord ? [lord.id] : [] }, won ? 1 : RULES.crime.standing.tried);
+  const man = ctx.target ? personById(st, ctx.target) : null;
+  if (man) {
+    deedTo(st, man, "attacked_her", "pivotal");
+    const b = man.bond || (man.bond = bondFrom(man.soul));
+    for (const k of ["trust", "respect", "affection"]) b[k] = Math.min(num(b[k]), RULES.crime.town.hostile);
+  }
+  if (!won) return;
+  if (place.kind !== "village" && lord && houseOf(st, lord.id)) guardLost(st, houseOf(st, lord.id));
+  emit(st, events, { k: "brokeout", a: place.id });
+}
+// The village or merchant `id` and the place it stands in, or null.
+function squeezeTarget(st, id) {
+  const place = placeById(st, id);
+  if (place) return place.kind === "village" ? { place, man: null } : null;
+  const man = townsman(st, id);
+  return man && man.folk.kind === "merchant" ? { place: placeById(st, man.folk.home), man } : null;
+}
+/** Why village or merchant `id` cannot be squeezed now (a key of `folk.err`), or null. */
+export function extortBlock(st, id) {
+  if (st.dead) return "dead";
+  if (st.pause) return "busy";
+  const x = squeezeTarget(st, id);
+  if (!x || !x.place) return "no_one";
+  if (x.man && mateOf(st, x.man.id)) return "mate";
+  if (!inPlace(st, x.place.id)) return "not_here";
+  if (st.extorted && num(st.extorted[id]) > st.clock.t) return "soon";
+  return null;
+}
+/** Demand payment of village or merchant `id`: 2d6 + Intimidation + one a companion, by the four bands. Every attempt
+ *  is a deed against the place and its lord; a miss brings the watch (the pause of a settlement's fight). */
+export function extort(st, grid, id) {
+  const block = extortBlock(st, id);
+  if (block) return fail(block);
+  const E = RULES.crime.extort;
+  const { place, man } = squeezeTarget(st, id);
+  const lord = townLord(st, place.id);
+  const events = [];
+  const dice = [];
+  const total = roll2d6(st, "extort", dice) + checkMod(st.party.sheet, "intimidation") + (st.party.mates || []).length;
+  const band = bandOf(total);
+  const roll = { ...rollOf("extort", dice, total), band };
+  if (!st.extorted || typeof st.extorted !== "object" || Array.isArray(st.extorted)) st.extorted = {};
+  st.extorted[id] = st.clock.t + E.gap * 1440;
+  st.party.rest = null;
+  crimeDeed(st, "extort", { places: [place.id], lords: lord ? [lord.id] : [] });
+  markSkill(st, events, "intimidation", st.clock.t);
+  const victim = man || headOf(st, place.id);
+  const span = E[man ? "merchant" : "village"];
+  const asked = between(rng(st.seed, "extort-coins", id, st.clock.t), span[0], span[1]);
+  const coins = band === "full" ? asked : band === "yesbut" ? Math.round(asked / 2) : 0;
+  deedTo(st, victim, "threat", band === "yesbut" ? "significant" : "routine"); // paying half, they bear a grudge
+  if (band === "nobut") shiftPlace(st, place.id, E.face); // they laugh the party off: it loses face
+  if (coins) money(st, "in", "extort", coins);
+  if (band === "miss") st.pause = townPause(st, grid, place, { extort: 1, ...(man ? { target: man.id } : {}) });
+  emit(st, events, { k: band === "miss" ? "extortcalled" : coins ? "extorted" : "extortrefused", a: place.id, n: coins });
+  return { ok: true, events, result: { kind: "extort", band, coins, roll, watch: band === "miss" } };
+}
+// ---------- the chase and bounties ----------
+// `st.chasers`: { id, kind (patrol, warband or bounty), from (the round they left, kept off the road meanwhile), lord, co
+// (a bounty's company record), level, at, path, leg, seen (when they last saw the party), cd }. `st.bounties`: { lord, n
+// (coins), t (set), next (when a company may take it), co (the company that holds it, while it hunts) }.
+const chasersOf = (st) => (Array.isArray(st.chasers) ? st.chasers : (st.chasers = []));
+const bountiesOf = (st) => (Array.isArray(st.bounties) ? st.bounties : (st.bounties = []));
+/** The price a lord at standing `n` puts on the hero. */
+export const bountyOf = (n) => Math.min(RULES.crime.bounty.cap, RULES.crime.bounty.base + Math.round(RULES.crime.bounty.per * Math.max(0, RULES.crime.bounty.from - n)));
+/** The bounty that lord `lordId` holds on the hero, or null. */
+export const bountyBy = (st, lordId) => bountiesOf(st).find((b) => b.lord === lordId) || null;
+// The party's own cell is out of every chase in a settlement, and while it is in another province.
+const chaseOpen = (st, away) => !away && !placeAtCell(st, st.party.at[0], st.party.at[1]);
+/** A chaser's path toward the party, or toward where it was last seen; a whole search only every `repath` minutes. */
+function chaseTo(st, grid, c, to, t, every) {
+  if (c.path.length && t % every !== 0) return;
+  const f = findPath(grid, c.at, to);
+  c.path = f ? f.path : [];
+  c.to = to.slice();
+}
+/** Once a day: lords who hate the party enough put a price on the hero (or raise it), and lords who no longer do call
+ *  theirs off. A dawn also gives an untaken bounty to a company whose time has come. */
+export function bountiesDay(st, grid, events) {
+  const B = RULES.crime.bounty;
+  const t = st.clock.t;
+  const bad = fameRepute(st) <= RULES.fame.bad;
+  const list = bountiesOf(st);
+  for (const b of list.slice()) {
+    const lord = personById(st, b.lord);
+    if (lord && factionStanding(st, b.lord) < B.ends) continue;
+    st.bounties = st.bounties.filter((x) => x !== b);
+    for (const c of chasersOf(st).filter((x) => x.kind === "bounty" && x.lord === b.lord)) endChase(st, c);
+    emit(st, events, { k: "bountyoff", a: b.lord });
+  }
+  if (bad) {
+    for (const lord of st.people.filter((p) => p.role === "lord")) {
+      const n = factionStanding(st, lord.id);
+      if (n > B.from) continue;
+      const have = bountyBy(st, lord.id);
+      if (have) have.n = Math.max(have.n, bountyOf(n));
+      else {
+        st.bounties.push({ lord: lord.id, n: bountyOf(n), t, next: t + B.take * 1440 });
+        emit(st, events, { k: "bounty", a: lord.id, n: bountyOf(n) });
+      }
+    }
+  }
+  // a company takes an untaken bounty: it leaves its round and goes looking for the party
+  for (const b of bountiesOf(st)) {
+    if (b.next > t || chasersOf(st).some((c) => c.kind === "bounty" && c.lord === b.lord)) continue;
+    const roads = travellers(st, grid).filter((m) => m.kind === "company" && m.rec && !chasersOf(st).some((c) => c.co === m.rec));
+    const m = roads.sort((a, z) => cheb(a.at, st.party.at) - cheb(z.at, st.party.at) || (a.id < z.id ? -1 : 1))[0];
+    if (!m) continue;
+    st.seq += 1;
+    b.co = m.rec;
+    (st.lost || (st.lost = {}))[m.id] = t + 30 * 1440; // off its round while it hunts; given back when the hunt ends
+    chasersOf(st).push({ id: `ch${st.seq}`, kind: "bounty", from: m.id, lord: b.lord, co: m.rec, level: m.level || 1, at: [Math.round(m.at[0]), Math.round(m.at[1])], path: [], leg: 0, seen: t, cd: 0 });
+    emit(st, events, { k: "bountytaken", a: b.lord, b: m.rec });
+  }
+}
+// The chase ends: the round they left gets them back.
+function endChase(st, c) {
+  st.chasers = chasersOf(st).filter((x) => x !== c);
+  if (c.from && st.lost) delete st.lost[c.from];
+}
+/** One substep of the chase: patrols and lords' men who see a party with an ill name take up the chase; every chaser
+ *  walks toward it; the ones who lost it go home; the one that reaches it makes the meeting. */
+export function chaseStep(st, grid, events, away) {
+  const C = RULES.crime.chase, B = RULES.crime.bounty;
+  const t = st.clock.t;
+  const party = st.party;
+  const open = chaseOpen(st, away);
+  const list = chasersOf(st);
+  // take up the chase: one look in `repath` minutes, a few chasers at once at most
+  if (open && t % C.repath === 0 && fameRepute(st) <= RULES.fame.bad && list.filter((c) => c.kind !== "bounty").length < C.max) {
+    const v = travellers(st, grid).find((m) => (m.kind === "patrol" || m.kind === "warband") && !(st.lost || {})[m.id] && cheb(party.at, m.at) <= C.see && inSight(st, grid, m.at));
+    if (v) {
+      st.seq += 1;
+      (st.lost || (st.lost = {}))[v.id] = t + 3 * 1440;
+      list.push({ id: `ch${st.seq}`, kind: v.kind, from: v.id, lord: v.lord || null, level: v.level || 1, at: [Math.round(v.at[0]), Math.round(v.at[1])], path: [], leg: 0, seen: t, cd: 0 });
+      emit(st, events, { k: "chased", a: v.lord || null, b: v.kind });
+    }
+  }
+  for (const c of list.slice()) {
+    const hunter = c.kind === "bounty";
+    const sees = open && (hunter || inSight(st, grid, c.at));
+    if (sees) c.seen = t;
+    else if (!hunter && t - c.seen > C.lose) {
+      endChase(st, c);
+      emit(st, events, { k: "chaselost", b: c.kind });
+      continue;
+    }
+    if (!open) continue;
+    if (sees) chaseTo(st, grid, c, party.at, t, hunter ? B.repath : C.repath);
+    if (!c.path.length) continue;
+    c.leg += RULES.substep * (hunter ? B.pace : C.pace);
+    while (c.path.length) {
+      const cost = stepCost(grid, c.at, c.path[0]);
+      if (c.leg < cost) break;
+      c.leg -= cost;
+      c.at = c.path.shift();
+    }
+    if (!c.path.length) c.leg = 0;
+  }
+  if (st.pause || !open || (party.rest && party.rest.kind === "inn")) return;
+  const c = list.find((x) => num(x.cd) <= t && cheb(party.at, x.at) <= 1);
+  if (!c) return;
+  party.rest = null;
+  st.pause = chasePause(st, grid, t, c);
+  emit(st, events, { k: c.kind === "bounty" ? "hunters" : "guards", a: c.lord || null });
+}
+/** The meeting with chaser `c`: a lord's guards as on the road, or bounty hunters with the price on the hero. */
+function chasePause(st, grid, t, c) {
+  const ps = guardsPause(st, grid, t, { lord: c.lord, level: c.level });
+  ps.chaser = c.id;
+  if (c.kind !== "bounty") return ps;
+  const rec = companyById(st, c.co);
+  const b = bountyBy(st, c.lord);
+  return { ...ps, bounty: b ? b.n : bountyOf(factionStanding(st, c.lord)), co: c.co, ...(rec ? { size: clamp(rec.size, 2, 12) } : {}) };
+}
+/** A meeting with chasers is over (`how`: "paid", "won", "lost" or "fled"). Chasers who were paid, beaten or who won go
+ *  home; the ones the party ran from keep after it, a while later. A bounty paid or claimed ends; a beaten company lets
+ *  it go, and another may take it later. */
+function chaseAfter(st, events, ctx, how) {
+  const c = chasersOf(st).find((x) => x.id === ctx.chaser);
+  if (!c) return;
+  if (how === "fled") {
+    c.cd = st.clock.t + RULES.crime.guards.letBe;
+    return;
+  }
+  endChase(st, c);
+  if (c.kind !== "bounty") return;
+  const b = bountyBy(st, c.lord);
+  if (!b) return;
+  if (how === "paid" || how === "lost") {
+    st.bounties = bountiesOf(st).filter((x) => x !== b);
+    emit(st, events, { k: how === "paid" ? "bountypaid" : "bountyclaimed", a: c.lord });
+    return;
+  }
+  b.co = null;
+  b.next = st.clock.t + RULES.crime.bounty.gap * 1440;
+  const rec = companyById(st, c.co);
+  if (rec) guardLost(st, rec);
+}
 // Whether a road trader is still with the party: it has not moved since the talk began, and not long ago.
 const roadWith = (st, p) => {
   const w = p.folk && p.folk.road;
@@ -11043,16 +12441,26 @@ export function greet(st, personId) {
     const t = st.clock.t;
     const s = p.seen;
     p.seen = s && s.n ? { first: s.first, prev: s.last, last: t, n: s.n + 1 } : { first: t, last: t, n: 1 };
+    openMet(st, p);
+    openEntry(st, "people", p.id, "talked");
+    if (p.seen.n >= KNOWN_TALKS) openEntry(st, "people", p.id, "known");
     heroFeat(st, [], ["talks"]); // a talk, counted for titles
   }
   return deed(st, personId, "introduced_self");
 }
 // ---------- social checks in talk ----------
 // The player arms an intent before the line is sent; code rolls first and the voice only words the decided band
-// (code decides, the model tells). Only "persuade" exists now, rolled with Oratory.
-export const TALK_INTENTS = { persuade: "oratory" };
-// A deed per band; a miss costs trust. A nobut moves nothing.
-const TALK_DEEDS = { persuade: { full: ["impressed_her", "significant"], yesbut: ["impressed_her", "routine"], nobut: null, miss: ["manipulated_her", "routine"] } };
+// (code decides, the model tells).
+export const TALK_INTENTS = { persuade: "oratory", intimidate: "intimidation", deceive: "deceit" };
+// A deed per band; a miss costs trust. A persuade's or a lie's nobut moves nothing; a threat is a
+// threat whatever comes of it, so every band of one hurts.
+const TALK_DEEDS = {
+  persuade: { full: ["impressed_her", "significant"], yesbut: ["impressed_her", "routine"], nobut: null, miss: ["manipulated_her", "routine"] },
+  intimidate: { full: ["threat", "routine"], yesbut: ["threat", "routine"], nobut: ["threat", "routine"], miss: ["threat", "significant"] },
+  deceive: { full: ["impressed_her", "routine"], yesbut: null, nobut: null, miss: ["caught_lying", "routine"] },
+};
+// The name of the roll on the dice (`dice.*` in the page's strings) and of its stream.
+const TALK_ROLL = { persuade: "talk", intimidate: "intimidate", deceive: "deceive" };
 // May the hero try `intent` on this person now? The reason it cannot, or null. A copy of the page's `canTalk` reach:
 // the person stands in a place within one cell of the party.
 export function talkCheckBlock(st, personId, intent) {
@@ -11061,6 +12469,7 @@ export function talkCheckBlock(st, personId, intent) {
   if (st.pause) return "busy";
   const p = personById(st, personId);
   if (!p) return "no_one";
+  if (intent === "intimidate" && minorOf(p)) return "minor";
   const pl = p.place ? placeById(st, p.place) : null;
   if (!pl || Math.max(Math.abs(st.party.at[0] - pl.x), Math.abs(st.party.at[1] - pl.y)) > 1) return "not_here";
   const last = st.persuaded && st.persuaded[p.id];
@@ -11146,18 +12555,81 @@ export function talkVibe(st, personId, v, said, { tone, land, topic, band } = {}
   if (p && vibeWord(vibe) === "charmed" && vibeWord(v) !== "charmed") heroFeat(st, [], ["charmed"]);
   return { vibe, said: tally };
 }
-/** The modifier of a check: the skill, the base difficulty, the person's standing toward the hero and the talk's vibe. */
-export function talkMod(st, personId, intent, vibe = 0) {
+/** What makes up a check's modifier, for the page to show: [{ k, n }], the parts that are not zero. */
+export function talkParts(st, personId, intent, vibe = 0, ask = /** @type {string | null | undefined} */ (null)) {
   const p = personById(st, personId);
-  const skill = TALK_INTENTS[intent];
-  if (!p || !skill) return 0;
+  if (!p || !has(TALK_INTENTS, intent)) return [];
   const T = RULES.talk;
-  const tier = Math.max(-T.tierMax, Math.min(T.tierMax, standingOf(p.bond).tier));
-  return checkMod(st.party.sheet, skill) - T.persuade + Math.round(tier * T.tierStep) + T.vibe.mod[vibeWord(vibe)] + Math.round(titleWorld(st, "persuade"));
+  const held = (n, max) => Math.max(-max, Math.min(max, n));
+  const soul = p.soul || {};
+  const of = (part, k) => (soul[part] && Number.isFinite(soul[part][k]) ? soul[part][k] : 50);
+  /** @type {[string, number][]} */
+  const parts = [["skill", checkMod(st.party.sheet, TALK_INTENTS[intent])], ["base", -T[intent]], ["asked", has(T.ask.mod, ask) ? T.ask.mod[ask] : 0]];
+  if (intent === "intimidate") {
+    const F = T.threat;
+    const gear = gearOf(st.party.kit);
+    parts.push(["mates", Math.min(F.mates, (st.party.mates || []).length)]);
+    parts.push(["gear", gear.skill && gear.armour > 0 ? F.armed : !gear.skill && !(gear.armour > 0) ? F.bare : 0]);
+    parts.push(["feared", fameRepute(st) <= RULES.fame.bad ? F.feared : 0]);
+    parts.push(["hurt", st.party.hp * 2 < st.party.hpMax ? F.hurt : 0]);
+    parts.push(["nerve", -held(Math.trunc((of("traits", "confidence") - of("traits", "shyness")) / F.nerve), F.nerveMax)]);
+    parts.push(["guarded", p.role === "lord" || p.role === "guildmaster" ? F.guarded : 0]);
+  } else {
+    parts.push(["standing", Math.round(held(standingOf(p.bond).tier, T.tierMax) * T.tierStep)]);
+    parts.push(["vibe", T.vibe.mod[vibeWord(vibe)]]);
+    if (intent === "persuade") parts.push(["titles", Math.round(titleWorld(st, "persuade"))]);
+    else {
+      parts.push(["trusting", held(Math.trunc((of("spectra", "suspicious_trusting") - 50) / T.lie.trusting), T.lie.trustMax)]);
+      parts.push(["caught", p.deeds && p.deeds.caught_lying != null ? T.lie.caught : 0]);
+    }
+  }
+  return parts.filter(([, n]) => n).map(([k, n]) => ({ k, n }));
+}
+/** The modifier of a check: the skill, the base difficulty and what `talkParts` weighs for this intent. */
+export const talkMod = (st, personId, intent, vibe = 0, ask = /** @type {string | null | undefined} */ (null)) => talkParts(st, personId, intent, vibe, ask).reduce((a, x) => a + x.n, 0);
+// Somebody else the hero has met who lives in the same place: the one a wronged person warns.
+const talkNeighbours = (st, p) => [...st.people, ...(st.folk || [])].filter((x) => x.id !== p.id && x.met && x.bond && x.place && x.place === p.place && !mateOf(st, x.id));
+/** A missed check's complication (pass B49, failing forward): code picks one that can happen here, by the intent's
+ *  weights, and applies it; the voice only words it. Null when none can. */
+function talkTwist(st, events, p, intent) {
+  const T = RULES.talk;
+  const near = talkNeighbours(st, p);
+  const can = {
+    shut: patienceMax(st, p.id) != null,
+    gossip: !!placeById(st, p.place),
+    fine: st.party.purse > 0,
+    heard: near.length > 0,
+  };
+  const r = rng(st.seed, "talktwist", p.id, st.clock.t);
+  const row = Object.entries(T.twist[intent]).filter(([k]) => can[k]);
+  let x = r() * row.reduce((a, [, w]) => a + w, 0);
+  const hit = row.find(([, w]) => (x -= w) < 0);
+  if (!hit) return null;
+  const k = hit[0];
+  if (k === "shut") {
+    // the line being said is their last today: `spendPatience` takes it, and nothing gives one back
+    const max = patienceMax(st, p.id);
+    const row1 = patienceRow(st, p.id);
+    const back = Math.max(row1.back, Math.floor(max * RULES.patience.refundShare));
+    st.patience = { ...(st.patience || {}), [p.id]: { ...row1, back, used: Math.max(row1.used, max + back - 1) } };
+    emit(st, events, { k: "talkshut", a: p.id });
+  } else if (k === "gossip") {
+    shiftPlace(st, p.place, T.gossip, true);
+    emit(st, events, { k: "talkgossip", a: p.place, b: p.id });
+  } else if (k === "fine") {
+    const n = Math.min(st.party.purse, between(r, T.fine[0], T.fine[1]));
+    money(st, "out", "fine", n);
+    emit(st, events, { k: "talkfine", a: p.id, n });
+  } else {
+    const other = pick(r, near);
+    other.bond.trust = clamp(num(other.bond.trust) + T.heard, RULES.soul.bondMin, RULES.soul.bondMax);
+    emit(st, events, { k: "talkheard", a: p.id, b: other.id });
+  }
+  return k;
 }
 /** What the page shows on the toggle: the modifier and the chance of each band. */
-export const talkOdds = (st, personId, intent, vibe = 0) => {
-  const mod = talkMod(st, personId, intent, vibe);
+export const talkOdds = (st, personId, intent, vibe = 0, ask = /** @type {string | null | undefined} */ (null)) => {
+  const mod = talkMod(st, personId, intent, vibe, ask);
   return { mod, odds: bandOdds(mod) };
 };
 /** The person ends the talk (the vibe fell to its bottom): the hero's offence is a deed, as a humiliation. */
@@ -11169,22 +12641,221 @@ export function talkOffended(st, personId) {
   emit(st, events, { k: "offended", a: p.id });
   return { ok: true, events, steps };
 }
-export function talkCheck(st, personId, intent, vibe = 0) {
+export function talkCheck(st, personId, intent, vibe = 0, ask = /** @type {string | null | undefined} */ (null)) {
   const block = talkCheckBlock(st, personId, intent);
   if (block) return fail(block);
+  const want = ask ? talkAsks(st, personId, intent).find((x) => x.k === ask) : null;
+  if (ask && !want) return fail("bad_ask");
   const p = personById(st, personId);
   const events = [];
   const dice = [];
-  const total = roll2d6(st, "talk", dice) + talkMod(st, p.id, intent, vibe);
+  const what = TALK_ROLL[intent];
+  const total = roll2d6(st, what, dice) + talkMod(st, p.id, intent, vibe, ask);
   const band = bandOf(total);
   markSkill(st, events, TALK_INTENTS[intent]);
   st.persuaded = { ...(st.persuaded || {}), [p.id]: st.clock.t };
   p.met = true;
+  openMet(st, p);
   const d = TALK_DEEDS[intent][band];
   const steps = d ? deed(st, p.id, d[0], d[1]) : null;
-  if (band === "full" || band === "yesbut") heroFeat(st, events, ["persuaded"]);
-  else if (band === "miss") heroFeat(st, events, ["rebuffed"]);
-  return { ok: true, events, intent, band, steps, roll: { ...rollOf("talk", dice, total), band } };
+  // titles count a silver tongue, honest or not; a threat has a title of its own by its tone
+  if (intent !== "intimidate" && (band === "full" || band === "yesbut")) heroFeat(st, events, ["persuaded"]);
+  else if (intent !== "intimidate" && band === "miss") heroFeat(st, events, ["rebuffed"]);
+  const twist = band === "miss" ? talkTwist(st, events, p, intent) : null;
+  const got = want && (band === "full" || band === "yesbut") ? grantAsk(st, events, p, intent, band, want) : null;
+  return { ok: true, events, intent, band, steps, twist, ...(want ? { ask: want, given: !!got, vow: got && got.vow } : {}), roll: { ...rollOf(what, dice, total), band } };
+}
+// ---------- what a yes gives ----------
+// The hero may name what they want before the dice: a closed list, only what this person can give now. Code gives it on
+// a yes, so the voice never hands over a thing the bag does not get. A "yes, but" is paid for with a promise.
+export const TALK_ASKS = ["news", "price", "item", "bed", "loan"];
+const hiddenNear = (st) => {
+  let best = null;
+  for (const p of st.places) if (!p.found && (p.kind === "ruins" || p.kind === "dungeon") && (!best || cheb(st.party.at, [p.x, p.y]) < cheb(st.party.at, [best.x, best.y]))) best = p;
+  return best;
+};
+/** What this person can be asked for now: [{ k, ... }]; `item` carries the thing, `loan` its sum. */
+export function talkAsks(st, personId, intent) {
+  const p = personById(st, personId);
+  if (!p || !p.place || mateOf(st, p.id) || !has(TALK_INTENTS, intent)) return [];
+  const A = RULES.talk.ask;
+  const favours = st.favours || {};
+  const lately = (f) => f && st.clock.t - f.t < A.days * 1440;
+  if (vowOf(st, p.id) || lately(favours[p.id])) return []; // the last one first
+  const out = [];
+  const told = Object.entries(favours).some(([id, f]) => f.k === "news" && lately(f) && (personById(st, id) || {}).place === p.place);
+  if (!told && hiddenNear(st)) out.push({ k: "news" });
+  const shop = !shopBlock(st, p.id);
+  if (shop && !shopMul(st, p.id).haggled) out.push({ k: "price" });
+  if (shop && st.party.kit.bag.length < RULES.items.bagMax) {
+    const small = shopOffers(st, p.id).filter((o) => !o.resale && !o.gone && o.price <= A.itemMax && kitLoad(st.party.kit) + weightOf(o) <= loadCap(st.party.sheet)).sort((a, b) => a.price - b.price)[0];
+    if (small) out.push({ k: "item", i: small.i, base: small.base, q: small.q, ...(small.look ? { look: small.look } : {}) });
+  }
+  const at = placeById(st, p.place);
+  const host = p.role === "head" || (p.folk && p.folk.kind === "innkeeper");
+  if (host && at && SETTLED.includes(at.kind) && innPrice(st, at) > 0 && (st.stays || []).length < RULES.staysMax && !(st.stays || []).some((x) => x.place === at.id && x.until > st.clock.t)) out.push({ k: "bed" });
+  // money taken by fear is a crime with rules of its own (`extort`)
+  const sum = shop ? Math.min(A.loanMax, Math.floor(shopCash(st, p.id) / 2)) : 0;
+  if (intent !== "intimidate" && sum >= A.loanMin && vowRoom(st)) out.push({ k: "loan", n: sum });
+  return out;
+}
+function grantAsk(st, events, p, intent, band, want) {
+  const A = RULES.talk.ask;
+  st.favours = { ...(st.favours || {}), [p.id]: { t: st.clock.t, k: want.k } };
+  if (want.k === "news") foundByWord(st, events, hiddenNear(st), "talk", { by: "talk", who: p.id });
+  else if (want.k === "price") {
+    shopState(st, p.id).haggle = { t: st.clock.t, won: true };
+    emit(st, events, { k: "askprice", a: p.id });
+  } else if (want.k === "item") {
+    shopState(st, p.id).bought.push(want.i);
+    const mine = new Set(carried(st.party.kit).map((i) => i.id));
+    let id;
+    do id = `sh${(st.shopSeq = (st.shopSeq || 0) + 1).toString(36)}`;
+    while (mine.has(id));
+    grantItem(st, events, { id, base: want.base, q: want.q, known: true, ...(want.look ? { look: want.look } : {}) });
+  } else if (want.k === "bed") {
+    st.stays = [...(st.stays || []), { id: `ask-${p.id}`, place: p.place, until: st.clock.t + 1440, discount: false }];
+    emit(st, events, { k: "askbed", a: p.id, b: p.place });
+  } else if (want.k === "loan") {
+    shopState(st, p.id).cash -= want.n;
+    money(st, "in", "debt", want.n);
+    emit(st, events, { k: "askloan", a: p.id, n: want.n });
+    return { vow: addVow(st, events, p.id, { k: "pay", n: Math.ceil(want.n * (band === "full" ? 1 : 1 + A.interest)), days: A.loanDays }, "ask") };
+  }
+  if (band !== "yesbut") return { vow: null };
+  // a frightened person asks for nothing: they talk
+  if (intent === "intimidate") {
+    shiftPlace(st, p.place, RULES.talk.gossip, true);
+    emit(st, events, { k: "talkgossip", a: p.place, b: p.id });
+    return { vow: null };
+  }
+  const V = RULES.vow;
+  const r = rng(st.seed, "askvow", p.id, st.clock.t);
+  const sells = hasShop(p) ? SHOPS[p.folk.kind].sells : [];
+  const goods = ["provisions", "drink", "herbs", "bandage", "honey"].filter((b) => !sells.includes(b));
+  const x = r();
+  const vow = x < 0.4 ? { k: "back", days: V.back } : x < 0.8 ? { k: "bring", base: pick(r, goods), days: V.bring } : { k: "pay", n: between(r, V.pay[0], V.pay[1]), days: V.bring };
+  return { vow: addVow(st, events, p.id, vow, "ask") };
+}
+// ---------- promises and debts (passes A4 and B25) ----------
+// `st.vows`: [{ who, k, n?, base?, made, due, q?, src }], one a person. `back`: be here again and talk; `pay`: a sum;
+// `bring`: a thing. `src`: "ask" (the price of a "yes, but" or a loan) or "said" (the hero's own words, which the recap
+// of a talk found and voice checked against the lines). `q` is those words. `st.words[id]`: the one saying of the
+// hero's this person remembers, { q, k, t }.
+export const VOW_KINDS = ["back", "pay", "bring"];
+export const VOW_GOODS = ["provisions", "drink", "herbs", "bandage", "honey", "salve", "wool", "hide", "fur", "cloth"];
+export const WORD_KINDS = ["promise", "insult", "threat", "kindness", "broken", "kept"];
+export const vowOf = (st, id) => (st.vows || []).find((v) => v.who === id) || null;
+const vowRoom = (st) => (st.vows || []).length < RULES.vow.max;
+const keepWords = (st, id, q, k) => {
+  const all = { ...(st.words || {}) };
+  delete all[id];
+  all[id] = { q: text(q, 120), k, t: st.clock.t };
+  st.words = Object.fromEntries(Object.entries(all).slice(-RULES.vow.words));
+};
+function addVow(st, events, id, raw, src) {
+  const p = personById(st, id);
+  const V = RULES.vow;
+  if (!p || !p.place || mateOf(st, id) || vowOf(st, id) || !vowRoom(st) || !raw || !VOW_KINDS.includes(raw.k)) return null;
+  if (raw.k === "bring" && !VOW_GOODS.includes(raw.base)) return null;
+  const n = Math.round(num(raw.n));
+  if (raw.k === "pay" && !(n >= 1 && n <= V.payMax)) return null;
+  const days = Math.round(clamp(raw.days || V.back, V.days[0], V.days[1]));
+  const v = { who: id, k: raw.k, ...(raw.k === "pay" ? { n } : {}), ...(raw.k === "bring" ? { base: raw.base } : {}), made: st.clock.t, due: st.clock.t + days * 1440, ...(raw.q ? { q: text(raw.q, 120) } : {}), src };
+  st.vows = [...(st.vows || []), v];
+  emit(st, events, { k: "vowmade", a: id, b: v.k, ...(v.base ? { c: v.base } : {}), n: v.n || days });
+  return v;
+}
+/** What the recap of a talk found in the hero's own words: a promise and a saying worth keeping. */
+export function noteWords(st, id, found) {
+  const events = [];
+  if (st.dead || !personById(st, id) || mateOf(st, id) || !found || typeof found !== "object") return { ok: true, events };
+  const w = found.words;
+  if (w && typeof w === "object" && text(w.q, 120) && ["promise", "insult", "threat", "kindness"].includes(w.k)) keepWords(st, id, w.q, w.k);
+  if (found.vow) addVow(st, events, id, found.vow, "said");
+  return { ok: true, events };
+}
+function closeVow(st, events, v, kept) {
+  st.vows = st.vows.filter((x) => x !== v);
+  const p = personById(st, v.who);
+  // a promise nobody asked for is a small thing kept, and as bad as any other broken
+  const steps = deed(st, v.who, kept ? "kept_promise" : "broke_promise", kept && v.src === "said" ? "routine" : "significant");
+  if (p.place) shiftPlace(st, p.place, RULES.vow.place[kept ? "kept" : "broken"], true);
+  const said = v.q || (st.words && st.words[v.who] && st.words[v.who].k === "promise" ? st.words[v.who].q : "");
+  if (said || !kept) keepWords(st, v.who, said, kept ? "kept" : "broken");
+  emit(st, events, { k: kept ? "vowkept" : "vowbroken", a: v.who, b: v.k });
+  return steps;
+}
+function expireVows(st, events) {
+  for (const v of (st.vows || []).slice()) {
+    if (!personById(st, v.who) || mateOf(st, v.who)) st.vows = st.vows.filter((x) => x !== v); // gone, or walks with the party
+    else if (v.due <= st.clock.t) closeVow(st, events, v, false);
+  }
+}
+/** The hero stands before them again: a promise to come back is kept. */
+export function meetVow(st, id) {
+  const v = vowOf(st, id);
+  const events = [];
+  if (!v || v.k !== "back" || st.dead || st.clock.t - v.made < RULES.vow.gap || st.clock.t >= v.due) return { ok: true, events, steps: null };
+  return { ok: true, events, steps: closeVow(st, events, v, true) };
+}
+/** Why a promised sum or thing cannot be handed over now, or null. */
+export function vowBlock(st, id) {
+  const v = vowOf(st, id);
+  const p = personById(st, id);
+  if (!v || !p || v.k === "back") return "no_vow";
+  if (st.dead) return "dead";
+  if (st.pause) return "busy";
+  const pl = placeById(st, p.place);
+  if (!pl || cheb(st.party.at, [pl.x, pl.y]) > 1) return "not_here";
+  if (v.k === "pay") return st.party.purse < v.n ? "no_coins" : null;
+  return vowThing(st, v) ? null : "no_item";
+}
+// the plainest of them goes
+const vowThing = (st, v) => st.party.kit.bag.filter((i) => i.known && i.base === v.base && !jobHeld(st, i)).sort((a, b) => a.q - b.q)[0] || null;
+export function payVow(st, id) {
+  const block = vowBlock(st, id);
+  if (block) return fail(block);
+  const v = vowOf(st, id);
+  if (v.k === "pay") {
+    money(st, "out", "debt", v.n);
+    if (hasShop(folkOf(st, id))) {
+      const s = shopState(st, id);
+      s.cash = Math.min(shopBase(st, id) * RULES.shop.cashMax, s.cash + v.n);
+    }
+  } else {
+    const thing = vowThing(st, v);
+    const out = kitMove(st, (kit) => (takeOut(kit, findItem(kit, thing.id)), {}));
+    if (!out.ok) return out;
+  }
+  const events = [];
+  return { ok: true, events, steps: closeVow(st, events, v, true) };
+}
+// The page's records, held to people the world knows and to the closed lists (against bugs and stale pages only).
+function cleanVows(raw, st) {
+  const out = [];
+  for (const v of (Array.isArray(raw) ? raw : []).slice(0, 40)) {
+    if (!v || !ID.test(v.who) || !personById(st, v.who) || out.some((x) => x.who === v.who) || out.length >= RULES.vow.max) continue;
+    if (!VOW_KINDS.includes(v.k) || (v.k === "bring" && !VOW_GOODS.includes(v.base))) continue;
+    const made = clamp(v.made, 0, st.clock.t);
+    out.push({ who: v.who, k: v.k, ...(v.k === "pay" ? { n: Math.round(clamp(v.n, 1, RULES.vow.payMax)) } : {}), ...(v.k === "bring" ? { base: v.base } : {}), made, due: clamp(v.due, made, made + RULES.vow.days[1] * 1440), ...(text(v.q, 120) ? { q: text(v.q, 120) } : {}), src: v.src === "said" ? "said" : "ask" });
+  }
+  return out;
+}
+function cleanWords(raw, st) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [id, w] of Object.entries(raw).slice(-RULES.vow.words)) if (ID.test(id) && personById(st, id) && w && WORD_KINDS.includes(w.k)) out[id] = { q: text(w.q, 120), k: w.k, t: clamp(w.t, 0, st.clock.t) };
+  return out;
+}
+function cleanFavours(raw, st) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  for (const [id, f] of Object.entries(raw).slice(-200)) {
+    const t = clamp(f && f.t, 0, st.clock.t);
+    if (ID.test(id) && personById(st, id) && f && TALK_ASKS.includes(f.k) && st.clock.t - t < RULES.talk.ask.days * 1440) out[id] = { t, k: f.k };
+  }
+  return out;
 }
 // ---------- flirting and the heart ----------
 // Anyone may be flirted with: a townsman, a guild fighter, a traveller met on the road, a companion. Everyone is open
@@ -11271,6 +12942,7 @@ export function flirtCheck(st, personId, vibe = 0, peeked = null) {
   const band = bandOf(total);
   st.flirted = { ...(st.flirted || {}), [p.id]: st.clock.t };
   p.met = true;
+  openMet(st, p);
   const d = FLIRT_DEEDS[band];
   const steps = d ? deed(st, p.id, d[0], d[1]) : null;
   if (band === "full" || band === "yesbut") jealousy(st, events, p.id);
@@ -11405,6 +13077,7 @@ export function giveGift(st, personId, itemId) {
   const taste = soon ? "plain" : giftTaste(p, given.base, given.q);
   st.gifted = { ...(st.gifted || {}), [p.id]: st.clock.t };
   p.met = true;
+  openMet(st, p);
   const steps = deed(st, p.id, taste === "liked" ? "gift_liked" : taste === "disliked" ? "gift_disliked" : "gift", taste === "liked" ? "significant" : "routine");
   const events = [];
   emit(st, events, { k: "gave", a: p.id, b: given.base, c: taste });
@@ -11536,7 +13209,7 @@ export function helpBlock(st, id) {
 // The help is a text quest: the world pauses on its invitation, as on the road, until it is played or passed.
 export function offerHelp(st, id) {
   if (st.dead) return fail("dead");
-  const block = helpBlock(st, id);
+  const block = st.escort ? "busy" : helpBlock(st, id);
   if (block) return fail(block);
   const p = folkById(st, id);
   const t = st.clock.t;
@@ -11702,7 +13375,7 @@ export function startJob(st) {
   const j = st.job;
   if (!j) return fail("no_job");
   if (st.dead) return fail("dead");
-  if (st.pause) return fail("busy");
+  if (st.pause || st.escort) return fail("busy"); // the wagon does not wait for it
   if (j.stage === "back") return fail("done");
   if (!inPlace(st, j.place)) return fail("not_here");
   st.party.rest = null;
@@ -11874,6 +13547,8 @@ function cleanFolk(raw, st, prev) {
   const t = st.clock.t;
   const seen = new Set();
   const places = new Set(st.places.filter((x) => SETTLED.includes(x.kind)).map((x) => x.id));
+  // a home in another province is taken only as the save already has it (`crossInto` brought that person along)
+  for (const p of prev || []) if (p.folk && p.folk.home) places.add(p.folk.home);
   return raw.slice(0, RULES.folk.max + 4)
     .filter((p) => p && /^t\d{1,7}$/.test(p.id) && p.folk && FOLK_KINDS[p.folk.kind] && places.has(p.folk.home) && FOLK_KEY.test(String(p.folk.key)) && !seen.has(p.id) && seen.add(p.id))
     .map((p) => {
@@ -12302,6 +13977,7 @@ export function battleSetup(st, grid) {
     raid: ps.kind === "raid",
     deploy: ps.kind !== "raid", // a night raid leaves no time to form up
     ...(nightAt(ps.t) ? { night: true } : {}),
+    ...(ps.town ? { town: true } : {}), // a fight in a settlement: houses stand in the way
     ...(ps.rescue ? { ambush: true } : {}), // stepping in against prowlers busy with their victims: they did not see you
     foe: beasts ? { kind: "beasts", strength: ps.strength, ...(ps.level > 1 ? { level: ps.level } : {}), family: ps.family || "wolves", creatures: creaturesOf(ps.family || "wolves"), ...(ps.count ? { count: ps.count } : {}), ...(namedMonster(st, ps) ? { named: namedMonster(st, ps) } : {}) } : ps.kind === "robbers" ? { kind: "band", strength: ps.strength, ...(ps.level > 1 ? { level: ps.level } : {}), ...(ps.count ? { count: ps.count } : { size: ps.size }) } : { kind: "band", strength: st.band.strength, ...(roamLevel(st, st.band) > 1 ? { level: roamLevel(st, st.band) } : {}), size: st.band.size, leaderName: personById(st, st.band.leader)?.name || null },
     party: { ...partyOf(st), belt: beltDraughts(p.kit), purse: p.purse },
@@ -12363,7 +14039,7 @@ export function resolveBattle(st, grid, outcome, opts) {
   const events = [];
   const p = st.party;
   st.rngN += 1; // the loot of this fight is its own roll
-  const ctx = { kind: ps.kind === "beasts" ? "beasts" : ps.kind === "robbers" ? "robbers" : "band", family: ps.family, toEnd: !!(opts && opts.toEnd), lair: ps.lair, sortie: ps.sortie, prowler: ps.prowler, rescue: ps.rescue, victim: ps.victim, site: ps.site, hunt: ps.hunt, foes: ps.count, fled: !!outcome.fled, fallen: outcome.fallen };
+  const ctx = { kind: ps.kind === "beasts" ? "beasts" : ps.kind === "robbers" ? "robbers" : "band", family: ps.family, toEnd: !!(opts && opts.toEnd), lair: ps.lair, sortie: ps.sortie, prowler: ps.prowler, rescue: ps.rescue, victim: ps.victim, site: ps.site, hunt: ps.hunt, escort: ps.escort, foes: ps.count, fled: !!outcome.fled, fallen: outcome.fallen, ...(ps.rob ? { rob: ps.rob } : {}), ...(ps.guards !== undefined ? { guards: ps.guards, chaser: ps.chaser, bounty: ps.bounty, co: ps.co } : {}), ...(ps.town ? { town: ps.town, target: ps.target, extort: ps.extort } : {}) };
   drinkBelt(st, events, outcome.drunk);
   // the coins Buy them off gave a foe to leave the field
   if (num(outcome.paid) > 0) money(st, "out", "bribe", Math.min(p.purse, num(outcome.paid)));
@@ -12417,6 +14093,7 @@ export function enterDungeon(st, grid, placeId) {
   if (!place || place.kind !== "dungeon") return { ok: false, error: "no place" };
   if (st.dead) return { ok: false, error: "dead" };
   if (st.pause) return { ok: false, error: "paused" };
+  if (st.escort) return { ok: false, error: "escorting" };
   if (place.cleared) return { ok: false, error: "cleared" };
   if (cheb(st.party.at, [place.x, place.y]) > 0) return { ok: false, error: "far" };
   if (st.party.hp <= 0) return { ok: false, error: "hurt" };
@@ -12641,7 +14318,7 @@ export function topicEffect(st, person, topic) {
   let best = null;
   for (const p of st.places) if (!p.found && (p.kind === "ruins" || p.kind === "dungeon") && (!best || cheb(st.party.at, [p.x, p.y]) < cheb(st.party.at, [best.x, best.y]))) best = p;
   if (!best) return null;
-  foundByWord(st, [], best, "talk");
+  foundByWord(st, [], best, "talk", { by: "talk", who: person.id });
   return { found: best.id };
 }
 // The plain toll (band size and a perk), then the band's standing: a hostile band asks more, a friendly one less (pass P06). A toll bargained at the open pause (`ps.toll`, pass A2) stands in place of all of it.
@@ -12660,12 +14337,13 @@ export const tollOf = (st) => {
 function expireWork(st, events) {
   const t = st.clock.t;
   const g = st.guild;
-  for (const c of g.board.filter((x) => x.due <= t && x.taken && !x.done)) {
+  const under = (c) => !!st.escort && st.escort.contract === c.id; // a caravan on its way has no other deadline
+  for (const c of g.board.filter((x) => x.due <= t && x.taken && !x.done && !under(x))) {
     emit(st, events, { k: "expired", a: c.id });
     econHaulFailed(st, c);
     st.party.active = st.party.active.filter((x) => x !== c.id);
   }
-  g.board = g.board.filter((c) => c.done || c.due > t);
+  g.board = g.board.filter((c) => c.done || c.due > t || under(c));
   // a job from a talk that was not done in time: the giver counts it broken (not while its quest is being played)
   // (a job done but not handed in by then breaks it harder, and its item stays with the party)
   if (st.job && st.job.due <= t && !(st.pause && st.pause.job === st.job.id)) {
@@ -12675,6 +14353,9 @@ function expireWork(st, events) {
     dropJobItem(st, events, j, false);
     closeJob(st);
   }
+  expireVows(st, events);
+  if (st.guestAsk && st.guestAsk.until <= t) st.guestAsk = null; // they found other company
+  if (st.guest && st.guest.due <= t) endGuest(st, events, "guestlate", RULES.guest.standing.late);
 }
 function dayStart(st, grid, events) {
   const t = st.clock.t;
@@ -12690,6 +14371,7 @@ function dayStart(st, grid, events) {
   expireWork(st, events);
   sweepDay(st, events); // a lord's guard may clear a lair near a seat
   companiesDay(st); // a broken company's round gets a new one
+  bountiesDay(st, grid, events); // lords put a price on a hated hero, and a company takes it
   lairsDay(st, grid);
   sitesDay(st, grid);
   prowlersDay(st, grid);
@@ -12875,6 +14557,8 @@ function recallFact(st, events) {
   const lair = near((st.lairs || []).filter((l) => !l.found), (l) => [l.x, l.y]);
   if (lair) {
     lair.found = true;
+    openEntry(st, "places", lair.id, "heard", { by: "recall" });
+    openEntry(st, "places", lair.id, "found");
     emit(st, events, { k: "lairfound", a: lair.id });
     return { k: lair.foe.kind === "robbers" ? "hideout" : "lair", a: lair.id, dir: compassOf(p.at, [lair.x, lair.y]), d: cheb(p.at, [lair.x, lair.y]) };
   }
@@ -12886,6 +14570,8 @@ function recallFact(st, events) {
   const site = near((st.sites || []).filter((s) => !s.found && !s.gone), (s) => [s.x, s.y]);
   if (site) {
     site.found = true;
+    openEntry(st, "places", site.id, "heard", { by: "recall" });
+    openEntry(st, "places", site.id, "found");
     siteNote(st, site, "found");
     emit(st, events, { k: "sitefound", a: site.id });
     return { k: "site", a: site.id, dir: compassOf(p.at, [site.x, site.y]), d: cheb(p.at, [site.x, site.y]) };
@@ -12998,6 +14684,7 @@ function enterCell(st, grid, events) {
     collectDebts(st, at.id, events);
     if (at.id === st.guild.place) turnIn(st, events);
     hearClues(st, at, events);
+    openVisit(st, at);
     if (!(p.visited || []).includes(at.id)) {
       p.visited = (p.visited || []).concat(at.id);
       if (at.kind === "ruins" || at.kind === "dungeon") { awardXp(st, events, RULES.xpEnter, "enter"); markSkill(st, events, "lore"); }
@@ -13009,6 +14696,12 @@ function enterCell(st, grid, events) {
     }
     for (const c of st.guild.board.filter((x) => x.taken && !x.done && x.target === at.id && (x.kind === "carry" || x.kind === "scout"))) finishContract(st, events, c);
     for (const c of st.guild.board.filter((x) => x.taken && !x.done && x.target === at.id && (x.kind === "haul" || x.kind === "tax"))) econErrandAt(st, events, c, at);
+    if (st.guest && st.guest.to === at.id) guestHome(st, events);
+    if (st.escort && st.escort.to === at.id) escortHome(st, events);
+  }
+  // the wagon stops for nothing on the way but an attack: no quest, lair or place of interest calls the party off
+  if (st.escort) return escortAttack(st, grid, events);
+  if (at) {
     // a quest on the board: its place asks for the party, as a road invitation would
     const ask = st.pause ? null : st.guild.board.find((x) => x.taken && !x.done && x.kind === "quest" && x.target === at.id);
     if (ask) {
@@ -13022,6 +14715,7 @@ function enterCell(st, grid, events) {
       st.pause = jobPause(st, st.job);
       emit(st, events, { k: "questoffer" });
     }
+    offerAsked(st, events, at);
   }
   // the lair of a taken contract: the party that comes within a cell of it meets what lives there
   // a lair of the map, named by a contract or not: the party that comes within a cell of it meets what lives there
@@ -13030,6 +14724,8 @@ function enterCell(st, grid, events) {
     if (l) {
       l.cd = st.clock.t + RULES.board.lairGap;
       l.found = true;
+      openEntry(st, "places", l.id, "found");
+      openEntry(st, "places", l.id, "seen"); // the party stands before those who live there
       p.rest = null;
       st.pause = lairPause(st, grid, l, st.clock.t);
       emit(st, events, { k: l.foe.kind });
@@ -13076,9 +14772,10 @@ function stepOnce(st, grid, events) {
   const t = st.clock.t;
   const p = st.party;
   let moving = false;
-  if (p.path.length && !p.rest) {
+  const halted = st.escort ? escortHalt(st, grid, events, t - S) : false; // the caravan sleeps at night
+  if (p.path.length && !p.rest && !halted) {
     moving = true;
-    p.leg += S / (nightAt(t - S) ? RULES.nightMul : 1) * (staminaOf(p) <= 0 ? RULES.stamina.spentMarch : 1) * (fxOn(st, "forced_march", t - S) ? RULES.worldActive.march : 1);
+    p.leg += st.escort ? S * RULES.traffic.caravanPace : S / (nightAt(t - S) ? RULES.nightMul : 1) * (staminaOf(p) <= 0 ? RULES.stamina.spentMarch : 1) * (fxOn(st, "forced_march", t - S) ? RULES.worldActive.march : 1);
     p.walked += S;
     wearOut(st, t - S, events);
     while (p.path.length) {
@@ -13122,6 +14819,7 @@ function stepOnce(st, grid, events) {
   bandStep(st, grid, events);
   raidsStep(st, grid, events);
   prowlersStep(st, grid, events);
+  chaseStep(st, grid, events); // patrols and bounty hunters after a party with an ill name
   if (st.sites) fillSites(st, grid, RULES.sites.away);
   if (t % 30 === 0) {
     waylay(st, grid, events);
@@ -13131,7 +14829,8 @@ function stepOnce(st, grid, events) {
   if (rest && t >= rest.until) {
     if (rest.kind === "camp" && t - rest.started >= 360 && Array.from({ length: Math.ceil((t - rest.started) / 60) }, (_, i) => rest.started + i * 60).some(nightAt)) markSkill(st, events, "survival", nightKey(t));
     sharpened(st, rest, events);
-    endRest(st); emit(st, events, { k: "woke" });
+    endRest(st);
+    if (!st.escort) emit(st, events, { k: "woke" }); // a night by the wagon ends and the way goes on
   }
   // a raid on the village where the party sleeps at the inn: it wakes and chooses. An inn in a town is safe (walls,
   // a guild); the band raids only villages.
@@ -13146,7 +14845,7 @@ function stepOnce(st, grid, events) {
   // the band met
   if (partyHasPerk(st, "tracker") && bandVisible(st, grid)) st.band.seen = st.band.at.slice();
   // Vanish: for its day the band has lost the party's track and does not fall on it
-  if (!st.pause && (!rest || rest.kind !== "inn") && t >= st.band.cooldown && cheb(p.at, st.band.at) <= 1 && safeCellFor(st, p.at, 1) && !fxOn(st, "vanish")) {
+  if (!st.pause && !st.escort && (!rest || rest.kind !== "inn") && t >= st.band.cooldown && cheb(p.at, st.band.at) <= 1 && safeCellFor(st, p.at, 1) && !fxOn(st, "vanish")) {
     if (rest && rest.kind === "camp" && fxOn(st, "hidden_camp") && rng(st.seed, "hidden-band", t)() >= RULES.worldActive.campShare) {
       // a Hidden camp: the band passes by without seeing it, and does not look again for a while
       st.band.cooldown = t + RULES.perk.quietMinutes;
@@ -13166,9 +14865,19 @@ function stepOnce(st, grid, events) {
       return;
     }
   }
+  // a patrol or a lord's men next to a party with an ill name fall on it; not at an inn
+  if (!st.pause && (!rest || rest.kind !== "inn")) {
+    const v = guardsNear(st, grid, t);
+    if (v) {
+      p.rest = null;
+      st.pause = guardsPause(st, grid, t, v);
+      emit(st, events, { k: "guards", a: st.pause.guards || null });
+      return;
+    }
+  }
   // a roadside event, at most once per walked hour
   if (t % 60 === 0) {
-    if (p.rest && p.rest.kind === "camp") {
+    if (p.rest && p.rest.kind === "camp" && !st.escort) {
       const d = dangerAt(st, grid, p.at[0], p.at[1]);
       const base = RULES.danger[d] * RULES.campDanger * (fxOn(st, "hidden_camp") ? RULES.worldActive.campShare : 1), roll = rng(st.seed, "camp", t)();
       if (roll < base * campFx(p).danger) {
@@ -13182,15 +14891,21 @@ function stepOnce(st, grid, events) {
       }
     }
     // walking inside the circle of a taken hunt may meet what it asks for, in place of the road's roll
-    if (p.walked >= 30 && !rest && !st.pause && !(moving && (huntMeet(st, grid, events, t) || roamMeet(st, grid, events, t)))) {
+    if (p.walked >= 30 && !rest && !st.pause && !st.escort && !(moving && (huntMeet(st, grid, events, t) || roamMeet(st, grid, events, t)))) {
       const r = rng(st.seed, "road", t);
       const d = dangerAt(st, grid, p.at[0], p.at[1]);
       if (moving && r() < roadChance(st, grid, t - S)) {
         const fame = fameFx(st); // the better known the hero, the more people come instead of foes (pass P31); not for an ill name
         if (r() < 0.7 - fame.foeLess) {
           const strength = 3 + d + (r() < 0.3 ? 1 : 0);
-          st.pause = roadFoe(st, grid, t, "road", strength);
-          emit(st, events, { k: st.pause.kind });
+          // with an ill name some of the road's foes are a lord's guards; their own stream, so no other die moves
+          if (num(st.guardsCd) <= t && rng(st.seed, "guards-roll", t)() < guardsChance(st)) {
+            st.pause = guardsPause(st, grid, t, null);
+            emit(st, events, { k: "guards", a: st.pause.guards || null });
+          } else {
+            st.pause = roadFoe(st, grid, t, "road", strength);
+            emit(st, events, { k: st.pause.kind });
+          }
         } else if (st.questAt == null || t - st.questAt >= RULES.questGap) {
           // a text quest instead of a traveller, at most once per rolling day; the time is kept when it is offered, so a
           // refusal or a reload does not bring another one sooner
@@ -13299,7 +15014,7 @@ export function advance(st, grid, minutes, opts) {
     stepOnce(st, grid, out.events);
     out.used += RULES.substep;
     if (walking && !st.party.dest) out.walkEnded = true;
-    if (resting && !st.party.rest) out.restEnded = true;
+    if (resting && !st.party.rest && !st.escort) out.restEnded = true; // the caravan's nights do not stop the clock
     if (st.pause) {
       out.pause = st.pause;
       break;
@@ -13354,6 +15069,19 @@ const EV = {
     mateused: (s, e) => `${nameOf(s, e.a)} uses ${itemTitle(e.b, e.c, "en")} (+${e.n} health).`,
     folkhelped: (s, e) => `You helped ${nameOf(s, e.a)}; they will remember it.`,
     folklet: (s, e) => `You left ${nameOf(s, e.a)} to manage alone.`,
+    escortgo: (s, e) => `You set out with a caravan bound for ${nameOf(s, e.a)}.`,
+    escortnight: (s, e) => `The caravan halts for the night. There is a place for you by its fire.`,
+    escortheld: (s, e) => `The caravan is safe, and the road to ${nameOf(s, e.a)} goes on.`,
+    escorthome: (s, e) => `You brought the caravan to ${nameOf(s, e.a)}${e.n ? `: +${coinsEn(e.n)}` : ""}.`,
+    escortlost: (s, e) => `The caravan bound for ${nameOf(s, e.a)} is lost.`,
+    escortleft: (s, e) => `You left the caravan on the road to ${nameOf(s, e.a)}. It goes on without you, and so does your pay.`,
+    guestask: (s, e) => `${nameOf(s, e.a)}: ${guestWord(e.c, "en")} is looking for company on the road to ${nameOf(s, e.b)}.`,
+    guestjoin: (s, e) => `${e.c} is travelling with you now, bound for ${nameOf(s, e.a)}.`,
+    guesthome: (s, e) => `You brought ${e.c} to ${nameOf(s, e.a)}: +${coinsEn(e.n)}.`,
+    guesthurt: (s, e) => `${e.c} came to harm in the scuffle.`,
+    guestlost: (s, e) => `You lost ${e.c} on the way to ${nameOf(s, e.a)}.`,
+    guestlate: (s, e) => `${e.c} could wait no longer and went on with other travellers.`,
+    guestleft: (s, e) => `You parted with ${e.c} before you reached ${nameOf(s, e.a)}.`,
     jobtaken: (s, e) => `You took ${nameOf(s, e.a)}'s errand: ${nameOf(s, e.b)} is waiting.`,
     jobdone: (s, e) => `${nameOf(s, e.a)}'s errand is done${e.n > 0 ? `: +${coinsEn(e.n)}` : ""}.`,
     joblost: (s, e) => `${nameOf(s, e.a)}'s errand came to nothing.`,
@@ -13362,6 +15090,16 @@ const EV = {
     jobback: (s, e) => `Done. Now back to ${nameOf(s, e.a)} with the news.`,
     jobbetrayed: (s, e) => `You kept the gain of ${nameOf(s, e.a)}'s errand for yourselves. It will not be forgotten.`,
     offended: (s, e) => `Offended, they ended the talk: ${nameOf(s, e.a)}.`,
+    talkshut: (s, e) => `${nameOf(s, e.a)} will not talk to you again today.`,
+    talkgossip: (s, e) => `${nameOf(s, e.b)} tells everyone about you: ${nameOf(s, e.a)} thinks worse of the party.`,
+    talkfine: (s, e) => `${nameOf(s, e.a)} calls the watch, and you pay a fine: -${coinsEn(e.n)}.`,
+    askprice: (s, e) => `${nameOf(s, e.a)} sells to you cheaper and pays you more for ${RULES.shop.haggleDays} days.`,
+    askbed: (s, e) => `${nameOf(s, e.a)} gives you a night at the inn for nothing: ${nameOf(s, e.b)}, until this time tomorrow.`,
+    askloan: (s, e) => `${nameOf(s, e.a)} lends you ${coinsEn(e.n)}.`,
+    vowmade: (s, e) => `You promised ${nameOf(s, e.a)} ${e.b === "pay" ? `to pay ${coinsEn(e.n)}` : e.b === "bring" ? `to bring: ${itemName(e.c, "en").toLowerCase()}` : `to come back within ${e.n} ${e.n === 1 ? "day" : "days"}`}.`,
+    vowkept: (s, e) => `You kept your promise to ${nameOf(s, e.a)}.`,
+    vowbroken: (s, e) => `You broke your promise to ${nameOf(s, e.a)}, and people there know it.`,
+    talkheard: (s, e) => `${nameOf(s, e.a)} warns ${nameOf(s, e.b)} about you.`,
     lovers: (s, e) => `You and ${nameOf(s, e.a)} are together now.`,
     notyet: (s, e) => `${nameOf(s, e.a)} is not ready for that yet.`,
     jealous: (s, e) => `${nameOf(s, e.a)} saw you with ${nameOf(s, e.b)} and did not like it.`,
@@ -13379,6 +15117,26 @@ const EV = {
     tended: (s, e) => `The keepers of ${(siteById(s, e.a) || {}).name || "the shrine"} know a novice when they see one: they tend your wounds.`,
     waylaid: (s, e) => ({ caravan: "A caravan was set upon on the road.", villagers: "Villagers were set upon in the fields.", pilgrim: "A traveller was set upon on the road." })[e.a] || "Someone was set upon on the road.",
     rescued: () => "You drove the attackers off; they thank you.",
+    robbed: (s, e) => `${({ caravan: "You rob a caravan", villagers: "You rob villagers in the fields", pilgrim: "You rob a traveller" })[e.a] || "You rob someone on the road"}: +${coinsEn(e.n)}. Word of it will spread.`,
+    robfailed: (s, e) => `${({ caravan: "The caravan", villagers: "The villagers", pilgrim: "The traveller" })[e.a] || "They"} got away, and will tell of you.`,
+    guards: (s, e) => (e.a ? `${nameOf(s, e.a)}'s guards bar the road: they know your name.` : "Guards bar the road: they know your name."),
+    finepaid: (s, e) => `You pay the guards a fine: −${coinsEn(e.n)}.`,
+    fined: (s, e) => `The guards take a fine from your purse: −${coinsEn(e.n)}.`,
+    chased: (s, e) => (e.a ? `${nameOf(s, e.a)}'s ${e.b === "warband" ? "men" : "patrol"} have seen you and give chase.` : "Guards have seen you and give chase."),
+    chaselost: () => "Your pursuers have lost your track and turn back.",
+    bounty: (s, e) => `${nameOf(s, e.a)} puts a price on your head: ${coinsEn(e.n)}.`,
+    bountytaken: (s, e) => `${((companyById(s, e.b) || {}).name || "A company").replace(/^./, (c) => c.toUpperCase())} takes up ${nameOf(s, e.a)}'s bounty and comes looking for you.`,
+    bountyoff: (s, e) => `${nameOf(s, e.a)} calls off the price on your head.`,
+    bountypaid: (s, e) => `You buy off the hunters: ${nameOf(s, e.a)}'s bounty is settled.`,
+    bountyclaimed: (s, e) => `The hunters claim ${nameOf(s, e.a)}'s bounty on you.`,
+    hunters: (s, e) => `Bounty hunters catch up with you${e.a ? `, sent for ${nameOf(s, e.a)}'s price` : ""}.`,
+    jailed: (s, e) => `You are taken to the jail of ${nameOf(s, e.a)}.`,
+    escaped: (s, e) => `You slip out of the jail of ${nameOf(s, e.a)} as night falls; its lord will not forget it.`,
+    released: (s, e) => `After ${e.n} ${e.n === 1 ? "day" : "days"} in the cells of ${nameOf(s, e.a)} you are let go.`,
+    brokeout: (s, e) => `You break out of ${nameOf(s, e.a)}, leaving its watch on the ground.`,
+    extorted: (s, e) => `${nameOf(s, e.a)} pays you to go away: +${coinsEn(e.n)}.`,
+    extortrefused: (s, e) => `${nameOf(s, e.a)} will not pay, and laughs you off.`,
+    extortcalled: (s, e) => `${nameOf(s, e.a)} calls its watch on you.`,
     arrive: (s, e) => `Arrived at ${nameOf(s, e.a)}.`,
     raid: (s, e) => `Raiders hit ${nameOf(s, e.a)}.`,
     skillup: (s, e) => `${SKILL_NAMES[e.a]?.en || "Skill"} improved to rank ${e.n}.`,
@@ -13509,6 +15267,19 @@ const EV = {
     mateused: (s, e) => `${nameOf(s, e.a)}: у діло пішло «${itemTitle(e.b, e.c, "uk")}» (+${e.n} здоров'я).`,
     folkhelped: (s, e) => `Допомогу не забудуть: ${nameOf(s, e.a)}.`,
     folklet: (s, e) => `Без допомоги: ${nameOf(s, e.a)}.`,
+    escortgo: (s, e) => `Ви рушаєте в дорогу з караваном. Куди: ${nameOf(s, e.a)}.`,
+    escortnight: (s, e) => `Караван стає на ніч. Біля вогнища є місце й для вас.`,
+    escortheld: (s, e) => `Караван цілий, дорога триває. Куди: ${nameOf(s, e.a)}.`,
+    escorthome: (s, e) => `Ви довели караван до місця: ${nameOf(s, e.a)}.${e.n ? ` +${coinsUk(e.n)}.` : ""}`,
+    escortlost: (s, e) => `Караван утрачено. ${nameOf(s, e.a)} його не діждеться.`,
+    escortleft: (s, e) => `Ви покинули караван у дорозі. Він їде далі без вас, і плати не буде. Куди: ${nameOf(s, e.a)}.`,
+    guestask: (s, e) => `${nameOf(s, e.a)}: ${guestWord(e.c, "uk")} шукає товариства в дорогу. Куди: ${nameOf(s, e.b)}.`,
+    guestjoin: (s, e) => `${e.c} тепер у дорозі з вами. Куди: ${nameOf(s, e.a)}.`,
+    guesthome: (s, e) => `Дорогу скінчено, ${e.c} на місці: ${nameOf(s, e.a)}. +${coinsUk(e.n)}.`,
+    guesthurt: (s, e) => `У сутичці дісталося й тому, хто йде з вами: ${e.c}.`,
+    guestlost: (s, e) => `Дорогою ви розминулися, ${e.c} більше не з вами. ${nameOf(s, e.a)} не діждеться.`,
+    guestlate: (s, e) => `Чекати далі ніяк: ${e.c} іде з іншими подорожніми.`,
+    guestleft: (s, e) => `Ви розпрощалися раніше, ніж обіцяли: ${e.c} іде далі без вас.`,
     jobtaken: (s, e) => `Ви взяли доручення від ${nameOf(s, e.a)}: на вас чекають у ${nameOf(s, e.b)}.`,
     jobdone: (s, e) => `Доручення від ${nameOf(s, e.a)} виконано${e.n > 0 ? `: +${coinsUk(e.n)}` : ""}.`,
     joblost: (s, e) => `Доручення від ${nameOf(s, e.a)} закінчилося нічим.`,
@@ -13517,6 +15288,16 @@ const EV = {
     jobback: (s, e) => `Зроблено. Тепер назад до ${nameOf(s, e.a)} з новиною.`,
     jobbetrayed: (s, e) => `Ви забрали собі вигоду з доручення від ${nameOf(s, e.a)}. Цього не забудуть.`,
     offended: (s, e) => `Розмову обірвано, ви образили: ${nameOf(s, e.a)}.`,
+    talkshut: (s, e) => `${nameOf(s, e.a)} сьогодні з вами більше не говоритиме.`,
+    talkgossip: (s, e) => `${nameOf(s, e.b)} розповідає про вас усім. Тепер про загін гірша думка: ${nameOf(s, e.a)}.`,
+    talkfine: (s, e) => `${nameOf(s, e.a)} кличе варту, і ви платите штраф: -${coinsUk(e.n)}.`,
+    askprice: (s, e) => `${nameOf(s, e.a)} торгує з вами на кращих умовах. Це діє ${RULES.shop.haggleDays} дні.`,
+    askbed: (s, e) => `${nameOf(s, e.a)} пускає вас на ніч задарма. Де: ${nameOf(s, e.b)}, до цього ж часу завтра.`,
+    askloan: (s, e) => `${nameOf(s, e.a)} позичає вам ${coinsUk(e.n)}.`,
+    vowmade: (s, e) => `Ви дали обіцянку. Кому: ${nameOf(s, e.a)}. Що: ${e.b === "pay" ? `заплатити ${coinsUk(e.n)}` : e.b === "bring" ? `принести (${itemName(e.c, "uk").toLowerCase()})` : `повернутися, днів на це: ${e.n}`}.`,
+    vowkept: (s, e) => `Ви дотримали слова. Кому обіцяли: ${nameOf(s, e.a)}.`,
+    vowbroken: (s, e) => `Ви не дотримали слова, і там про це знають. Кому обіцяли: ${nameOf(s, e.a)}.`,
+    talkheard: (s, e) => `${nameOf(s, e.a)} застерігає щодо вас. Тепер насторожі: ${nameOf(s, e.b)}.`,
     lovers: (s, e) => `Тепер ви разом: ${nameOf(s, e.a)}.`,
     notyet: (s, e) => `${nameOf(s, e.a)} ще не готові до цього.`,
     jealous: (s, e) => `${nameOf(s, e.a)} бачить вас із ${nameOf(s, e.b)}, і це їм не до душі.`,
@@ -13534,6 +15315,26 @@ const EV = {
     tended: (s, e) => `Доглядачі місця «${(siteById(s, e.a) || {}).name || "святилище"}» впізнають послушника й перев'язують ваші рани.`,
     waylaid: (s, e) => ({ caravan: "На караван напали в дорозі.", villagers: "На селян напали в полі.", pilgrim: "На мандрівника напали в дорозі." })[e.a] || "На когось напали в дорозі.",
     rescued: () => "Нападників відігнано, вам дякують.",
+    robbed: (s, e) => `${({ caravan: "Ви пограбували караван", villagers: "Ви пограбували селян у полі", pilgrim: "Ви пограбували мандрівника" })[e.a] || "Ви пограбували когось у дорозі"}: +${coinsUk(e.n)}. Про це заговорять.`,
+    robfailed: (s, e) => ({ caravan: "Караван утік і розкаже про вас.", villagers: "Селяни втекли й розкажуть про вас.", pilgrim: "Мандрівник утік і розкаже про вас." })[e.a] || "Вони втекли й розкажуть про вас.",
+    guards: (s, e) => (e.a ? `Вам заступає дорогу варта (${nameOf(s, e.a)}): вони знають ваше ім'я.` : "Вам заступає дорогу варта: вони знають ваше ім'я."),
+    finepaid: (s, e) => `Ви сплатили варті штраф: −${coinsUk(e.n)}.`,
+    fined: (s, e) => `Варта забрала штраф із вашого гаманця: −${coinsUk(e.n)}.`,
+    chased: (s, e) => (e.a ? `${e.b === "warband" ? "Люди" : "Патруль"} (${nameOf(s, e.a)}) помітили вас і кинулися навздогін.` : "Варта помітила вас і кинулася навздогін."),
+    chaselost: () => "Переслідувачі збилися зі сліду й повертають назад.",
+    bounty: (s, e) => `За вашу голову призначено ціну: ${coinsUk(e.n)}. Призначив: ${nameOf(s, e.a)}.`,
+    bountytaken: (s, e) => `${(companyById(s, e.b) || {}).name ? `Загін «${companyById(s, e.b).name}»` : "Один із загонів"} узявся за винагороду за вашу голову (${nameOf(s, e.a)}) і шукає вас.`,
+    bountyoff: (s, e) => `Ціну за вашу голову знято (${nameOf(s, e.a)}).`,
+    bountypaid: (s, e) => `Ви відкупилися від мисливців: винагороду (${nameOf(s, e.a)}) сплачено.`,
+    bountyclaimed: (s, e) => `Мисливці отримали винагороду за вашу голову (${nameOf(s, e.a)}).`,
+    hunters: (s, e) => `Вас наздогнали мисливці за головою${e.a ? ` (ціну призначив: ${nameOf(s, e.a)})` : ""}.`,
+    jailed: (s, e) => `Вас кинули до в'язниці: ${nameOf(s, e.a)}.`,
+    escaped: (s, e) => `Щойно запала ніч, ви вислизнули з в'язниці (${nameOf(s, e.a)}); її лорд цього не забуде.`,
+    released: (s, e) => `Вас випустили після ${e.n} ${pluralForm(e.n, ["дня", "днів", "днів"])} у в'язниці (${nameOf(s, e.a)}).`,
+    brokeout: (s, e) => `Ви вирвалися з поселення (${nameOf(s, e.a)}), поклавши його варту.`,
+    extorted: (s, e) => `Вам заплатили, аби ви пішли (${nameOf(s, e.a)}): +${coinsUk(e.n)}.`,
+    extortrefused: (s, e) => `Вам відмовили й посміялися з вас (${nameOf(s, e.a)}).`,
+    extortcalled: (s, e) => `На вас покликали варту (${nameOf(s, e.a)}).`,
     arrive: (s, e) => `Прибуття: ${nameOf(s, e.a)}.`,
     raid: (s, e) => `Розбійники напали: ${nameOf(s, e.a)}.`,
     skillup: (s, e) => `${SKILL_NAMES[e.a]?.uk || "Навичка"}: рівень ${e.n}.`,
@@ -13805,7 +15606,27 @@ export function plainEncounter(st, lang) {
   const ps = st.pause;
   if (!ps) return "";
   if (ps.kind === "band") return SCENE[l].band(st);
+  if (ps.kind === "guest") return guestStory(ps.guest, l);
   if (ps.kind === "site") return l === "uk" ? "Ви зупиняєтесь і роздивляєтесь. Тут давно нікого не було, чи так лише здається." : "You stop and look about. Nobody has been here for a long time, or so it seems.";
+  // a crime on the road and the guards who answer it
+  if (ps.kind === "robbers" && ps.rob) {
+    const W = l === "uk"
+      ? { caravan: "Караван зовсім поруч. Охоронці помітили вас і поклали руки на зброю: ще можна передумати.", villagers: "Селяни в полі поруч. Вони ще не знають, чого ви хочете.", pilgrim: "Поруч на дорозі самотня подорожня людина. Вона ще не знає, чого ви хочете." }
+      : { caravan: "The caravan is right by you. Its guards have seen you and rest their hands on their weapons: there is still time to think again.", villagers: "Villagers in the field close by. They do not know yet what you want.", pilgrim: "A lone traveller on the road beside you. They do not know yet what you want." };
+    return W[ps.victim] || W.pilgrim;
+  }
+  if (ps.kind === "robbers" && ps.bounty) {
+    return l === "uk" ? "Вас наздогнав озброєний загін. Їхній ватажок не приховує, навіщо вони тут: за вашу голову обіцяно винагороду." : "An armed company has caught up with you. Their leader makes no secret of why they are here: there is a price on your head.";
+  }
+  if (ps.kind === "robbers" && ps.guards !== undefined) {
+    return l === "uk" ? "Озброєна варта заступає дорогу. Ваше ім'я їм відоме, і нічого доброго про вас вони не чули." : "Armed guards bar the road. They know your name, and they have heard nothing good of you.";
+  }
+  if (ps.escort) {
+    const men = ps.kind === "robbers";
+    return l === "uk"
+      ? (men ? "Озброєні люди вибігають на дорогу просто до воза. Візник осаджує коней, купець кличе вас." : "Коні хропуть і сіпають воза: з узбіччя на караван суне звірина. Купець кличе вас.")
+      : (men ? "Armed men run out onto the road, straight for the wagon. The driver reins in, and the merchant shouts for you." : "The horses snort and drag at the wagon: beasts are coming at the caravan from the roadside. The merchant shouts for you.");
+  }
   if (ps.rescue) return l === "uk" ? "Поруч крик: на людей напали. Ви ще встигаєте втрутитися." : "A shout close by: people are under attack. There is still time to step in.";
   // a lair of a contract is told as a lair, not as a meeting on the road
   if (ps.kind === "beasts") return SCENE[l].beasts(ps.terrain, ps.family) + (ps.lair ? (l === "uk" ? " Це їхнє лігво." : " This is their lair.") : "");
@@ -13869,6 +15690,9 @@ function cleanRoadPremise(pr) {
 // run the page keeps there so a reload resumes (opaque here: the quest plugin checks them; at most 60,000 characters).
 // A road invitation or a board quest is assembled from blocks and keeps the premise the model told for
 // it, and the layered design when one came.
+const STOCK_ID = /^[a-z][a-z0-9-]{2,39}$/;
+// the quests written in advance this world has met, the last ones met last (the page picks an unused one first)
+const cleanStockUsed = (v) => [...new Set((Array.isArray(v) ? v : []).filter((x) => typeof x === "string" && STOCK_ID.test(x)))].slice(-400);
 function cleanQuestPause(ps, st) {
   const t = clamp(ps.t, 0, 1e8);
   const e = ps.entry && typeof ps.entry === "object" ? ps.entry : {};
@@ -13887,6 +15711,8 @@ function cleanQuestPause(ps, st) {
     // a stranger's quest (the road's, or a board contract's): assembled from blocks, with the premise the model told for
     // it, and the model's layered design when the page asked for one (opaque here, the quest plugin checks it)
     ...(!helps && !job ? { frame: "gen", ...(cleanRoadPremise(ps.premise) ? { premise: cleanRoadPremise(ps.premise) } : {}), ...(designKept(ps.design) ? { design: designKept(ps.design) } : {}) } : {}),
+    // a quest written in advance: its id and its texts in the save's language, whatever the door
+    ...(typeof ps.stock === "string" && STOCK_ID.test(ps.stock) && designKept(ps.design) ? { stock: ps.stock, design: designKept(ps.design) } : {}),
     entry: { ...base, purse: clamp(e.purse, 0, 1e6), hp: clamp(e.hp, 1, base.hpMax), M: clamp(e.M, 1, base.M * 4), xpRef: clamp(e.xpRef, 0, base.xpRef * 4) },
   };
   if (typeof ps.frame === "string" && /^[a-z]{2,16}$/.test(ps.frame) && questSizeFits(ps.frame, ps.size)) {
@@ -13992,6 +15818,28 @@ function cleanHouses(raw, prev, people) {
   }
   return out;
 }
+// The chase and bounties from a page's snapshot: known kinds, people and companies only.
+function cleanChasers(raw, prev, grid, st) {
+  if (!Array.isArray(raw)) return Array.isArray(prev) ? prev : [];
+  const seen = new Set(), out = [];
+  for (const c of raw.slice(0, RULES.crime.chase.max + 8)) {
+    if (!c || typeof c !== "object" || typeof c.id !== "string" || !ID.test(c.id) || seen.has(c.id) || !["patrol", "warband", "bounty"].includes(c.kind)) continue;
+    const at = cell(grid, c.at, null);
+    if (!at) continue;
+    seen.add(c.id);
+    out.push({ id: c.id, kind: c.kind, from: typeof c.from === "string" && ROAD_ID.test(c.from) ? c.from : null, lord: typeof c.lord === "string" && personById(st, c.lord) ? c.lord : null, ...(c.kind === "bounty" && typeof c.co === "string" && ID.test(c.co) ? { co: c.co } : {}), level: Math.round(clamp(c.level, 1, RULES.roam.max)), at, path: cells(grid, c.path), leg: Math.max(0, Math.min(1000, num(c.leg))), seen: clamp(c.seen, 0, 1e8), cd: clamp(c.cd, 0, 1e8), ...(Array.isArray(c.to) ? { to: cell(grid, c.to, at) } : {}) });
+  }
+  return out;
+}
+function cleanBounties(raw, prev, st) {
+  if (!Array.isArray(raw)) return Array.isArray(prev) ? prev : [];
+  const out = [];
+  for (const b of raw) {
+    if (!b || typeof b !== "object" || typeof b.lord !== "string" || !personById(st, b.lord) || out.some((x) => x.lord === b.lord)) continue;
+    out.push({ lord: b.lord, n: Math.round(clamp(b.n, 1, RULES.crime.bounty.cap)), t: clamp(b.t, 0, 1e8), next: clamp(b.next, 0, 1e8), ...(typeof b.co === "string" && ID.test(b.co) ? { co: b.co } : {}) });
+  }
+  return out;
+}
 function cleanProwlers(raw, prev, grid) {
   if (!Array.isArray(raw)) return Array.isArray(prev) ? prev : [];
   const seen = new Set(), out = [];
@@ -14094,12 +15942,15 @@ export function mergeSnapshot(prev, raw, grid) {
   st.flirted = cleanPersuaded(raw.flirted, st);
   st.askedOut = cleanPersuaded(raw.askedOut, st, RULES.heart.askRetryDays);
   st.gifted = cleanPersuaded(raw.gifted, st, RULES.heart.giftDays);
+  st.favours = cleanFavours(raw.favours, st);
+  st.vows = cleanVows(raw.vows, st);
+  st.words = cleanWords(raw.words, st);
   if (raw.patience !== undefined) st.patience = cleanPatience(raw.patience, st);
   st.shopSeq = clamp(raw.shopSeq, st.shopSeq || 0, 1e7);
   if (raw.shops !== undefined || st.shops) st.shops = cleanShops(raw.shops, st, st.shops);
   p.mates = cleanPartyMates(rp.mates, st) || p.mates || [];
   st.debts = (Array.isArray(raw.debts) ? raw.debts : []).slice(0, RULES.debtsMax).filter((d) => d && ID.test(d.id) && prev.places.some((pl) => pl.id === d.place)).map((d) => ({ id: d.id, place: d.place, amount: clamp(d.amount, 0, 1e6), due: clamp(d.due, 0, 1e8), chance: Math.max(0, Math.min(1, num(d.chance))), defaulted: !!d.defaulted }));
-  st.stays = (Array.isArray(raw.stays) ? raw.stays : []).slice(0, RULES.staysMax).filter((v) => v && ID.test(v.id) && prev.places.some((pl) => pl.id === v.place && pl.kind === "village")).map((v) => ({ id: v.id, place: v.place, until: clamp(v.until, 0, 1e8), discount: !!v.discount }));
+  st.stays = (Array.isArray(raw.stays) ? raw.stays : []).slice(0, RULES.staysMax).filter((v) => v && ID.test(v.id) && prev.places.some((pl) => pl.id === v.place && SETTLED.includes(pl.kind))).map((v) => ({ id: v.id, place: v.place, until: clamp(v.until, 0, 1e8), discount: !!v.discount }));
   p.pts = clamp(rp.pts, 0, 1e6);
   const d = rp.dest;
   p.dest = d && typeof d === "object" && passable(grid, clamp(d.x, 0, grid.w - 1), clamp(d.y, 0, grid.h - 1)) ? { x: clamp(d.x, 0, grid.w - 1), y: clamp(d.y, 0, grid.h - 1), place: typeof d.place === "string" && ID.test(d.place) ? d.place : null } : null;
@@ -14182,6 +16033,8 @@ export function mergeSnapshot(prev, raw, grid) {
   st.raids = cleanRaids(raw.raids, prev.raids, grid, prev.places);
   st.raidSeq = clamp(raw.raidSeq, prev.raidSeq || 0, 1e6);
   st.prowlers = cleanProwlers(raw.prowlers, prev.prowlers, grid);
+  st.chasers = cleanChasers(raw.chasers, prev.chasers, grid, st);
+  st.bounties = cleanBounties(raw.bounties, prev.bounties, st);
   st.prowlerSeq = clamp(raw.prowlerSeq, prev.prowlerSeq || 0, 1e7);
   st.companies = cleanCompanies(raw.companies, st.companies, prev.places); // st: the save, migrated (an old one gets them)
   st.houses = cleanHouses(raw.houses, st.houses, prev.people);
@@ -14189,6 +16042,9 @@ export function mergeSnapshot(prev, raw, grid) {
   st.siteSeq = clamp(raw.siteSeq, prev.siteSeq || 0, 1e7);
   st.lost = Object.fromEntries(Object.entries(raw.lost && typeof raw.lost === "object" ? raw.lost : prev.lost || {}).slice(0, 40).filter(([k]) => ID.test(k)).map(([k, v]) => [k, clamp(v, 0, 1e8)]));
   st.job = raw.job === undefined ? (prev.job ? cleanJob(prev.job, st) : null) : cleanJob(raw.job, st);
+  st.guest = cleanGuest(raw.guest === undefined ? prev.guest : raw.guest, st, "with");
+  st.guestAsk = cleanGuest(raw.guestAsk === undefined ? prev.guestAsk : raw.guestAsk, st, "asks");
+  st.guestAt = raw.guestAt == null ? (prev.guestAt ?? null) : clamp(raw.guestAt, 0, st.clock.t);
   st.jobAt = raw.jobAt == null ? (prev.jobAt ?? null) : clamp(raw.jobAt, 0, st.clock.t);
   const from = raw.jobFrom === undefined ? prev.jobFrom : raw.jobFrom;
   st.jobFrom = typeof from === "string" && personById(st, from) ? from : null;
@@ -14201,20 +16057,36 @@ export function mergeSnapshot(prev, raw, grid) {
   st.guild.nextPostDay = rgd.nextPostDay == null ? day : Math.round(clamp(rgd.nextPostDay, day, day + RULES.postGapMax));
   st.guild.quietReason = QUIET_REASONS.includes(rgd.quietReason) ? rgd.quietReason : null;
   st.guild.board = (Array.isArray(rgd.board) ? rgd.board.slice(0, RULES.boardMaxSaved) : [])
-    .filter((c) => c && typeof c.id === "string" && ID.test(c.id) && ["carry", "scout", "clear", "remove", "quest", "hunt", "survey", "delve", "haul", "tax"].includes(c.kind) && (c.kind !== "haul" || ECON_GOODS.includes(c.good)) && (c.kind !== "tax" || (typeof c.lord === "string" && ID.test(c.lord))) && prev.places.some((x) => x.id === c.target && (!["survey", "delve"].includes(c.kind) || x.kind === "dungeon")) && (c.kind !== "remove" || cleanLair(c, grid)) && (c.kind !== "hunt" || cleanHunt(c, grid)))
+    .filter((c) => c && typeof c.id === "string" && ID.test(c.id) && ["carry", "scout", "clear", "remove", "quest", "hunt", "survey", "delve", "haul", "tax", "escort"].includes(c.kind) && (c.kind !== "escort" || CARAVAN_ID.test(String(c.road))) && (c.kind !== "haul" || ECON_GOODS.includes(c.good)) && (c.kind !== "tax" || (typeof c.lord === "string" && ID.test(c.lord))) && prev.places.some((x) => x.id === c.target && (!["survey", "delve"].includes(c.kind) || x.kind === "dungeon")) && (c.kind !== "remove" || cleanLair(c, grid)) && (c.kind !== "hunt" || cleanHunt(c, grid)))
     .map((c) => {
       const reward = clamp(c.reward, 0, 500);
       const kind = PAY_KINDS.some((x) => x.kind === c.pay?.kind) ? c.pay.kind : "coins";
-      return { ...(c.kind === "scout" && cleanHint(c.hint, grid) ? { hint: cleanHint(c.hint, grid) } : {}), ...(c.kind === "remove" ? cleanLair(c, grid) : {}), ...(c.kind === "remove" && typeof c.lairId === "string" && ID.test(c.lairId) ? { lairId: c.lairId } : {}), ...(c.kind === "hunt" ? cleanHunt(c, grid) : {}), ...(c.kind === "haul" ? { good: c.good, need: clamp(c.need, 1, 20), got: clamp(c.got, 0, 20) } : {}), ...(c.kind === "tax" ? { lord: c.lord } : {}), id: c.id, kind: c.kind, target: c.target, rank: RULES.ranks.includes(c.rank) ? c.rank : "F", reward, due: clamp(c.due, 0, 1e8), taken: !c.done && !!c.taken, done: !!c.done, refused: c.done && ["gone", "broke", "dispute"].includes(c.refused) ? c.refused : null, pay: { kind, coins: contractCoins(kind, reward) }, ...(c.priced && c.taken || c.priced && c.done ? { priced: 1 } : {}) };
+      return { ...(c.kind === "scout" && cleanHint(c.hint, grid) ? { hint: cleanHint(c.hint, grid) } : {}), ...(c.kind === "remove" ? cleanLair(c, grid) : {}), ...(c.kind === "remove" && typeof c.lairId === "string" && ID.test(c.lairId) ? { lairId: c.lairId } : {}), ...(c.kind === "hunt" ? cleanHunt(c, grid) : {}), ...(c.kind === "haul" ? { good: c.good, need: clamp(c.need, 1, 20), got: clamp(c.got, 0, 20) } : {}), ...(c.kind === "tax" ? { lord: c.lord } : {}), ...(c.kind === "escort" ? { road: c.road } : {}), id: c.id, kind: c.kind, target: c.target, rank: RULES.ranks.includes(c.rank) ? c.rank : "F", reward, due: clamp(c.due, 0, 1e8), taken: !c.done && !!c.taken, done: !!c.done, refused: c.done && ["gone", "broke", "dispute"].includes(c.refused) ? c.refused : null, pay: { kind, coins: contractCoins(kind, reward) }, ...(c.priced && c.taken || c.priced && c.done ? { priced: 1 } : {}) };
     });
   p.active = st.guild.board.filter((c) => c.taken).map((c) => c.id).slice(0, RULES.maxActive);
-  if (raw.field !== undefined || st.field) st.field = cleanField(raw.field, st.field, storedT, st.clock.t);
+  st.escort = cleanEscort(raw.escort === undefined ? prev.escort : raw.escort, st, grid);
+  const creatures = cleanField(raw.field, st.field, storedT, st.clock.t).creatures;
+  if (Object.keys(creatures).length || (st.field && st.field.creatures)) st.field = { ...(st.field || {}), creatures }; // the creatures; the rest last (`cleanBook`)
   const rd = raw.dead;
   st.dead = rd && typeof rd === "object" ? { t: clamp(rd.t, 0, 1e8), by: ["beasts", "robbers"].includes(rd.by) ? rd.by : "band", at: typeof rd.at === "string" && prev.places.some((x) => x.id === rd.at) ? rd.at : null } : null;
   const ps = raw.pause;
   st.questAt = raw.questAt == null ? (prev.questAt ?? null) : clamp(raw.questAt, 0, 1e8);
-  st.pause = ps && ps.kind === "quest" ? cleanQuestPause(ps, st) : ps && ["band", "beasts", "robbers", "traveller", "raid", "site"].includes(ps.kind) && (ps.kind !== "site" || (st.sites || []).some((x) => x.id === ps.site)) && (ps.kind !== "raid" || (typeof ps.place === "string" && prev.places.some((x) => x.id === ps.place && x.kind === "village")))
-    ? { kind: ps.kind, t: clamp(ps.t, 0, 1e8), strength: clamp(ps.strength, 1, 12), ...(ps.level != null && ["band", "raid", "beasts", "robbers"].includes(ps.kind) ? { level: clamp(ps.level, 1, RULES.roam.max) } : {}), terrain: typeof ps.terrain === "string" ? ps.terrain.slice(0, 1) : ".", person: typeof ps.person === "string" && ID.test(ps.person) ? ps.person : null, ...(ps.kind === "raid" ? { place: ps.place } : {}), ...(ps.kind === "beasts" ? { family: FAMILIES.includes(ps.family) ? ps.family : "wolves" } : {}), ...(["beasts", "robbers"].includes(ps.kind) && ps.count != null ? { count: Math.round(clamp(ps.count, 1, 3)) } : {}), ...(ps.kind === "robbers" && ps.count == null && ps.size != null ? { size: Math.round(clamp(ps.size, 2, 12)) } : {}), ...(["beasts", "robbers"].includes(ps.kind) && typeof ps.lair === "string" && (st.guild.board.some((x) => x.id === ps.lair && x.kind === "remove") || (st.lairs || []).some((x) => x.id === ps.lair)) ? { lair: ps.lair } : {}), ...(["beasts", "robbers"].includes(ps.kind) && typeof ps.sortie === "string" && (st.raids || []).some((x) => x.id === ps.sortie) ? { sortie: ps.sortie } : {}), ...(["beasts", "robbers"].includes(ps.kind) && typeof ps.prowler === "string" && (st.prowlers || []).some((x) => x.id === ps.prowler) ? { prowler: ps.prowler } : {}), ...(typeof ps.site === "string" && (st.sites || []).some((x) => x.id === ps.site) ? { site: ps.site } : {}), ...(typeof ps.rescue === "string" && ID.test(ps.rescue) ? { rescue: ps.rescue, victim: TRAVELLERS.includes(ps.victim) ? ps.victim : "caravan" } : {}), ...(ps.kind === "beasts" && typeof ps.hunt === "string" && st.guild.board.some((x) => x.id === ps.hunt && x.kind === "hunt") ? { hunt: ps.hunt } : {}) } : null;
+  const stockUsed = cleanStockUsed(raw.stockUsed === undefined ? prev.stockUsed : raw.stockUsed);
+  if (stockUsed.length) st.stockUsed = stockUsed;
+  else delete st.stockUsed;
+  // when a lord's guards leave the party alone till: never further than one let-be past the clock
+  if (raw.guardsCd != null || prev.guardsCd != null) st.guardsCd = clamp(raw.guardsCd == null ? prev.guardsCd : raw.guardsCd, 0, st.clock.t + RULES.crime.guards.letBe);
+  // who was squeezed and till when: ids, never further than one gap past the clock
+  const ex = raw.extorted !== undefined ? raw.extorted : prev.extorted;
+  delete st.extorted;
+  if (ex && typeof ex === "object" && !Array.isArray(ex)) {
+    const out = {};
+    for (const [k, v] of Object.entries(ex).slice(0, 200)) if (ID.test(k) && num(v) > st.clock.t) out[k] = Math.min(num(v), st.clock.t + RULES.crime.extort.gap * 1440);
+    if (Object.keys(out).length) st.extorted = out;
+  }
+  const met = ps && ps.kind === "guest" && !st.guest ? cleanGuest(ps.guest, st, "found") : null;
+  st.pause = ps && ps.kind === "quest" ? cleanQuestPause(ps, st) : met ? { kind: "guest", t: clamp(ps.t, 0, 1e8), guest: met } : ps && ["band", "beasts", "robbers", "traveller", "raid", "site"].includes(ps.kind) && (ps.kind !== "site" || (st.sites || []).some((x) => x.id === ps.site)) && (ps.kind !== "raid" || (typeof ps.place === "string" && prev.places.some((x) => x.id === ps.place && x.kind === "village")))
+    ? { kind: ps.kind, t: clamp(ps.t, 0, 1e8), strength: clamp(ps.strength, 1, 12), ...(ps.level != null && ["band", "raid", "beasts", "robbers"].includes(ps.kind) ? { level: clamp(ps.level, 1, RULES.roam.max) } : {}), terrain: typeof ps.terrain === "string" ? ps.terrain.slice(0, 1) : ".", person: typeof ps.person === "string" && ID.test(ps.person) ? ps.person : null, ...(ps.kind === "raid" ? { place: ps.place } : {}), ...(ps.kind === "beasts" ? { family: FAMILIES.includes(ps.family) ? ps.family : "wolves" } : {}), ...(["beasts", "robbers"].includes(ps.kind) && ps.count != null ? { count: Math.round(clamp(ps.count, 1, 3)) } : {}), ...(ps.kind === "robbers" && ps.count == null && ps.size != null ? { size: Math.round(clamp(ps.size, 2, 12)) } : {}), ...(["beasts", "robbers"].includes(ps.kind) && typeof ps.lair === "string" && (st.guild.board.some((x) => x.id === ps.lair && x.kind === "remove") || (st.lairs || []).some((x) => x.id === ps.lair)) ? { lair: ps.lair } : {}), ...(["beasts", "robbers"].includes(ps.kind) && typeof ps.sortie === "string" && (st.raids || []).some((x) => x.id === ps.sortie) ? { sortie: ps.sortie } : {}), ...(["beasts", "robbers"].includes(ps.kind) && typeof ps.prowler === "string" && (st.prowlers || []).some((x) => x.id === ps.prowler) ? { prowler: ps.prowler } : {}), ...(typeof ps.site === "string" && (st.sites || []).some((x) => x.id === ps.site) ? { site: ps.site } : {}), ...(typeof ps.rescue === "string" && ID.test(ps.rescue) ? { rescue: ps.rescue, victim: TRAVELLERS.includes(ps.victim) ? ps.victim : "caravan" } : {}), ...(ps.kind === "beasts" && typeof ps.hunt === "string" && st.guild.board.some((x) => x.id === ps.hunt && x.kind === "hunt") ? { hunt: ps.hunt } : {}), ...(["beasts", "robbers"].includes(ps.kind) && ps.escort && st.escort ? { escort: 1 } : {}), ...(ps.kind === "robbers" && typeof ps.rob === "string" && ROAD_ID.test(ps.rob) && CRIME_KINDS.includes(ps.victim) ? { rob: ps.rob, victim: ps.victim } : {}), ...(ps.kind === "robbers" && !(typeof ps.rob === "string") && typeof ps.guards === "string" && (ps.guards === "" || (ID.test(ps.guards) && personById(st, ps.guards))) ? { guards: ps.guards, ...(typeof ps.chaser === "string" && ID.test(ps.chaser) ? { chaser: ps.chaser } : {}), ...(ps.bounty != null ? { bounty: Math.round(clamp(ps.bounty, 1, RULES.crime.bounty.cap)) } : {}), ...(typeof ps.co === "string" && ID.test(ps.co) ? { co: ps.co } : {}) } : {}), ...(ps.kind === "robbers" && typeof ps.rob !== "string" && typeof ps.guards !== "string" && typeof ps.town === "string" && prev.places.some((x) => x.id === ps.town && SETTLED.includes(x.kind)) ? { town: ps.town, ...(typeof ps.target === "string" && ID.test(ps.target) && personById(st, ps.target) ? { target: ps.target } : {}), ...(ps.extort ? { extort: 1 } : {}) } : {}) } : null;
   st.dm = cleanDm(raw.dm, prev.dm, st);
   st.standing = cleanStanding(raw.standing, prev.standing, st);
   st.econ = cleanEcon(raw.econ, prev.econ, st, grid);
@@ -14235,6 +16107,7 @@ export function mergeSnapshot(prev, raw, grid) {
   st.fame = cleanFame(raw.fame, prev.fame, st);
   st.dungeons = cleanDungeons(raw.dungeons, st, grid);
   st.log = (Array.isArray(raw.log) ? raw.log.slice(-RULES.logMax) : []).filter((e) => e && typeof e.k === "string" && /^[a-z]{2,12}$/.test(e.k)).map((e) => ({ t: clamp(e.t, 0, 1e8), k: e.k, ...(typeof e.a === "string" ? { a: text(e.a, 20) } : {}), ...(typeof e.b === "string" ? { b: text(e.b, 20) } : {}), ...(typeof e.c === "string" ? { c: text(e.c, 40) } : {}), ...(e.n != null ? { n: clamp(e.n, -1e6, 1e6) } : {}) }));
+  cleanBook(raw.field, prev, st); // last: it is checked against the merged world
   return st;
 }
 
@@ -14720,6 +16593,13 @@ export function handleRoute(req, host) {
     if (!out.ok) return bad(409, out.error);
     writeJson(host, `saves/${id}/state.json`, st);
     writeIndex(host, st);
+    return { status: 200, json: { ...out, state: st } };
+  }
+  // guard a caravan: a taken contract's or one met on the road (`id`), or leave it on its way
+  if (act === "escort") {
+    const out = body.leave === true ? leaveEscort(st) : startEscort(st, grid, String(body.id || ""));
+    if (!out.ok) return bad(409, out.error);
+    writeJson(host, `saves/${id}/state.json`, st);
     return { status: 200, json: { ...out, state: st } };
   }
   if (act === "travel") {

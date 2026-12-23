@@ -1,0 +1,527 @@
+{
+  "id": "the-barber-of-a-dead-man",
+  "size": "matter",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "Three shaves too many",
+    "uk": "Три зайві гоління"
+  },
+  "asker": {
+    "en": "A lord's barber with trembling hands",
+    "uk": "Панський голяр, у якого тремтять руки"
+  },
+  "trouble": {
+    "en": "Every morning I shave my lord. Three mornings now he has been cold under the razor and hasn't grumbled once. The steward says: shave on and keep your mouth shut. My hands won't have it. Come and look.",
+    "uk": "Щоранку я голю пана. Уже три ранки він холодний під бритвою й жодного разу не побурчав. Управитель каже: голи далі й мовчи. А руки не слухаються. Прийдіть, гляньте самі."
+  },
+  "truth": {
+    "en": "The lord is dead. The steward hides it for a few days only: the lord promised the village its seed grain, and the heir on the road would stop the carts.",
+    "uk": "Пан помер. Управитель ховає це лише на кілька днів: пан пообіцяв селу зерно на посів, а спадкоємець, який уже їде, зупинив би вози."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The barber lets you in by the back stair. In the sickroom the incense stands so thick that the candle has given up. The lord sits propped on pillows, chin raised, freshly powdered. The barber whips up lather and asks his master, out of habit, whether the water is too hot.",
+        "uk": "Голяр проводить вас чорними сходами. У покої стільки ладану, що свічка здалася. Пан сидить у подушках, підборіддя догори, щойно припудрений. Голяр збиває піну й за звичкою питає в господаря, чи не гаряча вода."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Take the lord's hand and look him over",
+            "uk": "Взяти пана за руку й добре оглянути"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "No breath, no warmth, and nothing violent either. He went quietly in his own bed, some days ago.",
+            "uk": "Ні подиху, ні тепла, але й ніякого насильства. Відійшов тихо у власному ліжку, і вже кілька днів тому."
+          },
+          "bad": {
+            "en": "The arm drops off the blanket and knocks over the basin. You mop the floor on your knees, not looking up.",
+            "uk": "Рука з'їжджає з ковдри й перекидає миску. Ви витираєте підлогу навколішки й очей не підводите."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit through one whole shave and listen",
+            "uk": "Пересидіти все гоління й послухати"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "The barber tells his master the news, stroke by stroke. Among it: the physician is paid by the week now, and twice as much.",
+            "uk": "Голяр за кожним рухом бритви переповідає панові новини. Серед них така: лікареві тепер платять щотижня, і вдвічі більше."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave the lord to his barber",
+            "uk": "Лишити пана його голяреві"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the passage the physician is counting coins into a stocking. He has not looked at his patient lately and means to keep it that way. “His lordship rests,” he says with his eyes shut. A fat notebook sticks out of his coat pocket.",
+        "uk": "У переході лікар лічить монети й складає в панчоху. На хворого він давно не дивився й не збирається. «Його милість спочиває», каже він, заплющивши очі. З кишені каптана стирчить грубий записник."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Haggle over the price of his blindness",
+            "uk": "Поторгуватися, скільки коштує його сліпота"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "He names what he gets and from whom: the steward, for a week, and not a day longer. “Even my conscience has a term.”",
+            "uk": "Він називає суму й платника: платить управитель, за тиждень, і ані днем довше. «Навіть моє сумління має строк»."
+          },
+          "bad": {
+            "en": "He is deeply offended that you take him for cheap, and tells the maid as much on the stairs.",
+            "uk": "Він смертельно ображений, що його мають за дешевого, і тут же на сходах скаржиться покоївці."
+          }
+        },
+        {
+          "label": {
+            "en": "Lift the notebook out of his pocket",
+            "uk": "Витягти записник у нього з кишені"
+          },
+          "approach": "thievery",
+          "stake": "wound",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "The book slides out like an eel. He goes on counting, lips moving, one coin behind.",
+            "uk": "Записник вислизає, як в'юн. Лікар лічить далі, ворушить губами й відстає на одну монету."
+          },
+          "bad": {
+            "en": "The pocket holds a lancet too, point up. He asks what you lost in there, and your finger bleeds by way of answer.",
+            "uk": "У кишені ще й ланцет, вістрям угору. Лікар питає, що ви там загубили, а відповідає ваш закривавлений палець."
+          }
+        },
+        {
+          "label": {
+            "en": "Pay him to step out for some air",
+            "uk": "Заплатити, щоб вийшов подихати"
+          },
+          "stake": "coins",
+          "gives": "honest",
+          "good": {
+            "en": "Paid to leave, he grows frank at the door: “Smoke does no good to the living either. Ask the steward whom it is for.”",
+            "uk": "Оплачений і майже за порогом, він стає відвертим: «Живим той дим теж не на користь. Спитайте управителя, для кого курять»."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The physician's notebook says “sleeps soundly” for three days running, in worse and worse letters. In the margin he has drawn a cart, then another, then a whole row, and under them: “after the last one, I am ill myself and leave.”",
+        "uk": "У лікаревому записнику три дні поспіль стоїть «спить міцно», щораз кривішими літерами. На берегах намальований віз, тоді другий, тоді цілий ряд, а під ними: «як рушить останній, захворію сам і поїду»."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask the stable boy what carts are meant",
+            "uk": "Спитати конюха, про які вози мова"
+          },
+          "approach": "leadership",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "tired",
+          "good": {
+            "en": "Seed grain for the village. His lordship promised it when he feasted the village, and the loading has begun.",
+            "uk": "Зерно на посів для села. Пан пообіцяв його ще на гостині для всього села, і вантажити вже почали."
+          },
+          "bad": {
+            "en": "The boy will talk only while working. You fork a great deal of straw and learn the names of the horses.",
+            "uk": "Хлопець балакає тільки за роботою. Ви перекидаєте гору соломи й дізнаєтеся, як звуть коней."
+          }
+        },
+        {
+          "label": {
+            "en": "Keep the page with the carts for later",
+            "uk": "Приберегти аркуш із возами на потім"
+          },
+          "stake": "standing",
+          "gives": "inside",
+          "good": {
+            "en": "The page tears out neatly. Whoever holds it can make the physician say anything at all.",
+            "uk": "Аркуш виривається рівнесенько. Хто його тримає, тому лікар скаже що завгодно."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the kitchen the cook is sending up porridge, as she does every noon, and every noon the bowl comes down empty. The kitchen dog has grown round as a barrel. The cook looks at the dog, then at you, and stirs the pot far longer than it needs.",
+        "uk": "На кухні куховарка щополудня споряджає нагору кашу, і щополудня миска вертається порожня. Кухонний пес став круглий, як барило. Куховарка дивиться на пса, потім на вас і помішує в горщику куди довше, ніж треба."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Make her believe you already know",
+            "uk": "Вдати, що ви вже все знаєте"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "suspected",
+          "good": {
+            "en": "“So you know about the grain too,” she sighs. Carts for the village, promised over the lord's own table, and someone in a hurry to load.",
+            "uk": "«То ви й про зерно знаєте», зітхає вона. Вози для села, обіцяні на гостині, і хтось дуже квапиться вантажити."
+          },
+          "bad": {
+            "en": "She asks what colour the lord's nightcap is today. You guess, and she reaches for the ladle.",
+            "uk": "Вона питає, якого кольору в пана сьогодні нічний ковпак. Ви вгадуєте навмання, і вона береться за ополоник."
+          }
+        },
+        {
+          "label": {
+            "en": "Carry the porridge up yourselves",
+            "uk": "Самим віднести кашу нагору"
+          },
+          "stake": "time",
+          "gives": "inside",
+          "good": {
+            "en": "Halfway up the steward takes the bowl, feeds the dog behind the curtain and thanks you in a very small voice.",
+            "uk": "На півдорозі управитель забирає миску, згодовує її псові за завісою й тихесенько вам дякує."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The steward is in the pantry among the hams, door ajar. He is practising the lord's cough. After the cough comes an order, “load them, and be quick about it”, and after the order he bangs his head softly against a shelf.",
+        "uk": "Управитель стоїть у коморі серед окостів, двері прочинені. Він вправляється кашляти по-панськи. Після кашлю йде наказ «вантажте, та жваво», а після наказу він тихенько б'ється лобом об полицю."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Shut the door behind you and name it",
+            "uk": "Зачинити за собою двері й сказати прямо"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "honest",
+          "risks": "rift",
+          "good": {
+            "en": "He sits down on a sack. “Three more days,” he says. “That is all I am stealing, and from a man who gave his word.”",
+            "uk": "Він опускається на мішок. «Ще три дні», каже. «Оце й усе, що я краду, і то заради панського слова»."
+          },
+          "bad": {
+            "en": "He arms himself with a ham. There is a short, greasy quarrel, and the barber hears every word through the wall.",
+            "uk": "Він озброюється окостом. Виходить коротка й масна сварка, а голяр чує крізь стіну кожне слово."
+          }
+        },
+        {
+          "label": {
+            "en": "Offer to help him get the cough right",
+            "uk": "Допомогти йому з тим кашлем"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "The better the cough, the worse he looks. In the end he confesses that he has never in his life told a lie, except about the price of oats.",
+            "uk": "Що кращий кашель, то гірший у нього вигляд. Зрештою він зізнається, що досі не брехав ні про що, крім ціни вівса."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Under the window the village elder stands with his carters. They have heard about the grain before and received it less often. They will not tie down a single sack until they see his lordship nod. The steward looks at you as if nodding were your trade.",
+        "uk": "Під вікном стоїть сільський староста з візниками. Обіцянки про зерно вони чули частіше, ніж бачили саме зерно. Жодного мішка не ув'яжуть, поки пан не кивне. Управитель дивиться на вас так, наче кивати ваш фах."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Rig a cord so the lord nods",
+            "uk": "Прилаштувати шворку, щоб пан кивнув"
+          },
+          "approach": "arcana",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "noticed",
+          "good": {
+            "en": "An old conjurer's trick, a cord and a spoon. His lordship nods twice, more graciously than he ever managed alive.",
+            "uk": "Старий штукарський фокус зі шворкою та ложкою. Пан киває двічі, куди ласкавіше, ніж за життя."
+          },
+          "bad": {
+            "en": "The cord snaps, the nightcap flies and your knuckles meet the frame. The elder squints upward for a long while.",
+            "uk": "Шворка рветься, ковпак летить, а ваші пальці зустрічаються з рамою. Староста довго мружиться на вікно."
+          }
+        },
+        {
+          "label": {
+            "en": "Have the steward, now your ally, speak up",
+            "uk": "Хай управитель, уже ваш спільник, скаже сам"
+          },
+          "needs": "ally",
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "With you at his elbow he talks plainly: take it now, ask nothing. The elder has known him for years and starts tying.",
+            "uk": "Відчуваючи вас поруч, він каже без викрутасів: беріть зараз і не питайте. Староста знає його не перший рік і береться в'язати."
+          }
+        },
+        {
+          "label": {
+            "en": "Send the barber out with a calm face",
+            "uk": "Випустити голяра зі спокійним обличчям"
+          },
+          "stake": "standing",
+          "gives": "owed",
+          "good": {
+            "en": "The barber reports that his master has not complained all morning, which is true. They load, slowly.",
+            "uk": "Голяр доповідає, що пан за весь ранок ні на що не поскаржився, і це щира правда. Вантажать, хоч і мляво."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Hooves in the yard, days too soon. The heir climbs off a swaybacked horse with a blister, a head cold and one boot in his hand. He is neither the miser the steward feared nor the angel the cook hoped for. He wants a chair, and then his relative.",
+        "uk": "Копита на подвір'ї, на кілька днів зарано. Спадкоємець злазить із провислої коняки з мозолем, нежиттю та чоботом у руці. Не скнара, якого боявся управитель, і не янгол, якого чекала куховарка. Йому треба стілець, а тоді родича."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sit him down and dress his heel",
+            "uk": "Всадити його й перев'язати п'яту"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "ally",
+          "risks": "sour",
+          "good": {
+            "en": "Nobody has fussed over him since he was small. He puts his foot in your lap and begins to talk.",
+            "uk": "Отак коло нього не ходили, відколи був малий. Він кладе ногу вам на коліна й починає говорити."
+          },
+          "bad": {
+            "en": "The salve stings like nettles. He yelps, calls you horse doctors and limps off toward the stairs.",
+            "uk": "Мазь пече, як кропива. Він зойкає, обзиває вас коновалами й шкандибає до сходів."
+          }
+        },
+        {
+          "label": {
+            "en": "Hold him downstairs with the estate accounts",
+            "uk": "Затримати його внизу панськими рахунками"
+          },
+          "approach": "haggling",
+          "stake": "time",
+          "gives": "deal",
+          "risks": "suspected",
+          "good": {
+            "en": "You dispute the price of every hinge. Afterwards the stairs look like a mountain to him, and another cart rolls out.",
+            "uk": "Ви сперечаєтеся за кожну завісу в господі. Після такого сходи здаються йому горою, а ще один віз виїжджає з двору."
+          },
+          "bad": {
+            "en": "He adds up faster than you do, notices a gap the size of a barn and asks who exactly you are.",
+            "uk": "Рахує він швидше за вас, помічає дірку завбільшки з клуню й питає, хто ви, власне, такі."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "With his heel wrapped, the heir grows talkative. His aunts sent him off with one instruction: give nothing away until everything is counted. He has a list from them. He reads it to you in a thick nose and does not seem fond of it.",
+        "uk": "З обмотаною п'ятою спадкоємець розбалакується. Тітки відрядили його з одним напуттям: нікому нічого не давати, поки все не перелічене. Є в нього від них і список. Він гугняво його зачитує, і видно, що без великої любові."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask what he would do with no aunts",
+            "uk": "Спитати, як він вчинив би без тіток"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "He thinks until his nose whistles. “I'd keep a promise,” he says, “if someone showed me it was one.”",
+            "uk": "Він думає, аж у носі свистить. «Слова я дотримав би», каже, «якби мені довели, що воно було сказане»."
+          }
+        },
+        {
+          "label": {
+            "en": "Lose the aunts' list in the stove",
+            "uk": "Згубити тітчин список у печі"
+          },
+          "approach": "thievery",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "rift",
+          "good": {
+            "en": "The paper curls up nicely. He pats his pockets, shrugs and looks suddenly years younger.",
+            "uk": "Папірець гарно скручується. Він плескає себе по кишенях, знизує плечима й наче молодшає."
+          },
+          "bad": {
+            "en": "The stove door burns your thumb, and he has the list by heart anyway. He recites it back, coldly.",
+            "uk": "Пічна заслінка припікає вам пальця, а список він і так знає напам'ять. І холодно проказує його знову."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The heir hauls himself up the stairs on his sore foot and stops at the door. The incense rolls out over him. He sneezes three times, and through the sneezing asks why anyone would smoke a sick man like a sausage.",
+        "uk": "Спадкоємець тягне хвору ногу сходами нагору й спиняється на порозі. Ладан валить йому назустріч. Він тричі чхає й між чхами питає, навіщо хворого коптити, наче ковбасу."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Say the sickness may be catching",
+            "uk": "Сказати, що хвороба може бути заразна"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "wary",
+          "risks": "suspected",
+          "good": {
+            "en": "He has a cold already and wants no second illness. He will greet the old man through the door, after supper.",
+            "uk": "Нежить у нього вже є, другої хвороби не треба. Старого він привітає крізь двері, після вечері."
+          },
+          "bad": {
+            "en": "He asks the physician what the sickness is called. The physician names a disease of sheep.",
+            "uk": "Він питає в лікаря, як зветься та хвороба. Лікар називає овечу."
+          }
+        },
+        {
+          "label": {
+            "en": "Offer him the best bed and a hot drink first",
+            "uk": "Спершу запропонувати постіль і гаряче пиття"
+          },
+          "stake": "coins",
+          "gives": "owed",
+          "good": {
+            "en": "Honey and a feather bed beat family duty. He says the visit can wait, and he has never said a truer thing.",
+            "uk": "Мед і перина переважують родинний обов'язок. Він каже, що візит почекає. Щирішої правди тут давно не чули."
+          }
+        },
+        {
+          "label": {
+            "en": "Get him talking about his road while he sniffs",
+            "uk": "Розпитати про дорогу, поки він шморгає"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "Three fords, a lame horse and two aunts. By the end he has sat down on the top step and forgotten why he climbed.",
+            "uk": "Три броди, крива кобила й дві тітки. Під кінець він уже сидить на верхній сходинці й не пам'ятає, чого ліз."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Evening. Below, the last carts stand half loaded. Upstairs the barber has laid out his razor and cannot make himself pick it up. “Once more and I shall scream,” he whispers. Somewhere on the stairs the heir is blowing his nose.",
+        "uk": "Вечір. Унизу стоять останні вози, навантажені наполовину. Нагорі голяр розклав бритву й не може змусити себе взяти її в руки. «Ще раз, і я закричу», шепоче він. Десь на сходах сякається спадкоємець."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Steady the barber for one last shave",
+            "uk": "Заспокоїти голяра на останнє гоління"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "opened",
+          "risks": "shaken",
+          "good": {
+            "en": "Valerian and a firm grip on the elbow. He shaves beautifully and tells his master goodbye under his breath.",
+            "uk": "Валер'яна й міцна рука під лікоть. Голить він прегарно й пошепки прощається з господарем."
+          },
+          "bad": {
+            "en": "He nicks the chin, and the chin does not bleed. He makes a noise like a gate and you clap a towel over it.",
+            "uk": "Він зачіпає бритвою підборіддя, а крові немає. Голяр скрипить, як хвіртка, і ви затуляєте йому рота рушником."
+          }
+        },
+        {
+          "label": {
+            "en": "Make the physician swear to the lord's last wish",
+            "uk": "Змусити лікаря засвідчити панову волю"
+          },
+          "needs": "inside",
+          "stake": "standing",
+          "gives": "truth",
+          "good": {
+            "en": "Seeing how much you know, he writes that his lordship spoke of the grain to the end. It is not far from true.",
+            "uk": "Побачивши, скільки ви знаєте, лікар пише, що пан до кінця згадував про зерно. Від правди це недалеко."
+          }
+        },
+        {
+          "label": {
+            "en": "Help load the carts yourselves",
+            "uk": "Самим узятися вантажити вози"
+          },
+          "stake": "wound",
+          "gives": "clue",
+          "good": {
+            "en": "Sacks bark your shins. On the tally board you find the count chalked in his lordship's own hand, with the date.",
+            "uk": "Мішки обдирають вам гомілки. Зате на лічильній дошці знаходиться рахунок, виведений крейдою самим паном, ще й із позначкою дня."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The heir has found the sickroom at last. He looks at the pillows, the powdered chin, the steward's face, and needs no physician. Then he looks out at the carts. “Well,” he says, and sniffs. Everything hangs on what he hears next.",
+      "uk": "Спадкоємець нарешті дістався панської опочивальні. Дивиться на подушки, на припудрене підборіддя, на лице управителя, і лікаря йому вже не треба. Потім визирає на вози. «Отже так», каже й шморгає. Усе залежить від того, що він почує далі."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Show him the old custom: a promise is inherited",
+          "uk": "Нагадати звичай: обіцянка переходить у спадок"
+        },
+        "kind": "risk",
+        "approach": "lore"
+      },
+      {
+        "label": {
+          "en": "Bargain: the grain now, a share of the crop",
+          "uk": "Виторгувати: зерно тепер, частка з урожаю"
+        },
+        "kind": "risk",
+        "approach": "haggling"
+      },
+      {
+        "label": {
+          "en": "Tell him everything and let him choose",
+          "uk": "Розповісти все, і хай вирішує"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He goes down in one boot and ties the last sack himself, badly. Then he asks the barber for a shave, a living one for a change. Your fee comes out of the steward's own purse, with a ham on top of it that nobody explains.",
+      "uk": "Він спускається в одному чоботі й сам, абияк, зав'язує останній мішок. Тоді просить голяра поголити вже його, для різноманіття живого. Платню вам дає управитель із власної калитки, а зверху кладе окіст без жодних пояснень."
+    },
+    "part": {
+      "en": "He lets the loaded carts go and keeps the rest, to be counted for the aunts. The village grumbles and sows thinner than it hoped. The steward pays you quietly and then goes to order a coffin in his own ordinary voice.",
+      "uk": "Навантажені вози він відпускає, решту лишає порахувати для тіток. Село бурчить і сіятиме рідше, ніж гадало. Управитель тихо розраховується з вами й іде замовляти труну вже власним голосом."
+    },
+    "fail": {
+      "en": "The heir shouts for the carts to be unloaded and for you to be shown the gate. The steward goes with you as far as the well. Behind him the barber is still asking whom he is to shave tomorrow.",
+      "uk": "Спадкоємець гукає, щоб вози розвантажили, а вам показали ворота. Управитель проводжає вас до криниці. За його спиною голяр усе допитується, кого йому голити завтра."
+    },
+    "refused": {
+      "en": "You go down the back stair smelling of incense. Above you the barber sharpens his razor, stops, sharpens it again, and asks somebody whether the water suits.",
+      "uk": "Ви спускаєтеся чорними сходами, пропахлі ладаном. Нагорі голяр гострить бритву, спиняється, гострить знову й когось питає, чи добра водичка."
+    }
+  }
+}

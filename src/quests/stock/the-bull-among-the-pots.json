@@ -1,0 +1,105 @@
+{
+  "id": "the-bull-among-the-pots",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The bull among the pots", "uk": "Бик серед горщиків" },
+  "asker": { "en": "A potter who dares not breathe", "uk": "Гончар, що боїться дихнути" },
+  "trouble": {
+    "en": "A bull has strolled in among my wares and there he stands, calm as a haystack. Not one pot is cracked yet. I dare not move, nobody dares, and my legs are going. Get him out and leave every last thing whole.",
+    "uk": "Бик забрів просто в мій крам і стоїть, спокійний, як копиця. Жоден горщик ще не луснув. Я боюся ворухнутися, всі бояться, а ноги вже мліють. Виведіть його так, щоб усе лишилося ціле."
+  },
+  "truth": {
+    "en": "The potter hums while he works, and the bull was raised by a dairymaid who hummed that very tune. He has come over to listen.",
+    "uk": "Гончар мугикає за роботою, а бика викохала доярка, яка мугикала ту саму мелодію. От він і прийшов послухати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the market a red bull stands amid jugs and bowls, lashes lowered. The potter sits on his stool with a wet lump in his lap, rigid, humming through closed lips to keep himself from screaming.",
+        "uk": "Посеред торжища між глечиками й мисками стоїть рудий бик із приспущеними віями. Гончар із мокрою грудкою на колінах закляк на ослінчику й мугикає крізь стулені губи, щоб не заверещати."
+      },
+      "options": [
+        {
+          "label": { "en": "Show the bull a broom and mean it", "uk": "Пригрозити бикові мітлою як слід" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "He opens one eye at the broom, shifts his rump a hand's breadth away from the best jug and closes it again.", "uk": "Він розплющує на мітлу одне око, відсуває зад на долоню від найкращого глека й заплющується знову." },
+          "bad": { "en": "He breathes on you so deeply that your hair stands up, and takes the broom off you to chew.", "uk": "Він дихає на вас так, що волосся стає дибки, відбирає мітлу й заходиться жувати." }
+        },
+        {
+          "label": { "en": "Carry the nearest pots out one at a time", "uk": "Виносити ближні горщики по одному" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Each pot gone, the crowd sighs. A woman with a cabbage says she has never seen a beast so fond of pottery.", "uk": "За кожним винесеним горщиком натовп зітхає. Молодиця з капустиною каже, що ще не бачила такої худоби, залюбленої в посуд." }
+        },
+        { "label": { "en": "Cross the square another way", "uk": "Обійти торжище іншою вулицею" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The potter runs out of breath and the humming stops. At once the bull raises his head and begins to turn, slowly, looking for something, his tail a finger's width from a tower of bowls.",
+        "uk": "Гончареві бракує духу, і мугикання уривається. Бик одразу зводить голову й поволі розвертається, чогось шукаючи, а хвіст уже за палець від вежі з мисок."
+      },
+      "options": [
+        {
+          "label": { "en": "Read what his ears and tail are telling", "uk": "Прочитати, що кажуть його вуха й хвіст" },
+          "approach": "bestiary", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Ears forward, tail slack: this is no temper. He is waiting for something that has just gone missing.", "uk": "Вуха наставлені, хвіст обвис: це не злість. Він чекає на щось, що оце щойно зникло." },
+          "bad": { "en": "You lean in to see his ears, and he wipes his nose down your sleeve from shoulder to wrist.", "uk": "Ви нахиляєтеся до вух, а він витирає носа об ваш рукав від плеча до зап'ястка." }
+        },
+        {
+          "label": { "en": "Lay a path of cabbage leaves to the lane", "uk": "Викласти капустяну стежку до провулка" },
+          "approach": "hunting", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "He eats the first leaf and the second, very daintily, and then stands listening with the third in his mouth.", "uk": "Перший і другий листок він з'їдає дуже делікатно, а з третім у писку стає й прислухається." },
+          "bad": { "en": "The leaves came off the woman's own cabbage, and she raises a noise worse than any broken pot.", "uk": "Листя виявляється з чужої капустини, і господиня здіймає крик гірший за брязкіт черепків." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A young man with a red cloth steps up to loud bets. Behind him a small farmer arrives, wringing his hat: that is his bull, raised by hand, and never any trouble while the dairymaid was with them.",
+        "uk": "Під гучні заклади виступає парубок із червоною хустиною. Слідом прибігає дрібний хуторянин і мне шапку: то його бичок, з рук годований, і клопоту з ним не було, поки жила в них доярка."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the hero and his red cloth home", "uk": "Спровадити героя разом із хустиною" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "He folds the cloth into his shirt. The bets are returned with much grumbling, and the square goes quiet.", "uk": "Він ховає хустину за пазуху. Заклади з бурчанням вертають, і торжище стихає." },
+          "bad": { "en": "He waves it harder for spite. The bull does not care, and three bettors come to argue with you instead.", "uk": "Він на зло махає ще завзятіше. Бикові байдуже, зате троє з тих, хто бився об заклад, ідуть сперечатися з вами." }
+        },
+        {
+          "label": { "en": "Take up the potter's tune beside him", "uk": "Підхопити гончареву мелодію" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "The bull turns his big head from him to you and sighs. The farmer goes pale: “That's her song,” he says.", "uk": "Бик переводить важку голову з гончаря на вас і зітхає. Хуторянин блідне: «Це ж її пісня»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The potter's lips are dry and the tune is getting thin. The bull leans towards him, hind legs among the bowls. Whatever you mean to do, it must be done before the humming gives out.",
+      "uk": "У гончаря пересихають губи, і мелодія тоншає. Бик хилиться до нього, а задні ноги в самих мисках. Хоч що ви надумали, робити треба, доки не стихло мугикання."
+    },
+    "options": [
+      { "label": { "en": "Walk the potter out ahead, bull behind, step by step", "uk": "Вивести гончаря, а бика повести слідом" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Take him by the horns and back him out softly", "uk": "Узяти за роги й лагідно випхати задом" }, "kind": "risk", "approach": "bestiary" },
+      { "label": { "en": "Hum in turns until the beast lies down", "uk": "Мугикати по черзі, поки не ляже" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He comes out between the last two jugs as if he had been taught dancing, and not so much as a lid rattles. The farmer promises to hum at feeding time. The potter sits down on the ground and pays you with feeling.",
+      "uk": "Він виходить між двома останніми глеками, наче його вчили танцювати, і жодна покришка не бряжчить. Хуторянин обіцяє мугикати під час годівлі. Гончар сідає просто на землю й від душі з вами розраховується."
+    },
+    "part": {
+      "en": "Evening comes. The bull lies down among the wares and dozes, and in the end walks off yawning, treading on one crooked jar as he goes. The potter pays, less the jar, and keeps humming from habit.",
+      "uk": "Настає вечір. Бичок вкладається серед краму й дрімає, а зрештою, позіхаючи, бреде геть і чавить на прощання один кривобокий горщик. Гончар платить, вирахувавши за нього, і мугикає вже за звичкою."
+    },
+    "fail": {
+      "en": "A string of notes cracks, the bull swings round, and the market rings with it for a long time. Among the shards the potter counts his losses and has nothing left over for you.",
+      "uk": "Голос зривається на верхній ноті, бик крутиться, і торжище ще довго дзвенить. Гончар сидить серед черепків, лічить збитки, і для вас нічого не лишається."
+    },
+    "refused": {
+      "en": "From the next street you still hear the faint tune, going round and round, and a whole crowd holding its breath to it.",
+      "uk": "І з сусідньої вулиці чути тоненьке мугикання, все по колу, а цілий натовп під нього не дихає."
+    }
+  }
+}

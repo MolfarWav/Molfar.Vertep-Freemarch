@@ -1,0 +1,168 @@
+{
+  "id": "the-tunnel-to-the-wrong-house",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Mice do not swear", "uk": "Миші не лаються" },
+  "asker": { "en": "A weaver", "uk": "Ткаля" },
+  "trouble": {
+    "en": "Somebody is digging under my floor. Every night, with a break for supper. I thought it was mice, but mice don't swear. There is nothing here to steal except the loom, and that won't even go through the door. Find out what they want.",
+    "uk": "Під моєю підлогою хтось копає. Щоночі, з перервою на вечерю. Спершу я думала, що миші, але миші не лаються. Красти в мене нічого, хіба верстат, а він і в двері не проходить. Дізнайтеся, чого їм треба."
+  },
+  "truth": {
+    "en": "Thieves are digging toward the corn merchant's store and are one house out. A former miner among them saw it long ago but is afraid to tell the chief.",
+    "uk": "Злодії риють до комори хлібного торговця й помилилися на один дім. Колишній рудокоп серед них давно це зрозумів, але боїться сказати ватажкові."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The house is narrow, and nearly all of it is loom. The weaver puts a finger to her lips. A mug on the floor chinks softly against a bowl. Down below there is scraping, then a pause, and a muffled voice says a word that the weaver does not repeat. She has complained to her neighbour, the corn merchant. He advised her to get a cat. She has a cat. It is sitting on the loom and will not come down.",
+        "uk": "Хата вузька, і майже вся вона під верстатом. Ткаля прикладає палець до губів. Кухоль на підлозі тихо дзенькає об миску. Унизу шкребуть, перестають, і хтось глухо каже слово, якого ткаля не повторює. Вона вже скаржилася сусідові, хлібному торговцеві. Той порадив завести кота. Кіт є. Він сидить на верстаті й униз не хоче."
+      },
+      "options": [
+        {
+          "label": { "en": "Put an ear to the floor", "uk": "Припасти вухом до підлоги" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Two spades, three voices. One of them keeps asking “well, is it far now?”, and each time the answer is slow to come.", "uk": "Лопати дві, голоси три. Один раз у раз питає «ну що, скоро?» і щоразу йому відповідають не відразу." },
+          "bad": { "en": "You hear footsteps, heavy breathing, a sinister rustle right by your ear. It is the cat, come down at last.", "uk": "Ви чуєте тупіт, сопіння, зловісний шурхіт просто біля вуха. Це кіт нарешті зліз." }
+        },
+        {
+          "label": { "en": "Set out bowls of peas to find the spot", "uk": "Розставити миски з горохом і шукати місце" },
+          "approach": "tactics", "stake": "wound", "gives": "lead",
+          "good": { "en": "The peas jump in the third bowl from the window. They are digging straight as a string, from the street, right under the loom.", "uk": "Горох стрибає у третій мисці від вікна. Копають рівно, як по шнурку, від вулиці, і просто під верстат." },
+          "bad": { "en": "One of the bowls tips over. You are the first to ride on the peas, the cat is the second. The cat lands better.", "uk": "Одна миска перекидається. На гороху їдете спершу ви, потім кіт. Кіт приземляється краще." }
+        },
+        { "label": { "en": "Advise her to get a second cat", "uk": "Порадити їй завести ще одного кота" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "They must be digging from somewhere. Across the street is a tannery, long empty, and lately rented by three quiet men. Behind it is a garden where a mound has started to grow. And on the other side of the weaver's wall is the corn store: three locks, bars, a dog.",
+        "uk": "Звідкись же вони риють. Навпроти стоїть чинбарня, довго порожня, а тепер її найняли троє тихих чоловіків. За нею город, де останнім часом росте горб. А за ткалиною стіною хлібна комора: три замки, ґрати, собака."
+      },
+      "options": [
+        {
+          "label": { "en": "Find out where the mound comes from", "uk": "Простежити, звідки на городі той горб" },
+          "approach": "hunting", "stake": "wound", "gives": "lead",
+          "good": { "en": "A quiet man comes out of the tannery fat and goes back thin. He shakes earth out of his boot-tops, step by step, as if he were sowing.", "uk": "Тихий чоловік виходить із чинбарні товстий, а вертається худий. Землю він витрушує з халяв, крок за кроком, наче сіє." },
+          "bad": { "en": "The mound is fresh, soft and deeper than it looks. You find this out up to the waist, together with somebody's forgotten pickaxe.", "uk": "Горб свіжий, пухкий і глибший, ніж здається. Ви дізнаєтеся про це по пояс, разом із чиєюсь забутою киркою." }
+        },
+        {
+          "label": { "en": "Ask the merchant to show you his store", "uk": "Попросити торговця показати вам комору" },
+          "approach": "haggling", "stake": "standing", "gives": "clue",
+          "good": { "en": "Proudly he shows you the door, the window, the roof. The floor he has not thought of. And the weaver's house is so narrow that from the street one could easily fail to count it.", "uk": "Він гордо показує двері, вікно, дах. Про підлогу він не подумав. А ткалина хата така вузька, що з вулиці її легко не полічити." },
+          "bad": { "en": "He decides that you are pricing the locks, and shares this with the whole street.", "uk": "Він вирішує, що ви прицінюєтеся до замків, і ділиться цим з усією вулицею." }
+        },
+        {
+          "label": { "en": "Knock at the tannery and ask for water", "uk": "Постукати в чинбарню й попросити води" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "A polite man opens, covered in clay. He gives you water but does not let you in. Behind him are spades, a string and a plan drawn in charcoal.", "uk": "Відчиняє чемний чоловік, увесь у глині. Води дає, за поріг не пускає. За його спиною лопати, шнурок і план, накреслений вуглиною." },
+          "bad": { "en": "“There's a well on the corner,” says somebody through a crack. Then he watches you walk away, for a long time, through the same crack.", "uk": "«Колодязь на розі», каже хтось у шпарину. А потім довго дивиться вам услід, крізь ту саму шпарину." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "On the corner a burly man from the tannery catches up with you. A broad smile, clay under his nails. “Lost something in these parts?” he asks, and takes you by the elbow. The elbow will remember it.",
+        "uk": "На розі вас наздоганяє кремезний чоловік із чинбарні. Усмішка широка, під нігтями глина. «Щось загубили в наших краях?» питає він і бере вас за лікоть. Лікоть це запам'ятає."
+      },
+      "options": [
+        {
+          "label": { "en": "Say that you are looking for potter's clay", "uk": "Сказати, що ви шукаєте глину на горщики" },
+          "approach": "lore", "stake": "time", "gives": "won",
+          "good": { "en": "You ask such searching questions about how fat the clay is that he hides his hands behind his back. “It's all sand here,” he says and takes a hasty leave.", "uk": "Ви так докладно розпитуєте про жирність глини, що він ховає руки за спину. «Тут самий пісок», каже й квапливо прощається." },
+          "bad": { "en": "Unluckily he knows something about pottery. You stand on that corner until you have heard all there is to hear about kilns.", "uk": "На жаль, він трохи знає гончарство. Ви стоїте на розі, доки не вислуховуєте все про випал." }
+        },
+        {
+          "label": { "en": "Twist free and bolt through the yards", "uk": "Вивернутися й чкурнути через двори" },
+          "approach": "evasion", "stake": "wound", "gives": "lead",
+          "good": { "en": "A fence, a hen-house, somebody's washing. He runs well, but he gets stuck in the hen-house, and the hens tell him what they think.", "uk": "Тин, курник, чиясь білизна. Бігає він добре, але в курнику грузне, і кури висловлюють йому все." },
+          "bad": { "en": "You get over the fence, but your trouser leg does not. After that he follows at his ease, whistling.", "uk": "Тин ви долаєте, а ваша штанина ні. Далі він іде слідом не поспішаючи й посвистує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night. The weaver sits on a chest, the cat sits on the weaver. Suddenly there is a knock under the loom, polite, two raps. A floorboard rises, and from under it comes a head, grey with dust. “Mistress, please don't scream,” whispers the head. “We're not here for you. We've got the wrong house.”",
+        "uk": "Ніч. Ткаля сидить на скрині, кіт сидить на ткалі. Раптом під верстатом стукають, чемно, двічі. Дошка підводиться, і з-під неї витикається голова, сива від пилу. «Хазяйко, тільки не кричіть», шепоче голова. «Ми не до вас. Ми домом помилилися»."
+      },
+      "options": [
+        {
+          "label": { "en": "Pull him up and give him some water", "uk": "Витягти його нагору й дати води" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "It takes a while, for he washes his hands first, so as not to dirty the mug. Twenty years a miner, he says, and never such a disgrace.", "uk": "Вода йде довго: спершу він миє руки, щоб не забруднити кухля. Двадцять років, каже, був рудокопом, і такого сорому не знав." }
+        },
+        {
+          "label": { "en": "Bandage his raw hands and ask questions", "uk": "Перев'язати йому збиті руки й розпитати" },
+          "approach": "healing", "stake": "standing", "gives": "truth",
+          "good": { "en": "Under grain, he says, the earth is deaf, and here a loom was knocking. He understood three nights ago. But the chief has already thrown a lantern at him once.", "uk": "Під зерном, каже він, земля глуха, а тут стукав верстат. Він зрозумів ще три ночі тому. Але ватажок уже раз кинув у нього ліхтарем." },
+          "bad": { "en": "The tincture stings, and the miner howls down the whole street. Neighbours bang on the wall: what are you doing to the poor weaver?", "uk": "Настоянка пече, і рудокоп виє на всю вулицю. Сусіди гупають у стіну: що ви там робите з бідною ткалею?" }
+        },
+        {
+          "label": { "en": "Put a foot on the board and demand the truth", "uk": "Наступити на дошку й вимагати правди" },
+          "approach": "intimidation", "stake": "wound", "gives": "deal", "risks": "sour",
+          "good": { "en": "“There's three of us,” he croaks. “I dig, one carries the earth, and the chief counts the houses. And you can see how he counts.”", "uk": "«Троє нас», хрипить він. «Я копаю, один землю носить, а ватажок рахує доми. От він і нарахував»." },
+          "bad": { "en": "The board slips. Now you have a splinter, and the miner under the floor is advising you how best to get it out.", "uk": "Дошка вислизає. Тепер скалка сидить у вас, а рудокоп з-під підлоги радить, як її краще витягти." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There is a crack from the hole, and the loom sinks by a finger's breadth. “We were stingy with the props,” says the miner, going pale under the dust. “The chief said we'd get there without. And now this great oak thing.” The weaver stands up. It is plain that for the loom she would take on three men with her bare hands.",
+        "uk": "У ямі тріщить, і верстат просідає на палець. «Підпірок пошкодували», каже рудокоп і блідне під пилюкою. «Ватажок казав, що дійдемо й так. А тут ця дубова махина». Ткаля встає. Видно, що за верстат вона піде голіруч на трьох."
+      },
+      "options": [
+        {
+          "label": { "en": "Prop the floor with the chest, the bench, anything", "uk": "Підперти підлогу скринею, лавою й усім, що є" },
+          "approach": "survival", "stake": "wound", "gives": "opened",
+          "good": { "en": "The bench goes across, the chest goes under the beam. The miner taps every corner and smiles for the first time that night: “If only ours were like that.”", "uk": "Лава стає впоперек, скриня під балку. Рудокоп обстукує кожен кут і вперше за ніч усміхається: «Отак би й нам унизу»." },
+          "bad": { "en": "The bench goes where it should. The chest goes on your foot.", "uk": "Лава стає куди треба. Скриня стає вам на ногу." }
+        },
+        {
+          "label": { "en": "Take the loom apart and carry it out", "uk": "Розібрати верстат і винести частинами" },
+          "approach": "leadership", "stake": "time", "gives": "won",
+          "good": { "en": "The weaver gives orders, you carry, the miner hands up the pegs. The loom lies in the yard, whole and surprisingly small.", "uk": "Ткаля командує, ви носите, рудокоп подає кілочки. Верстат лежить надворі, цілий і на диво маленький." },
+          "bad": { "en": "The weaver's great-grandfather built that loom, and it does not want to come apart. One piece is left over, and the weaver looks not at it but at you.", "uk": "Верстат складав іще ткалин прадід, і розбиратися він не хоче. Одна деталь виходить зайва, і ткаля дивиться на вас, а не на неї." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "From the depths somebody calls: “Well, is it far now?” It is the chief. The miner draws his head down between his shoulders. “If I tell him the truth, he'll bury me here,” he whispers. “If I lie, he'll come up himself. What do I say to him?”",
+        "uk": "З глибини гукають: «Ну що, скоро?» Це ватажок. Рудокоп утягує голову в плечі. «Скажу правду, то він мене тут і засипле», шепоче він. «Збрешу, то полізе сюди сам. Що йому відповісти?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Answer in the miner's place", "uk": "Відгукнутися замість рудокопа" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "“Nearly there!” you croak into the hole. Below there is a pleased grunt, and the third man is sent for the sacks.", "uk": "«Скоро!» хрипите ви в дірку. Унизу задоволено сопуть і посилають третього по мішки." },
+          "bad": { "en": "The hole is silent for a long while. “What's wrong with your voice?” it asks at last.", "uk": "Дірка довго мовчить. «А що в тебе з голосом?» питає вона нарешті." }
+        },
+        {
+          "label": { "en": "Talk the miner into saying it straight out", "uk": "Умовити рудокопа сказати все як є" },
+          "approach": "oratory", "stake": "standing", "gives": "truth",
+          "good": { "en": "He fills his lungs and lets it all out: the loom, the counting, the lantern. It is quiet down there for a very long time.", "uk": "Він набирає повітря й викладає все: про верстат, про рахунок, про ліхтар. Унизу дуже довго тихо." },
+          "bad": { "en": "He says “we”, he says “well”, he says “here”, and then he says “nearly there”. The weaver's sigh can be heard down below.", "uk": "Він каже «ми», каже «той», каже «тут», а тоді «та вже скоро». Ткаля зітхає так, що чути й унизу." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The chief is coming up himself. First a lantern appears out of the hole, then a sack, then a pair of shoulders, and the shoulders get stuck. He sees balls of yarn, a cat, a weaver with a poker, and you. “This isn't grain,” he says. The third man pushes him from below, for he would like to see as well.",
+      "uk": "Ватажок лізе сам. Спершу з дірки з'являється ліхтар, потім мішок, потім плечі, і плечі застрягають. Він бачить клубки, кота, ткалю з коцюбою й вас. «Це не зерно», каже він. Знизу його підпихає третій, бо теж хоче подивитися."
+    },
+    "options": [
+      { "label": { "en": "Pull his sack over his head and call the watch", "uk": "Натягти мішок ватажкові на голову й гукати варту" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Let them crawl back and fill in the hole", "uk": "Дати їм відповзти назад і засипати діру" }, "kind": "safe" },
+      { "label": { "en": "Show the chief the right wall, for a share", "uk": "Показати ватажкові правильну стіну, за частку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The chief spends the night in his sack, and the third man holds out his own hands for the rope, so as not to crawl back. The weaver tells the watch that there were two thieves. The miner fills in the tunnel, good and solid, and goes off to look for an honest mine. The merchant, once he learns where they were digging to, pays you and sends the cat a fish.", "uk": "Ватажок ночує в мішку, а третій сам простягає руки під мотузку, аби не лізти назад. Варті ткаля каже, що злодіїв було двоє. Рудокоп засипає хід, міцно, на совість, і йде шукати чесну шахту. Торговець, дізнавшись, куди вони рили, платить вам і присилає котові рибу." },
+    "part": { "en": "The thieves back away down the tunnel, and you can hear them settling, all the way, who had counted the houses. By morning the tannery is empty. The merchant gives you a little silver and measures his floor for a fourth lock. Somebody has left a bundle of good props on the weaver's doorstep.", "uk": "Злодії рачкують назад, і довго чути, як вони з'ясовують, хто рахував доми. До ранку чинбарня порожня. Торговець дає вам трохи срібла й міряє підлогу під четвертий замок. На ткалиному порозі хтось лишив в'язку добрих підпірок." },
+    "fail": { "en": "The lantern falls, it goes dark, somebody treads on the cat. When a candle is lit, the thieves are gone, so is the weaver's chest, and there is a pit in the middle of the room. The weaver sweeps round it without a word. Behind the wall the merchant's dog barks a little, quite at ease.", "uk": "Ліхтар падає, стає темно, хтось наступає на кота. Коли запалюють свічку, злодіїв нема, ткалиної скрині теж, а посеред хати зяє яма. Ткаля мовчки підмітає довкола неї. За стіною спокійно погавкує торговців собака." },
+    "dark": { "en": "A few nights later the merchant's store is empty and all three locks are whole. Your share arrives in a flour sack. The watch is questioning the weaver, since the hole is in her house. The miner did not wait for his money. He left, and put his pickaxe down on your doorstep.", "uk": "За кілька ночей комора в торговця порожня, а всі три замки цілі. Вашу частку приносять у мішку з-під борошна. Варта допитує ткалю: яма ж у її хаті. Рудокоп не дочекався грошей і пішов, лишивши вам кирку просто на порозі." },
+    "refused": { "en": "The weaver nods and sits down to listen again. As you go out, somebody under the ground says quite distinctly that he has a blister.", "uk": "Ткаля киває й сідає слухати далі. Коли ви виходите, хтось під землею виразно каже, що натер мозоля." }
+  }
+}

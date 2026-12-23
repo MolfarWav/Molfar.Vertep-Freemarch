@@ -1,0 +1,100 @@
+{
+  "id": "prize-cheese",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The prize cheese", "uk": "Сир, гідний нагороди" },
+  "asker": { "en": "A cheesemaker", "uk": "Сироварка" },
+  "trouble": {
+    "en": "My best cheese is gone, a whole wheel, and tomorrow is the judging! The women from the dairy across the street say I hid it myself for fear of losing. And I say they stole it, because they can't eat their own.",
+    "uk": "Зник мій найкращий сир, ціла голова, а завтра їх судитимуть! Сусідки з сироварні навпроти кажуть, що я сама його сховала, бо боюся програти. А я кажу, що вони його вкрали, бо свій їсти не можуть."
+  },
+  "truth": {
+    "en": "The judge himself ate the cheese in one night. He only meant to have a slice, and now he does not know how to own up.",
+    "uk": "Сир за одну ніч з'їв сам суддя. Хотів лише скибочку, а тепер не знає, як признатися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the shelf where the cheese stood there is only a pale ring. The cheesemaker asks you to whisper in the cellar, because the other cheeses are upset enough. The judging is almost here, two dairies are swearing at each other across the street, and the cheese that matters is missing.",
+        "uk": "На полиці, де стояв сир, лишився тільки світлий круг. Сироварка просить у льоху говорити пошепки, бо решта сирів і так хвилюється. До суду всього нічого, дві сироварні лаються через вулицю, а головного сиру нема."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the shelf and the stairs", "uk": "Оглянути полицю й сходи" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The lock is whole, and the key lies under a flowerpot where a child would find it. The crumbs on the stairs lead not across the street but towards the inn.", "uk": "Замок цілий, а ключ лежить під горщиком, де його знайшла б і дитина. Крихти на сходах ведуть не через вулицю, а до заїзду." },
+          "bad": { "en": "You find some crumbs. The cat finds them too, and the cat is quicker.", "uk": "Ви знаходите крихти. Кіт теж знаходить крихти, і кіт швидший." }
+        },
+        {
+          "label": { "en": "Slip into the other dairy for a look", "uk": "Потай зазирнути в сусідню сироварню" },
+          "approach": "stealth", "stake": "standing", "gives": "inside", "risks": "noticed",
+          "good": { "en": "There is plenty of cheese, all of it their own, even the one that is asking to be let out. None of it is stolen.", "uk": "Сиру там повно, і весь свій, навіть той, що вже сам проситься надвір. Чужого нема." },
+          "bad": { "en": "You are caught with your nose against somebody else's cheese. The swearing across the street now covers you as well.", "uk": "Вас застають, коли ви нюхаєте чужу голову сиру. Через вулицю тепер лаються ще й про вас." }
+        },
+        { "label": { "en": "Suggest that she enter the second best", "uk": "Порадити виставити другий за якістю" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the middle of the street the two mistresses are recalling who watered whose milk and whose grandfather was a thief. Between them stands the judge, a guest from far away. He begs everyone to calm down and holds his side. “If it's gone, it's gone,” he says. “Cheese will do that.”",
+        "uk": "Серед вулиці дві господині згадують, хто кому лив воду в молоко й чий дід був злодій. Між ними стоїть суддя, гість здалеку. Він просить усіх заспокоїтися й тримається за бік. «Зник, то й зник», каже він. «Із сиром таке буває»."
+      },
+      "options": [
+        {
+          "label": { "en": "Brew the judge some mint for his side", "uk": "Заварити судді м'яти, щоб попустило бік" },
+          "approach": "herbalism", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "He feels better and says dreamily that the cheese would have been too sharp for mint. Then he thinks over what he has just said, and puts down the mug.", "uk": "Йому легшає, і він мрійливо каже, що до м'яти той сир був би надто гострий. Тоді думає, що саме сказав, і ставить кухоль." },
+          "bad": { "en": "The mint sets to work before the judge can get to his feet. The rest of your talk is held through a door.", "uk": "М'ята береться до діла раніше, ніж суддя встигає підвестися. Далі ви розмовляєте через двері." }
+        },
+        {
+          "label": { "en": "Shout both mistresses down", "uk": "Гримнути на обох господинь" },
+          "approach": "intimidation", "stake": "standing", "gives": "wary", "risks": "rift",
+          "good": { "en": "It goes quiet, and in the quiet somebody's stomach gives a loud rumble. The judge says it was a cart going by.", "uk": "Стає тихо, і в цій тиші гучно бурчить чийсь живіт. Суддя каже, що то віз проїхав." },
+          "bad": { "en": "The mistresses fall silent, look at each other, and for the first time in years they are of one mind. It is about you.", "uk": "Господині замовкають, перезираються й уперше за багато років сходяться в думці. Думка ця про вас." }
+        },
+        {
+          "label": { "en": "Ask at the inn who didn't come down to breakfast", "uk": "Спитати на заїзді, хто не вийшов снідати" },
+          "stake": "time", "gives": "truth", "needs": "clue",
+          "good": { "en": "“The judge,” says the innkeeper's wife. “Last night he asked for a knife and a mug of water, but wouldn't have any bread. Said it spoils the taste.”", "uk": "«Та суддя», каже господиня заїзду. «Ще звечора попросив ножа й кухоль води, а хліба не схотів. Сказав, що хліб перебиває»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The judge draws you aside and advises you to stop looking. It was probably not a bad cheese, he says: a nutty taste, moist just under the rind, the kind that brings the knife back by itself. “I'm only guessing,” he adds, and wipes his forehead.",
+        "uk": "Суддя відводить вас набік і радить більше не шукати. Сир, каже, певно, був непоганий: з горіховим присмаком, вологий під самою шкуринкою, такий, що ніж до нього сам вертається. «Це я здогадуюся», додає він і витирає чоло."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him the cheese had been rubbed with rat poison", "uk": "Сказати, що той сир був натертий отрутою від щурів" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "suspected",
+          "good": { "en": "He turns pale, then green, then asks exactly how much of it there was, and whether there is a bucket nearby.", "uk": "Він блідне, тоді зеленіє, тоді питає, скільки саме її було і чи нема поблизу відра." },
+          "bad": { "en": "“Then it's a good thing nobody ate it,” he says in a very even voice. And he adds that he must lie down.", "uk": "«Отже, добре, що його ніхто не їв», каже він дуже рівним голосом. І додає, що мусить прилягти." }
+        },
+        {
+          "label": { "en": "Say nothing and wait for him to go on", "uk": "Мовчати й чекати, поки він договорить" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He is silent, you are silent. “It was only a slice,” he says at last, though nobody had asked him anything.", "uk": "Мовчить він, мовчите ви. «Я тільки скибочку», каже він нарешті, хоч ніхто нічого не питав." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The people have gathered, the tables are laid. The first wheel is set before the judge, and he can't bear to look at it. “It was me, I ate it,” he whispers to you. “I meant to have a slice. And then I was ashamed to leave any.” Behind his back the two mistresses are rolling up their sleeves, and not for cheese.",
+      "uk": "Люди зібралися, столи накрито. Судді підносять першу голову сиру, і він не може на неї дивитися. «То я його з'їв», шепоче він вам. «Думав, скибочку. А тоді вже соромно було лишати». За його спиною обидві господині закочують рукави, і то не до сиру."
+    },
+    "options": [
+      { "label": { "en": "Teach the judge to own up and be applauded for it", "uk": "Підказати судді, як признатися під оплески" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Lead the judge out and let him say it as it is", "uk": "Вивести суддю до людей, і хай каже як є" }, "kind": "safe" },
+      { "label": { "en": "Sell the judge your silence and leave the neighbours to blame", "uk": "Продати судді мовчання, а винними лишити сусідок" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "“I ate it in one night, without any bread,” the judge tells the whole square. “I have no higher praise.” There is a moment's hush, and then everyone is laughing, even the women from across the street. The prize goes to an empty shelf. The judge pays for the cheese as if it were a calf, and the cheesemaker gives you a share.", "uk": "«Я з'їв його за одну ніч і без хліба», каже суддя на весь майдан. «Більшої похвали в мене нема». Мить тихо, а тоді регочуть усі, навіть сусідки. Нагороду дістає порожня полиця. Суддя платить за сир, як за теля, і частину сироварка віддає вам." },
+    "part": { "en": "The judge mumbles, blushes and pays for what he ate. Nobody gets the prize this time, there being nobody to judge. The mistresses have stopped swearing at each other: now they have somebody to talk about together. A little silver comes your way, and a slice of cheese, rather a thin one.", "uk": "Суддя мимрить, червоніє й платить за з'їдене. Нагороди цього разу не дістає ніхто, бо судити нікому. Господині вже не лаються: тепер у них є кого обговорювати вдвох. Вам перепадає трохи срібла і скибка сиру, досить тоненька." },
+    "fail": { "en": "The judge steps out, opens his mouth, and the cheese decides to go first. Nobody tastes anything after that. The mistresses now accuse each other of poisoning as well, and you are asked who told the man to make a speech.", "uk": "Суддя виходить до людей, розтуляє рота, і сир вирішує вийти перший. Після такого ніхто нічого не куштує. Господині звинувачують одна одну вже й в отруті, а вас питають, хто порадив цьому чоловікові виголошувати промови." },
+    "dark": { "en": "The judge pays handsomely and leaves without a goodbye. The women across the street are called thieves now, and nobody buys their cheese. There is no more swearing. The dairy over there simply has its shutters closed.", "uk": "Суддя платить щедро і їде, не попрощавшись. Сусідок відтепер звуть злодійками, і їхнього сиру ніхто не бере. Через вулицю більше не лаються. На тій сироварні просто зачинено віконниці." },
+    "refused": { "en": "You are already outside the village when the judge's gig overtakes you. He sits there pale, holding his side, and asks you not to mention food in front of him.", "uk": "Ви вже за селом, коли вас обганяє бричка судді. Він сидить блідий, тримається за бік і просить при ньому не згадувати їжу." }
+  }
+}

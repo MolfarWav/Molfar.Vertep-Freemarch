@@ -3,19 +3,35 @@
 // and each kind of ground is cut by a blurred mask of its cells; trees, hills and peaks stand on top, back to front.
 // Everything follows a hash of the cell and the world's seed, so a world always looks the same. The atlases are built
 // by scripts/tile-atlas.py; if they fail to load, the map keeps the plain colours of map-terrain.ts.
-import groundUrl from "@/ui/art/map-ground.webp";
 import spritesUrl from "@/ui/art/map-sprites.webp";
 import atlas from "@/ui/art/map-atlas.json";
 import { hashId } from "@/lib/icons";
+import { TEMPERATE, lastImage, loadPage, type Country } from "@/ui/map-country";
 
 const RES = 32; // canvas pixels per grid cell
 type Rect = number[];
 
-let images: Promise<[HTMLImageElement, HTMLImageElement] | null> | null = null;
-function loadImages() {
-  const one = (src: string) => new Promise<HTMLImageElement>((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fail; i.src = src; });
-  images ??= Promise.all([one(groundUrl), one(spritesUrl)]).catch(() => null);
-  return images;
+const loadGround = lastImage(), loadSprites = lastImage();
+
+type SpriteTable = Record<string, Rect[]>;
+const PLAIN = atlas.sprites as SpriteTable;
+const tables = new Map<string, SpriteTable>();
+/** The sprites the flat map stands on a country's ground: the flat atlas's own, or the isometric page's of the same kinds
+ *  (its trees and mountains are seen from the side too). The trees keep the shares of the country's woods, roughly. */
+export function flatSprites(country: Country): SpriteTable {
+  if (!country.flatFromIso) return PLAIN;
+  let table = tables.get(country.id);
+  if (!table) {
+    const rects = (pool: string, tags?: string[]) => (country.pools[pool] || []).filter((p) => !tags || tags.includes(p.tag)).map((p) => [p.x, p.y, p.w, p.h]);
+    table = {
+      trees: country.woods.flatMap((w) => Array.from({ length: Math.max(1, Math.round(w.share * 8)) }, () => rects("trees", w.trees)).flat()),
+      hills: rects("hills", ["round", "double", "ridge", "oak"]),
+      peaks: rects("peaks", ["jagged", "twin", "pine"]),
+      snowPeaks: rects("snowPeaks"), bushes: rects("bushes"), reeds: rects("reeds"),
+    };
+    tables.set(country.id, table);
+  }
+  return table;
 }
 
 const canvas = (w: number, h: number) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
@@ -36,7 +52,7 @@ export const hasherOf = (grid: any) => {
 
 /** The things that stand on the ground, not on rivers, roads or places (those are drawn above the terrain), farthest first.
  *  `clear`: how many cells around a village or town (or any other settlement) are left bare, for the buildings drawn there. */
-export function standingThings(grid: any, places: TilePlace[], clear = 0): Standing[] {
+export function standingThings(grid: any, places: TilePlace[], clear = 0, sprites: SpriteTable = PLAIN): Standing[] {
   const w: number = grid.w, h: number = grid.h;
   const hash = hasherOf(grid);
   const at = (x: number, y: number): string => grid.rows[Math.max(0, Math.min(h - 1, y))][Math.max(0, Math.min(w - 1, x))];
@@ -52,7 +68,6 @@ export function standingThings(grid: any, places: TilePlace[], clear = 0): Stand
   for (const road of grid.roads || []) for (const i of road) onRoad.add(i);
   const onRiver = new Set<number>();
   for (const river of grid.rivers || []) for (const [x, y] of river) onRiver.add(y * w + x);
-  const sprites = atlas.sprites as Record<string, Rect[]>;
   const list: Standing[] = [];
   const add = (kind: string, k: number, cx: number, cy: number, size: number, foot = 0.35) => {
     const all = sprites[kind];
@@ -76,7 +91,8 @@ export function standingThings(grid: any, places: TilePlace[], clear = 0): Stand
 
 /** Something else that stands on the isometric board and takes its turn by depth (x + y of its foot): the buildings of a
  *  settlement. `draw` paints it on a canvas whose pixels are `res` times the board's. */
-export interface Extra { depth: number; draw: (ctx: CanvasRenderingContext2D, res: number) => void }
+/** `box` is set for what a figure can stand behind: its ground point on the grid and its width in world pixels. */
+export interface Extra { depth: number; box?: [number, number, number]; draw: (ctx: CanvasRenderingContext2D, res: number) => void }
 
 /** Puts the extras on a canvas of the isometric board, the nearer over the farther. The settlements have a canvas of their
  *  own, over the fog, because a place that was found shows through it. */
@@ -91,8 +107,8 @@ export function paintExtras(cv: HTMLCanvasElement, extras: Extra[], res: number)
  *  are drawn over farther ones. `clear` cells round a settlement are left bare of trees, for its buildings.
  *  Resolves to false when the art is missing. */
 export async function paintStanding(cv: HTMLCanvasElement, grid: any, places: TilePlace[], at: (x: number, y: number) => number[], res: number, width: number, clear = 1): Promise<boolean> {
-  const imgs = await loadImages();
-  if (!imgs) return false;
+  const img = await loadSprites(spritesUrl);
+  if (!img) return false;
   const ctx = cv.getContext("2d")!;
   ctx.clearRect(0, 0, cv.width, cv.height);
   const things: { depth: number; draw: () => void }[] = [];
@@ -100,7 +116,7 @@ export async function paintStanding(cv: HTMLCanvasElement, grid: any, places: Ti
     things.push({ depth: s.cx + s.cy, draw: () => {
       const [sx0, sy0, sw, sh] = s.r, dw = s.size * width * res, k = dw / sw;
       const [fx, fy] = at(s.cx, s.cy);
-      ctx.drawImage(imgs[1], sx0, sy0, sw, sh, fx * res - dw / 2, (fy + s.foot * width * 0.25) * res - sh * k, dw, sh * k);
+      ctx.drawImage(img, sx0, sy0, sw, sh, fx * res - dw / 2, (fy + s.foot * width * 0.25) * res - sh * k, dw, sh * k);
     } });
   }
   things.sort((a, b) => a.depth - b.depth);
@@ -110,10 +126,9 @@ export async function paintStanding(cv: HTMLCanvasElement, grid: any, places: Ti
 
 /** Draws the tiled map into a new canvas; resolves to null when the art is missing. `upright: false` leaves out the things
  *  that stand on the ground (the isometric map draws those itself, standing up). */
-export async function paintTiles(grid: any, places: TilePlace[], upright = true): Promise<HTMLCanvasElement | null> {
-  const imgs = await loadImages();
-  if (!imgs) return null;
-  const [groundImg, spriteImg] = imgs;
+export async function paintTiles(grid: any, places: TilePlace[], upright = true, country: Country = TEMPERATE): Promise<HTMLCanvasElement | null> {
+  const [groundImg, spriteImg] = await Promise.all([loadGround(country.ground.url), !upright ? null : country.flatFromIso ? loadPage(country.page.url) : loadSprites(spritesUrl)]);
+  if (!groundImg || (upright && !spriteImg)) return null;
   const w: number = grid.w, h: number = grid.h;
   const hash = hasherOf(grid);
   const at = (x: number, y: number): string => grid.rows[Math.max(0, Math.min(h - 1, y))][Math.max(0, Math.min(w - 1, x))];
@@ -123,7 +138,7 @@ export async function paintTiles(grid: any, places: TilePlace[], upright = true)
   const ctx = out.getContext("2d")!;
   const layer = canvas(w * RES, h * RES), lx = layer.getContext("2d")!;
   const small = canvas(w, h), sx = small.getContext("2d")!;
-  const G = atlas.groundSize;
+  const G = country.ground.size;
 
   // one kind of ground: stamps on the cells where pick >= 0, cut by a soft mask of those cells
   const stamp = (tiles: Rect[], pick: (x: number, y: number) => number, blur: number, cellsPerTile = 3, size = 2.3) => {
@@ -161,7 +176,7 @@ export async function paintTiles(grid: any, places: TilePlace[], upright = true)
     ctx.drawImage(layer, 0, 0);
   };
 
-  const ground = atlas.ground as Record<string, Rect[]>;
+  const ground = country.ground.tiles;
   const farmland = places.filter((p) => p.kind === "village" || p.kind === "town");
   const isPlace = new Set(places.map((p) => p.y * w + p.x));
   const nearFarm = (x: number, y: number) => farmland.some((p) => Math.max(Math.abs(p.x - x), Math.abs(p.y - y)) <= 2);
@@ -197,10 +212,15 @@ export async function paintTiles(grid: any, places: TilePlace[], upright = true)
   lx.globalCompositeOperation = "source-in";
   lx.fillStyle = lx.createPattern(tex, "repeat")!;
   lx.fillRect(0, 0, layer.width, layer.height);
+  if (country.roadTint) {
+    lx.globalCompositeOperation = "source-atop";
+    lx.fillStyle = country.roadTint;
+    lx.fillRect(0, 0, layer.width, layer.height);
+  }
   ctx.drawImage(layer, 0, 0);
 
-  if (upright) {
-    for (const s of standingThings(grid, places)) {
+  if (upright && spriteImg) {
+    for (const s of standingThings(grid, places, 0, flatSprites(country))) {
       const [sx0, sy0, sw, sh] = s.r, k = (s.size * RES) / Math.max(sw, sh);
       const dw = sw * k, dh = sh * k;
       ctx.drawImage(spriteImg, sx0, sy0, sw, sh, s.cx * RES - dw / 2, (s.cy + s.foot) * RES - dh, dw, dh);

@@ -1,0 +1,319 @@
+{
+  "id": "a-different-driver",
+  "size": "adventure",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "A small driver in a big hat",
+    "uk": "Малий візник у великому капелюсі"
+  },
+  "asker": {
+    "en": "A governess in a night coach",
+    "uk": "Гувернантка з нічного диліжанса"
+  },
+  "trouble": {
+    "en": "Forgive me for hailing you. We set out with one driver, and I have just seen another on the box, half the size, in the same hat. The other passengers say robbers. Would you kindly look?",
+    "uk": "Даруйте, що гукаю. Виїхали ми з одним візником, а на передку щойно побачила іншого, удвічі меншого, але в тому самому капелюсі. Попутники кажуть, що це розбійники. Чи не були б ви ласкаві глянути?"
+  },
+  "truth": {
+    "en": "The old driver can no longer see at night. After dark his daughter takes the reins, while he lies under the seat and dies of shame.",
+    "uk": "Старий візник уже не бачить поночі. Як стемніє, віжки бере дочка, а він лежить під сидінням і згоряє від сорому."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The coach has pulled up to water the horses. A governess clutches her bag, a corn dealer holds a poker, and a young couple have a plan with a blanket. On the box sits a small figure, the hat down to the chin.",
+        "uk": "Диліжанс став напоїти коней. Гувернантка тулить до себе саквояж, хлібний торговець стискає кочергу, а в молодого подружжя є задум із ковдрою. На передку сидить хтось невеличкий, капелюх по саме підборіддя."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Take the poker and the lead in hand",
+            "uk": "Забрати кочергу й узяти провід на себе"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "rift",
+          "good": {
+            "en": "The dealer yields his weapon with relief. The couple fold the blanket. For the moment, nobody will be wrapped in anything.",
+            "uk": "Торговець віддає зброю з явною полегкістю. Подружжя згортає ковдру: поки що нікого ні в що не загортатимуть."
+          },
+          "bad": {
+            "en": "The dealer will not be ordered about by strangers, and waves the poker to show it. A lamp suffers.",
+            "uk": "Торговець не дозволяє чужинцям собою командувати й доводить це кочергою. Страждає ліхтар."
+          }
+        },
+        {
+          "label": {
+            "en": "Walk round the coach for any ambush",
+            "uk": "Обійти диліжанс, чи нема засідки"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "noticed",
+          "good": {
+            "en": "No tracks but the coach's own, and they run straighter after dusk than before it. A strange sort of robber.",
+            "uk": "Чужих слідів нема, а власні колії після смерку лягають рівніше, ніж за дня. Дивні якісь розбійники."
+          },
+          "bad": {
+            "en": "The couple take you for the ambush and deploy the blanket. It smells of onions.",
+            "uk": "Подружжя має вас за засідку й пускає в хід ковдру. Вона тхне цибулею."
+          }
+        },
+        {
+          "label": {
+            "en": "Wish the passengers a quiet night",
+            "uk": "Побажати пасажирам спокійної ночі"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside, the floor under the back seat is taken. A pair of enormous boots sticks out, toes up, and they are the boots the first driver wore. From under there comes a long, miserable sigh.",
+        "uk": "Усередині під заднім сидінням уже зайнято. Звідти носаками догори стирчать здоровенні чоботи, ті самі, в яких був перший візник. З темряви під лавою долинає довге гірке зітхання."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sniff out what he has on the compress",
+            "uk": "Розібрати, з чим у нього примочка"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "Eyebright and cold tea, on a rag over both eyes. That is no gag and no wound. It is a remedy that does not work.",
+            "uk": "Очанка й холодний чай на ганчірці поперек очей. Це не кляп і не рана. Це ліки, які не помагають."
+          },
+          "bad": {
+            "en": "You lean too close and the rag slaps your nose. He says he is a sack of mail and asks to be left as one.",
+            "uk": "Ви нахиляєтеся заблизько й дістаєте ганчіркою по носі. З-під лави повідомляють, що там мішок пошти й чіпати його не треба."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the boots, politely, if all is well",
+            "uk": "Чемно спитати в чобіт, чи все гаразд"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "“Is she keeping us out of the ditch?” ask the boots. Then they remember that they are not supposed to talk.",
+            "uk": "«Вона хоч рів обминає?» питають чоботи. Тоді згадують, що їм належить мовчати."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Ahead lies the bad stretch: a causeway through a flooded meadow, no wider than the wheels and full of old stumps. The small driver stands up to study it and the hat slides back over a long plait.",
+        "uk": "Попереду лихе місце: гребля через залиту луку, завширшки якраз на колеса, та ще й уся в старих пнях. Малий візник зводиться, щоб її оглянути, і капелюх сповзає, відкриваючи довгу косу."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Walk ahead with the lantern for her",
+            "uk": "Піти перед кіньми з ліхтарем"
+          },
+          "stake": "wound",
+          "gives": "ally",
+          "good": {
+            "en": "She calls you the stumps by their names, learned at her father's elbow. You reach the far side with wet knees and her good opinion.",
+            "uk": "Вона гукає вам кожен пень на ім'я, бо вивчила їх, сидячи в батька під ліктем. На той бік ви виходите мокрі по коліна, зате в неї тепер на доброму рахунку."
+          }
+        },
+        {
+          "label": {
+            "en": "Keep the passengers still and balanced",
+            "uk": "Розсадити людей рівно й не дати крутитися"
+          },
+          "approach": "leadership",
+          "stake": "time",
+          "gives": "won",
+          "risks": "tired",
+          "good": {
+            "en": "Dealer left, couple right, governess in the middle holding her breath. The coach glides over as never by daylight.",
+            "uk": "Торговець ліворуч, подружжя праворуч, гувернантка посередині не дихає. Диліжанс пропливає так, як і за дня не вдавалося."
+          },
+          "bad": {
+            "en": "The dealer leans to look. The coach leans with him, and everyone climbs out to heave it back.",
+            "uk": "Торговець нахиляється подивитися, диліжанс нахиляється з ним, і витягати його вилазять усі."
+          }
+        },
+        {
+          "label": {
+            "en": "Recall the rules of the coach company",
+            "uk": "Пригадати статут поштової спілки"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "sour",
+          "good": {
+            "en": "A driver who cannot do the night run is paid off at once. A hired hand beside him is allowed. Nothing says whose.",
+            "uk": "Хто не тягне нічного прогону, того розраховують одразу. Помічника при візникові мати дозволено, і ніде не сказано, чийого."
+          },
+          "bad": {
+            "en": "You recite the rules for barge hands at some length. The boots correct you, sourly.",
+            "uk": "Ви довго викладаєте правила для плотогонів. Чоботи кисло вас виправляють."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "Across the causeway she rests the horses and talks low. For months now her father has not told a cart from a cow after sunset. At the next post an inspector counts drivers, and he is fond of counting.",
+        "uk": "За греблею вона дає коням віддихатися й говорить пошепки. Уже кілька місяців батько після смерку не відрізнить воза від корови. А на наступній поштовій станції сидить наглядач, який дуже любить лічити візників."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Coach the passengers on what they saw",
+            "uk": "Навчити пасажирів, що саме вони бачили"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "They agree to have seen a very smooth journey and nothing else. The governess practises looking blank.",
+            "uk": "Домовляються, що бачили тільки напрочуд гладку дорогу. Гувернантка вчиться робити порожні очі."
+          },
+          "bad": {
+            "en": "The dealer says he paid for one driver and got a plot, and he wants a fare back.",
+            "uk": "Торговець каже, що платив за візника, а дістав змову, і вимагає гроші за квиток."
+          }
+        },
+        {
+          "label": {
+            "en": "Brew him a better wash for the eyes",
+            "uk": "Заварити йому кращу примочку"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "honest",
+          "risks": "tired",
+          "good": {
+            "en": "It soothes and does not cure, and you say so. He sits up and says he has known that for months.",
+            "uk": "Пече менше, а бачить він так само, і ви цього не ховаєте. Старий сідає й каже, що й сам це давно знає."
+          },
+          "bad": {
+            "en": "The kettle will not boil on wet sticks. He gets a cold leaf in the eye and keeps his own counsel.",
+            "uk": "На мокрому хмизі казанок не закипає. Старий дістає холодний лист в око й далі мовчить."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The coach rolls on with the plait tucked away again. The dealer saw it. Robbers' women wear plaits, he announces, and begins drafting with the couple a fresh plan involving the girl and the blanket.",
+        "uk": "Диліжанс котить далі, косу знову сховано. Та торговець її бачив. Розбійницькі дівки, заявляє він, якраз ходять із косами, і складає з подружжям новий задум, уже про дівчину та ковдру."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Haul the boots out to speak for her",
+            "uk": "Витягти чоботи, щоб заступилися за неї"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "Out comes a large red face with a rag on it. “That's my girl,” he says, pointing at the wrong end of the coach.",
+            "uk": "Вилазить широке червоне обличчя з ганчіркою. «То моя дитина», каже старий і тицяє пальцем не в той бік."
+          }
+        },
+        {
+          "label": {
+            "en": "Name what the rules say about helpers",
+            "uk": "Розтлумачити, що статут дозволяє помічників"
+          },
+          "needs": "truth",
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "A hired hand is lawful, and hands may have plaits. The dealer puts the poker under the seat, onto the owner of the boots.",
+            "uk": "Помічник законний, а помічникам коси не заборонені. Торговець суне кочергу під лаву, просто в господаря чобіт."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit between the plan and the box",
+            "uk": "Сісти між змовниками та передком"
+          },
+          "approach": "leadership",
+          "stake": "wound",
+          "gives": "ally",
+          "risks": "shaken",
+          "good": {
+            "en": "Nothing gets past. The girl has heard it all and, at the next halt, hands you the best of her bacon.",
+            "uk": "Ніхто повз вас не проліз. Дівчина все чула й на наступній зупинці віддає вам найкращий шмат сала."
+          },
+          "bad": {
+            "en": "The blanket goes over you instead. By the time you are out, everybody is offended.",
+            "uk": "Ковдра накриває натомість вас. Коли виплутуєтеся, ображені вже всі."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Lanterns of the post ahead, and an inspector at the gate, counting drivers into his ledger. The old man, blind after dark, has crawled onto the box and holds the reins upside down. His daughter waits for you to speak.",
+      "uk": "Попереду ліхтарі станції, а коло воріт наглядач записує візників у реєстр. Старий, що поночі не бачить, виліз на передок і тримає віжки догори дриґом. Дочка чекає, що скажете ви."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Get the girl written in as his mate",
+          "uk": "Домогтися, щоб дівчину записали помічницею"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Vouch for a fine journey and say no more",
+          "uk": "Похвалити дорогу й більше нічого не казати"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Charge them their savings for silence",
+          "uk": "Узяти з них заощадження за мовчання"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The inspector tests her on the causeway by name of stump and can ask nothing she does not know. Two names go on one line of the ledger. The passengers pass the hat, and the old man puts in first.",
+      "uk": "Наглядач екзаменує її по греблі, пень за пнем, і не годен загнати в кут. У реєстрі в одному рядку з'являються два імені. Пасажири пускають по колу капелюх, і старий кидає перший."
+    },
+    "part": {
+      "en": "The inspector signs the coach through with a long look at the hat, which is now on the wrong head. Nothing is settled beyond tonight. The governess and the girl make up a small purse for you.",
+      "uk": "Наглядач пропускає диліжанс і довго дивиться на капелюх, що опинився не на тій голові. Далі сьогоднішньої ночі нічого не вирішено. Гувернантка з дівчиною складають для вас невеликий гаманець."
+    },
+    "fail": {
+      "en": "The old man salutes the gatepost and calls it sir. The inspector shuts his ledger on the pair of them, the coach waits for another driver, and the passengers want to know whose fault it is.",
+      "uk": "Старий віддає честь воротньому стовпові й величає його паном. Наглядач закриває реєстр, диліжанс чекає на іншого візника, а пасажири з'ясовують, хто в цьому винен."
+    },
+    "dark": {
+      "en": "He digs out a stocking of coins meant for her wedding chest and gives it without argument. She drives the last mile without a word to you, and very well.",
+      "uk": "Він добуває панчоху з монетами, складеними доньці на скриню, і віддає без суперечок. Останню милю вона править, не озиваючись до вас, і напрочуд добре."
+    },
+    "refused": {
+      "en": "The coach pulls away with the big hat bobbing. The last you hear is the governess asking whether the blanket is really necessary.",
+      "uk": "Диліжанс рушає, великий капелюх гойдається. Наостанок чути, як гувернантка питає, чи конче потрібна та ковдра."
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "the-healer-is-out",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The healer is out", "uk": "Лікарки нема вдома" },
+  "asker": { "en": "A healer's very young apprentice", "uk": "Зовсім юна учениця лікарки" },
+  "trouble": {
+    "en": "My mistress is gone and there are three on the bench, and one is grey as ash. I've read about this! I have read about nearly everything. Please, just hold something while I find the page.",
+    "uk": "Моя майстриня кудись пішла, а на лаві троє, і один сірий, як попіл. Я про таке читала! Я майже про все читала. Прошу вас, просто потримайте що-небудь, доки знайду сторінку."
+  },
+  "truth": {
+    "en": "The grumpy old patient with the bad stomach is the healer herself, hooded, setting the girl an examination. The grey man is real and was never part of it.",
+    "uk": "Сварливий дід, у якого крутить живіт, насправді сама лікарка під каптуром: вона влаштувала дівчині іспит. А сірий чоловік справжній, і його в іспиті не було."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A girl with ink on her nose holds the door of a hut hung with drying roots. On the bench sit a woman clutching her side, a hooded old man muttering about his stomach, and a grey-faced hunter who has not said a word since he sat down.",
+        "uk": "Дівчинка з чорнилом на носі тримає двері хатини, обвішаної сухим корінням. На лаві сидять жінка, що тримається за бік, дід під каптуром, який бурчить про живіт, і мисливець із сірим лицем, який відколи сів, не озвався."
+      },
+      "options": [
+        {
+          "label": { "en": "Sort the bench by who can wait", "uk": "Розсадити лаву за чергою невідкладності" },
+          "approach": "tactics", "stake": "time", "gives": "won",
+          "good": { "en": "You move the grey man nearest the window. The old man complains at once, and at great length, about being made second.", "uk": "Ви пересаджуєте сірого до вікна. Дід негайно й дуже розлого обурюється, що він тепер другий." },
+          "bad": { "en": "The woman swaps places while your back is turned, and you soothe the wrong patient for quite some time.", "uk": "Поки ви відвернулися, жінка пересіла, і ви ще добрих пів години втішаєте не того хворого." }
+        },
+        {
+          "label": { "en": "Look over the hunter's boots and legs", "uk": "Оглянути мисливцеві чоботи й ноги" },
+          "approach": "hunting", "stake": "wound", "gives": "clue",
+          "good": { "en": "Two neat pricks above the ankle, hidden under the wrapping. He thought a bramble did it and would not fuss.", "uk": "Над щиколоткою під онучею дві охайні дірочки. Мисливець думав, що подряпався об ожину, і не став здіймати галасу." },
+          "bad": { "en": "The hunter's boot comes off with all the force you put into it, and the heel finds your jaw.", "uk": "Ви смикаєте щосили, чобіт злітає, а підбор знаходить вашу щелепу." }
+        },
+        { "label": { "en": "Say you are fighters and not nurses", "uk": "Сказати, що ви бійці, а не сиділки" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The woman with the side ache leans in. A hedgehog, she says, went down her throat while she slept and has made a winter nest under her ribs. It stirs when she is asked to carry water. The girl searches her book for hedgehogs.",
+        "uk": "Жінка з болем у боці нахиляється ближче. Уві сні, каже, їй заповз у горло їжак і звив собі під ребрами гніздо на зиму. Ворушиться щоразу, як її посилають по воду. Дівчинка шукає в книжці їжаків."
+      },
+      "options": [
+        {
+          "label": { "en": "Order the hedgehog to leave at once", "uk": "Наказати їжакові негайно виселятися" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal",
+          "good": { "en": "The woman gives a great burp and declares that it has gone, deeply offended, and will not be back.", "uk": "Жінка гучно відригує й заявляє, що він пішов, страшенно ображений, і більше не вернеться." },
+          "bad": { "en": "The hedgehog, it appears, is not to be shouted at. It curls up tighter and she groans twice as loud.", "uk": "На їжаків, виявляється, не кричать. Він скручується ще тугіше, а вона стогне вдвічі гучніше." }
+        },
+        {
+          "label": { "en": "Explain what hedgehogs eat in there", "uk": "Пояснити, чим їжаки там харчуються" },
+          "approach": "bestiary", "stake": "time", "gives": "heard",
+          "good": { "en": "Told it needs beetles daily, she reconsiders, and admits to nothing worse than a basket of green plums.", "uk": "Почувши, що йому щодня потрібні жуки, вона передумує й сознається хіба що в кошику зелених слив." },
+          "bad": { "en": "She asks for beetles. The girl, obliging, goes outside to fetch some, and the grey man slides lower.", "uk": "Вона просить жуків. Дівчинка послужливо йде їх шукати, а сірий чоловік сповзає нижче." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The hooded old man with the bad stomach interrupts every answer. What would you give for colic, he asks, and how much, and why that and not the other. For a sick man he is extremely interested in the girl's answers.",
+        "uk": "Дід під каптуром, у якого крутить живіт, перебиває кожну відповідь. Що давати від кольки, питає, скільки й чому саме це. Як на хворого, його надзвичайно цікавить, що скаже дівчинка."
+      },
+      "options": [
+        {
+          "label": { "en": "Study his hands as he gestures", "uk": "Придивитися, як він розмахує руками" },
+          "approach": "hunting", "stake": "time", "gives": "lead",
+          "good": { "en": "Green stains in the creases, a sharp smell of wormwood, and nails cut short the way a person cuts them to dress wounds.", "uk": "У складках шкіри зелень, гострий дух полину, а нігті обрізані коротко, як у тих, хто перев'язує рани." },
+          "bad": { "en": "He slaps your hand away for staring and tells the girl her helpers have no manners.", "uk": "Він ляскає вас по руці за витріщання й каже дівчинці, що її помічники невиховані." }
+        },
+        {
+          "label": { "en": "Tell him to hold his questions", "uk": "Веліти йому притримати язика" },
+          "approach": "intimidation", "stake": "standing", "gives": "lead",
+          "good": { "en": "He falls silent with a sniff that sounds very much like a teacher hearing a good answer from the wrong pupil.", "uk": "Він замовкає й пирхає так, як учителька, що почула добру відповідь не від тієї учениці." },
+          "bad": { "en": "He rises, offended, and starts loudly for the door, then remembers that he is very ill and sits down.", "uk": "Він обурено встає й гучно прямує до дверей, потім згадує, що дуже хворий, і сідає." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Under the bench lies a small leather bag with a needle case and dried yarrow, and the initials on its strap are the same as on the girl's book. The old man snatches his foot over it far too fast for a sufferer.",
+        "uk": "Під лавою лежить шкіряна торбинка з голками й сухим деревієм, а на ремінці ті самі літери, що й на дівчачій книжці. Дід наступає на неї занадто жваво, як на страждальця."
+      },
+      "options": [
+        {
+          "label": { "en": "Lift the hood a little", "uk": "Відгорнути трохи каптур" },
+          "approach": "tactics", "stake": "wound", "gives": "truth",
+          "good": { "en": "A grey plait, a very sharp eye and a finger to the lips. She wants to see what the girl does next.", "uk": "Сива коса, дуже гостре око й палець на губах: вона хоче побачити, що дівчина зробить далі." },
+          "bad": { "en": "The hood stays on, and a heel comes down on your toes with healer's precision.", "uk": "Каптур тримається, а на вашу ногу з лікарською точністю опускається підбор." }
+        },
+        {
+          "label": { "en": "Whisper to him that you know", "uk": "Шепнути йому, що ви все зрозуміли" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "“Then don't spoil it,” says a woman's voice from the depths of the hood. “The girl must learn she can.”", "uk": "«То не псуйте», озивається жіночий голос із глибини каптура. «Дівчинка має дізнатися, що вміє»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The old man gives nothing away, so you turn to the girl. Her margins are full of small notes, in her own hand, about which of the mistress's remedies worked, on whom, and how soon.",
+        "uk": "Дід нічого не виказує, тож ви повертаєтеся до дівчинки. Береги в її книжці списані дрібними нотатками: котрі з майстрининих ліків помогли, кому й як скоро."
+      },
+      "options": [
+        {
+          "label": { "en": "Have her read her own notes aloud", "uk": "Попросити її прочитати власні нотатки" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "Halfway down the page she stops reading and simply knows it. Her voice grows firm and her nose stays inky.", "uk": "Десь посеред сторінки вона кидає читати й просто знає. Голос твердне, а ніс лишається в чорнилі." }
+        },
+        {
+          "label": { "en": "Ask which beast lives near the hunter's path", "uk": "Спитати, які гади водяться на стежці мисливця" },
+          "approach": "bestiary", "stake": "standing", "gives": "clue",
+          "good": { "en": "Adders in the stone wall by the old orchard, she says at once, and only then turns pale.", "uk": "У кам'яній огорожі старого саду гадюки, відповідає вона відразу й тільки тоді блідне." },
+          "bad": { "en": "You list fierce beasts until she is convinced a bear has been at the poor man's ankle.", "uk": "Ви перелічуєте лютих звірів, доки вона не переконується, що до щиколотки добрався ведмідь." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The hunter slides off the bench. His lips are going the colour of his face, and his leg is swelling above the ankle. The girl's hands shake over the page. The old man watches from under the hood and does not move.",
+        "uk": "Мисливець сповзає з лави. Губи в нього вже такі, як лице, а нога набрякає вище щиколотки. Дівчинчині руки тремтять над сторінкою. Дід дивиться з-під каптура й не ворушиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the old man the game is over", "uk": "Сказати дідові, що гру закінчено" },
+          "needs": "truth", "stake": "standing", "gives": "ally",
+          "good": { "en": "The hood goes back. She is already on her knees by the leg, telling the girl where to press.", "uk": "Каптур злітає назад. Вона вже навколішках біля ноги й показує дівчинці, куди тиснути." }
+        },
+        {
+          "label": { "en": "Bind above the swelling and keep him still", "uk": "Перетягти ногу вище набряку й не давати рухатись" },
+          "approach": "hunting", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "The swelling halts at your knot. The hunter opens one eye and asks if this will cost extra.", "uk": "Набряк зупиняється на вашому вузлі. Мисливець розплющує одне око й питає, чи це дорожче." },
+          "bad": { "en": "He kicks the knot loose while he dreams, and you must start again with your teeth.", "uk": "Уві сні він вибрикує вузол, і доводиться в'язати знову, ще й зубами." }
+        },
+        {
+          "label": { "en": "Put the girl in charge and hand her things", "uk": "Поставити дівчинку за старшу й подавати їй" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "She gives one order, then another, and hears herself doing it, and does not stop to be surprised.", "uk": "Вона віддає один наказ, тоді другий, чує себе збоку й не гає часу на подив." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The fire is low, the kettle boils and there is no more time for reading. Somebody must decide how this hunter is to be seen through the night, and the girl looks to you with her book shut.",
+      "uk": "Вогонь пригасає, чайник кипить, а читати вже ніколи. Хтось має вирішити, як доглянути мисливця цієї ночі, і дівчинка з закритою книжкою дивиться на вас."
+    },
+    "options": [
+      { "label": { "en": "Run the night like a siege with her in command", "uk": "Повести ніч, як облогу, під її проводом" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Keep him warm and still until help comes", "uk": "Тримати в теплі й спокої, доки прийде поміч" }, "kind": "safe" },
+      { "label": { "en": "Charge all three and leave the girl to it", "uk": "Здерти з усіх трьох і лишити її саму" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "By dawn the leg is down and the hunter is asking for eggs. The mistress, her hood off at last, says the girl has passed an examination without noticing. The girl very nearly sits down on the floor. Your share comes out of the healer's own jar.",
+      "uk": "На світанку нога спадає, а мисливець просить яєць. Майстриня, вже без каптура, каже, що дівчинка склала іспит, сама того не помітивши. Дівчинка мало не сідає долі. Вашу частку лікарка виймає з власного глечика."
+    },
+    "part": {
+      "en": "The hunter lives to complain about the leg. The mistress takes over before morning and says little about the examination, except that the girl may carry the bag next time. Something for your trouble is found on the shelf.",
+      "uk": "Мисливець доживає до ранку й скаржиться на ногу. Майстриня перебирає все на себе й про іспит мовчить, хіба кидає, що наступного разу торбу носитиме дівчинка. За клопіт вам знаходять щось на полиці."
+    },
+    "fail": {
+      "en": "The night goes badly. The mistress drops all pretence and takes the leg herself, snapping at everyone in turn. The hunter recovers, slowly. The girl cries into her book, and nobody thinks of paying you.",
+      "uk": "Ніч минає кепсько. Майстриня кидає вдавати й береться за ногу сама, гаркаючи на всіх по черзі. Мисливець помалу одужує. Дівчинка плаче над книжкою, а гроші для вас усім вилетіли з голови."
+    },
+    "dark": {
+      "en": "You collect from the woman with the hedgehog, the old man with the stomach and, from the pocket, the hunter. From the road you hear a sharp voice telling the girl to see to that leg. It does not sound like a sick man.",
+      "uk": "Ви берете платню з жінки з їжаком, з діда з животом і з кишені мисливця. Уже з дороги чуєте, як різкий голос велить дівчинці братися за ногу. Голос зовсім не хворий."
+    },
+    "refused": {
+      "en": "You leave the girl flipping pages at great speed. Behind you somebody asks whether hedgehogs are listed under H or under complaints.",
+      "uk": "Ви лишаєте дівчинку гарячково гортати сторінки. Услід хтось питає, чи їжаки записані на літеру ї, чи серед скарг."
+    }
+  }
+}

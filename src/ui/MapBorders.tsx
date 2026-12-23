@@ -3,8 +3,8 @@
 import * as L from "@/shared/land.js";
 import { crossBorder, useGame } from "@/game/store";
 import { translate as t } from "@/lib/i18n";
+import { GLYPHS, GlyphPic } from "@/ui/MapToken";
 
-const SIGN: Record<string, string> = { road: "🚩", ford: "🌊", pass: "⛰️" };
 const nameOf = (world: any, pid: string): string => world?.provinces.find((p: any) => p.id === pid)?.name || pid;
 
 /** The signs, drawn inside the board (`pt` turns a cell into board pixels). */
@@ -19,7 +19,7 @@ export function MapBorders({ pt }: { pt: (x: number, y: number) => [number, numb
         const label = t("map.borderTo", { name: nameOf(g.world, e.to) });
         return (
           <div key={e.to} className="km-border" role="img" aria-label={label} title={label} style={{ left: x, top: y }}>
-            <span>{SIGN[e.kind] || SIGN.road}</span>
+            <span><GlyphPic glyph={["ford", "pass"].includes(e.kind) ? GLYPHS[e.kind] : GLYPHS.road} size={30} /></span>
             <em>{nameOf(g.world, e.to)}</em>
           </div>
         );

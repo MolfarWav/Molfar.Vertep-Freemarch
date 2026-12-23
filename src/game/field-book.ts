@@ -1,7 +1,8 @@
 // The field book: what the page shows of each creature, person, group and place the party has met. The
 // Creatures section is written by the rules (plugins/land, `noteMeeting`, `bookLevel`); People, Groups and
-// Places are read from what the world already keeps (who was met and talked with, the standing numbers, the places found
-// and visited) and what the memory keeps of each person. This file decides which facets are open; it writes nothing.
+// Places are read from the book's own record (`st.field`, written by land as things happen), from what the world
+// holds now, and from what the memory keeps of each person. This file decides which facets are open; it writes nothing of
+// the world.
 // The plain words of every creature are here, in both languages: three short parts, opened one by one (look when met,
 // habits when studied, weakness when full). A model may later word a card once; these stay as the fallback.
 import * as B from "@/shared/battle.js";
@@ -114,6 +115,13 @@ export function skillsShown(all: string[], seen: string[], level: number): { sho
   return { shown, hidden: all.length - shown.length };
 }
 
+/** What a creature on the board can do, as far as the party knows: the book's rule, counting also what it has
+ * done in this very fight (`seen`, the battle's own list), which the book learns only when the fight is over. */
+export function creatureSkillsKnown(st: any, id: string, seen: string[] = []): { shown: string[]; hidden: number } {
+  const all: string[] = (L.CREATURES as Record<string, any>)[id]?.skills || [];
+  return skillsShown(all, [...(st.field?.creatures?.[id]?.skills || []), ...seen], L.bookLevel(st, id));
+}
+
 /** An attribute (3 the usual man) as a word. */
 export const attrWord = (n: number): "weak" | "usual" | "strong" => (n < 3 ? "weak" : n >= 5 ? "strong" : "usual");
 /** An armour tier as a word: none, light (1), medium (2), heavy (3 and up). */
@@ -150,88 +158,168 @@ export function markSeen(save: string, entries: Seen[]): void {
     // no storage: nothing is marked as seen, the marks stay
   }
 }
+const MARKS = 2; // the marks' version: 2 knows People, Groups and Places, lairs among them
+const seeded = new Set<string>(); // the worlds looked at since the page opened
+const SECTION_KEY = /^(person|group|place):/;
+/**
+ * The first time a world is opened on this device with the sections in the book, what is already in them is marked as seen
+ * without a word: an old save would show every place and companion as "New" at once, and a new world its own
+ * start. Marks kept from before the lairs get only the lairs found so far. Once per world; later entries are new.
+ */
+export function seedSeen(save: string, entries: Seen[]): void {
+  if (seeded.has(save)) return;
+  seeded.add(save);
+  const seen = seenLevels(save);
+  if ((seen._v || 0) >= MARKS) return;
+  const had = Object.keys(seen).some((k) => SECTION_KEY.test(k));
+  const quiet = entries.filter((e) => SECTION_KEY.test(e.key) && seen[e.key] === undefined && (!had || /^place:l\d+$/.test(e.key)));
+  markSeen(save, [...quiet, { key: "_v", level: MARKS }]);
+}
+/** Whether an entry is newer than the page has shown (a person only heard of is at level -1). */
+export const isUnseen = (seen: Record<string, number>, key: string, level: number): boolean => (seen[key] ?? -2) < level;
 /** Whether anything in the book is newer than the page has shown. */
-export const bookUnseen = (entries: Seen[], seen: Record<string, number>): boolean => entries.some((c) => (seen[c.key] ?? -1) < c.level);
+export const bookUnseen = (entries: Seen[], seen: Record<string, number>): boolean => entries.some((c) => isUnseen(seen, c.key, c.level));
 
 // ---------- People, Groups and Places ----------
-// Facets open one by one, as the issue proposes: a person shows a name, a face, a trade and a home; then, once the party
-// has talked with them, how they regard the party and the days of the talks; then, after a few talks or once they walk
-// with the party, their manner. A group shows a name; then its leader, once met; then its mood toward the party, as a
-// word, once the party has dealt with it or spoken with the leader. A place shows a name and a kind once found; the rest
-// once the party has been there. The thresholds are first guesses.
-export const KNOWN_TALKS = 3; // talks before a person's manner is written down
+// Facets open one by one, as the issue proposes: a person heard of shows a name and a trade; met, a face and a home; then,
+// once the party has talked with them, how they regard the party and the days of the talks; then, after a few talks or
+// once they walk with the party, their manner. A group shows a name; then its leader, once met; then its mood toward the
+// party, as a word, once the party has dealt with it or spoken with the leader. A place shows a name and a kind once found;
+// the rest once the party has been there. A lair shows what it is once found, and who lives there once the party has stood
+// before them. The thresholds are first guesses.
+// The book's own record (land, `st.field`) comes first: an entry in it stays when the world holds the thing no
+// more, with what the party last knew (`last`). What is current is read from the state while the thing is in it.
+export const KNOWN_TALKS = L.KNOWN_TALKS; // talks before a person's manner is written down
 export const PERSON_LEVELS = ["met", "talked", "known"] as const;
 export const GROUP_LEVELS = ["heard", "known", "close"] as const;
 export const PLACE_LEVELS = ["heard", "visited"] as const;
+/** A person's level as a word: -1 is one only heard of (the three below keep the numbers the "New" marks were kept at). */
+export const personLevel = (n: number): string => PERSON_LEVELS[n] || "heard";
 
-export type PersonCard = {
+/** One way an entry opened: `t` null when the day is not known (a save from before the record). */
+export type Opened = { t: number | null; how: string; by?: string; who?: string; at?: string };
+/** A rumour kept in the book; `wrong` since the party found out that the talk had it wrong. */
+export type News = { id: string; t: number; at: string; k: string; place: string | null; who?: string; good?: string; co?: string; wrong: number | null };
+/** Where a thing of the book is when the state does not hold it: past a border, or lost sight of for good. */
+export type Away = { how: "far" | "lost"; pv: string | null; land: string; t: number };
+type Kept = {
+  opened: Opened[];
+  news: News[];
+  away: Away | null;
+  name: string | null; // the name the book kept, for a thing the state holds no more
+};
+export type PersonCard = Kept & {
   id: string;
   key: string;
-  level: number; // index in PERSON_LEVELS
+  level: number; // index in PERSON_LEVELS, -1 only heard of
   role: string; // the role, "townsfolk" with `trade` its kind
   trade: string | null;
   place: string | null; // home, or null on the road
+  placeName: string | null; // the home's name as the book kept it
   mate: boolean; // walks with the party now
   talks: number;
   first: number | null; // the first and the last talk's world time
   last: number | null;
   tier: number | null; // how they regard the party (land `standingOf`), from the first talk
   traits: string[] | null; // their manner, once known
+  face: { person: any; people: string } | null; // what their face is drawn from, when the state holds them no more
 };
-export type GroupCard = {
-  id: string; // "band", "guild", a lord's person id, or `people.<race>`
+export type GroupCard = Kept & {
+  id: string; // "band", "guild", a lord's person id, or `people.<race>`; another province's `band.<province>`, `guild.<province>`
   key: string;
   kind: "band" | "guild" | "lord" | "people";
   level: number; // index in GROUP_LEVELS
   leader: string | null; // the leader's person id, once met
-  mood: number | null; // the standing number, shown only as its word (land `standingWord`)
+  leaderName: string | null; // their name as the book kept it
+  mood: number | null; // the standing number, shown only as its word (land `standingTier`)
   places: string[]; // found places of theirs
 };
-export type PlaceCard = {
+export type PlaceCard = Kept & {
   id: string;
   key: string;
-  site: boolean; // a place of interest (`st.sites`) rather than a place of the map's list
+  site: boolean; // a place of interest (`st.sites`) or a lair rather than a place of the map's list
+  lair: string | null; // a lair: who lives there ("robbers" or a pack's family), "" while the party has not seen them
   kind: string;
   level: number; // index in PLACE_LEVELS
-  name: string | null; // a site's own name (a place's comes from the store's `placeName`)
   lord: string | null; // whose it is, once visited
+  lordName: string | null;
   attitude: number | null; // how a settlement regards the party, once visited
   people: string[]; // people met who live there
   cleared: boolean;
-  gone: boolean; // a site searched to its end
+  gone: boolean; // a site or lair that is there no more
 };
 
 const SETTLEMENTS = ["town", "village"];
 const homeOf = (p: any): string | null => p.place || (p.folk && p.folk.home) || null;
 const everyone = (st: any): any[] => [...(st.people || []), ...(st.fighters || []), ...(st.folk || [])];
+const record = (st: any, sec: string): Record<string, any> => (st.field && st.field[sec]) || {};
+const has = (e: any, how: string): boolean => !!e && (e.opened || []).some((o: Opened) => o.how === how);
+const awayOf = (st: any, last: any): Away => {
+  const here = (st.province && st.province.id) || null;
+  const pv = (last && last.pv) || null;
+  return { how: pv !== here ? "far" : "lost", pv, land: (last && last.land) || "", t: Number(last && last.t) || 0 };
+};
+// the rumours that name this thing, oldest first; one that turned out wrong says since when, and never what the truth is
+const newsWhere = (st: any, hit: (n: any) => boolean): News[] =>
+  ((st.field && st.field.news) || []).filter(hit).map((n: any) => ({ id: n.id, t: n.t, at: n.at, k: n.k, place: n.place || null, ...(n.who ? { who: n.who } : {}), ...(n.good ? { good: n.good } : {}), ...(n.co ? { co: n.co } : {}), wrong: n.real && n.fixed != null ? n.fixed : null }));
+const kept = (e: any): Opened[] => (e ? e.opened.slice().sort((a: Opened, b: Opened) => (a.t ?? -1) - (b.t ?? -1)) : []);
 
-/** Everyone the party has met, the latest talk first, then by id. */
+/** Everyone the party has met or heard of, the latest talk first, those only heard of last, then by id. */
 export function personCards(st: any): PersonCard[] {
   if (!st) return [];
   const mates = new Set(((st.party && st.party.mates) || []).map((m: any) => m.id));
+  const rec = record(st, "people");
   const out: PersonCard[] = [];
+  const live = new Set<string>();
   for (const p of everyone(st)) {
-    if (!p || !p.met) continue;
+    if (!p || !(p.met || rec[p.id])) continue;
+    live.add(p.id);
+    const e = rec[p.id];
     const seen = p.seen && Number(p.seen.n) > 0 ? p.seen : null;
     const talks = seen ? Number(seen.n) : 0;
     const mate = mates.has(p.id);
-    const level = talks >= KNOWN_TALKS || mate ? 2 : talks > 0 ? 1 : 0;
+    const level = talks >= KNOWN_TALKS || mate || has(e, "known") ? 2 : talks > 0 || has(e, "talked") ? 1 : p.met || has(e, "met") ? 0 : -1;
     out.push({
       id: p.id,
       key: `person:${p.id}`,
       level,
       role: p.role,
       trade: p.role === "townsfolk" && p.folk ? p.folk.kind : null,
-      place: mate ? null : homeOf(p),
+      place: mate || level < 0 ? null : homeOf(p),
+      placeName: null,
       mate,
       talks,
       first: seen ? Number(seen.first) : null,
       last: seen ? Number(seen.last) : null,
       tier: level >= 1 ? L.standingOf(p.bond).tier : null,
       traits: level >= 2 ? (p.traits || []).slice() : null,
+      face: null,
+      opened: kept(e), news: newsWhere(st, (n) => n.who === p.id), away: null, name: null,
     });
   }
-  return out.sort((a, b) => (b.last ?? -1) - (a.last ?? -1) || a.id.localeCompare(b.id));
+  for (const [id, e] of Object.entries(rec)) {
+    const w = e.last;
+    if (live.has(id) || !w) continue;
+    const level = has(e, "known") ? 2 : has(e, "talked") ? 1 : has(e, "met") ? 0 : -1;
+    out.push({
+      id,
+      key: `person:${id}`,
+      level,
+      role: w.role || "townsfolk",
+      trade: w.trade || null,
+      place: level < 0 ? null : w.home || null,
+      placeName: w.homeName || null,
+      mate: false,
+      talks: w.talks || 0,
+      first: w.first ?? null,
+      last: w.last ?? null,
+      tier: level >= 1 && w.tier != null ? w.tier : null,
+      traits: level >= 2 ? (w.traits || []).slice() : null,
+      face: { person: { id, role: w.role, sex: w.sex, place: w.home || null, traits: w.traits || [], ...(w.look ? { look: w.look } : {}), ...(w.trade ? { folk: { kind: w.trade, home: w.home, ...(w.fig ? { fig: w.fig } : {}), ...(w.old ? { old: 1 } : {}) } } : {}) }, people: L.raceOf(w.race) },
+      opened: kept(e), news: newsWhere(st, (n) => n.who === id), away: awayOf(st, w), name: w.name || null,
+    });
+  }
+  return out.sort((a, b) => Number(b.level >= 0) - Number(a.level >= 0) || (b.last ?? -1) - (a.last ?? -1) || a.id.localeCompare(b.id));
 }
 
 const metPerson = (st: any, id: string | null | undefined): boolean => !!id && !!(L.personById(st, id) || {}).met;
@@ -240,71 +328,127 @@ const groupLevel = (leader: boolean, mood: boolean): number => (leader && mood ?
 // the found places a lord holds: a settlement whose node names them its liege, or the castle they sit in
 const heldBy = (st: any, lordId: string): string[] =>
   (st.places || []).filter((p: any) => p.found && ((st.econ && st.econ.nodes && st.econ.nodes[p.id] && st.econ.nodes[p.id].liege === lordId) || ((p.kind === "castle" || p.kind === "fortress") && (L.personById(st, lordId) || {}).place === p.id))).map((p: any) => p.id);
-// the party has dealt with the band: a line of the log names it (a fight, a toll, a run, a wave through)
-const bandInLog = (st: any): boolean => (st.log || []).some((e: any) => e && e.a === "band" && ["fight", "paid", "fled", "waved"].includes(e.k));
+const BAND_NEWS = ["raid", "recruit", "swell"];
 
-/** The groups the party knows of: the guild (the party is of it), the band once met or dealt with, a lord's house once
- *  the lord is met or one of their places found, and a people once one of its settlements is visited. */
+/** The groups the party knows of: the guild (the party is of it), the band once met, dealt with or talked about by name, a
+ *  lord's house once the lord is met or heard of or one of their places found, and a people once one of its settlements is
+ *  visited. One left behind a border, or whose number has drifted back to 0, stays. */
 export function groupCards(st: any): GroupCard[] {
   if (!st) return [];
   const out: GroupCard[] = [];
+  const rec = record(st, "groups");
+  const far = Object.entries(record(st, "places")).filter(([id, e]) => e.last && !L.bookLive(st, "places", id));
   const put = (id: string, kind: GroupCard["kind"], leaderId: string | null, moodKey: string | null, places: string[]) => {
+    const e = rec[id];
     const leader = metPerson(st, leaderId);
-    const mood = moodKey !== null && (hasMood(st, moodKey) || leader);
-    out.push({ id, key: `group:${id}`, kind, level: moodKey === null ? (places.length ? 1 : 0) : groupLevel(leader, mood), leader: leader ? leaderId : null, mood: mood && moodKey !== null ? L.factionStanding(st, moodKey) : null, places });
+    const mood = moodKey !== null && (hasMood(st, moodKey) || leader || has(e, "dealt"));
+    const about = kind === "band" ? (n: any) => BAND_NEWS.includes(n.k) : kind === "lord" ? (n: any) => n.who === id : () => false;
+    out.push({
+      id, key: `group:${id}`, kind, level: moodKey === null ? (places.length ? 1 : 0) : groupLevel(leader, mood), leader: leader ? leaderId : null, leaderName: null, mood: mood && moodKey !== null ? L.factionStanding(st, moodKey) : null, places,
+      opened: kept(e), news: newsWhere(st, about).filter((n) => kind !== "band" || !n.place || !!L.placeById(st, n.place)), away: null, name: null,
+    });
   };
   const guild = st.guild || {};
   const master = (st.people || []).find((p: any) => p.role === "guildmaster");
   const hall = guild.place ? L.placeById(st, guild.place) : null;
-  put("guild", "guild", master ? master.id : null, "guild", hall && hall.found ? [hall.id] : []);
+  put(L.bookKey(st, "guild"), "guild", master ? master.id : null, "guild", hall && hall.found ? [hall.id] : []);
   const band = st.band;
-  if (band && (metPerson(st, band.leader) || hasMood(st, "band") || bandInLog(st))) put("band", "band", band.leader || null, "band", []);
+  const bandId = L.bookKey(st, "band");
+  if (band && (rec[bandId] || metPerson(st, band.leader) || hasMood(st, "band"))) put(bandId, "band", band.leader || null, "band", []);
   for (const lord of (st.people || []).filter((p: any) => p.role === "lord")) {
     const places = heldBy(st, lord.id);
-    if (lord.met || places.length || hasMood(st, lord.id)) put(lord.id, "lord", lord.id, lord.id, places);
+    if (rec[lord.id] || lord.met || places.length || hasMood(st, lord.id)) put(lord.id, "lord", lord.id, lord.id, places);
+  }
+  // left behind: another province's band and guild hall, a lord of another land
+  for (const [id, e] of Object.entries(rec)) {
+    const w = e.last;
+    if (!w || id.startsWith("people.") || L.bookLive(st, "groups", id)) continue;
+    const kind = (["band", "guild"] as const).find((k) => id === k || id.startsWith(`${k}.`)) || "lord";
+    const leader = has(e, "leader");
+    const mood = leader || has(e, "dealt");
+    out.push({
+      id, key: `group:${id}`, kind, level: groupLevel(leader, mood), leader: leader ? w.leader || null : null, leaderName: w.leaderName || null, mood: mood ? Number(w.mood) || 0 : null,
+      places: kind === "guild" ? (w.home ? [w.home] : []) : kind === "band" ? [] : far.filter(([, x]) => x.last.lord === id).map(([pid]) => pid),
+      opened: kept(e), news: kind !== "lord" ? [] : newsWhere(st, (n) => n.who === id), away: awayOf(st, w), name: (kind === "guild" ? w.homeName : w.name) || null,
+    });
   }
   const visited = new Set<string>((st.party && st.party.visited) || []);
   for (const race of L.RACES as string[]) {
     const places = (st.places || []).filter((p: any) => SETTLEMENTS.includes(p.kind) && L.raceOf(p.race) === race && p.found);
-    if (places.some((p: any) => visited.has(p.id))) put(`people.${race}`, "people", null, null, places.map((p: any) => p.id));
+    const old = far.filter(([, x]) => x.last.race === race).map(([pid]) => pid);
+    if (rec[`people.${race}`] || places.some((p: any) => visited.has(p.id))) put(`people.${race}`, "people", null, null, [...places.map((p: any) => p.id), ...old]);
   }
   return out;
 }
 
-/** The places found on the map and the places of interest seen, those the party has been to first. */
+/** The places found on the map, the places of interest and the lairs seen, those the party has been to first; then what the
+ *  world holds no more, and other provinces' places. */
 export function placeCards(st: any): PlaceCard[] {
   if (!st) return [];
   const visited = new Set<string>((st.party && st.party.visited) || []);
   const people = everyone(st).filter((p: any) => p && p.met);
+  const rec = record(st, "places");
+  const book = record(st, "people");
   const out: PlaceCard[] = [];
+  const base = (id: string) => ({ id, key: `place:${id}`, lair: null, lord: null, lordName: null, attitude: null, people: [] as string[], cleared: false, gone: false, opened: kept(rec[id]), news: newsWhere(st, (n) => n.place === id), away: null, name: null });
   for (const p of st.places || []) {
     if (!p.found) continue;
-    const been = visited.has(p.id);
+    const been = visited.has(p.id) || has(rec[p.id], "visited");
     const plate: any = been ? L.placePlate(st, p.id) : null;
+    const gone = been ? Object.keys(book).filter((id) => book[id].last && book[id].last.home === p.id && has(book[id], "met") && !L.personById(st, id)) : [];
     out.push({
-      id: p.id,
-      key: `place:${p.id}`,
+      ...base(p.id),
       site: false,
       kind: p.kind,
       level: been ? 1 : 0,
-      name: null,
       lord: plate && plate.lord ? plate.lord : been && (p.kind === "castle" || p.kind === "fortress") ? ((st.people || []).find((x: any) => x.role === "lord" && x.place === p.id) || {}).id || null : null,
       attitude: been && SETTLEMENTS.includes(p.kind) ? L.placeAttitude(st, p.id) : null,
-      people: been ? people.filter((x: any) => homeOf(x) === p.id).map((x: any) => x.id) : [],
+      people: been ? [...people.filter((x: any) => homeOf(x) === p.id).map((x: any) => x.id), ...gone] : [],
       cleared: !!p.cleared,
-      gone: false,
     });
   }
   for (const s of st.sites || []) {
     if (!s.found) continue;
-    const been = !!(s.used || s.gone || (s.log && s.log.length));
-    out.push({ id: s.id, key: `place:${s.id}`, site: true, kind: s.kind, level: been ? 1 : 0, name: s.name || null, lord: null, attitude: null, people: [], cleared: false, gone: !!s.gone });
+    // `gone` without a search: a cart left on the road that was there only for a while
+    out.push({ ...base(s.id), site: true, kind: s.kind, level: s.used || has(rec[s.id], "searched") ? 1 : 0, name: s.name || null, gone: !!s.gone });
   }
-  return out.sort((a, b) => b.level - a.level || Number(a.site) - Number(b.site) || a.id.localeCompare(b.id, undefined, { numeric: true }));
+  for (const l of st.lairs || []) {
+    if (!l.found) continue;
+    const seen = has(rec[l.id], "seen");
+    out.push({ ...base(l.id), site: true, kind: "lair", lair: seen ? lairOf(l.foe) : "", level: seen ? 1 : 0 });
+  }
+  for (const [id, e] of Object.entries(rec)) {
+    const w = e.last;
+    if (!w || L.bookLive(st, "places", id)) continue;
+    const lair = w.kind === "lair";
+    const been = has(e, lair ? "seen" : w.site ? "searched" : "visited");
+    const away = awayOf(st, w);
+    out.push({
+      ...base(id),
+      site: lair || !!w.site,
+      kind: w.kind || "ruins",
+      level: been ? 1 : 0,
+      lair: lair ? (been ? w.foe || "" : "") : null,
+      lord: been ? w.lord || null : null,
+      lordName: been ? w.lordName || null : null,
+      attitude: been && w.att != null ? w.att : null,
+      people: been ? Object.keys(book).filter((x) => book[x].last && book[x].last.home === id && has(book[x], "met")) : [],
+      cleared: !!w.cleared || has(e, "cleared"),
+      gone: has(e, "gone") || (away.how === "lost" && !has(e, "cleared")),
+      away,
+      name: lair ? null : w.name || null,
+    });
+  }
+  return out.sort((a, b) => Number(!!a.away) - Number(!!b.away) || b.level - a.level || Number(a.site) - Number(b.site) || a.id.localeCompare(b.id, undefined, { numeric: true }));
 }
+const lairOf = (foe: any): string => (foe && foe.kind === "robbers" ? "robbers" : (foe && foe.family) || "wolves");
 
 /** Every entry of the book with its level, for the new marks and the dock's dot. */
 export function bookEntries(st: any): Seen[] {
   if (!st) return [];
   return [...bookCards(st).map((c) => ({ key: c.id, level: c.level })), ...personCards(st), ...groupCards(st), ...placeCards(st)].map((c) => ({ key: c.key, level: c.level }));
 }
+
+/** The key of the player's note on an entry (land `setNote`): the entry's own, a creature's with its section before it. */
+export const noteKey = (key: string): string => (key.includes(":") ? key : `creature:${key}`);
+export const noteOf = (st: any, key: string): string => (st && st.field && st.field.notes && st.field.notes[noteKey(key)]) || "";

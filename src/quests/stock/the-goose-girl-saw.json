@@ -1,0 +1,121 @@
+{
+  "id": "the-goose-girl-saw",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "What the geese saw", "uk": "Що бачили гуси" },
+  "asker": { "en": "A goose girl with a switch", "uk": "Гусятниця з лозиною" },
+  "trouble": {
+    "en": "A tinker was robbed on this very road, and my geese saw who did it. Geese see everything. I can tell you what they say, I speak goose. Only ask them nicely, the gander bites.",
+    "uk": "Отут на дорозі обікрали лудильника, а мої гуси бачили, хто це зробив. Гуси все бачать. Я вам перекажу, що вони кажуть, я ж по-гусячому розумію. Тільки питайте чемно, бо гусак щипається."
+  },
+  "truth": {
+    "en": "The girl saw the robbery herself. The robber is her uncle, who has fed her whole family since her father died, and she wants him found without being the one who said it.",
+    "uk": "Дівчина сама бачила крадіжку. Злодій її дядько, що годує всю їхню родину, відколи не стало батька. Вона хоче, щоб правда вийшла наверх, але не з її вуст."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A tinker sits in the ditch with an empty pack and a bump on his head, and he is in no mood for geese. Above him a goose girl leans on her switch and says her flock saw the robbery, every feather of it. The gander stretches out his neck and hisses at each of you in turn, fairly, missing nobody.",
+        "uk": "Лудильник сидить у рові з порожньою торбою й ґулею на лобі, і йому зараз не до гусей. Над ним стоїть гусятниця, спершись на лозину, і каже, що її гуси бачили крадіжку від початку до кінця. Гусак витягає шию й сичить на кожного з вас по черзі, чесно, нікого не минаючи."
+      },
+      "options": [
+        {
+          "label": { "en": "Put your questions to the gander, through her", "uk": "Розпитати гусака, а вона хай перекладає" },
+          "approach": "taming", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "The gander honks; she translates: a big man, one foot dragging, a grey cap with a jay's feather. A remarkably observant gander.", "uk": "Гусак ґелґоче, а вона перекладає: здоровий чолов'яга, одну ногу волочить, сіра шапка із сойчиним пером. Напрочуд спостережливий гусак." },
+          "bad": { "en": "The gander answers by pinching your hand. She translates that too: “He says go away.”", "uk": "Гусак відповідає тим, що щипає вас за руку. Вона перекладає й це: «Каже, щоб ішли собі»." }
+        },
+        {
+          "label": { "en": "Study the ground round the ditch", "uk": "Оглянути землю коло рову" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "Boot prints, the left heel scoring the dust, lead off across the field towards a willow. Goose feet run over them: the flock went the same way, later.", "uk": "Сліди чобіт, ліва п'ята скородить порох, ведуть через поле до верби. Поверх них гусячі лапки: гуси пройшли туди ж, тільки пізніше." },
+          "bad": { "en": "The flock has trampled the ditch into goose porridge. The gander watches you search with open contempt.", "uk": "Гуси так утоптали рів, що там тепер сама гусяча каша. Гусак дивиться, як ви шукаєте, з відвертою зневагою." }
+        },
+        { "label": { "en": "Leave the geese to their gossip", "uk": "Хай гуси пліткують без вас" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The girl drives the flock along the edge of the field and translates as she goes, though nobody asked. The geese, she says, know the man well. The geese say he is not wicked. The geese say a good deal, and all the while she looks anywhere but at the willow and the yard behind it.",
+        "uk": "Дівчина жене гусей понад полем і перекладає на ходу, хоч ніхто й не просив. Гуси, каже, того чоловіка добре знають. Гуси кажуть, що він не злий. Гуси багато чого кажуть, а вона тим часом дивиться куди завгодно, тільки не на вербу й не на двір за нею."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what she saw herself, not the geese", "uk": "Спитати, що бачила вона сама, а не гуси" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "She sets her chin: she saw nothing, the geese did. Then, quieter: “The geese say uncle brings us bread. The geese don't want him hanged.”", "uk": "Вона задирає підборіддя: нічого вона не бачила, то гуси. А тоді тихіше: «Гуси кажуть, що дядько нам хліб носить. Гуси не хочуть, щоб його вішали»." },
+          "bad": { "en": "“Geese, not me!” She drives the flock a few steps off and sulks there in two voices, her own and the gander's.", "uk": "«Гуси, а не я!» Вона відганяє гусей на кілька кроків і дметься там на два голоси, свій і гусаків." }
+        },
+        {
+          "label": { "en": "Slip after the gander towards the willow", "uk": "Тихенько піти за гусаком до верби" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Past the willow is a crooked yard. A big man with a limp is sorting needles and buttons into a jar, slowly, like someone who never had so many.", "uk": "За вербою кривий двір. Кремезний чоловік, накульгуючи, розкладає по слоїку голки й ґудзики, повільно, як той, у кого їх зроду стільки не було." },
+          "bad": { "en": "The gander gives you away at the top of his voice. A yard dog joins in, and your ankle meets it before you reach the gate.", "uk": "Гусак видає вас на все горло. Підтягується й дворовий пес, і ваша кісточка зустрічає його раніше, ніж хвіртку." }
+        },
+        {
+          "label": { "en": "Pay her for the translating", "uk": "Заплатити їй за переклад" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "She bites the coin like a grown trader and tucks it away. Then, to the gander, loud enough for you: “Don't you tell them it was uncle.”", "uk": "Вона пробує монету на зуб, як справжня перекупка, і ховає. А тоді каже гусакові, так, щоб ви почули: «Ти тільки не кажи їм, що то дядько»." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The word is out, and the girl looks frightened of it. Since her father died, she tells the gander, uncle feeds them all: her mother, the little ones, the geese. He carried sacks at the mill until his leg went bad. The gander listens with his head on one side, as if he had never heard it before.",
+        "uk": "Слово вже вилетіло, і дівчина сама його злякалася. Відколи нема батька, каже вона гусакові, дядько годує всіх: матір, малих і гусей. Він носив мішки на млині, поки нога не підвела. Гусак слухає, схиливши голову, наче чує це вперше."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise nobody will know who told", "uk": "Пообіцяти, що ніхто не знатиме, хто сказав" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She nods and wipes her nose on her sleeve. From here on the gander leads, and the girl walks behind you.", "uk": "Вона киває й витирає носа рукавом. Далі веде гусак, а дівчина йде позаду вас." }
+        },
+        {
+          "label": { "en": "Ask what uncle meant to do with the pack", "uk": "Спитати, що дядько думав робити з торбою" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "Sell the needles at the fair and buy a cow, she says. He has talked about a cow for ages. The tinker's needles would not buy a calf's ear.", "uk": "Продати голки на ярмарку й купити корову, каже вона. Про корову він говорить уже давно. Тільки за лудильникові голки й вуха від теляти не купиш." },
+          "bad": { "en": "“He meant nothing! The geese meant it!” And not another word can be got out of her.", "uk": "«Нічого він не думав! То гуси думали!» І більше з неї слова не витягнеш." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The flock decides for everybody and waddles off straight across the field. The girl trails after it, translating less and less. The tinker limps behind you, rubbing his bump and muttering that if a goose can be a witness, then he is a lord.",
+        "uk": "Гуси вирішують за всіх і чвалають навпростець через поле. Дівчина плентається за ними й перекладає дедалі менше. Лудильник шкандибає позаду, тре ґулю й бурмоче, що коли гуска свідок, то він пан."
+      },
+      "options": [
+        {
+          "label": { "en": "Let the gander lead the way", "uk": "Пустити гусака попереду" },
+          "approach": "taming", "stake": "wound", "gives": "opened",
+          "good": { "en": "The gander marches straight to a gap in a hedge and waits there, offended that you are so slow.", "uk": "Гусак марширує просто до проламу в живоплоті й чекає там, ображений, що ви такі повільні." },
+          "bad": { "en": "The gander leads you through nettles, then turns round to see how you liked them.", "uk": "Гусак веде вас кропивою, а тоді обертається глянути, чи сподобалося." }
+        },
+        {
+          "label": { "en": "Ask the tinker what exactly he lost", "uk": "Розпитати лудильника, що саме пропало" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Needles, buttons, a pot half mended, and his good awl with a bone handle. “Somebody's using it already,” he says. He does not know how right he is.", "uk": "Голки, ґудзики, недолатаний казанок і добре шило з кістяною колодочкою. «Хтось уже ним орудує», каже він. Він і не знає, наскільки має рацію." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Behind the willow is the crooked yard. A big man sits on the doorstep with the tinker's pack at his feet and mends a child's shoe with the tinker's own awl. He sees you, then the tinker, then the girl at the gate, and his face slowly goes grey. The girl translates nothing now.",
+      "uk": "За вербою кривий двір. На порозі сидить кремезний чоловік, коло ніг лудильникова торба, і латає дитячий черевичок лудильниковим же шилом. Він бачить вас, потім лудильника, потім дівчину коло хвіртки, і обличчя в нього поволі сіріє. Дівчина вже нічого не перекладає."
+    },
+    "options": [
+      { "label": { "en": "Talk him into handing it back himself", "uk": "Умовити його самому віддати торбу" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Take the pack and name no witness", "uk": "Забрати торбу й не називати свідка" }, "kind": "safe" },
+      { "label": { "en": "Take his silver and lead the tinker astray", "uk": "Взяти в нього срібло й завести лудильника на хибний слід" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He gives back the pack and the awl, and the half-mended shoe for good measure. The tinker looks at the shoe, then at the leg, and says he happens to need a man to carry his pack round the villages. They haggle all the way to the gate. You are paid out of the pack, and the gander sees you to the road.", "uk": "Він віддає торбу й шило, а на додачу ще й недолатаний черевичок. Лудильник дивиться на черевичок, потім на ногу й каже, що йому якраз треба, хто носив би торбу по селах. Торгуються вони аж до хвіртки. Вам платять із тієї ж торби, а гусак проводжає вас до дороги." },
+    "part": { "en": "The tinker gets his pack back, a few needles short, and pays you a little with a sour face. Nobody says the word uncle. The girl drives her flock past you without a glance, but the gander nods. Or perhaps he was only pecking at something.", "uk": "Лудильник дістає торбу назад, без кількох голок, і кисло платить вам дещицю. Слова «дядько» не каже ніхто. Дівчина жене гусей повз вас і не дивиться, зате гусак киває. А може, то він щось клював." },
+    "fail": { "en": "While you talk, the man is over the back fence with the pack and the bad leg, quicker than seemed possible. The girl shrugs: the geese say he will be back for supper. The tinker says something about geese that cannot be repeated.", "uk": "Поки ви говорите, чоловік уже за задньою огорожею, разом із торбою й хворою ногою, і то швидше, ніж здавалося можливим. Дівчина знизує плечима: гуси кажуть, що до вечері вернеться. Лудильник каже про гусей таке, чого не повториш." },
+    "dark": { "en": "The man pays gladly, and you walk the tinker a long way round to quite another village. The girl saw it all from the gate. From the road you glance back: the whole flock stands at the edge of the field, hissing after you.", "uk": "Чоловік платить охоче, а ви довгою дорогою водите лудильника до зовсім іншого села. Дівчина все бачила від хвіртки. Коли ви озираєтеся з дороги, уся гусяча зграя стоїть на краю поля й сичить вам услід." },
+    "refused": { "en": "Behind you the gander hisses a long sentence. It needs no translating.", "uk": "За спиною гусак сичить вам услід довге речення. Перекладати його не треба." }
+  }
+}

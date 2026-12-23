@@ -1,0 +1,172 @@
+{
+  "id": "nobody-believes-the-taxman",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Nobody believes the taxman", "uk": "Збирач, якому ніхто не вірить" },
+  "asker": { "en": "A ragged man", "uk": "Обідраний чоловік" },
+  "trouble": {
+    "en": "I am the tax collector. They took my horse and papers on the road, and here people laugh and say collectors never look this miserable. They gave me a rake to earn my soup with. Help me prove that I am who I am.",
+    "uk": "Я збирач податків. На дорозі в мене забрали коня й папери, а тут сміються й кажуть, що збирачі такими нещасними не бувають. Дали граблі, щоб заробив на юшку. Допоможіть довести, що я це я."
+  },
+  "truth": {
+    "en": "He is the real one. The village elder found the papers in a ditch and hid them: last year a blot in the book made the village pay twice.",
+    "uk": "Він справжній. Папери знайшов у рові староста й сховав: торік через ляпку в книзі село заплатило двічі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A ragged man with a rake stands in the middle of the village while the children play at taxes: they take his button, write a receipt in the dust and give it back. The grown-ups laugh till they cry. He says he really is the collector, only without his papers, and that makes it funnier still.",
+        "uk": "Обідраний чоловік стоїть із граблями посеред села, а дітлахи граються в податки: забирають у нього ґудзика, пишуть на землі розписку й віддають назад. Дорослі сміються до сліз. Він каже, що справді збирає податки, тільки без паперів, і від цього всім іще веселіше."
+      },
+      "options": [
+        {
+          "label": { "en": "Examine him on taxes, like a schoolboy", "uk": "Поганяти його по податках, як на іспиті" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "He knows what is due on a goose, what is due on a beehive, and why a widow with a hive pays less than a widow without one. Nobody learns that for a joke.", "uk": "Він знає, скільки беруть із гуски, скільки з вулика і чому вдова з вуликом платить менше, ніж без нього. Жартома такого не вивчиш." },
+          "bad": { "en": "He answers in full, with the exceptions. By the third goose you can't keep your eyes open.", "uk": "Він відповідає докладно, з винятками. На третій гусці у вас злипаються очі." }
+        },
+        {
+          "label": { "en": "Ask people what is so funny", "uk": "Розпитати людей, що тут смішного" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“A real one would demand, and this one asks,” says an old woman with a bucket. Then she glances back at the elder's house and adds that she knows nothing else.", "uk": "«Справжній би вимагав, а цей просить», каже баба з відром. Тоді озирається на хату старости й додає, що більше нічого не знає." },
+          "bad": { "en": "They ask if you are his assistants by any chance, and which of you is in charge of collecting hens.", "uk": "Вас питають, чи ви, бува, не його помічники, і хто тоді з вас збирає курей." }
+        },
+        { "label": { "en": "Wish him good soup", "uk": "Побажати йому доброї юшки" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The collector takes you to where he was waylaid. A roadside ditch, trampled grass, a broken branch. “They took the coat, they took the horse, they took the bag of papers,” he says, pointing. “Now what do robbers want with a tax book? They can't read. I asked.”",
+        "uk": "Збирач веде вас туди, де його перестріли. Придорожній рів, потолочена трава, зламана гілка. «Кожух узяли, коня взяли, торбу з паперами теж», показує він. «Ну нащо розбійникам податкова книга? Вони ж неписьменні. Я питав»."
+      },
+      "options": [
+        {
+          "label": { "en": "Go through the ditch on your knees", "uk": "Облазити рів на колінах" },
+          "approach": "scouting", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "There is a neat square pressed in the mud: the bag lay here. The robbers threw it away at once, and somebody in good boots, with a walking stick, picked it up.", "uk": "У багнюці відбився рівний квадрат: тут лежала торба. Розбійники кинули її зразу, а підібрав хтось у добрих чоботях і з ціпком." },
+          "bad": { "en": "The ditch is deeper than it looks and thick with thistles. There is no bag in it. There are fewer thistles now, too.", "uk": "Рів глибший, ніж здається, і густо зарослий будяками. Торби там нема. Будяків тепер теж менше." }
+        },
+        {
+          "label": { "en": "Follow the horse's tracks", "uk": "Піти кінським слідом" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "The horse threw its new master behind the first bush and went where it was used to going: to people and oats. The tracks turn back to the village.", "uk": "Кінь скинув нового господаря за першим кущем і пішов, куди звик: до людей і до вівса. Слід повертає в село." },
+          "bad": { "en": "There are plenty of tracks, because the herd is driven this way. You follow the most promising ones and arrive at a cow.", "uk": "Слідів багато, бо тут ганяють череду. Ви йдете за найпевнішим і приходите до корови." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The tracks end in the miller's barn. A horse is standing there, and the miller is rubbing soot over the white star on its forehead. “That's my mare,” he says. The horse turns its head to look at you. It is certainly not a mare.",
+        "uk": "Слід кінчається в клуні мірошника. Там стоїть кінь, а мірошник замазує йому сажею білу зірку на лобі. «Це моя кобила», каже він. Кінь повертає до вас голову. Кінь точно не кобила."
+      },
+      "options": [
+        {
+          "label": { "en": "Call the horse over to the collector", "uk": "Покликати коня до збирача" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The horse walks straight to the collector, pushes its face into his chest and wipes the star clean on him. The miller says he has never seen such a coincidence.", "uk": "Кінь іде просто до збирача, тицяється йому в груди й витирає об нього зірку. Мірошник каже, що такого збігу ще не бачив." },
+          "bad": { "en": "The horse remembers that the last man to call it was a robber. It opens the barn door with you.", "uk": "Кінь пам'ятає, що останнім його кликав розбійник. Ворота клуні він відчиняє вами." }
+        },
+        {
+          "label": { "en": "Ask the miller what one gets for stolen horses", "uk": "Спитати мірошника, що дають за крадених коней" },
+          "approach": "intimidation", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "“I was only asked to keep it!” swears the miller. “The elder said to.” And he claps both hands over his mouth. Both are covered in soot.", "uk": "«Мені його на схов дали!» божиться мірошник. «Староста просив». І затуляє рота обома руками, а руки в сажі." },
+          "bad": { "en": "The miller calls his sons. There are five of them, and each wants to hear the question from the beginning.", "uk": "Мірошник гукає синів. Їх п'ятеро, і кожен хоче почути запитання від початку." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "On the way back you run into the same children. They are still playing at taxes, only now their receipts are the real thing: they have a red wax seal, slightly bitten. “It's ours,” says the smallest. “It was lying about in the village.”",
+        "uk": "Дорогою назад вам трапляються ті самі дітлахи. Вони й далі граються в податки, тільки розписки в них тепер справжні: з червоною сургучною печаткою, трохи надкушеною. «Це наше», каже найменша. «Воно в селі валялося»."
+      },
+      "options": [
+        {
+          "label": { "en": "Put the smallest in charge and demand a report", "uk": "Призначити найменшу головною й вимагати звіту" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "noticed",
+          "good": { "en": "“Wax, one piece, found by me, under the elder's window, only a little eaten,” she reports, standing very straight.", "uk": "«Сургуч один, знайшла я, під вікном у старости, з'їла небагато», доповідає вона, виструнчившись." },
+          "bad": { "en": "The smallest takes charge, appoints four collectors, and they collect from you. The whole village is watching.", "uk": "Найменша стає головною, призначає собі чотирьох збирачів, і вони беруть податок із вас. На очах у всього села." }
+        },
+        {
+          "label": { "en": "Play along by all the rules", "uk": "Погратися з ними за всіма правилами" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "You pay in fir cones, swear, and beg for more time. In return they show you the window where the wax was lying. It is the elder's window.", "uk": "Ви платите шишками, лаєтеся й просите відстрочки. За це вам показують вікно, під яким лежав сургуч. Вікно старостине." }
+        },
+        {
+          "label": { "en": "Buy the seal off them", "uk": "Викупити печатку" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "They bargain better than their parents. The collector takes the seal in two fingers and all but kisses it: his own, the real one, teeth marks and all.", "uk": "Торгуються вони краще за батьків. Збирач бере печатку двома пальцями й мало не цілує: його, справжня, хоч і погризена." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There is a party at the inn: the village is drinking to a year without taxes and treating everyone, you a little too generously. Nobody is hiding anything. It is just that whenever you come near, the talk turns to turnips. The elder sits in the corner, not drinking, and smiles as if he had toothache.",
+        "uk": "У корчмі гуляють: громада п'є за рік без податків і частує всіх, а вас надто щедро. Ніхто нічого не приховує. Просто щойно ви підходите, розмова завертає на ріпу. Староста сидить у кутку, не п'є і всміхається так, ніби йому болить зуб."
+      },
+      "options": [
+        {
+          "label": { "en": "Pretend to fall asleep, and listen", "uk": "Прикинутися, що заснули, і слухати" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "“What if he's real?” they whisper above you. “The elder says he isn't.” “How does he know?” “Well, he's read the papers.” And then it is turnips again.", "uk": "«А як він справжній?» шепочуть над вами. «Староста каже, що ні». «А звідки він знає?» «Та він же папери читав». І знову про ріпу." },
+          "bad": { "en": "You pretend so well that you do fall asleep. You wake up with a turnip under your head.", "uk": "Ви прикидаєтеся так добре, що засинаєте. Прокидаєтеся з ріпою під головою." }
+        },
+        {
+          "label": { "en": "Mention that mocking a collector lands a whole village in jail", "uk": "Згадати, що за глум зі збирача садять усе село" },
+          "approach": "deceit", "stake": "standing", "gives": "wary", "risks": "suspected",
+          "good": { "en": "It goes quiet. Three men suddenly recall that the rake is theirs, and bring the collector a bench, a bowl and somebody's coat.", "uk": "Стає тихо. Троє чоловіків раптом пригадують, що граблі їхні, і несуть збирачеві лавку, миску й чийсь кожух." },
+          "bad": { "en": "The village laughs louder than ever. You are handed rakes too, the best they have.", "uk": "Громада регоче ще дужче. Вам теж вручають граблі, найкращі." }
+        },
+        {
+          "label": { "en": "Stand the village another barrel", "uk": "Поставити громаді ще барило" },
+          "stake": "coins", "gives": "truth",
+          "good": { "en": "Over the barrel they tell you that last year the collector came twice and took twice. “Said it was so in the book,” says the smith. He is no longer laughing.", "uk": "За барилом вам розповідають, що торік збирач приїздив двічі й двічі взяв. «Казав, так у книзі», каже коваль. Він уже не сміється." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder receives you at home and pours you some kvass. He himself sits down on a chest, though there are three benches in the room. “Papers? I never saw any papers,” he says. “And the seal on them wasn't red.” Then his own words reach him, and he drinks your kvass.",
+        "uk": "Староста приймає вас удома й частує квасом. Сам сідає на скриню, хоч у хаті три лави. «Папери? Не бачив я ніяких паперів», каже він. «І печатка на них була не червона». Тоді чує, що сказав, і випиває ваш квас."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask for more kvass and look into the chest", "uk": "Попросити ще квасу й зазирнути в скриню" },
+          "approach": "thievery", "stake": "standing", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Under the embroidered shirts lies a bag, and in the bag is the tax book. A straw marks the page of this village.", "uk": "Під вишитими сорочками лежить торба, а в торбі податкова книга. Закладено її на сторінці цього села." },
+          "bad": { "en": "The elder is back sooner than you expected. You have to praise the embroidery on his shirts for quite some time.", "uk": "Староста вертається швидше, ніж ви думали. Доводиться довго хвалити вишивку на його сорочках." }
+        },
+        {
+          "label": { "en": "Ask him what he is afraid of", "uk": "Спитати, чого він боїться" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "“A third time,” he says, after some thought. Last year they were taxed twice, and the second time people paid with their seed grain.", "uk": "«Третього разу», каже він, подумавши. Торік узяли двічі, і вдруге люди віддавали вже насіння." },
+          "bad": { "en": "“Draughts,” he says, and opens the door to show you which one. He goes on showing you until you leave.", "uk": "«Протягів», каже він і відчиняє двері, щоб показати, який саме протяг. Показує доти, доки ви не виходите." }
+        },
+        {
+          "label": { "en": "Lay out all you know, and wait", "uk": "Викласти все, що знаєте, і помовчати" },
+          "stake": "time", "gives": "won", "needs": "clue",
+          "good": { "en": "He listens, nods, and moves from the chest to a bench. You can see that he was sick and tired of sitting on it.", "uk": "Він слухає, киває й зсувається зі скрині на лаву. Видно, що сидіти на ній йому давно набридло." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the end the bag lies on the table. The elder found it in the ditch, read what was in it and took fright: the village is in the book twice, because somebody made a blot and wrote the line again. Last year they paid for the blot as well. The collector stands in the doorway with his rake, and behind him the villagers, who are not laughing now.",
+      "uk": "Врешті торба лежить на столі. Староста знайшов її в рову, прочитав і злякався: село в книзі записане двічі, бо хтось посадив ляпку й переписав рядок заново. Торік громада заплатила й за ляпку. Збирач стоїть у дверях із граблями, а за ним люди, і їм уже не смішно."
+    },
+    "options": [
+      { "label": { "en": "Sit down over the book with the collector and prove the mistake", "uk": "Сісти зі збирачем за книгу й довести помилку" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Give the collector his bag and see him safely out of the village", "uk": "Віддати торбу збирачеві й вивести його з села цілим" }, "kind": "safe" },
+      { "label": { "en": "Take the villagers' money and burn the book", "uk": "Узяти в громади гроші й спалити книгу" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The collector scrapes at the blot for a long time, and there is no second village under it. He enters last year's extra as paid in advance, so this time he takes nothing. He gets back his horse, sooty for some reason, and is given a coat for the road. The villagers put together some silver for you, and the collector counts it. Once.", "uk": "Збирач довго шкребе ляпку ножиком, і ніякого другого села під нею нема. Торішнє зайве він записує наперед, тож цього разу з громади не бере нічого. Йому вертають коня, чомусь у сажі, і дають на дорогу кожух. Люди скидаються вам на срібло, і рахує його збирач. Один раз." },
+    "part": { "en": "The collector leaves with the bag under his arm and the rake too, being used to it by now. He promises to ask the right people about the blot. The elder half believes him, and gives you a little silver because nobody was beaten. The children see the collector off to the crossroads and charge him a toll.", "uk": "Збирач іде з торбою під пахвою і з граблями, бо вже звик. Про ляпку обіцяє спитати, у кого слід. Староста вірить йому наполовину, а вам дає трохи срібла за те, що нікого не побили. Діти проводжають збирача до перехрестя й беруть із нього мито." },
+    "fail": { "en": "You point at the blot, and the collector says it is a comma. The villagers say it is their seed grain, and things get very loud. The bag goes down the well, the collector gets away on a hay cart. You are shown the road out with pitchforks, so that you can't miss it.", "uk": "Ви показуєте на ляпку, а збирач каже, що то кома. Громада каже, що то її насіння, і стає дуже гучно. Торба летить у колодязь, збирач утікає на возі з сіном. Дорогу з села вам показують вилами, щоб краще було видно." },
+    "dark": { "en": "The book burns well; it is bound in leather. The money is handed to you in silence, and each of them turns away at once. The collector watches the fire, then takes up his rake and asks where a man might sleep around here. Without the book he has nothing to go back with.", "uk": "Книга горить добре, оправа в неї шкіряна. Гроші вам дають мовчки, і кожен зразу відвертається. Збирач дивиться на вогонь, а тоді бере граблі й питає, де тут можна переночувати. Без книги йому нема з чим вертатися." },
+    "refused": { "en": "Outside the village the smallest of the children catches up with you and holds out her palm: exit tax. “Travellers come under a different heading!” the man with the rake calls to her from afar.", "uk": "За селом вас наздоганяє найменша з дітлахів і тримає долоню: податок за вихід. «З подорожніх беруть за іншою статтею!» гукає їй здалеку чоловік із граблями." }
+  }
+}

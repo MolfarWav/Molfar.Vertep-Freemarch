@@ -1,0 +1,206 @@
+{
+  "id": "the-dancing-masters-militia",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The bowing militia", "uk": "Варта, що вклоняється" },
+  "asker": { "en": "A village elder with a rusty spear", "uk": "Староста з іржавим списом" },
+  "trouble": {
+    "en": "We paid a fencing master to teach our lads to defend the village. Now they bow, turn and point their toes. The robbers have sent word that they're coming for the grain. Go and see what we've been buying.",
+    "uk": "Ми найняли вчителя фехтування, щоб навчив наших хлопців боронити село. Тепер вони кланяються, крутяться й тягнуть носок. А розбійники передали, що прийдуть по зерно. Гляньте, за що ми платимо."
+  },
+  "truth": {
+    "en": "He is a dancing master out of work. He answered the wrong notice because he was hungry, and he has not found the courage to say so.",
+    "uk": "Це вчитель танців без роботи. Зголоднівши, він відгукнувся не на те оголошення й досі не набрався духу признатися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the threshing floor thirty lads with staves advance, retreat and curtsey. A slight man in worn pumps taps time on a stool: one, two, three, one, two, three. The elder leans on his spear and asks whether this looks like war to you.",
+        "uk": "На току тридцятеро хлопців із дрючками виступають, відступають і присідають у поклоні. Сухенький чоловік у стоптаних черевичках вистукує по ослону: раз, два, три. Староста спирається на списа й питає, чи схоже це на війну."
+      },
+      "options": [
+        {
+          "label": { "en": "Work out what the steps would do in a fight", "uk": "Прикинути, чого ті кроки варті в бійці" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "Every figure ends facing a partner, with the right hand offered. No school of arms parts so politely.", "uk": "Кожна фігура кінчається обличчям до пари з поданою правою рукою. Жодна бойова школа так чемно не розходиться." },
+          "bad": { "en": "You declare it a famous guard. The elder is so pleased that he goes to pay the master another week.", "uk": "Ви заявляєте, що це славетна стійка. Староста так тішиться, що йде платити майстрові за новий тиждень." }
+        },
+        {
+          "label": { "en": "Take a staff and join the back row", "uk": "Узяти дрючка й стати в задній ряд" },
+          "approach": "evasion", "stake": "wound", "gives": "heard", "risks": "shaken",
+          "good": { "en": "Passing close, you hear the master murmur “ladies forward” and hastily correct himself to “left flank”.", "uk": "Проходячи поряд, ви чуєте, як майстер шепоче «дами вперед» і квапливо виправляється на «лівий край»." },
+          "bad": { "en": "You turn left when the world turns right. Three staves meet your ribs, gracefully, on the third beat.", "uk": "Усі крутяться праворуч, а ви ліворуч. Три дрючки граційно зустрічають ваші ребра на рахунок три." }
+        },
+        { "label": { "en": "Tell the elder to hire a smith instead", "uk": "Порадити старості найняти краще коваля" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At supper the master eats with tiny, well-bred bites that somehow never stop. Two dumplings go into his sleeve and a heel of bread into his hat. Under his bench sits a trunk tied up with a faded ribbon.",
+        "uk": "За вечерею майстер їсть крихітними вихованими шматочками, які чомусь не кінчаються. Два вареники зникають у рукаві, окраєць у капелюсі. Під лавою стоїть скриня, перев'язана вицвілою стрічкою."
+      },
+      "options": [
+        {
+          "label": { "en": "Challenge him to a friendly bout", "uk": "Викликати його на дружній двобій" },
+          "approach": "tactics", "stake": "wound", "gives": "honest", "risks": "shaken",
+          "good": { "en": "He holds the stave like a ladle. After the first tap he begs to be excused on account of his toes.", "uk": "Дрючка він тримає як ополоник. Після першого стуку просить його звільнити, бо має мозолі." },
+          "bad": { "en": "He whirls away so nimbly that you hit the post, and the onlookers call it his finest lesson yet.", "uk": "Він так спритно вивертається, що ви влучаєте в стовп, і глядачі кажуть, що це його найкращий урок." }
+        },
+        {
+          "label": { "en": "Send for more dumplings and let him talk", "uk": "Замовити ще вареників і слухати" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Between bowls he praises great halls, waxed floors and a countess who fainted in time to the music.", "uk": "Між мисками він вихваляє великі зали, натерті підлоги й одну графиню, що зомліла точно в такт." }
+        },
+        {
+          "label": { "en": "Peek into the trunk under the bench", "uk": "Зазирнути в скриню під лавою" },
+          "approach": "thievery", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Silk slippers, a little fiddle with no strings, and a torn notice: “Master wanted for the young men. Meals.” The last word is underlined.", "uk": "Шовкові капці, скрипочка без струн і зірване оголошення: «Потрібен майстер для молоді. Харчі». Останнє слово підкреслене." },
+          "bad": { "en": "The ribbon knots itself round your finger. The cook finds you attached to the trunk and screams.", "uk": "Стрічка намотується вам на палець. Куховарка бачить вас на прив'язі біля скрині й верещить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the wattle fence someone sneezes. A lanky fellow with a kerchief over his nose lies there scratching marks on a shingle: the robbers' scout. He is frowning hard and copying the footwork with two fingers.",
+        "uk": "За тином хтось чхає. Там лежить довготелесий молодик із хусткою на носі й щось дряпає на дощечці: розбійницький вивідач. Він напружено хмуриться й двома пальцями повторює кроки."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep round the fence and grab him", "uk": "Зайти з-за тину й схопити його" },
+          "approach": "stealth", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "He is collared mid-figure. His shingle says “turns, probably dangerous”, with two lines under it.", "uk": "Його хапають за комір посеред фігури. На дощечці написано «крутяться, мабуть, небезпечно» і двічі підкреслено." },
+          "bad": { "en": "The fence gives way with a crash. He is over the ditch before you have freed your sleeve.", "uk": "Тин із тріском валиться. Поки ви вивільняєте рукав, він уже за ровом." }
+        },
+        {
+          "label": { "en": "Praise the southern school loudly nearby", "uk": "Голосно похвалити «південну школу»" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "He writes “southern school” with care, crosses himself and crawls off to deliver it.", "uk": "Він старанно виводить «південна школа», хреститься й повзе звітувати." },
+          "bad": { "en": "You oversell it, adding that they also fly. He sniffs, strikes out a line and leaves unimpressed.", "uk": "Ви перегинаєте, додаючи, що вони ще й літають. Він пирхає, викреслює рядок і йде невражений." }
+        }
+      ]
+    },
+    {
+      "only_if": "won",
+      "scene": {
+        "en": "Tied to a barrel, the scout does not ask about mercy. He asks how the turn goes. The robbers' chief, he says, will want every detail, and has thrashed him before now for coming home with half a report.",
+        "uk": "Прив'язаний до бочки вивідач не проситься. Він питає, як робиться той поворот. Ватажок, каже, захоче всіх подробиць, а за половинчастий звіт уже давав йому духопелів."
+      },
+      "options": [
+        {
+          "label": { "en": "Show him the full turn and set him loose", "uk": "Показати йому поворот і відпустити" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "He practises until he has it, thanks you warmly and runs home to terrify his chief.", "uk": "Він тренується, доки не виходить, щиро дякує й біжить додому лякати ватажка." }
+        },
+        {
+          "label": { "en": "Loom over him and ask their numbers", "uk": "Нависнути над ним і спитати, скільки їх" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Seven, he says, two with colds, and the chief cannot bear a crowd. The sight of many feet turns his stomach.", "uk": "Семеро, каже, двоє з нежиттю, а ватажок не зносить натовпу. Від великої кількості ніг його млоїть." },
+          "bad": { "en": "He bursts into such tears that the women untie him and feed him, and give you hard looks.", "uk": "Він так ридає, що баби відв'язують його й годують, а на вас дивляться спідлоба." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The scout has gone home to the gully beyond the pasture, where a small fire burns. From there his voice carries in scraps: something about toes, something about thirty devils. Then comes a long, worried silence.",
+        "uk": "Вивідач подався до своїх у яр за пасовиськом, де блимає вогнище. З яру долинають уривки: щось про носки, щось про тридцятьох чортів. Далі довга тривожна тиша."
+      },
+      "options": [
+        {
+          "label": { "en": "Steal up to the lip of the gully", "uk": "Підкрастися до краю яру" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "There are seven of them, two with colds. The chief is asking in a small voice whether thirty is very many.", "uk": "Їх семеро, двоє шморгають. Ватажок тоненьким голосом перепитує, чи тридцять це дуже багато." },
+          "bad": { "en": "The clay edge crumbles. You slide halfway down on your backside and climb out under a shower of sticks.", "uk": "Глинястий край обсипається. Ви з'їжджаєте на сідницях до половини й видираєтеся під градом палиць." }
+        },
+        {
+          "label": { "en": "Climb the threshing barn and count fires", "uk": "Залізти на клуню й полічити вогні" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "A single fire and a single pot. That is no army, and by the size of the pot not a well fed one.", "uk": "Одне вогнище й один казанок. Це не військо, а судячи з казанка, ще й не надто сите." },
+          "bad": { "en": "The thatch swallows your leg to the hip, and counting is over until somebody brings a ladder.", "uk": "Солома ковтає вашу ногу по стегно, і лічба скінчена, доки не принесуть драбину." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Later the master is found by the gate with his trunk on his back. “Meals,” he says. “It said meals. I have taught weddings, not wars. They will be killed doing my chain figure.” He sits down on the trunk and cannot go on.",
+        "uk": "Згодом майстер знаходиться біля воріт зі скринею на спині. «Харчі», каже. «Там було написано: харчі. Я вчив до весіль, а не до війни. Їх повбивають посеред мого ланцюжка». Він сідає на скриню й замовкає."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him an army is made of keeping time", "uk": "Переконати, що військо тримається ладом" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "He considers this. In time is in time, he allows, and thirty men who stop together are more than most captains get.", "uk": "Він зважує. Лад є лад, погоджується він, а тридцятеро, що спиняються як один, не в кожного сотника є." },
+          "bad": { "en": "He has heard finer speeches from fathers of brides. He picks up the trunk, and you must take it off him.", "uk": "Він чув і кращі промови від батьків молодих. Береться за скриню, і її доводиться відбирати." }
+        },
+        {
+          "label": { "en": "Hand him the slippers poking from his trunk", "uk": "Подати йому капці, що визирають зі скрині" },
+          "needs": "clue", "stake": "time", "gives": "honest",
+          "good": { "en": "He hugs them to his chest, lets out a month's worth of breath and agrees to tell the elder, though only afterwards.", "uk": "Він тулить їх до грудей, уперше за місяць видихає й згоден признатися старості, але потім." }
+        },
+        {
+          "label": { "en": "Ask him for the loudest dance he has", "uk": "Спитати, який танець у нього найгучніший" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "His eye lights up. There is a boot dance from the herders, so fierce that it was banned from two upper floors.", "uk": "Очі в нього спалахують. Є чабанський чобіток, такий лютий, що його заборонили танцювати на горішніх поверхах." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By night the lads drill on the bridge planks. Thirty men, sixty boots, one blow: pots leap on shelves across the lane, and a dog leaves the parish. The elder drops his spear and asks who is marching on us.",
+        "uk": "Уночі хлопці відбивають крок на мосту. Тридцятеро, шістдесят чобіт, один удар: по всьому провулку стрибають горщики, а пес тікає з села. Староста упускає списа й питає, хто на нас суне."
+      },
+      "options": [
+        {
+          "label": { "en": "Add pot lids and a torch to every pair", "uk": "Роздати кожній парі покришки й смолоскип" },
+          "approach": "tactics", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "In the dark each man now sounds like a squad and throws the shadow of two.", "uk": "У темряві кожен тепер гримить за десяток, а тінь відкидає за двох." },
+          "bad": { "en": "The lids drag them off the beat, and the army sounds for some while like a falling dresser.", "uk": "Покришки збивають їх із такту, і військо довгенько звучить, як перекинутий мисник." }
+        },
+        {
+          "label": { "en": "Call the grandfathers out to stamp too", "uk": "Підняти в стрій і дідів" },
+          "approach": "leadership", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "Old knees, old clogs and a great deal of swearing on the beat. The line now stretches round the well.", "uk": "Старі коліна, старі постоли й добірна лайка в такт. Лава тепер загинається аж за криницю." },
+          "bad": { "en": "The grandfathers insist on leading and on their own tempo, which is slower, and say so at length.", "uk": "Діди вимагають вести перед і свій темп, повільніший, про що розповідають дуже довго." }
+        },
+        {
+          "label": { "en": "Promise the master a seat at your table", "uk": "Пообіцяти майстрові місце за столом" },
+          "needs": "deal", "stake": "standing", "gives": "ally",
+          "good": { "en": "The man who has had your dumplings will beat time for you in the face of anything. He climbs onto the stool.", "uk": "Людина, що їла ваші вареники, відбиватиме такт перед будь-ким. Він вилазить на ослін." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "After midnight a lantern comes down the road, and behind it the robbers with empty sacks. The lads wait in two lines behind the barns. The master wets his lips and looks to you for the word.",
+      "uk": "За північ шляхом спускається ліхтар, а за ним розбійники з порожніми мішками. Хлопці двома лавами чекають за клунями. Майстер облизує губи й дивиться на вас: чи вже?"
+    },
+    "options": [
+      { "label": { "en": "Lead the lines out stamping in the dark", "uk": "Вивести лави з тупотом із темряви" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Send out two sacks and a jug as tribute", "uk": "Відкупитися двома мішками й глеком" }, "kind": "safe" },
+      { "label": { "en": "Sell the robbers the truth for a share", "uk": "Продати розбійникам правду за частку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "One blow of sixty boots, then another, nearer. The robbers drop the sacks and do not stop to count. By morning the village asks for the dance at every wedding, the master is offered a room, and your fee comes with dumplings.",
+      "uk": "Один удар шістдесяти чобіт, далі другий, ближче. Розбійники кидають мішки й нічого вже не лічать. Уранці село хоче цей танець на кожне весілля, майстрові пропонують куток, а вам несуть плату й вареники."
+    },
+    "part": {
+      "en": "The robbers take what is put before them and stare for a long while at the lines beyond. They leave without asking for more. The elder calls it a victory on the cheap side and pays you accordingly.",
+      "uk": "Розбійники беруть, що їм виставили, і довго витріщаються на лави за клунями. Ідуть, більшого не просячи. Староста називає це дешевенькою перемогою й платить відповідно."
+    },
+    "fail": {
+      "en": "Somebody starts on the wrong foot, then everybody does. The lads bow to the robbers. The grain leaves in the robbers' own sacks, and the elder's spear stays pointed in your direction for some time.",
+      "uk": "Хтось починає не з тієї ноги, а за ним усі. Хлопці кланяються розбійникам. Зерно від'їжджає в їхніх мішках, а старостин спис іще довго дивиться у ваш бік."
+    },
+    "dark": {
+      "en": "The chief laughs until he wheezes and pays you from the first sack. The barns are swept bare. The master stands among his bowing pupils, and the village will tell its children who explained it all.",
+      "uk": "Ватажок регоче до хрипу й віддає вам частку з першого мішка. Комори вимітають дочиста. Майстер стоїть серед учнів, а село ще дітям розкаже, хто все пояснив чужим."
+    },
+    "refused": {
+      "en": "You leave to the sound of the stool being tapped. The elder tries a small bow to see what the lads find in it, and cannot straighten up.",
+      "uk": "Ви йдете під стукіт по ослону. Староста пробує й собі вклонитися, щоб зрозуміти, що хлопці в цьому знайшли, і не може розігнутися."
+    }
+  }
+}

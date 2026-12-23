@@ -1,0 +1,297 @@
+{
+  "id": "the-story-without-an-end",
+  "size": "adventure",
+  "doors": [
+    "board",
+    "road"
+  ],
+  "title": {
+    "en": "And then she lifted the latch",
+    "uk": "І тут вона взялася за клямку"
+  },
+  "asker": {
+    "en": "A storyteller locked in a barn",
+    "uk": "Оповідач, замкнений у стодолі"
+  },
+  "trouble": {
+    "en": "Psst, through the crack. They have locked me in until I tell how it ends. Third evening I broke off at the best place. They have given me a pillow, soup and a guard. Get me out, or get me an ending.",
+    "uk": "Тс-с, сюди, до шпарини. Замкнули, доки не розповім, чим скінчилося. Третій вечір уриваю на найцікавішому. Дали подушку, юшку й сторожа. Визвольте мене або добудьте кінець."
+  },
+  "truth": {
+    "en": "He does not know the ending. His mother told him the tale evening by evening and died before the last one.",
+    "uk": "Кінця він не знає. Мати розповідала йому цю казку щовечора по шматочку й померла, не дійшовши до останнього."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A barn with a bar across the door. Before it a guard sits on a milking stool, a pitchfork over his knees and a goose at his side. Inside, the teller sighs. “Has the girl opened the door yet?” the guard asks him, for the tenth time.",
+        "uk": "Стодола з засувом на дверях. Перед нею на доїльному стільчику сторож із вилами на колінах, а при ньому гусак. Усередині зітхає оповідач. «То вона вже відчинила ті двері?» вдесяте допитується сторож."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Win over the goose to reach the door",
+            "uk": "Задобрити гусака й дістатися дверей"
+          },
+          "approach": "taming",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "The goose takes your crust and your side. You are let in to the teller, who grabs your hand as if it held the last page.",
+            "uk": "Гусак бере скоринку й переходить на ваш бік. Вас пускають до оповідача, а той хапає вас за руку, наче в ній остання сторінка."
+          },
+          "bad": {
+            "en": "The goose takes the crust, then your calf. The guard says you may talk through the crack like honest people.",
+            "uk": "Гусак забирає скоринку, а тоді щипає за литку. Сторож радить балакати крізь шпарину, як чесні люди."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the guard how the tale runs so far",
+            "uk": "Розпитати сторожа, про що вже мовилося"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "A girl, a lame tinker, a door that must not be opened. He tells it badly and at great length, and wipes his eye.",
+            "uk": "Дівчина, кульгавий лудильник і двері, яких не можна відчиняти. Переказує сторож кепсько й довго, а під кінець витирає око."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave him to his soup and pillow",
+            "uk": "Лишити його з юшкою та подушкою"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By evening the listeners gather. The baker wants a wedding, the smith a fight, a widow wants the tinker hanged, and a child only asks that the dog should live. They are already shoving one another over a dog nobody has mentioned.",
+        "uk": "Надвечір сходяться слухачі. Пекар хоче весілля, коваль бійку, вдова вимагає повісити лудильника, а дитина просить одного, щоб песик жив. Через того песика, про якого ще й мови не було, вже штовхаються."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Bellow them into sitting down",
+            "uk": "Гримнути, щоб усі посідали"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "sour",
+          "good": {
+            "en": "Benches creak. The smith sits on his own hands, and somebody at the back murmurs a little rhyme into the hush.",
+            "uk": "Рипають лави. Коваль сідає собі на долоні, а в тиші хтось із заднього ряду мурмоче коротку примовку."
+          },
+          "bad": {
+            "en": "They had been waiting for a new villain. The widow now wants you hanged in the tale, alongside the tinker.",
+            "uk": "Їм якраз бракувало свіжого лиходія. Тепер удова хоче, щоб у казці повісили й вас, поруч із лудильником."
+          }
+        },
+        {
+          "label": {
+            "en": "Collect what each would put at the end",
+            "uk": "Зібрати від кожного, який кінець йому треба"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "All the endings differ but share one thing: nobody wants the girl left standing with her hand on the latch.",
+            "uk": "Кінці всі різні, а сходяться в одному: ніхто не хоче, щоб дівчина так і стовбичила з рукою на клямці."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night. The teller lies on straw and mutters the last lines over and over, hunting for the next one. He goes as far as the latch in a high, gentle voice that is not his own, and stops short, every time.",
+        "uk": "Ніч. Оповідач лежить на соломі й по колу бурмоче останні рядки, намацуючи наступний. Тоненьким лагідним голосом, зовсім не своїм, доходить до клямки й щоразу затинається."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Speak the old words for a tale left open",
+            "uk": "Проказати давні слова про недоказане"
+          },
+          "approach": "rites",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "shaken",
+          "good": {
+            "en": "He lies still, then says it: his mother told it, a piece a night, and one night there was no mother. He never had the end.",
+            "uk": "Він завмирає, а тоді признається: казала мати, по шматочку на ніч, і якоїсь ночі матері не стало. Кінця він ніколи не мав."
+          },
+          "bad": {
+            "en": "The words come out as the ones for a house with mice. He laughs till the guard bangs on the wall.",
+            "uk": "Замість тих слів у вас виходить замовляння від мишей. Він регоче, доки сторож не гатить у стіну."
+          }
+        },
+        {
+          "label": {
+            "en": "Creep round the barn and listen",
+            "uk": "Обійти нишком стодолу й прислухатися"
+          },
+          "approach": "stealth",
+          "stake": "standing",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "By the woodpile an ancient woman is shelling beans and humming the teller's own tune, with words he never used.",
+            "uk": "Біля дровітні прадавня бабця лущить квасолю й мугиче ту саму мелодію, тільки зі словами, яких він не казав."
+          },
+          "bad": {
+            "en": "You put your foot in a tub. The humming stops, shutters open, and the night is all dogs.",
+            "uk": "Ви вступаєте в цебер. Мугикання уривається, стукають віконниці, і ніч повниться собаками."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit by him and ask where he learned it",
+            "uk": "Сісти поруч і спитати, звідки казка"
+          },
+          "needs": "inside",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "He holds the pillow a long while. From his mother, a little each night, he says, and she did not live to the last night.",
+            "uk": "Він довго тулить до себе подушку. Від мами, каже, потрошку щовечора, а до останнього вечора вона не дожила."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The old woman has one tooth and no wish to be hurried. She heard the tale as a girl, far from here. She remembers the refrain, the colour of the door and that somebody was forgiven. Who, she has mislaid.",
+        "uk": "У бабці один зуб і жодного бажання квапитися. Казку вона чула дівчам десь далеко звідси. Пам'ятає приспів, якого кольору були двері й що комусь там простили. А кому, десь заподіла."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Shell beans with her till it comes back",
+            "uk": "Лущити з нею квасолю, доки згадає"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "At the bottom of the sack she has it: behind the door sat no monster, only somebody waiting to be asked in to supper.",
+            "uk": "Аж на дні мішка вона згадує: за дверима сиділа не потвора, а той, хто чекав, що його покличуть вечеряти."
+          }
+        },
+        {
+          "label": {
+            "en": "Coax her to come and sing in the barn",
+            "uk": "Умовити її заспівати в стодолі"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "ally",
+          "risks": "sour",
+          "good": {
+            "en": "For a cushion and the seat nearest the soup, she will. She practises the refrain all the way across the yard.",
+            "uk": "За подушечку й місце коло юшки вона згодна. Дорогою через подвір'я все пробує голос на приспіві."
+          },
+          "bad": {
+            "en": "She has not been asked anywhere for years and does not intend to start now. The beans rattle on.",
+            "uk": "Її вже казна-відколи нікуди не кликали, і привчатися вона не має наміру. Квасоля торохтить далі."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The guard has lost patience. No ending by morning, no soup, he says, and the smith offers to help memory along. The teller's voice through the planks goes thin.",
+        "uk": "Сторожеві увірвався терпець. Як не буде кінця до ранку, не буде юшки, каже він, а коваль зголошується освіжити оповідачеві пам'ять. Голос за дошками тоншає."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Loosen a back plank for an escape",
+            "uk": "Відірвати ззаду дошку про всяк випадок"
+          },
+          "approach": "stealth",
+          "stake": "wound",
+          "gives": "opened",
+          "risks": "suspected",
+          "good": {
+            "en": "The plank swings on one nail. He looks at the gap for a long while and, to your surprise, stays: he wants the end too.",
+            "uk": "Дошка тепер гойдається на одному цвяху. Він довго дивиться в щілину й лишається: йому й самому кортить кінця."
+          },
+          "bad": {
+            "en": "The plank comes away with a shriek. The goose is through first and nips whoever is nearest, which is you.",
+            "uk": "Дошка відходить із вереском. Першим у діру пролазить гусак і щипає найближчого, тобто вас."
+          }
+        },
+        {
+          "label": {
+            "en": "Try on different endings with him",
+            "uk": "Приміряти разом із ним різні кінці"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "He tries a wedding, a fight, a hanging. At each he shakes his head: she would not have told it so.",
+            "uk": "Приміряють весілля, бійку, шибеницю. Щоразу він хитає головою: мама так не сказала б."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The barn is full to the rafters. The teller stands on an upturned trough and has said as far as the latch. He looks at you over all the heads, and no sound comes out of him.",
+      "uk": "Стодола набита по самі крокви. Оповідач стоїть на перевернутих ночвах і доказав уже до клямки. Поверх голів він дивиться на вас, а з горла ані звуку."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Have him end it for whoever taught it",
+          "uk": "Хай докаже в пам'ять про того, хто навчив"
+        },
+        "kind": "risk",
+        "approach": "rites"
+      },
+      {
+        "label": {
+          "en": "Glare the room silent while he tries",
+          "uk": "Тримати залу поглядом, поки він пробує"
+        },
+        "kind": "risk",
+        "approach": "intimidation"
+      },
+      {
+        "label": {
+          "en": "Sell rival endings at the door for coin",
+          "uk": "Продати під дверима різні кінці за монету"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He says that he stops where his mother stopped, and asks them to finish. They argue till the cocks crow, then let the girl open and lay another spoon on the table. The door of the barn stays open too. The hat goes round for you.",
+      "uk": "Він каже, що спинився там, де спинилася мама, й просить докінчити гуртом. Сперечаються до півнів, а тоді дівчина відчиняє й кладе на стіл ще одну ложку. Двері стодоли теж лишаються навстіж. Для вас пускають шапку по колу."
+    },
+    "part": {
+      "en": "He makes up something with a wedding in it. It limps, the smith yawns, the widow feels cheated, but it is an ending, and the bar comes off the door. Somebody slips you several coppers.",
+      "uk": "Він ліпить щось із весіллям. Кінець шкутильгає, коваль позіхає, вдова почувається обдуреною, та все ж це кінець, і засув знімають. До вас докочується кілька монет."
+    },
+    "fail": {
+      "en": "He opens his mouth and begins again from the very start. The bar drops back with a thud, the guard settles on his stool, and nobody thinks you have earned even the soup.",
+      "uk": "Він розтуляє рота й починає все від самого початку. Засув гуркоче на місце, сторож умощується на стільчику, а ви, на думку села, не заробили й на юшку."
+    },
+    "dark": {
+      "en": "Each buyer gets a secret ending and believes it the true one. By supper they compare. The teller takes the blame and a longer sojourn in the barn, and you are spoken of with feeling.",
+      "uk": "Кожен дістає потайки свій кінець і вважає його справжнім. За вечерею порівнюють. Оповідачеві за це подовжують сидіння в стодолі, а про вас говорять із великим чуттям."
+    },
+    "refused": {
+      "en": "You walk on. Behind the planks a soft voice starts again on the girl and the door, and somewhere before the latch it slows.",
+      "uk": "Ви йдете собі. За дошками тихий голос знову заводить про дівчину та двері й перед самою клямкою пригальмовує."
+    }
+  }
+}

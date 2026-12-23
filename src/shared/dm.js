@@ -108,7 +108,9 @@ export function parseAnswer(r) {
 // ---------- names: the model's words over the plain ones ----------
 const personName = (words, p) => text((words.people && words.people[p.id] && words.people[p.id].name) || p.name, 60);
 const placeName = (words, p) => text((words.places && words.places[p.id] && words.places[p.id].name) || p.name, 50);
-const bandName = (words, band) => text((words.band && words.band.name) || band.name, 60);
+// the model's band words name the start province's band; another province's goes by its own (as the page's)
+const startBand = (st) => { const pv = st.province || {}; return !(pv.id && pv.world && pv.id !== pv.world.start); };
+const bandName = (words, st) => text((startBand(st) && words.band && words.band.name) || st.band.name, 60);
 // another adventuring company: the model may rename it in `words.companies`, code keeps the record
 const capFirst = (s) => String(s).replace(/^./, (c) => c.toUpperCase());
 const companyName = (words, c) => text((words.companies && words.companies[c.id] && words.companies[c.id].name) || c.name, 60);
@@ -256,7 +258,7 @@ export function seedBook(book, st, words) {
     put(q.id, "place", q.name, l === "uk" ? "місце, яке бачив загін" : "a spot the party has seen", dexRef("site", q.kind));
     b.records[q.id].lines = (q.log || []).map((e) => ({ d: `${q.id}-${e.t}-${e.k}`, day: Math.floor((e.t + 360) / 1440) + 1, text: SITE_LINES[l][e.k] || "" })).filter((x) => x.text).slice(-LINES_MAX);
   }
-  if (st.band) put(st.band.id, "group", bandName(w, st.band), termOf(st, "group", "band") || (l === "uk" ? "розбійники провінції" : "the raiders of the province"), dexRef("group", "band"));
+  if (st.band) put(st.band.id, "group", bandName(w, st), termOf(st, "group", "band") || (l === "uk" ? "розбійники провінції" : "the raiders of the province"), dexRef("group", "band"));
   const town = st.guild && placeOf(st, st.guild.place);
   if (town) put("guild", "group", l === "uk" ? `Гільдія (${placeName(w, town)})` : `The guild of ${placeName(w, town)}`, termOf(st, "group", "guild") || (l === "uk" ? "гільдія найманців і шукачів" : "the guild of sellswords and seekers"), dexRef("group", "guild"));
   // the other adventuring companies and the lords' households, as factions with a level and their deeds
@@ -334,7 +336,7 @@ function factView(st, words, f, l) {
   const at = placeOf(st, f.k === "clue" ? f.clue : f.where);
   const good = (GOODS_WORDS[l === "uk" ? "uk" : "en"] || {})[f.good] || (l === "uk" ? "товар" : "goods");
   const co = f.co ? (st.companies || []).find((c) => c.id === f.co) : null;
-  return { k: f.k, who: who ? personName(w, who) : "?", place: at ? placeName(w, at) : "", band: st.band ? bandName(w, st.band) : "?", good, co: co ? companyName(w, co) : l === "uk" ? "інший загін" : "another company" };
+  return { k: f.k, who: who ? personName(w, who) : "?", place: at ? placeName(w, at) : "", band: st.band ? bandName(w, st) : "?", good, co: co ? companyName(w, co) : l === "uk" ? "інший загін" : "another company" };
 }
 export function plainLine(st, words, f, l) {
   const fn = FACT_WORDS[l === "uk" ? "uk" : "en"][f.k];

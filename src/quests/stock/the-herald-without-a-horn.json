@@ -1,0 +1,81 @@
+{
+  "id": "the-herald-without-a-horn",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The herald without a horn", "uk": "Глашатай без сурми" },
+  "asker": { "en": "A herald in a faded tabard", "uk": "Глашатай у вилинялій накидці" },
+  "trouble": {
+    "en": "I am to cry the fair in every village down this road, and my horn is gone. Without a horn nobody listens to a herald. They think he is some drunk shouting at the well.",
+    "uk": "Я маю оголосити ярмарок у кожному селі вздовж цієї дороги, а сурми нема. Без сурми глашатая ніхто не слухає. Думають, що то якийсь п'яниця горлає коло криниці."
+  },
+  "truth": {
+    "en": "He traded the horn for drink at the roadside tavern last night and cannot bring himself to admit it.",
+    "uk": "Учора ввечері він проміняв сурму на випивку в придорожній корчмі, а тепер соромиться в цьому зізнатися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A herald sits on a milestone and rehearses under his breath: “Hear ye, hear ye, the fair...” Then he stops, because he has no horn to blow before it. Without it, he says, nobody will stop to listen. His nose is very red, and his tabard smells faintly of beer.",
+        "uk": "Глашатай сидить на верстовому камені й пошепки репетирує: «Слухайте, слухайте, ярмарок...» Далі він замовкає, бо перед цим треба сурмити, а сурми нема. Без неї, каже він, ніхто й не спиниться. Ніс у нього дуже червоний, а від накидки ледь тхне пивом."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the grass where he slept", "uk": "Обшукати траву, де він ночував" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "No horn, but a tavern tally stick dropped by the milestone, his mark on it and a whole row of notches. The last one is fresh.", "uk": "Сурми нема, зате коло каменя лежить корчемна бирка з його знаком і цілим рядком зарубок. Остання ще свіжа." },
+          "bad": { "en": "You find a hedgehog, a lost spoon and a great deal of nettle. The herald watches the search with odd relief.", "uk": "Ви знаходите їжака, чиюсь ложку й дуже багато кропиви. Глашатай дивиться на ці пошуки з дивною полегкістю." }
+        },
+        {
+          "label": { "en": "Ask him what the horn looked like", "uk": "Розпитати, якою була сурма" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He speaks of it as of an old friend: brass, a dent from a dog, a cord of green wool. Not once does he say “stolen”, only “gone”.", "uk": "Він говорить про неї, як про давнього друга: мідна, прим'ята собакою, на зеленому шнурку. І жодного разу не каже «вкрали», тільки «нема»." },
+          "bad": { "en": "He hears doubt in every question. “A herald loses nothing,” he says stiffly. “Things leave a herald.”", "uk": "У кожному питанні він чує недовіру. «Глашатай нічого не губить», каже він гордовито. «Це речі від глашатая йдуть»." }
+        },
+        { "label": { "en": "Wish him a loud voice and walk on", "uk": "Побажати йому гучного голосу й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Down the road stands a tavern with one room, one keeper and, over the counter, a brass horn on a green cord. The herald halts in the doorway and suddenly finds he would rather wait outside. The keeper, a broad woman with a ladle, takes the horn down, steps into the yard and blows it. Her geese come running.",
+        "uk": "Далі при дорозі корчма: одна кімната, одна корчмарка, а над шинквасом мідна сурма на зеленому шнурку. Глашатай спиняється на порозі й раптом вирішує, що краще почекає надворі. Корчмарка, огрядна жінка з черпаком, знімає сурму, виходить на подвір'я й сурмить. Збігаються її гуси."
+      },
+      "options": [
+        {
+          "label": { "en": "Haggle with the keeper over the horn", "uk": "Поторгуватися з корчмаркою за сурму" },
+          "approach": "haggling", "stake": "coins", "gives": "deal", "risks": "closed",
+          "good": { "en": "She got it for drink, of course, and says so with a nod at the door. Her price is less than you feared, and she will hold it for you.", "uk": "Дісталася вона їй за випивку, звісно, і корчмарка киває на двері. Ціна менша, ніж ви боялися, і вона обіцяє сурму притримати." },
+          "bad": { "en": "She sees how much you want it. The horn goes up onto a higher nail, and the price goes up with it.", "uk": "Вона бачить, як вам кортить. Сурма переїжджає на вищий цвях, а ціна разом із нею." }
+        },
+        {
+          "label": { "en": "Take the herald round the corner and let him talk", "uk": "Відвести глашатая за ріг і дати йому виговоритися" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He tells it to his boots: one mug, then the horn for the rest. “I would sooner cry the fair bare-handed,” he says, “than say that in a village.”", "uk": "Він розповідає це своїм чоботям: один кухоль, а тоді сурма за решту. «Краще я ярмарок голими руками оголошу», каже він, «ніж таке в селі скажу»." }
+        },
+        {
+          "label": { "en": "Lift the horn off its nail while she feeds the geese", "uk": "Зняти сурму з цвяха, поки вона годує гусей" },
+          "approach": "thievery", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "The horn comes away without a sound. The geese see everything, but being geese they tell it only to each other.", "uk": "Сурма знімається без жодного звуку. Гуси бачать усе, але вони гуси, тож розповідають це тільки одна одній." },
+          "bad": { "en": "One goose spots you and raises the alarm with its whole neck. The keeper's ladle finds your knuckles before you find the door.", "uk": "Одна гуска вас помічає й здіймає тривогу всією шиєю. Черпак корчмарки знаходить ваші пальці раніше, ніж ви двері." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Past the tavern lies the first village, and folk are already gathering by the well: a herald was seen on the road. The herald pulls his tabard straight. Horn or no horn, in a moment he must open his mouth before all of them, and his hands shake.",
+      "uk": "За корчмою перше село, і коло криниці вже збираються люди: на дорозі бачили глашатая. Глашатай обсмикує накидку. Із сурмою чи без, за мить йому треба розтулити рота перед усіма, а руки в нього тремтять."
+    },
+    "options": [
+      { "label": { "en": "Stand beside him and cry the fair in chorus", "uk": "Стати поруч і оголосити ярмарок на кілька голосів" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Pay the keeper her price and hand him the horn", "uk": "Заплатити корчмарці й віддати йому сурму" }, "kind": "safe" },
+      { "label": { "en": "Buy the horn yourselves and sell it to him dearly", "uk": "Викупити сурму самим і продати йому втридорога" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He cries the fair so well that the geese answer from the tavern. Nobody takes him for a drunk: who would, with such company? Afterwards he pays you out of his fee and swears, red to the ears, to drink only water until the fair. You do not ask him how long after.", "uk": "Він оголошує ярмарок так, що з корчми відгукуються гуси. За п'яницю його ніхто не має: з таким товариством хіба можна? Потім він платить вам зі своєї винагороди й божиться, червоний до вух, пити до ярмарку тільки воду. Що буде після, ви не питаєте." },
+    "part": { "en": "The fair gets cried, a little hoarsely, and twice he muddles the days. Still, folk nod and pass it on to each other. He pays you a little, looking anywhere but at you, and sets off for the next village at a trot.", "uk": "Ярмарок оголошено, трохи хрипко, і двічі він плутає дні. Та люди кивають і переказують одне одному. Він платить вам небагато, дивлячись куди завгодно, тільки не на вас, і дріботить до наступного села." },
+    "fail": { "en": "His voice cracks on the first word. Someone in the crowd laughs, someone asks if he has had a few already, and the crowd drifts back to the well. The herald sits down on the trough and does not look up.", "uk": "На першому ж слові голос у нього зривається. Хтось у юрбі сміється, хтось питає, чи він уже встиг хильнути, і люди розходяться до криниці. Глашатай сідає на корито й не підводить очей." },
+    "dark": { "en": "You buy the horn for next to nothing and sell it to him for his whole fee. He pays: what else can he do? The keeper watches from her door and spits, and this tavern will not pour for you again.", "uk": "Ви викуповуєте сурму за безцінь і продаєте йому за всю його винагороду. Він платить, бо що ж іще. Корчмарка дивиться на це з порога й спльовує, і в цій корчмі вам більше не наллють." },
+    "refused": { "en": "Behind you the herald clears his throat and starts again under his breath: “Hear ye, hear ye...” He gets no further than that.", "uk": "Позаду глашатай прокашлюється й знову починає пошепки: «Слухайте, слухайте...» Далі в нього не йде." }
+  }
+}

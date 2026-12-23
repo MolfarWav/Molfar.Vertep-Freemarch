@@ -1,0 +1,150 @@
+{
+  "id": "the-rookies-who-did-not-return",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The rookies have not come back", "uk": "Новачки не вернулися" },
+  "asker": { "en": "A guild clerk", "uk": "Писар гільдії" },
+  "trouble": {
+    "en": "Three rookies went out to clear a burrow beyond the fields. A small job, their first. That was days ago, and not one has come back, not even to grumble about the pay. Find them, or find what is left.",
+    "uk": "Троє новачків пішли за поле вичистити нору. Дрібна робота, перша в їхньому житті. Минуло кілька днів, а не вернувся жоден, навіть щоб побурчати за платню. Знайдіть їх, або те, що від них лишилося."
+  },
+  "truth": {
+    "en": "The burrow was empty long ago. One rookie twisted his ankle falling in, and now all three sit broke in a tavern, ashamed to come back without a trophy.",
+    "uk": "Нора давно порожня. Один новачок, падаючи в неї, підвернув ногу, і тепер усі троє сидять без гроша в корчмі, бо соромляться вертатися без здобичі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The guild clerk chews his quill. Three rookies, he says: a lanky one, a loud one and a girl who asked too many questions, sent to clear a burrow beyond the fields. Their names are still chalked on the board, under a drawing of a fanged thing that the clerk admits he did himself.",
+        "uk": "Писар гільдії гризе перо. Троє новачків, каже він: довготелесий, гучний і дівчина, яка ставила забагато питань. Їх послали за поле вичистити нору. Їхні імена досі написані крейдою на дошці, під малюнком чогось ікластого, і писар визнає, що малював сам."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the contract pinned to the board", "uk": "Прочитати договір, приколотий до дошки" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "A shepherd reported the burrow, long ago. Nothing has been seen coming out of it since, the paper says, in the clerk's own hand.", "uk": "Про нору заявив пастух, і то давненько. Відтоді з неї ніхто не вилазив, так і написано, писаревою ж рукою." },
+          "bad": { "en": "The paper is mostly chalk dust and the clerk's drawing. You learn that the beast has very many teeth, which nobody has counted.", "uk": "На папері здебільшого крейдяний пил і писарів малюнок. Ви дізнаєтеся, що в звіра дуже багато зубів, яких ніхто не лічив." }
+        },
+        {
+          "label": { "en": "Ask the clerk what they took with them", "uk": "Спитати писаря, що вони взяли з собою" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Spears, a lantern, one coil of rope, and the loud one's lucky pig's knuckle. And bread for a couple of days. The clerk counts the days on his fingers, and stops counting.", "uk": "Списи, ліхтар, моток мотузки й щасливу свинячу кісточку гучного. І хліба на пару днів. Писар лічить дні на пальцях і перестає лічити." }
+        },
+        { "label": { "en": "Leave the rookies to the guild's own worry", "uk": "Хай за своїх новачків гільдія й журиться" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Beyond the fields the burrow gapes in a bank, wide enough to crawl into. Three sets of tracks go up to it. There is a smell, but not of a beast: old earth, old bones and a lantern that burned itself out. In the dirt somebody has scratched a word with a spear butt. It might be “nothing”.",
+        "uk": "За полем у схилі зяє нора, така, що можна залізти. До неї ведуть три пари слідів. Пахне, та не звіром: старою землею, старими кістками й ліхтарем, що вигорів до кінця. Хтось надряпав держаком списа на землі слово. Здається, «нічого»."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl inside and read the den", "uk": "Залізти всередину й роздивитися лігво" },
+          "approach": "bestiary", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "The den is cold and long abandoned, the bones gnawed by things long gone. At the bottom lie a dropped spear, a torn strap and a smear where someone fell hard.", "uk": "Лігво холодне й давно покинуте, кістки обгризли ті, кого тут давно нема. На дні лежать упущений спис, порваний ремінець і слід, де хтось тяжко впав." },
+          "bad": { "en": "Earth trickles down your neck, something squeaks, and you back out faster than you went in. A mouse, very likely.", "uk": "За комір сиплеться земля, щось пищить, і ви вилазите швидше, ніж залазили. Найпевніше, миша." }
+        },
+        {
+          "label": { "en": "Follow the tracks away from the bank", "uk": "Піти слідами від схилу" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "Two pairs of feet, and a third that drags, held up between them. They lead not back to the village but the other way, to the high road and its taverns.", "uk": "Дві пари ніг, а третя волочиться, її підтримують з обох боків. Ведуть сліди не до села, а в інший бік, до великої дороги з її корчмами." },
+          "bad": { "en": "The tracks run into a pasture, and the sheep have walked over everything with great care.", "uk": "Сліди виходять на пасовисько, а вівці все старанно витоптали." }
+        },
+        {
+          "label": { "en": "Dig round the mouth for anything dropped", "uk": "Порити біля входу, чи нічого не загубили" },
+          "approach": "hunting", "stake": "item_gained", "gives": "opened",
+          "good": { "en": "Half buried by the mouth lies the loud one's lucky knuckle, lost in the scramble. Luck is not much, but it is something to hand back.", "uk": "Біля самого входу, напівзасипана, лежить щаслива кісточка гучного, загублена в метушні. Щастя з неї невелике, але буде що віддати." },
+          "bad": { "en": "You dig up a knuckle, very proud. It is a pig's, but not a lucky one, and very old indeed.", "uk": "Ви з гордістю викопуєте кісточку. Вона таки свиняча, але не щаслива, і дуже, дуже стара." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The tavern on the high road is warm, cheap and loud. In a corner three rookies sit over one bowl, very quietly. The lanky one has his foot up on a stool, swollen like a loaf. The loud one is not loud. The girl sees you looking and puts her hand over the bowl, as if you might take it.",
+        "uk": "Корчма при великій дорозі тепла, дешева й гамірна. У кутку над однією мискою дуже тихо сидять троє новачків. Довготелесий виклав ногу на ослінчик, набряклу, як хлібина. Гучний зовсім не гучний. Дівчина помічає ваш погляд і накриває миску долонею, ніби ви можете її забрати."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the lanky one's foot", "uk": "Оглянути ногу довготелесого" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "noticed",
+          "good": { "en": "A bad twist, not a break. You bind it tight, and he lets go of a breath he has held for days. The girl stops guarding the bowl.", "uk": "Сильне розтягнення, не перелом. Ви туго перев'язуєте, і він видихає повітря, яке тримав у собі кілька днів. Дівчина перестає стерегти миску." },
+          "bad": { "en": "You press the wrong place, he yells, and the whole tavern turns to look at the rookies, the one thing they did not want.", "uk": "Ви натискаєте не туди, він кричить, і вся корчма обертається на новачків. А саме цього вони й не хотіли." }
+        },
+        {
+          "label": { "en": "Buy the keeper a drink and ask what they owe", "uk": "Пригостити корчмаря й спитати, скільки вони винні" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The keeper polishes one mug for a long time. Board for days, a bone-setter who never came, and a promise of guild money. He likes them, he says. He likes money too.", "uk": "Корчмар довго тре один кухоль. Харчі за кілька днів, костоправ, який так і не прийшов, і обіцянка гільдійських грошей. Вони йому до вподоби, каже він. Гроші теж." }
+        },
+        {
+          "label": { "en": "Sit down at their table uninvited", "uk": "Сісти до них за стіл без запрошення" },
+          "approach": "leadership", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "Nobody tells you to go. After a while the loud one says, “It was empty.” Then: “They would have laughed us out of the hall.”", "uk": "Ніхто вас не жене. Помовчавши, гучний каже: «Там було порожньо». А тоді: «Нас би з гільдії висміяли»." },
+          "bad": { "en": "The loud one finds his voice at last and spends all of it on you. Everyone in the tavern now knows the rookies are fine, thank you.", "uk": "Гучний нарешті знаходить голос і витрачає його весь на вас. Тепер уся корчма знає, що в новачків усе гаразд, дякуємо." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The keeper will not let them go: they ate on a promise, and their spears stay behind his counter until somebody pays. And the rookies would sooner wash his pots for a month than walk into the guild hall with nothing and say “there was nothing there”.",
+        "uk": "Корчмар їх не пускає: вони їли під обіцянку, і їхні списи стоятимуть за шинквасом, поки хтось не заплатить. А новачки радше місяць митимуть його горщики, ніж прийдуть до гільдії з порожніми руками й скажуть: «Там нічого не було»."
+      },
+      "options": [
+        {
+          "label": { "en": "Pay the bill and take back the spears", "uk": "Сплатити рахунок і забрати списи" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "The keeper counts it twice and hands the spears over one by one, sighing, like a man losing good customers.", "uk": "Корчмар двічі перелічує гроші й подає списи по одному, зітхаючи, як людина, що втрачає добрих покупців." }
+        },
+        {
+          "label": { "en": "Set the rookies to work off the bill tonight", "uk": "Поставити новачків до ночі відробити рахунок" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "The girl takes the pots, the loud one the woodpile, the lanky one peels turnips sitting down. By midnight the keeper owns they have earned their spears.", "uk": "Дівчина береться за горщики, гучний за дрова, довготелесий чистить ріпу сидячи. До півночі корчмар визнає, що списи вони заробили." },
+          "bad": { "en": "Three tired rookies break two plates, a stool and the keeper's patience. The bill grows by exactly that much.", "uk": "Троє втомлених новачків розбивають дві тарілки, ослінчик і корчмареве терпіння. Рахунок росте рівно на стільки." }
+        },
+        {
+          "label": { "en": "Tell the keeper the guild will cover it", "uk": "Сказати корчмареві, що заплатить гільдія" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "The keeper believes you, mostly because he wants to. The spears come out, and a mark goes on his slate with the guild's name beside it.", "uk": "Корчмар вам вірить, здебільшого тому, що хоче вірити. Списи повертаються, а на його дощечці з'являється риска з приміткою «гільдія»." },
+          "bad": { "en": "“The guild,” says the keeper, “has never paid me for anything.” He moves the spears to a higher shelf.", "uk": "«Гільдія», каже корчмар, «мені ще ні за що не платила». І переставляє списи на вищу полицю." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the way back the rookies walk slower with every step. Just short of the village the loud one stops dead: he cannot walk into the hall and say they ran from an empty hole. The girl says they did not run. The lanky one, hopping on someone's shoulder, says nothing.",
+        "uk": "Дорогою назад новачки з кожним кроком ідуть повільніше. Перед самим селом гучний спиняється як укопаний: не може він зайти до гільдії й сказати, що вони втекли від порожньої нори. Дівчина каже, що вони не втікали. Довготелесий стрибає, спираючись комусь на плече, і мовчить."
+      },
+      "options": [
+        {
+          "label": { "en": "Rehearse with them what to tell the clerk", "uk": "Відрепетирувати з ними, що казати писареві" },
+          "approach": "oratory", "stake": "time", "gives": "won", "risks": "rift",
+          "good": { "en": "The girl finds the words: checked, found empty, one hurt, came back. Said plainly, it sounds like a job, not a shame.", "uk": "Дівчина знаходить слова: перевірили, порожньо, один поранений, вернулися. Коли сказати просто, звучить як робота, а не як сором." },
+          "bad": { "en": "The loud one wants a beast in the story, the girl wants none. By the village gate they are not speaking.", "uk": "Гучний хоче, щоб у розповіді був звір, дівчина не хоче. До сільських воріт вони вже не розмовляють." }
+        },
+        {
+          "label": { "en": "Tell them about your own first job", "uk": "Розповісти їм про власну першу роботу" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "It was no better than theirs, and you tell it honestly. The loud one laughs first. Then all three walk a little faster.", "uk": "Вона була не кращою за їхню, і ви розповідаєте чесно. Першим сміється гучний. А тоді всі троє йдуть трохи швидше." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The guild hall. The clerk looks up from his quill, sees three rookies behind you, and looks for the trophy. There is none. Round the room other adventurers have stopped talking. What the rookies say now, and how it is heard, will stick to them in this hall for years.",
+      "uk": "Гільдія. Писар відривається від пера, бачить за вами трьох новачків і шукає очима здобич. Здобичі нема. По кутках змовкли інші шукачі пригод. Що зараз скажуть новачки й як це почують, прилипне до них у цій залі надовго."
+    },
+    "options": [
+      { "label": { "en": "Make them report the empty burrow as a job done", "uk": "Змусити їх доповісти про порожню нору як про виконану роботу" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Do the talking yourselves and keep them out of it", "uk": "Розповісти самим і не втягувати їх" }, "kind": "safe" },
+      { "label": { "en": "Report them as runaways and claim their pay", "uk": "Назвати їх утікачами й забрати їхню платню" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "“Empty,” says the girl, “and we can show you where.” To everyone's surprise the clerk rubs the fanged thing off the board and pays the job, small as it is: a burrow checked is a job done. He pays you too, for bringing the guild's rookies home, and on the way out the loud one finds his voice again.", "uk": "«Порожньо», каже дівчина, «і ми можемо показати, де». На загальний подив писар стирає з дошки ікласте чудовисько й платить за роботу, хоч яка вона мала: перевірена нора теж робота. Платить він і вам, за те, що привели гільдійських новачків додому, а на виході гучний знову знаходить свій голос." },
+    "part": { "en": "The clerk hears it out, sighs, and crosses the burrow off without paying the rookies a coin. They have their spears back and their names still on the board. You get a little for your trouble, and the girl thanks you for not making it worse.", "uk": "Писар вислуховує, зітхає й викреслює нору, не давши новачкам ні монети. Списи в них є, імена на дошці теж лишилися. Вам перепадає трохи за клопіт, а дівчина дякує, що ви не зробили гірше." },
+    "fail": { "en": "Someone at the back laughs, and then everyone does. The loud one storms out, the girl after him, the lanky one hopping behind them both. The clerk shrugs, rubs their names off the board and goes back to his quill.", "uk": "Хтось ззаду сміється, а тоді сміються всі. Гучний вилітає за двері, дівчина за ним, а довготелесий шкутильгає слідом. Писар знизує плечима, стирає їхні імена з дошки й повертається до свого пера." },
+    "dark": { "en": "You report them as runaways and take the pay set aside for them. The clerk believes you; why would he not? The three of them hear it from the doorway. This hall will remember you, and not kindly.", "uk": "Ви називаєте їх утікачами й забираєте відкладену для них платню. Писар вірить, а чого б ні? Усі троє чують це з порога. Ця зала вас запам'ятає, і не на добре." },
+    "refused": { "en": "The clerk sighs and adds another fang to his drawing.", "uk": "Писар зітхає й домальовує своєму чудовиську ще одне ікло." }
+  }
+}

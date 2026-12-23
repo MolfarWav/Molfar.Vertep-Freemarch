@@ -331,14 +331,17 @@ h1 { font-size: 24px; } h2 { font-size: 17px; } h3 { font-size: 12px; text-trans
 /* the life of the roads: smaller than the party, stepping while they move */
 .km-mover { position: absolute; } /* walked by MapLife frame by frame, so no CSS transition */
 .km-mini.km-mover { transform: scale(calc(var(--mk, 1) * 0.8)); }
-.km-mover canvas { transform: scaleX(var(--face, 1)); }
-.km-sign { font-size: 16px; line-height: 1; transform: translate(-50%, -50%) scale(var(--inv, 1)); filter: drop-shadow(0 1px 2px #000); pointer-events: none; }
+.km-mini.km-mover canvas { transform: scaleX(var(--face, 1)); }
+/* the flat map's token: a painted picture on a disc, ringed in the colour of its kind (MapToken.tsx) */
+.km-token { position: absolute; width: 0; height: 0; transform: scale(var(--inv, 1)); pointer-events: none; }
+.km-disc { position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; border: 3px solid; background: radial-gradient(circle at 50% 35%, #f3e6c4, #cdb486); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 2px 4px rgba(0, 0, 0, 0.55); }
 .km-moverhit { position: absolute; left: -18px; top: -40px; width: 36px; height: 48px; padding: 0; background: none; border: 0; pointer-events: auto; }
-.km-sign .km-moverhit { left: -6px; top: -12px; width: 32px; height: 40px; }
+.km-token .km-moverhit { left: -20px; top: -20px; width: 40px; height: 40px; }
+.km-token .km-movername { bottom: 20px; }
 .km-movername { position: absolute; bottom: 46px; left: 0; transform: translateX(-50%); white-space: nowrap; font-family: var(--serif); font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 /* a roaming party's level over its heads */
 .km-lvl { position: absolute; left: 14px; bottom: 58px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #7a1f1f; border: 1px solid #f0c36a; color: #fff; font: 700 11px/16px var(--serif); text-align: center; pointer-events: none; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); }
-.km-sign .km-lvl, .km-band .km-lvl, .km-lair .km-lvl { left: 14px; bottom: 12px; transform: scale(0.85); }
+.km-token .km-lvl { left: 8px; bottom: 6px; transform: scale(0.85); }
 .km-smoke { position: absolute; width: 0; height: 0; transform: scale(var(--mk, 1)); pointer-events: none; }
 .km-smoke::before { content: ""; position: absolute; left: -12px; top: -18px; width: 24px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, #ffd36b, rgba(232, 98, 28, 0.85) 55%, transparent); animation: km-ember 0.7s ease-in-out infinite alternate; }
 .km-smoke i { position: absolute; left: -15px; top: -42px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(closest-side, rgba(38, 34, 32, 0.95), rgba(92, 86, 82, 0.8) 60%, transparent); animation: km-smoke 3s linear infinite; }
@@ -349,8 +352,8 @@ h1 { font-size: 24px; } h2 { font-size: 17px; } h3 { font-size: 12px; text-trans
 .km-sitestage { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 140px; overflow: hidden; background: radial-gradient(ellipse at 50% 70%, #6d7b4a, #2e3a2a 75%); }
 .km-siteshot { flex: none; background-repeat: no-repeat; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)); }
 .km-site { position: absolute; width: 0; height: 0; }
-.km-border { position: absolute; width: 0; height: 0; pointer-events: none; }
-.km-border span { position: absolute; left: -10px; top: -26px; font-size: 18px; line-height: 1; filter: drop-shadow(0 0 2px #000); }
+.km-border { position: absolute; width: 0; height: 0; transform: scale(var(--inv, 1)); pointer-events: none; }
+.km-border span { position: absolute; left: -15px; top: -32px; filter: drop-shadow(0 0 2px #000); }
 .km-border em { position: absolute; left: 0; top: 0; transform: translateX(-50%); white-space: nowrap; font-family: var(--serif); font-style: normal; font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
 .km-sitepic { position: absolute; left: 0; top: 0; background-repeat: no-repeat; pointer-events: none; }
 .km-sitehit { position: absolute; left: -20px; top: -30px; width: 40px; height: 44px; padding: 0; background: none; border: 0; }
@@ -372,10 +375,8 @@ h1 { font-size: 24px; } h2 { font-size: 17px; } h3 { font-size: 12px; text-trans
 @media (prefers-reduced-motion: reduce) { .km-cloud, .km-flock { display: none; } .km-hearth i { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .km-smoke::before, .km-smoke i { animation: none; } }
 .km-viewbtn { font-size: 14px !important; font-weight: 800; letter-spacing: 0.02em; }
-.km-party, .km-band { position: absolute; transform: translate(-50%, -50%) scale(var(--inv, 1)); pointer-events: none; }
+.km-party { position: absolute; transform: translate(-50%, -50%) scale(var(--inv, 1)); pointer-events: none; }
 .km-party span { display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--cta); border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55); }
-.km-band { font-size: 20px; filter: drop-shadow(0 1px 2px #000); }
-.km-lair { position: absolute; transform: translate(-50%, -50%) scale(var(--inv, 1)); pointer-events: none; font-size: 20px; filter: drop-shadow(0 1px 2px #000); }
 .km-lairpic { position: absolute; pointer-events: none; background-repeat: no-repeat; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
 .km-area { fill: rgba(240, 200, 80, 0.12); stroke: #f0c850; stroke-width: 2.5; stroke-dasharray: 10 7; }
 .km-area.km-hunt { fill: rgba(220, 90, 70, 0.12); stroke: #e0705a; }
@@ -383,6 +384,15 @@ h1 { font-size: 24px; } h2 { font-size: 17px; } h3 { font-size: 12px; text-trans
 .ib.danger { border-color: color-mix(in srgb, var(--bad) 55%, transparent); background: color-mix(in srgb, var(--bad) 18%, var(--raised)); color: var(--bad); }
 .km-gochip { position: absolute; left: 50%; bottom: calc(var(--dock) + 8px); z-index: 6; transform: translateX(-50%); width: max-content; max-width: calc(100% - 16px); white-space: nowrap; display: flex; gap: 6px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
 .km-moverwho { font-family: var(--serif); font-weight: 700; padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
+/* a caravan that hires: its terms under the buttons; and the strip of the one the party guards, which gives way
+   to nothing else in its place, so a chip of the road stands above it */
+.km-gochip.km-hire, .km-gochip.km-escort { max-width: min(520px, calc(100% - 16px)); flex-wrap: wrap; justify-content: center; }
+.km-chipnote { flex: 0 0 100%; padding: 0 6px 2px; text-align: center; white-space: normal; font-size: 13px; color: var(--muted); }
+.km-gochip.km-escort { z-index: 7; white-space: normal; }
+.km-escortline { padding: 0 6px; font-size: 13.5px; font-weight: 600; }
+.km-escort ~ .km-moverchip { margin-bottom: 64px; }
+.km-sure { flex: 0 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.km-sure > span { flex: 0 0 100%; text-align: center; white-space: normal; font-size: 13px; line-height: 1.35; }
 .km-stop { display: inline-flex; align-items: center; gap: 6px; }
 .km-zoom { position: absolute; right: 12px; top: 12px; z-index: 6; display: flex; flex-direction: column; gap: 8px; }
 .km-zoom .ib { width: 44px; height: 44px; border-radius: 50%; border-color: var(--glass-line); background: color-mix(in srgb, var(--panel) 88%, transparent); font-size: 18px; }
@@ -529,7 +539,7 @@ h1 { font-size: 24px; } h2 { font-size: 17px; } h3 { font-size: 12px; text-trans
 .km-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin-top: 12px; }
 .km-tile { min-height: 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 500; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
 .km-tile[data-h="journal"] .km-ico { color: var(--h-journal); }
-.km-tile[data-h="newworld"] .km-ico, .km-tile[data-h="worlds"] .km-ico { color: var(--h-map); }
+.km-tile[data-h="newworld"] .km-ico, .km-tile[data-h="worlds"] .km-ico, .km-tile[data-h="export"] .km-ico { color: var(--h-map); }
 .km-settings { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .km-setting { display: flex; flex-direction: column; gap: 6px; }
 .km-seg { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -559,6 +569,7 @@ h1 { font-size: 24px; } h2 { font-size: 17px; } h3 { font-size: 12px; text-trans
 @media (max-width: 767px) {
   .km-lines { max-height: 28dvh; }
   .has-peek .km-gochip { bottom: calc(var(--dock) + 128px); }
+  .km-escort ~ .km-moverchip { margin-bottom: 92px; }
   .has-half .km-gochip { bottom: calc(58% + var(--dock) + 12px); }
   .km-toasts { top: 140px; bottom: auto; }
   .km-modal { align-items: flex-end; padding: 0; }

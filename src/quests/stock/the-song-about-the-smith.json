@@ -1,0 +1,136 @@
+{
+  "id": "the-song-about-the-smith",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The soft hammer", "uk": "М'який молоток" },
+  "asker": { "en": "A smith with red ears", "uk": "Коваль із червоними вухами" },
+  "trouble": {
+    "en": "From here to the river they're singing about a smith whose hammer is soft. You know the tune, don't pretend. Find me the man who made it up, and I'll box his ears till they match mine.",
+    "uk": "Звідси й до самої річки співають про коваля з м'яким молотком. Мотив ви знаєте, не прикидайтеся. Знайдіть мені того, хто це склав, і я надеру йому вуха, щоб були як мої."
+  },
+  "truth": {
+    "en": "He made it up himself as an apprentice, about his own master, and forgot. The song has walked round the country and come home.",
+    "uk": "Він сам склав її підмайстром про свого майстра й забув. Пісня обійшла цілий край і вернулася додому."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The smith shoes nothing today. He stands in the forge door glaring at the lane, where a woman hums while she carries her buckets. Catching his eye, she hums louder. He wants the author of that song found.",
+        "uk": "Коваль сьогодні нічого не кує. Стоїть у дверях кузні й свердлить очима вулицю, де жінка з відрами щось мугикає. Упіймавши його погляд, мугикає дужче. Коваль вимагає знайти того, хто ту пісню склав."
+      },
+      "options": [
+        {
+          "label": { "en": "Have the tavern fiddler play it all through", "uk": "Хай корчемний скрипаль зіграє все до кінця" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "An old tune for shearing with new words. The fiddler had it from the woman at the ferry, who sings it to the rope.", "uk": "Давній стригальський мотив із новими словами. Скрипаль перейняв його в перевізниці, яка співає, тягнучи линву." },
+          "bad": { "en": "The smith walks in at the chorus. The fiddle loses two strings and you learn only the chorus.", "uk": "На приспіві заходить коваль. Скрипка позбувається двох струн, а ви нічого, крім приспіву, не чуєте." }
+        },
+        {
+          "label": { "en": "Call the lane out to say where they heard it", "uk": "Скликати вулицю: нехай кажуть, хто де чув" },
+          "approach": "leadership", "stake": "standing", "gives": "lead",
+          "good": { "en": "They line up like recruits, trying not to smile. Nearly every finger points toward the ferry.", "uk": "Сусіди шикуються, мов на огляд, і ховають усмішки. Майже всі пальці показують у бік перевозу." },
+          "bad": { "en": "They answer by singing it, all together, in two voices. It is really rather good.", "uk": "Замість відповіді співають її гуртом, на два голоси. Виходить, правду кажучи, гарно." }
+        },
+        { "label": { "en": "Tell him that songs wear out by themselves", "uk": "Сказати, що пісні самі зношуються" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The ferry woman hauls on her rope and sings in a voice like a gate. Her last verse is about the smith's wife. Nobody else, it seems, ends it that way: every singer has tacked on a tail of his own.",
+        "uk": "Перевізниця тягне линву й співає голосом, схожим на немащену хвіртку. Останній куплет у неї про ковальську жінку. Так, виявляється, не кінчає більше ніхто: кожен співак приточив свого хвоста."
+      },
+      "options": [
+        {
+          "label": { "en": "Set the endings side by side to find the oldest", "uk": "Порівняти кінцівки й вирахувати найдавнішу" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Strip away the tails and one verse is left, about porridge burnt in a helmet. Only someone who ate at that smithy knew that.", "uk": "Без приточених хвостів лишається куплет про кашу, припалену в шоломі. Таке знає тільки той, хто в тій кузні їв." },
+          "bad": { "en": "She gives you seven endings at once and takes a copper for each.", "uk": "Вона видає сім кінцівок поспіль і за кожну бере по мідяку." }
+        },
+        {
+          "label": { "en": "Take the drovers' track to whoever taught her", "uk": "Піти чумацькою стежкою до її вчителя" },
+          "approach": "survival", "stake": "wound", "gives": "lead",
+          "good": { "en": "Past two campfires and a broken cart the verses get shorter and cruder. You are going the right way.", "uk": "Повз два кострища й поламаний віз куплети коротшають і грубішають. Отже, йдете куди треба." },
+          "bad": { "en": "The track forks in a bramble patch, and you choose with your shins.", "uk": "Стежка роздвоюється в ожиннику, і вибір ви робите власними литками." }
+        },
+        {
+          "label": { "en": "Haul the rope with her and take the chorus", "uk": "Тягти з нею линву й підхопити приспів" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Somewhere midstream she remembers it was an old man who taught her, one with no hair on his forearms.", "uk": "Десь на середині річки пригадує: навчив її якийсь дід із обсмаленими до голого руками." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Out on the drovers' road a carter sings it to his oxen, and his verse has a kettle with a dent in it. The smith, who has tagged along after all, mutters that there is a kettle like that in every forge.",
+        "uk": "На шляху погонич співає її своїм волам, і в його куплеті є чайник із вм'ятиною. Коваль, який таки ув'язався слідом, бурмоче, що такий чайник є в кожній кузні."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the carter who sang it to him", "uk": "Спитати погонича, від кого він перейняв" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“A retired smith,” says the carter. “Sings it on a bench, with his hand on his heart.”", "uk": "«Від старого коваля на спочинку», каже той. «Співає на лавці, руку кладе на серце»." }
+        },
+        {
+          "label": { "en": "Make the smith walk behind and listen through", "uk": "Змусити коваля йти слідом і дослухати" },
+          "approach": "leadership", "stake": "standing", "gives": "honest",
+          "good": { "en": "By the third time round his lips are moving half a line ahead of the carter's.", "uk": "На третьому колі його губи випереджають погонича на піврядка." },
+          "bad": { "en": "He lasts one verse and throws his cap at an ox. The ox keeps it.", "uk": "Витримує один куплет і жбурляє шапкою у вола. Віл її собі лишає." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The trail goes cold among children skipping rope to it. Their version has a dented kettle and a great many more hops than the grown one. The smith watches them with the face of a man counting to ten.",
+        "uk": "Слід губиться серед дітлахів, що скачуть під цю пісню через мотузку. У їхній є чайник із вм'ятиною й куди більше стрибків, ніж у дорослій. Коваль дивиться на них і, видно, лічить до десяти."
+      },
+      "options": [
+        {
+          "label": { "en": "Sift the skipping words for old ones", "uk": "Виловити з лічилки старі слова" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "One line calls the bellows “wheezy auntie”. That is no children's word. It is forge talk, and very local.", "uk": "В одному рядку міх звуть «тіткою Сапою». Це не дитяче слово, так кажуть тільки по тутешніх кузнях." },
+          "bad": { "en": "The rope catches your knees and the game goes on without your inquiries.", "uk": "Мотузка підсікає вас під коліна, і гра триває без ваших розпитів." }
+        },
+        {
+          "label": { "en": "Let the eldest girl lead you to her grandfather", "uk": "Хай найстарша поведе вас до свого діда" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She leads you by the finger. Grandfather, she says, cries at the last verse, but the good kind of crying.", "uk": "Веде за палець. Дідусь, каже, на останньому куплеті плаче, але по-доброму." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On a bench sits the smith's own old master, toothless and bald to the eyebrows. He sings the very first verse, rhyme limping, just as some boy first made it, and beams at the smith as though at a present.",
+      "uk": "На лавці сидить той, у кого коваль колись учився, беззубий і лисий по самі брови. Співає найперший куплет із кульгавою римою, точно як його склав якийсь хлопчисько, і сяє до коваля, мов до подарунка."
+    },
+    "options": [
+      { "label": { "en": "Coax the old man to say whose it is, kindly", "uk": "Підвести діда, щоб лагідно сказав, чия пісня" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Report that the author is past all boxing", "uk": "Доповісти, що автора вже не відлупцюєш" }, "kind": "safe" },
+      { "label": { "en": "Name a rival smith as author and take the fee", "uk": "Назвати автором сусіднього коваля й узяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“Yours, sonny,” says the old man. The smith opens his mouth, then remembers the porridge. He boxes his own ear, sits down on the bench and takes the second voice. He pays you gladly and asks you not to spread it.",
+      "uk": "«Твоя, синку», каже дід. Коваль роззявляє рота, а тоді згадує кашу. Сам себе смикає за вухо, сідає поруч і бере другим голосом. Платить вам охоче й просить не розголошувати."
+    },
+    "part": {
+      "en": "The smith hears that there is nobody to beat. He frowns, listens to the old man a little longer than needed, and goes home with a line stuck in his head that feels oddly comfortable. You get your pay.",
+      "uk": "Коваль дізнається, що бити нема кого. Хмуриться, слухає діда трохи довше, ніж треба, і йде додому з рядком у голові, який чомусь дуже йому пасує. Платню ви дістаєте."
+    },
+    "fail": {
+      "en": "The old man laughs so much that he cannot get a word out, only points. The smith takes it that he is being mocked twice over, stamps back to his forge and slams the door on you and your bill.",
+      "uk": "Дід так регоче, що не вимовить ні слова, тільки тицяє пальцем. Коваль вирішує, що з нього глузують удвічі, гупає чоботами назад у кузню й грюкає дверима перед вами та вашою платнею."
+    },
+    "dark": {
+      "en": "The fee is paid on the spot. Off goes the smith, rolling up his sleeves, toward a neighbour who cannot sing a note. You leave in the other direction, and the old man's quavering voice follows you.",
+      "uk": "Плату видано на місці. Коваль, засукуючи рукави, суне до сусіда, який зроду не співав. Ви рушаєте в другий бік, а вслід ще довго тягнеться тремтливий дідів голосок."
+    },
+    "refused": {
+      "en": "The woman with the buckets passes again, on the same errand or another, still humming.",
+      "uk": "Жінка з відрами проходить повз іще раз, по воду чи так собі, і все мугикає."
+    }
+  }
+}

@@ -11,6 +11,7 @@ import sealUs from "@/ui/art/battle-ui/seal-us.webp";
 import sealThem from "@/ui/art/battle-ui/seal-them.webp";
 import sealLead from "@/ui/art/battle-ui/seal-lead.webp";
 import { ICON_ATLAS, WEAPON_ICON, iconAt } from "@/ui/battle/icons";
+import { spellSvg, type SpellCast } from "@/ui/battle/spell-fx";
 
 let loading: Promise<boolean> | undefined;
 export function loadBattleArt() {
@@ -53,7 +54,8 @@ export interface Figure {
 export type Pictures = Record<string, string>;
 export type Fx =
   | { n: number; t0: number; kind: "move"; id: string; from: [number, number]; path?: [number, number][] }
-  | { n: number; t0: number; kind: "hit"; id: string; c: number; r: number; label: string; heal?: boolean }
+  | { n: number; t0: number; kind: "hit"; id: string; c: number; r: number; label: string; heal?: boolean; plain?: boolean } // plain: a spell's own effect is the splash
+  | ({ n: number; t0: number; kind: "spell"; spell: string } & Omit<SpellCast, "id">)
   | { n: number; t0: number; kind: "leave"; id: string; figure: Figure };
 
 export interface Geo {
@@ -443,8 +445,8 @@ function blocker(G: Geo, k: string, kind: string, art: boolean) {
   for (const [bx, by] of [[-22, 2], [-6, 5], [10, 2], [-14, -11], [2, -9]]) w += `<path d="M${bx},${by} l4,-5 h13 l-4,5 Z" fill="#d6b37c"/><path d="M${bx + 13},${by} l4,-5 v10 l-4,5 Z" fill="#6f4f2b"/><rect x="${bx}" y="${by}" width="13" height="10" fill="#a97f4c" stroke="#4d3419" stroke-width="1"/>`;
   return `${T}<ellipse cx="5" cy="15" rx="27" ry="7" fill="#000" opacity=".4"/>${w}</g>`;
 }
-const hitSvg = (text: string, heal: boolean) =>
-  `<g class="fx-splash">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path transform="rotate(${a})" d="M-3,-14 L0,-30 L3,-14 Z" fill="${heal ? "#b9f0c0" : "#fff3c4"}"/>`).join("")}</g><g class="fx-num"><g transform="translate(0 -16)"><rect x="-21" y="-13" width="42" height="26" rx="5" fill="#fbf0d4" stroke="${heal ? "#2f7d3f" : "#8f2a26"}" stroke-width="2"/>${txt(0, 1, text, text.length > 4 ? 12 : 17, heal ? "#1f5a2c" : "#8f1611")}</g></g>`;
+const hitSvg = (text: string, heal: boolean, plain: boolean) =>
+  `${plain ? "" : `<g class="fx-splash">${[0, 45, 90, 135, 180, 225, 270, 315].map((a) => `<path transform="rotate(${a})" d="M-3,-14 L0,-30 L3,-14 Z" fill="${heal ? "#b9f0c0" : "#fff3c4"}"/>`).join("")}</g>`}<g class="fx-num"><g transform="translate(0 -16)"><rect x="-21" y="-13" width="42" height="26" rx="5" fill="#fbf0d4" stroke="${heal ? "#2f7d3f" : "#8f2a26"}" stroke-width="2"/>${txt(0, 1, text, text.length > 4 ? 12 : 17, heal ? "#1f5a2c" : "#8f1611")}</g></g>`;
 
 export interface Scene {
   figures: Figure[]; // those standing
@@ -519,7 +521,7 @@ export function sceneSvg(G: Geo, S: Scene) {
       const cells = [mv.from, ...mv.path!];
       const steps = cells.length - 1;
       const d = walkMs(steps) / steps;
-      const ago = Math.max(0, Math.round(S.now - mv.t0));
+      const ago = Math.round(S.now - mv.t0);
       for (let j = 1; j <= steps; j++) {
         const [ax, ay] = G.pos(cells[j - 1][0], cells[j - 1][1]);
         const [bx, by] = G.pos(cells[j][0], cells[j][1]);
@@ -530,7 +532,7 @@ export function sceneSvg(G: Geo, S: Scene) {
       cls = "moving";
       style = `--dx:${n1(ox - px)}px;--dy:${n1(oy - py)}px;`;
     } else if (hit) cls = "struck";
-    if (live) style += `--t:-${Math.max(0, Math.round(S.now - live.t0))}ms`;
+    if (live) style += `--t:${Math.round(live.t0 - S.now)}ms`; // later than now when a spell is still on its way
     return `<g transform="translate(${n1(px)} ${n1(py)})" ${attrs}><g class="${cls}" style="${style}">${inner}</g></g>`;
   };
   s += order
@@ -604,10 +606,11 @@ export function sceneSvg(G: Geo, S: Scene) {
     }
     s += `</g>`;
   }
+  for (const f of S.fx) if (f.kind === "spell") s += `<g class="spell">${spellSvg(G, { ...f, id: f.spell }, Math.round(S.now - f.t0), f.n)}</g>`;
   for (const f of S.fx) {
     if (f.kind !== "hit") continue;
     const [x, y] = G.pos(f.c, f.r);
-    s += `<g transform="translate(${n1(x)} ${n1(y)})" style="--t:-${Math.max(0, Math.round(S.now - f.t0))}ms">${hitSvg(f.label, !!f.heal)}</g>`;
+    s += `<g transform="translate(${n1(x)} ${n1(y)})" style="--t:${Math.round(f.t0 - S.now)}ms">${hitSvg(f.label, !!f.heal, !!f.plain)}</g>`;
   }
   return `${s}</g>`;
 }

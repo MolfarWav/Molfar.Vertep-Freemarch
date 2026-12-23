@@ -1,0 +1,169 @@
+{
+  "id": "the-bird-that-sang-for-the-buyer",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The songbird that won't", "uk": "Пташка, що не співає" },
+  "asker": { "en": "A bird seller on a rope", "uk": "Пташник на прив'язі" },
+  "trouble": {
+    "en": "I sold the lady a bird that sang like heaven. With her it hasn't let out a peep, and if it's still dumb by evening I'm to be flogged for a cheat. My back is old. Make it sing!",
+    "uk": "Продав я пані пташку, що співала, як янгол. А в неї вона й не писне, і як не озветься до вечора, мене відшмагають за шахрайство. Спина в мене вже не та. Зробіть, щоб заспівала!"
+  },
+  "truth": {
+    "en": "The bird never sang. His daughter sang from behind the curtain of the stall; she has a rare voice, and he has never told her what it is worth.",
+    "uk": "Пташка зроду не співала. Співала пташникова донька за запиналом у ятці: голос у неї рідкісний, а батько ніколи не казав їй, чого той вартий."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The bird seller is tied by the wrist to the lady's porch post. In a gilded cage sits a small brown bird that looks at him, at her and at you with the same complete contempt. The lady waits in her chair. A groom is oiling a strap.",
+        "uk": "Пташник прив'язаний за руку до стовпа на панському ґанку. У золоченій клітці сидить куца бура пташка й дивиться на нього, на пані та на вас з однаковою глибокою зневагою. Пані чекає в кріслі. Конюх змащує ремінь."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the bird over for sickness", "uk": "Оглянути, чи не хвора пташка" },
+          "approach": "healing", "stake": "wound", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Bright eye, clean beak, a sturdy appetite. Its throat is as plain as a sparrow's. Nothing ails it, and nothing in it was ever built to warble.", "uk": "Око ясне, дзьоб чистий, їсть за трьох. А горло нехитре, горобине. Ніщо її не мучить, і виводити рулади там зроду не було чим." },
+          "bad": { "en": "The patient takes a piece of your finger and keeps it. The lady remarks that at least it opens its beak for somebody.", "uk": "Хвора відхоплює собі шматочок вашого пальця. Пані зауважує, що хоч комусь вона дзьоба розтуляє." }
+        },
+        {
+          "label": { "en": "Ask the lady to hold the strap till evening", "uk": "Попросити пані почекати з ременем" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "She agrees at once, rather too readily. It gets so dull after the flogging, she says, and at least now there will be company.", "uk": "Вона погоджується одразу, навіть занадто охоче. Після шмагання, каже, настане така нудьга, а тут бодай люди в дворі." }
+        },
+        { "label": { "en": "Tell him a bird sold is a bird sold", "uk": "Сказати, що торгував, то й відповідай" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lady describes the song. She stopped at his stall on the way past and it went right through her: an old nursery tune, she says, sweet and low. She has a big house with many clocks and nobody who talks back to them.",
+        "uk": "Пані розповідає про ту пісню. Вона йшла повз ятку, і її аж пройняло: стара колискова, тиха й тепла. Дім у неї великий, годинників повно, а перемовлятися з ними нема кому."
+      },
+      "options": [
+        {
+          "label": { "en": "Let her talk about the house, and listen", "uk": "Дати їй виговоритися про порожній дім" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Somewhere between the clocks she mentions that the singing seemed to come from the back, where the curtain was. She thought the cage hung there.", "uk": "Десь між годинниками вона згадує, що спів наче долинав із глибини, де запинало. Гадала, клітка висіла там." }
+        },
+        {
+          "label": { "en": "Test the cage and bird for any charm", "uk": "Перевірити, чи нема на клітці чарів" },
+          "approach": "arcana", "stake": "standing", "gives": "lead", "risks": "shaken",
+          "good": { "en": "No charm, no hex, no whistle under the floor. Whatever sang did not ride home in this cage.", "uk": "Ні замовляння, ні вроків, ні свищика під дном. Те, що співало, додому в цій клітці не поїхало." },
+          "bad": { "en": "The gilt comes off on your fingers, and the lady now believes she was cheated over the cage as well.", "uk": "Позолота лишається на пучках, і тепер пані певна, що з кліткою її теж надурили." }
+        },
+        {
+          "label": { "en": "Haggle the flogging down to a fine", "uk": "Виторгувати замість ременя грошову кару" },
+          "approach": "haggling", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "She will take silver instead, if he has it. He has not. Still, the groom puts the strap down, disappointed.", "uk": "Вона згодна взяти сріблом, якщо воно в нього є. Нема. Але конюх розчаровано відкладає ремінь." },
+          "bad": { "en": "“Are you buying him off or selling me another bird?” She has the groom try the strap on a sack, loudly.", "uk": "«Ви його викуповуєте чи другу пташку мені пхаєте?» Конюх за її знаком голосно пробує ремінь на мішку." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "A curtain at the back, then. The seller, asked about it, becomes deeply interested in his own knot. Behind a curtain, he says, he keeps millet. Sacks of it. Quiet millet. Nothing that anyone need pull aside.",
+        "uk": "Отже, запинало. Почувши про нього, пташник береться пильно вивчати власний вузол. За запиналом, каже, в нього просо. Мішки проса. Тихого проса. Нема чого туди й заглядати."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him whose slippers lie by the millet", "uk": "Спитати навмання, чиї капці коло проса" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“She told me she'd taken them!” he cries, and claps his free hand over his mouth. A daughter, then, and one who was asked to keep hidden.", "uk": "«Вона ж казала, що забрала!» вихоплюється в нього, і вільна рука затуляє рота. Є, виходить, донька, і їй велено не показуватися." },
+          "bad": { "en": "He owns no slippers, he says, and his millet goes barefoot. You have to admit it was a poor cast.", "uk": "Капців, каже, в нього нема, а просо ходить босе. Мусите визнати: закинули невдало." }
+        },
+        {
+          "label": { "en": "Promise that whatever's there stays safe", "uk": "Пообіцяти: що б там не було, не скривдите" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He searches your faces a long while. “Go and buy millet,” he says, “and don't frighten it.”", "uk": "Він довго вдивляється у ваші обличчя. «Підіть купіть проса», каже, «тільки не налякайте»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The seller has a theory: the bird sings only at home. Somebody must fetch the old perch from his stall, or the old cloth, or anything with the smell of the place. He offers this eagerly, then looks as if he wished he had not.",
+        "uk": "У пташника є здогад: пташка співає тільки вдома. Треба принести з ятки старе сідало, чи ганчірку, чи будь-що з тамтешнім духом. Пропонує він це жваво, а тоді спохоплюється, наче бовкнув зайве."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer to fetch it yourselves and watch him", "uk": "Зголоситися принести й постежити за ним" },
+          "approach": "haggling", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "No, no, not the back shelf, he says, and names everything you are not to touch. It makes a very clear map.", "uk": "Тільки не задню полицю, каже, і перелічує все, чого не чіпати. Виходить дуже докладна карта." },
+          "bad": { "en": "He sends you for the perch with directions that lead round the whole market and back.", "uk": "Він посилає вас по сідало такими поясненнями, що ви обходите весь торг і вертаєтеся ні з чим." }
+        },
+        {
+          "label": { "en": "Wait and see who brings it to him", "uk": "Зачекати, хто сам йому принесе" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Nobody brings the perch, but a girl's kerchief bobs past the fence twice, and each time he shakes his head hard.", "uk": "Сідала ніхто не несе, зате за тином двічі мигтить дівоча хустка, і щоразу він завзято хитає головою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The stall stands shut on the market's edge, cages stacked, a faded curtain across the back. Behind it someone is plucking feathers from the bottom of a basket and, without thinking about it at all, humming.",
+        "uk": "Ятка на краю торгу стоїть зачинена, клітки складені одна на одну, ззаду вилиняле запинало. За ним хтось вибирає пір'я з дна кошика й мугикає собі, зовсім про те не думаючи."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip round the cages to the back", "uk": "Прослизнути поміж клітками всередину" },
+          "approach": "evasion", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "A thin girl with feathers in her hair. She sings to sell birds, she says, as her father asked. Is that wrong? Is the lady very angry?", "uk": "Худорляве дівча з пір'ям у косах. Співає, щоб пташки краще йшли, так тато просить. Хіба то гріх? І чи пані дуже сердиться?" },
+          "bad": { "en": "A tower of empty cages comes down with you inside it. When you crawl out, the humming has stopped.", "uk": "Вежа порожніх кліток валиться разом із вами всередині. Коли ви вибираєтеся, мугикання вже нема." }
+        },
+        {
+          "label": { "en": "Hum the lady's tune, wrong on purpose", "uk": "Замугикати ту колискову з помилкою" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "The humming stops, then comes back, patiently, to show you how it goes. It is a very fine voice to be corrected by.", "uk": "За запиналом змовкають, а тоді терпляче показують, як треба. Коли виправляють таким голосом, то й помилятися не шкода." }
+        },
+        {
+          "label": { "en": "Tell the curtain the bird never sang", "uk": "Сказати запиналу, що співала не пташка" },
+          "needs": "clue", "stake": "time", "gives": "won",
+          "good": { "en": "Speaking to the curtain, you say that no bird sang that lullaby. After a silence the curtain says, “No. That was me.”", "uk": "Ви кажете в бік запинала, що ту колискову виводила не пташка. Після мовчанки звідти чути: «Ні. То я»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back at the porch post the seller talks low. His girl has a voice, and voices get noticed. Noticed girls go away. So he has told her it is a small trick for moving stock, and she has believed him, and he hates how well.",
+        "uk": "Коло стовпа пташник говорить пошепки. Голос у дівчини є, а з голосом помічають. Кого помітили, той їде з дому. От він і сказав їй, що це так, дрібна хитрість для торгу, а вона повірила, і йому самому від того гірко."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him what a good singer gets paid", "uk": "Назвати, скільки платять добрим співачкам" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "He works it out in birds, twice, and sits down on the step. That is more birds than he has seen.", "uk": "Він двічі перераховує це на пташок і сідає на сходинку. Стільки пташок він і не бачив." },
+          "bad": { "en": "He hears only the price and thinks you mean to buy her. Things are said about your mother.", "uk": "Він чує тільки суму й думає, що ви хочете її купити. Дістається і вашій рідні." }
+        },
+        {
+          "label": { "en": "Sit by him until his hands stop shaking", "uk": "Посидіти поряд, доки не перестане тремтіти" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "He says her mother sang too, at the washing. He has not said it aloud before. He thinks the girl ought to know.", "uk": "Каже, що й мати її співала, коли прала. Уголос він цього ще не казав. Гадає, доньці слід би знати." },
+          "bad": { "en": "He talks himself from fright into despair and asks the groom to get it over with.", "uk": "З переляку він забалакує себе до розпачу й просить конюха кінчати з цим швидше." }
+        },
+        {
+          "label": { "en": "Remind him the lady gave you until evening", "uk": "Нагадати, що пані чекає лише до вечора" },
+          "needs": "deal", "stake": "time", "gives": "honest",
+          "good": { "en": "The shadows are long. He looks at them, then at the lane, and sends a boy running for his daughter.", "uk": "Тіні вже довгі. Він дивиться на них, потім на вулицю, і посилає хлопчиська бігти по доньку." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening. The lady is in her chair, the groom has his strap, the brown bird has its back to everyone. By the gate stands the daughter with feathers still in her hair, looking from her father to the cage.",
+      "uk": "Вечоріє. Пані в кріслі, конюх із ременем, бура пташка сидить до всіх хвостом. Коло хвіртки стоїть пташникова донька, ще з пір'ям у косах, і переводить погляд із батька на клітку."
+    },
+    "options": [
+      { "label": { "en": "Ease the father into letting her sing openly", "uk": "Допомогти батькові дозволити їй співати" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Own up, give the silver back, take the bird", "uk": "Признатися, вернути гроші й забрати пташку" }, "kind": "safe" },
+      { "label": { "en": "Sell the lady the same trick with a thicker curtain", "uk": "Продати пані той самий фокус із цупкішим запиналом" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The girl sings out in the open yard, and nothing stands before her. The lady weeps, the groom drops the strap, the bird sleeps through it. It is agreed she comes to sing at a proper wage and sleeps at home, and you are paid handsomely.", "uk": "Дівчина співає посеред двору, і ніщо її не затуляє. Пані плаче, конюх губить ремінь, пташка все це проспала. Домовляються, що співати вона ходитиме за чесну платню, а ночуватиме вдома, і вам щедро платять." },
+    "part": { "en": "The groom hangs up his strap. The silver is being returned in small parts, and once or twice a week the girl may call to see how the bird is, and hum while she looks. Something small is counted out for your pains.", "uk": "Ремінь вертається на цвях. Гроші віддаватимуть потроху, а дівчина раз чи двічі на тиждень заходитиме провідати пташку й помугикає, поки дивиться. Вам дають трохи за клопіт." },
+    "fail": { "en": "The father cannot get the word out, the girl takes fright and runs, and the lady has waited long enough. The groom does his work. Nobody offers you anything, and the bird at last makes a noise, a rude one.", "uk": "Батькові слова застрягають у горлі, дівча лякається й тікає, а пані вже начекалася. Конюх робить своє. Вам нічого не пропонують, а пташка нарешті подає голос, дуже нечемний." },
+    "dark": { "en": "A heavier curtain goes up in the lady's own parlour, and the girl is told to sit behind it and hold her tongue about herself. The lady pays richly for a marvellous bird. The town learns who arranged it.", "uk": "У панській світлиці вішають важку завісу, а дівчині велять сидіти за нею й про себе мовчати. Пані щедро платить за дивовижну пташку. Містечко згодом дізнається, хто це влаштував." },
+    "refused": { "en": "The groom goes on oiling the strap. As you turn the corner, you hear the seller whistling at the cage, badly, and with great hope.", "uk": "Конюх далі мастить ремінь. Завертаючи за ріг, ви чуєте, як пташник насвистує перед кліткою, фальшиво й дуже з надією." }
+  }
+}

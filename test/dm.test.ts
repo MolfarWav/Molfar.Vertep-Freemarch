@@ -88,7 +88,7 @@ describe("land: fronts", () => {
       const goals = new Set(st.dm.done.map((f: any) => f.goal));
       expect(goals.has("hunt") || goals.has("feud")).toBe(true);
     }
-  });
+  }, 20_000); // three worlds lived for 150 days: near bun's 5-second default on a busy machine
 
   test("the DM's facts never reach the player's log", () => {
     const { st } = lived("dm-log", 60);

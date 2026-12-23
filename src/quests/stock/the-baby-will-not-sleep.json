@@ -1,0 +1,115 @@
+{
+  "id": "the-baby-will-not-sleep",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "A cradle that keeps a street awake", "uk": "Колиска, що не дає спати вулиці" },
+  "asker": { "en": "A washerwoman with red eyes", "uk": "Праля з червоними очима" },
+  "trouble": {
+    "en": "The miller's baby cries from the moment he is laid down until the moment he is picked up again. We have tried onions, a hare's foot and the old woman's songs. Nobody on our street has slept properly for weeks. Please.",
+    "uk": "Мельників малий кричить відтоді, як його кладуть, і доти, доки знову не візьмуть на руки. Ми пробували цибулю, заячу лапку й бабусині пісні. На нашій вулиці вже кілька тижнів ніхто як слід не спав. Благаю."
+  },
+  "truth": {
+    "en": "The father's new mill wheel, which he works day and night to pay off, has an axle that squeals too high for grown ears. The baby hears it, and stops only when the wheel does.",
+    "uk": "Нове млинове колесо, яке батько крутить день і ніч, щоб за нього розрахуватися, має вісь, що пищить надто тонко для дорослого вуха. Малий це чує й замовкає, лише коли колесо стає."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A whole street of grey faces. The washerwoman who posted the contract yawns in the middle of her own story and apologises for it each time. Under the miller's window someone has hung a string of garlic, a horseshoe and a sock, just in case. Inside, the baby is crying, steadily, like a man paid by the hour.",
+        "uk": "Ціла вулиця сірих облич. Праля, що дала оголошення, позіхає посеред власної розповіді й щоразу за це перепрошує. Під мельниковим вікном хтось почепив в'язку часнику, підкову й шкарпетку, про всяк випадок. У хаті кричить малий, рівно й наполегливо, ніби йому платять від години."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the neighbours when the child does sleep", "uk": "Розпитати сусідів, коли ж малий таки спить" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "Only when the miller goes to the tavern, they say, and exchange meaningful looks. The whole street has decided the child cannot bear his father.", "uk": "Тільки тоді, кажуть, коли мельник іде до корчми, і значуще перезираються. Уся вулиця вже вирішила, що малий не терпить батька." },
+          "bad": { "en": "Every neighbour has a theory, and each is shouted down by the next. You leave knowing a great deal about the cobbler's mother-in-law.", "uk": "У кожного сусіда своя думка, і кожну перекрикує наступна. Ви йдете, знаючи купу всього про шевцеву тещу." }
+        },
+        {
+          "label": { "en": "Rock the cradle yourselves for a while", "uk": "Самим трохи поколисати малого" },
+          "approach": "healing", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "In your arms the baby quiets for a moment, then flinches and cries again, and you catch it: a thin whine outside, so faint it might be in your own ears.", "uk": "У вас на руках малий на мить замовкає, тоді здригається й знову кричить, а ви вловлюєте: надворі тонко скиглить щось таке тихе, наче у ваших власних вухах." },
+          "bad": { "en": "You rock, you hum, you walk him up and down. He outlasts you with ease, and you nod off on the bench while he carries on.", "uk": "Ви колишете, мугикаєте, ходите з ним туди й сюди. Він легко вас пересиджує, і ви куняєте на лаві, а він кричить далі." }
+        },
+        { "label": { "en": "Wish them a quiet night and go", "uk": "Побажати їм тихої ночі й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The miller comes home with flour in his eyebrows and new pride in his walk: behind the house he has built a wheel of his own on the stream, and he works it from dark to dark to pay for it. He has heard what the street says. He laughs about it too loudly and does not go near the cradle.",
+        "uk": "Додому вертається мельник, із борошном на бровах і новою гордістю в ході: за хатою він поставив на струмку власне колесо й крутить його від темна до темна, щоб за нього розрахуватися. Що каже вулиця, він чув. Сміється з того надто голосно й до колиски не підходить."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen at the cradle, shutters open and then shut", "uk": "Послухати біля колиски з відчиненими й зачиненими віконницями" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "With the shutters closed the child only frets. Open them and he screams, and somewhere behind the house something squeals in time with him.", "uk": "Із зачиненими віконницями малий тільки вередує. Відчиниш, і він заходиться криком, а десь за хатою щось вищить із ним у лад." },
+          "bad": { "en": "You bang the shutters to and fro until the miller's wife asks you to stop, politely, holding a rolling pin.", "uk": "Ви так довго грюкаєте віконницями, що мельничиха чемно просить перестати, тримаючи в руці качалку." }
+        },
+        {
+          "label": { "en": "Tell the miller a child does not choose a father", "uk": "Сказати мельникові, що дитина батька не вибирає" },
+          "stake": "standing", "gives": "ally",
+          "good": { "en": "He stops laughing. Then he says, very quietly, that he would sit by the cradle if he had the time, but the wheel will not turn itself.", "uk": "Він перестає сміятися. А тоді дуже тихо каже, що сидів би біля колиски, якби мав час, але колесо саме себе не крутитиме." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Behind the house the new wheel turns, and its axle sings, so high and thin that the miller swears there is no sound at all. The baby's crying comes through the open window in the same rhythm. Under the wheel the stream runs fast and cold, and the axle box is just within reach of a long arm.",
+        "uk": "За хатою крутиться нове колесо, і вісь у нього співає, так високо й тонко, що мельник божиться, ніби там нічого не чути. Крик малого долинає з відчиненого вікна в тому самому ритмі. Під колесом біжить бистрий холодний струмок, а до маточини якраз можна дотягтися довгою рукою."
+      },
+      "options": [
+        {
+          "label": { "en": "Reach down and feel where the axle rubs", "uk": "Перехилитися й намацати, де треться вісь" },
+          "approach": "survival", "stake": "wound", "gives": "truth",
+          "good": { "en": "Dry wood grinding on dry iron, hot to the touch. Nobody greased it: the maker said it would bed in by itself.", "uk": "Суха деревина треться об сухе залізо, аж гаряча. Ніхто її не змащував: майстер сказав, що сама приробиться." },
+          "bad": { "en": "The wheel takes your sleeve for a paddle. You win the sleeve back, and the stream keeps your boot for a while.", "uk": "Колесо приймає ваш рукав за лопать. Рукав ви відвойовуєте, а чобіт якийсь час гостює в струмку." }
+        },
+        {
+          "label": { "en": "Ask the miller to stop the wheel for a moment", "uk": "Попросити мельника на хвилинку спинити колесо" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He grumbles and drops the sluice. The wheel slows, the squeal dies, and inside the crying stops as if cut. The miller stands very still.", "uk": "Він бурчить і опускає заслінку. Колесо сповільнюється, вереск стихає, і в хаті плач обривається, мов відрізаний. Мельник стоїть, не ворухнувшись." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The street will not wait for you. A wise woman has been fetched from the next lane, and she says the matter is plain: the father must sleep in the barn until the child forgets him. The miller says nothing. The neighbours nod, very tired and very sure.",
+        "uk": "Вулиця на вас не чекає. Із сусіднього провулку привели знахарку, і вона каже, що все ясно: батько мусить спати в клуні, доки малий його не забуде. Мельник мовчить. Сусіди кивають, дуже втомлені й дуже певні."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit by the cradle a whole evening and watch", "uk": "Просидіти біля колиски цілий вечір і придивлятися" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The child quiets each time the miller drops the sluice to clear weed, and screams again when it lifts. Not the man, then. Something he does.", "uk": "Малий замовкає щоразу, як мельник опускає заслінку прочистити твань, і знову кричить, коли її піднімає. Отже, не чоловік. Щось, що він робить." },
+          "bad": { "en": "It is a long evening, and the child is louder than your thoughts. You come away with a headache and a fine knowledge of lullabies.", "uk": "Вечір довгий, а малий голосніший за ваші думки. Ви йдете ні з чим, окрім головного болю й неабиякого знання колискових." }
+        },
+        {
+          "label": { "en": "Ask the wise woman sweetly how her charm works", "uk": "Лагідно розпитати знахарку, як діє її замова" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "She explains at length, gets lost, and finally admits she has never yet seen a child who hated a father. The neighbours hear her say it.", "uk": "Вона пояснює довго, заплутується й нарешті визнає, що ще не бачила дитини, яка ненавиділа б батька. Сусіди це чують." },
+          "bad": { "en": "She sees through the sweetness at once and asks whose side you are on. After that, so does the street.", "uk": "Вона одразу бачить, що лагідність удавана, і питає, на чиєму ви боці. Після цього питає й уся вулиця." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The miller stands between his wheel and his door. If the wheel stops, the debt goes unpaid; if it turns, the street will not sleep and the child will not stop. His wife holds the baby and waits, and the whole street leans out of its windows.",
+      "uk": "Мельник стоїть між своїм колесом і своїми дверима. Стане колесо, і борг не буде сплачено; крутитиметься, і вулиця не спатиме, а малий не замовкне. Мельничиха тримає дитину й чекає, а вся вулиця висовується з вікон."
+    },
+    "options": [
+      { "label": { "en": "Rebuild the axle's bearing with the miller, there and then", "uk": "Разом із мельником тут-таки переробити гніздо осі" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Hold a loud charm while somebody greases the axle", "uk": "Влаштувати гучну замову, поки хтось змащує вісь" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Talk him into stopping the wheel at night", "uk": "Умовити його спиняти колесо на ніч" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Greased and trued, the wheel turns without a sound, and the baby falls asleep in the middle of a scream, as if somebody had blown out a lamp. Soon the whole street is snoring. The washerwoman pays you and falls asleep before she has finished counting.", "uk": "Змащене й вирівняне колесо крутиться безшумно, і малий засинає посеред крику, наче хтось задмухнув каганець. Невдовзі хропе вся вулиця. Праля платить вам і засинає, не долічивши." },
+    "part": { "en": "From dusk to dawn the wheel stands still, and then the child sleeps. The debt will be paid more slowly, and in the evenings the miller sits by the cradle, looking surprised. You are paid a little, between yawns.", "uk": "Від смерку до світанку колесо стоїть, і тоді малий спить. Борг віддаватиметься повільніше, а мельник вечорами сидить біля колиски й ніяк не надивується. Вам трохи платять, позіхаючи." },
+    "fail": { "en": "Nothing you try changes that cry by a hair. In the end the miller carries his bedding to the barn, the street nods, and the baby screams on as before. Nobody pays for that.", "uk": "Хай що ви робите, крик не стихає ні на волосину. Зрештою мельник несе постіль у клуню, вулиця схвально киває, а малий кричить так само. За таке ніхто не платить." },
+    "refused": { "en": "He can still be heard at the far end of the street. By the next corner you are not sure whether it is the baby or your own ears ringing.", "uk": "Його чути навіть у кінці вулиці. За наступним рогом ви вже не певні, чи це малий, чи у вас дзвенить у вухах." }
+  }
+}

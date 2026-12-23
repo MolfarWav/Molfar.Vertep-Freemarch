@@ -35,7 +35,8 @@ describe("places of interest", () => {
         expect(s.foe).toBe(null);
       }
       // a matter found at a place is assembled like one met on the road
-      if (st.pause) expect(st.pause).toMatchObject({ kind: "quest", frame: "gen" });
+      // (or a person who asks to be seen to a town)
+      if (st.pause) expect(st.pause).toMatchObject(out.result.found === "guest" ? { kind: "guest" } : { kind: "quest", frame: "gen" });
       expect(s.used).toBe(true);
       expect(s.gone).toBe(!(L.SITE_KINDS as any)[s.kind].lasting);
       st.pause = null;

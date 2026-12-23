@@ -1,0 +1,186 @@
+{
+  "id": "the-game-by-letter",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "A game played by letter", "uk": "Партія листами" },
+  "asker": { "en": "A courier with one very small letter", "uk": "Гонець із малесеньким листом" },
+  "trouble": {
+    "en": "Two old officers have played a board game by letter for years, a move at a time. Now each swears the other cheats, they are talking of swords, and I'm the only one who sees them both.",
+    "uk": "Двоє старих сотників роками грають листами на шахівниці, по ходу за раз. Тепер кожен божиться, що другий махлює, дійшло вже до шабель, а бачу обох тільки я."
+  },
+  "truth": {
+    "en": "One of the two died last year. His daughter has gone on playing in his name, and she plays better than he did.",
+    "uk": "Один із двох помер торік. Відтоді замість нього ходить його донька, і грає вона краще за батька."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The courier sits on a milestone nursing his feet. His whole load is one letter no bigger than a playing card. Between these two houses, he says, he has worn out four pairs of boots, and now they want him to be second in a duel.",
+        "uk": "Гонець сидить на верстовому камені й гладить натруджені ноги. Увесь його вантаж: листочок завбільшки з гральну карту. Між тими двома дворами, каже, стоптано четверо чобіт, а тепер його кличуть у секунданти."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the little letter up to the light", "uk": "Піднести листочок проти світла" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "One move and one line: “Your bishop is a liar, sir, and so are you.” The letters are small, round and very steady.", "uk": "Один хід і один рядок: «Ваш слон брехун, добродію, і ви теж». Літери дрібні, круглі, виведені напрочуд твердою рукою." },
+          "bad": { "en": "You see a fold, a grease spot and the shadow of your own thumb. The courier takes it back before you do worse.", "uk": "Видно тільки згин, жирну пляму й тінь вашого ж пальця. Гонець забирає листа, поки не стало гірше." }
+        },
+        {
+          "label": { "en": "Bind his feet in dock leaves", "uk": "Обкласти йому ноги листям щавлю" },
+          "approach": "herbalism", "stake": "time", "gives": "heard",
+          "good": { "en": "He groans with bliss. The far house used to give him a dram at the door, he remembers. Nowadays the letter comes out through a shutter.", "uk": "Він стогне з насолоди. У дальньому дворі, згадує, йому колись наливали на порозі. А тепер листа просувають крізь віконницю." },
+          "bad": { "en": "Those were not dock leaves. He hops about the road and tells you nothing printable.", "uk": "То був не щавель. Він стрибає по дорозі й каже таке, чого не перепишеш." }
+        },
+        { "label": { "en": "Tell him old men's quarrels cool by themselves", "uk": "Сказати, що старечі сварки самі вистигають" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The nearer officer receives you beside a board in the window, unshaven, a sabre across his knees. Every letter of the game is in a tea chest at his feet, tied in bundles. “Cheat,” he says, before you have sat down.",
+        "uk": "Ближчий сотник приймає вас біля шахівниці на вікні, неголений, із шаблею на колінах. Усі листи за партію лежать коло ніг у скриньці з-під чаю, перев'язані пачками. «Шахрай», каже він, не чекаючи, поки сядете."
+      },
+      "options": [
+        {
+          "label": { "en": "Read through the bundles in order", "uk": "Перечитати пачки по черзі" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "Somewhere in the fifth bundle the grumbling about gout stops, and the reckless charges with it.", "uk": "Десь на п'ятій пачці закінчуються бурчання про подагру, а разом з ними й відчайдушні наскоки." },
+          "bad": { "en": "You retie one bundle with the wrong string. He takes that very much to heart.", "uk": "Ви перев'язуєте одну пачку не тією мотузочкою. Він бере це дуже близько до серця." }
+        },
+        {
+          "label": { "en": "Make him replay the whole game aloud", "uk": "Хай переграє всю партію вголос" },
+          "approach": "leadership", "stake": "standing", "gives": "honest", "risks": "tired",
+          "good": { "en": "He takes the order gladly, like old times, and sets the pieces back. Halfway through, his hand slows over a knight.", "uk": "Наказ він приймає залюбки, як за давніх часів, і розставляє все спочатку. На середині рука завмирає над конем." },
+          "bad": { "en": "He replays it with a speech to every move. Somewhere around the twentieth you lose the will to stand.", "uk": "Переграє з промовою на кожен хід. Десь на двадцятому ви вже не чуєте власних ніг." }
+        },
+        {
+          "label": { "en": "Help him hang his herbs and let him grumble", "uk": "Допомогти розвісити зілля й дати побурчати" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The other fellow, he says among the mint, never used to think before moving. It was the best thing about him.", "uk": "Той другий, каже він з-поміж м'яти, зроду не думав, перш ніж походити. Тим і був гарний." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "His finger stays on the piece. “Up to here he played like a runaway ox. From this move on he waits.” He looks at the window a long while. “People don't learn to wait at our age. Do they?”",
+        "uk": "Палець лишається на фігурі. «Досі він пер, як віл із припону. А з цього ходу вичікує». Старий довго дивиться у вікно. «У наші літа вичікувати не вчаться. Чи вчаться?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him outright what he is afraid of", "uk": "Спитати прямо, чого він боїться" },
+          "approach": "oratory", "stake": "time", "gives": "wary",
+          "good": { "en": "That it is not his friend at all, he says, very low. Then he orders you never to repeat it.", "uk": "Що це взагалі не його приятель, каже зовсім тихо. І одразу велить нікому цього не переказувати." },
+          "bad": { "en": "Afraid! He has been charged by cavalry. The sabre comes off his knees to prove it.", "uk": "Боїться! Та на нього кіннота неслася! На доказ шабля злітає з колін." }
+        },
+        {
+          "label": { "en": "Offer to go and look for him", "uk": "Зголоситися сходити й подивитися замість нього" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "He agrees so fast that you know he has wanted to send somebody since that move.", "uk": "Погоджується так швидко, що ясно: кортіло когось послати ще від того ходу." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "“Saddle my horse,” the officer says. He has no horse. He tugs at the sabre to show what he means to do, and it does not leave the scabbard. He tugs harder and turns purple.",
+        "uk": "«Сідлайте коня», наказує сотник. Коня в нього нема. Щоб показати, що він замислив, шарпає шаблю, а вона з піхов не лізе. Шарпає дужче й буряковіє."
+      },
+      "options": [
+        {
+          "label": { "en": "Persuade him to send you as his envoy", "uk": "Умовити послати спершу вас посланцями" },
+          "approach": "leadership", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "A gentleman, you remind him, sends seconds first. He cannot argue with that and sits down.", "uk": "Порядний чоловік, нагадуєте, спершу шле секундантів. Заперечити нема чим, і він сідає." },
+          "bad": { "en": "He makes you swear to bring back an ear. You bargain him down to an apology.", "uk": "Змушує присягнути, що привезете вухо. Виторговуєте, щоб вистачило перепросин." }
+        },
+        {
+          "label": { "en": "Gum up the scabbard so the blade stays in", "uk": "Підмазати піхви, щоб шабля в них засіла" },
+          "approach": "survival", "stake": "time", "gives": "wary",
+          "good": { "en": "A little pine resin in the right place. It will be a week before anyone draws that blade.", "uk": "Крапля соснової живиці куди треба. Тиждень цієї шаблі ніхто не витягне." },
+          "bad": { "en": "The blade leaps out all at once and takes the head off a geranium.", "uk": "Клинок раптом вискакує й зносить голову герані." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the far house a young woman opens the door a little way. Father is resting, she says; he sees nobody. A pipe lies on the sill. Behind her you can make out a board on a stool, with the pieces set.",
+        "uk": "У дальньому дворі молода жінка прочиняє двері на долоню. Батько, каже, спочиває й нікого не приймає. На підвіконні лежить люлька. За спиною в неї видно ослінчик із шахівницею й розставленими фігурами."
+      },
+      "options": [
+        {
+          "label": { "en": "Look for a living man's traces", "uk": "Пошукати слідів живої людини в домі" },
+          "approach": "survival", "stake": "time", "gives": "clue",
+          "good": { "en": "The pipe is stone cold and clean. One pair of boots by the door, small ones. A man's coat hangs under a cloth.", "uk": "Люлька холодна й вичищена. Біля порога одні чоботи, і ті маленькі. Чоловічий кожух висить під полотниною." },
+          "bad": { "en": "You crane so far round the door that she shuts it on your nose.", "uk": "Ви так витягуєте шию за двері, що вона зачиняє їх вам по носі." }
+        },
+        {
+          "label": { "en": "Praise the smell of her tea and ask for a cup", "uk": "Похвалити дух її чаю й напроситися на горнятко" },
+          "approach": "herbalism", "stake": "standing", "gives": "ally", "risks": "suspected",
+          "good": { "en": "Lime flower with a pinch of sage. You name both, and the door opens all the way.", "uk": "Липовий цвіт і щіпка шавлії. Ви називаєте обоє, і двері відчиняються навстіж." },
+          "bad": { "en": "You call it mint. It is nothing like mint. The tea stays on her side of the door.", "uk": "Ви кажете, що м'ята. М'ятою там і не пахне. Чай лишається по той бік дверей." }
+        },
+        {
+          "label": { "en": "Say you have come to play on his side", "uk": "Сказати, що прийшли пограти за його друга" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "Nothing could keep her from that. She has the stool out before the sentence is over.", "uk": "Перед таким вона не встоїть. Ослінчик опиняється надворі, ще ви й не доказали." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end she lets you wait by the stove. While the kettle mutters, she straightens a piece on the board without looking at it. Then she says it is her father's turn to answer, and that she will take it in to him, and stays exactly where she is.",
+        "uk": "Зрештою донька пускає вас перечекати біля печі. Буркоче чайник, а вона наосліп поправляє фігуру на дошці. Тоді каже, що хід тепер батьків і вона зараз йому віднесе, а сама не рушає з місця."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask who taught her to set a trap like that", "uk": "Спитати, хто навчив її ставити такі пастки" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "“He did. He was never any good at it himself.” Then she hears the “was”. The kettle boils over, unattended.", "uk": "«Він. Сам він у цьому був слабенький». Тоді чує оте «був». Чайник збігає, і ніхто його не знімає." },
+          "bad": { "en": "You misname the trap. She corrects you sharply for a quarter of an hour and you learn nothing else.", "uk": "Ви плутаєте назву пастки. Вона чверть години гостро вас виправляє, а більше нічого не дізнаєтеся." }
+        },
+        {
+          "label": { "en": "Lay the old man's doubt before her", "uk": "Виповісти їй, що того старого гризе" },
+          "needs": "wary", "stake": "time", "gives": "truth",
+          "good": { "en": "She takes a black ribbon out of her apron pocket and pins it back where it belongs. She could not write it, she says.", "uk": "Вона дістає з кишені фартуха чорну стрічку й пришпилює, де їй місце. Написати про таке, каже, не змогла." }
+        },
+        {
+          "label": { "en": "Offer to carry whatever she cares to write", "uk": "Пообіцяти віднести все, що вона напише" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "She looks at the paper for a long time, then sharpens the pen twice.", "uk": "Вона довго дивиться на чистий папір, а тоді двічі підстругує перо." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "She seals a small letter with a move in it and holds it out. Down the road an old man sits at his window, waiting for it. The courier looks at your bag, then at you.",
+      "uk": "Вона запечатує листочок із ходом і простягає вам. На тому кінці дороги біля вікна сидить старий і жде. Гонець дивиться на вашу торбу, тоді на вас."
+    },
+    "options": [
+      { "label": { "en": "Bring both players to a single board", "uk": "Звести обох гравців за однією дошкою" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Deliver the move and say nothing more", "uk": "Віднести хід і більш нічого не казати" }, "kind": "safe" },
+      { "label": { "en": "Charge the old man for news of his friend", "uk": "Брати зі старого плату за вісті про друга" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The old officer walks the road in his dress coat. There is a long quiet at the gate, then he says that he has suspected since a certain move and has never enjoyed losing so much. They set out the pieces. He pays you and loses again before evening.",
+      "uk": "Старий сотник іде тією дорогою в парадному жупані. Біля хвіртки довго мовчать, а тоді він каже, що здогадувався від певного ходу й ніколи ще не програвав із такою втіхою. Розставляють фігури. Вам платять, а він до вечора програє знову."
+    },
+    "part": {
+      "en": "The game goes on by post. He reads the move, thinks, and writes “dear sir” as before, only without the word “cheat”. Whatever he knows, he keeps. The courier orders a fifth pair of boots and shares with you what he was promised.",
+      "uk": "Партія триває поштою. Він читає хід, думає й пише «шановний добродію», як і писав, тільки вже без «шахрая». Що знає, те тримає при собі. Гонець замовляє п'яті чоботи й ділиться з вами обіцяним."
+    },
+    "fail": {
+      "en": "It all comes out at the wrong moment, in a shout across the yard. The old man sweeps the board to the floor and shuts himself in. The daughter gathers the pieces one by one and does not look at you.",
+      "uk": "Усе вихоплюється не вчасно, криком через подвір'я. Старий змітає фігури на долівку й замикається. Донька визбирує їх по одній і на вас не дивиться."
+    },
+    "dark": {
+      "en": "A coin for his friend's cough, two for the gout. You invent a fine recovery and then a relapse. He pays for every bit of it and sends his warmest wishes back with you.",
+      "uk": "Монета за приятелів кашель, дві за подагру. Ви вигадуєте чудове одужання, а тоді рецидив. Старий платить за кожне слово й передає з вами найщиріші побажання."
+    },
+    "refused": {
+      "en": "The courier pulls on his boots, wincing, and limps off with the little letter held between two fingers.",
+      "uk": "Гонець, кривлячись, натягує чоботи й шкандибає далі, тримаючи листочок двома пальцями."
+    }
+  }
+}

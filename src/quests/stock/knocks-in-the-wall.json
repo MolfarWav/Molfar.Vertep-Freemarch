@@ -1,0 +1,116 @@
+{
+  "id": "knocks-in-the-wall",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Three knocks in the wall", "uk": "Три стуки в стіні" },
+  "asker": { "en": "A widow", "uk": "Удова" },
+  "trouble": {
+    "en": "Every night there are three knocks in the wall. My late husband used to knock like that when he forgot his key. I ask what he wants, and he only knocks. If he is unhappy there, let him say so. If not, he should go to bed.",
+    "uk": "Щоночі в стіні стукає тричі. Мій покійний так стукав, коли забував ключа. Питаю, чого йому треба, а він тільки стукає. Як йому там зле, то хай скаже. А як не зле, то хай уже лягає."
+  },
+  "truth": {
+    "en": "Behind the wall lies the neighbour's bedridden mother, knocking with her stick. The widow once knocked back, and since then the old woman has said good night every night.",
+    "uk": "За стіною лежить стара мати сусіда й стукає ціпком. Якось удова постукала у відповідь, і відтоді стара щоночі вітається."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The widow's room is very clean, with two mugs on the table, though she drinks from one. The bed stands right against the wall. “Here,” she says, and lays her palm on the plaster. “Every night, three times. First I was frightened, and then I knocked back, because it's rude not to answer.” Now she wants to know what her late husband needs.",
+        "uk": "У вдови чисто, на столі два кухлі, хоч п'є вона з одного. Ліжко стоїть при самій стіні. «Отут», каже вона й кладе долоню на тиньк. «Щоночі, по три рази. Я спершу злякалася, а тоді й собі постукала, бо негарно не відповісти». Тепер вона хоче знати, чого треба її покійному чоловікові."
+      },
+      "options": [
+        {
+          "label": { "en": "Test whether it really is the dead man", "uk": "Перевірити, чи це справді мертвий" },
+          "approach": "rites", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "The lamp burns straight, the water in the bowl stays clear, the dog sleeps under the bench. Where the dead walk, dogs do not sleep.", "uk": "Каганець горить рівно, вода в мисці не каламутніє, пес під лавою спить. Де ходять мерці, там пси не сплять." },
+          "bad": { "en": "You smoke the corners with herbs so thoroughly that the widow opens the window. He could not stand smoke, she says, so let him have some air.", "uk": "Ви так старанно обкурюєте кутки зіллям, що вдова відчиняє вікно. Покійний, каже вона, диму терпіти не міг, то хай провітриться." }
+        },
+        {
+          "label": { "en": "Knock three times on the wall and wait", "uk": "Постукати в стіну тричі й чекати" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Nothing for a long time. Then knock, knock, knock, slowly, and as if with pleasure. The widow sits down on the bench and puts her kerchief straight.", "uk": "Довго тихо. Тоді тук, тук, тук, повільно й наче з радістю. Вдова сідає на лаву й поправляє хустку." }
+        },
+        { "label": { "en": "Say a kind word and leave", "uk": "Сказати добре слово й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The wall answers every time, and gladly. The widow looks at it as one looks at a door when somebody is about to come in. The knocks are low, level with the pillow, and dry, wood on clay. “He had a walking stick,” she says quietly.",
+        "uk": "Стіна відповідає щоразу, і то охоче. Удова дивиться на неї, як на двері, у які зараз хтось увійде. Стукає низько, на рівні подушки, і сухо, деревом по глині. «У нього палиця була», каже вона тихо."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock the beginning of an old song", "uk": "Вистукати початок старої пісні" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The wall takes it up and finishes the chorus, with a flourish. The widow is puzzled: her husband never kept time in his life.", "uk": "Стіна підхоплює й доводить приспів до кінця, ще й із притупом. Удова дивується: її чоловік зроду не втрапляв у лад." },
+          "bad": { "en": "The wall listens politely and then knocks its own. The widow asks you to stop: he might think there was a party on.", "uk": "Стіна чемно слухає, а тоді стукає своє. Вдова просить більше не грати: ще подумає, що в хаті гулянка." }
+        },
+        {
+          "label": { "en": "Go along the wall with an ear to the plaster", "uk": "Пройти вздовж стіни, приклавши вухо" },
+          "approach": "scouting", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "Behind the chest the clay is thin. Through it you hear a bed creak and somebody mumbling. The dead do not mumble about porridge.", "uk": "За скринею глина тонка. Крізь неї чути, як рипить ліжко й хтось бурмоче собі під ніс. Мерці не бурмочуть про кашу." },
+          "bad": { "en": "Behind the chest there is a nail where the late husband hung his cap. You save your ear, but not your cheek.", "uk": "За скринею стирчить цвях, на якому покійний вішав шапку. Вухо ви вберегли, щоку ні." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "From outside you see what cannot be seen from within: the widow's house and the next one stand back to back and share a wall. A cooper lives on the other side. His shutters are half closed, barrels stand in the yard, and on the line hang a woman's warm stockings, though the cooper has no wife.",
+        "uk": "Знадвору видно те, чого зсередини не помітиш: удовина хата й сусідська стоять впритул, стіна в них одна на двох. По той бік живе бондар. Віконниці причинені, у дворі стоять бочки, а на мотузці сохнуть теплі жіночі панчохи, хоч бондар нежонатий."
+      },
+      "options": [
+        {
+          "label": { "en": "Peep through the gap in the shutters", "uk": "Зазирнути в щілину між віконницями" },
+          "approach": "stealth", "stake": "standing", "gives": "truth", "risks": "noticed",
+          "good": { "en": "You see the edge of a bed and a thin hand with a stick. The hand lies close to the wall, as if it were waiting for something.", "uk": "Видно край ліжка й суху руку з ціпком. Рука лежить біля самої стіни й наче чогось чекає." },
+          "bad": { "en": "You see the cooper's eye. He asks if you have a good view. Two people passing by stop to hear what you will say.", "uk": "Видно око бондаря. Він питає, чи вам добре видно. Двоє перехожих зупиняються послухати, що ви відповісте." }
+        },
+        {
+          "label": { "en": "Ask the cooper about the knocking", "uk": "Розпитати бондаря про стук" },
+          "approach": "oratory", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "The cooper hears no knocking; he knocks all day himself. “But mother has been cheerful of late,” he says, “and won't have her bed moved from the wall.”", "uk": "Стуку бондар не чує, він сам цілий день стукає. «А от мати останнім часом повеселішала», каже він, «і від стіни пересуватися не дає»." },
+          "bad": { "en": "The cooper thinks the widow has complained about his hammer. He takes you from barrel to barrel and proves that each of them is a quiet one.", "uk": "Бондар думає, що вдова скаржиться на молоток. Він показує вам бочку за бочкою й доводить, що кожна з них тиха." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the other side of the wall lives a neighbour, a cooper, and he takes you behind a partition. There lies his old mother, whom he has lately brought from his sister's. She has not walked for over two years, but she has a stick, and the plaster before her is knocked away to the clay. She puts a finger to her lips and then cannot keep it in: “They answer me! Every night they answer!”",
+        "uk": "По той бік стіни живе сусід, бондар, і він веде вас за перегородку. Там лежить його стара мати, яку він недавно забрав від сестри. Ходити вона не може вже третій рік, зате має ціпок, і тиньк перед нею оббито до глини. Вона прикладає палець до губ, але й сама не витримує: «Мені відповідають! Щоночі відповідають!»"
+      },
+      "options": [
+        {
+          "label": { "en": "Examine her and ask if she can be carried out", "uk": "Оглянути її й спитати, чи можна її виносити" },
+          "approach": "healing", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Her legs do not obey, but her back is strong, and she could sit up till morning. It is only that nobody has asked if she would like to go visiting.", "uk": "Ноги не слухаються, зате спина міцна, сидіти вона може хоч до ранку. Просто ніхто не питав, чи їй хочеться в гості." },
+          "bad": { "en": "She lets you look at one leg. Over the other you get the stick, and the examination is at an end.", "uk": "Одну ногу вона дозволяє оглянути. Біля другої вам дістається ціпком, і огляд закінчено." }
+        },
+        {
+          "label": { "en": "Ask her what the three knocks mean", "uk": "Спитати, що означають три стуки" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "“What do you think? Good night, neighbour.” She is surprised that it needs explaining. “She's on her own in there. Somebody ought to say it to her.”", "uk": "«Як що? Добраніч, сусідко». Вона дивується, що таке треба пояснювати. «Вона ж там сама. Хтось має їй це казати»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The widow is waiting at the table in a clean kerchief. Today the second mug is full too. “Well?” she asks. “What does he say?” The wall is silent, and seems to be listening with her.",
+      "uk": "Удова чекає за столом у чистій хустці. Другий кухоль сьогодні теж повний. «Ну?» питає вона. «Що він каже?» Стіна мовчить і, здається, слухає разом із нею."
+    },
+    "options": [
+      { "label": { "en": "Tell her the truth and take her next door", "uk": "Сказати правду й покликати її до сусідки" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Tell her the truth and give no advice", "uk": "Сказати правду й більше нічого не радити" }, "kind": "safe" },
+      { "label": { "en": "Say that he asks for money for his journey", "uk": "Сказати, що покійний просить грошей на дорогу" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The widow looks at her hands for a long time. Then she takes both mugs and goes next door. At first it is quiet behind the wall, and then two women are talking at once. The cooper thanks you with money of his own: for the first time in three years his mother has asked for her best blouse.", "uk": "Удова довго розглядає свої руки. Тоді бере обидва кухлі й іде до сусідської хати. За стіною спершу тихо, а потім дві жінки говорять наввипередки. Бондар дякує вам грішми від себе: мати вперше за три роки попросила святкову сорочку." },
+    "part": { "en": "“So it isn't him,” says the widow, and clears away the second mug. She does not go next door: it would be awkward, after so many years. She pays you all that she promised. And when the three knocks come, she answers them and says aloud: “Good night.”", "uk": "«То не він», каже вдова і прибирає зі столу другий кухоль. До сусідів вона не йде: незручно, стільки років не заходила до них. Вам платить усе, що обіцяла. А коли в стіні стукає тричі, відповідає й каже вголос: «Добраніч»." },
+    "fail": { "en": "The widow does not believe a word. Some old woman, she says, could never know her husband's knock. You are asked to leave, and she moves the bed to another wall, where nobody will disturb him. Behind the old one there are three knocks. Then, after a while, three more.", "uk": "Удова не вірить жодному слову. Чужа бабця, каже вона, не може так знати її чоловіка. Вас просять вийти, а ліжко вона пересуває до іншої стіни, щоб йому не заважали. За старою стіною стукають тричі. Тоді, трохи згодом, ще тричі." },
+    "dark": { "en": "The widow takes a small bundle from under the mattress and hands it over without counting. She only asks you to tell him to keep warm. As you leave, there are three knocks in the wall, and she says happily: “They're bringing it, dear, they're bringing it.”", "uk": "Удова дістає з-під матраца вузлик і віддає, не рахуючи. Просить тільки передати, щоб він там не мерз. Коли ви виходите, у стіні стукає тричі, і вона радісно каже: «Несуть уже, несуть»." },
+    "refused": { "en": "The widow is not offended and gives you a small pie for the road. From the door you can still hear her asking the wall if he has at least had his supper.", "uk": "Удова не ображається й дає вам на дорогу пиріжок. З порога ви ще чуєте, як вона питає в стіни, чи він хоч вечеряв." }
+  }
+}

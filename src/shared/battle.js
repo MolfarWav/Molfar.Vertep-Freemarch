@@ -43,11 +43,17 @@ export const BATTLE_ACTIVES = {
   buy_them_off: { skill: "haggling", rank: 5, uses: 1, types: ALL_TYPES, aim: "foe" },
   slip_away: { skill: "stealth", rank: 3, uses: 1, types: ALL_TYPES, aim: "self" },
   pull_them_back: { skill: "healing", rank: 5, uses: 1, types: ALL_TYPES, aim: "self" },
-  // Spells (base): each school's spells at its ranks 1 to 3, learned by rank alone, a mage's only (a figure
+  // Spells: each school's spells at its ranks 1 to 5, learned by rank alone, a mage's only (a figure
   // holding the staff or another school's focus). `spell` holds the creature fields (`CREATURE_ACTIVES`' words: `reach`,
   // `blow`, `kind`, `mul`, `splash`, `fire`, `morale`, `push`, `pin`, `venom`, `sunder`, `roar`) and runs on the same path;
-  // an ally spell heals `heal` of one man's health and gives `cheer` morale. Arcana's rank 3 spell is Ward. First guesses;
-  // measure with `bun scripts/simulate-battle.ts`.
+  // an ally spell heals `heal` of one man's health and gives `cheer` morale. Arcana's rank 3 spell is Ward and its rank 5
+  // one Flame wall. The spells of ranks 4 and 5 add fields of their own: `spread` what a hit leaves behind (morale, push,
+  // pin, venom, sunder) reaches the foes the `splash` hits too; `blaze` the cells around the target burn as well, where
+  // none of the caster's side stands; `burst` a blow at every foe within that many cells of the caster; `bolts` so many
+  // foes in reach are struck, the target and those nearest to it; `drain` the share of the damage dealt that heals the
+  // caster; `harden` armour tiers an ally gains for the battle, once each; `circle` an ally spell on every friend within
+  // that many cells, the caster included, with `ward` a Ward on each. First guesses; measure with
+  // `bun scripts/simulate-battle.ts`.
   fire_bolt: { skill: "fire", rank: 1, uses: 2, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "fire", mul: 1.2 } },
   fireball: { skill: "fire", rank: 2, uses: 1, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "fire", mul: 0.9, splash: 0.5, fire: true } },
   immolate: { skill: "fire", rank: 3, uses: 1, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "fire", mul: 1.5, morale: 6, fire: true } },
@@ -65,6 +71,17 @@ export const BATTLE_ACTIVES = {
   dread: { skill: "curses", rank: 3, uses: 1, types: ["mage"], aim: "self", spell: { roar: 3 } },
   arcane_bolt: { skill: "arcana", rank: 1, uses: 2, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "arcana", mul: 1.2 } },
   hearth_glow: { skill: "arcana", rank: 2, uses: 2, types: ["mage"], aim: "ally", spell: { heal: 0.2, cheer: 15 } },
+  wildfire: { skill: "fire", rank: 4, uses: 1, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "fire", mul: 1.1, fire: true, blaze: true } },
+  firestorm: { skill: "fire", rank: 5, uses: 1, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "fire", mul: 1.3, splash: 0.8, morale: 6, spread: true, fire: true } },
+  ice_storm: { skill: "water", rank: 4, uses: 1, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "water", mul: 0.8, splash: 0.8, pin: true, spread: true } },
+  wellspring: { skill: "water", rank: 5, uses: 1, types: ["mage"], aim: "self", spell: { circle: 3, heal: 0.35, cheer: 10 } },
+  stone_skin: { skill: "earth", rank: 4, uses: 2, types: ["mage"], aim: "ally", spell: { harden: 4 } },
+  earthquake: { skill: "earth", rank: 5, uses: 1, types: ["mage"], aim: "self", spell: { burst: 2, kind: "earth", mul: 0.8, morale: 4, pin: true } },
+  thunderclap: { skill: "air", rank: 4, uses: 1, types: ["mage"], aim: "self", spell: { burst: 2, kind: "air", mul: 0.7, morale: 6, push: true } },
+  tempest: { skill: "air", rank: 5, uses: 1, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "air", mul: 1.2, bolts: 3 } },
+  life_drain: { skill: "curses", rank: 4, uses: 2, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "curses", mul: 1.2, drain: 0.5 } },
+  pestilence: { skill: "curses", rank: 5, uses: 1, types: ["mage"], aim: "foe", blow: true, spell: { reach: 3, blow: true, kind: "curses", mul: 0.9, splash: 0.6, morale: 6, venom: true, spread: true } },
+  circle_of_wards: { skill: "arcana", rank: 4, uses: 1, types: ["mage"], aim: "self", spell: { circle: 2, ward: true } },
 };
 // The creatures' own actives: what a beast does by its nature, not by a learned rank, so they are
 // apart from BATTLE_ACTIVES (which mirrors land's learned skills) and no sheet can learn them. Land's `CREATURES` lists a
@@ -381,6 +398,9 @@ export const RULES = {
   spearVsFast: 1.3, // a spear's damage against a skirmisher
   known: 1.1, // the party's damage to a creature whose field book entry is full (land sends `party.known`)
   volleyShare: 0.6, // a volley's damage to the target and to each foe next to it
+  // breaking contact: a melee foe a figure walks away from strikes it once at this share of a blow; `free` the
+  // types that slip out of contact without it
+  parting: { mul: 0.5, free: ["skirm"] },
   // the battle actives (`BATTLE_ACTIVES`): first guesses from the catalogue's words; measure in play
   // `pull`: the share of one man's health Pull them back stands a fallen ally up with, and at least `pullMorale` morale
   skill: { whirlwind: 0.7, rain: 0.5, bashMorale: 6, holdMorale: 10, bind: 6, ward: 0.5, buyCoins: 2, buyMin: 10, pull: 0.34, pullMorale: 40 },
@@ -685,7 +705,7 @@ function damage(b, t, amount, flank, events, attacker) {
   if (t.pool <= 0) leave(b, t, "fell", events);
   else if (breaks(t)) leave(b, t, "rout", events);
 }
-function blow(b, a, t, mode, events, scale = 1, reactions = true) {
+function blow(b, a, t, mode, events, scale = 1, reactions = true, crowd = true) {
   const p = preview(b, a, t, null, mode);
   // a weapon other than the one held at the start trains too (land's `usedSkills`)
   const skill = blowSkill(a, mode);
@@ -701,8 +721,9 @@ function blow(b, a, t, mode, events, scale = 1, reactions = true) {
   const real = p.dmg * (0.8 + 0.4 * u) * p.factor;
   const drawn = Math.floor(real + ((u * 4096) % 1));
   const amount = Math.max(1, round(Math.max(1, Math.min(p.hi, Math.max(p.lo, drawn))) * scale));
-  // the off hand's second strike shakes no one again for the friends around the foe: the first blow did
-  damage(b, t, amount, mode === "off" ? 0 : p.friends.length, events, a);
+  // the off hand's second strike shakes no one again for the friends around the foe: the first blow did; nor
+  // do the parting strikes of a crowd (`crowd`), or leaving three foes would break anyone
+  damage(b, t, amount, mode === "off" || !crowd ? 0 : p.friends.length, events, a);
   a.struck = true;
   // Hook: a spear's blow from two cells drags the foe to the cell next to it
   if (reactions && !t.gone && hasPerk(a, "hook") && dist(a, t) === 2) {
@@ -837,10 +858,11 @@ function lungeCell(b, u, t) {
   }
   return null;
 }
-// The cell a shield bash drives a foe onto: one step further from the basher, free and on the board.
+// The cell a push (Shield bash, a slam, a Gust) drives a foe onto: one step further from the pusher, free and on the board.
 function bashCell(b, u, t) {
+  const away = dist(u, t) + 1;
   for (const [c, r] of neighbours(t.c, t.r)) {
-    if (inBoard(c, r) && !b.blockers[key(c, r)] && !unitAt(b, c, r) && dist(u, { c, r }) === 2) return [c, r];
+    if (inBoard(c, r) && !b.blockers[key(c, r)] && !unitAt(b, c, r) && dist(u, { c, r }) === away) return [c, r];
   }
   return null;
 }
@@ -871,7 +893,9 @@ export function skillTargets(b, u, id) {
 // mend, or none for a spell on the caster (null).
 function spellTargets(b, u, A) {
   const S = A.spell;
+  if (S.circle) return circleOf(b, u, S).length ? null : [];
   if (A.aim === "self") return null;
+  if (S.harden) return standing(b, u.side).filter((t) => dist(u, t) <= RULES.support.range && hardenBy(S, t) > 0).map((t) => t.id);
   if (A.aim === "ally") return standing(b, u.side).filter((t) => dist(u, t) <= RULES.support.range && (t.pool < t.per * t.count || t.morale < 100)).map((t) => t.id);
   return standing(b).filter((t) => t.side !== u.side && dist(u, t) >= 1 && dist(u, t) <= (S.reach || RULES.types[u.type].range)).map((t) => t.id);
 }
@@ -880,6 +904,35 @@ export function spellGift(S, t) {
   return {
     heal: Math.max(0, Math.min(t.per * t.count - t.pool, round(t.per * t.max * (S.heal || 0)))),
     morale: Math.max(0, Math.min(100 - t.morale, S.cheer || 0)),
+  };
+}
+// The armour tiers Stone skin adds to a figure: up to the last tier, and only once a battle for each.
+const hardenBy = (S, t) => (t.hardened ? 0 : Math.max(0, Math.min(S.harden, RULES.armour.cut.length - 1 - (t.armour || 0))));
+// Whom a `circle` spell does something for: the friends within it, the caster included, who can take its gift.
+function circleOf(b, u, S) {
+  return standing(b, u.side).filter((x) => {
+    if (dist(u, x) > S.circle) return false;
+    if (S.ward) return !x.wardBy;
+    const g = spellGift(S, x);
+    return g.heal > 0 || g.morale > 0;
+  });
+}
+// What a blow active (a spell or a creature's) would do to `t`, for the target's card: the blow in its own kind of damage,
+// with its factor on the numbers. Any other active: the plain strike.
+export function skillPreview(b, u, t, id, mode) {
+  const A = activeOf(id);
+  const S = A && (A.spell || A);
+  if (!S || !S.kind) return preview(b, u, t, null, mode || "strike");
+  const p = withKind(u, S.kind, () => preview(b, u, t, null, mode || "strike"));
+  const mul = S.mul || 1;
+  const lo = Math.max(1, round(p.lo * mul)), hi = Math.max(lo, round(p.hi * mul)), avg = p.avg * mul;
+  const share = Math.min(1, avg / (t.per * t.max));
+  return {
+    ...p, lo, hi, avg, share,
+    expected: (p.hit / 100) * Math.min(avg, t.pool),
+    losses: t.max > 1 ? t.count - Math.max(0, Math.ceil((t.pool - avg) / t.per)) : 0,
+    morale: p.morale + round((share - p.share) * RULES.morale.perShare * (t.cmd ? RULES.morale.cmdSteady : 1)) + (S.morale || 0),
+    kills: lo >= t.pool,
   };
 }
 // Pull them back: a named figure of this side that fell (the hero first, then a commander, then the one who fell last)
@@ -897,11 +950,25 @@ function useSkill(b, u, id, t, events) {
   const S = RULES.skill;
   if (Object.prototype.hasOwnProperty.call(CREATURE_ACTIVES, id)) return creatureSkill(b, u, CREATURE_ACTIVES[id], t, events);
   const A = BATTLE_ACTIVES[id];
-  if (A.spell && A.aim === "ally") {
-    const give = spellGift(A.spell, t);
-    t.pool += give.heal;
-    t.morale += give.morale;
-    events.push({ k: "heal", id: t.id, c: t.c, r: t.r, n: round(give.heal), morale: give.morale });
+  if (A.spell && A.spell.harden) {
+    const n = hardenBy(A.spell, t);
+    t.armour = (t.armour || 0) + n;
+    t.hardened = n; // `wield` puts it on the armour of another weapon set too
+    events.push({ k: "hardened", id: t.id, c: t.c, r: t.r, n });
+    return;
+  }
+  if (A.spell && (A.aim === "ally" || A.spell.circle)) {
+    for (const x of A.spell.circle ? circleOf(b, u, A.spell) : [t]) {
+      if (A.spell.ward) {
+        x.wardBy = u.id;
+        events.push({ k: "warded", id: x.id, c: x.c, r: x.r });
+        continue;
+      }
+      const give = spellGift(A.spell, x);
+      x.pool += give.heal;
+      x.morale += give.morale;
+      events.push({ k: "heal", id: x.id, c: x.c, r: x.r, n: round(give.heal), morale: give.morale });
+    }
     return;
   }
   if (A.spell) return creatureSkill(b, u, A.spell, t, events);
@@ -998,7 +1065,26 @@ function shake(b, t, n, events) {
   events.push({ k: "hit", id: t.id, c: t.c, r: t.r, dmg: 0, losses: 0, morale: n });
   if (breaks(t)) leave(b, t, "rout", events);
 }
-// One of the creatures' actives (`CREATURE_ACTIVES`), after the checks in `act`.
+// What a hit of an active leaves on its target: morale off, a push, a pin, poison, a tier of armour gone.
+function leaveBehind(b, u, A, t, events) {
+  if (t.gone) return;
+  if (A.morale) shake(b, t, A.morale, events);
+  if (!t.gone && A.push) {
+    const to = bashCell(b, u, t);
+    if (to) { events.push({ k: "move", id: t.id, from: [t.c, t.r], to, pushed: true }); t.c = to[0]; t.r = to[1]; }
+  }
+  if (!t.gone && A.pin) { t.pinned = true; events.push({ k: "pinned", id: t.id, c: t.c, r: t.r }); }
+  if (!t.gone && A.venom) { t.venom = { n: RULES.creature.venom.rounds, dmg: RULES.creature.venom.dmg }; events.push({ k: "venom", id: t.id, c: t.c, r: t.r }); }
+  if (!t.gone && A.sunder && (t.armour || 0) > 0) { t.armour -= 1; events.push({ k: "sundered", id: t.id, c: t.c, r: t.r }); }
+}
+// The foes a `bolts` spell strikes: the target, then those nearest to it within the caster's reach.
+function boltTargets(b, u, A, t) {
+  const more = standing(b).filter((x) => x.side !== u.side && x.id !== t.id && dist(u, x) <= (A.reach || 1)).sort((x, y) => dist(x, t) - dist(y, t));
+  return [t, ...more.slice(0, A.bolts - 1)];
+}
+// The cells a `blaze` sets burning beside the target's own: the ones around it where none of the caster's side stands.
+const blazeCells = (b, u, at) => neighbours(at.c, at.r).filter(([c, r]) => inBoard(c, r) && !b.blockers[key(c, r)] && unitAt(b, c, r)?.side !== u.side);
+// One of the creatures' actives (`CREATURE_ACTIVES`) or a foe-aimed spell, after the checks in `act`.
 function creatureSkill(b, u, A, t, events) {
   const C = RULES.creature;
   if (A.raise) {
@@ -1021,6 +1107,17 @@ function creatureSkill(b, u, A, t, events) {
     }
     return;
   }
+  if (A.burst) {
+    // the far ones first, so a push has room behind the near ones
+    for (const x of standing(b).filter((x) => x.side !== u.side && dist(x, u) <= A.burst).sort((x, y) => dist(y, u) - dist(x, u))) {
+      if (!x.gone && withKind(u, A.kind, () => blow(b, u, x, "strike", events, A.mul || 1, false))) leaveBehind(b, u, A, x, events);
+    }
+    return;
+  }
+  if (A.bolts) {
+    for (const x of boltTargets(b, u, A, t)) if (!x.gone && withKind(u, A.kind, () => blow(b, u, x, "strike", events, A.mul || 1, false))) leaveBehind(b, u, A, x, events);
+    return;
+  }
   if (A.leap && dist(u, t) === 2) {
     const to = lungeCell(b, u, t);
     if (to) walk(b, u, to, { [key(to[0], to[1])]: [u.c, u.r] }, events);
@@ -1032,39 +1129,64 @@ function creatureSkill(b, u, A, t, events) {
   }
   const near = A.splash ? neighbours(t.c, t.r).map(([c, r]) => unitAt(b, c, r)).filter((x) => x && x.side !== u.side) : [];
   const at = { c: t.c, r: t.r };
+  const had = t.pool;
   const hit = withKind(u, A.kind, () => blow(b, u, t, "strike", events, A.mul || 1));
-  for (const x of near) if (!x.gone && !u.gone) withKind(u, A.kind, () => blow(b, u, x, "strike", events, (A.mul || 1) * A.splash, false));
-  if (A.fire) setFire(b, at.c, at.r, events);
-  if (hit && !t.gone) {
-    if (A.morale) shake(b, t, A.morale, events);
-    if (!t.gone && A.push) {
-      const to = bashCell(b, u, t);
-      if (to) { events.push({ k: "move", id: t.id, from: [t.c, t.r], to, pushed: true }); t.c = to[0]; t.r = to[1]; }
-    }
-    if (!t.gone && A.pin) { t.pinned = true; events.push({ k: "pinned", id: t.id, c: t.c, r: t.r }); }
-    if (!t.gone && A.venom) { t.venom = { n: C.venom.rounds, dmg: C.venom.dmg }; events.push({ k: "venom", id: t.id, c: t.c, r: t.r }); }
-    if (!t.gone && A.sunder && (t.armour || 0) > 0) { t.armour -= 1; events.push({ k: "sundered", id: t.id, c: t.c, r: t.r }); }
+  if (A.drain && hit && !u.gone) {
+    const n = Math.min(u.per * u.count - u.pool, round((had - t.pool) * A.drain));
+    if (n > 0) { u.pool += n; events.push({ k: "heal", id: u.id, c: u.c, r: u.r, n: round(n) }); }
   }
+  for (const x of near) {
+    if (x.gone || u.gone) continue;
+    if (withKind(u, A.kind, () => blow(b, u, x, "strike", events, (A.mul || 1) * A.splash, false)) && A.spread) leaveBehind(b, u, A, x, events);
+  }
+  if (A.fire) setFire(b, at.c, at.r, events);
+  if (A.blaze) for (const [c, r] of blazeCells(b, u, at)) setFire(b, c, r, events);
+  if (hit) leaveBehind(b, u, A, t, events);
   if (A.back && !u.gone) {
     const step = backCell(b, u, A.back);
-    if (step) walk(b, u, step.to, step.prev, events);
+    if (step) walk(b, u, step.to, step.prev, events, true);
   }
 }
 // The coins one foe's figure takes to leave the field: by the health it has left.
 export const buyPrice = (t) => Math.max(RULES.skill.buyMin, Math.ceil(t.pool * RULES.skill.buyCoins));
 export const needsTarget = (type) => ["volley", "support", "flank"].includes(RULES.types[type].ability);
 
-// The walk to a reachable cell, one cell at a time: stepping into the reach of a long guard draws its free strike.
+// The foes that strike at a figure as it steps from `was` to `to`: each melee foe it stood beside and leaves.
+// A caught-unawares foe does not, and skirmishers slip away from anyone.
+export function partingFoes(b, u, was, to) {
+  if (RULES.parting.free.includes(u.type)) return [];
+  return standing(b).filter((f) => f.side !== u.side && !f.surprised && RULES.types[f.type].range < 3 && dist(f, was) === 1 && dist(f, to) > 1);
+}
+// The foes that would strike on the whole walk to a cell of `reachCells` (`prev` from it), each once.
+export function partingOn(b, u, to, prev) {
+  const out = [];
+  for (let cell = to; cell && (cell[0] !== u.c || cell[1] !== u.r); cell = prev[key(cell[0], cell[1])]) {
+    const from = prev[key(cell[0], cell[1])];
+    if (!from) break;
+    for (const f of partingFoes(b, u, { c: from[0], r: from[1] }, { c: cell[0], r: cell[1] })) if (!out.includes(f)) out.push(f);
+  }
+  return out;
+}
+// The walk to a reachable cell, one cell at a time: stepping into the reach of a long guard draws its free strike, and
+// leaving a melee foe's side draws one from it (`free`: a skill's own step back, or a careful step, draws none).
 // The event carries the cells walked (`path`, without the start), so the screen moves the figure around what blocks.
-function walk(b, u, to, prev, events) {
+function walk(b, u, to, prev, events, free) {
   const path = [];
   for (let cell = to; cell[0] !== u.c || cell[1] !== u.r; cell = prev[key(cell[0], cell[1])]) path.unshift(cell);
   const walked = [];
   const move = { k: "move", id: u.id, from: [u.c, u.r], to, path: walked };
   events.push(move);
   u.moved = true;
+  const parted = [];
   for (const [c, r] of path) {
     const was = { c: u.c, r: u.r };
+    if (!free) for (const f of partingFoes(b, u, was, { c, r })) {
+      if (u.gone || parted.includes(f.id)) continue;
+      parted.push(f.id);
+      events.push({ k: "counter", id: f.id, target: u.id, perk: "parting" });
+      blow(b, f, u, "strike", events, RULES.parting.mul, false, false);
+    }
+    if (u.gone) break;
     u.c = c;
     u.r = r;
     walked.push([c, r]);
@@ -1105,7 +1227,8 @@ function wield(u, n) {
   u.type = k.type;
   u.pw = k.pw;
   u.dmg = k.dmg;
-  if (k.armour) u.armour = k.armour;
+  const worn = Math.min(RULES.armour.cut.length - 1, (k.armour || 0) + (u.hardened || 0)); // Stone skin stays on
+  if (worn) u.armour = worn;
   else delete u.armour;
   if (k.perks.length) u.perks = [...k.perks];
   else delete u.perks;
@@ -1132,6 +1255,16 @@ export function act(b, action) {
     if (reachCells(b, u, prev)[key(action.c, action.r)] === undefined) return fail("far");
     walk(b, u, [action.c, action.r], prev, events);
     if (u.gone) endTurn(b, events); // a long guard stopped the walk for good
+    return { ok: true, events };
+  }
+  if (action.k === "step") {
+    // a careful step: one cell, no parting strike, and it is the whole turn
+    if (u.moved) return fail("moved");
+    const prev = {};
+    if (dist(u, { c: action.c, r: action.r }) !== 1 || reachCells(b, u, prev)[key(action.c, action.r)] === undefined) return fail("far");
+    walk(b, u, [action.c, action.r], { [key(action.c, action.r)]: [u.c, u.r] }, events, true);
+    if (!u.gone) delete u.pinned;
+    endTurn(b, events);
     return { ok: true, events };
   }
   if (action.k === "swap") {
@@ -1287,7 +1420,26 @@ export function planTurn(b) {
   const friends = standing(b, u.side);
   const shy = T.range >= 3 ? 1 : 0.35; // the ranged keep away from blades
   const cells = [[u.c, u.r]];
-  if (!u.moved) for (const k of Object.keys(reachCells(b, u))) cells.push(unkey(k));
+  const way = {};
+  if (!u.moved) for (const k of Object.keys(reachCells(b, u, way))) cells.push(unkey(k));
+  // what walking to a cell costs in parting strikes, on the blow's scale: the share of health they may take,
+  // their morale, and much more when they could end the figure
+  const tolls = {};
+  const toll = (c, r) => {
+    const k = key(c, r);
+    if (tolls[k] === undefined) {
+      let took = 0;
+      tolls[k] = 0;
+      for (const f of partingOn(b, u, [c, r], way)) {
+        const p = preview(b, f, u, null, "strike");
+        took += p.hi * RULES.parting.mul;
+        const share = (p.expected * RULES.parting.mul) / (u.per * u.max);
+        tolls[k] += share * 100 + share * RULES.morale.perShare * 0.4;
+      }
+      if (took >= u.pool) tolls[k] += 40;
+    }
+    return tolls[k];
+  };
   const threat = (c, r) => {
     let s = 0;
     for (const f of foes) if (dist(f, { c, r }) <= moveOf(f) + 1) s += Math.min(1, attack(f) / Math.max(1, u.pool)) * (dist(f, { c, r }) === 1 ? 1 : 0.5);
@@ -1295,7 +1447,7 @@ export function planTurn(b) {
   };
   const ground = (c, r) => (terrainOf(b, c, r) === "h" ? 4 : 0) + (terrainOf(b, c, r) === "f" ? 2 : 0) - (mudAt(b, c, r) ? 2 : 0) + (holyAt(b, c, r) ? 3 : 0) - (fireAt(b, c, r) ? 6 : 0);
   // what standing on a cell is worth to this figure: its ground, less the blades that can reach it
-  const place = (c, r) => ground(c, r) - threat(c, r) * 12 * shy;
+  const place = (c, r) => ground(c, r) - threat(c, r) * 12 * shy - toll(c, r);
   // what a blow at `t` from `from` is worth, without the cell: the share of its health, its morale, a kill, a leader
   const blowScore = (t, from, mode, who = u) => {
     const p = preview(b, who, t, from, mode);
@@ -1351,7 +1503,7 @@ export function planTurn(b) {
       const need = friends
         .filter((x) => dist(here, x.id === u.id ? here : x) <= RULES.support.range && (hpShare(x) < hurt || x.morale < low))
         .sort((x, y) => hpShare(x) + x.morale / 100 - (hpShare(y) + y.morale / 100))[0];
-      if (need && threat(c, r) <= 0.6) return done(c, r, { k: "ability", target: need.id });
+      if (need && threat(c, r) <= 0.6 && toll(c, r) < 15) return done(c, r, { k: "ability", target: need.id });
     }
   }
   // an active, when it is worth clearly more than the plain plan (`keep` holds a last use for when it matters)
@@ -1373,7 +1525,7 @@ export function planTurn(b) {
       const o = unitAt(b, x, y);
       return o && o.side === u.side && o.id !== u.id;
     }).length;
-    const score = -want * 10 + ground(c, r) + mates * 2 - threat(c, r) * 6 * shy;
+    const score = -want * 10 + ground(c, r) + mates * 2 - threat(c, r) * 6 * shy - toll(c, r);
     if (!go || score > go.score) go = { score, c, r };
   }
   const close = foes.some((f) => dist(f, go) <= moveOf(f) + RULES.types[f.type].range);
@@ -1573,7 +1725,30 @@ function skillPlan({ b, u, foes, friends, cells, place, blowScore }) {
       const coming = foes.filter((f) => RULES.types[f.type].range < 3 && !f.pinned && !friends.some((x) => dist(x, f) === 1) && friends.some((x) => !hasPerk(x, "long_guard") && dist(x, f) <= RULES.types[f.type].move + 1));
       if (coming.length) add(id, 6 * coming.length + home, false, u.c, u.r);
     } else if (Object.prototype.hasOwnProperty.call(CREATURE_ACTIVES, id)) creaturePlan({ b, u, foes, friends, cells, place, blowScore }, id, add);
-    else if (BATTLE_ACTIVES[id]?.spell && BATTLE_ACTIVES[id].aim === "ally") {
+    else if (BATTLE_ACTIVES[id]?.spell?.harden) {
+      // Stone skin: the share of what is coming that the new tiers stop, over the few turns it will stand, on the friend who gains most
+      for (const t of friends) {
+        const n = hardenBy(BATTLE_ACTIVES[id].spell, t);
+        if (!n || dist(u, t) > RULES.support.range) continue;
+        const cut = RULES.armour.cut;
+        const saved = Math.min(t.pool, dangerTo(b, t) * (cut[(t.armour || 0) + n] - cut[t.armour || 0]) * 5);
+        if (saved > 0) add(id, (saved / (t.per * t.max)) * 100 * (t.cmd ? 1.3 : 1) + home, false, u.c, u.r, t.id);
+      }
+    } else if (BATTLE_ACTIVES[id]?.spell?.circle) {
+      // the same gift or Ward as on one, summed over everyone the circle would reach from here
+      const A = BATTLE_ACTIVES[id].spell;
+      let v = 0;
+      for (const t of circleOf(b, u, A)) {
+        if (A.ward) {
+          const d = dangerTo(b, t);
+          v += (Math.min(t.pool, d * (1 - S.ward)) / (t.per * t.max)) * 100 * (t.cmd ? 1.5 : 1) + (d >= t.pool ? 15 : 0);
+        } else {
+          const g = spellGift(A, t);
+          v += (g.heal / (t.per * t.max)) * 100 * (t.cmd ? 1.3 : 1) + g.morale * 0.4 + (hpShare(t) < 0.35 && g.heal > 0 ? 10 : 0);
+        }
+      }
+      if (v >= 12) add(id, v + home, false, u.c, u.r);
+    } else if (BATTLE_ACTIVES[id]?.spell && BATTLE_ACTIVES[id].aim === "ally") {
       // an ally spell, as the support is weighed: the share of health and morale it gives back, most to one about to fall
       const S = BATTLE_ACTIVES[id].spell;
       for (const t of friends) {
@@ -1621,6 +1796,25 @@ function creaturePlan({ b, u, foes, friends, cells, place, blowScore }, id, add)
     }
     return;
   }
+  // what a hit leaves behind (`leaveBehind`), on the blow's scale
+  const after = (t, hit) => {
+    let v = 0;
+    if (A.morale) v += A.morale * 0.4 * hit;
+    if (A.push) v += 3 * hit;
+    if (A.pin && !t.pinned) v += 6 * hit;
+    if (A.venom && !t.venom) v += ((C.venom.dmg * C.venom.rounds) / (t.per * t.max)) * 100 * 0.6 * hit;
+    if (A.sunder && (t.armour || 0) > 0) v += 8 * hit;
+    return v;
+  };
+  if (A.burst) {
+    for (const [c, r] of cells) {
+      const near = foes.filter((x) => dist(x, at(c, r)) <= A.burst);
+      if (near.length < 2) continue; // once a battle: not for a lone foe
+      const each = withKind(u, A.kind, () => near.map((x) => blowScore(x, { ...u, c, r }, "strike")));
+      add(id, each.reduce((s, x, i) => s + x.score * (A.mul || 1) + after(near[i], x.p.hit / 100), 0) + place(c, r), each.some((x, i) => x.p.lo * (A.mul || 1) >= near[i].pool), c, r);
+    }
+    return;
+  }
   const reach = A.reach || 1;
   for (const [c, r] of cells) for (const t of foes) {
     const d = dist(at(c, r), t);
@@ -1642,19 +1836,20 @@ function creaturePlan({ b, u, foes, friends, cells, place, blowScore }, id, add)
     }
     const s = withKind(u, A.kind, () => blowScore(t, { ...u, c: from.c, r: from.r }, "strike"));
     const hit = s.p.hit / 100;
-    let v = s.score * (A.mul || 1);
-    if (A.morale) v += A.morale * 0.4 * hit;
-    if (A.push) v += 3 * hit;
-    if (A.pin && !t.pinned) v += 6 * hit;
-    if (A.venom && !t.venom) v += ((C.venom.dmg * C.venom.rounds) / (t.per * t.max)) * 100 * 0.6 * hit;
-    if (A.sunder && (t.armour || 0) > 0) v += 8 * hit;
+    let v = s.score * (A.mul || 1) + after(t, hit);
+    if (A.drain) v += (Math.min(u.per * u.count - u.pool, s.p.expected * (A.mul || 1) * A.drain) / (u.per * u.max)) * 100;
+    if (A.bolts) for (const x of boltTargets(b, { ...u, c: from.c, r: from.r }, A, t).slice(1)) v += withKind(u, A.kind, () => blowScore(x, { ...u, c: from.c, r: from.r }, "strike")).score * (A.mul || 1);
     if (A.back) v += 4;
     if (A.splash) {
       const others = foes.filter((x) => x.id !== t.id && dist(x, t) === 1);
       if (!others.length && A.fire) v -= 6; // a breath of fire is kept for a clump
-      for (const x of others) v += withKind(u, A.kind, () => blowScore(x, { ...u, c: from.c, r: from.r }, "strike")).score * (A.mul || 1) * A.splash;
+      for (const x of others) {
+        const o = withKind(u, A.kind, () => blowScore(x, { ...u, c: from.c, r: from.r }, "strike"));
+        v += o.score * (A.mul || 1) * A.splash + (A.spread ? after(x, o.p.hit / 100) : 0);
+      }
     }
     if (A.fire) v += 3;
+    if (A.blaze) v += 6 * foes.filter((x) => x.id !== t.id && dist(x, t) === 1).length;
     add(id, v + place(from.c, from.r), s.decisive, c, r, t.id);
   }
 }
@@ -2077,7 +2272,8 @@ function board(ground, opts, r) {
   if (opts.raid) {
     place("fire", 2, 3, 5);
     place("wall", 2, 3, 4);
-  } else place("rock", ground === "m" ? 4 : 1 + Math.floor(r() * 3), 3, 5);
+  } else if (opts.town) place("house", 4 + Math.floor(r() * 2), 3, 6); // a fight in a settlement: its houses
+  else place("rock", ground === "m" ? 4 : 1 + Math.floor(r() * 3), 3, 5);
   const wet = ground === "s" || opts.river || r() < 0.3;
   const mud = wet ? patch(r, ground === "s" ? 8 : 4, 3, 5).filter((k) => !blockers[k]) : [];
   const holy = r() < 0.15 ? patch(r, 3, 1, 3).filter((k) => !blockers[k] && !mud.includes(k)) : [];
@@ -2113,7 +2309,7 @@ function foeTitles(seed, foe) {
   const list = F[foe.kind === "beasts" ? "beasts" : "band"];
   return [list[Math.floor(r() * list.length)]];
 }
-// opts: { seed, ground, river, raid, dungeon: { theme, boss }, foe: { kind: "band" | "beasts", size, count, strength, leaderName, sheets? },
+// opts: { seed, ground, river, raid, town (houses in the way), dungeon: { theme, boss }, foe: { kind: "band" | "beasts", size, count, strength, leaderName, sheets? },
 //         party: { mod, hpShare, hpMax (map health, adds to the hero's), heroName, sheet, gear: { skill, atk, armour, attr }, companions: [{ who, name, sex, type, sheet }] }, deploy }
 export function createBattle(opts) {
   const seed = String(opts.seed || "battle");

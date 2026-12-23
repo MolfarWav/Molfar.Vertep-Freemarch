@@ -1,0 +1,142 @@
+{
+  "id": "the-elders-portrait",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The elder's ears", "uk": "Вуха старости" },
+  "asker": { "en": "A village elder in a new coat", "uk": "Староста в новому каптані" },
+  "trouble": {
+    "en": "I paid... I mean, I was going to pay a painter for my portrait in the village hall. Now it hangs there with donkey's ears on me, and the whole village pretends not to see them. Find who did it. The painter has vanished.",
+    "uk": "Я заплатив... тобто збирався заплатити малювальникові за мій портрет у громадській хаті. Тепер він там висить, у мене на ньому ослячі вуха, а все село вдає, що їх не бачить. Знайдіть, хто це зробив. Малювальник зник."
+  },
+  "truth": {
+    "en": "The painter was never paid and added the ears as his bill. Half the village helped: the elder borrows from everyone and repays nobody, and they wanted him to see himself.",
+    "uk": "Малювальникові так і не заплатили, і вуха він домалював замість рахунку. Допомагало пів села: староста в усіх позичає й нікому не віддає, тож хотіли, щоб він побачив себе."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The portrait hangs in the village hall: the elder, very grand, with his chain on his chest and a pair of long grey donkey's ears, beautifully done. People come in to look at the ceiling. The elder stands beneath it, and the ears seem to be listening to him.",
+        "uk": "Портрет висить у громадській хаті: староста, дуже поважний, із ланцюгом на грудях і парою довгих сірих ослячих вух, мальованих майстерно. Люди заходять подивитися на стелю. Староста стоїть під портретом, і вуха ніби його слухають."
+      },
+      "options": [
+        {
+          "label": { "en": "Look closely at the ears and the paint", "uk": "Придивитися до вух і фарби" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The ears are older than they look: painted the same day as the face, under the varnish, not on top. Nobody crept in at night. They were meant from the start.", "uk": "Вуха старші, ніж здаються: мальовані того ж дня, що й обличчя, під лаком, а не поверх. Ніхто сюди вночі не крався. Їх задумали від початку." },
+          "bad": { "en": "You lean in so close that you smudge the varnish, and now the elder has ears and a thumbprint.", "uk": "Ви підходите так близько, що розмазуєте лак, і тепер у старости, крім вух, ще й відбиток пальця." }
+        },
+        {
+          "label": { "en": "Innocently ask the villagers what they see", "uk": "Невинно спитати селян, що вони бачать на стіні" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "Everyone sees a very fine likeness. Asked about ears, each finds a sudden reason to go home. The baker's shoulders shake all the way to the door.", "uk": "Усі бачать дуже схожий портрет. Коли питаєте про вуха, кожен раптом згадує, що треба додому. У пекаря аж до дверей трусяться плечі." },
+          "bad": { "en": "They see through the innocent face at once and close ranks. Ears? What ears? You must be tired from the road.", "uk": "Вони одразу бачать, що ваша невинність удавана, і стають стіною. Вуха? Які вуха? Ви, мабуть, утомилися з дороги." }
+        },
+        { "label": { "en": "Say it is a good likeness and leave", "uk": "Сказати, що схожість чудова, і піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The painter lodged in the loft above the smithy, and it is empty now: a cot, a broken brush and a list pinned to the beam. The smith says the painter left in a hurry owing nobody anything, and says it pointedly, looking towards the elder's house.",
+        "uk": "Малювальник жив на горищі над кузнею, і тепер там порожньо: лише тапчан, зламаний пензель і список, приколотий до сволока. Коваль каже, що малювальник поїхав поспіхом і нікому нічого не був винен, і каже це з притиском, дивлячись у бік старостиної хати."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the list on the beam", "uk": "Прочитати список на сволоці" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "A painter's accounts: canvas, oil, gilt for the chain, food. At the bottom, in another ink: “Elder: nothing yet. Again.” And beside it, a small drawing of an ear.", "uk": "Малювальникові рахунки: полотно, олія, позолота на ланцюг, харчі. Унизу іншим чорнилом: «Староста: поки нічого. Знову». А поряд маленький малюнок вуха." }
+        },
+        {
+          "label": { "en": "Get the smith to say who else came up here", "uk": "Вивідати в коваля, хто ще сюди піднімався" },
+          "approach": "oratory", "stake": "time", "gives": "inside", "risks": "closed",
+          "good": { "en": "The miller, the baker, the weaver, and the elder's own wife with a pot of grey paint. They all brought something, he says, and they all left laughing.", "uk": "Мірошник, пекар, ткаля, а ще старостина жінка з горщиком сірої фарби. Усі щось приносили, каже він, і всі йшли звідси, сміючись." },
+          "bad": { "en": "The smith decides he has said too much and goes back to his anvil. He hits it much harder than he needs to, and much nearer to you.", "uk": "Коваль вирішує, що й так забагато сказав, і вертається до ковадла. Б'є по ньому значно сильніше, ніж треба, і значно ближче до вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder's wife is shelling peas on the porch and does not stop when you come. She knows why you are here. The elder, she says, borrows a cart and returns a wheel, borrows a cow and returns the rope. He is a good man who has never once in his life paid on time.",
+        "uk": "Старостина жінка лущить горох на ґанку й не зупиняється, коли ви підходите. Вона знає, навіщо ви тут. Староста, каже вона, позичить воза, а поверне колесо, позичить корову, а поверне мотузку. Він добрий чоловік, який ще жодного разу в житті не заплатив вчасно."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her straight about the grey paint", "uk": "Прямо спитати її про сіру фарбу" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "needs": "inside",
+          "good": { "en": "She does not deny it. The grey was hers, she says: she mixed it to match his real hair, so he would know himself.", "uk": "Вона не заперечує. Сіра фарба її, каже вона: замішала під колір його справжнього волосся, щоб упізнав себе." },
+          "bad": { "en": "She goes quite silent and shells faster. You have asked a wife to accuse herself, and the porch feels colder.", "uk": "Вона зовсім змовкає й лущить горох швидше. Ви попросили дружину звинуватити саму себе, і на ґанку ніби похолоднішало." }
+        },
+        {
+          "label": { "en": "Help with the peas and let her talk", "uk": "Допомогти з горохом і дати їй виговоритися" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You shell a great many peas. She talks of the painter, who drew her children for nothing while waiting for his money, and of the elder, whom she loves and would like to cure.", "uk": "Ви довго лущите горох. Вона розповідає про малювальника, який малював її дітей задарма, поки чекав на гроші, і про старосту, якого любить і хотіла б вилікувати." }
+        },
+        {
+          "label": { "en": "Ask her what the painter was owed", "uk": "Спитати її, скільки винні малювальникові" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "Enough to feed a family for months, she says, and you can tell she has done the sum many times.", "uk": "Стільки, що родину можна місяцями годувати, каже вона, і видно, що підраховувала не раз." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Word comes that the painter has not gone far: he is sleeping in the hay at a farm down the road, waiting for the joke to land. The elder wants him dragged back to paint the ears out. The painter, when you find him, has his brushes ready and his bill written out.",
+        "uk": "Надходить звістка, що малювальник далеко не поїхав: ночує в сіні на хуторі неподалік і чекає, доки жарт дійде до адресата. Староста хоче, щоб його притягли назад і він замалював вуха. Малювальник, коли ви його знаходите, має напоготові і пензлі, і написаний рахунок."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk terms with the painter", "uk": "Домовитися з малювальником про умови" },
+          "approach": "haggling", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He will come, he says, and paint the ears out within the hour, the moment the bill is paid. Not one moment before. He has learned.", "uk": "Він прийде, каже, і за годину замалює вуха, щойно йому заплатять. Ані хвилиною раніше. Він навчений." },
+          "bad": { "en": "He takes your offer for the elder's and laughs in your face. Then he lies back down in the hay, very pointedly.", "uk": "Він сприймає вашу пропозицію як старостину й сміється вам в обличчя. А тоді демонстративно лягає досипати в сіно." }
+        },
+        {
+          "label": { "en": "Pay him to sketch you, and watch him work", "uk": "Заплатити, щоб він вас намалював, і подивитися, як працює" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "In a few strokes he has you, true to life and not unkind. Ears are extra, he adds, and draws a tiny pair in the margin anyway.", "uk": "Кількома штрихами він схоплює вас, точно й без злості. Вуха за окрему плату, додає він, але скраю все одно домальовує крихітну пару." }
+        },
+        {
+          "label": { "en": "Carry him back over a shoulder", "uk": "Принести його назад на плечах" },
+          "approach": "intimidation", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "He kicks the whole way, and then, at the edge of the village, starts laughing too hard to kick. At least he is here.", "uk": "Він брикається всю дорогу, а біля околиці починає так реготати, що вже не брикається. Принаймні він тут." },
+          "bad": { "en": "He is wiry and he bites. You come back with a painter-shaped bruise and no painter.", "uk": "Він жилавий і кусається. Ви вертаєтеся із синцем у формі малювальника, але без малювальника." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder has been sitting before his portrait for some time, alone, with the door shut. When you come in he does not turn. “They all knew,” he says. “Every one of them. And nobody said a word to me.” He sounds less angry than surprised.",
+        "uk": "Староста вже давно сидить перед своїм портретом сам, зачинивши двері. Коли ви заходите, він не обертається. «Усі знали», каже він. «Кожен. І ніхто мені й слова не сказав». У голосі не так гнів, як подив."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him what he owes the painter, and who else", "uk": "Сказати, скільки він винен малювальникові, і кому ще" },
+          "approach": "leadership", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "You count it out for him: the painter, the cart wheel, the cow's rope, the baker's flour. He hears all of it, and at the end he touches his own ear, as if to check.", "uk": "Ви все йому перелічуєте: малювальник, колесо від воза, мотузка від корови, пекареве борошно. Він вислуховує до кінця, а тоді торкається власного вуха, ніби перевіряє." },
+          "bad": { "en": "He hears a stranger from the guild lecturing him in his own hall, and the surprise turns back into anger, all of it aimed at you.", "uk": "Він чує, як заїжджий із гільдії повчає його в його ж хаті, і подив знову стає гнівом, цілком спрямованим на вас." }
+        },
+        {
+          "label": { "en": "Sit beside him and look at it together", "uk": "Сісти поруч і подивитися на портрет разом" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "After a long silence he says the ears are well painted. Better than the nose, which is a lie. Then he laughs, once, and it surprises him.", "uk": "Після довгого мовчання він каже, що вуха намальовано добре. Краще за ніс, який, до речі, брехня. Тоді він раз сміється, і це його самого дивує." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The whole village gathers at the hall, pretending to have come about something else. The painter stands to one side with his bill, the elder's wife on the other, arms folded. The elder looks at his portrait, then at his people, and waits for somebody to tell him what to do.",
+      "uk": "Усе село збирається біля громадської хати, вдаючи, ніби прийшло в іншій справі. З одного боку стоїть малювальник зі своїм рахунком, з другого старостина жінка, схрестивши руки. Староста дивиться на портрет, тоді на людей і чекає, що хтось підкаже йому, як бути."
+    },
+    "options": [
+      { "label": { "en": "Get him to pay his debts before everyone", "uk": "Підбити його розплатитися з усіма при людях" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Declare the ears a charm of wisdom, for peace", "uk": "Оголосити вуха оберегом мудрості, аби був мир" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Have the portrait taken down and stored", "uk": "Зняти портрет і віднести в комору" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "By the end of it the elder has paid the painter before everyone, then the baker, then, after a pause, the smith. The village claps as at a wedding. The ears stay, smaller now, because the elder has decided he rather likes them. You are paid on time, which here is a first.", "uk": "Зрештою староста при всіх розплачується з малювальником, тоді з пекарем, тоді, трохи помовчавши, з ковалем. Село плескає, як на весіллі. Вуха лишаються, тільки менші, бо староста вирішив, що вони йому навіть до лиця. Вам платять вчасно, і тут таке вперше." },
+    "part": { "en": "The portrait goes into the storeroom with its face to the wall. The painter gets half his bill, and the elder keeps his chain and a new habit of touching his ears. You are paid, after a little reminding.", "uk": "Портрет відносять у комору, обличчям до стіни. Малювальник отримує половину свого рахунку, а староста зберігає ланцюг і нову звичку торкатися вух. Вам платять, хоч і після нагадування." },
+    "fail": { "en": "The elder decides the whole village has insulted him and the guild has helped. The portrait stays, the painter is chased off unpaid, and your fee, it seems, will be paid when his is.", "uk": "Староста вирішує, що його образило все село, а гільдія допомогла. Портрет лишається, малювальника проганяють без грошей, а вам, схоже, заплатять тоді ж, коли й йому." },
+    "refused": { "en": "As you leave the hall, somebody inside finally laughs out loud, and then everyone does. Above it rises the elder's voice, asking what is so funny.", "uk": "Коли ви виходите з громадської хати, хтось усередині нарешті сміється вголос, а за ним і всі. Над сміхом здіймається голос старости: питає, що тут смішного." }
+  }
+}

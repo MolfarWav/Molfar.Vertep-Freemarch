@@ -3,8 +3,8 @@ import * as L from "../plugins/land/plugin.js";
 
 const copy = (value: any) => JSON.parse(JSON.stringify(value));
 test("catalogue has every named perk and stays disabled until its hook exists", () => {
-  expect(L.PERKS.length).toBe(90);
-  expect(new Set(L.PERKS.map((p: any) => p.id)).size).toBe(90);
+  expect(L.PERKS.length).toBe(101);
+  expect(new Set(L.PERKS.map((p: any) => p.id)).size).toBe(101);
   expect(L.PERKS.every((p: any) => p.name.en && p.name.uk && p.line.en && p.line.uk)).toBe(true);
   // a ready active is one the grid battle can use (`BATTLE_ACTIVES`, test/battle-skills.test.ts) or a world active the
   // Hero screen uses (`WORLD_ACTIVES`, test/world-actives.test.ts)

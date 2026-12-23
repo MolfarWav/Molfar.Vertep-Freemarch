@@ -1,0 +1,110 @@
+{
+  "id": "comfortable-in-the-stocks",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Comfortable in the stocks", "uk": "Затишно в колодках" },
+  "asker": { "en": "A man in the stocks", "uk": "Чоловік у колодках" },
+  "trouble": {
+    "en": "Good people, the key's been lost and my nose itches something cruel. Would you scratch it? Left side. Lovely. And about that key: there's no call to hunt for it too hard, if you follow me.",
+    "uk": "Люди добрі, ключ загубився, а ніс свербить, аж сльози. Почухайте, будьте ласкаві. Лівіше. Отак. А щодо ключа: шукати його надто завзято не конче, коли ви мене розумієте."
+  },
+  "truth": {
+    "en": "He pays the beadle to lock him up. His wife's whole family is moving house today, and he has been promised the honour of carrying the loom.",
+    "uk": "Він сам платить десятському, щоб той його замкнув. Сьогодні вся жінчина рідня перебирається в нову хату, а йому випала честь нести ткацький верстат."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A plump man sits in the stocks at the roadside with a folded sack under his seat and the air of one on holiday. The beadle stands by, patting every pocket but one. That one clinks. Under the footboard, something with a golden crust is just visible.",
+        "uk": "Край дороги в колодках сидить круглий чоловік, під сідницями складений мішок, на обличчі чисте свято. Десятський плескає себе по всіх кишенях, крім однієї. Та й дзенькає. З-під підніжки визирає щось із рум'яною скоринкою."
+      },
+      "options": [
+        {
+          "label": { "en": "Fish in the beadle's clinking pocket", "uk": "Понишпорити в десятського в дзвінкій кишені" },
+          "approach": "thievery", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "The key, warm and in excellent health, and with it two coins wrapped in a note: “until dusk”.", "uk": "Ключ, теплий і цілий, а при ньому дві монети в папірці з приписом: «до смерку»." },
+          "bad": { "en": "He catches your wrist and announces that there is plenty of room in the stocks for a second.", "uk": "Він ловить вас за руку й оголошує, що в колодках є місце ще на одного." }
+        },
+        {
+          "label": { "en": "Ask the beadle what the man is in for", "uk": "Спитати десятського, за що чоловік сидить" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“For disturbing,” says the beadle, and turns crimson while thinking what. “Disturbing generally.”", "uk": "«За порушення», каже той і буряковіє, доки вигадує чого. «Порушення взагалі»." }
+        },
+        { "label": { "en": "Give his nose one more scratch and go", "uk": "Почухати йому носа ще раз і йти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A woman arrives with a cushion, a jug and a list of questions. How long is a sentence for disturbing? Can it be served tomorrow instead? Behind her, along the road, her brothers are passing with pots, a cradle and a great many opinions about men who get arrested on such a day.",
+        "uk": "Приходить жінка з подушкою, дзбаном і повним подолом запитань. Скільки сидять за порушення? Чи не можна відсидіти завтра? Слідом дорогою тягнуться її брати з горщиками, колискою та думками про чоловіків, яких саджають саме в такий день."
+      },
+      "options": [
+        {
+          "label": { "en": "Declare him too sick to be moved", "uk": "Оголосити, що він заслабий, аби рухатися" },
+          "approach": "healing", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "You find a fever by the elbow. She tucks the cushion behind him with real alarm, and he groans beautifully.", "uk": "Ви намацуєте гарячку в лікті. Вона не на жарт перелякано мостить йому подушку, а він чудово стогне." },
+          "bad": { "en": "She has raised five children and knows a sick man from a man with pie on his chin.", "uk": "Вона виростила п'ятьох і хворого від чоловіка з начинкою на бороді відрізняє зроду." }
+        },
+        {
+          "label": { "en": "Beat down the beadle's price for an early release", "uk": "Виторгувати в десятського дострокове звільнення" },
+          "approach": "haggling", "stake": "time", "gives": "deal",
+          "good": { "en": "The beadle, it turns out, charges by the hour and hates to refund. The man begs you, with his eyebrows, to stop.", "uk": "Виявляється, десятський бере погодинно й решти не вертає. Чоловік благає бровами, щоб ви припинили." },
+          "bad": { "en": "The beadle raises the price, and the wife asks what price, of what, paid by whom.", "uk": "Десятський накидає ціну, а жінка тут-таки питає, яку ціну, за що і хто платить." }
+        },
+        {
+          "label": { "en": "Help yourselves to the pie and think it over", "uk": "Почастуватися пирогом і все обміркувати" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "The man watches each mouthful with deep grief and dares not complain, since officially there is no pie.", "uk": "Чоловік проводжає кожен шмат скорботним поглядом і не сміє пискнути, бо пирога офіційно не існує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now the loom comes down the road on two poles, carried by one brother and a gap where the other man should be. It is as long as a cart and black with age. The brother sets his end down in front of the stocks, breathes, and waits.",
+        "uk": "А ось дорогою суне й верстат на двох жердинах. Спереду один шурин, а ззаду порожнє місце, де мав бути ще один. Завдовжки той як віз, дубовий і чорний від старості. Шурин ставить свій край перед колодками, відсапується й чекає."
+      },
+      "options": [
+        {
+          "label": { "en": "Lift the other end to see what it weighs", "uk": "Підняти другий кінець і прикинути вагу" },
+          "stake": "wound", "gives": "clue",
+          "good": { "en": "Your back agrees with the man entirely. Anyone would pay to be locked away from this thing.", "uk": "Ваш поперек цілком на боці в'язня. За те, щоб сидіти під замком подалі від такого, кожен заплатив би." }
+        },
+        {
+          "label": { "en": "Read the old marks carved on the crossbar", "uk": "Прочитати давні знаки на поперечині" },
+          "approach": "arcana", "stake": "time", "gives": "opened",
+          "good": { "en": "Not a charm but a house rule: whoever marries into this family carries it once. The man's mark is the only one missing.", "uk": "То не замовляння, а родинний лад: кожен зять несе верстат раз у житті. Бракує тільки однієї мітки, і саме нашого сидня." },
+          "bad": { "en": "You pronounce it grandly and are told it is the carpenter's note about glue.", "uk": "Ви проголошуєте напис із повагою, а вам пояснюють, що це теслярова примітка про клей." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The whole family has halted on the road, loom and cradle and all. The wife looks from the lock to her husband to you. Is he truly held fast, she asks, or is there something she has not been told?",
+      "uk": "Уся рідня стала на дорозі, з верстатом, колискою й рогачами. Жінка переводить очі з замка на чоловіка, з чоловіка на вас. То він справді замкнений, питає вона, чи є щось, чого вона ще не знає?"
+    },
+    "options": [
+      { "label": { "en": "Have the brothers carry man and loom together", "uk": "Підмовити братів нести зятя разом із верстатом" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Swear the lock is sealed by an old law", "uk": "Присягнути, що замок скріплений давнім законом" }, "kind": "risk", "approach": "arcana" },
+      { "label": { "en": "Say the key is lost and go your way", "uk": "Сказати, що ключа нема, і йти своєю дорогою" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "It is settled to everyone's taste. He is spared the loom, the family somehow gets it under a roof, and his wife laughs till the jug spills. Coins are pressed on you from two sides, each thinking you were working for them.",
+      "uk": "Виходить усім до смаку. Зятя минає та ноша, рідня якось затягає верстат під дах, а жінка регоче, аж розплескує дзбан. Монети вам тицяють з двох боків, і кожен бік гадає, що ви старалися для нього."
+    },
+    "part": {
+      "en": "She listens, sniffs and leaves the cushion. The loom goes on, carried by a grumbling nephew. The man thanks you under his breath and pays something, though less than he meant to.",
+      "uk": "Вона вислуховує, шморгає носом і лишає подушку. Верстат пливе далі на плечах невдоволеного племінника. Чоловік тишком дякує й щось платить, хоч і менше, ніж збирався."
+    },
+    "fail": {
+      "en": "She has the key in her hand before anyone can say where it was. A moment later her husband is under the loom, giving you a look over the poles that lasts to the bend. No one pays.",
+      "uk": "Вона вмить видобуває ключ, хоч би де той був. За мить чоловік уже під верстатом і дивиться на вас з-за жердини аж до повороту. Не платить ніхто."
+    },
+    "refused": {
+      "en": "You walk on. Behind you he asks the next passer-by, very politely, for the right side this time.",
+      "uk": "Ви йдете далі. За спиною він дуже чемно просить наступного перехожого, тепер уже з правого боку."
+    }
+  }
+}

@@ -3,6 +3,7 @@
 // imports the copies. The plugin stays the one place to edit; `bun run sync` refreshes the copies and
 // test/shared.test.ts fails if a copy is stale. (Checked in the engine's source: src/builder/server.ts HIDDEN_TOP.)
 import { copyFileSync, mkdirSync } from "node:fs";
+import { writeIndex } from "./quest-stock";
 
 const COPIES: [string, string][] = [
   ["plugins/land/plugin.js", "src/shared/land.js"],
@@ -22,4 +23,5 @@ if (import.meta.main) {
     copyFileSync(from, to);
     console.log(`${from} -> ${to}`);
   }
+  writeIndex(); // the stock of quests written in advance: one line per file
 }

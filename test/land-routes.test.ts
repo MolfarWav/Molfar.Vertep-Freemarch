@@ -600,6 +600,14 @@ describe("prompt budgets", () => {
         expect(checked).toContain(V.checkLine({ intent: "persuade", band: "yesbut" }));
         expect(checked).toContain('JSON shape: {"reply": "", "options"');
         worst.talk = Math.max(worst.talk, checked.length);
+        // the longest outcomes: a missed threat with its complication (pass B49), a yes that must hand over no goods
+        for (const check of [{ intent: "intimidate", band: "miss", twist: "shut" }, { intent: "deceive", band: "yesbut" }, { intent: "persuade", band: "yesbut", ask: "news", what: "", n: 0, vow: { k: "bring", n: 0, days: 5, what: "provisions" } }]) {
+          call(host, "POST", "/voice/w1/talk", { person: master.id, text: "дорога ".repeat(80), history, topic: "road", check, vibe: "charmed" }, grab);
+          const missed = host.asked[host.asked.length - 1].messages[1].content;
+          expect(missed).toContain(V.checkLine(check));
+          expect(missed).toContain('JSON shape: {"reply": "", "options"');
+          worst.talk = Math.max(worst.talk, missed.length);
+        }
         const st = JSON.parse(host.files.get("saves/w1/state.json")!);
         st.pause = { kind: "band", t: 1 };
         host.files.set("saves/w1/state.json", JSON.stringify(st));

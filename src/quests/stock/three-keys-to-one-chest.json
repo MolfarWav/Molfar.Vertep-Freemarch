@@ -1,0 +1,193 @@
+{
+  "id": "three-keys-to-one-chest",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Three keys, one chest", "uk": "Три ключі на одну скриню" },
+  "asker": { "en": "A village clerk with a large chest", "uk": "Сільський писар із великою скринею" },
+  "trouble": {
+    "en": "Three keepers hold three keys, so nobody may open the common chest alone. The bridge builders want paying today, and the keepers have not spoken to one another since their last quarrel. Get me three keys.",
+    "uk": "Три скарбники тримають три ключі, щоб ніхто не відчинив громадську скриню самотужки. Мостарі хочуть платню сьогодні, а скарбники після минулої сварки один з одним не балакають. Добудьте мені ключі."
+  },
+  "truth": {
+    "en": "The chest is empty. Each of the three knows it, each believes the last of it went into their own pocket, and each keeps putting off the day.",
+    "uk": "Скриня порожня. Усі троє це знають, кожен думає, що останнє забрав саме він, і кожен відкладає той день, як тільки може."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A great oak chest with three iron locks squats on the clerk's floor. He has already tried the poker. Out in the lane the bridge builders lean on their mallets and ask, very politely, whether it is going to be long.",
+        "uk": "На підлозі в писаря сидить здоровенна дубова скриня з трьома залізними замками. Кочергу він уже пробував. На вулиці мостарі спираються на довбні й дуже чемно питають, чи ще довго."
+      },
+      "options": [
+        {
+          "label": { "en": "Tip the chest and weigh it in your arms", "uk": "Перехилити скриню й зважити в руках" },
+          "approach": "survival", "stake": "wound", "gives": "clue",
+          "good": { "en": "It comes up far too easily, and something small and lonely rattles from one end to the other.", "uk": "Вона піднімається надто легко, а всередині з кутка в куток котиться щось дрібне й самотнє." },
+          "bad": { "en": "The lid stays shut and the corner finds your foot. The clerk assures you the chest is very heavy with history.", "uk": "Віко тримається, а ріг скрині знаходить вашу ногу. Писар запевняє, що вага в неї переважно історична." }
+        },
+        {
+          "label": { "en": "Ask the clerk when anyone last opened it", "uk": "Спитати писаря, коли її востаннє відчиняли" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He checks. Long ago, under the old clerk, and that day all three keepers were for some reason very merry.", "uk": "Гортає папери: давно, ще за старого писаря, і того дня всі троє чомусь дуже веселилися." }
+        },
+        { "label": { "en": "Leave the bridge to the bridge builders", "uk": "Лишити міст мостарям" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The first keeper is the miller. He is sitting on a sack and explains that his key dropped into the millstream, right there, where the water is at its noisiest. His wife rolls her eyes toward the loft.",
+        "uk": "Перший скарбник мірошник. Сидить на мішку й тлумачить, що ключ упав у потік, осьде, де вода найдужче шумить. Жінка тим часом зводить очі до горища."
+      },
+      "options": [
+        {
+          "label": { "en": "Wade into the stream and feel the bottom", "uk": "Залізти в потік і помацати дно" },
+          "approach": "survival", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "No key, but the bed is smooth and clean. Nothing has fallen there since the stones were laid. The miller turns pink.", "uk": "Ключа нема, зате дно гладеньке й чисте: відколи поклали камені, туди нічого не падало. Мірошник рожевіє." },
+          "bad": { "en": "The current takes your boots, then your dignity. The miller fishes you out with a pole.", "uk": "Течія забирає чоботи, а потім і гідність. Мірошник виловлює вас жердиною." }
+        },
+        {
+          "label": { "en": "Take the wife aside and ask about the loft", "uk": "Відвести мірошничку й спитати про горище" },
+          "approach": "leadership", "stake": "time", "gives": "lead", "risks": "sour",
+          "good": { "en": "Up there, she says, is a stocking that grows. Whenever it grows, supper gets thinner.", "uk": "Там, каже, росте панчоха. Що вона товща, то пісніша вечеря." },
+          "bad": { "en": "She tells you to mind your own loft, and you have none, which she points out.", "uk": "Вона радить пильнувати власне горище, якого у вас нема, і про це теж нагадує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The second keeper, a tanner's wife, is stirring a vat that would stop a horse. Her key, she says, slipped into the liquor. She will not drain it for three weeks, and would you kindly stand downwind.",
+        "uk": "Друга скарбничка, чинбарка, колотить чан, від якого спинився б і кінь. Ключ, каже, шубовснув у розчин. Зливати вона не стане три тижні, а ви, будьте ласкаві, відійдіть за вітром."
+      },
+      "options": [
+        {
+          "label": { "en": "Sweeten the vat and fish for the key", "uk": "Пригасити сморід зіллям і виловити ключ" },
+          "approach": "herbalism", "stake": "standing", "gives": "owed",
+          "good": { "en": "Mint and ash calm the stench. You drag up half a buckle and nothing else, and she watches with a suspiciously calm face.", "uk": "М'ята й попіл вгамовують дух. Ви виловлюєте пів пряжки, і все, а вона дивиться надто спокійно." },
+          "bad": { "en": "Something in your herbs disagrees with something in the vat, and the lane evacuates.", "uk": "Щось у вашому зіллі не злагоджується з чимось у чані, і вулиця порожніє." }
+        },
+        {
+          "label": { "en": "Admire her new jars of dried pears", "uk": "Похвалити нові горщики із сушеницями" },
+          "approach": "lore", "stake": "time", "gives": "owed",
+          "good": { "en": "She covers them with her apron too late. One jar clinks, and dried pears do not clink.", "uk": "Вона запізно накриває їх фартухом: один горщик дзвякає, а сушениці не дзвякають." },
+          "bad": { "en": "You guess the wrong fruit and are told at length the difference between pears and quinces.", "uk": "Ви плутаєте плоди, і вам довго тлумачать різницю між грушею й айвою." }
+        }
+      ]
+    },
+    {
+      "only_if": "owed",
+      "scene": {
+        "en": "Seeing that you are not going away, the tanner's wife sits down hard on the step. She borrowed from the chest when her boy had a fever, she says, and has been paying it back a coin at a time, and dreads the others finding out.",
+        "uk": "Чинбарка бачить, що ви так просто не відчепитеся, й важко сідає на поріг. Вона брала зі скрині, як синок лежав у гарячці, каже, і вертає по монетці, а боїться одного: щоб інші не дізналися."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what else was in the chest when she took", "uk": "Спитати, що ще було в скрині тоді" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "Almost nothing, she whispers. A handful. She took it all, and she has not slept well since.", "uk": "Та майже нічого, шепоче вона. Жменька. Вона забрала все й відтоді кепсько спить." }
+        },
+        {
+          "label": { "en": "Promise to keep her secret for now", "uk": "Пообіцяти поки що нікому не казати" },
+          "stake": "standing", "gives": "deal",
+          "good": { "en": "She presses a warm pear in your hand, then the key, which was never in the vat at all.", "uk": "Вона тицяє вам теплу грушу, а тоді ключ, який у чані й не бував." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Back at the clerk's, you find the old account book under a loaf of bread. It was last filled in by three different hands, each careful, each giving up half way down a page.",
+        "uk": "У писаря під буханкою знаходиться стара рахівна книга. Востаннє в неї писали три різні руки, кожна старанно, і кожна кидала на середині сторінки."
+      },
+      "options": [
+        {
+          "label": { "en": "Trace each hand's last entries", "uk": "Простежити останні записи кожної руки" },
+          "approach": "lore", "stake": "time", "gives": "truth",
+          "good": { "en": "Three small withdrawals, each marked “for a time”, each with a different excuse and none repaid on paper.", "uk": "Три невеликі позики, кожна з приміткою «на якийсь час», кожна з іншою причиною, жодної сплаченої." },
+          "bad": { "en": "The crumbs have eaten half the figures, and the clerk insists it was that way when he got it.", "uk": "Крихти з'їли пів цифр, і писар запевняє, що так і було, коли він отримав книгу." }
+        },
+        {
+          "label": { "en": "Ask the clerk about the keepers' quarrel", "uk": "Розпитати писаря про сварку скарбників" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "They fell out, he thinks, when the miller remarked how light the chest felt. Both others took it very personally.", "uk": "Посварилися, здається, коли мірошник зауважив, що скриня полегшала. Двоє інших образилися страшенно." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The third keeper is a beekeeper. His key, he says, is in the hive, and the bees are very cross. He stands a long way from the hive, wearing no veil, and keeps one hand on his coat pocket.",
+        "uk": "Третій скарбник пасічник. Ключ, каже, у вулику, а бджоли сьогодні дуже люті. Сам стоїть далеко від пасіки, без сітки, і весь час придержує кишеню."
+      },
+      "options": [
+        {
+          "label": { "en": "Smoke the bees with sleepy herbs", "uk": "Підкурити бджіл сонним зіллям" },
+          "approach": "herbalism", "stake": "wound", "gives": "won",
+          "good": { "en": "The bees doze off. There is no key among the combs, but a tin of coins, with the date of his daughter's wedding scratched on it.", "uk": "Бджоли дрімають. Ключа серед стільників нема, зате є бляшанка з монетами, на якій видряпано дату доньчиного весілля." },
+          "bad": { "en": "The smoke wakes them more. You run, and the beekeeper runs with you, clutching his pocket.", "uk": "Дим їх тільки розбуркує. Ви тікаєте, а пасічник біжить поруч, притискаючи кишеню." }
+        },
+        {
+          "label": { "en": "Tell him the others have already owned up", "uk": "Сказати йому, що інші вже зізналися" },
+          "needs": "truth", "stake": "standing", "gives": "honest",
+          "good": { "en": "He sags with relief. So it was not just him, he says, and takes the key from his pocket.", "uk": "Він аж обм'якає з полегшення: то, значить, не тільки він. І витягає ключ з кишені." }
+        },
+        {
+          "label": { "en": "Wait until he puts his hand there again", "uk": "Дочекатися, поки знову торкнеться кишені" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He does it on the word “chest”, every single time, and begins to sweat about it.", "uk": "Щоразу на слові «скриня» він хапається за кишеню, а тепер ще й пітніє." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Evening. The bridge builders have sat down to eat their supper by the chest, which they take for a very good table. The three keepers arrive one by one, and none looks at the others.",
+        "uk": "Вечоріє. Мостарі сіли вечеряти коло скрині, бо з неї вийшов добрий стіл. Троє скарбників підходять по одному, і ніхто не дивиться на іншого."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the builders to wait one more day", "uk": "Умовити мостарів почекати ще день" },
+          "approach": "leadership", "stake": "time", "gives": "ally",
+          "good": { "en": "Their foreman agrees, if somebody feeds them. The miller, unasked, goes home for bread.", "uk": "Старший погоджується, аби тільки нагодували. Мірошник без нагадування йде по хліб." },
+          "bad": { "en": "The foreman asks why they should wait on a chest that nobody will open.", "uk": "Старший питає, чого це їм чекати на скриню, яку ніхто не відчинить." }
+        },
+        {
+          "label": { "en": "Get each to set his savings on the lid", "uk": "Змусити кожного виставити заначку на віко" },
+          "needs": "owed", "stake": "standing", "gives": "deal",
+          "good": { "en": "Home they go and back they come with a stocking, a jar and a tin. Each stares at the others' and goes very quiet.", "uk": "Ідуть додому й вертаються з панчохою, горщиком і бляшанкою. Кожен дивиться на чуже й притихає." }
+        },
+        {
+          "label": { "en": "Ask each what they would do with the money", "uk": "Спитати кожного, на що б пішли гроші" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "A boy's fever, a daughter's wedding, a roof. Each says it low, and the others nod before they mean to.", "uk": "Синова гарячка, доньчине весілля, дах. Кажуть це впівголоса, а інші кивають, самі того не помітивши." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Three keys lie on the lid, since nobody can very well refuse now. The bridge builders have stopped chewing. The clerk has his quill ready, and every eye has found you: the first key will not turn itself.",
+      "uk": "На віці лежать три ключі, бо відмовлятися вже незручно. Мостарі перестали жувати. Писар тримає перо напоготові, і всі дивляться на вас: хтось мусить крутнути перший ключ."
+    },
+    "options": [
+      { "label": { "en": "Have the three open it and own up together", "uk": "Звести трьох відчинити й зізнатися разом" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Invoke the old rule for honest loans", "uk": "Послатися на давній звичай про чесні позики" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Pay the builders with a written promise", "uk": "Розрахуватися з мостарями борговою розпискою" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Up goes the lid on a single button. Somebody laughs, then all three, then they quarrel about who took most. The secret savings go back in, the bridge is paid for, and the clerk counts your fee out of what is over.",
+      "uk": "Віко відкидається, а там один ґудзик. Хтось пирскає, тоді регочуть усі троє, а тоді сваряться, хто взяв більше. Заначки вертаються всередину, за міст сплачено, а писар видає вам решту."
+    },
+    "part": {
+      "en": "The builders take a promise in ink and grumble home. The keepers agree to open the chest one of these days and go off by separate lanes, each looking lighter. The clerk pays your fee from his own drawer.",
+      "uk": "Мостарі беруть обіцянку чорнилом і бурчать усю дорогу додому. Скарбники згодні відчинити скриню колись при нагоді й розходяться різними провулками, ніби полегшали. Платню вам писар дає зі своєї шухляди."
+    },
+    "fail": {
+      "en": "The keys go back into three pockets. Everyone accuses everyone, the builders walk off the job, and the clerk sits down on the chest with his head in his hands. There is nothing to pay you with.",
+      "uk": "Ключі вертаються в три кишені. Усі винуватять усіх, мостарі кидають роботу, а писар сідає на скриню й хапається за голову. Платити вам нема чим."
+    },
+    "refused": {
+      "en": "You leave the clerk trying the poker again. Somewhere down the lane a mallet starts knocking on a door.",
+      "uk": "Ви лишаєте писаря знову колупати кочергою. Десь у провулку чиясь довбня вже стукає в двері."
+    }
+  }
+}

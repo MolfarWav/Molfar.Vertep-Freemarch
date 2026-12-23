@@ -1,0 +1,127 @@
+{
+  "id": "turned-signpost",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The signpost that turns", "uk": "Стовп, що крутиться" },
+  "asker": { "en": "The pilgrims' leader", "uk": "Старша над прочанами" },
+  "trouble": {
+    "en": "The post sent us left, and we came here. Then it sent us right, and we came here again. I have nineteen souls with me, and every one of them has blisters. You tell us, then: which way?",
+    "uk": "Стовп послав нас ліворуч, і ми прийшли сюди. Тоді він послав нас праворуч, і ми знову прийшли сюди. Зі мною дев'ятнадцять душ, і в кожної мозолі. Скажіть хоч ви, куди нам іти."
+  },
+  "truth": {
+    "en": "The innkeeper of a dying hamlet on the old road turns the post at night. Not for money: he wants to hear voices in his common room.",
+    "uk": "Корчмар із занепалого хутора на старій дорозі ночами повертає стовп. Не заради грошей: йому хочеться, щоб у корчмі було чути голоси."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A post with three boards stands at the crossroads, and under it the lost pilgrims sit airing their feet. The oldest shows you a stone she has blessed three times now, taking it for a new one each time. The boards advise going back the way everybody has just come.",
+        "uk": "На перехресті стоїть стовп із трьома дощечками, а під ним сидять заблукалі прочани й перевзуваються. Найстарша показує вам камінь, який благословила вже тричі, бо щоразу думала, що це новий. Дощечки радять іти туди, звідки всі щойно прийшли."
+      },
+      "options": [
+        {
+          "label": { "en": "Feel the post over from the ground up", "uk": "Обмацати стовп від землі догори" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The earth around it is loose, and the foot of the post is thick with lard. Somebody turns it often and takes care that it doesn't creak.", "uk": "Земля довкола пухка, а низ стовпа щедро змащено смальцем. Хтось крутить його не вперше й дбає, щоб не рипіло." },
+          "bad": { "en": "A post like any other. Only your fingers smell of lard for some reason, and somebody's dog has started following you.", "uk": "Стовп як стовп. Тільки пальці чомусь пахнуть смальцем, і за вами тепер ходить чийсь пес." }
+        },
+        {
+          "label": { "en": "Try each road a little way and see which one is used", "uk": "Пройтися кожною дорогою й глянути, котрою їздять" },
+          "approach": "survival", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "Two of the roads are worn hard; the third, where the post points, is overgrown with plantain. Yet there are fresh tracks on it: one pair of boots, there and back.", "uk": "Дві дороги биті, а третя, куди показує стовп, заросла подорожником. Проте свіжий слід на ній є: одні чоботи, туди й назад." },
+          "bad": { "en": "The third road is so overgrown that you can't see the rut. You find it with your ankle.", "uk": "Третя дорога так заросла, що колії не видно. Ви знаходите її ногою." }
+        },
+        { "label": { "en": "Wave a hand at random and wish them a good journey", "uk": "Махнути рукою навмання й побажати доброї дороги" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The pilgrims are quarrelling by now. Some want to follow the post, because that is what a post is for. Others want to chop it up for firewood. Their leader says chopping it would be a sin and trusting it would be stupid, and begs you to think of something before they wander off in all three directions.",
+        "uk": "Прочани вже сваряться. Одні хочуть іти за стовпом, бо його для того й поставлено. Другі хочуть порубати його на дрова. Старша каже, що рубати гріх, а вірити дурість, і просить щось придумати, поки вони не розбрелися на всі три боки."
+      },
+      "options": [
+        {
+          "label": { "en": "Hide everyone in the bushes and watch the post", "uk": "Сховати всіх у кущах і простежити за стовпом" },
+          "approach": "stealth", "stake": "time", "gives": "heard", "risks": "noticed",
+          "good": { "en": "The voices have hardly died down when a man comes out on the road with a little pail of lard. He takes the post by the waist, as if for a dance, and turns it.", "uk": "Щойно голоси стихають, на дорогу виходить чоловік із відерцем смальцю. Бере стовп за стан, мов до танцю, і повертає." },
+          "bad": { "en": "Nineteen pilgrims in hiding can be heard on all three roads. Nobody comes near the post.", "uk": "Дев'ятнадцятеро прочан ховаються так, що їх чути на всіх трьох дорогах. До стовпа ніхто не виходить." }
+        },
+        {
+          "label": { "en": "Line the pilgrims up and lead them where the post points", "uk": "Вишикувати прочан і повести, куди показує стовп" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "They walk in good order and even sing. The oldest blesses you. This time she seems to leave the stone alone.", "uk": "Ідуть рівно й навіть співають. Найстарша благословляє вас. Каменя цього разу, здається, не чіпає." },
+          "bad": { "en": "Those in front lose those behind, and those behind lose themselves. While everybody is being gathered up, the blame is settled on you.", "uk": "Передні гублять задніх, задні губляться самі. Поки всіх збирають докупи, винними призначають вас." }
+        },
+        {
+          "label": { "en": "Climb the post and look around from the top", "uk": "Вилізти на стовп і роздивитися згори" },
+          "approach": "evasion", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "From the top you see a roof on the old road and smoke from a big chimney. Somebody there is cooking for a crowd.", "uk": "Згори видно дах над старою дорогою і дим із великого комина. Хтось там варить на цілу юрбу." },
+          "bad": { "en": "The post spins the moment you reach the top. Getting down takes no time at all.", "uk": "Стовп прокручується, щойно ви долазите доверху. Злізти виходить швидко." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The man with the pail sees you and does not run. He counts the pilgrims, moving his lips, and asks: “Does everyone eat soup?” He keeps the inn on the old road. Since they built the new one, nobody has sat at his table but a fly, and not every day at that.",
+        "uk": "Чоловік із відерцем бачить вас і не тікає. Він рахує прочан, ворушачи губами, і питає: «Юшку всі їдять?» Він корчмар зі старої дороги. Відколи проклали нову, за столом у нього сиділа тільки муха, та й та не щодня."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what he wants with so many strangers", "uk": "Спитати, нащо йому стільки чужих людей" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "“I don't want money,” he says. “Just a bit of chatter. I've talked everything over with the stove already.”", "uk": "«Грошей не треба», каже він. «Аби погомоніли трохи. З піччю я вже все обговорив»." },
+          "bad": { "en": "He gets flustered and starts praising the soup. You get not a word out of him about the post, but you now know all there is to know about dill.", "uk": "Він ніяковіє й заходиться хвалити юшку. Про стовп від нього не почути ні слова, зате про кріп ви тепер знаєте все." }
+        },
+        {
+          "label": { "en": "Tell him to apologise to the pilgrims", "uk": "Звеліти, щоб він вибачився перед прочанами" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "He bows to each of them in turn, all nineteen. By the tenth the pilgrims feel awkward themselves, and it is you who get the hard looks.", "uk": "Він кланяється кожному окремо, а їх дев'ятнадцять. На десятому прочанам самим стає незручно, і косо дивляться вже на вас." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the end everybody goes where the post points and comes to a hamlet where every house but the inn is boarded up. The table is laid for twenty, and the soup is steaming. “How did you know how many we'd be?” asks the leader. The innkeeper turns red. “I lay it like this every day.”",
+        "uk": "Зрештою всі йдуть, куди показує стовп, і приходять на хутір, де не забито дошками тільки корчму. Стіл накрито на двадцятьох, юшка вже парує. «Звідки ж ви знали, скільки нас?» питає старша. Корчмар червоніє: «Та я щодня так накриваю»."
+      },
+      "options": [
+        {
+          "label": { "en": "Take a good look at the innkeeper's hands and boots", "uk": "Придивитися до корчмаря, до рук і чобіт" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Plantain from the crossroads is stuck to his boots, and there is lard on his sleeves. He catches your eye and hides his hands under his apron.", "uk": "До чобіт прилип подорожник із перехрестя, рукави в смальці. Він ловить ваш погляд і ховає руки під фартух." },
+          "bad": { "en": "He decides you don't care for the floor and scrubs it all round you. Twice.", "uk": "Він думає, що вам не до вподоби підлога, і миє її довкола вас. Двічі." }
+        },
+        {
+          "label": { "en": "Sit down beside him and just talk", "uk": "Сісти поруч і просто побалакати" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He talks for a long time, as if he had been saving up words all year. The new road, the empty benches. The post he brings up himself, looking into his bowl.", "uk": "Він говорить довго, наче весь рік відкладав слова. Про нову дорогу, про порожні лави. Про стовп каже сам, дивлячись у миску." }
+        },
+        {
+          "label": { "en": "Pay for everybody's soup", "uk": "Заплатити за юшку на всіх" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He looks at the silver as if he had forgotten what it is for, and gives everyone a second helping. “Is it always this quiet here?” asks the oldest. “Always,” he says.", "uk": "Він розглядає срібло, ніби забув, що з ним роблять, і насипає всім іще по мисці. «Тут завжди так тихо?» питає найстарша. «Завжди», каже він." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The pilgrims sit over their bowls at the inn, and by now they all know who has been turning the post. The new road took the innkeeper's guests away, and the quiet makes his ears ring. Some laugh, some show their blisters. Their leader waits to hear what you will say.",
+      "uk": "Прочани сидять у корчмі над мисками, і всі вже знають, хто крутив стовп. Нова дорога забрала в корчмаря гостей, і від тиші йому аж у вухах дзвенить. Хтось сміється, хтось показує мозолі. Старша чекає, що скажете ви."
+    },
+    "options": [
+      { "label": { "en": "Bring the pilgrims round to making this their regular halt", "uk": "Умовити прочан завжди ставати на спочинок тут" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Set the post right and be on your way", "uk": "Поставити стовп як слід і рушати далі" }, "kind": "safe" },
+      { "label": { "en": "Take the innkeeper's silver and promise him more lost souls", "uk": "Узяти в корчмаря срібло й пообіцяти нових заблукалих" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The leader cuts a notch in her staff: soup here, beds here. All the pilgrims in these parts go by that staff. The post is set straight and gets a fourth board: “Inn. You may also come on purpose.” The innkeeper gives you silver for it, and then twice steps outside to hear how noisy his house is.", "uk": "Старша робить на палиці зарубку: тут юшка, тут сплять. За її палицею ходять усі довколишні прочани. Стовп ставлять рівно й прибивають четверту дощечку: «Корчма. Сюди можна й навмисне». Корчмар дає вам за неї срібла, а тоді двічі виходить надвір, послухати, як у нього гомонять." },
+    "part": { "en": "The post tells the truth now, and the pilgrims, well fed, move on. Two of them promise to look in on the way back, and seem to mean it. Their leader gives you something from the travelling purse. The innkeeper waves from the doorstep for as long as you are in sight.", "uk": "Стовп тепер показує правду, і прочани, наївшись, рушають далі. Двоє обіцяють зайти на зворотній дорозі й, здається, не брешуть. Старша дає вам дещо з дорожнього гаманця. Корчмар махає з порога, доки вас видно." },
+    "fail": { "en": "The pilgrims listen and listen, and remember how far they have walked for nothing. The bowls are overturned, the innkeeper is sworn at, and the post does end up as firewood. Nothing at the crossroads points anywhere now, and you are advised to leave first.", "uk": "Прочани слухали вас, слухали, та й згадали, скільки зайвого сходили. Миски перекинуто, корчмаря вилаяно, стовп таки порубано на дрова. Тепер на перехресті ніхто нікуди не показує, а вам радять іти першими." },
+    "dark": { "en": "The innkeeper pays with what he was saving for a new roof. You twist the post a little further and take the good road. A family with a handcart comes trudging the other way and asks if this is right for them. “Quite right,” you say.", "uk": "Корчмар платить тим, що відкладав на новий дах. Ви повертаєте стовп іще крутіше й ідете битою дорогою. Назустріч чалапає родина з візком і питає, чи правильно їм туди. «Правильно», кажете ви." },
+    "refused": { "en": "Behind you nineteen people argue about where exactly you waved. Before long you pass a stone that looks very much like the blessed one.", "uk": "Позаду дев'ятнадцятеро людей сперечаються, куди саме ви махнули. Невдовзі ви минаєте камінь, дуже схожий на той, благословенний." }
+  }
+}

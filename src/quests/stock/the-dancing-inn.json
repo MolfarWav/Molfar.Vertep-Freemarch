@@ -1,0 +1,143 @@
+{
+  "id": "the-dancing-inn",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The inn where they dance till they drop", "uk": "Корчма, де танцюють до упаду" },
+  "asker": { "en": "A carter's wife", "uk": "Візникова дружина" },
+  "trouble": {
+    "en": "Every evening at the inn they dance till they drop, and my husband dropped and won't get up. He lies there laughing, and his heart goes like a drum. Somebody has cursed that place. Find out who before the fiddler starts again.",
+    "uk": "Щовечора в корчмі танцюють, доки не попадають, і мій чоловік упав і не встає. Лежить і сміється, а серце в нього б'є, як бубон. Хтось наврочив ту корчму. З'ясуйте, хто, поки скрипаль не заграв знову."
+  },
+  "truth": {
+    "en": "The innkeeper, deep in debt, strengthens the beer with spirits from a still in his cellar, so that the guests dance, sweat and buy more. The carter has a weak heart and drank the most.",
+    "uk": "Корчмар, що загруз у боргах, кріпить пиво самогоном зі свого льоху, щоб гості танцювали, пітніли й замовляли ще. У візника слабке серце, а пив він найбільше."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the inn's back room the carter lies on a bench, flushed and grinning, tapping one foot though nobody is playing. His wife holds his hand. In the main room the fiddler is tuning up, the innkeeper wipes the tables, and the boards in the middle of the floor are worn pale by dancing.",
+        "uk": "У задній кімнаті корчми на лаві лежить візник, червоний і усміхнений, і притупує ногою, хоч ніхто не грає. Дружина тримає його за руку. У великій кімнаті скрипаль настроює скрипку, корчмар витирає столи, а дошки посередині стерті танцями до білого."
+      },
+      "options": [
+        {
+          "label": { "en": "See to the sick man", "uk": "Оглянути хворого" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "His heart is racing, his skin is hot, and his breath smells of something far sharper than beer. No curse smells like that. A still does.", "uk": "Серце калатає, шкіра гаряча, а з рота тхне чимось набагато міцнішим за пиво. Так не пахне жодне прокляття. Так пахне самогонний куб." },
+          "bad": { "en": "He seizes your hands and tries to dance with you lying down. By the time you get free, his wife is crying again.", "uk": "Він хапає вас за руки й пробує танцювати лежачи. Поки ви вивільняєтеся, дружина вже знову плаче." }
+        },
+        {
+          "label": { "en": "Ask the fiddler why nobody ever stops", "uk": "Спитати скрипаля, чому ніхто не спиняється" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He plays what he is paid to play, he says, and he is paid to play fast. Odd, though: he drinks the same beer at home and only falls asleep.", "uk": "Він грає те, за що платять, каже, а платять за швидке. Дивно тільки, що вдома він п'є те саме пиво й тільки засинає." },
+          "bad": { "en": "“So it's my playing, is it?” He is flattered and offended at once, and plays you a very long tune to settle the matter.", "uk": "«То це від моєї гри, кажете?» Він водночас підлещений і ображений і грає вам дуже довгу мелодію, щоб довести своє." }
+        },
+        { "label": { "en": "Tell her to keep him away from dancing", "uk": "Порадити тримати чоловіка подалі від танців" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The guests drift in, and the innkeeper, a round, kindly man with tired eyes, pours every newcomer a first mug for nothing. The fiddle starts. A few tunes later the boots that came in shuffling are stamping, and a grey-haired miller is spinning the baker's wife. A free mug stands in front of you too.",
+        "uk": "Гості сходяться, і корчмар, круглий, добрий чоловік із втомленими очима, наливає кожному першого кухля задарма. Озивається скрипка. За кілька пісень уже гупають ті чоботи, що зайшли, шаркаючи, а сивий мірошник крутить пекареву жінку. Дармовий кухоль стоїть і перед вами."
+      },
+      "options": [
+        {
+          "label": { "en": "Pour your mugs out quietly and watch", "uk": "Тихенько вилити кухлі й спостерігати" },
+          "approach": "stealth", "stake": "time", "gives": "wary", "risks": "noticed",
+          "good": { "en": "The beer goes into the flower pot on the sill. With clear heads you soon notice the innkeeper's boy topping up the barrel from a second jug, a clear one.", "uk": "Пиво йде у вазон на підвіконні. Тверезими очима ви скоро помічаєте, як корчмарів хлопчина доливає в барило з другого глека, з прозорим." },
+          "bad": { "en": "The innkeeper sees the wet flower pot and, without a word, fills your mugs again. Fuller than before.", "uk": "Корчмар бачить мокрий вазон і мовчки наливає вам знову. Повніші, ніж було." }
+        },
+        {
+          "label": { "en": "Drink, and mark what it does to you", "uk": "Випити й стежити, що з вами робиться" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Half a mug, and your feet itch to dance. A whole one, and your ears burn. This is beer with a second, stronger drink inside it, and somebody poured it in on purpose.", "uk": "Пів кухля, і ноги просяться в танець. Цілий, і горять вуха. Це пиво з іншим, міцнішим питвом усередині, і влив його хтось навмисне." },
+          "bad": { "en": "You keep count up to the second mug. After that you keep time instead, and you sit down much later.", "uk": "Лічите ви до другого кухля. Далі вже тільки відбиваєте такт, і сідаєте не скоро." }
+        }
+      ]
+    },
+    {
+      "only_if": "wary",
+      "scene": {
+        "en": "The boy carries the clear jug out through the kitchen and down through a trapdoor. From below comes a smell of hot copper and the steady drip of something. He climbs back up whistling, the jug full again.",
+        "uk": "Хлопчина несе прозорий глек через кухню й спускається в ляду. Знизу тягне гарячою міддю, і щось рівно скрапує. Він вилазить, насвистуючи, з повним глеком."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip down the trapdoor after him", "uk": "Шмигнути в ляду слідом за ним" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "In the cellar a copper still bubbles, and beside it lies a ledger in the innkeeper's hand: debts, debts, and since the dancing began, a column of takings that climbs and climbs.", "uk": "У льоху булькає мідний куб, а поруч лежить книга, писана корчмаревою рукою: борги, борги, а відколи почалися танці, стовпчик виторгу, що росте й росте." },
+          "bad": { "en": "The trapdoor drops on your heads. The boy finds you there on his next trip, and everyone pretends you were looking for the privy.", "uk": "Ляда падає вам на голови. Наступного разу хлопчина знаходить вас там, і всі вдають, що ви шукали виходок." }
+        },
+        {
+          "label": { "en": "Pretend you want to buy the clear stuff", "uk": "Вдати, що хочете купити того прозорого" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "The boy is flattered: nobody ever asks for it neat. His father makes it himself, a splash to a barrel, so people are merry. Merry people drink more, he explains, as to children.", "uk": "Хлопець утішений: чистого ніхто ніколи не просить. Батько гонить сам, по хлюпу на барило, щоб людям було весело. А веселі більше п'ють, пояснює він вам, як малим." },
+          "bad": { "en": "The boy squints at you and runs straight to his father. All evening the innkeeper is kind to you, far too kind, and watches every move you make.", "uk": "Хлопець мружиться й біжить просто до батька. Увесь вечір корчмар із вами лагідний, аж занадто, і стежить за кожним вашим рухом." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Somehow you are dancing. Someone's hand is on your shoulder, the floor is swimming, and the fiddler grins at you from far away. Through the whirl you glimpse the carter's wife in the doorway, looking at the whole room as at a burning barn.",
+        "uk": "Якось так виходить, що ви танцюєте. Чиясь рука на плечі, підлога пливе, а скрипаль шкірить зуби десь далеко. Крізь круговерть ви бачите на порозі візникову дружину: вона дивиться на всю кімнату, як на палаючу клуню."
+      },
+      "options": [
+        {
+          "label": { "en": "Dance your way to the barrel and taste it", "uk": "Дотанцювати до барила й скуштувати" },
+          "approach": "evasion", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "Two turns and a dip, and you have a mouthful straight from the tap. Beer, and under it a burn that no hops ever gave.", "uk": "Два оберти, присід, і ви вже з повним ротом просто з крана. Пиво, а під ним пече так, як хміль не пече." },
+          "bad": { "en": "You dance into the miller instead, and the miller dances into a table. The barrel survives; your shin does not.", "uk": "Замість барила ви втанцьовуєте в мірошника, а мірошник у стіл. Барило ціле, а от гомілка ні." }
+        },
+        {
+          "label": { "en": "Stop the fiddler so that everyone can breathe", "uk": "Спинити скрипаля, щоб усі перевели дух" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "The fiddle stops, and the room sways to a halt. People blink, sit down heavily and notice, one by one, how their hearts are pounding. A few go home.", "uk": "Скрипка замовкає, і кімната, похитуючись, спиняється. Люди кліпають, важко сідають і по одному помічають, як калатає серце. Дехто йде додому." },
+          "bad": { "en": "“Play!” roars the room, and the fiddler plays. They dance round you as round a post at a fair.", "uk": "«Грай!» реве кімната, і скрипаль грає. Довкола вас танцюють, як довкола стовпа на ярмарку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Late in the night the room empties. The innkeeper counts the takings at the bar, and his hands shake. He has noticed you, and he knows why the carter's wife brought you. He pours himself a plain beer, drinks it, and says the inn was going under before the dancing began.",
+        "uk": "Пізно вночі кімната порожніє. Корчмар лічить виторг за шинквасом, і руки в нього тремтять. Він вас помітив і знає, навіщо вас покликала візникова дружина. Він наливає собі звичайного пива, випиває й каже, що корчма йшла на дно, доки не почалися танці."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay out what you know and watch his face", "uk": "Викласти, що знаєте, і дивитися йому в обличчя" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "closed",
+          "good": { "en": "He does not deny it. A splash to a barrel, he says; nobody was meant to fall. He never knew the carter's heart was weak. He keeps asking whether the man will live.", "uk": "Він не заперечує. По хлюпу на барило, каже, ніхто не мав падати. Що у візника слабке серце, він не знав. І знову й знову питає, чи той житиме." },
+          "bad": { "en": "He turns grey, falls silent and bars the door behind you. Whatever he says now, he will say to somebody else.", "uk": "Він сіріє, замовкає й засуває за вами двері. Хоч що він тепер скаже, то вже не вам." }
+        },
+        {
+          "label": { "en": "Go over his debts with him", "uk": "Розібрати з ним його борги" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "The debts are real but not hopeless. An honest inn with a good fiddler, you reckon on the back of the ledger, would pay them off too, only slower.", "uk": "Борги справжні, але не безнадійні. Чесна корчма з добрим скрипалем, рахуєте ви на звороті книги, їх таки сплатила б, тільки повільніше." },
+          "bad": { "en": "You add it up three ways and get three answers, each worse than the one before. The innkeeper gently takes the slate away from you.", "uk": "Ви рахуєте тричі й маєте три відповіді, кожна гірша за попередню. Корчмар м'яко забирає у вас грифель." }
+        },
+        {
+          "label": { "en": "Sit up with the carter through the night", "uk": "Пересидіти ніч біля візника" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "Towards morning his heart slows and his foot stops tapping. He asks for water, plain water, and his wife laughs for the first time.", "uk": "Під ранок серце в нього вгамовується, і нога перестає притупувати. Він просить води, простої води, і дружина вперше сміється." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening again, and the guests are gathering. The fiddler waits for a sign, the innkeeper stands by the barrel with the clear jug in reach, and the carter's wife waits in the doorway with her arms folded. What happens tonight will decide what this inn pours from now on.",
+      "uk": "Знову вечір, і гості сходяться. Скрипаль чекає знаку, корчмар стоїть коло барила, прозорий глек під рукою, а візникова дружина на порозі схрестила руки. Те, що станеться сьогодні, вирішить, що відтепер наливатимуть у цій корчмі."
+    },
+    "options": [
+      { "label": { "en": "Make the innkeeper tell the room himself", "uk": "Змусити корчмаря самого все розповісти людям" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Take the carter home and warn the regulars quietly", "uk": "Відвести візника додому й тихо попередити завсідників" }, "kind": "safe" },
+      { "label": { "en": "Take a share of the takings and say nothing", "uk": "Узяти частку виторгу й мовчати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The innkeeper climbs on a bench and tells them, stammering. There is a silence, then the miller laughs and asks for the plain stuff. The dancing that night is slower and lasts longer. The innkeeper pays you, and the carter's wife makes him promise her husband a free mug of plain beer every week.", "uk": "Корчмар вилазить на лаву й, затинаючись, розповідає. Западає тиша, а тоді мірошник регоче й просить звичайного. Танцюють того вечора повільніше, зате довше. Корчмар вам платить, а візникова дружина вибиває з нього обіцянку щотижня ставити її чоловікові кухоль звичайного пива задарма." },
+    "part": { "en": "The carter goes home on his own feet, and word of the clear jug goes round quietly, from one regular to the next. Fewer people dance, and those who do sit down sooner. The carter's wife gives you what she can, and the innkeeper avoids your eyes.", "uk": "Візник іде додому на власних ногах, а чутка про прозорий глек тихо розходиться від одного завсідника до іншого. Танцюють менше, а хто танцює, той раніше сідає. Візникова дружина дає вам, що може, а корчмар уникає ваших очей." },
+    "fail": { "en": "The innkeeper laughs you down in front of the whole room: strangers who can't hold their beer, blaming honest folk. The fiddle starts. You leave to the sound of stamping, and the carter's wife leaves with you, her husband on her arm.", "uk": "Корчмар висміює вас на всю кімнату: чужі, що не вміють пити, а звинувачують чесних людей. Озивається скрипка. Ви йдете під тупіт, і візникова дружина йде з вами, ведучи чоловіка під руку." },
+    "dark": { "en": "The innkeeper counts out your share on the bar, and you count it again. The fiddle starts, the clear jug goes round, and the stamping can be heard far down the road. The carter's wife never sets foot in the inn again, and she tells everyone why you did not help.", "uk": "Корчмар відлічує вашу частку на шинквасі, а ви перелічуєте. Озивається скрипка, прозорий глек іде по колу, і тупіт чути далеко на дорозі. Візникова дружина в корчму більше не ходить і всім розповідає, чому ви не допомогли." },
+    "refused": { "en": "As you leave, the fiddle strikes up behind you, fast and merry. Somewhere inside, a bench goes over.", "uk": "Коли ви виходите, позаду озивається скрипка, швидка й весела. Десь усередині перекидається лава." }
+  }
+}

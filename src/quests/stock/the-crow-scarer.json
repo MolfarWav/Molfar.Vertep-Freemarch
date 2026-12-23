@@ -1,0 +1,101 @@
+{
+  "id": "the-crow-scarer",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The crow scarer sits down", "uk": "Хлопчик, що лякав ворон" },
+  "asker": { "en": "A farmer's wife with a rake", "uk": "Хазяйка з граблями" },
+  "trouble": {
+    "en": "I pay that boy in bread to rattle at the crows. Since yesterday he sits under the hedge like a stump, and the crows walk my peas like they own them. Make him work, or tell me what has got into him.",
+    "uk": "Я плачу малому хлібом, щоб він калатав на ворон. А від учора він сидить під тином, як пеньок, і ворони ходять моїм горохом, наче хазяї. Змусьте його працювати або скажіть, що на нього найшло."
+  },
+  "truth": {
+    "en": "The boy found a crow with a broken wing and nurses it inside his shirt. He stopped rattling so as not to frighten it, and the flock comes for the crumbs he feeds it.",
+    "uk": "Хлопець знайшов ворону з перебитим крилом і виходжує її за пазухою. Калатати перестав, щоб її не лякати, а зграя злітається на крихти, якими він її годує."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A pea field black with crows. They do not even hop aside as you come up. Under the hedge sits a boy of ten or so, the rattle at his feet, his shirt bulging, both arms wrapped round the bulge. He watches you the way a cat watches a dog.",
+        "uk": "Горохове поле аж чорне від ворон. Коли ви підходите, вони навіть не відскакують. Під тином сидить хлопчина років десяти, калатало валяється коло ніг, сорочка на грудях напнулася, і він обіймає ту гулю обома руками. Дивиться на вас, як кіт на пса."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch him from behind the hedge a while", "uk": "Понаглядати за ним з-за тину" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Every so often he crumbles bread into his shirt and whispers. The shirt answers with a croak, and every crow on the field turns its head.", "uk": "Раз у раз він кришить хліб собі за пазуху й щось шепоче. Пазуха відповідає каркінням, і всі ворони в полі разом повертають голови." },
+          "bad": { "en": "A crow lands on the hedge right above you and shouts the news to the whole field. The boy hugs his shirt tighter and turns his back.", "uk": "Ворона сідає на тин просто над вами й розкаркує новину на все поле. Хлопець міцніше притискає пазуху й відвертається." }
+        },
+        {
+          "label": { "en": "Pick up the rattle and give it a good shake", "uk": "Підняти калатало й добряче ним струснути" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "shaken",
+          "good": { "en": "The crows rise in a cloud. The boy jumps up shouting, not at the crows but at you: “Stop it, she's scared!” Something thrashes under his shirt.", "uk": "Ворони здіймаються хмарою. Хлопець схоплюється з криком, але не на ворон, а на вас: «Не треба, вона ж лякається!» Під сорочкою в нього щось б'ється." },
+          "bad": { "en": "The crows rise, make one lazy circle and land on the same rows, only nearer to you. The boy looks at you with a pity you did not ask for.", "uk": "Ворони злітають, роблять одне ліниве коло й сідають на ті самі борозни, тільки ближче до вас. Хлопець дивиться на вас із жалем, якого ви не просили." }
+        },
+        { "label": { "en": "Crows will be crows; walk on", "uk": "Ворони є ворони, ходімо далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boy will not open his shirt. He says the peas are no good anyway, that they give you wind, and that he will rattle tomorrow. From between two buttons pokes a grey beak, then a bright eye, which looks you up and down.",
+        "uk": "Пазухи хлопець не розстібає. Каже, що горох однаково поганий, що від нього пучить, і що калатати він почне завтра. Між двома ґудзиками визирає сірий дзьоб, а за ним блискуче око, і воно зміряє вас поглядом."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer the beak a crumb of cheese", "uk": "Простягти дзьобові крихту сиру" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The beak takes the cheese and your fingertip with it, gently, for a crow. The boy grins for the first time: “She likes you. She bit me worse.”", "uk": "Дзьоб бере сир і кінчик пальця заразом, як на ворону, то навіть лагідно. Хлопець уперше всміхається: «Ви їй сподобалися. Мене вона кусала гірше»." },
+          "bad": { "en": "The crow takes the cheese, then the skin off your knuckle, then shouts at you for good measure. The boy says you held it wrong.", "uk": "Ворона бере сир, потім шкірку з кісточки пальця, а тоді ще й кричить на вас. Хлопець каже, що ви не так тримали." }
+        },
+        {
+          "label": { "en": "Ask to see the wing", "uk": "Попросити показати крило" },
+          "approach": "healing", "stake": "time", "gives": "truth",
+          "good": { "en": "The wing was broken and set with a twig and a hair ribbon, crookedly but with care. It is knitting. A few more days and she will fly, if she wants to.", "uk": "Крило було перебите, і хтось склав його гілочкою та стрічкою з коси, криво, зате дбайливо. Воно вже зростається. Ще кілька днів, і полетить, якщо захоче." },
+          "bad": { "en": "He lets you look, and you touch the sore place. Crow and boy shout together, and the shirt is buttoned up to his chin.", "uk": "Він дає глянути, а ви торкаєтеся якраз хворого місця. Ворона й хлопець кричать разом, і сорочку застібають під саму шию." }
+        },
+        {
+          "label": { "en": "Promise him the farmer's wife won't hear it from you", "uk": "Пообіцяти, що хазяйка від вас нічого не почує" },
+          "stake": "time", "gives": "honest", "needs": "heard",
+          "good": { "en": "He thinks about it, then opens the shirt a crack. “I call her Granny. Because she grumbles.” The crow grumbles, as if to prove it.", "uk": "Він обмірковує, тоді трохи розхиляє сорочку. «Я її зву Бабцею. Бо бурчить». Ворона бурчить, ніби на доказ." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The farmer's wife comes down the field with the rake held like a spear. “Well? Is he working?” The boy goes white and covers his shirt with both hands. On the hedge three crows sit in a row, waiting to see how it ends.",
+        "uk": "Полем іде хазяйка з граблями напереваги, мов зі списом. «Ну? Працює?» Хлопець біліє й затуляє пазуху обома руками. На тину рядком сидять три ворони й чекають, чим усе скінчиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell her the truth and ask for a few days", "uk": "Сказати їй правду й попросити кілька днів" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "She snorts. Then she says her own father kept a jackdaw that swore at the priest. A few days, she says, and not one pea more.", "uk": "Вона пирхає. А тоді розповідає, що в її батька жила галка, яка лаяла попа. Кілька днів, каже вона, і ні горошини більше." },
+          "bad": { "en": "“A crow? He feeds crows on my peas?” The rake goes up. You talk her down, but now she is sure you and the boy are in it together.", "uk": "«Ворону? Він годує ворон моїм горохом?» Граблі здіймаються. Ви її вмовляєте, але тепер вона певна, що ви з малим заодно." }
+        },
+        {
+          "label": { "en": "Run the rows with the rattle while she watches", "uk": "Пробігти борознами з калаталом у неї на очах" },
+          "approach": "survival", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "You run until the field is empty of crows and you of breath. The farmer's wife nods: so it can be done, then.", "uk": "Ви бігаєте, аж поки поле не звільняється від ворон, а ви від подиху. Хазяйка киває: отже, можна." },
+          "bad": { "en": "The crows rise in front of you and land behind you. After the fourth row you understand why the boy sat down.", "uk": "Ворони злітають перед вами й сідають позаду. Після четвертої борозни ви розумієте, чому хлопець сів." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The crow now sits on the boy's shoulder, lopsided, glaring at the flock in the field as if it owed her money. The farmer's wife leans on her rake. Something has to be done about the peas before supper.",
+      "uk": "Ворона тепер сидить у хлопця на плечі, перехнябившись, і скоса зиркає на зграю в полі, ніби та їй винна грошей. Хазяйка спирається на граблі. З горохом треба щось вирішити ще до вечері."
+    },
+    "options": [
+      { "label": { "en": "Set the crow on the scarecrow's hat to guard the field", "uk": "Посадити ворону на капелюх опудала стерегти поле" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Move the crow to the yard and send the boy back to work", "uk": "Перенести ворону на подвір'я, а малого вернути до роботи" }, "kind": "safe" },
+      { "label": { "en": "Carry the crow off to sell at market as a clever bird", "uk": "Забрати ворону й продати на торгу як учену птаху" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The crow will not share. Any crow that lands on her field gets screamed at, chased and pecked, and the flock soon moves to the neighbour's. The farmer's wife pays you and tells the boy he has a partner now. The boy says the partner gets half the bread.", "uk": "Ділитися ворона не збирається. Кожну, що сідає на її поле, вона облаює, прожене й дзьобне, і зграя скоро перебирається до сусідів. Хазяйка платить вам і каже малому, що тепер у нього є напарниця. Малий відповідає, що напарниці належить половина хліба." },
+    "part": { "en": "The crow lives in a basket by the door, the boy rattles with one eye on the yard, and the field keeps what peas it has left. You are paid a little, and the boy waves the rattle after you.", "uk": "Ворона живе в кошику біля дверей, малий калатає, зиркаючи одним оком на подвір'я, і поле береже той горох, що лишився. Вам платять небагато, а хлопець на прощання махає вам калаталом." },
+    "fail": { "en": "The crow flies for the first time, straight into the middle of the flock, and the whole black cloud comes down on the peas together. The boy laughs and cries at once. The farmer's wife does neither, and pays nobody.", "uk": "Ворона вперше злітає, просто в гущу зграї, і вся чорна хмара разом падає на горох. Малий і сміється, і плаче. Хазяйка не робить ні того, ні того, і не платить нікому." },
+    "dark": { "en": "A dealer at the market gives good silver for a crow that bites when told. Behind you the field is bare, and the boy still sits under the hedge, rattling at nothing.", "uk": "Перекупник на торгу дає добре срібло за ворону, яка кусає за наказом. Позаду лишається голе поле, а хлопець так і сидить під тином і ні на кого не калатає." },
+    "refused": { "en": "Behind you the crows call to each other across the field, busy and content. Somebody will eat peas tonight, and it will not be the farmer's wife.", "uk": "Позаду ворони перегукуються через усе поле, заклопотані й задоволені. Хтось таки поласує горохом, і це буде не хазяйка." }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "nobody-came-to-supper",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The empty tables", "uk": "Порожні столи" },
+  "asker": { "en": "A host in his best shirt", "uk": "Господар у святковій сорочці" },
+  "trouble": {
+    "en": "It is my name-day. I set tables for the whole village, I roasted a pig, I put on this shirt. Not one soul has come. What did I do to them? Please, find out before the crackling goes soft.",
+    "uk": "У мене іменини. Я накрив столи на все село, спік порося, вбрався в цю сорочку. Не прийшла жодна жива душа. Що я їм зробив? Дізнайтеся, будь ласка, поки шкоринка не розм'якла."
+  },
+  "truth": {
+    "en": "He is new here and sent written invitations. Hardly anyone reads, and the one who does told them it was a demand to pay for the common fence.",
+    "uk": "Він тут новенький і порозсилав писані запрошення. Читати майже ніхто не вміє, а той, хто вміє, сказав, що це вимога платити за спільний тин."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Long tables stretch across the yard, set with every mug he owns. A pig cools in the middle. The host stands over it in an embroidered shirt that itches, asking the empty benches what he did to them.",
+        "uk": "Через усе подвір'я тягнуться довгі столи з усіма кухлями, які в нього є. Посередині вистигає порося. Господар стоїть над ним у вишиванці, що коле шию, і питає порожні лави, чим він їм не вгодив."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask to see how he invited them", "uk": "Попросити показати, як він кликав" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "He proudly shows a spare: beautiful curly letters, a red seal and a great many words about the honour of their presence.", "uk": "Він гордо показує запасне запрошення: гарні завитки, червона печатка й багато слів про честь бачити їх у себе." }
+        },
+        {
+          "label": { "en": "Calm him down and pour something", "uk": "Заспокоїти його й налити чогось" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "After a mug he stops rearranging the spoons and admits he sent the letters through the schoolmaster's boy.", "uk": "Після кухля він перестає перекладати ложки й згадує, що листи розносив хлопчик від дяка." },
+          "bad": { "en": "He drinks, weeps into the pig and then drinks again. Somebody will have to hold him up.", "uk": "Він п'є, рюмсає над поросям і п'є знову. Комусь доведеться його підпирати." }
+        },
+        { "label": { "en": "Tell him to eat the pig himself", "uk": "Порадити йому з'їсти порося самому" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Dusk. Shutters clap shut as you come down the lane. Through one chink you watch a woman sewing coins into a pillow, and through another a man burying a pot under his bench. Nobody will open.",
+        "uk": "Сутеніє. Ви йдете вулицею, а віконниці грюкають одна за одною. Крізь одну щілину видно жінку, що зашиває монети в подушку, крізь другу чоловіка, що ховає горщик під лавою. Не відчиняє ніхто."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip round the back and listen", "uk": "Зайти з городу й послухати під вікном" },
+          "approach": "evasion", "stake": "wound", "gives": "heard",
+          "good": { "en": "Inside, a voice moans that the fence money is owed by midnight and that the new man has a red seal.", "uk": "Зсередини хтось стогне, що гроші за тин треба віддати до півночі й у новенького є червона печатка." },
+          "bad": { "en": "You meet the dog, then the nettles, then the cabbage patch at speed.", "uk": "Ви знайомитеся з псом, тоді з кропивою, а тоді з капустою, на повному ходу." }
+        },
+        {
+          "label": { "en": "Offer a coin for a word at the door", "uk": "Дати мідяк за слово з порога" },
+          "approach": "haggling", "stake": "standing", "gives": "heard",
+          "good": { "en": "An eye appears. “So you collect for him as well,” it says, and takes the coin, and adds: ask the one who reads.", "uk": "З'являється око: «То й ви за нього збираєте», каже воно, бере мідяк і додає: питайте письменного." },
+          "bad": { "en": "The door opens wide enough to take your coin and not one finger wider.", "uk": "Двері відчиняються якраз настільки, щоб забрати мідяк, і ані на палець ширше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The only man here who reads is the old sexton. He sits with an unopened book upside down on his knee and tells you, with a lift of his chin, that the letter was perfectly clear.",
+        "uk": "Єдиний у селі письменний, старий паламар, сидить із нерозгорнутою книгою догори дриґом на колінах і, задерши підборіддя, запевняє, що в листі все було ясно."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him to read it again, slowly", "uk": "Попросити прочитати ще раз, поволі" },
+          "approach": "arcana", "stake": "time", "gives": "truth",
+          "good": { "en": "He stumbles on the flourishes, goes red and says that a word beginning so could well be fence.", "uk": "Він спотикається на завитках, червоніє й каже, що слово, яке так починається, могло означати й тин." },
+          "bad": { "en": "He reads a long sermon instead, from memory, and nobody can stop him.", "uk": "Натомість він читає з пам'яті довгу проповідь, і зупинити його несила." }
+        },
+        {
+          "label": { "en": "Pretend you too cannot make out the curls", "uk": "Вдати, що й ви не розбираєте завитків" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "Relieved, he bends over it with you and confides that he read the first word and guessed the rest.", "uk": "Йому відлягає від серця: він схиляється разом із вами й зізнається, що прочитав перше слово, а решту вгадав." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Night has come and the pig is past its best. It is out now: the village took his letter for a demand to pay for the common fence. They peep from behind shutters, clutching their money, and the host stands in the lane, quite lost.",
+      "uk": "Уже ніч, порося перестояло. З'ясувалося: село вичитало в листі вимогу платити за спільний тин. Люди визирають з-за віконниць, притискаючи гроші, а господар стоїть посеред вулиці сам не свій."
+    },
+    "options": [
+      { "label": { "en": "Turn the fence tale into a feast over the fence", "uk": "Обернути чутку про тин на гулянку під тином" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Carry a plate and the truth from door to door", "uk": "Рознести по хатах тарілки й правду" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You call them out to inspect the fence. They come with sticks, find a pig, and stay until morning. The sexton reads the invitation aloud, word for word, and claims he said exactly that. The host pays you in coins and crackling.",
+      "uk": "Ви гукаєте всіх оглянути тин. Приходять із киями, знаходять порося й лишаються до ранку. Паламар читає запрошення слово в слово й запевняє, що так і казав. Господар платить вам мідяками й шкуринкою."
+    },
+    "part": {
+      "en": "One plate at a time the doors open. A few neighbours come, shyly, holding their purses under the table. The host is content with a handful of guests and gives you something for your legs.",
+      "uk": "Тарілка за тарілкою двері прочиняються. Кілька сусідів приходять соромливо, тримаючи гаманці під столом. Господарю вистачає й жменьки гостей, а вам дещо платить за набігані ноги."
+    },
+    "fail": {
+      "en": "Somebody shouts that the collectors have come, and the whole lane bolts. The host sits alone by the cold pig and does not thank you. You leave without a coin.",
+      "uk": "Хтось гукає, що прийшли по гроші, і вулиця розбігається. Господар лишається біля холодного порося й не дякує. Ви йдете без мідяка."
+    },
+    "refused": {
+      "en": "You leave him counting spoons. Behind a shutter somebody whispers that the strangers have gone, and nobody moves.",
+      "uk": "Ви лишаєте його лічити ложки. За віконницею хтось шепоче, що чужинці пішли, і ніхто не ворушиться."
+    }
+  }
+}

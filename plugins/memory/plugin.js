@@ -40,7 +40,7 @@ export const ARC_FACTS = 4; // facts an arc keeps
 export const NOTE_KINDS = ["event", "promise", "trait", "relation", "plan", "world"];
 export const NOTE_WEIGHTS = ["everyday", "important", "key"];
 // The log's entries that are deeds; `loud` ones travel to every settlement as news (voice's recall).
-export const DEED_KINDS = ["found", "done", "fight", "fled", "paid", "hid", "thanks", "downed", "died", "questdone", "rank", "raidnight", "traveller", "refused", "expired", "debtdefault", "jobdone", "joblost", "jobexpired", "jobbetrayed", "jobdropped"];
+export const DEED_KINDS = ["found", "done", "fight", "fled", "paid", "hid", "thanks", "downed", "died", "questdone", "rank", "raidnight", "traveller", "refused", "expired", "debtdefault", "jobdone", "joblost", "jobexpired", "jobbetrayed", "jobdropped", "vowkept", "vowbroken", "guesthome", "guestlost", "guestlate", "guestleft", "escorthome", "escortlost", "escortleft"];
 const SAVE_ID = /^[a-z][a-z0-9]{0,19}$/;
 const DAY = 1440;
 const WEEK = 7 * DAY; // the chronicle's span: calendar weeks, days 1-7, 8-14, ...
@@ -149,7 +149,9 @@ export function parseAnswer(r) {
 // ---------- names: the model's words over the plain ones (copied from dm, see above) ----------
 const personName = (words, p) => text((words.people && words.people[p.id] && words.people[p.id].name) || p.name, 60);
 const placeName = (words, p) => text((words.places && words.places[p.id] && words.places[p.id].name) || p.name, 50);
-const bandName = (words, band) => text((words.band && words.band.name) || band.name, 60);
+// the model's band words name the start province's band; another province's goes by its own (as the page's)
+const startBand = (st) => { const pv = st.province || {}; return !(pv.id && pv.world && pv.id !== pv.world.start); };
+const bandName = (words, st) => text((startBand(st) && words.band && words.band.name) || st.band.name, 60);
 // anyone with a name: the province's people, the fighters, and the townsfolk met (their ids are `t<n>`)
 const personOf = (st, id) => [st.people, st.fighters, st.folk].reduce((hit, list) => hit || (list || []).find((p) => p.id === id), null) || null;
 const placeOf = (st, id) => (st.places || []).find((p) => p.id === id) || null;
@@ -216,11 +218,20 @@ const DEED_WORDS = {
     refused: (v) => `The party gave up a guild job${v.place ? ` at ${v.place}` : ""}.`,
     expired: (v) => `The party let a guild job${v.place ? ` at ${v.place}` : ""} run out.`,
     debtdefault: () => "The party failed to pay its debt to the guild.",
+    vowkept: (v) => `The leader kept a promise given to ${v.who}.`,
+    vowbroken: (v) => `The leader broke a promise given to ${v.who}.`,
     jobdone: (v) => `The party did the errand ${v.who} asked for, and was paid.`,
     joblost: (v) => `The errand ${v.who} asked for came to nothing.`,
     jobexpired: (v) => `The party did not finish the errand ${v.who} asked for in time.`,
     jobbetrayed: (v) => `The party kept the gain of ${v.who}'s errand for itself.`,
     jobdropped: (v) => `The party gave up the errand ${v.who} asked for.`,
+    escorthome: (v) => `The party guarded a caravan all the way to ${v.place}.`,
+    escortlost: (v) => `The party lost the caravan it was guarding on the road to ${v.place}.`,
+    escortleft: (v) => `The party left a caravan it had promised to guard on the road to ${v.place}.`,
+    guesthome: (v) => `The party brought ${v.who} safely to ${v.place}.`,
+    guestlost: (v) => `The party lost ${v.who} on the way to ${v.place}.`,
+    guestlate: (v) => `The party was too slow, and ${v.who} went on to ${v.place} with others.`,
+    guestleft: (v) => `The party promised to see ${v.who} to ${v.place} and parted with them on the way.`,
   },
   uk: {
     found: (v) => `Загін знайшов нове місце: ${v.place || "без назви"}.`,
@@ -244,11 +255,20 @@ const DEED_WORDS = {
     refused: (v) => `Загін відмовився від завдання гільдії${v.place ? `: ${v.place}` : ""}.`,
     expired: (v) => `Загін не встиг виконати завдання гільдії${v.place ? `: ${v.place}` : ""}.`,
     debtdefault: () => "Загін не віддав борг гільдії.",
+    vowkept: (v) => `Ватажок дотримав обіцянки (кому: ${v.who}).`,
+    vowbroken: (v) => `Ватажок порушив обіцянку (кому: ${v.who}).`,
     jobdone: (v) => `Загін виконав доручення, про яке просили (${v.who}), і отримав плату.`,
     joblost: (v) => `Доручення, про яке просили (${v.who}), закінчилося нічим.`,
     jobexpired: (v) => `Загін не встиг із дорученням, про яке просили (${v.who}).`,
     jobbetrayed: (v) => `Загін забрав собі вигоду з доручення, про яке просили (${v.who}).`,
     jobdropped: (v) => `Загін відмовився від доручення, про яке просили (${v.who}).`,
+    escorthome: (v) => `Загін охороняв караван і довів його до місця. Куди: ${v.place}.`,
+    escortlost: (v) => `Загін охороняв караван і втратив його в дорозі. Куди той їхав: ${v.place}.`,
+    escortleft: (v) => `Загін обіцяв охороняти караван і покинув його в дорозі. Куди той їхав: ${v.place}.`,
+    guesthome: (v) => `Загін провів подорожнього, як і обіцяв. Хто це: ${v.who}, куди: ${v.place}.`,
+    guestlost: (v) => `Загін загубив подорожнього в дорозі. Хто це: ${v.who}, куди: ${v.place}.`,
+    guestlate: (v) => `Загін забарився, і подорожній пішов з іншими. Хто це: ${v.who}, куди: ${v.place}.`,
+    guestleft: (v) => `Загін обіцяв провести подорожнього й розпрощався з ним у дорозі. Хто це: ${v.who}, куди: ${v.place}.`,
   },
 };
 const headOf = (st, placeId) => (st.people || []).find((p) => p.role === "head" && p.place === placeId) || null;
@@ -259,7 +279,7 @@ export function deedOf(st, words, e) {
   if (!e || !DEED_KINDS.includes(e.k)) return null;
   const w = words || {};
   const l = lang(st);
-  const band = st.band ? bandName(w, st.band) : "?";
+  const band = st.band ? bandName(w, st) : "?";
   const leader = st.band && st.band.leader;
   const job = e.k === "done" || e.k === "refused" || e.k === "expired" ? ((st.guild && st.guild.board) || []).find((c) => c.id === e.a) : null;
   let placeId = null;
@@ -267,7 +287,7 @@ export function deedOf(st, words, e) {
   let loud = false;
   let key = e.k;
   const v = { band, won: false };
-  if (e.k === "found" || e.k === "hid" || e.k === "thanks" || e.k === "raidnight" || e.k === "downed") placeId = typeof e.a === "string" ? e.a : null;
+  if (e.k === "found" || e.k === "hid" || e.k === "thanks" || e.k === "raidnight" || e.k === "downed" || e.k.startsWith("guest") || e.k.startsWith("escort")) placeId = typeof e.a === "string" ? e.a : null;
   if (job) placeId = job.target || null;
   if (e.k === "fight") {
     key = e.a === "band" ? "fightband" : e.a === "beasts" ? "fightbeasts" : e.a === "dead" ? "fightdead" : e.a === "monsters" ? "fightmonsters" : "fight";
@@ -306,7 +326,7 @@ export function deedOf(st, words, e) {
     }
   }
   // an errand asked for in a talk: the giver remembers it; done or betrayed, the news travels
-  if (["jobdone", "joblost", "jobexpired", "jobbetrayed", "jobdropped"].includes(e.k)) {
+  if (["jobdone", "joblost", "jobexpired", "jobbetrayed", "jobdropped", "vowkept", "vowbroken"].includes(e.k)) {
     const p = personOf(st, e.a);
     v.who = l === "uk" ? "хтось" : "someone";
     if (p) {
@@ -315,6 +335,7 @@ export function deedOf(st, words, e) {
     }
     if (e.k === "jobdone" || e.k === "jobbetrayed") loud = true;
   }
+  if (e.k.startsWith("guest")) v.who = text(e.c, 40) || (l === "uk" ? "хтось" : "someone"); // whom the party saw to a place
   if (e.k === "traveller") {
     const p = personOf(st, e.a);
     if (p) {

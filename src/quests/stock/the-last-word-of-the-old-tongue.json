@@ -1,0 +1,321 @@
+{
+  "id": "the-last-word-of-the-old-tongue",
+  "size": "adventure",
+  "doors": [
+    "board",
+    "road"
+  ],
+  "title": {
+    "en": "The last word of the old tongue",
+    "uk": "Останнє слово давньої мови"
+  },
+  "asker": {
+    "en": "A scholar with an ink-stained beard",
+    "uk": "Учений з бородою в чорнилі"
+  },
+  "trouble": {
+    "en": "One old woman still speaks the ancient tongue of these parts, and when she dies it dies with her. I must get it on paper! She pelts me with turnips from her gate. Help me keep her talking.",
+    "uk": "Лише одна стара ще говорить тутешньою прадавньою мовою, і з нею ця мова й помре. Я мушу все записати! А вона жбурляє в мене з-за тину ріпою. Поможіть, щоб вона говорила й не змовкала."
+  },
+  "truth": {
+    "en": "Everything he has written down is cursing. She has not spoken the tongue to anyone since a quarrel with her sister, who lives just across the brook and thinks herself the last as well.",
+    "uk": "Усе, що він записав, це лайка. Вона нікому не говорила цією мовою, відколи посварилася із сестрою, а та живе за струмком і теж вважає себе останньою."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A turnip flies over the road. The scholar ducks, opens his notebook and proudly reads this morning's harvest to a passing drover, who turns the colour of beetroot and hurries his cows along.",
+        "uk": "Через дорогу летить ріпа. Учений пригинається, розгортає зошит і гордо зачитує сьогоднішній улов гуртівникові, що якраз проходить. Той буряковіє на очах і підганяє корів."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Step between the turnips and the beard",
+            "uk": "Стати між ріпою та бородою"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "shaken",
+          "good": {
+            "en": "You catch one in the air. The old woman looks at you with professional interest and lowers her arm.",
+            "uk": "Одну ви ловите на льоту. Стара дивиться на вас із фаховою цікавістю й опускає руку."
+          },
+          "bad": {
+            "en": "A turnip lands on your ear. She shouts something short, and the scholar asks you to hold still while he spells it.",
+            "uk": "Ріпа влучає вам у вухо. Стара гукає щось коротке, а вчений просить не ворушитися, поки він запише."
+          }
+        },
+        {
+          "label": {
+            "en": "Gather the turnips and hand them back politely",
+            "uk": "Позбирати ріпу й чемно віддати господині"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "She takes them without a word and then mutters one over her shoulder that sounds gentler than the rest, almost a name.",
+            "uk": "Вона мовчки бере ріпу, а через плече буркає одне слівце, лагідніше за інші, майже ім'я."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave him to his turnips",
+            "uk": "Залишити його наодинці з ріпою"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Her basket is empty and she is out of breath. She leans on the gate in a kerchief tied for a fight and tells the scholar, in plain speech, that her patch is overgrown and her back is no good.",
+        "uk": "Кошик спорожнів, і стара відсапується. Вона спирається на хвіртку в хустці, зав'язаній по-бойовому, і звичайною мовою каже вченому, що город заріс, а спина нікудишня."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Buy a whole sack of her turnips, after a fight",
+            "uk": "Купити в неї цілий мішок ріпи, поторгувавшись"
+          },
+          "approach": "haggling",
+          "stake": "coins",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "She argues every coin with joy. By the end she has called you a thief in two tongues and gone to put the kettle on for herself.",
+            "uk": "Вона з радістю воює за кожен мідяк. Під кінець двома мовами обзиває вас злодієм і йде ставити чайник для себе."
+          },
+          "bad": {
+            "en": "You offer too much at once. She takes offence that you think her poor, and keeps both the money and the turnips.",
+            "uk": "Ви одразу пропонуєте забагато. Вона ображається, що її мають за злидарку, і лишає собі й гроші, й ріпу."
+          }
+        },
+        {
+          "label": {
+            "en": "Weed her patch without saying a thing",
+            "uk": "Мовчки прополоти їй город"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "owed",
+          "risks": "tired",
+          "good": {
+            "en": "You leave the dill and the lovage and pull the rest. She inspects the rows a long while and finds nothing to scold.",
+            "uk": "Ви лишаєте кріп і любисток, а решту вириваєте. Вона довго оглядає грядки й не знаходить, за що вас посварити."
+          },
+          "bad": {
+            "en": "Half of what you pulled up was parsnip. She has a word for you, and the beard records it lovingly.",
+            "uk": "Половина вирваного виявляється пастернаком. Стара має для вас слівце, і борода з любов'ю його занотовує."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask what has put her in such a temper",
+            "uk": "Спитати, що її так розсердило"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "“Ears,” she says. “Years of talking and not a pair to catch it.” Then, crossly: “Not yours.”",
+            "uk": "Вона бурчить: «Вуха. Роками говорю, а нема кому слухати». І сердито додає: «Та й не ваші»."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "owed",
+      "scene": {
+        "en": "For an honest row she lets you into the kitchen. Two painted cups hang by the stove. One is shiny from use, the other has a spider in it, and she dusts around it without touching.",
+        "uk": "За чесну грядку вона впускає вас у хату. Біля печі висять два мальовані кухлики. Один блискучий, у другому павук, і господиня обтирає пил довкола, не зачіпаючи."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask whose the second cup is",
+            "uk": "Спитати, чий той другий кухлик"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "“A stubborn woman's,” she says, and looks out of the window towards the brook much longer than the answer needed.",
+            "uk": "«Однієї впертої», каже вона й дивиться у вікно в бік струмка куди довше, ніж треба для такої відповіді."
+          }
+        },
+        {
+          "label": {
+            "en": "Play the scholar's notes back to her",
+            "uk": "Зачитати їй усе, що записав учений"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "truth",
+          "risks": "shaken",
+          "good": {
+            "en": "You duck the ladle. She laughs till she cries and says those are all words for one person, and that person is no scholar.",
+            "uk": "Ви вчасно ухиляєтеся від ополоника. Вона регоче до сліз: усі ті слова, каже, призначені одній людині, і це не вчений."
+          },
+          "bad": {
+            "en": "The ladle is quicker than you. She takes the notebook and sits on it for the rest of the visit.",
+            "uk": "Ополоник швидший за вас. Вона відбирає зошит і сидить на ньому, доки ви не підете."
+          }
+        },
+        {
+          "label": {
+            "en": "Say the soft word she muttered at the gate",
+            "uk": "Повторити лагідне слово, почуте біля хвіртки"
+          },
+          "stake": "time",
+          "gives": "won",
+          "needs": "heard",
+          "good": {
+            "en": "Her hand stops on the kettle. Nobody has said it to her for a very long while, and you have the vowel wrong.",
+            "uk": "Її рука застигає на чайнику. Цього слова їй ніхто вже давно не казав, та ще й голосну ви вимовили криво."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "You get no further than the gate. The scholar sharpens another quill and says that a tongue with one speaker has no one to talk to, so who is she quarrelling with every evening at dusk?",
+        "uk": "Далі хвіртки вас не пускають. Учений гострить нове перо й дивується: якщо мовою говорить одна людина, то з ким вона щовечора лається над струмком?"
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Wait by the brook and see who answers her",
+            "uk": "Почекати біля струмка, хто їй відповість"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "noticed",
+          "good": {
+            "en": "From the far bank, a thin voice returns every insult with a fresh ending, like a verse of a song.",
+            "uk": "З того берега тоненький голос повертає кожну лайку з новим кінцем, мов куплет пісні."
+          },
+          "bad": {
+            "en": "You crouch in the nettles. Both voices notice you and unite, briefly and fluently, against you.",
+            "uk": "Ви ховаєтеся в кропиві. Обидва голоси помічають вас і ненадовго, але жваво об'єднуються проти вас."
+          }
+        },
+        {
+          "label": {
+            "en": "Persuade him to lay the notebook down for a day",
+            "uk": "Умовити вченого на день покласти зошит"
+          },
+          "stake": "standing",
+          "gives": "honest",
+          "good": {
+            "en": "He sits on his hands and suffers. Seeing him idle, the old woman throws nothing and hums a lullaby instead.",
+            "uk": "Учений мучиться, сидячи на власних руках. Побачивши його без діла, стара нічого не кидає, а мугикає колискову."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Across the brook another old woman is weeding, in the same kind of kerchief. She announces that she is the very last soul alive who speaks the old tongue, and throws an onion to prove it.",
+        "uk": "За струмком полеться ще одна бабуся, у такій самій хустці. Вона заявляє, що давньою мовою на всьому світі говорить тільки вона, і на доказ жбурляє цибулину."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Cross the stepping stones with her onions",
+            "uk": "Перейти по камінню з її цибулею в пелені"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "lead",
+          "risks": "sour",
+          "good": {
+            "en": "You arrive dry and hand them back. She is so surprised she asks whether the old goat over there still has both her teeth.",
+            "uk": "Ви переносите цибулю, навіть не замочившись. Вона так дивується, що питає, чи в тої старої кози ще обидва зуби."
+          },
+          "bad": {
+            "en": "The third stone turns over. You arrive wet to the waist, and she finds this the best thing that has happened for years.",
+            "uk": "Третій камінь перевертається. Ви вилазите мокрі по пояс, і вона вважає це найкращою подією за багато років."
+          }
+        },
+        {
+          "label": {
+            "en": "Trade her a turnip for an onion and a story",
+            "uk": "Виміняти в неї цибулину й історію на ріпу"
+          },
+          "stake": "standing",
+          "gives": "truth",
+          "good": {
+            "en": "She knows that turnip by its shape. Her sister always sowed too close. After that she says nothing for a while.",
+            "uk": "Вона впізнає ріпу з першого погляду: сестра завжди сіяла густо. Потім довго мовчить."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell her the other one still keeps her cup",
+            "uk": "Сказати, що за струмком досі бережуть її кухлик"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "needs": "clue",
+          "good": {
+            "en": "The onion drops from her hand. “With the chip on the handle?” she asks, in the old tongue, before she can stop.",
+            "uk": "Цибулина випадає їй з руки. «З вищербленим вушком?» питає вона давньою мовою, не встигши схаменутися."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Both kerchiefs are at the water now, one on each bank, shouting. The stone in the middle is hardly wide enough for two. The scholar waits with a dripping quill and no idea what he is hearing.",
+      "uk": "Обидві хустки вже біля води, кожна на своєму березі, і кричать. Камінь посеред струмка навряд чи вмістить двох. Учений чекає з пером, з якого капає, і гадки не має, що чує."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Lure them both onto the middle stone",
+          "uk": "Заманити обох на середній камінь"
+        },
+        "kind": "risk",
+        "approach": "evasion"
+      },
+      {
+        "label": {
+          "en": "Carry one word each way until dusk",
+          "uk": "Носити між берегами по слову до смерку"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Sell his phrasebook to the drovers",
+          "uk": "Продати його словничок гуртівникам"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "They meet in the middle, cannot both fit, and hold each other so as not to fall in. Somewhere around the twelfth insult one asks after the other's knees. The scholar gets the words for knee, soup and sister, and pays you with trembling fingers.",
+      "uk": "Вони сходяться посередині, удвох не вміщаються й хапаються одна за одну, щоб не впасти. Десь після дванадцятої лайки перша питає, як у другої коліна. Учений дістає слова для коліна, юшки й сестри та тремтячими пальцями розраховується з вами."
+    },
+    "part": {
+      "en": "Neither will wet her feet. But one washes a dusty painted cup and floats it across on a board, and an onion comes back. The scholar notes a great many remarks, a few of them printable, and pays for what he has.",
+      "uk": "Жодна ніг не мочить. Зате одна миє запилений мальований кухлик і пускає його на дощечці на той берег, а назад припливає цибулина. Учений записує купу реплік, кілька з них можна й надрукувати, і платить за те, що має."
+    },
+    "fail": {
+      "en": "The quarrel reaches a new height, both gates bang, and the brook is left to itself. The scholar, clutching pages that nobody should read aloud, has no heart to pay anyone today.",
+      "uk": "Сварка сягає нових висот, обидві хвіртки гупають, і струмок лишається сам. Учений тулить до грудей сторінки, які вголос читати не годиться, і платити комусь сьогодні йому не до того."
+    },
+    "dark": {
+      "en": "The drovers pay well for a list of new ways to address an ox, and soon every herd on the road hears them. Two old women, who recognise their own words passing by, shut their shutters. The scholar will not speak to you.",
+      "uk": "Гуртівники щедро платять за перелік нових звертань до вола, і невдовзі їх чує кожна череда на шляху. Дві старі, упізнавши власні слова, зачиняють віконниці. Учений з вами більше не розмовляє."
+    },
+    "refused": {
+      "en": "A turnip bounces after you along the road as a parting gift. Behind it the beard is asking how that last word is spelt.",
+      "uk": "Услід вам прощальним дарунком котиться по дорозі ріпа. Десь за нею борода перепитує, як пишеться останнє слово."
+    }
+  }
+}

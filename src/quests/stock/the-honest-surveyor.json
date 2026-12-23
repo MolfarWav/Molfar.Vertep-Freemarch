@@ -1,0 +1,145 @@
+{
+  "id": "the-honest-surveyor",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "Clods for the surveyor", "uk": "Грудки для землеміра" },
+  "asker": { "en": "A surveyor with a measuring chain", "uk": "Землемір із мірним ланцюгом" },
+  "trouble": {
+    "en": "Please stand a little to the left. Thank you. The whole village is throwing clods at me, and I am only drawing what is there. Help me finish the map before they move on to stones.",
+    "uk": "Станьте, будь ласка, трохи лівіше. Дякую. Усе село жбурляє в мене грудками, а я лише малюю те, що є. Допоможіть дорисувати мапу, поки вони не перейшли на каміння."
+  },
+  "truth": {
+    "en": "The steward wants the line drawn along the brook, so the common pasture goes to the lord. The surveyor's chain says the old stones put it up by the hill, and he will draw it so. The village is pelting the only man on its side.",
+    "uk": "Управитель хоче, щоб межу провели по струмку і громадське пасовисько відійшло панові. А землемірів ланцюг каже, що старі камені ставлять її під пагорбом, і він так і накреслить. Село закидає грудками єдину людину на своєму боці."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Behind an overturned handcart crouches a thin man in spectacles, holding a board with a map pinned to it over his head. Clods fly from the ditch, thrown by boys, two women and one very determined grandfather. The man's ear is muddy. He apologises to you for the state of his ear.",
+        "uk": "За перекинутим візком присів худий чоловік в окулярах і тримає над головою дошку з приколотою мапою. З рову летять грудки: кидають хлопці, дві жінки й один дуже рішучий дідусь. Вухо в чоловіка в болоті. Він перепрошує вас за стан свого вуха."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand between him and the ditch", "uk": "Стати між ним і ровом" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You dodge two clods and catch a third. The throwers stop to argue whether it is fair to hit strangers. That gives you all a breath.", "uk": "Дві грудки ви минаєте, третю ловите. Ті, що кидають, спиняються посперечатися, чи можна влучати в чужих. Це дає всім віддихатися." },
+          "bad": { "en": "The grandfather has a good arm and no doubts. You get a clod on the forehead, and the boys cheer.", "uk": "У дідуся влучна рука й жодних сумнівів. Ви дістаєте грудкою в лоб, а хлопці радісно кричать." }
+        },
+        {
+          "label": { "en": "Shout to the ditch: what has he done?", "uk": "Гукнути в рів: що він такого зробив?" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“He's the steward's man!” shouts a woman. “He's stealing our pasture with a pencil!” The surveyor whispers that he is nobody's man, he is a surveyor.", "uk": "«Він управителів!» кричить жінка. «Олівцем наше пасовисько краде!» Землемір шепоче, що він нічий, він землемір." },
+          "bad": { "en": "The ditch answers with a volley. Clearly the village holds that whoever talks to the surveyor is the same as the surveyor.", "uk": "Рів відповідає залпом. Очевидно, село вважає, що хто з землеміром говорить, той сам землемір." }
+        },
+        { "label": { "en": "Leave him to his map and the ditch", "uk": "Лишити його з мапою й ровом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "When the clods slacken, the surveyor shows you the map. It is neat to a fault. The steward told him to run the line along the brook, which would give the lord the whole pasture. But his chain, he says, does not care what the steward wants, and the chain says otherwise. “I draw what the chain says. That is the job.”",
+        "uk": "Коли грудок меншає, землемір показує мапу. Охайна аж до прискіпливості. Управитель звелів провести межу по струмку, і тоді все пасовисько відійде панові. Але ланцюгу, каже землемір, байдуже, чого хоче управитель, а ланцюг каже інакше. «Я малюю, що каже ланцюг. Така робота»."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the line with him and check the count", "uk": "Пройти з ним межу й перевірити лік" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Forty chains from the old oak, then up to the hill. Every time you count, the brook ends up far below the line. The pasture is the village's.", "uk": "Сорок ланцюгів від старого дуба, а тоді вгору до пагорба. Хоч скільки рахуй, струмок лишається далеко нижче межі. Пасовисько сільське." },
+          "bad": { "en": "You lose count at the third ditch and start again. The surveyor is very patient about it, which is worse.", "uk": "На третьому рові ви збиваєтеся й починаєте спочатку. Землемір дуже терплячий, і від цього ще гірше." }
+        },
+        {
+          "label": { "en": "Hold the far end of the chain for him", "uk": "Потримати йому дальній кінець ланцюга" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He works twice as fast with a second pair of hands. Between pegs he tells you that his father was a surveyor too, and was also pelted, but with stones.", "uk": "Удвох він працює вдвічі швидше. Між кілочками розповідає, що батько його теж був землеміром і в нього теж кидали, тільки камінням." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder comes up the road with four men carrying pitchforks, not raised yet but not far from it. He is old, a little deaf, and has made up his mind before he arrives. “That man is drawing our pasture away,” he says to you, loudly. “And you are holding his chain.”",
+        "uk": "Дорогою підходить староста з чотирма чоловіками, у тих вила, ще не підняті, але й не дуже далеко від того. Староста старий, трохи глухуватий і все вирішив, ще не дійшовши. «Цей чоловік вимальовує від нас пасовисько», каже він вам гучно. «А ви йому ланцюг тримаєте»."
+      },
+      "options": [
+        {
+          "label": { "en": "Put the map in the elder's hands and show the line", "uk": "Дати старості мапу в руки й показати межу" },
+          "stake": "standing", "needs": "clue", "gives": "honest",
+          "good": { "en": "He holds it upside down, then the right way up, then very close to his nose. “That's the hill,” he says slowly. “The line is at the hill.”", "uk": "Він тримає її догори дриґом, тоді як слід, тоді під самим носом. «Це ж пагорб», каже він поволі. «Межа під пагорбом»." }
+        },
+        {
+          "label": { "en": "Talk the elder into letting the man work", "uk": "Умовити старосту дати чоловікові працювати" },
+          "approach": "leadership", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "“Let him draw,” the elder decides. “Then we'll see what he drew. Then we'll throw.” The men lean on their pitchforks, which is something.", "uk": "«Хай малює», вирішує староста. «А тоді подивимось, що намалював. А тоді вже кидатимемо». Чоловіки спираються на вила, і це вже щось." },
+          "bad": { "en": "The elder hears only half and decides you called him old. Two of the men take your side, two take his, and nobody holds the chain.", "uk": "Староста чує половину й вирішує, що ви назвали його старим. Двоє чоловіків стають за вас, двоє за нього, і ланцюга не тримає ніхто." }
+        },
+        {
+          "label": { "en": "Stare down the men with pitchforks", "uk": "Пересилити поглядом чоловіків із вилами" },
+          "approach": "intimidation", "stake": "wound", "gives": "wary",
+          "good": { "en": "One by one they find something interesting in the grass. The elder notices, and frowns at them rather than at you.", "uk": "Один за одним вони знаходять у траві щось цікаве. Староста це помічає й хмуриться на них, а не на вас." },
+          "bad": { "en": "The youngest takes it as a challenge, and you learn how soft a pitchfork handle is. Not very.", "uk": "Наймолодший сприймає це як виклик, і ви дізнаєтеся, яке м'яке у вил держално. Не дуже." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A rider in good boots comes along the road: the steward's man. He greets the surveyor like an old friend, does not get down, and asks how the map is going. Then, lower, he says that maps sometimes need a small correction near the brook, and that small corrections are well paid. The surveyor polishes his spectacles very hard.",
+        "uk": "Дорогою їде вершник у добрих чоботях, управителів чоловік. Вітається із землеміром, як зі старим приятелем, з коня не злазить і питає, як там мапа. А тоді тихше каже, що мапи часом потребують невеличкої поправки біля струмка, і що за невеличкі поправки добре платять. Землемір дуже старанно протирає окуляри."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the rider the map is already sealed and sent", "uk": "Сказати вершникові, що мапу вже запечатано й відіслано" },
+          "approach": "deceit", "stake": "time", "gives": "opened", "risks": "suspected",
+          "good": { "en": "The rider's smile goes stiff. He wishes everyone a good day and rides off to find out whether that is true. You have bought some time.", "uk": "Усмішка вершника дерев'яніє. Він бажає всім доброго дня й їде з'ясувати, чи це правда. Трохи часу ви виграли." },
+          "bad": { "en": "He looks at the board pinned with the unfinished map, under the surveyor's arm, and laughs. He is not leaving now.", "uk": "Він дивиться на дошку з недомальованою мапою, що в землеміра під пахвою, і сміється. Тепер він точно нікуди не поїде." }
+        },
+        {
+          "label": { "en": "Draw out how much he would pay", "uk": "Вивідати, скільки б він заплатив" },
+          "approach": "haggling", "stake": "standing", "gives": "truth", "risks": "noticed",
+          "good": { "en": "He names a sum, and the reason: the steward has already sold the grazing to a drover. The elder, who has crept close, hears every word.", "uk": "Він називає суму, а з нею й причину: управитель уже продав випас гуртовикові. Староста, що тихенько підійшов, чує кожне слово." },
+          "bad": { "en": "He sees what you are doing, smiles, and calls the village to witness that the strangers tried to sell him the map.", "uk": "Він бачить, до чого ви ведете, усміхається й гукає село за свідків, що чужинці хотіли продати йому мапу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There must be stones. Old boundaries always had stones. In the long grass by the hill you find a pit where one stood, with fresh spade marks around it. Far below, by the brook, a mossy stone sits on top of new turf, looking out of place and slightly embarrassed.",
+        "uk": "Мусять бути камені. Давні межі завжди мали камені. У високій траві під пагорбом ви знаходите яму, де один стояв, а довкола свіжі сліди заступа. Далеко внизу, біля струмка, на новому дерні лежить замшілий камінь, якийсь недоречний і трохи присоромлений."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig round the old pit for what was left", "uk": "Обкопати стару яму, чи не лишилося чого" },
+          "approach": "survival", "stake": "item_gained", "gives": "inside",
+          "good": { "en": "At the bottom are the stone's broken wedges and an old knife the diggers lost. The pit is the stone's shape exactly.", "uk": "На дні уламки клинців, якими підпирали камінь, і старий ніж, що його загубили копачі. Яма точнісінько за формою каменя." },
+          "bad": { "en": "The pit is full of nettles and the nettles are full of opinions. You come out stung and none the wiser.", "uk": "Яма повна кропиви, а кропива повна думок. Ви вилазите попечені й нітрохи не мудріші." }
+        },
+        {
+          "label": { "en": "Ask the old shepherd where the stone used to be", "uk": "Спитати старого пастуха, де стояв камінь" },
+          "stake": "time", "needs": "heard", "gives": "lead",
+          "good": { "en": "The grandfather who threw the hardest clods turns out to be the shepherd. He points at the pit at once, and then, rather sheepishly, at the surveyor's ear.", "uk": "Дідусь, що кидав найдужче, виявляється пастухом. Він одразу показує на яму, а тоді, трохи знічено, на землемірове вухо." }
+        },
+        {
+          "label": { "en": "Haul the mossy stone back up the slope", "uk": "Витягти замшілий камінь назад на схил" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "With levers and a rope it goes back up, step by step, and settles into its pit like a foot into an old boot.", "uk": "Важелями й мотузкою він повертається нагору, крок за кроком, і сідає в яму, як нога в старий чобіт." },
+          "bad": { "en": "Halfway up the stone decides to go back down. It goes, taking some of your skin with it.", "uk": "На півдорозі камінь вирішує повернутися вниз. І вертається, прихопивши трохи вашої шкіри." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The map is nearly done. The village stands at the ditch with clods in hand, the steward's rider waits on the road, and the surveyor holds his pencil over the last line. He looks at you. He has drawn honestly all day; now someone has to make it stick.",
+      "uk": "Мапа майже готова. Село стоїть над ровом із грудками в руках, управителів вершник чекає на дорозі, а землемір тримає олівець над останньою лінією. Він дивиться на вас. Цілий день він креслив чесно; тепер хтось має зробити так, щоб воно втрималося."
+    },
+    "options": [
+      { "label": { "en": "Walk everyone up the line from the oak to the old pit", "uk": "Провести всіх межею від дуба до старої ями" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Get the surveyor off by the back lane with his map", "uk": "Вивести землеміра з мапою задвірками" }, "kind": "safe" },
+      { "label": { "en": "Sell the finished map to the steward's rider", "uk": "Продати готову мапу управителевому вершникові" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Chain by chain the village walks the line and arrives at the pit by the hill. The clods are dropped one at a time. The rider rides off without a word, the grandfather brings the surveyor a cheese, and the surveyor pays you, in coins and at length in thanks.", "uk": "Ланцюг за ланцюгом село проходить межу й доходить до ями під пагорбом. Грудки падають із рук одна за одною. Вершник мовчки їде геть, дідусь несе землемірові сир, а землемір платить вам, і грошима, і довгою подякою." },
+    "part": { "en": "The surveyor gets away clean, with an honest map under his arm. What the steward does with it is another matter, and the village still glowers. He pays you a little and keeps a hand on his ear all the way to the crossroads.", "uk": "Землемір вибирається цілий, із чесною мапою під пахвою. Що з нею зробить управитель, то вже інша справа, а село й досі дивиться спідлоба. Він трохи вам платить і всю дорогу до перехрестя тримається за вухо." },
+    "fail": { "en": "Halfway up the line someone throws, and then everyone does. The map ends up in the brook, the surveyor in the ditch, and the rider rides off smiling. Nobody pays for a map that floats.", "uk": "На півдорозі хтось кидає, а за ним уже всі. Мапа опиняється в струмку, землемір у рові, а вершник їде геть усміхаючись. За мапу, що пливе, ніхто не платить." },
+    "dark": { "en": "The rider pays well, and by evening the line runs along the brook in a neat new hand. The surveyor walks off with nothing, and the village, which now knows who sold it, does not bother with clods for you.", "uk": "Вершник щедро платить, і до вечора межа вже йде по струмку, акуратною новою рукою. Землемір іде ні з чим, а село, яке тепер знає, хто його продав, на вас уже й грудок не тратить." },
+    "refused": { "en": "As you go, a clod sails over the cart and lands near your heels. The surveyor calls after you that it was not meant for you, probably.", "uk": "Коли ви йдете, грудка перелітає через візок і падає вам під п'яти. Землемір гукає навздогін, що вона, мабуть, була не для вас." }
+  }
+}

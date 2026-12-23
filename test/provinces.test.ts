@@ -241,3 +241,72 @@ describe("a world of many provinces from before phase 2", () => {
     expect(call(host, "POST", "/land/saves/w1/cross", { to: "v02" }).status).toBe(404);
   });
 });
+
+// A townsman who joined the party (`t<n>`, kept in `st.folk`) stayed behind in the state of the province left.
+describe("a townsman companion over a border", () => {
+  const start = () => {
+    const host = fakeHost();
+    const made = call(host, "POST", "/land/saves", { id: "w1", seed: "cross-mate", lang: "en", world: { provinces: 12 } });
+    const from = made.json.world.start;
+    const to = L.provinceOf(made.json.world, from)!.neighbours[0];
+    const st = read(host, "saves/w1/state.json");
+    const town = st.places.find((p: any) => p.kind === "town");
+    st.party.at = [town.x, town.y];
+    const mate = (L.meetFolk(st, town.id, "square:1", "man") as any).id;
+    const stays = (L.meetFolk(st, town.id, "square:2", "man") as any).id;
+    const p = L.personById(st, mate);
+    p.folk.helps = 3;
+    p.fighter.wants = true;
+    p.bond.trust = p.bond.warmth = 90;
+    st.party.mates = [];
+    write(host, "saves/w1/state.json", st);
+    const joined: any = L.askJoin(st, mate);
+    expect(joined).toMatchObject({ ok: true, joined: true });
+    write(host, "saves/w1/state.json", st);
+    const cross = (pid: string) => {
+      standAt(host, pid);
+      const s = read(host, "saves/w1/state.json");
+      s.pause = null;
+      write(host, "saves/w1/state.json", s);
+      const r = call(host, "POST", "/land/saves/w1/cross", { to: pid });
+      expect(r.status).toBe(200);
+      return r.json.state;
+    };
+    return { host, from, to, mate, stays, cross };
+  };
+  test("they come along, survive a save there, and are in one place only", () => {
+    const { host, from, to, mate, stays, cross } = start();
+    const st = cross(to);
+    expect(L.personById(st, mate)).toMatchObject({ id: mate });
+    expect(L.personById(st, stays)).toBeNull();
+    expect(read(host, `saves/w1/provinces/${from}/state.json`).part.folk.map((p: any) => p.id)).toEqual([stays]);
+    expect(L.companionsOf(st).length).toBe(1);
+    // the page saves its snapshot in the new province: the cleaner keeps a home it does not know
+    expect(call(host, "PUT", "/land/saves/w1/state", { state: st }).status).toBe(200);
+    const saved = read(host, "saves/w1/state.json");
+    expect(L.personById(saved, mate)?.folk.home).toBe(L.personById(st, mate).folk.home);
+    const back = cross(from);
+    expect(back.folk.map((p: any) => p.id).sort()).toEqual([mate, stays].sort());
+    expect(read(host, `saves/w1/provinces/${to}/state.json`).part.folk.some((p: any) => p.id === mate)).toBe(false);
+  });
+  test("one the party parted with abroad is home again when it comes back", () => {
+    const { host, from, to, mate, cross } = start();
+    const st = cross(to);
+    st.party.mates[0].terms = "hired";
+    expect(L.partWays(st, st.party.mates[0].who).ok).toBe(true);
+    write(host, "saves/w1/state.json", st);
+    const back = cross(from);
+    expect(back.party.mates).toEqual([]);
+    const p = L.personById(back, mate);
+    expect(L.placeById(back, p.place)?.kind).toBe("town");
+  });
+});
+
+test("the start band's written name is not given to another province's band", () => {
+  const st = L.newWorld({ seed: "band-words" }).state;
+  const words = { band: { name: "Qwertlings" } };
+  const has = () => [...V.knownNames(st, words)].some((x: any) => /qwertling/i.test(String(x)));
+  expect(has()).toBe(true);
+  st.province = { ...st.province, id: "v05", world: { start: "v01" } };
+  expect(has()).toBe(false);
+});

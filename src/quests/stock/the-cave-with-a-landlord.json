@@ -1,0 +1,151 @@
+{
+  "id": "the-cave-with-a-landlord",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "Rent for a cave", "uk": "Комірне за печеру" },
+  "asker": { "en": "A hermit with an unpaid bill", "uk": "Відлюдник із несплаченим рахунком" },
+  "trouble": {
+    "en": "I gave up the world, and the world has sent me a bill. Rent! For a hole in a rock! Two bailiff's men sit in my doorway eating my roots, and they will not leave until somebody pays or somebody explains. I will not pay.",
+    "uk": "Я зрікся світу, а світ прислав мені рахунок. Комірне! За діру в скелі! Двоє приставових людей сидять у мене на порозі, наминають мої корінці й не підуть, доки хтось не заплатить або не розтлумачить. Платити я не буду."
+  },
+  "truth": {
+    "en": "The lord of the land was once the hermit's pupil. The rent is a pretext: he wants his old teacher to come down and quarrel with him in person.",
+    "uk": "Пан цієї землі колись був відлюдниковим учнем. Комірне лише привід: йому хочеться, щоб старий учитель спустився й посварився з ним особисто."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "An old man with a beard like a bird's nest stands at the mouth of his cave and will not let anyone past. Inside, two of the bailiff's men are sharing a pot of boiled roots and arguing whether it needs salt. One waves the bill at you with a friendly grin.",
+        "uk": "Біля входу в печеру стоїть дід із бородою, як пташине гніздо, і нікого не пускає. Усередині двоє приставових людей ділять горщик варених корінців і сперечаються, чи досолити. Один приязно махає вам рахунком."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer to read the bill aloud", "uk": "Запропонувати прочитати рахунок уголос" },
+          "approach": "haggling", "stake": "time", "gives": "heard",
+          "good": { "en": "The man hands it over gladly. He has been trying to pretend he can read since breakfast, and his arm is tired.", "uk": "Той радо віддає: зранку вдає письменного, аж рука затерпла." },
+          "bad": { "en": "He clutches it to his chest and says the lord's papers are not for strangers, only for the debtor.", "uk": "Він притискає папір до грудей: панські папери не для чужинців, а тільки для боржника." }
+        },
+        {
+          "label": { "en": "Walk the slope and look for who else comes here", "uk": "Пройтися схилом і глянути, хто тут буває" },
+          "approach": "scouting", "stake": "wound", "gives": "clue",
+          "good": { "en": "A track of new boots leads up and back every third day, stopping short of the cave, as if someone turned round.", "uk": "Щотретього дня сюди хтось приходить у нових чоботях, не доходить до печери й повертає назад." },
+          "bad": { "en": "The scree takes your feet from under you, and you arrive at the bottom before you have looked at anything.", "uk": "Щебінь виїжджає з-під ніг, і ви опиняєтесь унизу, так нічого й не роздивившись." }
+        },
+        { "label": { "en": "Tell him even hermits pay rent", "uk": "Сказати, що й відлюдники платять" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bill ends up with the old man. It is on the good paper, sealed with red wax. It charges for one cave, for an echo, for the use of a view, and for a bat. The spelling is peculiar, and the old man squints at it as if something is gnawing him.",
+        "uk": "Зрештою рахунок опиняється в діда. Писано на доброму папері й запечатано червоним воском. У ньому плата за одну печеру, за луну, за користування краєвидом і за кажана. Правопис дивний, і дід жмуриться на нього, ніби щось його гризе."
+      },
+      "options": [
+        {
+          "label": { "en": "Study the mistakes one by one", "uk": "Перебрати помилки одну за одною" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "Every mistake is the same one, done the same stubborn way, as if the writer were daring somebody to correct it.", "uk": "Помилка скрізь та сама й уперто та сама, ніби писар підбиває когось узятися виправляти." },
+          "bad": { "en": "After an hour you can no longer tell which spelling is right and are asking the hermit.", "uk": "За годину ви вже не знаєте, як пишеться правильно, і питаєте в самого відлюдника." }
+        },
+        {
+          "label": { "en": "Haggle with the bailiff's men over the bat", "uk": "Поторгуватися з людьми пристава за кажана" },
+          "approach": "haggling", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "They let the bat go free: the lord added it in his own hand, they say, chuckling about some old lessons.", "uk": "Кажана вони віддають задарма: пан, кажуть, дописав його власноруч і все посміювався, згадуючи якісь давні уроки." },
+          "bad": { "en": "They reckon the bat at double and add a fee for arguing, which was not on the paper before.", "uk": "Вони рахують кажана вдвічі й додають плату за суперечку, якої на папері досі не було." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The hermit takes the sheet, wets a finger and crosses out a word, then another. His hand stops. He knows that wrong letter, he says; he beat it out of one pupil for seven years, and clearly not all the way.",
+        "uk": "Відлюдник бере аркуш, слинить палець і викреслює слово, тоді друге. Рука спиняється. Цю кляту літеру, каже, він сім літ вибивав із одного учня й, видно, не вибив."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask about the pupil and what parted them", "uk": "Розпитати про учня й чому розійшлися" },
+          "approach": "healing", "stake": "time", "gives": "truth",
+          "good": { "en": "They quarrelled over whether a man can rule and still think. The boy went to rule, and the teacher went to the rock.", "uk": "Посварилися, чи може людина правити й думати заразом. Хлопець пішов правити, а вчитель у скелю." },
+          "bad": { "en": "He talks of the pupil's ears, at length, and of nothing else, getting angrier with each ear.", "uk": "Він довго говорить про учневі вуха, і тільки про них, сердячись на кожне дужче." }
+        },
+        {
+          "label": { "en": "Search the roots sack for old letters", "uk": "Пошукати в торбі з корінням старі листи" },
+          "approach": "evasion", "stake": "wound", "gives": "clue", "risks": "suspected",
+          "good": { "en": "A bundle of letters, never opened, the seals the same red as on the bill, the oldest gone soft with damp.", "uk": "Ціла в'язка нерозпечатаних листів із тим самим червоним воском, найдавніші вже відвологли." },
+          "bad": { "en": "The hermit catches you elbow-deep and wants to know since when roots are any business of yours.", "uk": "Відлюдник ловить вас по лікоть у торбі й питає, з якого дива корінці стали вашим клопотом." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The bill gave you nothing you can use, so you sit with the bailiff's men. They are fond of the old man by now, and one has mended his sandal. Their orders, they admit, were odd from the start.",
+        "uk": "З паперу толку нема, тож ви сідаєте коло приставових людей. Діда вони вже полюбили, один навіть полагодив йому постола. Накази, зізнаються, їм дали чудні з самого початку."
+      },
+      "options": [
+        {
+          "label": { "en": "Coax the orders out of them", "uk": "Витягнути з них, що саме їм наказано" },
+          "approach": "haggling", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“Take nothing, seize nothing, and if he shouts, tell him the lord is at home all week,” says the taller one.", "uk": "«Нічого не брати, нічого не забирати, а як кричатиме, сказати, що пан увесь тиждень удома», каже вищий." },
+          "bad": { "en": "They remember suddenly that they are officers, and sit up straight with their mouths full.", "uk": "Вони раптом згадують, що люди службові, й випрямляються з набитими ротами." }
+        },
+        {
+          "label": { "en": "Ask the old man why the echo is charged", "uk": "Спитати діда, за віщо плата за луну" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Only one person would charge him for an echo, he grumbles: the boy who kept shouting in the lesson room.", "uk": "За луну, бурчить, міг узяти гроші тільки один: хлопчисько, що вічно горлав на уроках." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The hermit turns his back on the path. He will not go down to the house, he says, he swore it. But he keeps looking that way, and his beard twitches. The bailiff's men finish the last root and begin to discuss moving in for good.",
+        "uk": "Відлюдник повертається спиною до стежки. До панського двору не піде, каже, присягнув. А сам усе зиркає в той бік, і борода сіпається. Приставові люди доїдають останній корінець і вже радяться, чи не оселитися тут назавжди."
+      },
+      "options": [
+        {
+          "label": { "en": "Put the pieces in front of him", "uk": "Викласти перед ним усе, що назбирали" },
+          "needs": "clue", "stake": "time", "gives": "inside",
+          "good": { "en": "He pores over the lot and mutters that the silly boy might simply have asked. Then he mutters that he would have said no.", "uk": "Він довго перебирає все це й бурмоче, що дурень міг би просто попросити. А тоді, що однаково відмовив би." }
+        },
+        {
+          "label": { "en": "Brew a tea for his sore knees", "uk": "Заварити йому чаю від болю в колінах" },
+          "approach": "healing", "stake": "standing", "gives": "won",
+          "good": { "en": "He drinks, stands, and finds his knees willing. That is a bad sign, he says, for his vow.", "uk": "Він п'є, встає й виявляє, що коліна не проти дороги. Для обітниці, каже, це поганий знак." },
+          "bad": { "en": "The brew tastes of bat. He spits it at the wall and accuses you of working for the other side.", "uk": "Відвар пахне кажаном. Дід спльовує на стіну й звинувачує вас у служінні ворогові." }
+        },
+        {
+          "label": { "en": "Wave that spelling under his nose", "uk": "Ткнути йому під ніс той правопис" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "A spelling like that cannot be left to wander about, he concedes, and begins looking for his other sandal.", "uk": "Такий правопис, визнає він, не можна пускати гуляти світом, і береться шукати другий постіл." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Something must happen before the bailiff's men make up their beds. The old man stands at the mouth of the cave with the sheet in one fist, and down in the valley a single window of the great house is lit.",
+      "uk": "Треба щось вирішити, доки приставові люди не постелили собі на ніч. Дід стоїть біля входу з аркушем у кулаці, а внизу в долині світиться одне вікно панського дому."
+    },
+    "options": [
+      { "label": { "en": "Goad him to go down and correct it in person", "uk": "Під'юдити його піти й виправити особисто" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Take down his answer and carry it yourselves", "uk": "Записати його відповідь і віднести самим" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He marches down in one sandal, bursts into the great house and begins with the spelling. The lord stands to take it, grinning like a schoolboy. They are still at it when you leave. The rent is torn up, and the lord's steward slips you a purse.",
+      "uk": "Дід марширує вниз в одному постолі, вривається в панські покої й починає з правопису. Пан слухає стоячи й шкіриться, як школяр. Коли ви йдете, вони ще гризуться. Комірне порвано, а панський дворецький тицяє вам гаманець."
+    },
+    "part": {
+      "en": "The old man gets no further than his doorway: only a letter goes down, and it comes back with the errors corrected and new ones added. The bailiff's men are recalled, and the old man sits down to mark it all again. The lord pays you for the errand and sends up a sack of salt.",
+      "uk": "Далі порога дід не йде: вниз їде тільки лист і вертається з виправленими помилками та свіжими новими. Людей пристава відкликають, а дід знову сідає черкати. Пан платить вам за клопіт і передає нагору мішок солі."
+    },
+    "fail": {
+      "en": "The old man takes offence at the last word you choose and shuts himself at the back of the cave. The men stay and start on the rest of his stores. Nobody pays you, and somebody helps himself to the salt without asking.",
+      "uk": "Дід ображається на ваше останнє слово й забивається в глибину печери. Люди пристава лишаються й беруться за решту припасів. Вам не платять ані гроша, а хтось іще й бере його сіль без дозволу."
+    },
+    "refused": {
+      "en": "You leave the old man guarding his doorway with a ladle. From inside comes a polite request for more salt.",
+      "uk": "Ви лишаєте діда боронити поріг із черпаком у руці. Ізсередини ввічливо просять іще солі."
+    }
+  }
+}

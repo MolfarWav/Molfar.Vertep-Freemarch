@@ -1,0 +1,101 @@
+{
+  "id": "the-mute-apprentice",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The apprentice who cannot say", "uk": "Учень, який не скаже" },
+  "asker": { "en": "A tanner", "uk": "Кожум'яка" },
+  "trouble": {
+    "en": "My apprentice steals hides. He was born mute, so he can't lie to me, and still he won't show me where they go. Every evening he walks out with something under his apron. Find out where, and I'll know what to do with him.",
+    "uk": "Мій учень краде шкури. Він змалку німий, то й збрехати мені не може, а однаково не показує, куди вони діваються. Щовечора виносить щось під фартухом. Дізнайтеся куди, а я вже знатиму, що з ним робити."
+  },
+  "truth": {
+    "en": "The lad takes only the offcuts his master throws out and stitches shoes from them, at night, for the barefoot children of the street. The tanner weighs waste as if it were hides.",
+    "uk": "Хлопець бере тільки обрізки, які господар викидає, і ночами шиє з них черевички для босої дітвори з вулиці. А кожум'яка зважує відходи так, ніби це цілі шкури."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The tannery stinks so that your eyes water. The tanner, a broad man with yellow hands, shows you his scales and a tub of scraps: it was fuller yesterday, he swears. In the corner a lanky lad scrapes a hide and does not look up. There are fresh awl pricks on his fingers, which a scraper does not make.",
+        "uk": "У чинбарні смердить так, що сльозяться очі. Кожум'яка, широкий чоловік із жовтими руками, показує вам терези й діжку з обрізками: учора, божиться, була повніша. У кутку довготелесий хлопець зіскрібає шкуру й не підводить очей. На пальцях у нього свіжі проколи від шила, а скребло таких не лишає."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the lad at his work", "uk": "Подивитися, як хлопець працює" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "He trims the waste straight and even, sets the softest bits aside and rolls them up. Nobody cuts rubbish so carefully.", "uk": "Він рівненько обрізає відходи, найм'якші шматочки відкладає й згортає в рулончик. Так дбайливо сміття не ріжуть." },
+          "bad": { "en": "The lad feels your eyes on him and works like a saint until you give up. The tanner says that is exactly how he fools everyone.", "uk": "Хлопець відчуває ваш погляд і працює, як святий, доки вам не набридає. Кожум'яка каже, що саме так він усіх і дурить." }
+        },
+        {
+          "label": { "en": "Ask the lad to draw his answer", "uk": "Попросити хлопця намалювати відповідь" },
+          "approach": "lore", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He hesitates, then draws a small foot in the dust with his finger. Then another, smaller still. The tanner snorts; the lad rubs them out.", "uk": "Він вагається, а тоді малює пальцем у пилюці маленьку стопу. Потім іще одну, ще меншу. Кожум'яка пирхає, і хлопець їх стирає." },
+          "bad": { "en": "The tanner takes the question as a joke at his expense. “He's mute, not a painter,” he growls, and the lad turns back to the wall.", "uk": "Кожум'яка сприймає це як глум над собою. «Він німий, а не маляр», гарчить він, і хлопець знову повертається до стіни." }
+        },
+        { "label": { "en": "Leave it to the master and his belt", "uk": "Лишити це господареві та його паскові" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At dusk the lad slips out of the tannery with a bundle under his apron and turns down a side street. On the doorsteps sit children with dusty feet, and two or three of them, you notice, are wearing small new shoes of good brown leather. They hide their feet when you look.",
+        "uk": "Надвечір хлопець вислизає з чинбарні з клунком під фартухом і звертає в провулок. На порогах сидить дітвора з запорошеними ногами, а двоє чи троє, як ви помічаєте, мають новенькі черевички з доброї брунатної шкіри. Коли ви дивитеся, вони ховають ноги."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the lad at a distance", "uk": "Піти за хлопцем назирці" },
+          "approach": "stealth", "stake": "wound", "gives": "lead", "risks": "noticed",
+          "good": { "en": "He goes through a gap in a fence and into the shed behind the bakery. A candle is lit inside. You never touched the nail that caught your sleeve.", "uk": "Він пролазить у дірку в паркані й заходить до повітки за пекарнею. Усередині засвічується свічка. А цвях, що порвав вам рукав, ви навіть не помітили." },
+          "bad": { "en": "You walk into a washtub left in the dark. The lad looks back, sees you, and walks the long way round until you lose him.", "uk": "Ви влітаєте в балію, що стоїть у темряві. Хлопець озирається, бачить вас і веде кружним шляхом, доки ви його не губите." }
+        },
+        {
+          "label": { "en": "Ask the children who made their shoes", "uk": "Спитати дітей, хто пошив їм черевички" },
+          "approach": "oratory", "stake": "time", "gives": "truth",
+          "good": { "en": "Nobody says a name, but a girl stamps her foot and makes a face like a man who cannot speak. The others laugh and do the same.", "uk": "Імені ніхто не каже, але дівчинка тупає ніжкою й корчить міну, як у людини, що не може говорити. Інші сміються й повторюють за нею." },
+          "bad": { "en": "The children decide you have come to take the shoes back, and they scatter into the yards like sparrows.", "uk": "Діти вирішують, що ви прийшли забрати черевички, і розлітаються по дворах, як горобці." }
+        },
+        {
+          "label": { "en": "Buy the night watchman a mug and ask", "uk": "Почастувати нічного сторожа й розпитати" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "The watchman says the mute lad sits in the baker's shed half the night, tapping. He took it for some sort of praying.", "uk": "Сторож каже, що німий хлопець пів ночі сидить у пекаревій повітці й щось вистукує. Сторож думав, що то він так молиться." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "In the shed the lad sits on an upturned bucket with a last between his knees. On the wall, in charcoal, are the outlines of a dozen small feet, each with a crooked mark beside it that must mean a child. Four pairs are finished on the shelf. He sees you and does not hide anything. He only shrugs.",
+        "uk": "У повітці хлопець сидить на перекинутому відрі з колодкою між колінами. На стіні вуглиною обведено з десяток маленьких стоп, і біля кожної кривий знак, мабуть, якась дитина. На полиці четверо готових пар. Він бачить вас і нічого не ховає. Тільки знизує плечима."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down and help him stitch a pair", "uk": "Сісти поруч і допомогти зшити пару" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "Your stitches are worse than his and he shows you so, patiently, with his hands. By the end of the pair he is almost smiling.", "uk": "Ваші стібки гірші за його, і він це показує, терпляче, руками. Коли пара готова, він майже всміхається." }
+        },
+        {
+          "label": { "en": "Weigh the scraps against the missing hides", "uk": "Зважити обрізки проти зниклих шкур" },
+          "approach": "lore", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "All of it together is a fraction of one hide. The tanner has been weighing his rubbish and counting it as goods.", "uk": "Усе разом ледве тягне на клапоть однієї шкури. Кожум'яка зважував власне сміття й рахував його як товар." },
+          "bad": { "en": "The bakery scales are full of flour and give a different weight each time. You go round in circles and end up dusted white.", "uk": "Пекарські терези повні борошна й щоразу показують інше. Ви ходите по колу й зрештою самі стаєте білі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the morning the tanner stands at his door with a strap in his hand and the lad before him. But the street has heard, and a little crowd of children waits in the road, all of them looking at their feet. The tanner looks at them too. Then at you. “Well?” he says. “Where do my hides go?”",
+      "uk": "Уранці кожум'яка стоїть на порозі з паском у руці, а перед ним хлопець. Та вулиця вже прочула, і на дорозі збирається купка дітвори, і всі дивляться собі на ноги. Кожум'яка теж дивиться. Тоді на вас. «Ну?» питає він. «Куди діваються мої шкури?»"
+    },
+    "options": [
+      { "label": { "en": "Show the tanner whose leather is on those feet", "uk": "Показати кожум'яці, чия шкіра на тих ногах" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Pay for the scraps and close the matter", "uk": "Заплатити за обрізки й закрити справу" }, "kind": "safe" },
+      { "label": { "en": "Tell him the lad sells them, and take the reward", "uk": "Сказати, що хлопець їх продає, і взяти винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The tanner counts the small shoes, then his own scales, then the children again, and lowers the strap. “Offcuts,” he mutters, “and he made shoes of them.” By noon the lad has a corner of the shop and a bench of his own. The tanner pays you and grumbles that now he will have to buy thread.", "uk": "Кожум'яка лічить черевички, тоді свої терези, тоді знову дітей і опускає пасок. «Обрізки», бурмоче він, «а він із них черевики». До обіду хлопець уже має свій куток і свою лаву. Кожум'яка платить вам і бурчить, що тепер доведеться ще й нитки купувати." },
+    "part": { "en": "You pay for the scraps and the tanner takes the money with a puzzled face. The strap goes back on its nail. The lad goes on stitching at night, only now he does not have to hide, and you get a little something for your trouble.", "uk": "Ви платите за обрізки, і кожум'яка бере гроші з дуже спантеличеним виглядом. Пасок вертається на цвях. Хлопець і далі шиє ночами, тільки вже не ховаючись, а вам дещо перепадає за клопіт." },
+    "fail": { "en": "The tanner hears “children” and decides that you are mocking him. He throws you all out, the lad with you. The last you see, the lad is sitting on the doorstep, and a small barefoot boy brings him half a loaf.", "uk": "Кожум'яка чує «діти» й вирішує, що з нього глузують. Він виганяє всіх, і хлопця теж. Наостанок ви бачите, як хлопець сидить на порозі, а малий босоніжка несе йому пів хлібини." },
+    "dark": { "en": "The tanner pays you the reward and takes his strap to the lad. The children in the road go home quietly, and the next day not one of them is wearing shoes. You leave the street with a full purse, and nobody there looks at you again.", "uk": "Кожум'яка платить вам винагороду й береться за пасок. Дітвора на дорозі тихо розходиться, а наступного дня ніхто з них уже не взутий. Ви йдете з вулиці з повним гаманцем, і більше ніхто там на вас не дивиться." },
+    "refused": { "en": "On your way out you pass a little girl in brand new shoes. She is walking very carefully, stepping over every stone, so as not to scuff them.", "uk": "Дорогою ви минаєте дівчинку в новеньких черевичках. Вона йде дуже обережно, переступаючи кожен камінчик, щоб їх не обдерти." }
+  }
+}

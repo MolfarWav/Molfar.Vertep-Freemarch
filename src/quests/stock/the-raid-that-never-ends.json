@@ -1,0 +1,473 @@
+{
+  "id": "the-raid-that-never-ends",
+  "size": "matter",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "Cows that go round and round",
+    "uk": "Корови ходять по колу"
+  },
+  "asker": {
+    "en": "A cattle-owner with a bruised forehead",
+    "uk": "Господар худоби зі свіжою ґулею на лобі"
+  },
+  "trouble": {
+    "en": "Our valley and theirs have lifted each other's cows since my great-grandfather's day, and nobody minded. Last night our lad was really hurt. Now the young ones don't want cows back, they want blood.",
+    "uk": "Наша долина й та крадуть одна в одної корів ще від прадідів, і ніхто не ображався. Цієї ночі нашого хлопця побили не на жарт. Тепер молоді хочуть не корів, а крові."
+  },
+  "truth": {
+    "en": "The grandmothers of both sides keep a secret tally to hold the raids even. A passing dealer who knew the custom stole out of turn, and the tally broke.",
+    "uk": "Бабусі з обох боків потай ведуть лік, щоб набіги виходили нарівно. Заїжджий перекупник, який знав звичай, украв поза чергою, і лік зламався."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the cattle-owner's yard the young men are sharpening stakes and describing what they will do with them. The cows chew and look on. The owner touches the lump on his forehead: he got it from a gate, trying to stop his own sons.",
+        "uk": "На подвір'ї господаря парубки стругають кілки й розповідають, що ними зроблять. Корови жують і дивляться. Господар мацає ґулю на лобі: набив об ворота, коли спиняв власних синів."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Talk the young men into waiting one day",
+            "uk": "Умовити парубків зачекати один день"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "sour",
+          "good": {
+            "en": "They grant you until the next milking, grandly, like generals. One of them carries on sharpening, but slower.",
+            "uk": "Вони поважно, мов воєводи, дають вам час до наступного доїння. Один і далі струже, але вже повільніше."
+          },
+          "bad": {
+            "en": "Somebody asks how many cows you have ever lifted. You hesitate, and the whole yard hears it.",
+            "uk": "Хтось питає, скільки корів ви самі вкрали за своє життя. Ви затинаєтеся, і все подвір'я це чує."
+          }
+        },
+        {
+          "label": {
+            "en": "Look over the broken gate and the yard",
+            "uk": "Оглянути виламану хвіртку й подвір'я"
+          },
+          "approach": "hunting",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "Among the hoofprints goes a heel with an iron rim. Nobody raiding in these parts would wear anything so loud.",
+            "uk": "Серед слідів ратиць видно підбор із залізною підківкою. На крадіжку худоби в таких гучних чоботях тутешні не ходять."
+          },
+          "bad": {
+            "en": "A dozen young men have since danced their war dance on the spot. You study it a long time and find your own prints.",
+            "uk": "Відтоді дванадцятеро парубків витанцювали тут свій бойовий гопак. Ви довго вивчаєте слід і впізнаєте власний."
+          }
+        },
+        {
+          "label": {
+            "en": "Stay out of a feud older than the fences",
+            "uk": "Не лізти у ворожнечу, старшу за тини"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The hurt lad lies on a bench with a wet rag over one eye and his ribs tied up in a shawl. His grandmother spoons broth into him and curses the other valley between spoonfuls. When she turns away he asks you in a whisper whether anyone has seen the miller's niece from over there.",
+        "uk": "Побитий хлопець лежить на лаві з мокрою шматою на оці, ребра стягнуті хусткою. Бабуся годує його юшкою й між ложками кляне сусідню долину. Щойно вона відвертається, він пошепки питає, чи не бачив хто тамтешньої мірошникової небоги."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Lay a comfrey poultice on his ribs",
+            "uk": "Прикласти до ребер живокіст"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "ally",
+          "risks": "sour",
+          "good": {
+            "en": "He breathes easier and is yours for life. “Don't let them burn anything,” he says. “She sleeps over there.”",
+            "uk": "Дихати стає легше, і тепер він ваш до скону. «Не дайте їм нічого палити», просить. «Вона там ночує»."
+          },
+          "bad": {
+            "en": "It was not comfrey. He itches so loudly that the grandmother drives you out with the broth ladle.",
+            "uk": "То був не живокіст. Хлопець чухається так гучно, що бабуся виганяє вас ополоником."
+          }
+        },
+        {
+          "label": {
+            "en": "Let him tell the night in his own order",
+            "uk": "Хай розповість про ту ніч, як пам'ятає"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "The man who beat him did not whistle first. “Our neighbours always whistle,” the boy says, hurt on their behalf.",
+            "uk": "Той, хто бив, спершу не свиснув. «Сусіди завжди свистять», каже хлопець, ще й ображений за них."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At dusk a red cow strolls in from the direction of the other valley, finds her own stall and sighs. She has walked home by herself, as half the stolen cows here do sooner or later. Someone has tied a cord full of small knots to her tail.",
+        "uk": "У сутінках із боку сусідньої долини причвалує руда корова, знаходить своє стійло й зітхає. Прийшла сама, як рано чи пізно приходить половина тутешніх крадених. Хтось прив'язав їй до хвоста мотузочок із дрібними вузликами."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Backtrack the cow while the trail is warm",
+            "uk": "Піти коровиним слідом, поки свіжий"
+          },
+          "approach": "scouting",
+          "stake": "wound",
+          "gives": "lead",
+          "risks": "tired",
+          "good": {
+            "en": "Her hoofmarks do not go straight to the other village. They swing round past the old mill, where a lamp is burning.",
+            "uk": "Слід веде не просто в те село. Він робить гак повз старий млин, а там горить каганець."
+          },
+          "bad": {
+            "en": "The cow has wandered through every bog on the way. You follow faithfully and arrive wearing most of them.",
+            "uk": "Корова дорогою обійшла всі болота. Ви сумлінно повторюєте її шлях і приносите більшу частину багна на собі."
+          }
+        },
+        {
+          "label": {
+            "en": "Puzzle out the knots on the cord",
+            "uk": "Розгадати вузлики на мотузочку"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "Big knots and small ones, side by side: somebody is counting cows, theirs against this valley's, and very neatly.",
+            "uk": "Великі вузлики й малі, парами. Хтось лічить корів, тамтешніх проти тутешніх, і то дуже охайно."
+          },
+          "bad": {
+            "en": "You declare it a curse. The yard panics, a pail goes over and you are the one who slips in it.",
+            "uk": "Ви оголошуєте, що це вроки. Двір у паніці, відро перекидається, і посковзуєтеся саме ви."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Through a crack in the mill wall: two old women on flour sacks, one from each valley. They share a pie and abuse each other's daughters-in-law. Between them lies a notched stick, and they are frowning at it.",
+        "uk": "Крізь шпарину в стіні млина видно двох бабусь на лантухах, по одній від кожної долини. Ділять пиріг і перемивають кісточки чужим невісткам. Між ними лежить карбована паличка, і обидві на неї хмуряться."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Cough politely and come in",
+            "uk": "Чемно кахикнути й увійти"
+          },
+          "stake": "standing",
+          "gives": "honest",
+          "good": {
+            "en": "The stick vanishes under a skirt. After a long stare they cut you a slice: whoever has seen may as well eat.",
+            "uk": "Паличка зникає під спідницею. Після довгого погляду вам відрізають шматок: хто побачив, той хай уже й їсть."
+          }
+        },
+        {
+          "label": {
+            "en": "Creep closer and hear them out",
+            "uk": "Підкрастися ближче й дослухати"
+          },
+          "approach": "stealth",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "“One gone that was nobody's turn,” says one. “Not mine,” says the other. Both are badly frightened.",
+            "uk": "«Корови нема, а черга нічия», каже перша. «Мої не брали», каже друга. Обидві не на жарт налякані."
+          },
+          "bad": {
+            "en": "A sack of bran comes down on your head. The old women are not slow with a broom for their age.",
+            "uk": "На голову вам з'їжджає мішок висівок. А мітлою баби орудують напрочуд жваво, як на свої літа."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Late at night the lad's grandmother ties on her kerchief, puts a heel of pie in her apron and slips out the back way, looking over her shoulder. For a woman who complains of her knees she goes along very briskly.",
+        "uk": "Пізно вночі хлопцева бабуся пов'язує хустку, кладе в пелену окраєць пирога й вислизає городами, раз у раз озираючись. Як на жінку, що вічно нарікає на коліна, чимчикує вона дуже прудко."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Trail her without cracking a twig",
+            "uk": "Піти назирці, не хруснувши гілкою"
+          },
+          "approach": "stealth",
+          "stake": "time",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "She goes to the mill, where the other valley's grandmother is waiting with a jug. They kiss on both cheeks.",
+            "uk": "Вона йде до млина, а там уже чекає з глечиком бабуся з тамтого боку. Вони тричі цілуються."
+          },
+          "bad": {
+            "en": "She lets you get close and then asks the darkness whether it has had any supper. There is nothing to say.",
+            "uk": "Вона підпускає вас ближче й питає в темряви, чи та вечеряла. Відповісти нічого."
+          }
+        },
+        {
+          "label": {
+            "en": "Offer to carry her lantern",
+            "uk": "Запропонувати понести їй ліхтар"
+          },
+          "stake": "standing",
+          "gives": "owed",
+          "good": {
+            "en": "She considers you, your boots and your silence, and hands it over. “To the mill,” she says. “And you never were there.”",
+            "uk": "Вона зважує поглядом вас і ваші чоботи та віддає ліхтар. «До млина», каже. «І вас там не було»."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "One way or another you end up at the mill table, and it comes out. For years the two grandmothers have settled whose boys go raiding, and how many heads, so that neither valley ever ends poorer. This week the notched stick is short by one, and neither of them sent anybody.",
+        "uk": "Хоч як, а ви опиняєтеся за столом у млині, і все випливає. Роками дві бабусі вирішують, чиї хлопці йдуть на здобич і по скільки голів, щоб жодна долина не збідніла. Цього тижня на паличці не сходиться одна карбівка, а обидві нікого не посилали."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Go back over the notches, turn by turn",
+            "uk": "Перелічити карбівки черга за чергою"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "sour",
+          "good": {
+            "en": "The missing cow went on fair day, between two proper turns. Whoever took her knew exactly when nobody would be looking.",
+            "uk": "Корова пропала в ярмарковий день, між двома законними чергами. Злодій точно знав, коли ніхто не пильнуватиме."
+          },
+          "bad": {
+            "en": "You lose count at the year of the big calving. Both old women start again from your great-grandfather.",
+            "uk": "Ви збиваєтеся на тому році, коли отелилися всі разом. Обидві бабусі починають спочатку, від прадіда."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask who else was ever told the custom",
+            "uk": "Спитати, кому ще колись казали про звичай"
+          },
+          "stake": "time",
+          "gives": "wary",
+          "good": {
+            "en": "They exchange a look. There was one guest, a charming buyer of hides, who stayed for supper twice not long ago.",
+            "uk": "Вони перезираються. Був один гість, солодкоязикий скупник шкур, двічі лишався вечеряти."
+          }
+        },
+        {
+          "label": {
+            "en": "Lay the knotted cord beside the stick",
+            "uk": "Покласти мотузочок біля палички"
+          },
+          "needs": "clue",
+          "stake": "standing",
+          "gives": "ally",
+          "good": {
+            "en": "Knot for notch they match, all but one. The other grandmother tied that one and sent the cow back as a warning.",
+            "uk": "Вузол у карб, усе сходиться, крім одного. Його зав'язала друга бабуся й відіслала корову, щоб застерегти подругу."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The grandmothers cannot call their boys off without admitting everything. Meanwhile, across the stream, the young men of the other valley are greasing clubs too, and somewhere among their sheds the outsider must have left traces.",
+        "uk": "Відкликати хлопців бабусі не можуть, бо тоді доведеться в усьому зізнатися. А за струмком тамтешні парубки вже й самі змащують дрючки, і десь коло їхніх хлівів напевно лишилися сліди чужинця."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Slip past their watchmen to the sheds",
+            "uk": "Прослизнути повз сторожу до хлівів"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "You pass between two watchmen arguing about dumplings and settle in a hayloft above the byre.",
+            "uk": "Ви проходите між двома сторожами, що сперечаються про вареники, і залягаєте на сіннику над коровником."
+          },
+          "bad": {
+            "en": "A goose takes you for a fox. You leave by the nettles with her beak still attached to your calf.",
+            "uk": "Гуска має вас за лиса. Ви відступаєте кропивою, а її дзьоб так і висить на литці."
+          }
+        },
+        {
+          "label": {
+            "en": "Walk in openly, carrying a milk pail",
+            "uk": "Зайти відкрито, з дійницею в руках"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "suspected",
+          "good": {
+            "en": "Nobody questions a pail. You learn that they are missing a heifer too, and blame the neighbours for it.",
+            "uk": "Людину з дійницею ніхто не чіпає. Ви дізнаєтеся, що й у них пропала телиця, і винуватять сусідів."
+          },
+          "bad": {
+            "en": "A woman asks which cow you mean to milk. You point at the bull.",
+            "uk": "Молодиця питає, котру корову ви зібралися доїти. Ви показуєте на бугая."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Below you a girl is whispering hotly to her brother. She saw the hide buyer drive off two beasts before dawn, one from each side. He wore iron on his heels and hummed. Her brother says nobody will believe a girl in love with the enemy.",
+        "uk": "Під вами дівчина гаряче шепоче щось братові. Вона бачила, як скупник шкур перед світом гнав дві голови, по одній з кожного боку. На підборах у нього дзвеніло залізо, і він мугикав. Брат каже, що закоханій у ворога ніхто не повірить."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Show yourself and take her side",
+            "uk": "Показатися й стати на її бік"
+          },
+          "approach": "leadership",
+          "stake": "time",
+          "gives": "deal",
+          "risks": "rift",
+          "good": {
+            "en": "The brother listens to a stranger sooner than to his sister. He will bring the young men to the mill, unarmed.",
+            "uk": "Чужих брат слухає охочіше, ніж сестру. Він приведе хлопців до млина без дрючків."
+          },
+          "bad": {
+            "en": "He swings the milking stool before asking questions. The girl stops him, but not the first time.",
+            "uk": "Він махає ослінчиком, перш ніж щось питати. Дівчина його спиняє, та не з першого разу."
+          }
+        },
+        {
+          "label": {
+            "en": "Say who has been asking after the miller's niece",
+            "uk": "Сказати, хто розпитував про мірошникову небогу"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "Her ears glow. If he can limp as far as the mill, she says, she will say all of it again in front of everyone.",
+            "uk": "Вуха в неї спалахують. Якщо він дошкандибає до млина, каже, то вона все повторить при людях."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "On the way back a girl with a basket of eggs blocks the path. She is from over there and in no mood to move. Ask your boys, she says, where a hide buyer drives cows before daylight, because she watched one go by with two.",
+        "uk": "На зворотній стежці дорогу вам заступає дівчина з кошиком яєць. Вона з тамтих і поступатися не збирається. Спитайте, каже, своїх, куди це скупник шкур жене корів удосвіта, бо повз неї він прогнав аж дві."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask her to say it again before both sides",
+            "uk": "Попросити повторити це перед усіма"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "shaken",
+          "good": {
+            "en": "She will, on one condition: a certain boy with sore ribs must be there to hear how brave she is.",
+            "uk": "Повторить, але з умовою: один хлопець із битими ребрами має чути, яка вона смілива."
+          },
+          "bad": {
+            "en": "She thinks you are mocking her and lets fly with an egg. She has an excellent arm.",
+            "uk": "Їй здається, що ви кепкуєте, і в повітря летить яйце. Рука в неї влучна."
+          }
+        },
+        {
+          "label": {
+            "en": "Buy the whole basket to keep her talking",
+            "uk": "Купити весь кошик, щоб не замовкала"
+          },
+          "stake": "coins",
+          "gives": "honest",
+          "good": {
+            "en": "With the eggs paid for she has time. The buyer hummed, clinked at the heels and took the market road.",
+            "uk": "Яйця оплачені, поспішати їй нікуди. Скупник мугикав, цокав підборами й звернув на базарний шлях."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask her to show where the two went by",
+            "uk": "Хай покаже, де їх прогнали"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "In the soft verge are two sets of cloven prints and, between them, the neat bite of a metal heel.",
+            "uk": "На м'якому узбіччі сліди двох корів, а між ними чіткі вм'ятини від кованого каблука."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Morning. Both valleys stand on the two banks of the stream with stakes and clubs. The grandmothers sit on a log between them, side by side, which has already caused alarm. The one who was beaten is being carried down to watch.",
+      "uk": "Ранок. Обидві долини стоять на двох берегах струмка з кілками й дрючками. Бабусі посередині сидять на колоді, пліч-о-пліч, що вже наробило переляку. Побитого несуть униз, щоб і він бачив."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Turn both crowds after the hide buyer",
+          "uk": "Повернути обидва гурти на скупника"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Make good the missing cows from the tally",
+          "uk": "Покрити пропажу за ліком і розійтися"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Let them fight and buy the cattle cheap",
+          "uk": "Хай б'ються, а худобу скупити за безцінь"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The two valleys march to market shoulder to shoulder and come back with both beasts and one iron-heeled boot. That evening each side begins planning, quietly, whose turn it is. The grandmothers pay you out of a stocking they share.",
+      "uk": "Долини йдуть на базар плече в плече й повертаються з обома коровами та одним підкованим чоботом. Надвечір кожен бік уже тихцем прикидає, чия тепер черга. Бабусі платять вам зі спільної панчохи."
+    },
+    "part": {
+      "en": "A cow goes each way to even the count, and the clubs return to the woodpiles. The buyer is far off and richer. Still, nobody else gets a lump, and the grandmothers press a coin and a cheese on you.",
+      "uk": "По корові переходить туди й сюди, лік вирівняно, дрючки повертаються в дрова. Скупник уже далеко й при грошах. Зате нових ґуль немає, а бабусі тицяють вам монети та сир."
+    },
+    "fail": {
+      "en": "Somebody throws a clod and after that there is no tally at all. You are chased out by both banks, which is the first thing they have done together. The grandmothers go home by different paths.",
+      "uk": "Хтось кидає грудку, і після неї вже не до ліку. Обидва береги гонять вас геть, і це перша їхня спільна справа. Бабусі вертаються додому різними стежками."
+    },
+    "dark": {
+      "en": "After the fight nobody has hands to spare for herding, and you take the beasts off at half price. The miller's niece sees you go by before daylight. She does not call out, she only looks at your heels.",
+      "uk": "Після бійки пасти худобу нікому, і ви забираєте її за півціни. Мірошникова небога бачить, як ви женете стадо вдосвіта. Вона нікого не гукає, тільки дивиться на ваші підбори."
+    },
+    "refused": {
+      "en": "You leave by the lower road. For a long way you can still hear the whetstone, and a cow lowing from the wrong side of the stream.",
+      "uk": "Ви йдете нижньою дорогою. Ще довго чути, як вжикає брусок і реве чиясь корова з не того берега."
+    }
+  }
+}

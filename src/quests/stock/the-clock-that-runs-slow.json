@@ -1,0 +1,255 @@
+{
+  "id": "the-clock-that-runs-slow",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "The clock that drags its feet", "uk": "Годинник, який нікуди не поспішає" },
+  "asker": { "en": "A fuller's wife with raw hands", "uk": "Жінка сукновала з червоними руками" },
+  "trouble": {
+    "en": "Since the town got a clock, the working day has stretched. We set out in the dark and get home in the dark, and the bell says all is fair. I can't prove a thing. My feet can, but nobody will take their word.",
+    "uk": "Відколи в нас завівся годинник, робочий день розтягнувся. Ідемо затемна, вертаємося затемна, а дзвін каже, що все чесно. Довести нічого не можу. Ноги мої можуть, та їм ніхто не повірить."
+  },
+  "truth": {
+    "en": "The clock keeper slows the works by day and hurries them by night. The cloth master pays him, himself squeezed by a buyer who counts every ell.",
+    "uk": "Доглядач годинника вдень його пригальмовує, а вночі підганяє. Платить йому сукнар, якого самого душить перекупник, що рахує кожен лікоть."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "She holds out her hands, cracked from the fulling vats, and then points at the tower. The new clock over the square says the shift is just beginning its afternoon. Her feet, she says, finished the afternoon long ago and are now working on tomorrow.",
+        "uk": "Вона простягає вам руки, порепані від чанів, а тоді показує на вежу. Новий годинник над площею каже, що в робітників щойно почалося пообіддя. Її ноги, каже вона, давно відробили пообіддя й тепер гарують уже за завтра."
+      },
+      "options": [
+        {
+          "label": { "en": "Burn a marked candle beside the clock", "uk": "Спалити біля годинника свічку з позначками" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The wax is gone past the third notch while the hand has crawled over barely two hours. Wax does not take bribes.", "uk": "Віск згорів уже нижче третьої риски, а стрілка ледве проповзла дві години. Віск хабарів не бере." },
+          "bad": { "en": "A draught from the fish stall eats your candle from one side, and the fishwife charges you for standing there.", "uk": "Протяг від рибного прилавка з'їдає свічку з одного боку, а торговка вимагає платню за місце." }
+        },
+        {
+          "label": { "en": "Sit in the square and count the strokes", "uk": "Сісти на площі й лічити удари" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "The hour drags on so long that two stallkeepers finish a whole quarrel and make it up. Then the bell strikes, as if on a whim.", "uk": "Година тягнеться так довго, що двоє крамарів устигають пересваритися й помиритися. Тоді дзвін б'є, ніби з примхи." }
+        },
+        { "label": { "en": "Tell her clocks are not the guild's business", "uk": "Сказати, що годинники гільдії не обходять" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "One candle or one afternoon will not turn a town. A measure nobody can argue with is needed, one that goes by the old rhythm and takes no orders from the tower. There is bread, there are hens, and there are the old women's spindles.",
+        "uk": "Одна свічка чи одне пообіддя містечко не переконає. Потрібна мірка, з якою не посперечаєшся: така, що живе за старим ладом і вежі не слухається. Є хліб, є кури, є веретена в старих жінок."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch when the hens go to roost", "uk": "Простежити, коли кури сідають на сідало" },
+          "approach": "taming", "stake": "wound", "gives": "clue",
+          "good": { "en": "The hens climb up to sleep while the tower still swears it is working time. Hens have never been to the council.", "uk": "Кури вмощуються спати, а вежа ще присягається, що робочий час. Кури ніколи не ходили до ради." },
+          "bad": { "en": "The rooster takes your interest in his wives very personally, and follows you across the yard with his spurs out.", "uk": "Півень сприймає вашу цікавість до його жінок дуже особисто й жене вас через двір шпорами вперед." }
+        },
+        {
+          "label": { "en": "Time the baker's loaves against the bell", "uk": "Звірити з дзвоном пекареві буханці" },
+          "approach": "herbalism", "stake": "time", "gives": "heard",
+          "good": { "en": "The baker swears her dough has never been slow before. Since the clock came, every batch is burnt by the noon stroke.", "uk": "Пекарка клянеться, що тісто в неї сроду не гаялося. Відколи годинник, на полуденний удар усе вже горить." },
+          "bad": { "en": "You open the oven to check, and the whole batch falls flat. Your apology costs the shop a morning.", "uk": "Ви відчиняєте піч глянути, і весь хліб сідає. Ваші вибачення коштують пекарні цілого ранку." }
+        },
+        {
+          "label": { "en": "Buy an old woman's hank of spun wool", "uk": "Купити в бабусі моток напряденої вовни" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "She has spun one hank by noon for thirty years. Now noon finds her halfway through the second.", "uk": "Тридцять літ вона пряла по мотку до полудня. Тепер полудень застає її на половині другого." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cloth master's yard steams and stinks. The fullers tread the vats with their heads down and glance at the foreman before they glance at you. Across the yard a narrow window shows the counting room and a ledger lying open.",
+        "uk": "Подвір'я сукнаря парує й смердить. Сукновали топчуться в чанах, не підводячи голів, і спершу зиркають на наглядача, а вже потім на вас. Крізь вузьке вікно видно контору й розгорнуту книгу."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip into the counting room", "uk": "Шмигнути в контору" },
+          "approach": "thievery", "stake": "standing", "gives": "lead", "risks": "noticed",
+          "good": { "en": "The ledger has a line marked “oil for the tower” with sums that would drown the tower in oil.", "uk": "У книзі є рядок «олія на вежу», і за такі гроші вежу можна було б у тій олії втопити." },
+          "bad": { "en": "The foreman finds you with your nose over the sums and walks you to the gate by the collar.", "uk": "Наглядач застає вас із носом у рахунках і виводить за комір до воріт." }
+        },
+        {
+          "label": { "en": "Pose as a buyer and ask about the hours", "uk": "Вдати покупця й спитати про години" },
+          "approach": "deceit", "stake": "time", "gives": "lead", "risks": "suspected",
+          "good": { "en": "The master, eager, promises your cloth sooner: his clock, he says with a wink, is very obliging.", "uk": "Сукнар охоче обіцяє тканину раніше: годинник у нього, каже й підморгує, дуже послужливий." },
+          "bad": { "en": "He asks which market your cloth goes to. You name one that burned down, and he notices.", "uk": "Він питає, на який торг ви возите. Ви називаєте той, що давно згорів, і він це помічає." }
+        },
+        {
+          "label": { "en": "Dress the fullers' cracked hands", "uk": "Змастити сукновалам порепані руки" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "Over the salve they mutter what they dare: whoever grumbles is not taken back on the next shift.", "uk": "Під мазь вони пошепки кажуть, на що зважуються: хто бурчить, того на наступну зміну не кличуть." },
+          "bad": { "en": "Your salve turns their fingers green. It will wash off, they are told, by a clock that runs properly.", "uk": "Від вашої мазі пальці зеленіють. Відмиється, пояснюють вам, як годинник почне йти по-людськи." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "A scent of money leads to a tavern where the clock keeper drinks alone on the cloth master's credit. He is a thin man with brass filings under his nails, and he talks to his mug about wheels and weights with great bitterness.",
+        "uk": "Грошовий слід веде до корчми, де доглядач годинника п'є на самоті в борг сукнаря. Сухорлявий чоловік з латунними ошурками під нігтями гірко розповідає своєму кухлю про коліщата й гирі."
+      },
+      "options": [
+        {
+          "label": { "en": "Praise his craft and let him talk", "uk": "Похвалити його ремесло й дати виговоритися" },
+          "approach": "haggling", "stake": "time", "gives": "honest",
+          "good": { "en": "He built that movement to keep true for a hundred years. Now, he says, he is made to teach it to lie.", "uk": "Він збудував той механізм, щоб сто літ не брехав. А тепер, каже, мусить власноруч учити його брехати." },
+          "bad": { "en": "He takes praise for mockery and pours what is left of the mug over your boots.", "uk": "Похвалу він приймає за глузування й виливає рештки кухля вам на чоботи." }
+        },
+        {
+          "label": { "en": "Pay off what he owes at the counter", "uk": "Заплатити його борг шинкарці" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "He stares at the slate wiped clean and says nobody has ever paid him for doing right.", "uk": "Він дивиться на витерту дошку з боргами й каже, що за чесність йому ще не платили." }
+        },
+        {
+          "label": { "en": "Keep watch on who joins his table", "uk": "Стежити, хто до нього підсяде" },
+          "approach": "stealth", "stake": "standing", "gives": "heard",
+          "good": { "en": "The cloth master sits, counts coins under the board and whispers that the buyer wants another bolt by the week's end.", "uk": "Підсідає сукнар, відлічує під столом монети й шепоче, що перекупникові до кінця тижня треба ще сувій." },
+          "bad": { "en": "The barmaid asks loudly what you are doing behind the barrel, and the whole room leans in.", "uk": "Шинкарка голосно питає, що ви забули за бочкою, і вся корчма нахиляється подивитися." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Nothing in the yard gave the master away, so you go to the tower itself. At its foot a boy waits with a pail of soup for the keeper, who has not come down in a week of suppers.",
+        "uk": "Подвір'я сукнаря нічого не виказало, тож ви йдете до самої вежі. Під нею переминається хлопчик із горщиком юшки для доглядача, який уже тиждень не спускається вечеряти."
+      },
+      "options": [
+        {
+          "label": { "en": "Carry the soup up in the boy's place", "uk": "Віднести юшку замість хлопця" },
+          "approach": "deceit", "stake": "wound", "gives": "honest",
+          "good": { "en": "The keeper eats without looking up and says to nobody that a clock should be wound, not bullied.", "uk": "Доглядач їсть, не підводячи очей, і каже в порожнечу, що годинник треба накручувати, а не муштрувати." },
+          "bad": { "en": "The ladder is older than the boy, and the soup arrives before you do, all over the lowest wheel.", "uk": "Драбина старша за хлопця, і юшка прибуває раніше за вас, просто на нижнє колесо." }
+        },
+        {
+          "label": { "en": "Ask the boy what he hears at night", "uk": "Спитати хлопчика, що він чує вночі" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Clanking, says the boy, and the master's voice telling someone faster, and then quieter, and then faster again.", "uk": "Брязкіт, каже хлопчик, і голос сукнаря: швидше, потім тихіше, а потім знову швидше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The council sits under a painted plaque of the tower, which they had carried in a procession when it was new. The head councillor polishes it with his sleeve while you speak and would sooner hear his mother slandered than his clock.",
+        "uk": "Рада засідає під мальованою дошкою з вежею, яку колись носили вулицями з процесією. Поки ви говорите, старший радний протирає її рукавом: він радше стерпить лайку на рідну матір, ніж на годинник."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay your measurements on the table", "uk": "Викласти на стіл свої виміри" },
+          "needs": "clue", "stake": "time", "gives": "inside",
+          "good": { "en": "He frowns at the numbers, then hands you the tower key, to prove you wrong in person.", "uk": "Він довго супиться над вашими підрахунками, а тоді віддає ключ від вежі: мовляв, самі переконаєтеся." }
+        },
+        {
+          "label": { "en": "Offer to polish up the clock's reputation", "uk": "Пообіцяти вберегти добре ім'я годинника" },
+          "approach": "oratory", "stake": "standing", "gives": "inside", "risks": "sour",
+          "good": { "en": "Nothing pleases him more than a guild come to defend his clock. You leave with the key and his blessing.", "uk": "Ніщо не тішить його так, як гільдія, що прийшла захищати годинник. Ви йдете з ключем і благословенням." },
+          "bad": { "en": "He hears an accusation in the compliment and reminds you who issues the guild licences here.", "uk": "У компліменті він чує звинувачення й нагадує, хто тут видає дозволи гільдіям." }
+        },
+        {
+          "label": { "en": "Ask the clerk which members owe the master", "uk": "Спитати писарчука, хто з радних винен сукнареві" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "Three of the five, says the clerk, and takes a sudden interest in the bottom of his inkwell.", "uk": "Троє з п'яти, каже писарчук і раптом дуже пильно заглядає на дно каламаря." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Inside the tower the great weights hang in the dark and the air smells of oil and old mice. Every tick echoes up the stairs. Behind the works you find a little shelf, a stub of chalk and a chair worn shiny.",
+        "uk": "Усередині вежі в темряві висять важкі гирі, пахне олією та старими мишами. Кожен цок котиться сходами вгору. За механізмом знаходяться поличка, огризок крейди й вигладжений до блиску стілець."
+      },
+      "options": [
+        {
+          "label": { "en": "Work out what the brass bob is for", "uk": "Розібратися, навіщо латунна бляшка на маятнику" },
+          "approach": "arcana", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Slid down the rod it drags the hours, slid up it gallops them. Two chalk scratches mark day and night.", "uk": "Бляшку вниз, і години повзуть, бляшку вгору, і мчать. На стрижні дві крейдяні риски: день і ніч." },
+          "bad": { "en": "The bob slips, the whole clock strikes thirteen, and the town below comes out in its nightshirts.", "uk": "Бляшка зісковзує, годинник б'є тринадцять, і внизу містечко висипає надвір у сорочках." }
+        },
+        {
+          "label": { "en": "Read the chalk on the wall", "uk": "Прочитати крейдяні записи на стіні" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Neat strokes by day, neat strokes by night, and beside each week a tally of coins taken and a tiny, sad face.", "uk": "Охайні рисочки вдень, охайні вночі, а біля кожного тижня лічба монет і крихітне сумне личко." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Without a key you must see the works from outside. After dark a lantern climbs inside the tower, stops behind the slit window, and the square hears a soft, hurried ticking.",
+        "uk": "Без ключа механізм можна побачити лише знадвору. Коли темніє, ліхтар піднімається вежею, спиняється за вузьким віконцем, і площа чує тихе, квапливе цокання."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb to the slit and look in", "uk": "Вилізти до віконця й зазирнути" },
+          "approach": "evasion", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "A thin man slides a little brass weight up the pendulum, sighs, and writes it down in chalk.", "uk": "Сухорлявий чоловік посуває латунний тягарець по маятнику вгору, зітхає й записує крейдою на стіні." },
+          "bad": { "en": "The gutter gives way. You descend the last stretch holding it, in full view of the night watchman.", "uk": "Ринва не витримує. Останній відтинок ви з'їжджаєте з нею в обіймах на очах у нічного сторожа." }
+        },
+        {
+          "label": { "en": "Count the night ticks against a candle", "uk": "Звірити нічний цокіт зі свічкою" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "The night hands run as if chased by dogs. By morning the whole town will have slept half a night.", "uk": "Уночі стрілки мчать, ніби за ними женуться пси. До ранку місто проспить лише пів ночі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Word has got about. At dusk the keeper comes to find you, clutching his winding key to his chest, and behind him the cloth master, with the face of one who has not slept since the buyer last came.",
+        "uk": "Чутки розійшлися. Присмерком доглядач сам знаходить вас, притискаючи до грудей заводний ключ, а слідом сукнар із лицем людини, яка не спала від останнього приїзду перекупника."
+      },
+      "options": [
+        {
+          "label": { "en": "Hear the master out about the buyer", "uk": "Вислухати сукнаря про перекупника" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "The buyer pays by the ell and subtracts by the ell. One short bolt, and the master loses the whole season.", "uk": "Перекупник платить за лікоть і відраховує за лікоть. Бракне одного сувою, і пропав увесь рік." }
+        },
+        {
+          "label": { "en": "Bring the fullers to stand beside you", "uk": "Привести сукновалів, щоб стали поряд" },
+          "needs": "ally", "stake": "standing", "gives": "won",
+          "good": { "en": "They come still wet to the knees and stand in silence. The master looks at their feet a long while.", "uk": "Приходять мокрі по коліна й мовчки стають поруч. Сукнар довго дивиться на їхні ноги." }
+        },
+        {
+          "label": { "en": "Threaten to tell the whole town", "uk": "Пригрозити показати все місту" },
+          "approach": "intimidation", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "The master blanches and asks what the guild would take to forget. The keeper looks almost hopeful.", "uk": "Сукнар блідне й питає, скільки візьме гільдія, аби забути. Доглядач дивиться майже з надією." },
+          "bad": { "en": "The master says a clock belongs to the council and a guild belongs nowhere. The keeper hides.", "uk": "Сукнар заявляє, що годинник належить раді, а гільдія тут узагалі ніхто. Доглядач ховається." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Noon in the square, or what the tower calls noon. The council files out to admire it, the fullers gather in wet aprons, the buyer unrolls his measuring rod, and everyone looks up at the hand, waiting for it to move.",
+      "uk": "Полудень на площі, принаймні так каже вежа. Рада виходить помилуватися, сукновали збираються в мокрих фартухах, перекупник розгортає мірний прут, і всі задирають голови, чекаючи, чи ворухнеться стрілка."
+    },
+    "options": [
+      { "label": { "en": "Prove the cheat to the square by candle", "uk": "Довести площі обман свічкою" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Bluff the buyer into paying for true hours", "uk": "Обдурити перекупника, щоб платив за чесні години" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Take the master's purse and praise the clock", "uk": "Взяти гаманець сукнаря й похвалити годинник" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Before the bell has stopped, the cheat is over. The keeper climbs up and sets the bob true with his own hands, looking younger. The buyer grumbles and pays for honest hours, and the fuller's wife walks home while the sun is still on the roofs.",
+      "uk": "Ще не відгув дзвін, а обманові вже кінець. Доглядач лізе нагору й власноруч ставить бляшку на місце, ніби скинув десяток літ. Перекупник бурчить, але платить за чесні години, а жінка сукновала йде додому, поки сонце ще на дахах."
+    },
+    "part": {
+      "en": "The council agrees to have the clock “looked at” by a committee, which will meet in due course. Still, the keeper has stopped touching the bob at night. The fullers get out a little earlier and keep quiet about it, and the guild is paid.",
+      "uk": "Рада погоджується, що годинник «оглянуть», для чого створить комісію, яка колись збереться. Та доглядач по ночах бляшки вже не чіпає. Сукновали виходять трохи раніше й мовчать про це, а гільдії платять."
+    },
+    "fail": {
+      "en": "The hand moves exactly when it should, out of spite, and the councillor claps. Your candle looks foolish and so do you. The fuller's wife goes back to the vats, and the guild goes unpaid.",
+      "uk": "Стрілка, мов на злість, рухається саме тоді, коли треба, і радний плеще в долоні. Ваша свічка виглядає по-дурному, ви теж. Жінка сукновала вертається до чанів, а гільдія лишається без платні."
+    },
+    "dark": {
+      "en": "You tell the square the tower is as true as the stars and pocket the master's thanks. The buyer gets his bolts and the fullers their long nights. The woman who asked you does not look up from her vat when you pass.",
+      "uk": "Ви повідомляєте площі, що вежа точна, як зірки, і ховаєте в кишеню подяку сукнаря. Перекупник дістане свої сувої, а сукновали довгі ночі. Жінка, що вас кликала, не підводить голови від чана, коли ви минаєте."
+    },
+    "refused": {
+      "en": "You leave her in the square rubbing one foot against the other. The tower strikes an hour that has, by her count, already struck twice.",
+      "uk": "Ви лишаєте її посеред площі, де вона тре ногу об ногу. Вежа б'є годину, яка за її лічбою вже двічі пробила."
+    }
+  }
+}

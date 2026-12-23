@@ -1,0 +1,184 @@
+{
+  "id": "the-hostage-nobody-wants",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "Take him back, please", "uk": "Заберіть його, благаю" },
+  "asker": { "en": "A robber with rings under his eyes", "uk": "Розбійник із синцями під очима" },
+  "trouble": {
+    "en": "We took a rich man's uncle for ransom, and the family doesn't write. He has swept the camp, he counts our arrows, he wakes us at dawn. Take him off us. They'll pay you. We'd pay you.",
+    "uk": "Ми взяли за викуп дядька одного багатія, а рідня мовчить. Він вимів увесь табір, перелічує наші стріли й піднімає нас на світанку. Заберіть його. Рідня вам заплатить. І ми доплатимо."
+  },
+  "truth": {
+    "en": "He was the family's steward for forty years and they are glad of the rest. Here at last someone does as he says, and he has no wish to leave.",
+    "uk": "Він сорок літ порядкував у домі, і рідня рада відпочинку. Тут нарешті хтось його слухається, і йти звідси він не має жодної охоти."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A man with a club steps out from the ditch, yawning so widely that the threat is lost. He does not want your purse. He wants you to take a hostage, a rich man's uncle, who is this very minute drawing up a chore list in their camp.",
+        "uk": "З канави вилазить чоловік із дрючком і позіхає так, що вся погроза розвіюється. Ваш гаманець йому не треба. Треба, щоб ви забрали заручника, дядька багатія, який саме зараз у таборі складає список робіт."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow him and see this camp", "uk": "Піти за ним і глянути на табір" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He walks you through the bushes, stopping twice to wipe his feet on a mat that someone has laid there.", "uk": "Він веде вас крізь кущі й двічі спиняється витерти ноги об рядно, яке хтось там постелив." }
+        },
+        {
+          "label": { "en": "Say a few calming words over his nerves", "uk": "Замовити йому нерви добрим словом" },
+          "approach": "rites", "stake": "standing", "gives": "heard",
+          "good": { "en": "His shoulders drop. The worst part, he confides, is that the old man is nearly always right.", "uk": "Плечі в нього опускаються. Найгірше, зізнається він, що старий майже завжди має рацію." },
+          "bad": { "en": "Halfway through he begins to weep and wipes his nose on your cloak, which does nobody any good.", "uk": "Посередині він починає схлипувати й сякається у ваш плащ, що нікому не допомагає." }
+        },
+        { "label": { "en": "Wish him luck with his guest", "uk": "Побажати йому терпіння з гостем" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The camp is washing day. Shirts hang in a row by size, a robber scrubs a pot under supervision, and a rota is nailed to a tree. The hostage, a small neat man with a ladle for a sceptre, asks if you have wiped your boots.",
+        "uk": "У таборі день прання. Сорочки висять за зростом, один розбійник шкребе казан під наглядом, а на дереві прибитий розклад. Заручник, охайний дідок із черпаком замість берла, питає, чи витерли ви чоботи."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the rota on the tree", "uk": "Прочитати розклад на дереві" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Every name is there, and beside each a small mark for praise. The old man's name has none, though its box is carefully ruled.", "uk": "Тут усі імена, і біля кожного позначка за старанність. Біля дідового імені порожньо, хоч клітинку для позначок акуратно накреслено." }
+        },
+        {
+          "label": { "en": "Charm the camp dog into leading you to his tent", "uk": "Приманити табірного пса, щоб провів до намету" },
+          "approach": "taming", "stake": "wound", "gives": "lead",
+          "good": { "en": "The dog, freshly bathed and unhappy about it, takes you straight to a chest under the old man's blanket.", "uk": "Щойно викупаний і тим ображений пес веде вас просто до скрині під дідовою ковдрою." },
+          "bad": { "en": "The dog is loyal to the new order and bites you for walking on the swept path.", "uk": "Пес вірний новому ладу й кусає вас за те, що пройшли по виметеній стежці." }
+        },
+        {
+          "label": { "en": "Slip into the tent while he inspects the pot", "uk": "Шмигнути в намет, поки він оглядає казан" },
+          "approach": "thievery", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "Under the blanket, a chest. On top, a bundle tied with tape and labelled in a tiny hand: “Household, forty years”.", "uk": "Під ковдрою скриня, а зверху пачка, перев'язана стрічкою й підписана дрібним почерком: «Господарство, сорок літ»." },
+          "bad": { "en": "He returns early and asks whether it is your habit to enter other people's rooms without knocking.", "uk": "Він вертається зарано й питає, чи це у вас така звичка, заходити в чужі покої без стуку." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The chest holds ledgers, keys without locks and a letter of thanks that was never sent. Every page is about a great house: who drank too much, whose boots leaked, how many spoons there were.",
+        "uk": "У скрині лежать господарські книги, ключі без замків і так і не надісланий лист подяки. Усі сторінки про великий дім: хто забагато пив, у кого текли чоботи, скільки було ложок."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the last page of the last ledger", "uk": "Прочитати останню сторінку останньої книги" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "Under the date he left, one line: they held the door for me and nobody asked when I was coming back.", "uk": "Під днем від'їзду один рядок: мені притримали двері, і ніхто не спитав, коли вернуся." }
+        },
+        {
+          "label": { "en": "Put a spoon in your pocket to test him", "uk": "Сховати ложку й подивитися, чи помітить" },
+          "approach": "thievery", "stake": "wound", "gives": "clue",
+          "good": { "en": "He counts them that evening, goes pale, recounts, and looks happier than at any time today.", "uk": "Увечері він перелічує, блідне, перелічує знову і виглядає щасливішим, ніж за весь день." },
+          "bad": { "en": "He knows where every spoon is without looking, and raps your knuckles with the ladle.", "uk": "Де яка ложка, він знає не дивлячись, і лупить вас черпаком по пальцях." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The old man's things are still a mystery, so you join the band round the pot. They complain in whispers. One has been made to comb his beard, another has been promoted to keeper of the salt and is secretly proud of it.",
+        "uk": "Дідові пожитки лишилися для вас загадкою, тож ви сідаєте до гурту біля казана. Жаліються пошепки. Одного змусили розчесати бороду, другого призначили доглядачем солі, і він крадькома цим пишається."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell them the old man says they are lazy", "uk": "Сказати, нібито старий зве їх ледарями" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "To the man they defend him: without him the porridge burns. Somebody adds that he cried once over a torn sock.", "uk": "Вони всі стають за нього горою: без нього каша горить. Хтось додає, що якось він плакав над подертою шкарпеткою." },
+          "bad": { "en": "They believe you, grab their weapons and then, on second thought, apologise to the pot.", "uk": "Вам вірять, хапають зброю, а тоді, подумавши, перепрошують у казана." }
+        },
+        {
+          "label": { "en": "Share their supper and listen", "uk": "Повечеряти з ними й послухати" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "At home, says the cook of the band, they held the door for him when he left. He mentions it often.", "uk": "Вдома, каже ватажків кашовар, йому притримали двері, коли він ішов. Старий це часто згадує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A boy from the great house arrives with a letter and a bag that clinks. The family sends their warmest wishes and a very generous sum, for the robbers to keep him a little longer. For good, if convenient.",
+        "uk": "Хлопчик із великого дому приносить листа й торбинку, що дзвенить. Рідня щиро вітає й шле щедру суму, аби розбійники потримали його ще трохи. Якщо не важко, то хоч назавжди."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the letter to the old man softly", "uk": "Тихенько прочитати листа старому" },
+          "approach": "rites", "stake": "time", "gives": "honest",
+          "good": { "en": "He listens with his hands folded and then says he had thought so. He had thought so for some years.", "uk": "Він слухає, склавши руки, а тоді каже, що так і гадав. Уже кілька літ так гадає." },
+          "bad": { "en": "You read it in the voice for funeral notices, and half the camp takes off their hats.", "uk": "Ви читаєте голосом, яким оголошують похорон, і пів табору скидає шапки." }
+        },
+        {
+          "label": { "en": "Tell him the family cannot manage without him", "uk": "Сказати, що рідня без нього пропадає" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He brightens and asks which roof is leaking. You name one and he asks which side, so you name that too.", "uk": "Він оживає й питає, котрий дах тече. Ви кажете навмання, а він питає, з якого боку, і ви називаєте й бік." },
+          "bad": { "en": "He asks who now has charge of the pantry key. You guess, and guess wrong.", "uk": "Він питає, хто тепер ключник у коморі. Ви відповідаєте навмання й не влучаєте." }
+        },
+        {
+          "label": { "en": "Show him you know why he came away", "uk": "Дати зрозуміти, що знаєте, чого він тут" },
+          "needs": "truth", "stake": "time", "gives": "deal",
+          "good": { "en": "The ladle stops in mid-air. Nobody, he says after a while, has ever asked him to stay either.", "uk": "Черпак завмирає в повітрі. Лишитися, каже він згодом, теж ніхто ніколи не просив." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Dusk, and the old man has started to plan the robbers' future: a proper roof, two shifts and a fund for lame members. The leader watches him with horror and, if you look closely, a little hope.",
+        "uk": "Сутеніє, а старий уже будує розбійникам майбутнє: справжній дах, дві зміни й скарбничку для кульгавих. Ватажок слухає з жахом і, якщо придивитися, з крихтою надії."
+      },
+      "options": [
+        {
+          "label": { "en": "Bring the camp dog and let it choose", "uk": "Привести табірного пса: хай сам обирає" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The dog lies down on the old man's feet. The leader sighs as though a jury had spoken.", "uk": "Пес лягає старому на ноги. Ватажок зітхає, наче почув вирок." },
+          "bad": { "en": "The dog chooses the laundry and drags three clean shirts into the mud.", "uk": "Пес обирає прання й тягне три чисті сорочки в болото." }
+        },
+        {
+          "label": { "en": "Ask the leader what he would miss", "uk": "Спитати ватажка, чого йому бракуватиме" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "Hot porridge, says the leader at once, and then looks over his shoulder to make sure nobody heard.", "uk": "Гарячої каші, відразу каже ватажок і озирається, чи ніхто не чув." }
+        },
+        {
+          "label": { "en": "Offer him back the thanks he never sent", "uk": "Повернути йому так і не надісланий лист подяки" },
+          "needs": "lead", "stake": "standing", "gives": "ally",
+          "good": { "en": "He reads his own words, folds them small and says it was a badly written letter, which it was not.", "uk": "Він перечитує власні слова, складає папірець у дрібний квадратик і каже, що лист поганий, хоч це неправда." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Supper is served, on time for once. The old man stands at the head of the log with the family's bag in front of him, the robbers hold their spoons and wait for leave to eat, and the decision is yours.",
+      "uk": "Вечеря, як не дивно, вчасно. Старий стоїть на чолі колоди з торбинкою від рідні перед собою, розбійники тримають ложки й чекають дозволу їсти, а вирішувати вам."
+    },
+    "options": [
+      { "label": { "en": "Hold a solemn farewell that frees him to go", "uk": "Справити врочисті проводи, щоб пішов сам" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Walk him home by the long road and let them talk", "uk": "Повести додому кружною дорогою" }, "kind": "safe" },
+      { "label": { "en": "Keep the family's bag and leave him here", "uk": "Забрати торбинку рідні й лишити його тут" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "They give him a ladle and a long speech, and the leader weeps. He walks home with his chin up, to announce he will keep the house on three days a week and the camp on the rest. Both sides pay you gladly.",
+      "uk": "Йому вручають черпак і довгу промову, а ватажок пускає сльозу. Старий іде додому з піднятою головою оголосити, що три дні на тиждень порядкуватиме в домі, а решту в таборі. Платять вам із радістю обидва боки."
+    },
+    "part": {
+      "en": "He comes along, complaining of the road, your packing and your knots. The family opens the door with tight smiles. They pay what they promised and hand you a list of things he has already found wrong.",
+      "uk": "Він плентається з вами й гудить дорогу, ваші клунки й вузли. Рідня відчиняє з кислими усмішками, платить обіцяне й віддає список вад, які він уже встиг знайти."
+    },
+    "fail": {
+      "en": "Your speech goes wrong and the old man declares you badly organised. He sends you off with a written list of faults, and the leader, who now has nobody else to blame, chases you with his club.",
+      "uk": "Промова йде навскоси, і старий оголошує, що у вас нема жодного ладу. Виряджає вас із письмовим переліком хиб, а ватажок, якому більше нема на кому зігнати злість, женеться з дрючком."
+    },
+    "dark": {
+      "en": "You pocket the family's coins and wish the camp joy of him. Behind you the ladle strikes a pot and a voice reads out tomorrow's duties. The leader looks after you and says nothing at all.",
+      "uk": "Ви ховаєте торбинку за пазуху й зичите табору щастя з таким добром. За спиною черпак б'є в казан і голос читає завтрашні обов'язки. Ватажок мовчки дивиться вам услід."
+    },
+    "refused": {
+      "en": "You walk on. Behind you a high, patient voice asks who has left a wet sock on the log, and the whole wood holds its breath.",
+      "uk": "Ви йдете далі. Позаду тонкий терплячий голос питає, чия мокра шкарпетка на колоді, і весь ліс затамовує подих."
+    }
+  }
+}

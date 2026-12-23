@@ -1,0 +1,342 @@
+{
+  "id": "gifts-for-an-unmarked-grave",
+  "size": "adventure",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "Socks for a stranger",
+    "uk": "Шкарпетки для незнайомця"
+  },
+  "asker": {
+    "en": "A gravedigger with a loaf",
+    "uk": "Гробар із хлібиною під пахвою"
+  },
+  "trouble": {
+    "en": "I buried a traveller nobody knew. Since then things turn up on the mound: bread, socks, once a fine pair of boots. I put them all in a box. I can't eat a dead man's loaf for ever. Whose is it?",
+    "uk": "Поховав я подорожнього, якого ніхто не знав. Відтоді на горбику щось з'являється: хліб, шкарпетки, раз навіть добрячі чоботи. Складаю все в скриню. Не можу ж я довіку доїдати за покійником! Чиє це?"
+  },
+  "truth": {
+    "en": "A carter ran the stranger down in the dark, brought him to the graveyard gate and told nobody. He has been paying him back in the only way he could think of.",
+    "uk": "Візник поночі збив незнайомця, довіз до цвинтарної брами й нікому не сказав. Відтоді розплачується з ним, як тільки зумів придумати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The gravedigger lifts the lid of the box in his shed. Heels of bread gone hard, three pairs of socks, a clay whistle, and boots whose soles have never touched ground. He found the man at the gate, he says, laid out straight with his hands folded, and someone had put a sack under his head.",
+        "uk": "Гробар піднімає в повітці віко скрині. Зачерствілі окрайці, три пари шкарпеток, глиняний свищик і чоботи з підошвами, що ще землі не торкалися. Чоловіка він знайшов під брамою: лежав рівненько, руки складені, а під головою хтось примостив мішок."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Price the boots with the village cobbler",
+            "uk": "Показати чоботи сільському шевцю"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "sour",
+          "good": {
+            "en": "His own work. A man paid in small coins, didn't haggle, didn't try them on, and they were not his size.",
+            "uk": "Його робота. Чоловік платив дрібняками, не торгувався й не міряв, а розмір був явно не його."
+          },
+          "bad": {
+            "en": "The cobbler takes it that you doubt his stitching and lectures you on welts until the lamp wants oil.",
+            "uk": "Швець вирішує, що ви гудите його шви, і тлумачить про ранти, доки в каганці не кінчається олія."
+          }
+        },
+        {
+          "label": {
+            "en": "Look again at the sack that was his pillow",
+            "uk": "Ще раз оглянути мішок з-під голови"
+          },
+          "approach": "survival",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "Oats in the seam, and a smear of axle grease. Whoever laid him down travels with a horse and a cart.",
+            "uk": "У шві вівсяні зерна, на боці пляма колісної мазі. Той, хто його клав, їздить кіньми."
+          },
+          "bad": {
+            "en": "The mice have had it all this while. It tells you a lot about mice.",
+            "uk": "Увесь цей час у мішку гуляли миші. Тепер ви багато знаєте про мишей."
+          }
+        },
+        {
+          "label": {
+            "en": "Advise him to eat the bread and ask nothing",
+            "uk": "Порадити доїдати хліб і не питати"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the mound lies a new gift, still warm: a flat cake wrapped in a clean rag. The gravedigger's dog is eating one end of it. Down the lane beyond the gate, wheel ruts swing toward the graveyard wall and swing away again.",
+        "uk": "На горбику свіжий дарунок, ще теплий: перепічка в чистій ганчірці. Гробарів пес уже доїдає її з краю. За брамою вузькі колії завертають аж під цвинтарну огорожу й відвертають назад."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Keep watch behind the yew until someone comes",
+            "uk": "Чатувати за тисом, поки хтось прийде"
+          },
+          "approach": "stealth",
+          "stake": "time",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "A broad man climbs the wall with a jug, stands bareheaded and talks to the mound about the price of oats.",
+            "uk": "Кремезний чоловік перелазить огорожу з глечиком, стає без шапки й розповідає горбикові, почім нині овес."
+          },
+          "bad": {
+            "en": "You sneeze. Something heavy drops back over the wall and runs, leaving half a jug of milk on the stones.",
+            "uk": "Ви чхаєте. Щось важке сигає назад через мур і тікає, лишивши на камінні пів глечика молока."
+          }
+        },
+        {
+          "label": {
+            "en": "Follow the ruts back to whose yard they reach",
+            "uk": "Піти по коліях, чиє то подвір'я"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "lead",
+          "good": {
+            "en": "They end at a carter's gate. On the line by the house hang grey socks of the very same knit.",
+            "uk": "Колії впираються у візникові ворота. На шнурку біля хати сушаться сірі шкарпетки тієї самої в'язки."
+          },
+          "bad": {
+            "en": "They cross a dozen others. A goose guarding the crossing takes a personal dislike to your calf.",
+            "uk": "Вони губляться серед десятка інших. Гусак, що стереже перехрестя, незлюбив саме вашу литку."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Word at the well is that a certain carter's horse has turned peculiar. Every time it passes the graveyard it stops at the gate of its own accord and will not budge. The carter used to sing on the road. Now he goes the long way, an hour round, and his wife complains of it loudly.",
+        "uk": "Біля криниці кажуть, що в одного візника здивачів кінь. Щоразу біля цвинтаря сам стає під брамою й ані руш. Візник колись співав у дорозі, а тепер робить гак на цілу годину, і жінка голосно на це нарікає."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask the wife what else has changed at home",
+            "uk": "Розпитати жінку, що ще змінилося вдома"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "suspected",
+          "good": {
+            "en": "He wakes before the cock, bakes, and badly. He has asked her to teach him to turn a heel.",
+            "uk": "Встає до півнів і пече, та ще й паскудно. Просив навчити його вив'язувати п'ятку."
+          },
+          "bad": {
+            "en": "She decides you mean another woman, and gets out the oven fork to hear the name.",
+            "uk": "Вона вирішує, що йдеться про іншу жінку, і бере рогач, аби почути ім'я."
+          }
+        },
+        {
+          "label": {
+            "en": "Lead the horse past the gate yourselves",
+            "uk": "Самим провести коня повз браму"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "At the gate it halts, lowers its nose to one paving stone and waits, as a horse does that has been made to stand there.",
+            "uk": "Під брамою кінь стає, нахиляє морду до одного каменя й жде, як жде худобина, яку там колись довго тримали."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask after oats, at the price heard over the wall",
+            "uk": "Завести мову про овес, за тією ціною з-за муру"
+          },
+          "needs": "inside",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "The carter's neighbour confirms it: only one man in the parish pays that much, and grumbles to anyone who lies still.",
+            "uk": "Візників сусід підтверджує: стільки за овес платить один чоловік на всю округу, і жаліється кожному, хто не тікає."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "His wife has begun to think. There was a night, she says, when he came home without his sack, in a hat she did not know, and washed the cart by lantern. She asked nothing, being asleep for the most part. She is wide awake now and she would like you to stay away from her husband.",
+        "uk": "Візникова жінка замислюється. Була ніч, каже, коли він приїхав без мішка, в якійсь чужій шапці, та мив воза при ліхтарі. Вона нічого не спитала, бо більше спала, ніж бачила. Тепер вона зовсім прокинулася й воліла б, щоб ви дали її чоловікові спокій."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Promise nobody will drag him off in the night",
+            "uk": "Пообіцяти, що його не поволочуть серед ночі"
+          },
+          "stake": "standing",
+          "gives": "deal",
+          "good": {
+            "en": "She thinks it through, then fetches the hat herself. It is not his. It is a traveller's, with a name inked in the lining.",
+            "uk": "Вона зважує й сама виносить шапку. Не чоловікову, а дорожню, з виведеним чорнилом іменем на підкладці."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell her what a secret does to a man",
+            "uk": "Пояснити, що таємниця робить із людиною"
+          },
+          "approach": "leadership",
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "“He's down two notches on his belt,” she agrees, and goes to call him to the table.",
+            "uk": "«Пояс уже на дві дірки затягує», погоджується вона й іде кликати його до столу."
+          },
+          "bad": {
+            "en": "She has a saying ready about people who poke in other folk's pots, and shuts the door.",
+            "uk": "У неї напоготові приказка про тих, хто зазирає в чужі горщики, і двері зачиняються."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The gravedigger has been turning things over in the box. Inside one boot, stuffed down to the toe, is a second rag, and in it a tin cup with letters scratched round the rim. It is not new at all. It was the dead man's own, and someone has kept it until lately.",
+        "uk": "Гробар перебирає речі в скрині. У носаку одного чобота знаходиться ганчірка, а в ній бляшане горнятко з видряпаними по вінцях літерами. Воно зовсім не нове. То власність покійного, і хтось донедавна тримав його в себе."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Make out the lettering on the cup",
+            "uk": "Розібрати напис на горнятку"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "A name, and under it “from your sister”, with the mark of a weavers' town two days' walk away.",
+            "uk": "Ім'я, нижче «від сестри» й тавро ткацького містечка за два дні ходу."
+          },
+          "bad": {
+            "en": "Years of soup have worn it away. You read one letter and argue about it over supper.",
+            "uk": "Роки юшки стерли все. Ви розбираєте одну літеру й до вечері сперечаєтеся, котра вона."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask round the inn who drank from such a cup",
+            "uk": "Спитати в корчмі, хто пив із такого горнятка"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "deal",
+          "good": {
+            "en": "The alewife remembers him: a weaver, walking to his sister's, who paid with a song because he was short.",
+            "uk": "Шинкарка його пригадує: ткач, ішов до сестри й розплатився піснею, бо бракувало мідяків."
+          },
+          "bad": {
+            "en": "Every drinker claims the cup once he learns you might be buying drinks to jog his memory.",
+            "uk": "Кожен пияк визнає горнятко своїм, щойно чує, що за спогади можуть налити."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Towards dusk you find the carter himself on the graveyard bench, turning a loaf in his hands. He does not get up. He says he only likes the quiet here, and then, without being asked, that the road by the wall is very dark and a person can walk on it in a dun cloak.",
+        "uk": "Надвечір самого візника знаходите на лавці коло цвинтаря, він крутить у руках буханець. Не підводиться. Каже, що просто любить тутешню тишу, а тоді, хоч ніхто не питав, що дорога під муром дуже темна, а по ній хтось може йти в бурій свитці."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sit by him and leave the silence alone",
+            "uk": "Сісти поруч і не квапити"
+          },
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "Somewhere in the second half of the loaf it comes out: the bump, the lantern, the gate, the knock he did not give.",
+            "uk": "Десь на другій половині буханця з нього виходить усе: удар, ліхтар, брама і стук, на який він не зважився."
+          }
+        },
+        {
+          "label": {
+            "en": "Lay the boots in his lap and wait",
+            "uk": "Покласти йому на коліна чоботи"
+          },
+          "needs": "lead",
+          "stake": "standing",
+          "gives": "honest",
+          "good": {
+            "en": "He strokes the leather. “The man's own were through at the toe,” he says, and there is no unsaying it.",
+            "uk": "Він гладить шкіру. «У того свої були з дірками», каже, і назад цього слова вже не забрати."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him firmly what he must do now",
+            "uk": "Твердо сказати, що він тепер мусить зробити"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "ally",
+          "risks": "rift",
+          "good": {
+            "en": "He is a man used to being told where to deliver. He nods and asks what day and to whom.",
+            "uk": "Чоловік звик, що йому кажуть, куди везти. Киває й питає, коли і кому."
+          },
+          "bad": {
+            "en": "He stands, bigger than he looked sitting, says it was a fine evening, and walks off with the loaf.",
+            "uk": "Він підводиться, куди більший, ніж здавався сидячи, каже, що вечір гарний, і йде собі з буханцем."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The gravedigger brings the box out and sets it by the mound. The carter has come too and stays by the gate. Somewhere the dead man may have people who still leave the door off the latch.",
+      "uk": "Гробар виносить скриню й ставить біля горбика. Підійшов і візник, топчеться під брамою. Десь у покійного, може, лишилися рідні, які досі не беруть двері на засув."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Bring the carter to say it and send word to the kin",
+          "uk": "Домогтися, щоб візник признався й рідні дали знати"
+        },
+        "kind": "risk",
+        "approach": "oratory"
+      },
+      {
+        "label": {
+          "en": "Cut a marker and leave the rest between them",
+          "uk": "Витесати хрест, а решту лишити між ними"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The carter says it aloud, to the gravedigger first, then to the elder. He will drive to find the kin himself and take the box, boots and all. The horse stops at the gate, waits, and goes on. The village had promised to pay for a quiet graveyard, and pays without grumbling.",
+      "uk": "Візник каже все вголос, спершу гробареві, тоді старості. Сам поїде шукати родину й повезе скриню, з чобітьми разом. Кінь стає під брамою, постоює й рушає далі. Громада, яка обіцяла заплатити за лад, платить без бурчання."
+    },
+    "part": {
+      "en": "A wooden marker goes up, blank for now with room below. The gifts keep coming, and the gravedigger is told to give the bread to the poor with a clear conscience. You get your pay and a pair of socks.",
+      "uk": "На горбику стає дерев'яний хрест, поки без напису, з місцем під нього. Дарунки носять і далі, а гробареві велено з чистим сумлінням роздавати хліб убогим. Вам дають платню й пару шкарпеток."
+    },
+    "fail": {
+      "en": "The carter denies everything, loudly, in front of too many people, and whips up the horse. It goes three paces and stops at the gate. The gravedigger gets no answer and you get no pay.",
+      "uk": "Візник при цілому гурті кричить, що нічого не знає, і шмагає коня. Той ступає тричі й стає під брамою. Гробар лишається без відповіді, а ви без платні."
+    },
+    "refused": {
+      "en": "The gravedigger nods, breaks a crust off and chews it without pleasure, looking at the gate.",
+      "uk": "Гробар киває, відламує скоринку й жує без жодної втіхи, поглядаючи на браму."
+    }
+  }
+}

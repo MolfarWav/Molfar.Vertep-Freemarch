@@ -1,0 +1,243 @@
+{
+  "id": "the-tithe-barn-fire",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "The tithe barn burned", "uk": "Згоріла десятинна клуня" },
+  "asker": { "en": "The village elder", "uk": "Староста" },
+  "trouble": {
+    "en": "The tithe barn burned to the ground, and the steward says a vagrant did it. They hang him the day after tomorrow. He's a stranger and he stinks, but I don't hang men on one man's word. Find out what happened, and quickly.",
+    "uk": "Десятинна клуня згоріла дотла, і управитель каже, що підпалив волоцюга. Позавтра його повісять. Він чужий і смердить, але я не вішаю людей з чийогось одного слова. Дізнайтеся, що сталося, і хутко."
+  },
+  "truth": {
+    "en": "The steward sold the tithe grain on the quiet and fired the empty barn to hide it. The vagrant, asleep in the hay loft, heard him. The steward's daughter suspects her father and dreads being right.",
+    "uk": "Управитель нишком продав десятинне зерно й підпалив порожню клуню, щоб це сховати. Волоцюга, що спав на сіні, його чув. Управителева донька підозрює батька й боїться, що не помиляється."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Where the tithe barn stood there is a black square and a smell of wet ash. The steward, a neat man in a clean coat, walks its edge and tells everybody how much grain was lost, to the sack, clicking his tongue between each ten. The vagrant sits in the lock-up behind the smithy, and children throw burrs at him through the bars.",
+        "uk": "Де стояла десятинна клуня, тепер чорний квадрат і запах мокрого попелу. Управитель, охайний чоловік у чистому каптані, ходить краєм і всім розповідає, скільки зерна пропало, до мішка, прицмокуючи після кожного десятка. Волоцюга сидить у холодній за кузнею, і діти кидають у нього крізь ґрати реп'яхи."
+      },
+      "options": [
+        {
+          "label": { "en": "Sift through the ashes", "uk": "Перебрати попіл" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Charred beams, melted nails, and little else. A barn full of grain burns into a black mound of kernels. This one burned like a barn full of air.", "uk": "Обвуглені балки, оплавлені цвяхи, і майже більше нічого. Повна клуня згоряє в чорну купу зерна. А ця горіла, наче в ній було саме повітря." },
+          "bad": { "en": "The ash is still warm underneath. You come away with black hands, a blistered finger and nothing you can name.", "uk": "Під низом попіл ще теплий. Ви виходите з чорними руками, пухирем на пальці й нічим, що можна назвати." }
+        },
+        {
+          "label": { "en": "Ask the steward just how much was lost", "uk": "Спитати управителя, скільки саме пропало" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He knows the count to the sack without his book. People who have truly lost something usually need the book.", "uk": "Він знає кількість до мішка без жодної книги. А ті, хто справді щось утратив, зазвичай заглядають у книгу." },
+          "bad": { "en": "He tells you, twice, and then asks the elder loudly why the guild is questioning the injured party.", "uk": "Він розповідає, двічі, а тоді голосно питає старосту, чого гільдія допитує потерпілого." }
+        },
+        { "label": { "en": "Tell the elder you don't deal in rope", "uk": "Сказати старості, що мотузками ви не займаєтеся" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The vagrant is a lean man with burnt hands and straw in his beard. He slept in the barn's hay loft, he says, because it was dry and nobody asked for money. He woke to fire and ran. He keeps hiding his hands under his armpits, as if they were the ones on trial.",
+        "uk": "Волоцюга худий, з обпеченими руками й соломою в бороді. Спав, каже, на сіні в клуні, бо там сухо й ніхто не просив грошей. Прокинувся від вогню й побіг. Він раз у раз ховає руки під пахви, ніби судять саме їх."
+      },
+      "options": [
+        {
+          "label": { "en": "Dress his burnt hands", "uk": "Перев'язати йому обпечені руки" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "shaken",
+          "good": { "en": "The burns are on his palms, from beating at flames, not from carrying a torch. While you bind them he talks more easily.", "uk": "Опіки на долонях, від того, що збивав полум'я, а не ніс смолоскип. Поки ви бинтуєте, він говорить вільніше." },
+          "bad": { "en": "He snatches his hands back at the first touch and swears at you. The children outside cheer.", "uk": "Від першого ж дотику він висмикує руки й лається на вас. Діти надворі радісно гукають." }
+        },
+        {
+          "label": { "en": "Offer to hear his last confession", "uk": "Запропонувати вислухати його останню сповідь" },
+          "approach": "rites", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He tells it as one tells a priest. Before the fire there were carts in the dark, loading, and a voice counting sacks that clicked its tongue after every ten.", "uk": "Він розповідає, як священникові. Перед пожежею в темряві вантажилися вози, і чийсь голос лічив мішки, прицмокуючи після кожного десятка." },
+          "bad": { "en": "He laughs in your face: he is not dead yet. Then he turns to the wall and stays there.", "uk": "Він сміється вам в обличчя: він ще не вмер. Тоді відвертається до стіни й так і сидить." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Carts in the dark, a lantern, a voice that clicked its tongue. The vagrant did not see a face, only the light swinging and sacks going out, a long while before any smoke. You heard a tongue click just like that today, at the edge of the ashes.",
+        "uk": "Вози в темряві, ліхтар, голос, що прицмокував. Обличчя волоцюга не бачив, тільки як гойдається світло й виносять мішки, задовго до будь-якого диму. Таке саме прицмокування ви сьогодні вже чули, на краю згарища."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep what you know to yourselves for now", "uk": "Поки що тримати це при собі" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "You say nothing at the ashes and nod at the steward's count like everyone else. He stops watching you.", "uk": "Біля згарища ви мовчите й киваєте на управителеву лічбу, як усі. Він перестає за вами стежити." }
+        },
+        {
+          "label": { "en": "Make the smith swear the lock stays shut", "uk": "Узяти слово з коваля, що замок не відімкнуть" },
+          "approach": "intimidation", "stake": "standing", "gives": "owed", "risks": "noticed",
+          "good": { "en": "The smith swears it on his anvil: nobody takes the man out before the day, not even for a walk to the woods.", "uk": "Коваль клянеться ковадлом: до призначеного дня чоловіка ніхто не виведе, навіть прогулятися до лісу." },
+          "bad": { "en": "The smith swears, loudly, and half the village hears you asked. So does the steward.", "uk": "Коваль клянеться, і голосно, тож пів села чує, про що ви просили. І управитель теж." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The village has made up its mind. Nobody brings the vagrant bread; a few men come to look at the rope. The elder sits on the lock-up step and says he would like one more reason, just one, before he lets them have their way.",
+        "uk": "Село вже все вирішило. Волоцюзі ніхто не носить хліба, а кілька чоловіків приходять подивитися на мотузку. Староста сидить на порозі холодної й каже, що хотів би ще одну причину, хоч одну, перш ніж дасть їм волю."
+      },
+      "options": [
+        {
+          "label": { "en": "Gather all who ran to put out the fire", "uk": "Зібрати всіх, хто бігав гасити" },
+          "approach": "leadership", "stake": "standing", "gives": "clue", "risks": "rift",
+          "good": { "en": "The first to arrive say the doors stood open and the floor was already burning. Nobody saw a sack carried out. Nobody saw a sack at all.", "uk": "Ті, хто прибіг першими, кажуть, що двері стояли відчинені, а долівка вже горіла. Ніхто не бачив, щоб виносили мішки. Мішків узагалі ніхто не бачив." },
+          "bad": { "en": "They come, they argue whose bucket was first, and they leave with the matter still unsettled and the vagrant still blamed.", "uk": "Вони приходять, сперечаються, чиє відро було перше, і розходяться, нічого не вирішивши, а волоцюга й далі винен." }
+        },
+        {
+          "label": { "en": "Walk round the burned ground looking for tracks", "uk": "Обійти згарище, шукаючи слідів" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Out at the back, where nobody went with buckets, the ground is cut deep by loaded wheels.", "uk": "Позаду, куди з відрами ніхто не бігав, земля глибоко порізана навантаженими колесами." },
+          "bad": { "en": "The whole village trampled the place flat putting out the fire. All the tracks you find are bast shoes.", "uk": "Гасячи пожежу, усе село витоптало тут землю. Усі сліди, які ви знаходите, від постолів." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the burned barn, on the back lane, run the ruts of heavy carts. They lead away from the village, not into it, and they are older than the fire by a night. They head for the market road. Somebody raked over the first stretch with a branch, then got bored.",
+        "uk": "За згорілою клунею, на задній дорозі, тягнуться колії важких возів. Ведуть вони з села, а не в село, і старші за пожежу на цілу ніч. Прямують до торгового шляху. Хтось замітав перший відтинок гіллякою, а тоді йому набридло."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the ruts out to the market road", "uk": "Піти коліями до торгового шляху" },
+          "approach": "survival", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "The ruts do not turn off once. They go straight to the market town, to the big granary by the gate, where carts like that are common.", "uk": "Колії ніде не звертають. Ведуть просто до торгового містечка, до великої комори біля брами, де таких возів повно." },
+          "bad": { "en": "At the market road the ruts join a hundred others and become a road. You walk it for a while out of stubbornness.", "uk": "На торговому шляху колії зливаються з сотнею інших і стають просто дорогою. Ви ще трохи йдете нею, з упертості." }
+        },
+        {
+          "label": { "en": "Ask the village carters who hired them", "uk": "Розпитати сільських візників, хто їх наймав" },
+          "approach": "haggling", "stake": "coins", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Two of them, after a drink, admit to a night job: sacks to the market granary, good pay, a lantern to see by and orders not to talk.", "uk": "Двоє, випивши, зізнаються в нічній роботі: мішки до комори в містечку, плата добра, ліхтар, щоб бачити, і наказ мовчати." },
+          "bad": { "en": "They drink what you buy and remember nothing at all. One of them remembers to tell the steward you asked.", "uk": "Вони п'ють те, що ви купили, і нічого не пам'ятають. Один таки пам'ятає, що треба розповісти управителю, хто питав." }
+        },
+        {
+          "label": { "en": "Look for where the branch was dropped", "uk": "Пошукати, де кинули гіллячку" },
+          "approach": "scouting", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "In the ditch, a broom of birch twigs, and tied to it a strip of good blue cloth, torn from somebody's cuff.", "uk": "У рові лежить березовий віник, а на ньому клапоть доброго синього сукна, відірваний від чиєїсь манжети." },
+          "bad": { "en": "You find it in a bed of nettles. It is just a branch, and the nettles are just nettles.", "uk": "Ви знаходите її в кропиві. Це просто гілляка, а кропива просто кропива." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The steward's daughter finds you at the well. She does not look at you. She has noticed a smell of lamp oil on her father's blue coat, the morning after, and a torn cuff, and a silver bracelet he brought her from market that he could not afford. She does not want to know. She wants you to tell her she is wrong.",
+        "uk": "Управителева донька знаходить вас біля криниці. На вас вона не дивиться. Вона помітила запах олії для ліхтаря на батьковому синьому каптані, наступного ж ранку, і подерту манжету, і срібний браслет, який він привіз їй із торгу й на який не мав грошей. Знати вона не хоче. Хоче, щоб ви сказали, що вона помиляється."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell her the truth, gently", "uk": "Лагідно сказати їй правду" },
+          "approach": "healing", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "She listens to the end, takes off the bracelet and puts it in your hand without a word. Then she goes home to sit beside her father.", "uk": "Вона дослуховує до кінця, знімає браслет і мовчки кладе вам у долоню. Тоді йде додому, сісти поруч із батьком." },
+          "bad": { "en": "She stops you halfway, white as flour, and runs. You do not know where to, or whom she will tell.", "uk": "Вона спиняє вас на півслові, біла як борошно, і тікає. Ви не знаєте ні куди, ні кому вона розповість." }
+        },
+        {
+          "label": { "en": "Tell her she is wrong, for now", "uk": "Сказати, що вона помиляється, поки що" },
+          "approach": "deceit", "stake": "time", "gives": "deal", "risks": "rift",
+          "good": { "en": "She does not believe you, but she is grateful you tried. She will bring you the coat if you need it, she says, and goes before you can answer.", "uk": "Вона вам не вірить, але вдячна, що ви спробували. Каптан, каже, принесе, якщо буде треба, і йде, перш ніж ви встигаєте відповісти." },
+          "bad": { "en": "She hears the lie at once and thanks you for it bitterly. You have lost her for the rest of this.", "uk": "Вона одразу чує брехню й гірко за неї дякує. До кінця цієї справи ви її втратили." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the market town's granary a merchant with a soft voice buys grain from anybody and asks nobody where it grew. His ledger, though, is kept very carefully. Somewhere in it is a night, a number of sacks and a seller's mark.",
+        "uk": "У коморі торгового містечка купець із м'яким голосом купує зерно в будь-кого й ні в кого не питає, де воно росло. Зате книгу він веде дуже дбайливо. Десь у ній є ніч, кількість мішків і знак продавця."
+      },
+      "options": [
+        {
+          "label": { "en": "Read his ledger upside down while he weighs", "uk": "Читати його книгу догори дриґом, поки він важить" },
+          "approach": "thievery", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "On the right night: so many sacks, a fair price, and for a mark a little key, the one the steward puts on every tithe tally.", "uk": "На потрібну ніч: стільки-то мішків, чесна ціна, а замість підпису малесенький ключик, той знак, що управитель ставить на всіх десятинних бирках." },
+          "bad": { "en": "He closes the ledger with a soft hand and a soft smile, and weighs your purse with his eyes instead.", "uk": "Він м'якою рукою закриває книгу, м'яко всміхається й тепер очима важить уже ваш гаманець." }
+        },
+        {
+          "label": { "en": "Warn him the tithe grain will be traced to him", "uk": "Попередити, що десятинне зерно знайдуть у нього" },
+          "approach": "intimidation", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "He thinks it through faster than you said it, and offers to write down who sold him what. He would like it noted that he asked nobody.", "uk": "Він обмірковує все швидше, ніж ви встигли сказати, і пропонує записати, хто що йому продав. І просить зазначити, що він ні в кого нічого не питав." },
+          "bad": { "en": "He reminds you, softly, how many friends a granary has. You are shown the door by two of them.", "uk": "Він м'яко нагадує, скільки друзів має комора. Двері вам показують двоє з них." }
+        },
+        {
+          "label": { "en": "Pay to see the ledger, as buyers checking prices", "uk": "Заплатити за погляд у книгу, ніби звіряєте ціни" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "For a coin he lets you see last month's prices, and last month includes the right night. He does not notice what you are looking at.", "uk": "За монету він дає подивитися ціни за минулий місяць, а туди якраз потрапляє потрібна ніч. На що саме ви дивитеся, він не помічає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back in the village the steward is waiting at the lock-up, smiling. He has heard you have been busy. He holds out a purse for your trouble and your going away, and adds that the guild's fee is the village's business, and the village, as it happens, is his.",
+        "uk": "У селі біля холодної вас чекає управитель, усміхнений. Він чув, що ви не сиділи без діла. Простягає гаманець за ваш клопіт і за те, щоб ви пішли, і додає, що плата гільдії справа села, а село, так уже вийшло, його."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the purse and let him think you bought", "uk": "Узяти гаманець, нехай думає, що ви продалися" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He relaxes, pats your shoulder and says too much: that the barn was empty enough not to matter. The purse, untouched, will do as proof.", "uk": "Він розслабляється, плескає вас по плечу й бовкає зайве: що клуня й так була майже порожня. Гаманець, неторканий, згодиться як доказ." },
+          "bad": { "en": "He watches how you take it and knows. The purse goes back in his coat, and his smile goes with it.", "uk": "Він бачить, як ви берете, і все розуміє. Гаманець вертається йому за пазуху, а разом із ним і усмішка." }
+        },
+        {
+          "label": { "en": "Refuse him to his face before the smithy", "uk": "Відмовити йому просто перед кузнею" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You refuse loud enough for the smith to hear. The smith puts down his hammer and comes to stand in his doorway.", "uk": "Ви відмовляєте так, щоб почув коваль. Коваль кладе молот і стає у дверях кузні." },
+          "bad": { "en": "His two men take your refusal as an insult and say so with their elbows. The steward walks away, still smiling.", "uk": "Двоє його людей сприймають вашу відмову як образу й кажуть про це ліктями. Управитель іде собі, усміхаючись." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The gallows is finished and smells of fresh pine. The whole village is here. The steward stands beside the elder in his clean coat, his count of sacks ready. The vagrant is brought out with his bandaged hands. At the very back the steward's daughter stands with something blue folded over her arm.",
+        "uk": "Шибениця готова й пахне свіжою сосною. Тут усе село. Управитель стоїть поруч зі старостою в чистому каптані, з готовою лічбою мішків. Виводять волоцюгу з перев'язаними руками. А в самому кінці стоїть управителева донька, і через руку в неї перекинуто щось синє."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the elder for time to speak first", "uk": "Попросити в старости слова, перш ніж почнуть" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "The elder raises his hand, and the crowd, grumbling, waits. He has been waiting for one more reason, and he would like it now.", "uk": "Староста піднімає руку, і натовп, бурчачи, чекає. Він давно чекав ще однієї причини й хоче почути її зараз." },
+          "bad": { "en": "The crowd shouts you down before the elder can answer. You will have to be heard over them.", "uk": "Натовп перекрикує вас, перш ніж староста встигає відповісти. Доведеться говорити гучніше за них." }
+        },
+        {
+          "label": { "en": "Stand beside the vagrant at the foot of the steps", "uk": "Стати поруч із волоцюгою біля сходів" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "You choose your places well, and anyone who wants him now has to go through you first. Nobody is in a hurry to try.", "uk": "Ви добре обираєте місця, і тепер, хто хоче до нього, мусить спершу пройти крізь вас. Ніхто не поспішає пробувати." },
+          "bad": { "en": "Somebody shoves, somebody shoves back, and you collect a fist before the elder restores quiet.", "uk": "Хтось штовхає, хтось штовхає у відповідь, і ви ловите кулак, поки староста наводить лад." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The rope is ready. The elder looks at you, the steward looks at the rope, his daughter looks at the coat on her arm, and the vagrant looks at his hands. Whatever you have found, this is the moment to lay it out, or not.",
+      "uk": "Мотузка напоготові. Староста дивиться на вас, управитель на мотузку, його донька на каптан у себе на руці, а волоцюга на свої руки. Хоч що ви знайшли, саме час це викласти. Або ні."
+    },
+    "options": [
+      { "label": { "en": "Lay out the proof before the whole village", "uk": "Викласти докази перед усім селом" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Stand by the daughter and let her speak", "uk": "Стати поруч із донькою й дати їй сказати" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Take the steward's purse and let it go ahead", "uk": "Узяти управителів гаманець і не заважати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The coat, the ruts, the ledger, the click of a tongue: the village hears it all, and the steward's count of sacks has nowhere left to go. The elder takes his keys. The vagrant walks out of the village with bread under his arm and a nod from the smith. The elder pays you from the tithe that was never burned.",
+      "uk": "Каптан, колії, книга, прицмокування: село чує все, і управителевій лічбі мішків більше нема куди подітися. Староста забирає в нього ключі. Волоцюга виходить із села з хлібиною під пахвою, і коваль кивком його проводжає. Староста платить вам із тієї десятини, що так і не згоріла."
+    },
+    "part": {
+      "en": "The rope is taken down, though the steward keeps his coat and his post, and the village mutters both ways. The vagrant is told to be gone by dark, and he goes gladly. The elder pays you what he can without the steward's leave, which is a little.",
+      "uk": "Мотузку знімають, хоча управитель лишається і при каптані, і при посаді, а село бурмоче і так, і сяк. Волоцюзі велять зникнути до смерку, і він радо зникає. Староста платить вам, скільки може без управителевого дозволу, тобто небагато."
+    },
+    "fail": {
+      "en": "The steward's word is the louder one, and the crowd takes his side. The elder can only send the vagrant to the lord's court in chains, where a steward's word will weigh more still. Nobody pays you. The daughter folds the blue coat and takes it home.",
+      "uk": "Управителеве слово гучніше, і натовп стає на його бік. Староста може хіба що відправити волоцюгу в кайданах до панського суду, де слово управителя важитиме ще більше. Вам ніхто не платить. Донька згортає синій каптан і несе додому."
+    },
+    "dark": {
+      "en": "The purse is heavy and the steward generous. You leave before the rope is used, and you do not look back, but the village will remember who stood with the steward on that day. So will his daughter.",
+      "uk": "Гаманець важкий, а управитель щедрий. Ви йдете, поки мотузка ще не знадобилася, і не озираєтеся, але село запам'ятає, хто того дня стояв за управителя. І його донька теж."
+    },
+    "refused": {
+      "en": "The elder nods as if he expected it and goes back to the lock-up step to sit. Behind you the steward is still counting sacks aloud, clicking his tongue after every ten.",
+      "uk": "Староста киває, ніби цього й чекав, і вертається сидіти на порозі холодної. А позаду управитель і далі вголос лічить мішки, прицмокуючи після кожного десятка."
+    }
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "id": "supper-on-every-table",
+  "size": "matter",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "Supper on every table",
+    "uk": "Вечеря на кожному столі"
+  },
+  "asker": {
+    "en": "A pedlar, whispering",
+    "uk": "Коробейник, пошепки"
+  },
+  "trouble": {
+    "en": "Where are they? The soup is still steaming, that door is swinging, that spindle has not stopped. I sold needles here last week to fifty living people. Please don't make me look alone.",
+    "uk": "Де вони всі? Юшка ще парує, двері гойдаються, веретено досі крутиться. Тиждень тому я продав тут голки півсотні живих людей. Дуже вас прошу, не змушуйте мене шукати самому."
+  },
+  "truth": {
+    "en": "The villagers heard a recruiting drum yesterday, took the party for the recruiters and hid in the wood. They could not carry a bedridden old man, who is playing a ghost to scare intruders off.",
+    "uk": "Селяни вчора чули барабан вербувальників, прийняли прибульців за них і поховалися в лісі. Лежачого діда забрати не змогли, і тепер він удає привида, щоб відлякувати чужих."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The village by the road is warm and empty. Bowls steam, a door creaks to and fro, a spindle spins down on the floor. The pedlar, who saw fifty souls here a week ago, walks on tiptoe and hugs his tray.",
+        "uk": "Село край дороги тепле й порожнє. Миски парують, двері рипають туди-сюди, на долівці докручується веретено. Коробейник, який тиждень тому бачив тут пів сотні душ, ступає навшпиньки й обіймає свій лоток."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Read what people left behind",
+            "uk": "Роздивитися, що люди покинули й як"
+          },
+          "approach": "survival",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "Shoes are gone, spoons are not. The hens are missing, the good pot too. They left in a hurry, but on their own feet.",
+            "uk": "Взуття нема, а ложки лежать. Зникли кури й найкращий казан. Ішли поспіхом, зате своїми ногами."
+          },
+          "bad": {
+            "en": "You study one kitchen very closely and learn that somebody here over-salts.",
+            "uk": "Ви прискіпливо вивчаєте одну кухню й дізнаєтеся тільки, що тут пересолюють."
+          }
+        },
+        {
+          "label": {
+            "en": "Call out that you mean no harm",
+            "uk": "Гукнути, що ви прийшли з миром"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "noticed",
+          "good": {
+            "en": "No answer, but somewhere a child begins to ask a question and is hushed.",
+            "uk": "Відповіді нема, проте десь дитина починає щось питати, і на неї шикають."
+          },
+          "bad": {
+            "en": "Your voice rolls down the empty street. The pedlar asks you never to do that again.",
+            "uk": "Голос котиться порожньою вулицею. Коробейник просить більше ніколи так не робити."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave the soup and walk on",
+            "uk": "Лишити юшку в спокої й іти далі"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end house the pedlar cannot bear it, sits down and eats somebody's soup. At the third spoonful a hollow voice from above the stove says, “That was miiine.” The pedlar drops the spoon and gets under the table.",
+        "uk": "У крайній хаті коробейник не витримує, сідає й береться за чужу юшку. На третій ложці згори, з-під стелі, лунає глухе: «То була моояя». Коробейник губить ложку й залазить під стіл."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Climb up on the stove and look",
+            "uk": "Залізти на піч і подивитися"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "shaken",
+          "good": {
+            "en": "A crutch swings at you out of the dark. You duck under it, and behind the crutch there is a nightshirt.",
+            "uk": "З темряви на вас летить милиця. Ви пірнаєте під неї, а за милицею виявляється нічна сорочка."
+          },
+          "bad": {
+            "en": "The ghost has a heavy wooden ladle and excellent aim. You are back on the floor much sooner than you planned.",
+            "uk": "У привида важкий ополоник і чудове око. Злізти з печі вдається напрочуд швидко."
+          }
+        },
+        {
+          "label": {
+            "en": "Answer the voice as one answers the dead",
+            "uk": "Відповісти голосові, як відповідають покійникам"
+          },
+          "approach": "rites",
+          "stake": "time",
+          "gives": "heard",
+          "risks": "noticed",
+          "good": {
+            "en": "You ask what it needs for rest. The spirit thinks and requests tobacco.",
+            "uk": "Ви питаєте, чого йому треба для спокою. Дух думає й просить тютюну."
+          },
+          "bad": {
+            "en": "Halfway through the words the voice corrects you, rather crossly.",
+            "uk": "Десь на середині замовляння голос сердито вас виправляє."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Under a heap of sheepskins lies a very old man with flour rubbed over his face. His legs do not walk, he says, and his voice does. He has frightened off two tax men and a bear with it, or so he claims.",
+        "uk": "Під купою кожухів лежить дуже старий дід із натертим борошном обличчям. Ноги в нього, каже, не ходять, зате голос ходить. Ним він, за власними словами, прогнав двох збирачів податків і ведмедя."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Make him comfortable and feed him",
+            "uk": "Вмостити його зручніше й нагодувати"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "He slurps and softens. If anyone asks, he says, you may tell them that grandfather has eaten.",
+            "uk": "Він сьорбає й добрішає. Як хтось питатиме, каже, перекажіть, що дід наївся."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask him whom everyone ran from",
+            "uk": "Спитати, від кого всі повтікали"
+          },
+          "approach": "healing",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "sour",
+          "good": {
+            "en": "“From you,” he says. “Yesterday there was a drum down the road. Drums take sons.”",
+            "uk": "«Від вас», каже він. «Учора за дорогою бив барабан. А барабани забирають синів»."
+          },
+          "bad": {
+            "en": "He shuts his eyes and reports that he has passed away and cannot be questioned.",
+            "uk": "Він заплющує очі й повідомляє, що вже преставився й на запитання не відповідає."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The ghost grows talkative. It commands you to go away, to leave the salt behind, to shut the door against the draught and on no account to step on the grey cat. It is an unusually practical spirit.",
+        "uk": "Привид розговорився. Він велить вам іти геть, сіль лишити, двері зачинити, бо тягне, і в жодному разі не наступити на сірого кота. Трапився надзвичайно господарський дух."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Question the spirit about its earthly life",
+            "uk": "Розпитати духа про його земне життя"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "sour",
+          "good": {
+            "en": "He warms to it: his knees, his late wife, and yesterday's drum, after which these fools all fled.",
+            "uk": "Дух захоплюється: коліна, покійна жінка, а ще вчорашній барабан, після якого ці дурні повтікали."
+          },
+          "bad": {
+            "en": "The dead, he informs you, owe strangers no biography.",
+            "uk": "Мертві, сповіщає він, не зобов'язані розповідати приблудам свій життєпис."
+          }
+        },
+        {
+          "label": {
+            "en": "Slam the door as if leaving and keep still",
+            "uk": "Гримнути дверима, наче пішли, і затаїтися"
+          },
+          "approach": "stealth",
+          "stake": "standing",
+          "gives": "clue",
+          "risks": "suspected",
+          "good": {
+            "en": "The spirit coughs, asks the cat whether they are gone, and complains that the neighbours forgot his blanket.",
+            "uk": "Дух кахикає, питає кота, чи ті забралися, і бідкається, що сусіди забули його вкрити."
+          },
+          "bad": {
+            "en": "The cat finds you at once and announces it at length.",
+            "uk": "Кіт знаходить вас одразу й довго про це сповіщає."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Outside, the hazel bushes at the edge of the wood are breathing. A branch dips, a rake handle shows, a child's cap. A bowl on the gatepost, full a moment ago, is now licked clean, and nobody has crossed the street.",
+        "uk": "Ліщина на узліссі дихає. Хитнулася гілка, визирнув держак граблів, майнула дитяча шапчина. Миска на воротному стовпі, щойно повна, вилизана до денця, а вулицею ніхто не проходив."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Lay your weapons down in plain view",
+            "uk": "Скласти зброю на видноті посеред дороги"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "honest",
+          "risks": "suspected",
+          "good": {
+            "en": "The bushes confer in whispers. The rake handle sinks a little.",
+            "uk": "Кущі пошепки радяться. Держак граблів трохи опускається."
+          },
+          "bad": {
+            "en": "The bushes decide it is a trick, because somebody's cousin once saw such a trick.",
+            "uk": "Кущі вирішують, що це підступ, бо чийсь кум такий підступ уже бачив."
+          }
+        },
+        {
+          "label": {
+            "en": "Shout that grandfather is fed and warm",
+            "uk": "Крикнути, що дід нагодований і в теплі"
+          },
+          "needs": "ally",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "A woman's voice asks whether he had the soup with dill. He had. The bushes sigh with relief.",
+            "uk": "Жіночий голос питає, чи юшка була з кропом. З кропом. Ліщина полегшено зітхає."
+          }
+        },
+        {
+          "label": {
+            "en": "Follow the trampled grass into the wood",
+            "uk": "Піти в ліс по прим'ятій траві"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "lead",
+          "risks": "tired",
+          "good": {
+            "en": "Feathers, a dropped spoon, a goat tied and gagged with a kerchief. They are close.",
+            "uk": "Пір'я, загублена ложка, прив'язана коза з хусткою на морді. Вони зовсім близько."
+          },
+          "bad": {
+            "en": "The trail splits five ways. You come out again beside the gatepost, scratched all over.",
+            "uk": "Стежка розходиться на п'ять боків. Ви виходите назад до воріт, геть подряпані."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A drum speaks beyond the far fields: tum, tum, pause, tum. The bushes go quite still. The pedlar turns grey and says he knows that beat. It is men with a list, and they count anyone who can hold a spoon.",
+        "uk": "Десь за дальніми нивами озивається барабан: бум, бум, перепочинок, бум. Ліщина завмирає. Коробейник сіріє й каже, що знає цей бій. То йдуть люди зі списком, і пишуть вони кожного, хто здатен тримати ложку."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Get up on a roof and see how far they are",
+            "uk": "Видертися на стріху й глянути, чи далеко вони"
+          },
+          "approach": "scouting",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "noticed",
+          "good": {
+            "en": "A sergeant, a drummer and a mule, stopping at every well. There is time, though not much.",
+            "uk": "Десятник, барабанщик і мул, біля кожної криниці стають. Час є, але небагато."
+          },
+          "bad": {
+            "en": "The thatch gives way. You see the inside of a loft in great detail.",
+            "uk": "Солома провалюється. Зате горище ви оглядаєте в усіх подробицях."
+          }
+        },
+        {
+          "label": {
+            "en": "Douse the hearths so no smoke shows",
+            "uk": "Залити печі, щоб не було диму"
+          },
+          "stake": "time",
+          "gives": "opened",
+          "good": {
+            "en": "Chimney after chimney goes quiet. From the hazels comes a mournful remark about wet ashes.",
+            "uk": "Комин за комином стихає. З ліщини долинає сумне зауваження про мокрий попіл."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A broad woman steps out of the bushes holding a rake like a pike. She looks you over from boots to hair and asks who you are, what you carry and whether there is any paper on you with room for names.",
+        "uk": "З кущів виходить дебела жінка з граблями напереваги. Міряє вас поглядом від чобіт до чуба й питає, хто такі, що несете і чи нема при вас паперу, куди влізуть чиїсь імена."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Turn out your bags before her",
+            "uk": "Вивернути перед нею свої торби"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "Out comes everything, down to the crumbs. She examines the crumbs longest.",
+            "uk": "Висипається все, аж до крихт. Крихти вона роздивляється найдовше."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell her you know why they hide",
+            "uk": "Сказати, що знаєте, від чого вони ховаються"
+          },
+          "needs": "truth",
+          "stake": "standing",
+          "gives": "deal",
+          "good": {
+            "en": "She narrows her eyes and lowers the rake. Whoever says it aloud, she reckons, is hardly the drummer.",
+            "uk": "Вона мружиться й опускає граблі. Хто каже про це вголос, той, мабуть, не барабанщик."
+          }
+        },
+        {
+          "label": {
+            "en": "Win her over with calm, plain talk",
+            "uk": "Заспокоїти її простою неквапною мовою"
+          },
+          "approach": "oratory",
+          "stake": "clue",
+          "gives": "won",
+          "risks": "sour",
+          "good": {
+            "en": "She lets you finish. That, says the pedlar, is more than her husband ever managed.",
+            "uk": "Вона дає вам договорити. За словами коробейника, її чоловікові такого ще не вдавалося."
+          },
+          "bad": {
+            "en": "Smooth talkers, she says, always come one day before the list.",
+            "uk": "Балакучі, каже вона, завжди приходять за день до списку."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "Satisfied that you carry no names, she whistles through two fingers. The headman creeps out with feathers in his beard. Fifty people, he says, can lie in the ferns, but fifty people and their geese cannot lie quietly.",
+        "uk": "Переконавшись, що імен ви не записуєте, вона свище у два пальці. Вилазить староста з пір'ям у бороді. П'ятдесят душ, каже, ще влежать у папороті, але п'ятдесят душ із гусьми тихо не влежать."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Drive the geese deeper into the wood",
+            "uk": "Відігнати гусей глибше в ліс"
+          },
+          "approach": "taming",
+          "stake": "wound",
+          "gives": "ally",
+          "risks": "shaken",
+          "good": {
+            "en": "The gander accepts your leadership after a short war. The flock moves off without a sound.",
+            "uk": "Після короткої війни гусак визнає ваше старшинство. Зграя відходить без жодного ґелґоту."
+          },
+          "bad": {
+            "en": "The gander holds the field. You retreat with bruised calves and a great deal of noise.",
+            "uk": "Поле бою лишається за гусаком. Ви відступаєте з синцями на литках і з великим галасом."
+          }
+        },
+        {
+          "label": {
+            "en": "Share out who hides where",
+            "uk": "Розподілити, кому де ховатися"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "inside",
+          "risks": "sour",
+          "good": {
+            "en": "Coughers to the gully, babies to the mill race, the headman's mother wherever she likes.",
+            "uk": "Кашлюків у яр, немовлят до лотоків, а старостину матір куди сама схоче."
+          },
+          "bad": {
+            "en": "Every family wants the gully. The argument is conducted in furious whispers until the drum is closer.",
+            "uk": "Кожна родина хоче в яр. Лютим пошепки сперечаються доти, доки барабан не ближчає."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The woman does not move from the edge of the wood, and behind her a boy has loaded a sling. She will talk, she says, from here. You may stand where you are and keep your hands where her aunts can count the fingers.",
+        "uk": "Жінка з узлісся ні кроку, а за нею хлопчак уже заклав камінь у пращу. Балакати, каже, будемо звідси. Ви стійте де стоїте й тримайте руки так, щоб її тітки могли перелічити вам пальці."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Send the pedlar across with gifts from his tray",
+            "uk": "Вислати коробейника з гостинцями з лотка"
+          },
+          "stake": "coins",
+          "gives": "ally",
+          "good": {
+            "en": "Ribbons and needles do their work. The sling is put away in favour of a tin whistle.",
+            "uk": "Стрічки й голки своє роблять. Пращу відкладено заради бляшаної свистульки."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit on the ground and wait them out",
+            "uk": "Сісти на землю й пересидіти їхню недовіру"
+          },
+          "approach": "survival",
+          "stake": "time",
+          "gives": "inside",
+          "risks": "tired",
+          "good": {
+            "en": "People cannot fear for long somebody who is picking burrs off a sock. They edge closer.",
+            "uk": "Довго боятися людини, яка вибирає реп'яхи зі шкарпетки, неможливо. Вони підсуваються ближче."
+          },
+          "bad": {
+            "en": "Your legs go to sleep before their suspicion does.",
+            "uk": "Ноги в вас засинають раніше, ніж їхня підозра."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell her about the drum before she asks",
+            "uk": "Першими розповісти їй про барабан"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "She heard it herself, she says, but it is something that you did not pretend otherwise.",
+            "uk": "Та чула і сама, каже вона, але добре вже те, що ви не вдаєте, ніби не чули."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The drum is at the last bend. The sergeant will walk into the street in a moment. Eyes glitter among the hazels, and in the end house the ghost, a very old man all over flour, is clearing his throat and asking for more of it.",
+      "uk": "Барабан уже за останнім поворотом. Десятник от-от ступить на вулицю. У ліщині блищать очі, а в крайній хаті «привид», дуже старий дід у борошні, прочищає горло й вимагає ще борошна."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Stage a haunted village with the old man leading",
+          "uk": "Розіграти прокляте село з дідом на чолі"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Carry the old man into the wood and lie low",
+          "uk": "Віднести діда в ліс і перечекати"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Sell the sergeant the way to the hiding place",
+          "uk": "Продати десятникові стежку до схованки"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Moans from the stove, a banging door, a spindle twirled on a thread. The drummer drops a stick and the sergeant writes “plague or worse” across the whole village. By dusk fifty people are reheating soup and counting out your pay.",
+      "uk": "Стогони з печі, грюкіт дверей, веретено на нитці. Барабанщик губить паличку, а десятник пише навпроти всього села: «мор або щось гірше». Надвечір пів сотні душ гріють юшку й відлічують вам плату."
+    },
+    "part": {
+      "en": "The recruiters eat what they find, sleep in the good beds and leave with nobody on their list. The village comes back to empty pots and grumbles, but every son is at home, and something is found for you.",
+      "uk": "Вербувальники з'їдають, що бачать, відсипаються на чужих перинах і йдуть із порожнім списком. Село вертається до порожніх горщиків і бурчить, але всі сини вдома, і для вас дещо знаходиться."
+    },
+    "fail": {
+      "en": "Somebody sneezes in the ferns at the worst moment. The sergeant cheers up, the hazels empty in every direction, and the villagers, running past, make it clear whom they blame. The old man goes on moaning to nobody.",
+      "uk": "Хтось чхає в папороті в найгіршу мить. Десятник веселішає, ліщина порскає врізнобіч, а селяни на бігу дають зрозуміти, кого вважають винним. Дід і далі стогне в порожнечу."
+    },
+    "dark": {
+      "en": "The sergeant pays by the head. You do not stay to watch the column form up, though the woman with the rake watches you until the bend. Word travels on the road faster than a drum.",
+      "uk": "Десятник платить за кожну голову. Дивитися, як шикують колону, ви не лишаєтеся, зате жінка з граблями дивиться вам услід до самого повороту. Поголос дорогою біжить швидше за барабан."
+    },
+    "refused": {
+      "en": "You walk on. Behind you a hollow voice asks who is going to shut that door, and the pedlar overtakes you at a trot.",
+      "uk": "Ви йдете собі далі. Позаду глухий голос питає, хто за вами зачинятиме, і коробейник клусом вас обганяє."
+    }
+  }
+}

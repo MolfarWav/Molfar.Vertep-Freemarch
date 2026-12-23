@@ -1,0 +1,239 @@
+{
+  "id": "the-missing-caravan-master",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The empty blanket", "uk": "Порожня ковдра" },
+  "asker": { "en": "A caravan cook", "uk": "Обозний кашовар" },
+  "trouble": {
+    "en": "The master vanished in the night from the very middle of the camp, and the camp was guarded on four sides. The drovers are sharing out the goods and showing each other their knives. Help me find him, for I don't know how many to cook for.",
+    "uk": "Хазяїн зник уночі з самої середини табору, а табір стерегли з чотирьох боків. Погоничі вже ділять крам і показують один одному ножі. Поможіть його знайти, бо я не знаю, на скількох варити."
+  },
+  "truth": {
+    "en": "The master has diced away part of the cargo. He sits in an empty barrel in his own camp and waits for somebody else to be blamed for the loss.",
+    "uk": "Хазяїн програв у кості частину краму. Він сидить у порожній бочці у власному таборі й чекає, поки в пропажі звинуватять когось іншого."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The wagons stand in a ring. In the middle lies the master's blanket, still rumpled, and beside it his boots, neatly, toe to toe. There were guards on four sides, and nobody saw anybody. The cook asks you to find the master, alive or however he comes. The drovers, meanwhile, are dragging bales, each to his own wagon.",
+        "uk": "Вози стоять колом. Посередині хазяїнова ковдра, ще зім'ята, а біля неї чоботи, рівненько, носок до носка. З чотирьох боків була варта, і ніхто нікого не бачив. Кашовар просить знайти хазяїна, живого чи якого вже є. Погоничі тим часом тягнуть тюки кожен до свого воза."
+      },
+      "options": [
+        {
+          "label": { "en": "Look for bare footprints by the blanket", "uk": "Пошукати біля ковдри сліди босих ніг" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "There are some, and they lead not to the road but to the wagons, where the grass swallows them. A man who is going far puts his boots on.", "uk": "Сліди є, та ведуть не до дороги, а до возів, і там губляться в траві. Хто тікає далеко, той взувається." },
+          "bad": { "en": "All those who searched have trampled round the blanket, and all those who pretended to. The only thing you find is the cook's spoon.", "uk": "Навколо ковдри вже потопталися всі, хто шукав, і всі, хто вдавав. Знаходиться тільки кашоварова ложка." }
+        },
+        {
+          "label": { "en": "Order everyone to lay their knives on the blanket", "uk": "Наказати всім скласти ножі на ту ковдру" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "The old drover woman puts hers down first, and it is the longest. After that the rest feel awkward keeping theirs.", "uk": "Першою кладе свій стара погоничка, і він найдовший. Після неї решті вже ніяково тримати свої." },
+          "bad": { "en": "Two knives and a ladle land on the blanket. The others ask what caravan you belong to, to be giving orders in this one.", "uk": "На ковдру лягають два ножі й черпак. Решта питає, з якого це ви обозу, щоб тут командувати." }
+        },
+        { "label": { "en": "Advise him to cook for one less", "uk": "Порадити варити на одного менше" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There were four guards, and all swear that they never closed an eye. The first heard an owl, the second an owl too, the third saw a hare. The fourth, too young for a moustache, looks at the ground and says that he heard and saw nothing. “Nothing at all,” he repeats, though nobody is asking him now.",
+        "uk": "Вартових було четверо, і всі божаться, що очей не стулили. Перший чув сову, другий теж сову, третій бачив зайця. Четвертий, ще безвусий, дивиться в землю й каже, що нічого не чув і не бачив. «Зовсім нічого», повторює він, хоч його вже ніхто не питає."
+      },
+      "options": [
+        {
+          "label": { "en": "Post the guards as they were and try to get past", "uk": "Розставити варту, як уночі, і пробувати пройти" },
+          "approach": "tactics", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "You are stopped every time, on every side. Nobody slips past guards like these. So nobody did go out.", "uk": "Вас спиняють щоразу, з усіх боків. Повз таку варту не вислизнеш. Отже, ніхто й не виходив." },
+          "bad": { "en": "One of the guards wishes to prove that he was not asleep, and proves it with the butt of his spear, on your back.", "uk": "Хтось із вартових хоче довести, що не спав, і доводить це держаком списа. Вам, по спині." }
+        },
+        {
+          "label": { "en": "Pour the youngest a drink and let him talk", "uk": "Налити безвусому й дати йому виговоритися" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "He did sleep. But through his sleep he heard the master walk about by the wagons, swearing in a whisper. He did not call or cry out; he seemed to be counting something.", "uk": "Він таки спав. А крізь сон чув, як хазяїн ходив біля возів і лаявся пошепки. Не кликав, не кричав, а ніби щось рахував." }
+        },
+        {
+          "label": { "en": "Tell each that the others have confessed", "uk": "Сказати кожному, що інші вже зізналися" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "They all repent, each of something else: one slept, one drank, one stole raisins. None of them touched the master: you can tell by how gladly they talk.", "uk": "Каються всі, і всі в різному: один спав, другий пив, третій цупив родзинки. Хазяїна не чіпав ніхто, це видно з того, як охоче вони говорять." },
+          "bad": { "en": "The guards look at each other and compare notes, and it turns out that the only liars here are you.", "uk": "Вартові переглядаються, порівнюють, і виходить, що збрехали тут тільки ви." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The old drover woman is in charge of the sharing: cloth on the left, copper on the right, and nobody wants the empty salt-beef barrels. By the list there should be enough for all. There is not. Everyone is sure that his neighbour has hidden some away, and they feel the bales like somebody else's hens at a market.",
+        "uk": "Стара погоничка веде дільбу: сукно ліворуч, мідь праворуч, а порожні бочки з-під солонини нікому не потрібні. За списком мало б вистачити на всіх. Не вистачає. Кожен певен, що сусід уже сховав собі зайве, і тюки обмацують, наче чужих курей на торзі."
+      },
+      "options": [
+        {
+          "label": { "en": "Check the bales against the list", "uk": "Звірити тюки зі списком" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Four bales of the best cloth are missing. But they are crossed out neatly, in the same hand that wrote the list. Thieves do not do that.", "uk": "Бракує чотирьох тюків найкращого сукна. Але викреслено їх охайно, тією самою рукою, що писала список. Злодії так не роблять." },
+          "bad": { "en": "While you count, the bales walk from wagon to wagon. You get three different answers, and three times the drovers say that you cannot count.", "uk": "Поки ви рахуєте, тюки ходять від воза до воза. Виходить тричі по-різному, і щоразу погоничі кажуть, що то ви не вмієте рахувати." }
+        },
+        {
+          "label": { "en": "Slit open a bale that is lighter than the rest", "uk": "Розпороти тюк, легший за інші" },
+          "approach": "thievery", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Straw comes out of the bale, and out of the straw falls a die. It lands with the six on top.", "uk": "З тюка лізе солома, а із соломи випадає гральна кість. Лягає вона шісткою догори." },
+          "bad": { "en": "It is cloth like any other, only now there is a hole in it. Without a word the old woman enters it under your name, as damage.", "uk": "Сукно як сукно, тільки тепер із діркою. Погоничка мовчки записує його на вас, як зіпсоване." }
+        }
+      ]
+    },
+    {
+      "only_if": "opened",
+      "scene": {
+        "en": "The die goes from hand to hand. Everyone looks at it as if he had never seen such a thing, and everyone knows how to hold it. “The master played,” the cook says at last. “In every inn. Only he told us that he went to pray.”",
+        "uk": "Кість переходить із рук у руки. Кожен дивиться на неї так, ніби бачить таке вперше, і кожен знає, як її тримати. «Хазяїн грав», каже нарешті кашовар. «У кожній корчмі. Тільки нам казав, що ходить молитися»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask whom he played with last", "uk": "Спитати, з ким він грав востаннє" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "“With a man in a green jacket, two halts back. He came out merry and hugged everybody. And our master is only ever merry when things are bad.”", "uk": "«З одним у зеленій куртці, два постої тому. Вийшов звідти веселий, всіх обіймав. А веселий він у нас буває тільки з горя»." }
+        },
+        {
+          "label": { "en": "Test whether the die is honest", "uk": "Перевірити, чи кість чесна" },
+          "approach": "thievery", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "It comes up six every time: the die has been filed. Somebody played false and lost all the same, because the other man was better at it.", "uk": "Шістка випадає щоразу: кість підпиляно. Хтось грав нечесно й однаково програв, бо другий робив це краще." },
+          "bad": { "en": "The die rolls under a wagon. You reach for it just as the mule shifts from one foot to the other.", "uk": "Кість котиться під віз. Ви тягнетеся по неї саме тоді, коли мул переступає з ноги на ногу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "They have a young drover pinned against a wheel. The master's cup was found in his bag, and the old woman is asking where the rest of the master is. The lad says that he never took any cup and does not know how it got there. They do not believe him. Somebody waves a knife, and blood shows on the lad's sleeve.",
+        "uk": "Молодого погонича притисли до колеса. У його торбі знайшли хазяїнову чарку, і стара вже питає, де решта хазяїна. Хлопець каже, що чарки зроду не брав і як вона там опинилася, не знає. Йому не вірять. Хтось махає ножем, і на рукаві в хлопця проступає кров."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock the knife away and shield the lad", "uk": "Вибити ніж і затулити хлопця собою" },
+          "approach": "evasion", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "The knife flies under a wagon. The lad breathes down your neck and whispers that his bag was empty last evening, he had shaken the crumbs out of it.", "uk": "Ніж летить під віз. Хлопець дихає вам у потилицю й шепоче, що звечора торба була порожня, він витрушував із неї крихти." },
+          "bad": { "en": "The knife gets you too, though not deep. The sight of your blood brings the drovers to their senses a little, and they step back.", "uk": "Ніж зачіпає й вас, неглибоко. Від вигляду вашої крові погоничі трохи отямлюються й розступаються." }
+        },
+        {
+          "label": { "en": "Dress the lad's arm in front of everybody", "uk": "Перев'язати хлопця в усіх на очах" },
+          "approach": "healing", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "It is hard to shout at a man who is being bandaged, and the noise dies down. “What thief keeps the cup in his own bag?” the cook asks suddenly. “Somebody put it there.”", "uk": "Кричати на того, кого бинтують, важко, і гамір ущухає. «А нащо злодієві носити чарку в торбі?» питає раптом кашовар. «Її ж підкинули»." },
+          "bad": { "en": "The lad faints at the sight of his blood, and the drovers take it for a confession. They ask if you are related to him by any chance.", "uk": "Від вигляду крові хлопець непритомніє, і погоничі вирішують, що то зізнання. Вас питають, чи ви, бува, з ним не рідня." }
+        },
+        {
+          "label": { "en": "Let the youngest guard speak up", "uk": "Дати слово безвусому вартовому" },
+          "stake": "time", "gives": "won", "needs": "heard",
+          "good": { "en": "The boy goes red, but he says it: the master was walking by the wagons, alive and on his own feet. They let go of the lad, or at least of his collar.", "uk": "Безвусий червоніє, але каже: хазяїн ходив біля возів сам, живий і на своїх ногах. Хлопця відпускають, принаймні його комір." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A man in a green jacket drives up to the camp with two empty wagons and greets everyone politely. He has come for his own. The paper he shows is in the master's hand: four bales of cloth delivered, six more and all the copper owing. “Dice,” the man explains, and spreads his hands. The drovers forget each other and close in on him.",
+        "uk": "До табору під'їздить чоловік у зеленій куртці, з двома порожніми возами, і чемно вітається. Він приїхав по своє. На папері хазяїнова рука: чотири тюки сукна віддано, ще шість і всю мідь він винен. «Кості», пояснює чоловік і розводить руками. Погоничі забувають одне про одного й сходяться до нього."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk to him as if the master had sent you", "uk": "Говорити з ним так, ніби вас послав хазяїн" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "“So he has found somebody to pin it on?” the man asks quietly. “He did ask me to wait till they had beaten someone.” Then he sees your faces and stops.", "uk": "«То він уже знайшов, на кого звалити?» тихо питає чоловік. «Просив же почекати, доки когось поб'ють». Тоді бачить ваші обличчя й змовкає." },
+          "bad": { "en": "He asks to see the master's seal. You have none, and the man adds something small to the debt, for his trouble.", "uk": "Він просить показати хазяїнову печатку. Її у вас нема, і чоловік дописує до боргу ще щось дрібне, за клопіт." }
+        },
+        {
+          "label": { "en": "Read the paper to the last word", "uk": "Прочитати папір до останнього слова" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "At the bottom, very small: “the rest when they start looking for me”. It was written back at the inn. So the master knew beforehand that he would vanish.", "uk": "Унизу дрібно: «решту віддам, коли мене почнуть шукати». Писано це ще в корчмі. Отже, хазяїн наперед знав, що пропаде." },
+          "bad": { "en": "The paper is genuine, and so is the seal. You read it twice, and the second time it is no better, with all the drovers breathing down your neck.", "uk": "Папір справжній, печатка теж. Ви читаєте двічі, і вдруге він не кращає, а погоничі тим часом дихають вам у шию." }
+        },
+        {
+          "label": { "en": "Drive him off until the master is found", "uk": "Прогнати його, доки нема хазяїна" },
+          "approach": "intimidation", "stake": "wound", "gives": "deal", "risks": "sour",
+          "good": { "en": "He draws off a stone's throw and sits down to dinner. No hurry, he says: a man who has lost always crawls out sooner or later.", "uk": "Він від'їжджає на кидок каменя й сідає обідати. Каже, що не спішить: хто програв, той рано чи пізно вилазить." },
+          "bad": { "en": "His carter has a whip and a habit. Your shoulder burns; the man apologises for his carter, and stays.", "uk": "Його візник має батіг і звичку. Плече у вас пече, чоловік вибачається за візника й лишається." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "So nobody stole the master. He left the boots for show and slipped his cup to the lad, and he is somewhere here himself, since the guards let nobody out. He sits and waits for another man to get the beating. The cook listens, counts his bowls and says suddenly: this morning the pot was short by exactly one helping. And one onion.",
+        "uk": "Отже, хазяїна ніхто не крав. Чоботи він лишив для вигляду, чарку підкинув хлопцеві, а сам десь тут, бо варта нікого не випустила. Сидить і чекає, поки поб'ють іншого. Кашовар слухає, рахує миски й раптом каже: зранку в казані бракувало рівно однієї миски каші. І цибулини."
+      },
+      "options": [
+        {
+          "label": { "en": "Let a mule smell the master's boots", "uk": "Дати мулові понюхати хазяїнові чоботи" },
+          "approach": "taming", "stake": "wound", "gives": "inside", "risks": "tired",
+          "good": { "en": "The mule makes a face, sneezes and pulls you towards the empty barrels. It has clearly known these boots for years.", "uk": "Мул кривиться, чхає й тягне вас до порожніх бочок. Ці чоботи він, видно, знає давно." },
+          "bad": { "en": "The mule eats the top of one boot, and then tries your sleeve, with the arm in it. It shows you no way at all.", "uk": "Мул з'їдає халяву, а тоді пробує ваш рукав разом із рукою. Дороги він не показує." }
+        },
+        {
+          "label": { "en": "Say loudly that the lad has been cleared", "uk": "Голосно сказати, що хлопця виправдали" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Somewhere behind the wagons a bad word is said, dully, as if from under a lid. The cook raises his ladle for silence.", "uk": "Десь за возами глухо кажуть погане слово, наче з-під кришки. Кашовар підносить черпак, щоб усі мовчали." },
+          "bad": { "en": "Everybody heard it except the one who should have. The drovers ask who did it, then, and look at you.", "uk": "Почули це всі, крім того, кого треба. Погоничі питають, хто ж тоді винен, і дивляться на вас." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The cook takes you aside. He has a trouble of his own: this morning the pot was short of porridge, by exactly one bowl, and an onion was gone. His own people all ate in front of him, and there were no strangers. “The dead don't steal onions,” he says. “And the kidnapped don't either. So who is eating here?”",
+        "uk": "Кашовар відводить вас убік. У нього своя біда: зранку в казані бракувало каші, рівно однієї миски, і цибулина пропала. Свої всі їли при ньому, а чужих не було. «Мертві цибулі не крадуть», каже він. «І викрадені не крадуть. То хто ж у мене їсть?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the spilt porridge from the pot", "uk": "Піти від казана за крихтами каші" },
+          "approach": "survival", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "A grain, another, a drop of fat. Whoever it was, he carried the bowl barefoot and in a hurry. The trail ends by the empty barrels.", "uk": "Зернятко, друге, крапля жиру. Хто б то не був, ніс він миску босоніж і поспішав. Крихти кінчаються біля порожніх бочок." },
+          "bad": { "en": "The trail leads to the caravan's dog. The dog is full and guilty, and snaps at your hand, thinking that you have come for the rest.", "uk": "Крихти ведуть до обозного пса. Пес ситий, винуватий і хапає вас за руку, бо думає, що ви прийшли по решту." }
+        },
+        {
+          "label": { "en": "Leave out a bowl of porridge and lie in wait", "uk": "Лишити миску каші на видноті й причаїтися" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "The bowl is there. Then it is not, and somewhere behind the wagons somebody is munching, with an echo, as if in a tub.", "uk": "Миска стоїть. Тоді її вже нема, а десь за возами плямкають, і то лунко, ніби в діжці." },
+          "bad": { "en": "The bowl is there. You lie under a wagon until everything that can go numb has done so. In the end the youngest guard eats the porridge.", "uk": "Миска стоїть. Ви лежите під возом, і терпне все, що може терпнути. Кашу нарешті з'їдає безвусий вартовий." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the wagons lie the empty barrels in a row, the ones that nobody wanted. Seven of them. Six are empty, as they should be. The seventh has a small hole bored in it, and the hole smells of onion. The drovers gather in a half circle, and the knives are out again. The barrel is trying not to breathe.",
+        "uk": "За возами рядком лежать порожні бочки, ті, що нікому не дісталися. Сім штук. Шість порожні, як їм і належить. У сьомій просвердлено дірочку, і з неї пахне цибулею. Погоничі сходяться півколом, і ножі знову в руках. Бочка намагається не дихати."
+      },
+      "options": [
+        {
+          "label": { "en": "Roll the barrel round the camp", "uk": "Покотити бочку навколо табору" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "On the third round the barrel says “enough”, on the fourth it begs. The old drover woman would like a fifth, to be on the safe side.", "uk": "На третьому колі бочка каже «досить», на четвертому просить. Стара погоничка хоче ще й п'яте, для певності." }
+        },
+        {
+          "label": { "en": "Blow the smoke of a sharp herb into the hole", "uk": "Підкурити дірочку їдким зіллям" },
+          "approach": "herbalism", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The barrel sneezes, begs your pardon and sneezes again. The lid jumps by itself.", "uk": "Бочка чхає, вибачається й чхає знову. Кришка підскакує сама." },
+          "bad": { "en": "The smoke comes back at you. You weep, the cook weeps, and in the barrel too somebody gives a sympathetic sniff.", "uk": "Дим вертається до вас. Плачете ви, плаче кашовар, і в бочці теж хтось співчутливо шморгає." }
+        },
+        {
+          "label": { "en": "Move the drovers and their knives ten paces back", "uk": "Відвести погоничів із ножами на десять кроків" },
+          "approach": "leadership", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "They go, counting aloud. With every step the breathing in the barrel gets easier.", "uk": "Вони відходять, рахуючи вголос. У бочці з кожним кроком дихають вільніше." },
+          "bad": { "en": "They go back one step and forward two. You are asked if you have a share in him, by any chance.", "uk": "Вони відходять на крок і вертаються на два. Вас питають, чи ви, бува, не з ним у долі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The lid comes off, and the master rises from the barrel, barefoot, with straw in his beard and a bowl in his hands. “I can explain everything,” he says, and explains nothing. The man in green unfolds his paper. The drovers look at the master, at the young drover's cut arm, at the goods. One more moment, and it will begin.",
+      "uk": "Кришка відлітає, і з бочки підводиться хазяїн, босий, із соломою в бороді й мискою в руках. «Я все поясню», каже він і нічого не пояснює. Чоловік у зеленому розгортає свій папір. Погоничі дивляться то на хазяїна, то на хлопця з порізаною рукою, то на крам. Ще мить, і почнеться."
+    },
+    "options": [
+      { "label": { "en": "Make him confess and hand the caravan to the old woman", "uk": "Змусити його признатися й віддати обоз погоничці" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Divide the goods by the list and part them all", "uk": "Поділити крам за списком і розвести всіх" }, "kind": "safe" },
+      { "label": { "en": "Help the man in green cart it all off in the uproar", "uk": "Помогти чоловікові в зеленому вивезти крам, поки кричать" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The master tells everything, from the first throw to the last onion. The old drover woman leads the caravan now; she will pay the debt in copper, and not all at once, and the master walks behind the last wagon. He has been given back his boots. Wages are paid to all, and to you as well. The cook knows at last how many to cook for.", "uk": "Хазяїн розповідає все, від першої кості до останньої цибулини. Обоз далі веде стара погоничка, борг вона виплачує міддю й не одразу, а хазяїн іде за останнім возом пішки. Чоботи йому повернули. Платню роздають усім, і вам теж. Кашовар нарешті знає, на скількох варити." },
+    "part": { "en": "The man in green takes what is his, and the rest is shared by the list, down to the spoons. There is no caravan any more, only wagons going off in different directions. You are counted out a little something, because everyone left in one piece. The master is left the barrel.", "uk": "Чоловік у зеленому забирає своє, решту ділять за списком, аж до ложок. Обозу більше нема: є вози, які роз'їжджаються в різні боки. Вам відраховують дещицю за те, що всі поїхали цілі. Хазяїнові лишають бочку." },
+    "fail": { "en": "They begin with the master, and after that nobody remembers who hit whom first. When it is over, half of the bales are slit, the copper has gone with the man in green, and the master has vanished again, this time in earnest. The cook makes supper for those who are left. He does not count you in.", "uk": "Починають із хазяїна, а далі вже ніхто не пам'ятає, хто кого вдарив перший. Коли стихає, половину тюків розпорото, мідь поїхала з чоловіком у зеленому, а хазяїн знову зник, цього разу по-справжньому. Кашовар варить на тих, хто лишився. Вас він не рахує." },
+    "dark": { "en": "While they shout round the barrel, you and the man in green load his wagons. He is honest in his way and pays on the spot. By the time the drovers look round, there is nothing left to share but barrels. The young drover watches you go and holds his bandaged arm.", "uk": "Поки біля бочки кричать, ви вантажите чужі вози. Чоловік у зеленому по-своєму чесний і платить на місці. Коли погоничі озираються, ділити вже нема чого, крім бочок. Молодий погонич дивиться вам услід і тримається за перев'язану руку." },
+    "refused": { "en": "The cook sighs and, just in case, leaves one bowl too many on the empty barrels to cool. When you look back, the bowl is gone.", "uk": "Кашовар зітхає й про всяк випадок ставить одну зайву миску на порожні бочки, хай холоне. Коли ви озираєтеся, миски там уже нема." }
+  }
+}

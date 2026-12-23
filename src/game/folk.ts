@@ -53,3 +53,26 @@ export function talkOnRoad(travellerId: string): void {
   markDirty();
   openTalk(r.id, true);
 }
+/** Attack a townsman: land calls the settlement's watch, and the encounter opens on their fight. */
+export function attackHere(id: string): void {
+  const { st, grid } = game();
+  if (!applyStep(L.attackFolk(st, grid, id), ERR)) return;
+  closeTalk();
+  openPause();
+}
+/** Demand payment of a village (its id) or a merchant (theirs): the roll is shown; a miss brings the watch. */
+export function extortHere(id: string): void {
+  const { st, grid } = game();
+  const r: any = L.extort(st, grid, id);
+  if (!applyStep({ ...r, roll: r.result?.roll }, ERR)) return;
+  if (!st.pause) return;
+  closeTalk();
+  openPause();
+}
+/** Set upon somebody walking a road: land makes the pause of the crime, and the encounter opens on it. */
+export function robOnRoad(travellerId: string): void {
+  const { st, grid } = game();
+  const r: any = L.robTraveller(st, grid, travellerId);
+  if (!applyStep(r, "road.err")) return;
+  openPause();
+}

@@ -1,0 +1,129 @@
+{
+  "id": "a-debt-of-one-egg",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The egg that became a farm", "uk": "Яйце, що виросло в хутір" },
+  "asker": { "en": "A soldier on his way home", "uk": "Вояк, що вертається додому" },
+  "trouble": {
+    "en": "Years ago I ate an egg at this inn and left without paying. Now the woman wants the hen it would have been, and her chicks, and their chicks. It comes to a farm. I have a knapsack and two buttons.",
+    "uk": "Колись я з'їв тут яйце й пішов не заплативши. А тепер господиня вимагає курку, яка з нього вийшла б, її курчат і курчат тих курчат. Набігло на цілий хутір. А в мене торба та два ґудзики."
+  },
+  "truth": {
+    "en": "She does not want a farm. He left without saying goodbye to her sister, and nobody here has forgotten it.",
+    "uk": "Не потрібен їй жодний хутір. Він пішов, не попрощавшись із її сестрою, і тут цього ніхто не забув."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The innkeeper has chalked a sum across the whole of her door: hens, chicks, grandchicks, interest. The soldier stands before it holding his cap. In the kitchen something breaks.",
+        "uk": "Господиня списала крейдою цілі двері: кури, курчата, курчата курчат, ще й відсотки. Вояк стоїть перед дверима з шапкою в руках. На кухні щось б'ється."
+      },
+      "options": [
+        {
+          "label": { "en": "Go through the sum line by line", "uk": "Перевірити рахунок рядок за рядком" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Not one of her hens ever dies, is eaten, or meets a fox. Besides, the egg was boiled.", "uk": "Жодна її курка не здихає, не потрапляє в борщ і не стрічає лиса. До того ж яйце було зварене." },
+          "bad": { "en": "By the third generation of chickens you have lost your place, and she adds a fee for the chalk.", "uk": "На третьому коліні курей ви збиваєтеся з ліку, а господиня дописує плату за крейду." }
+        },
+        {
+          "label": { "en": "Offer to carry in the water and look about", "uk": "Зголоситися внести води й роззирнутися" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "In the kitchen a young woman is sweeping up a plate. At the sound of the soldier's voice she breaks another.", "uk": "На кухні молодиця замітає черепки. Почувши голос вояка, вона розбиває ще одну тарілку." }
+        },
+        { "label": { "en": "Say a debt is a debt and walk on", "uk": "Сказати, що борг є борг, і йти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "Caught out on the boiled egg, the innkeeper wipes one hen off the door with her elbow, then another, and then stands holding the chalk. Very well, she says, it was never about eggs.",
+        "uk": "Спіймана на вареному яйці, господиня витирає ліктем одну курку, другу, а тоді стоїть із крейдою в руці. Гаразд, каже, йшлося тут зроду не про яйця."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what it was about, then", "uk": "Спитати, про що ж тоді йшлося" },
+          "stake": "standing", "gives": "truth",
+          "good": { "en": "My sister, she says, ran down the road in her stockings, calling after him, and he never turned round.", "uk": "Моя сестра, каже, бігла за ним шляхом у самих панчохах і гукала, а він ані разу не озирнувся." }
+        },
+        {
+          "label": { "en": "Make the soldier rub out the rest", "uk": "Змусити вояка стерти все інше" },
+          "approach": "leadership", "stake": "time", "gives": "won",
+          "good": { "en": "He scrubs till the door is wet and then keeps scrubbing, not daring to look at the kitchen.", "uk": "Він тре, доки двері не стають мокрі, і тре далі, боячись глянути в бік кухні." },
+          "bad": { "en": "He takes orders only from sergeants, he says, and the innkeeper takes back her rag.", "uk": "Наказів, каже, слухає тільки від десятника, а господиня забирає ганчірку собі." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The chalk stands, so you sit and watch the household. The young woman from the kitchen brings soup, sees who is at the table, and upends the bowl into the soldier's lap.",
+        "uk": "Крейда лишається на дверях, тож ви сідаєте й придивляєтеся до хати. Молодиця з кухні несе юшку, бачить, хто за столом, і перекидає миску воякові на коліна."
+      },
+      "options": [
+        {
+          "label": { "en": "Brew something for her shaking hands", "uk": "Заварити їй щось від тремтіння в руках" },
+          "approach": "herbalism", "stake": "wound", "gives": "truth",
+          "good": { "en": "Over the cup she says he promised to say goodbye in the morning, and all the morning brought was an unpaid eggshell.", "uk": "За горнятком вона зізнається: він обіцяв попрощатися зранку, а зранку лишилася тільки неоплачена шкаралупа." },
+          "bad": { "en": "The mint is nettle. She forgives you more readily than the soldier.", "uk": "Замість м'яти ви вкинули кропиву. Вам вона прощає охочіше, ніж воякові." }
+        },
+        {
+          "label": { "en": "Ask the innkeeper about the young woman", "uk": "Розпитати господиню про молодицю" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "My sister, the innkeeper says, waited at the gate for a week in her good apron. And folds her arms.", "uk": "Моя сестра, каже господиня, тиждень простояла біля воріт у святковому фартусі. І схрещує руки." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The soldier takes you behind the woodpile. He never said goodbye to the innkeeper's sister, he mutters, because then he would not have gone. He has walked through several wars since and thought about that egg in every one.",
+        "uk": "Вояк відводить вас за дровітню. Із сестрою господині, молодицею з кухні, бурмоче, не попрощався, бо тоді б нікуди не пішов. Відтоді пройшов кілька воєн і в кожній згадував те яйце."
+      },
+      "options": [
+        {
+          "label": { "en": "March him into the kitchen", "uk": "Відконвоювати його на кухню" },
+          "approach": "leadership", "stake": "standing", "gives": "deal",
+          "good": { "en": "He stands at attention by the stove. Nothing breaks, which everyone takes as a promising sign.", "uk": "Він виструнчується біля печі. Нічого не б'ється, і всі вважають це доброю прикметою." },
+          "bad": { "en": "He bolts at the doorstep and is fetched back by the collar, looking very unlike a soldier.", "uk": "Біля порога він тікає, і його вертають за комір, уже зовсім не схожого на вояка." }
+        },
+        {
+          "label": { "en": "Help him find words to start with", "uk": "Допомогти дібрати перші слова" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "After much effort he has: good day, I owe for an egg. It is a beginning.", "uk": "Після довгих мук виходить: доброго здоров'я, я винен за яйце. Для початку годиться." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Supper is on the table. The innkeeper stands by her chalked door, the sister waits in the kitchen doorway with a dish in each hand, and the soldier glances from one to the other and then at you.",
+      "uk": "Вечеря на столі. Господиня стоїть біля списаних дверей, сестра завмерла на порозі кухні з мискою в кожній руці, а вояк зиркає то на одну, то на другу, а тоді на вас."
+    },
+    "options": [
+      { "label": { "en": "Get him to bid the sister a proper goodbye", "uk": "Домогтися, щоб попрощався із сестрою як слід" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Pay for one egg and a plate or two", "uk": "Заплатити за яйце й кілька тарілок" }, "kind": "safe" },
+      { "label": { "en": "Sneak him out the back for his buttons", "uk": "Вивести його городами, а плату взяти ґудзиками" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He says goodbye first, which is the wrong order, and then explains that he has decided not to leave. She sets down both dishes without breaking either. The innkeeper wipes her door and pays your fee in eggs and coin.",
+      "uk": "Спершу він прощається, і це не той порядок, а потім пояснює, що вирішив нікуди не йти. Вона ставить обидві миски, і жодна не б'ється. Господиня витирає двері й розраховується з вами яйцями та мідяками."
+    },
+    "part": {
+      "en": "The sum is settled for one egg and the crockery. The sister goes back to the stove without a word. He asks if he may stop by again, and nobody says no. The innkeeper slips you something for your pains.",
+      "uk": "Рахунок закрито: яйце й битий посуд. Сестра мовчки вертається до печі. Він питає, чи можна ще зайти, і ніхто не каже «ні». Господиня тицяє вам дещо за клопіт."
+    },
+    "fail": {
+      "en": "He gets as far as the egg and stops. A dish leaves the kitchen at speed, the innkeeper doubles the sum on her door, and nobody has a coin to spare for you.",
+      "uk": "Він доходить до яйця й затинається. З кухні вилітає миска, господиня подвоює суму на дверях, і ні в кого не лишається для вас ані мідяка."
+    },
+    "dark": {
+      "en": "You slip him through the garden and take his buttons and whatever was sewn in his lining. From the road you hear a plate break, then nothing at all.",
+      "uk": "Ви виводите його городами й забираєте ґудзики та все, що було зашите в підкладку. Уже зі шляху чуєте, як б'ється тарілка, а далі тиша."
+    },
+    "refused": {
+      "en": "You leave him under the chalk, counting on his fingers. In the kitchen something else breaks.",
+      "uk": "Ви лишаєте його під крейдяними курами рахувати на пальцях. На кухні розбивається ще щось."
+    }
+  }
+}

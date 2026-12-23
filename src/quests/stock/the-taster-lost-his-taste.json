@@ -1,0 +1,179 @@
+{
+  "id": "the-taster-lost-his-taste",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The taster who tastes nothing", "uk": "Куштувальник без смаку" },
+  "asker": { "en": "A lord's taster running away", "uk": "Панський куштувальник-утікач" },
+  "trouble": {
+    "en": "I try my lord's food for poison. Since yesterday the roast tastes of wet rag and the wine of nothing at all. Either somebody uses a very clever venom or I am done for. Help me be far off before supper.",
+    "uk": "Я куштую панські страви, чи не отруєні. Від учора печеня як мокра ганчірка, а вино як ніщо. Або хтось підсипає дуже хитру трутизну, або мені кінець. Допоможіть опинитися далеко ще до вечері."
+  },
+  "truth": {
+    "en": "He has a plain cold in the head. But for years he has hidden that he cannot tell thyme from hay, and the cook, who knows, has been watching the dishes on his behalf.",
+    "uk": "У нього звичайна нежить. Проте вже кілька років він приховує, що не відрізняє чебрець від сіна, а кухарка, яка про це знає, пильнує страви замість нього."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A plump man with a bundle on a stick trots along the road, looking back. He sells nothing and carries no tools, only a silver spoon on a chain. Behind him, far off, hooves are coming at an easy pace.",
+        "uk": "Дорогою дріботить пухкий чоловік із клунком на палиці й раз у раз озирається. Нічого не продає, ніякого реманенту не має, тільки срібна ложка на ланцюжку. А позаду, ще здаля, неквапом цокають копита."
+      },
+      "options": [
+        {
+          "label": { "en": "Hide him behind your backs and your bags", "uk": "Сховати його за спинами й торбами" },
+          "approach": "deceit", "stake": "time", "gives": "ally", "risks": "noticed",
+          "good": { "en": "He folds up among your packs like a shirt. From inside he whispers that nobody has hidden him since he was small.", "uk": "Він складається між клунками, мов сорочка, і шепоче звідти, що його не ховали, відколи був малий." },
+          "bad": { "en": "His spoon swings out of the pile and catches the light. You hastily explain that it is yours.", "uk": "Ложка вислизає з купи й зблискує на світлі. Ви поспіхом пояснюєте, що це ваша." }
+        },
+        {
+          "label": { "en": "Try him on a raw onion", "uk": "Випробувати його сирою цибулиною" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "He bites it like an apple, chews, nods thoughtfully and remarks that the pear is rather mild this year.", "uk": "Він кусає її, як яблуко, жує, вдумливо киває й зауважує, що груша цього разу трохи прісна." }
+        },
+        { "label": { "en": "Wish him a swift road and go on", "uk": "Побажати йому легкої дороги й іти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Two riders in the lord's colours pull up. They smile, they call him by his pet name and hold out a basket of honey cakes “for the journey”. The taster turns the colour of dough and eyes the ditch, then somebody's mule by the road.",
+        "uk": "Під'їжджають двоє вершників у панських барвах. Усміхаються, звуть утікача пестливо й простягають кошик медівників «на дорогу». Той стає як тісто й зиркає то на рів, то на чийогось мула при дорозі."
+      },
+      "options": [
+        {
+          "label": { "en": "Calm the mule he means to snatch", "uk": "Втихомирити мула, якого він хоче викрасти" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "The mule stands quiet under your hand, and without a mount the taster stays to hear the riders out.", "uk": "Мул смирніє під вашою долонею, а без коня куштувальник мусить дослухати вершників." },
+          "bad": { "en": "The mule bolts with him hanging sideways, and you chase them both through a hedge.", "uk": "Мул зривається з місця, а той висить боком, і ви женетеся за обома крізь живопліт." }
+        },
+        {
+          "label": { "en": "Ask the riders what their lord actually said", "uk": "Спитати вершників, що саме сказав пан" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“Bring him back gently,” the older one recites, “and tell him nobody is angry.” The taster hears it as a sentence of death.", "uk": "Старший вершник повторює дослівно: вернути лагідно й переказати, що ніхто не гнівається. Утікач чує смертний вирок." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At a wayside inn he refuses every bowl and begs you to taste for him. He empties his pockets for an antidote: a pinch of this, a sprig of that, each little bag neatly labelled by another hand.",
+        "uk": "У придорожньому шинку він відсуває кожну миску й благає скуштувати замість нього. Шукаючи протиотруту, вивертає кишені: щіпка того, гілочка сього, і кожен мішечок підписаний чужою рукою."
+      },
+      "options": [
+        {
+          "label": { "en": "Blindfold him with thyme in one hand, hay in the other", "uk": "Зав'язати очі й дати в руки чебрець і сіно" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "He sniffs the hay and praises it as the finest thyme of his life. Then he hears himself, and pulls the cloth down.", "uk": "Він нюхає сіно й каже, що кращого чебрецю зроду не стрічав. Тоді чує себе й стягує пов'язку." },
+          "bad": { "en": "He peeks under the cloth and, offended, explains at length what he thinks of people who play with his nose.", "uk": "Він підглядає з-під пов'язки й ображено, довго розповідає, що думає про тих, хто жартує з його носом." }
+        },
+        {
+          "label": { "en": "Say a prayer over him to lift the curse", "uk": "Помолитися над ним, щоб зняти прокляття" },
+          "approach": "rites", "stake": "standing", "gives": "honest", "risks": "shaken",
+          "good": { "en": "In the solemn hush he confesses that the curse, if it is one, is much older than yesterday.", "uk": "В урочистій тиші він признається: коли це й прокляття, то куди давніше за вчорашнє." },
+          "bad": { "en": "He sneezes into the middle of the holy words, and the landlord asks you to take your sickness outside.", "uk": "Він чхає посеред святих слів, і шинкар просить вас винести свою пошесть надвір." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Hay and thyme have been the same to him for years, he says, ever since a winter of fevers. And yet the lord lives, and has twice praised the taster's caution.",
+        "uk": "Сіно й чебрець для нього однакові вже багато років, ще від однієї гарячкової зими. А пан живий і двічі вже хвалив свого куштувальника за пильність."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask who has really been minding the dishes", "uk": "Спитати, хто насправді пильнує страви" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He thinks hard. Before each feast somebody coughs once from the kitchen door if a dish should go back.", "uk": "Він міцно задумується. Перед кожним бенкетом від кухонних дверей хтось кахикає, якщо страву треба вернути." }
+        },
+        {
+          "label": { "en": "Slip his little book of dishes from his coat", "uk": "Витягти з його жупана зошитик зі стравами" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Every verdict is copied out from scraps in a big, floury hand, with the crumbs still stuck to them.", "uk": "Усі присуди переписано з клаптиків, нашкрябаних великими борошняними літерами, і крихти досі на них." },
+          "bad": { "en": "He catches your wrist and says that a man may at least keep his own notebook, if not his own nose.", "uk": "Він хапає вас за руку: нехай хоч зошит залишиться при чоловікові, коли вже ніс пропав." }
+        },
+        {
+          "label": { "en": "Remind him of the pear that was an onion", "uk": "Нагадати про грушу, що була цибулиною" },
+          "stake": "time", "gives": "owed", "needs": "clue",
+          "good": { "en": "He sighs from the boots up. “Somebody has been doing my work for me,” he says, and for once he does not mean it as a boast.", "uk": "Він важко зітхає. «Хтось увесь час робив мою роботу за мене», каже, і цього разу без жодної хвальби." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "He will not hear of any weakness of the nose. It is venom, a rare one, and he has swallowed a cup of vinegar against it. His eyes run and he talks of his will.",
+        "uk": "Що з його носом негаразд, він і чути не хоче. Це отрута, рідкісна, і проти неї випито кухоль оцту. З очей тече, а на язиці вже заповіт."
+      },
+      "options": [
+        {
+          "label": { "en": "Give him a most solemn antidote of plain water", "uk": "Урочисто дати йому протиотруту з води" },
+          "approach": "rites", "stake": "time", "gives": "owed", "risks": "noticed",
+          "good": { "en": "With enough chanting the water works wonders. He owes you his life and says so repeatedly.", "uk": "Під належний спів вода робить дива. Він твердить, що завдячує вам життям." },
+          "bad": { "en": "He demands to know why it tastes of the well, and then why you laugh.", "uk": "Він допитується, чому протиотрута відгонить криницею і чого ви смієтеся." }
+        },
+        {
+          "label": { "en": "Peep under the cakes in the riders' basket", "uk": "Зазирнути під медівники в кошику" },
+          "approach": "thievery", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Under the cakes lies a clean kerchief and a jar of goose grease for a sore nose, tied with kitchen twine.", "uk": "На дні лежить чиста хустинка й слоїк гусячого смальцю від нежитю, перев'язаний кухонною мотузочкою." },
+          "bad": { "en": "The rider slaps your fingers: the cakes are counted, and he has been counting them since breakfast.", "uk": "Вершник б'є вас по пальцях: медівники лічені, і він сам лічить їх від сніданку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lord's cook rattles up on a donkey cart, floured to the elbow. One look at his red nose and she hauls him up beside her. Tonight's guest, she says, has a grudge and a heavy sleeve.",
+        "uk": "Під'їжджає на ослячому візку панська кухарка, по лікті в борошні. Глянувши на червоний ніс, вона без розмов садить утікача поруч і каже: сьогоднішній гість має на пана зуб і щось важке в рукаві."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk beside the cart and hear about the guest", "uk": "Іти поруч із візком і слухати про гостя" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "The guest, she says, lost a lawsuit about a goose. He has been practising a friendly smile in the yard all afternoon.", "uk": "Каже, гість програв тяжбу за гуску. Цілісінький день вправлявся на подвір'ї приязно всміхатися." }
+        },
+        {
+          "label": { "en": "Coax from her what she saw in the sleeve", "uk": "Хитро випитати, що вона бачила в рукаві" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "A little bottle with a stopper, which he has already dropped twice and once tried to sell to the cellar man.", "uk": "Пляшечка із затичкою, яку той уже двічі впустив і раз пробував продати ключникові." },
+          "bad": { "en": "She sets her floury fists on her hips and asks whether you take her for a gossip. Then she gossips about you.", "uk": "Вона впирає борошняні кулаки в боки й питає, чи ви маєте її за пліткарку. Тоді пліткує про вас." }
+        },
+        {
+          "label": { "en": "Tell her what the taster has just owned up to", "uk": "Переказати їй, у чому признався куштувальник" },
+          "stake": "time", "gives": "won", "needs": "truth",
+          "good": { "en": "“I know,” she says. “Who did you think was coughing?” The taster nearly falls off the cart.", "uk": "Вона пирхає: «Та знаю. А хто, по-вашому, кахикав із кухні?» Куштувальник мало не падає з візка." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Supper. The guest, all teeth, reaches over the lord's plate with his sleeve dripping something green. The taster stands by with his spoon and a nose like a beetroot. The cook waits in the doorway.",
+      "uk": "Вечеря. Гість шкіриться на всі зуби й тягнеться через панську тарілку, а з рукава капає щось зелене. Куштувальник стоїть із ложкою та носом, як буряк. Кухарка на порозі."
+    },
+    "options": [
+      { "label": { "en": "Make the guest taste his own dish first", "uk": "Підлаштувати, щоб гість скуштував першим" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Carry the dish out as spoiled", "uk": "Винести миску, мовляв, зіпсулася" }, "kind": "safe" },
+      { "label": { "en": "Expose the taster to the lord and take his place", "uk": "Викрити куштувальника й сісти на його місце" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The guest is offered the first spoonful as an honour, goes the colour of his sleeve and confesses before it reaches his mouth. The taster gets the credit and, later, the cook's hand on his shoulder. “Next time, cough back,” she says. The lord pays you well.",
+      "uk": "Гостеві з пошаною підносять першу ложку, і він, позеленівши, як власний рукав, признається, ще не донісши її до рота. Славу дістає куштувальник, а згодом кухарка кладе йому долоню на плече й радить наступного разу кахикати у відповідь. Пан щедро вам платить."
+    },
+    "part": {
+      "en": "The dish goes out to the yard, nobody is hurt, and the guest goes home unaccused, rather relieved. The taster keeps his place and his secret for one more week. The cook slips you some silver and wraps up a pie for the road.",
+      "uk": "Миску виносять надвір, усі цілі, а гість їде додому без звинувачень, навіть із полегшенням. Куштувальник ще тиждень тримається і місця, і таємниці. Кухарка дає вам трохи срібла й загортає пиріг у дорогу."
+    },
+    "fail": {
+      "en": "The taster sneezes into the dish at the decisive moment. Everything is thrown out, the lord roars about waste, and the guest smiles on. Nobody pays anyone; the cook is already boiling another goose.",
+      "uk": "У найважчу мить куштувальник чхає просто в миску. Усе вихлюпують, пан реве про марнотратство, а гість собі усміхається. Нікому нічого не платять, кухарка вже ставить нову гуску."
+    },
+    "dark": {
+      "en": "The lord thanks you, gives you a purse and a chair at the end of the table. The man with the silver spoon is sent off without it. From the kitchen comes not one cough, not even for the guest.",
+      "uk": "Пан дякує, дає гаманець і стілець скраю столу. Чоловіка зі срібною ложкою виганяють уже без ложки. З кухні не чути жодного кахикання, навіть заради гостя."
+    },
+    "refused": {
+      "en": "He trots on, tucking the spoon into his shirt. Soon the riders pass you at a gentle walk, asking whether anybody has seen their dear friend.",
+      "uk": "Він дріботить далі, ховаючи ложку за пазуху. Незабаром вас неспішно минають вершники й питають, чи не бачили їхнього дорогого приятеля."
+    }
+  }
+}

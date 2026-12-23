@@ -1,0 +1,335 @@
+{
+  "id": "the-horse-that-stops-every-cart",
+  "size": "adventure",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "A horse with a past",
+    "uk": "Кінь із минулим"
+  },
+  "asker": {
+    "en": "A timid notary on a splendid horse",
+    "uk": "Боязкий нотар на пишному коні"
+  },
+  "trouble": {
+    "en": "I got him cheap. He steps in front of every cart, stands across the road and waits, and people throw me their purses! I have seven. I do not want a single one. Please help me give them back.",
+    "uk": "Узяв я його за безцінь. Він заступає дорогу кожному возу, стає впоперек і чекає, а люди кидають мені гаманці! Маю вже сім. Жодного не хочу. Поможіть повернути."
+  },
+  "truth": {
+    "en": "The horse belonged to a highwayman. It also turns in by itself at the houses of his friends, who sit waiting for their share.",
+    "uk": "Кінь належав грабіжникові з великої дороги. Він і сам завертає у двори його приятелів, а ті сидять і чекають своєї частки."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A tall black horse with a white blaze stands crosswise in the road. On top, a small man with inky fingers clings to the mane and apologises. A turnip carter has already tossed down his purse and lain flat under the cart.",
+        "uk": "Упоперек шляху стоїть високий вороний кінь із білою лисиною на лобі. Зверху чіпляється за гриву чоловічок із чорнильними пальцями й перепрошує. Візник з ріпою вже кинув гаманець і заліг під возом."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Search the saddle for any charm",
+            "uk": "Обшукати сідло, чи нема в ньому чарів"
+          },
+          "approach": "arcana",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "No charm, no knot, no sign. Only a loop sewn under the flap to hold a cudgel. This horse was taught, not bewitched.",
+            "uk": "Ні чар, ні вузликів, ні знаків. Лише петля під крилом сідла, щоб тримати кийок. Коня не зачарували, а вивчили."
+          },
+          "bad": {
+            "en": "While you finger the girth, he nips your shoulder and goes on waiting for the next cart.",
+            "uk": "Поки ви мацаєте попругу, він хапає вас за плече й далі виглядає наступного воза."
+          }
+        },
+        {
+          "label": {
+            "en": "Lead him off the road by the bridle",
+            "uk": "Відвести його з дороги за вуздечку"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "owed",
+          "risks": "tired",
+          "good": {
+            "en": "You duck his head, then his hoof, and get him to the verge. The notary kisses your hand before you can hide it.",
+            "uk": "Ухилившись спершу від морди, а тоді від копита, ви стягуєте його на узбіччя. Нотар цмокає вам руку, перш ніж ви її сховаєте."
+          },
+          "bad": {
+            "en": "He lifts you off your feet and puts you back exactly where he wants you: across the road, beside him.",
+            "uk": "Він відриває вас від землі й ставить туди, куди йому треба: впоперек шляху, поруч із собою."
+          }
+        },
+        {
+          "label": {
+            "en": "Toss him a purse too and hurry by",
+            "uk": "Кинути й свій гаманець та прошмигнути"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There are seven purses and each has an owner somewhere along this road. The notary has made a list: a miller's aunt, a man with bees, a bride. The aunt sees the blaze from her doorway and starts screaming.",
+        "uk": "Гаманців сім, і в кожного десь при цім шляху є господар. Нотар склав перелік: мірошникова тітка, пасічник, молода. Тітка, ледь уздрівши з порога ту лисину, здіймає вереск."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Haggle her into taking it back",
+            "uk": "Умовляти й торгуватися, щоб узяла назад"
+          },
+          "approach": "haggling",
+          "stake": "time",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "She takes it on condition that it holds more than it did. The notary adds a coin and is so happy he adds another.",
+            "uk": "Вона згодна, коли всередині буде більше, ніж було. Нотар докладає монету і з радості ще одну."
+          },
+          "bad": {
+            "en": "She is sure it is a trick to learn where she keeps things, and empties a bucket from the window.",
+            "uk": "Вона певна, що в неї вивідують, де лежить добро, і вихлюпує з вікна відро."
+          }
+        },
+        {
+          "label": {
+            "en": "Hang the purses on gates and walk off",
+            "uk": "Почепити гаманці на ворота й піти"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "Six go quietly. From behind one fence a man calls that the horse's old master never gave anything back.",
+            "uk": "Із шістьма обходиться тихо. З-за одного тину гукають, що старий господар цього коня зроду нічого не вертав."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Without asking anybody, the horse turns into a yard with a red gate. A broad man on the step holds out his palm without looking up. “Late,” he says. “My third, and be quick.” Then he sees who is in the saddle.",
+        "uk": "Нікого не питаючи, кінь завертає у двір із червоною брамою. Кремезний дядько на порозі, не підводячи очей, наставляє долоню. «Спізнився», каже. «Мою третину, та жвавіше». І тут бачить, хто в сідлі."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Play the new master's men",
+            "uk": "Вдати людей нового ватажка"
+          },
+          "approach": "arcana",
+          "stake": "standing",
+          "gives": "lead",
+          "risks": "suspected",
+          "good": {
+            "en": "You mutter about stars and lucky days until he is frightened. An old woman at the ford, he says, knows that horse better than he does.",
+            "uk": "Ви плетете про зорі та щасливі дні, доки його не бере страх. Коня, каже, краще за всіх знає стара біля броду."
+          },
+          "bad": {
+            "en": "He asks the password, and the notary offers “good day”. You leave over the fence.",
+            "uk": "Він питає гасло, а нотар каже «добридень». Двір ви покидаєте через паркан."
+          }
+        },
+        {
+          "label": {
+            "en": "Hand him an empty purse and leave",
+            "uk": "Тицьнути порожній гаманець і забратися"
+          },
+          "stake": "time",
+          "gives": "wary",
+          "good": {
+            "en": "He weighs it, counts nothing twice and shouts after you that the others will hear of this.",
+            "uk": "Він зважує його, двічі перелічує порожнечу й кричить услід, що решта про це почує."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "An old ferry woman who has no ferry whistles between her two teeth, and the horse kneels like a calf. The rider before was her lodger, she says. He left owing her months of rent, and left her the whistle.",
+        "uk": "Стара перевізниця, що вже не має порома, свище крізь два зуби, і кінь стає навколішки, як теля. Колишній вершник, каже вона, квартирував у неї. Пішов, заборгувавши за кілька місяців, а свист лишився."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Have her unteach him the standing trick",
+            "uk": "Попросити, хай відучить його ставати впоперек"
+          },
+          "stake": "standing",
+          "gives": "won",
+          "good": {
+            "en": "Anything to spite bad company, she says, and whistles something new. At the sight of a cart the horse now studies the sky.",
+            "uk": "Аби лихим людям допекти, каже вона, і насвистує щось нове. Тепер, забачивши воза, кінь уважно вивчає хмари."
+          }
+        },
+        {
+          "label": {
+            "en": "Treat her aching hip for the secret",
+            "uk": "Вилікувати їй стегно в обмін на таємницю"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "sour",
+          "good": {
+            "en": "Three friends share what the horse brought, she says, and names their gates. He stops at them as at a trough.",
+            "uk": "Здобич, каже вона, ділили ще троє, і перелічує їхні брами. Коло кожної він стає, як біля корита."
+          },
+          "bad": {
+            "en": "Your poultice draws a howl. She says go and practise on the horse, and shuts the door.",
+            "uk": "Від вашої припарки вона виє. Радить вправлятися на коневі й зачиняє двері."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Word has spread from the red gate. Two men with flails wait by the bridge for their share. The horse snorts and looks sideways at a dark path into the wood, as if it has used it before.",
+        "uk": "З червоної брами вже дали знати. Біля містка двоє з ціпами чатують на свою пайку. Кінь форкає й косує на темну стежину в ліс, наче ходив нею не раз."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Give the horse its head into the wood",
+            "uk": "Попустити повід і довіритися стежині"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "opened",
+          "risks": "tired",
+          "good": {
+            "en": "Under branches, through a stream, out behind the flails. The notary emerges with a bird's nest on his hat.",
+            "uk": "Під гіллям, через потічок, і виходите в тих двох за спиною. Нотар виїжджає з пташиним гніздом на капелюсі."
+          },
+          "bad": {
+            "en": "The path suits a rider who bends. The notary does not, and you spend an age fetching him out of a hazel.",
+            "uk": "Стежка для того, хто вміє пригинатися. Нотар не вміє, і ви довго виплутуєте його з ліщини."
+          }
+        },
+        {
+          "label": {
+            "en": "Offer the flails a written promise",
+            "uk": "Видати ціпоносцям письмову обіцянку"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "The notary draws up a promise so long that they fall out over who should hold it, and you stroll past.",
+            "uk": "Нотар складає таку довгу розписку, що ті гризуться, кому її тримати, а ви спокійно проходите."
+          }
+        },
+        {
+          "label": {
+            "en": "Shout for the woman who got her purse back",
+            "uk": "Гукнути жінку, яка вже взяла своє назад"
+          },
+          "needs": "deal",
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "She arrives with two large sons and a rolling pin, pleased to be of use. The flails remember urgent threshing.",
+            "uk": "Вона тут як тут, та ще з двома дебелими синами й качалкою, рада прислужитися. Ціпоносці раптом згадують, що в них немолочене."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the crossroads a patrol sergeant reads from a board: wanted, a fine black horse with a blaze, rider hides his face. The notary, who has been hiding his face in shame all day, lowers his collar too late.",
+        "uk": "На роздоріжжі десятник варти читає з дошки: шукають ставного вороного коня з лисиною та вершника, що ховає обличчя. Нотар, який від сорому ховався за комір цілий день, опускає його запізно."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Bring out what was found in the saddle",
+            "uk": "Показати те, що знайшлося на сідлі"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "The sergeant turns the cudgel loop over and looks at the notary's wrists. “He could not lift what goes in there,” he decides.",
+            "uk": "Десятник крутить у пальцях петлю, тоді міряє поглядом нотареві зап'ястки. «Такий того кийка й не підніме», вирішує він."
+          }
+        },
+        {
+          "label": {
+            "en": "Talk of anything but horses",
+            "uk": "Завести мову про все, крім коней"
+          },
+          "stake": "time",
+          "gives": "wary",
+          "good": {
+            "en": "Turnip prices carry you a fair way. The sergeant grows thoughtful and only then asks whose animal that is.",
+            "uk": "На цінах на ріпу вдається протриматися чималенько. Десятник задумується й лише тоді питає, чия то худобина."
+          }
+        },
+        {
+          "label": {
+            "en": "Show the bill of sale with a long face",
+            "uk": "Пред'явити купчу з пісною міною"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "honest",
+          "risks": "suspected",
+          "good": {
+            "en": "A notary's own bill, stamped twice. The sergeant cannot read it all and is impressed by what he can.",
+            "uk": "Купча, писана самим нотарем, з двома печатками. Усієї десятник не подужав, та прочитане його вразило."
+          },
+          "bad": {
+            "en": "The seller signed with a little cudgel. The sergeant smiles for the first time.",
+            "uk": "Замість підпису продавець намалював кийок. Десятник уперше всміхається."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The patrol holds the road, and behind them the friends from the red gate have gathered to see what becomes of their horse. A hay cart is coming round the bend. The black ears prick up.",
+      "uk": "Варта перекрила шлях, а позаду вже зібралися приятелі з червоної брами, цікаві, що станеться з їхнім конем. З-за повороту викочується віз із сіном. Воронько нашорошує вуха."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Trade the friends' names for his freedom",
+          "uk": "Виторгувати нотареві волю за імена приятелів"
+        },
+        "kind": "risk",
+        "approach": "haggling"
+      },
+      {
+        "label": {
+          "en": "Surrender horse and tale to the patrol",
+          "uk": "Здати варті коня разом із усією історією"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The sergeant gets every friend's name, the notary gets a clean paper, and the friends get a long walk under escort. The horse stops the hay cart once more, for old times' sake. Your fee comes out of the notary's own pocket, gladly.",
+      "uk": "Десятник дістає всі їхні імена, нотар чистий папір, а приятелі довгу прогулянку під вартою. Воронько ще раз спиняє віз із сіном, на згадку. Платню нотар відраховує з власної кишені, і то залюбки."
+    },
+    "part": {
+      "en": "The horse goes to the patrol stables and the notary goes home on foot, humming. The friends melt away before anyone asks them anything. The notary counts you out a modest sum, with a receipt.",
+      "uk": "Коня ведуть на вартову стайню, а нотар дибає додому пішки й мугиче. Приятелі розчиняються, перш ніж їх про щось запитають. Вам нотар відлічує скромно, зате під розписку."
+    },
+    "fail": {
+      "en": "The horse steps in front of the hay cart, the carter throws his purse at the notary, and the sergeant watches it land. There is a lock-up, long explanations and no money for anyone.",
+      "uk": "Кінь стає впоперек перед сіном, візник жбурляє нотареві гаманець, і десятник проводжає той гаманець очима. Далі холодна, довгі пояснення і ні мідяка нікому."
+    },
+    "refused": {
+      "en": "You edge past under the horse's nose. Behind you a small voice says sorry, sorry, and another purse thumps into the dust.",
+      "uk": "Ви боком прослизаєте під самим конячим храпом. Позаду тоненько вибачаються, і в порох гупає ще один гаманець."
+    }
+  }
+}

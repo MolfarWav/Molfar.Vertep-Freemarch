@@ -1,0 +1,204 @@
+{
+  "id": "the-stones-of-the-old-keep",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Numbers on our walls", "uk": "Номери на наших стінах" },
+  "asker": { "en": "An old man on his own doorstep", "uk": "Дід на власному порозі" },
+  "trouble": {
+    "en": "The young lord wants his grandfather's keep built again. My village has lived in its stones since before my father, and now the masons chalk numbers on our houses. I am number forty. Do something before they come for me.",
+    "uk": "Молодий пан хоче відбудувати дідів замок. А наше село живе в тому камені ще з дідових часів, і тепер муляри крейдою нумерують хати. Моя сорокова. Зробіть щось, доки по неї не прийшли."
+  },
+  "truth": {
+    "en": "The old lord gave the stones to the village himself, in thanks for a night when they hid him. His letter lies under a hearthstone, and nobody remembers whose.",
+    "uk": "Старий пан сам віддав селу камінь на подяку за ніч, коли його переховали. Його лист лежить під якимсь припічком, і ніхто не пам'ятає, під чиїм."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The old man sits on a carved step that was plainly once somebody's window arch. Over his head a number is chalked. Down the lane two masons with a knotted cord are numbering a pigsty, gravely, stone by stone.",
+        "uk": "Дід сидить на різьбленому порозі, що колись був чиїмось надвіконням. Над головою крейдяна цифра. Далі вулицею двоє мулярів із вузлуватим шнуром поважно, камінь за каменем, нумерують свинарник."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the lanes and read the carved marks", "uk": "Обійти вулиці й прочитати тесані знаки" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Every block was dressed for a keep and none was wrenched out. These came down whole, with care, by daylight.", "uk": "Кожна брила тесана для замку, і жодної не виламували. Їх знімали цілими, дбайливо й за дня." },
+          "bad": { "en": "You copy marks until your fingers are stiff, and find afterwards that half were made by a bored child with a nail.", "uk": "Ви перемальовуєте знаки, доки не дерев'яніють пальці, а половину, виявляється, надряпав цвяхом знуджений хлопчак." }
+        },
+        {
+          "label": { "en": "Hear each house's tale over a bowl", "uk": "Послухати над мискою, що кажуть у хатах" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "One great-grandfather stormed the keep, another bought it for a cow. All the tales have one night of barking dogs in them.", "uk": "Чийсь прадід замок штурмував, чийсь виміняв за корову. Та в кожній оповідці є одна ніч, коли гавкали собаки." }
+        },
+        { "label": { "en": "Say that a lord's stones are a lord's", "uk": "Сказати, що панський камінь панський" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A young mother blocks her doorway with the broom. A number has been chalked on the side of the cradle, since the cradle stands on a stone with a coat of arms. The master mason says rules are rules, and looks ashamed of the cradle.",
+        "uk": "Молодиця заступила двері мітлою. Цифру виведено на боці колиски, бо колиска стоїть на камені з гербом. Головний муляр каже, що порядок є порядок, а за колиску йому явно соромно."
+      },
+      "options": [
+        {
+          "label": { "en": "Scrub off the numbers after dark", "uk": "Позмивати вночі всі цифри" },
+          "approach": "stealth", "stake": "standing", "gives": "opened", "risks": "noticed",
+          "good": { "en": "By morning the walls are clean and the masons must begin over, which buys the village a long, pleasant delay.", "uk": "Уранці стіни чисті, мулярам починати спочатку, і село дістає довгу приємну відстрочку." },
+          "bad": { "en": "In the dark you scrub the washing as well. A goose raises the alarm, and the masons add a second coat.", "uk": "Поночі ви заодно виперли чиюсь білизну. Гусак здіймає тривогу, а муляри наводять цифри жирніше." }
+        },
+        {
+          "label": { "en": "Stand the mason a beer and talk trade", "uk": "Пригостити муляра пивом і погомоніти" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Old stone laid twice is poor work, he says into the mug. He would much sooner build new. Nobody has asked him.", "uk": "Класти старий камінь удруге, каже він у кухоль, нікудишня робота. Волів би мурувати з нового, та його не питали." }
+        },
+        {
+          "label": { "en": "Compare his plan with what stands here", "uk": "Звірити його креслення з хатами" },
+          "approach": "tactics", "stake": "time", "gives": "lead", "risks": "sour",
+          "good": { "en": "The plan shows a hall and no stables, no bakehouse, no beds. It was drawn from a child's memory of looking up.", "uk": "На кресленні є зала, але ні стайні, ні пекарні, ні спальні. Так малюють те, що дитиною бачили знизу." },
+          "bad": { "en": "You hold the sheet sideways and dispute a chimney. It was the north arrow, and the mason takes it back.", "uk": "Ви тримаєте аркуш боком і сперечаєтеся про димар. То була стрілка на північ, і муляр відбирає в вас аркуш." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The young lord rides up on a borrowed horse. He lodges over the chandler's and his sleeves are too short. He stops before every lit window a little longer than a surveyor would, and then asks briskly how the numbering goes.",
+        "uk": "Під'їжджає молодий пан на позиченому коні. Живе він у кімнатці над свічкарнею, і рукави йому закороткі. Під кожним освітленим вікном затримується трохи довше, ніж треба для огляду, а тоді діловито питає, як іде нумерація."
+      },
+      "options": [
+        {
+          "label": { "en": "Have him sleep a night in the old ruin", "uk": "Вмовити пана переночувати в руїні" },
+          "approach": "survival", "stake": "wound", "gives": "honest", "risks": "shaken",
+          "good": { "en": "Draughts, bats and a stone floor. Toward morning he admits that what he wants is a stove and somebody to say good night.", "uk": "Протяги, кажани й кам'яна долівка. Під ранок він признається, що хоче піч і щоб хтось казав «добраніч»." },
+          "bad": { "en": "The fire smokes, the roof drips, and he decides that what the ruin needs is walls, at once, all of them.", "uk": "Вогнище чадить, зі стелі капає, і він вирішує, що руїні потрібні стіни, негайно й усі." }
+        },
+        {
+          "label": { "en": "Ask what he was told as a child", "uk": "Спитати, що йому розповідали малому" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "His grandmother used to say the keep went to the finest people in the world. He took it for a figure of speech.", "uk": "Бабця казала, що замок пішов найкращим людям на світі. Він гадав, то просто таке прислів'я." },
+          "bad": { "en": "He recites the family's titles, all of them, from the saddle, while the horse eats somebody's cabbage.", "uk": "Він із сідла перелічує всі родові титули до останнього, а кінь тим часом доїдає чиюсь капусту." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "Red of nose, wrapped in a horse blanket, the lord confesses that the plan was never for towers. “I wanted to live somewhere that was ours,” he says. His grandmother always swore the stones were not stolen.",
+        "uk": "Із червоним носом, загорнутий у кінську попону, пан визнає, що не вежі йому треба. «Хотів жити там, де своє», каже. А бабця його божилася, що того каміння ніхто не крав."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw out the rest of her saying", "uk": "Витягти з нього решту бабчиних слів" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "“Ask where the fire is,” she used to add. He thought she meant the kitchen.", "uk": "«Спитай, де вогонь», додавала вона. Він гадав, що то про кухню." },
+          "bad": { "en": "The more he tries, the more she turns into a recipe for quince. He blows his nose and gives up.", "uk": "Що дужче він напружується, то певніше згадується лише бабусин рецепт із айви. Пан сякається й здається." }
+        },
+        {
+          "label": { "en": "Bring him to supper on the old man's step", "uk": "Привести його вечеряти на дідів поріг" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He is given the small spoon and the seat by the draught, and has not been so happy in years. He is on your side.", "uk": "Йому дають малу ложку й місце на протязі, а він давно не був такий щасливий. Тепер пан за вас." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Stiff in the saddle, the lord orders the masons to begin, and to begin with number forty. They set their crowbar under the old man's step. The old man does not get up. The masons look at each other over his head.",
+        "uk": "Випроставшись у сідлі, пан велить мулярам починати, і саме з сорокового номера. Ті підсовують лом під дідів поріг. Дід не встає. Муляри переглядаються понад його головою."
+      },
+      "options": [
+        {
+          "label": { "en": "Seat the whole village along the walls", "uk": "Розсадити все село попід стінами" },
+          "approach": "tactics", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Every threshold has a granny on it. No mason will move one, and the lord finds himself asking their pardon.", "uk": "На кожному порозі сидить бабуся. Жоден муляр її не зрушить, і пан несподівано сам перепрошує." },
+          "bad": { "en": "Half the grannies go home to their pots. The other half blame you for the draught.", "uk": "Половина бабусь іде додому до горщиків. Друга половина звинувачує вас у протязі." }
+        },
+        {
+          "label": { "en": "Argue that long living makes a right", "uk": "Довести, що давнє житло дає право" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "sour",
+          "good": { "en": "The lord has no answer but wants proof. Over your shoulder a neighbour mutters about a paper and a night of dogs.", "uk": "Панові нема чим крити, та він хоче доказу. За вашою спиною сусідка бурмоче про якийсь папір і ніч, коли гавкали пси." },
+          "bad": { "en": "You cite a custom that turns out to concern beehives. The crowbar goes a finger deeper.", "uk": "Ви посилаєтеся на звичай, який виявляється про вулики. Лом заходить ще на палець глибше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The old man clears his throat. When his father was small, he says, a man was hidden here overnight from riders with dogs. A man with very good boots. He left a paper, and it went under a hearthstone. Which one? Ah.",
+        "uk": "Дід відкашлюється. Коли його батько був малим, тут одну ніч ховали чоловіка від верхівців із собаками. Чоловік був у дуже добрих чоботях. Лишив папір, і його поклали під припічок. Під чий? Отож."
+      },
+      "options": [
+        {
+          "label": { "en": "Lift hearths in turn, politely, with a plan", "uk": "Піднімати припічки по черзі й чемно" },
+          "approach": "survival", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "You go from oldest soot to newest, wiping your feet, and the housewives end by lifting their own.", "uk": "Ви йдете від найстарішої сажі до новішої, витираєте ноги, і господині врешті самі беруться за камені." },
+          "bad": { "en": "A warm hearth, a full pot, a very angry cook. You retreat with soup in your boot.", "uk": "Теплий припічок, повний горщик і дуже люта господиня. Ви відступаєте з юшкою в чоботі." }
+        },
+        {
+          "label": { "en": "Start with the house whose dogs barked most", "uk": "Почати з хати, де найбільше про псів" },
+          "needs": "heard", "stake": "time", "gives": "inside",
+          "good": { "en": "Its tale mentions that granny would never let anyone sweep one corner. Everybody turns to look at the corner.", "uk": "У тій оповідці бабуся нікому не давала мести один куток. Усі разом повертають голови до того кутка." }
+        },
+        {
+          "label": { "en": "Try the widest stone and hope", "uk": "Підважити найширший камінь навмання" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Under it: a button, a horseshoe nail and a smell of old wax. Someone once sealed a letter by this fire.", "uk": "Під ним ґудзик, підковний гвіздок і крапля старого воску. Біля цього вогню колись запечатували листа." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A hearthstone comes up at last, and under it a packet in oilcloth, sealed in red. The whole lane crowds the door. The lord stands bareheaded, the masons lean on their crowbar, and the old man holds it at arm's length.",
+        "uk": "Нарешті один припічок піддається, а під ним згорток у цераті з червоною печаткою. Уся вулиця пхається в двері. Пан стоїть без шапки, муляри сперлися на лом, а дід тримає згорток на витягнутій руці."
+      },
+      "options": [
+        {
+          "label": { "en": "Match the seal against the lord's ring", "uk": "Прикласти панський перстень до печатки" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "The same stag, with the same chipped antler. The lord looks at his ring as if it had just spoken.", "uk": "Той самий олень із тим самим надщербленим рогом. Пан дивиться на перстень, ніби той щойно заговорив." }
+        },
+        {
+          "label": { "en": "Puzzle out the crabbed hand first", "uk": "Спершу самим розібрати карлючки" },
+          "approach": "lore", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "“To the people who kept me till cockcrow, my stones, to sit on and to build with.” The spelling is dreadful and clear.", "uk": "«Людям, що берегли мене до півнів, мій камінь, на ньому сидіти й із нього будувати». Правопис жахливий, зміст ясний." },
+          "bad": { "en": "You make out “stones” and “my” and pause too long. A rumour goes round that you are inventing it.", "uk": "Ви розбираєте «камінь» та «мій» і надто довго мовчите. Юрбою вже шириться чутка, що ви вигадуєте." }
+        },
+        {
+          "label": { "en": "Let the lord open it at the old table", "uk": "Хай пан сам розкриє за дідовим столом" },
+          "needs": "ally", "stake": "time", "gives": "deal",
+          "good": { "en": "He breaks the wax beside the bread. His lips move, he reads one line over, and he asks if there is more soup.", "uk": "Він ламає віск поруч із хлібиною. Ворушить губами, перечитує один рядок і питає, чи є ще юшка." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Everyone waits to hear what the paper means for the chalk on the walls. The lord still has no roof of his own, and the masons are paid by the week. Whoever speaks next had better settle all three.",
+      "uk": "Усі чекають, що той папір означає для крейди на стінах. Пан і досі не має свого даху, а мулярам платять потижнево. Хто озветься зараз, тому добре б залагодити всі три клопоти."
+    },
+    "options": [
+      { "label": { "en": "Read the letter out to lord and lane", "uk": "Прочитати листа вголос панові й людям" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Set masons and village to build him a house", "uk": "Гуртом поставити панові хату" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Sell the lord the letter, for his stove", "uk": "Продати панові листа, щоб пішов у піч" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The masons put away the cord and take up fresh stone. The lord gets a low house at the end of the lane, with a step cut for two to sit on. He is given a number: forty one. The village pays you, and so, shyly, does he.",
+      "uk": "Муляри ховають шнур і беруться за новий камінь. Панові ставлять невисоку хату край вулиці з порогом на двох. Йому дають номер: сорок перший. Село вам платить, і він теж, ніяковіючи."
+    },
+    "part": {
+      "en": "The chalk stays for now but the crowbar goes home. The lord says he will think, and thinks at the old man's table most evenings. A purse is scraped together for you, much of it in small coin.",
+      "uk": "Крейда поки лишається, зате лом понесли додому. Пан каже, що подумає, і думає здебільшого за дідовим столом. Вам назбирують капшук, переважно дрібняками."
+    },
+    "fail": {
+      "en": "Voices rise, somebody calls somebody's grandfather a thief, and the lord's chin goes up. The masons lift number forty before supper. The old man takes his bowl and moves to the step next door. There is no fee in it.",
+      "uk": "Крик росте, чийогось діда називають злодієм, і пан задирає підборіддя. Сороковий номер муляри знімають ще до вечері. Дід бере миску й пересідає на сусідський поріг. Плати з цього не буде."
+    },
+    "dark": {
+      "en": "The paper curls in the stove and the lord looks ill as he pays. Down the lane the numbers come off the walls with the walls. The old man watches you count, and the village will remember.",
+      "uk": "Папір скручується в печі, а пан платить із таким виглядом, наче занедужав. Уздовж вулиці цифри знімають разом зі стінами. Дід дивиться, як ви лічите монети, і село це запам'ятає."
+    },
+    "refused": {
+      "en": "You wish him well and go. He shifts on his step to let the masons measure round him, and does not thank you.",
+      "uk": "Ви бажаєте йому всього доброго й рушаєте. Він совається на порозі, щоб муляри обміряли довкола, і не дякує."
+    }
+  }
+}

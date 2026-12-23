@@ -1,0 +1,114 @@
+{
+  "id": "the-figure-turned-to-the-wall",
+  "size": "trifle",
+  "doors": ["board", "road"],
+  "title": { "en": "Face to the wall", "uk": "Обличчям до стіни" },
+  "asker": { "en": "The keeper of a small chapel", "uk": "Паламарка маленької каплиці" },
+  "trouble": {
+    "en": "Every morning I find our wooden patron standing with his face to the wall. I turn him back, and next morning there is his back again. People say he has turned away from us. Find out what we did.",
+    "uk": "Щоранку наш дерев'яний покровитель стоїть лицем до стіни. Я його повертаю, а назавтра знову бачу спину. Люди кажуть, що він від нас відвернувся. Дізнайтеся, чим ми завинили."
+  },
+  "truth": {
+    "en": "The candle maker turns it round. He sells tallow as wax and cannot bear to set down a box of candles under those eyes.",
+    "uk": "Фігуру розвертає свічкар. Він продає лій за віск і не годен поставити ящик свічок під тим поглядом."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A waist-high figure of carved limewood stands in its niche, showing the chapel its shoulders. The keeper wrings her apron. Two parishioners at the door are already disputing whose sin it was, with examples.",
+        "uk": "Різьблена з липи фігура заввишки по пояс стоїть у ніші, виставивши каплиці потилицю. Паламарка жмакає фартух. Двоє парафіян біля порога вже з'ясовують, чий то гріх, і наводять приклади."
+      },
+      "options": [
+        {
+          "label": { "en": "Strew flour round the niche to catch prints", "uk": "Притрусити долівку борошном" },
+          "approach": "survival", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "By morning there are prints of soft shoes, heavy on the heels, and a round drip of something greasy.", "uk": "Уранці в борошні сліди м'яких капців, глибші на п'ятах, і кругла масна крапля." },
+          "bad": { "en": "The chapel cat crosses it in all directions, and the keeper asks who will be sweeping.", "uk": "Церковний кіт сходжує борошно вздовж і впоперек, а паламарка питає, хто це местиме." }
+        },
+        {
+          "label": { "en": "Inspect the figure and its stand closely", "uk": "Оглянути фігуру та підставку" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "It did not swivel of itself. There are two shiny thumb marks on the shoulders, and they smell of supper.", "uk": "Сама вона не крутиться. На плечах два лискучі відбитки великих пальців, і пахнуть вони вечерею." }
+        },
+        { "label": { "en": "Say that holy moods are not your work", "uk": "Сказати, що настрої святих не ваш фах" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You sit up among the candles, which smoke and spit. The faithful keep coming in to own up, just in case: a moved boundary stone, a watered soup, a spoon from a cousin's wedding. The keeper hears it all with her mouth open.",
+        "uk": "Ви чуваєте серед свічок, що чадять і пирскають. Люди про всяк випадок ідуть каятися: пересунутий межовий камінь, розведений борщ, ложка з кумового весілля. Паламарка слухає, роззявивши рота."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the penitents home in good order", "uk": "Чинно розпустити всіх по домівках" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "They go, much relieved, the spoon returns to the cousin, and the keeper swears she will do whatever you ask.", "uk": "Вони йдуть із полегшею, ложка вертається до куми, а паламарка клянеться зробити все, що скажете." },
+          "bad": { "en": "Turned out mid-sin, they say you have no respect. One finishes through the window.", "uk": "Випроваджені посеред гріха, вони кажуть, що ви без поваги. Один доказує крізь вікно." }
+        },
+        {
+          "label": { "en": "Put your nose to the candle smoke", "uk": "Принюхатися до свічкового чаду" },
+          "approach": "herbalism", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Honey, a little, rubbed on the outside. Underneath, unmistakably, mutton. These candles once said baa.", "uk": "Трішки меду, і то лише зверху. А під ним щира баранина. Ці свічки колись мекали." },
+          "bad": { "en": "You sniff too boldly, sneeze out three flames and sit in the dark with your eyes streaming.", "uk": "Ви нюхаєте надто завзято, чхом гасите три вогники й сидите потемки зі сльозами на очах." }
+        },
+        {
+          "label": { "en": "Trim the wicks and keep quiet watch", "uk": "Позрізати ґноти й тихо чатувати" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Toward dawn you hear a handcart halt outside, a long sigh, and someone telling himself to be a man.", "uk": "Під ранок надворі спиняється візок, хтось важко зітхає й умовляє себе не бути боягузом." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Before light the candle maker creeps in with a box in his arms. He sets it down, takes the figure by the shoulders, turns it gently to the wall and begs its pardon. Then he sees you, and his whole face slackens with relief.",
+        "uk": "Ще затемна скрадається свічкар із ящиком. Ставить його, бере фігуру за плечі, лагідно розвертає до стіни й просить пробачення. А тоді бачить вас, і в нього аж лице обм'якає з полегшення."
+      },
+      "options": [
+        {
+          "label": { "en": "Let him sit and ask him why", "uk": "Посадити його й спитати навіщо" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“Wax went up,” he says. “Sheep did not.” Since then he has not been able to meet those painted eyes.", "uk": "«Віск подорожчав», каже. «А барани ні». Відтоді він не годен дивитися в ті мальовані очі." }
+        },
+        {
+          "label": { "en": "Check his delivery book against the box", "uk": "Звірити його рахунки з ящиком" },
+          "approach": "lore", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "Every line says wax. In the margin, very small, beside each one he has written “forgive me”.", "uk": "У кожному рядку значиться віск. А збоку біля кожного дрібненько приписано «прости»." },
+          "bad": { "en": "He claims the book is private, hugs it to his chest and says that he merely came to dust.", "uk": "Він каже, що то приватне, притискає книжку до грудей і запевняє, що зайшов лише змести пил." }
+        },
+        {
+          "label": { "en": "Hold one of his candles under his nose", "uk": "Піднести йому під ніс його ж свічку" },
+          "needs": "clue", "stake": "time", "gives": "won",
+          "good": { "en": "He does not even sniff. “Mutton,” he agrees, and asks whether he may keep the good ones for the chapel.", "uk": "Він навіть не нюхає. «Баранина», погоджується й питає, чи можна для каплиці приносити тільки добрі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The early bell brings the faithful to see which way their patron stands. The candle maker has the box in his lap and the figure has its back to everyone. He looks at you as a man looks at a cold bath.",
+      "uk": "Ранковий дзвін зганяє людей глянути, куди сьогодні дивиться покровитель. У свічкаря на колінах ящик, а фігура повернута до всіх спиною. На вас він дивиться, як на крижану купіль."
+    },
+    "options": [
+      { "label": { "en": "Stand by him while he tells the chapel", "uk": "Стати поруч, хай сам скаже людям" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Have him swap the box for true wax quietly", "uk": "Тишком замінити ящик на щирий віск" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He says “mutton” out loud. There is a silence, then somebody owns that it made a cosy smell. He turns the figure round himself and holds its eye. The chapel orders wax at a fair price, and you are paid from the plate.",
+      "uk": "Він уголос каже: «Баранячий лій». Тиша, а тоді хтось визнає, що пахло навіть затишно. Свічкар сам розвертає фігуру й не відводить очей. Каплиця замовляє віск за чесну ціну, а вам платять із тацки."
+    },
+    "part": {
+      "en": "Real candles go up before the doors open, and the patron faces the room. People credit their own confessions. The candle maker will be paying off the difference for a long while. The keeper slips you a few coins.",
+      "uk": "Справжні свічки стають на місце, доки двері зачинені, і покровитель дивиться на людей. Люди гадають, що допомогло їхнє каяття. Свічкар іще довго відроблятиме різницю. Паламарка тицяє вам кілька монет."
+    },
+    "fail": {
+      "en": "He gets as far as “sheep” and bolts with the box. The faithful decide that strangers frightened him and that the back will stay turned while you remain. Nobody offers a copper.",
+      "uk": "Він доходить до слова «баран» і тікає з ящиком. Люди вирішують, що його налякали зайди і що покровитель не обернеться, поки ви тут. Жодного мідяка вам не пропонують."
+    },
+    "refused": {
+      "en": "You leave the keeper heaving the figure round again, gently, by the shoulders, and apologising to it for the draught.",
+      "uk": "Ви лишаєте паламарку знов обережно розвертати фігуру за плечі й перепрошувати її за протяг."
+    }
+  }
+}

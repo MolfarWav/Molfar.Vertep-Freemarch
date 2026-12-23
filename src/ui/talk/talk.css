@@ -131,6 +131,19 @@
 .tk .tk-toggle.on { color: #f3cf86; border-image-source: url("../art/dock-ui/button-on.webp"); }
 .tk .tk-toggle:disabled { cursor: default; }
 .tk .tk-toggle.off { opacity: 0.6; }
+/* the three social checks: one row that also fits a phone, and one line of words under it while one is armed */
+.tk-intents { display: grid; gap: 6px; }
+.tk-intent-row { display: flex; gap: 6px; }
+.tk .tk-intent-row .tk-toggle { flex: 1 1 0; justify-content: space-between; gap: 4px; padding: 0 12px; }
+.tk-asks { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.tk-ask { flex: none; min-height: 32px; padding: 4px 12px; border: 1px solid rgba(232, 182, 90, 0.35); border-radius: 16px; background: rgba(12, 8, 5, 0.5); color: #cdb27a; font: inherit; font-size: 12.5px; cursor: pointer; }
+.tk-ask.on { border-color: #e8b65a; color: #f3cf86; background: rgba(232, 182, 90, 0.16); }
+.tk-ask:disabled { opacity: 0.6; cursor: default; }
+.tk-vow { margin: 4px 0; font-size: 12.5px; text-align: center; color: #cdb27a; }
+@media (max-width: 767px) { .tk-ask { min-height: 40px; } }
+.tk-intent-note { margin: 0; font-size: 12.5px; line-height: 1.35; color: #cdb27a; }
+.tk-intent-parts { color: #a8967a; }
+@media (max-width: 767px) { .tk .tk-intent-row .tk-toggle { flex-direction: column; justify-content: center; gap: 0; min-height: 44px; padding: 2px 6px; } .tk-intent-row .tk-toggle-note { margin: 0; padding: 0; } }
 .tk-toggle-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid rgba(232, 182, 90, 0.6); background: rgba(12, 8, 5, 0.6); }
 .tk-toggle.on .tk-toggle-dot { border-color: #e8b65a; background: #e8b65a; box-shadow: 0 0 6px 1px rgba(232, 182, 90, 0.8); }
 .tk-toggle-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

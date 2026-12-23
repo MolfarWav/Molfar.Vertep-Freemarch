@@ -164,6 +164,28 @@
 .km-battle .routing { animation: km-flee 1.6s ease-in both; transform-origin: 8px 14px; animation-delay: var(--t, 0ms); }
 .km-battle .fx-splash { animation: km-splash .6s ease-out both; animation-delay: var(--t, 0ms); }
 .km-battle .fx-num { animation: km-floatup 1.3s ease-out both; animation-delay: var(--t, 0ms); pointer-events: none; }
+/* the spells (spell-fx.ts): every piece waits for its time (--t) unseen and is gone when it ends */
+@keyframes km-sp-fly { 0% { transform: translate(var(--dx), var(--dy)); opacity: 0; } 8% { opacity: 1; } 97% { opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes km-sp-fall { 0% { transform: translate(26px, -150px); opacity: 0; } 15% { opacity: 1; } 97% { opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes km-sp-flash { 0% { transform: scale(.3); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes km-sp-ring { 0% { transform: scale(.08); opacity: 0; } 10% { opacity: 1; } 60% { opacity: .85; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes km-sp-spray { 0% { transform: translate(0, 0); opacity: 0; } 8% { opacity: 1; } 65% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+@keyframes km-sp-rise { 0% { transform: translate(0, 10px); opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(0, -34px); opacity: 0; } }
+@keyframes km-sp-grow { 0% { transform: scale(.1); opacity: 0; } 22% { transform: scale(1.12); opacity: 1; } 34% { transform: scale(1); } 72% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.06); opacity: 0; } }
+@keyframes km-sp-close { 0% { transform: translate(var(--dx), var(--dy)); opacity: 0; } 30% { opacity: 1; } 45% { transform: translate(0, 0); } 75% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(0, 0); opacity: 0; } }
+@keyframes km-sp-bolt { 0% { opacity: 0; } 6% { opacity: 1; } 28% { opacity: .25; } 40% { opacity: 1; } 60% { opacity: .8; } 100% { opacity: 0; } }
+.km-battle .spell { pointer-events: none; }
+.km-battle .spell [class^="sp-"] { animation: var(--d, 600ms) ease-out var(--t, 0ms) both; }
+.km-battle .spell .sp-fly { animation-name: km-sp-fly; animation-timing-function: cubic-bezier(.4, 0, .9, .7); }
+.km-battle .spell .sp-fall { animation-name: km-sp-fall; animation-timing-function: cubic-bezier(.5, 0, 1, .8); }
+.km-battle .spell .sp-flash { animation-name: km-sp-flash; }
+.km-battle .spell .sp-ring { animation-name: km-sp-ring; }
+.km-battle .spell .sp-spray { animation-name: km-sp-spray; }
+.km-battle .spell .sp-rise { animation-name: km-sp-rise; }
+.km-battle .spell .sp-grow { animation-name: km-sp-grow; }
+.km-battle .spell .sp-close { animation-name: km-sp-close; }
+.km-battle .spell .sp-bolt { animation-name: km-sp-bolt; animation-timing-function: linear; }
+@media (prefers-reduced-motion: reduce) { .km-battle .spell { display: none; } }
 .km-battle .flame { animation: km-flick .9s ease-in-out infinite; transform-origin: 0 12px; }
 .km-battle .flame.f2 { animation-duration: .65s; animation-delay: -.3s; }
 .km-battle .pulse { animation: km-pulse 1.4s ease-in-out infinite; }
@@ -223,3 +245,33 @@
 /* A hint read by holding a finger on a chip or an order: a phone has no hover. */
 .km-battle .hold-hint { position: fixed; z-index: 70; transform: translate(-50%, calc(-100% - 8px)); max-width: min(320px, calc(100vw - 24px)); padding: 8px 10px; border-radius: 8px; border: 1px solid #7a5530; background: var(--raised); color: var(--ink); font-size: 13px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,0,.45); pointer-events: none; white-space: normal; }
 .km-battle .act, .km-battle .tag, .km-battle .seal, .km-battle .titles-btn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* the move to confirm that draws a blow in the back: the warning, and the careful step as a third button */
+.km-battle .acts.two.step, .km-battle .traybar .acts.two.step, .km-battle.desk .traybar .acts.two.step { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.km-battle .acts.two.step .act { white-space: normal; line-height: 1.15; text-align: center; }
+.km-battle p.line.parting { color: var(--bad, #b3261e); font-weight: 600; }
+
+/* the spell book: a page of parchment over the board, a bookmark per school */
+.km-battle .bookbtn { grid-column: 1 / -1; }
+.km-battle .skills .act.bookbtn { flex-direction: row; justify-content: center; gap: 8px; font-size: 13px; min-height: 46px; }
+.km-battle .bookveil { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; padding: 14px; background: rgba(10, 5, 2, .62); }
+.km-battle .sbook { width: min(560px, 100%); max-height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px; box-sizing: border-box; border-radius: 12px; border: 3px solid #5a3416; color: #2e1c0c; background: radial-gradient(120% 90% at 50% 0, #f6e8c6, #e6cf9f 70%, #cfae76); box-shadow: 0 0 0 3px #26140a, 0 18px 40px #000b, inset 0 0 34px #8a5a2455; }
+.km-battle .sbook header { display: flex; align-items: center; gap: 10px; }
+.km-battle .sbook h2 { flex: 1; margin: 0; font-size: 19px; line-height: 1.15; color: #3d210c; }
+.km-battle .sbook h2 small { display: block; font-size: 12px; font-weight: 400; color: #6b4a28; }
+.km-battle .sbook header .hbtn { min-width: 42px; min-height: 42px; }
+.km-battle .sbook nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 5px; border-bottom: 2px solid #8a5a24; }
+.km-battle.phone .sbook nav { grid-template-columns: repeat(auto-fit, minmax(30%, 1fr)); }
+.km-battle .sbook .mark { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 54px; padding: 5px 2px; border: 2px solid #8a5a24; border-bottom: 0; border-radius: 9px 9px 0 0; background: #6b4523; color: #f3e2bd; font: inherit; font-size: 11.5px; cursor: pointer; }
+.km-battle .sbook .mark.on { background: #3a2110; color: #ffe6a8; box-shadow: inset 0 3px 0 #e5b34a; font-weight: 700; }
+.km-battle .sbook ul { list-style: none; margin: 0; padding: 0 2px 2px; display: flex; flex-direction: column; gap: 6px; overflow: auto; min-height: 0; }
+.km-battle .sbook .spell { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; text-align: left; border: 1px solid #a67c42; border-radius: 10px; background: #fff6dd99; color: inherit; font: inherit; cursor: pointer; }
+.km-battle .sbook .spell .hs-pi { padding: 3px; border-radius: 9px; background-color: #2a180c; background-position: center; background-origin: content-box; box-shadow: 0 0 0 1px #a67c42; filter: none; }
+.km-battle .sbook .spell .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 12.5px; line-height: 1.3; }
+.km-battle .sbook .spell b { font-size: 14.5px; }
+.km-battle .sbook .spell em { font-style: normal; font-weight: 700; color: #8c2a16; }
+.km-battle .sbook .spell .uses { font-size: 17px; font-weight: 700; color: #6a3a0e; }
+.km-battle .sbook .spell:disabled { opacity: 1; }
+.km-battle .sbook .spell:disabled :is(.hs-pi, b, .txt > span, .uses) { opacity: .5; }
+.km-battle .sbook .spell:disabled .hs-pi { filter: grayscale(.8); }
+@media (hover: hover) { .km-battle .sbook .spell:not(:disabled):hover { background: #fffbee; border-color: #6b4523; } }

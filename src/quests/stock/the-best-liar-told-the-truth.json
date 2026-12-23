@@ -1,0 +1,347 @@
+{
+  "id": "the-best-liar-told-the-truth",
+  "size": "adventure",
+  "doors": [
+    "road",
+    "board"
+  ],
+  "title": {
+    "en": "First prize for a true story",
+    "uk": "Перша нагорода за щиру правду"
+  },
+  "asker": {
+    "en": "The warden of a liars' contest",
+    "uk": "Староста брехунського змагання"
+  },
+  "trouble": {
+    "en": "A quiet fellow took our prize with a tale of flooding his neighbour's field and letting another man take the blame. This morning a woman stood up and said every word is so. We can't crown a truth!",
+    "uk": "Один тихий чоловік узяв нагороду за байку, як затопив сусідове поле, а винним лишив іншого. Сьогодні вранці встала жінка й каже: усе чистісінька правда. Ми ж не можемо вінчати правду!"
+  },
+  "truth": {
+    "en": "He has wanted to confess for years and chose the one place where he could say it aloud without being believed.",
+    "uk": "Він багато років хотів покаятися й вибрав єдине місце, де можна сказати це вголос і не боятися, що повірять."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On a long bench by the road sit the champions of untruth, each with a mug. The winner stands apart, hugging the prize, a tin goose on a pole, and the goose rattles because his hands will not stop. The woman waits with folded arms. “Ask them,” says the warden, pointing at the bench, “if you dare.”",
+        "uk": "На довгій лаві край дороги сидять корифеї неправди, кожен із кухлем. Переможець стоїть осторонь і тулить до себе нагороду, бляшаного гусака на палиці, а гусак брязкає, бо руки в нього не вгамуються. Жінка чекає, схрестивши руки. «Питайте їх, коли не боїтеся», киває староста на лаву."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Question the champions by the rules of their art",
+            "uk": "Допитати майстрів за законами їхнього ж ремесла"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "A proper lie, they explain, always grows. His did not: no pike in the furrows, no drowned steeple. It was disgracefully thin.",
+            "uk": "Добра брехня, пояснюють вони, мусить рости. А його не росла: ні щук у борознах, ні затопленої дзвіниці. Ганьба, а не брехня."
+          },
+          "bad": {
+            "en": "Each answers with a better story than the last. By the third you have heard of a flood that ran uphill.",
+            "uk": "Кожен відповідає байкою, кращою за попередню. На третій ви вже слухаєте про повінь, яка текла вгору."
+          }
+        },
+        {
+          "label": {
+            "en": "Take charge and hear the woman out",
+            "uk": "Навести лад і вислухати жінку"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "wary",
+          "risks": "suspected",
+          "good": {
+            "en": "She lays it out: the dike was cut with a spade with a split handle, and she saw that spade in this man's shed.",
+            "uk": "Вона викладає все: гатку розкопано лопатою з тріснутим держаком, а таку лопату вона бачила в цього чоловіка в повітці."
+          },
+          "bad": {
+            "en": "The bench decides she is a contestant who entered late and marks her for delivery.",
+            "uk": "Лава вирішує, що це запізніла учасниця, і виставляє їй оцінки за виконання."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave liars to sort out their own",
+            "uk": "Хай брехуни розбираються поміж собою"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The quiet man says it was only a tale and he has many more. He begins one about a talking turnip, loses the thread at once and goes back to the field. The field was barley, he says. The dike was two spades wide. He does not seem able to stop giving measurements.",
+        "uk": "Тихий чоловік каже, що то лише байка, і таких у нього повна торба. Починає про ріпу, яка вміла говорити, одразу губиться й вертається до поля. Поле було під ячменем. Гатка завширшки на дві лопати. Здається, він не годен перестати називати міри."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Walk to the old field and look at the dike",
+            "uk": "Піти на те поле й оглянути гатку"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "opened",
+          "good": {
+            "en": "The patch in the bank is exactly two spades wide. Somebody has been mending it lately with new turf.",
+            "uk": "Латка на гатці завширшки рівно на дві лопати. Хтось недавно підновляв її свіжим дерном."
+          },
+          "bad": {
+            "en": "The bank gives way under you. You learn how cold that water must have been on the barley.",
+            "uk": "Берег під вами осувається. Тепер ви знаєте, як холодно було тому ячменю."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask him kindly how the turnip ends",
+            "uk": "Лагідно спитати, чим скінчилося з ріпою"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "“The turnip kept quiet,” he says after a long while, “and let the carrot be dug up for it.”",
+            "uk": "«Ріпа змовчала, а замість неї вирвали моркву», каже він по довгій паузі."
+          },
+          "bad": {
+            "en": "He thinks you are mocking his craft and pours his mug out at your feet.",
+            "uk": "Йому здається, що з його майстерності глузують, і кухоль виливається вам під ноги."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "An old contestant with one tooth beckons you behind the bench. He will tell you truly what became of the man who was blamed, he says, and then grins, because you know what he is. Still, he was that man's neighbour, and his hand, you notice, is steady.",
+        "uk": "Старий учасник з одним зубом манить вас за лаву. Він, мовляв, по щирості розповість, куди подівся той, кого зробили винним. І шкіриться, бо ви знаєте, хто перед вами. Але він жив із тим чоловіком через тин, і рука в нього, як ви помічаєте, не тремтить."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sit out his tale and catch the dull parts",
+            "uk": "Висидіти його байку й ловити нудні місця"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "The dragons take an age to die. The dull part slips out near the end: the blamed man mends sieves now, two villages along.",
+            "uk": "Змії здихають довго. Нудне місце вискакує під кінець: обмовлений тепер латає решета за два села звідси."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask him to tell it wrong on purpose",
+            "uk": "Попросити навмисне все перебрехати"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "lead",
+          "good": {
+            "en": "He reverses every fact with great relish. Turn it back, and the man left because his own brothers would not eat with him.",
+            "uk": "Старий із насолодою вивертає кожну подію навиворіт. Виверніть назад, і вийде: той пішов, бо рідні брати не сідали з ним до столу."
+          },
+          "bad": {
+            "en": "He cannot do it. He gets so tangled between false and backwards that he falls asleep.",
+            "uk": "Не виходить. Він так плутається між брехнею та навспак, що засинає."
+          }
+        },
+        {
+          "label": {
+            "en": "Show him you have seen the fresh turf",
+            "uk": "Сказати йому, що бачили свіжий дерн"
+          },
+          "needs": "opened",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "The tooth vanishes. Every year, he says without a single ornament, the winner digs that turf himself.",
+            "uk": "Зуб ховається за губу. Щороку, каже старий без жодної оздоби, переможець сам нарізає той дерн."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "A trail has opened. The quiet man sees your faces and catches your sleeve. He has sent a little money to a sieve mender, he whispers, every year, with no name. It comes back every time. The mender says he is no beggar.",
+        "uk": "Щось уже складається докупи. Тихий чоловік читає це з ваших облич і ловить вас за рукав. Щороку, шепоче, він шле трохи грошей одному решетареві, без імені. Гроші щоразу вертаються, бо решетар не жебрак."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Tell him money was never what was owed",
+            "uk": "Сказати, що винен він не гроші"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "honest",
+          "good": {
+            "en": "He nods many times. A good name, he says, is heavy to post, and he has not known how to wrap it.",
+            "uk": "Він довго киває. Добре ім'я, каже, важко переслати, і він не тямить, як його загорнути."
+          },
+          "bad": {
+            "en": "He clutches the goose and says strangers know nothing about such debts.",
+            "uk": "Він притискає гусака й каже, що захожі нічого не тямлять у таких боргах."
+          }
+        },
+        {
+          "label": {
+            "en": "Offer to carry word to the sieve mender",
+            "uk": "Зголоситися віднести решетареві звістку"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "He fumbles in his shirt and gives you a letter, much folded, that has never found anyone to carry it.",
+            "uk": "Він шпортається за пазухою й дає лист, потертий на згинах, для якого досі не знаходилося посланця."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Meanwhile the bench has taken sides. One half holds that a true story cannot win, the other that nobody has proved it true. The woman is climbing on the barrel to make her case, and the warden is hiding under the table with the rule board.",
+        "uk": "Тим часом лава поділилася. Одна половина твердить, що правдива байка перемогти не може, друга, що правди ще ніхто не довів. Жінка лізе на бочку, щоб сказати своє, а староста з дошкою правил сидить під столом."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Offer a second round, lies only",
+            "uk": "Оголосити ще одне коло, тільки для брехні"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "deal",
+          "good": {
+            "en": "The bench cheers and forgets the quarrel. He alone says he has nothing left to tell, and looks lighter for it.",
+            "uk": "Лава реве від захвату й забуває про сварку. Один він каже, що більше розповідати нічого, і ніби камінь із нього спадає."
+          },
+          "bad": {
+            "en": "The round starts before you finish. A man with a wooden leg wins the crowd and nothing is settled.",
+            "uk": "Коло починається, не дочекавшись кінця вашої мови. Чоловік на дерев'яній нозі зриває оплески, а суперечка стоїть, де стояла."
+          }
+        },
+        {
+          "label": {
+            "en": "Get the woman down and ask what she lost",
+            "uk": "Зняти жінку з бочки й спитати, чого вона хоче"
+          },
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "The blamed man was to stand godfather to her boy and left before it. She has been angry ever since.",
+            "uk": "Обмовлений мав хрестити її хлопця, а пішов ще до хрестин. Відтоді вона й сердита."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The warden crawls out and puts the rule board in your arms. A lie that proves true loses the goose, he reads, unless the teller swears before all that he made it up. He looks hopeful. The quiet man looks at the goose, then at the woman, and wipes his palms on his knees.",
+        "uk": "Староста вилазить і пхає вам у руки дошку правил. Байка, що виявилася правдою, гусака не дістає, читає він, хіба оповідач при всіх присягне, що все вигадав. Староста дивиться з надією. Тихий чоловік переводить очі з гусака на жінку й витирає долоні об коліна."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Tell him an oath like that cannot be unsworn",
+            "uk": "Сказати, що такої присяги назад не візьмеш"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "He swallows. To lie about it now, after once telling it, is more than he has in him.",
+            "uk": "Він ковтає слину. Відбрехатися тепер, коли раз уже вимовив, йому не до снаги."
+          },
+          "bad": {
+            "en": "He takes it that you want the goose for yourselves and wraps both arms round it.",
+            "uk": "Він вирішує, що ви самі ласі на гусака, й обхоплює того обома руками."
+          }
+        },
+        {
+          "label": {
+            "en": "Make the bench promise to hear him to the end",
+            "uk": "Взяти з лави обіцянку дослухати до кінця"
+          },
+          "needs": "deal",
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "Professional liars keep few promises, but the one to a fellow speaker is among them. They set down their mugs.",
+            "uk": "Слова брехуни дотримують рідко, та свого брата оповідача не підводять. Кухлі стають на лаву."
+          }
+        },
+        {
+          "label": {
+            "en": "Hold the goose while he thinks",
+            "uk": "Потримати гусака, поки він думає"
+          },
+          "stake": "time",
+          "gives": "owed",
+          "good": {
+            "en": "Without it his hands do not know where to go. At last they settle, joined, in front of him.",
+            "uk": "Без гусака руки не знають, куди себе подіти. Врешті сходяться перед ним, долоня в долоню."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bench, the woman and the warden make a ring by the road. The quiet man stands in the middle of it, asked to say once and for all whether he made it up.",
+      "uk": "Лава, жінка й староста стають колом край дороги. Тихий чоловік усередині, і від нього чекають слова раз і назавжди: вигадав чи ні."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Stand by him while he says it is true",
+          "uk": "Стати поруч, поки він визнає, що все правда"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Rule it half a lie and share the goose",
+          "uk": "Присудити пів брехні й поділити нагороду"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Vouch for the lie in return for his purse",
+          "uk": "Засвідчити, що вигадка, за його гаманець"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He says yes, that it was his spade, and names the man who paid for it. For once nobody has a better one to tell. The woman takes it on herself to find the sieve mender, the warden awards the goose to the one-toothed man, and you are paid out of the fees of the bench.",
+      "uk": "Він каже: так, лопата була моя, і називає, хто за неї поплатився. Уперше нікому нема чим перебити. Жінка бере на себе дорогу до решетаря, староста віддає гусака однозубому дідові, а вам платять із внесків учасників."
+    },
+    "part": {
+      "en": "The goose is taken apart at the neck, one end to him and one to the warden. The field stays half true. The woman says she will speak to the sieve mender anyway, and someone slips you coins for ending the racket.",
+      "uk": "Гусака роз'єднують по шиї, голова старості, гузка переможцеві. Поле лишається напівправдою. Жінка каже, що решетареві однаково все перекаже, а вам тицяють трохи мідяків, аби скінчився ґвалт."
+    },
+    "fail": {
+      "en": "He opens his mouth and a talking turnip comes out, longer and louder than before. The bench roars with admiration, the woman spits and leaves, and the warden will not pay for a contest that ended as it should.",
+      "uk": "Він розтуляє рота, а звідти лізе балакуча ріпа, довша й гучніша, ніж була. Лава ридає від захвату, жінка спльовує й іде, а староста не бачить, за що платити, коли змагання скінчилося як слід."
+    },
+    "refused": {
+      "en": "Behind you the bench strikes up again. Somebody is telling about a warden who asked strangers for help and got it.",
+      "uk": "Лава за спиною заводить нову. Хтось уже розповідає про старосту, який попросив у перехожих помочі й таки дістав."
+    },
+    "dark": {
+      "en": "You swear he dreamt it up, having seen him do it. He pays and goes home with the goose and the same trembling hands. The woman studies your faces and then describes them at every well.",
+      "uk": "Ви присягаєте, що він усе намріяв, і то на ваших очах. Він платить і йде додому з гусаком і тими самими тремтячими руками. Жінка довго дивиться на вас і не забуває розказати про це біля кожної криниці."
+    }
+  }
+}

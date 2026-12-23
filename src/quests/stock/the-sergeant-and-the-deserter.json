@@ -1,0 +1,162 @@
+{
+  "id": "the-sergeant-and-the-deserter",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The sergeant and the deserter", "uk": "Сержант і втікач" },
+  "asker": { "en": "A sergeant without a squad", "uk": "Сержант без загону" },
+  "trouble": { "en": "There is a deserter hiding in that mill. My orders are to bring him in alive. They gave me no men. That is, I didn't ask for any. Help me take him quietly, so that nobody gets hurt. Not him, and not... nobody.", "uk": "Там, у млині, ховається дезертир. Маю наказ привести його живого. Людей мені не дали. Тобто я не просив. Поможіть узяти його тихо, щоб нікого не покалічити. Ні його, ні... нікого." },
+  "truth": { "en": "The deserter is his younger brother. The sergeant begged for this errand himself, so that nobody else would be sent, and what to do next he has not worked out.", "uk": "Дезертир його молодший брат. Сержант сам випросив цей наказ, щоб не послали когось іншого, а що робити далі, не придумав." },
+  "layers": [
+    {
+      "scene": {
+        "en": "A sergeant sits behind the willows, in sight of a mill, holding a rope. He asks you to help him take a deserter who is hiding there. The grass behind the willows is trodden flat: somebody has been walking up and down for a long time. The path does not go as far as the mill.",
+        "uk": "Сержант сидить за вербами, звідки видно млин, і тримає мотузку. Просить помогти йому взяти дезертира, який там ховається. Трава за вербами витоптана: хтось усе ходив туди й сюди. До самого млина стежка не доходить."
+      },
+      "options": [
+        {
+          "label": { "en": "Go round the mill and look for other ways out", "uk": "Обійти млин і пошукати інші виходи" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "There is a back door to the millpond, and it is not locked. “I know,” says the sergeant when you come back. “He always used to...” And he stops.", "uk": "Є задні двері, до ставка, і вони не замкнені. «Знаю», каже сержант, коли ви вертаєтеся. «Він там завжди...» І замовкає." },
+          "bad": { "en": "There is a back door. There is also a wet dam in front of it, and your knees will remember that. Inside the mill something creaked.", "uk": "Задні двері є. Перед ними є й гребля, слизька, і коліна це запам'ятають. У млині щось рипнуло." }
+        },
+        {
+          "label": { "en": "Ask why he was sent alone", "uk": "Спитати, чому послали його самого" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "“I asked for it. Our lads are the kind who hit first.” He speaks of the deserter as if he were a child who had run out without his hat.", "uk": "«Я сам попросився. У нас хлопці такі, що спершу б'ють». Про втікача він говорить так, ніби той малий і вибіг без шапки." },
+          "bad": { "en": "He answers like a soldier: orders are orders. He talks for a long time, and all of it is about the orders.", "uk": "Він відповідає по-військовому: наказ є наказ. Говорить чимало, і все про наказ." }
+        },
+        { "label": { "en": "Advise him to wait for a squad", "uk": "Порадити йому дочекатися загону" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The sergeant cannot bring himself to begin. He ties a knot, unties it, ties it again. Then he takes out some bread, breaks it in two and wraps one half up again in the cloth. In his bag there is another pair of boots, too small for his feet.",
+        "uk": "Сержант усе ніяк не почне. В'яже вузол, розв'язує, в'яже знову. Тоді дістає хліб, ламає надвоє й одну половину загортає назад у хустку. У торбі видно ще пару чобіт, на його ногу замалих."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask to see the orders", "uk": "Попросити показати наказ" },
+          "approach": "lore", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "The orders are real. Only the same surname stands in them twice: for the one who ran and for the one who hunts him. The sergeant sees where you have stopped reading.", "uk": "Наказ справжній. Тільки прізвище в ньому двічі те саме: у того, хто втік, і в того, хто ловить. Сержант бачить, де ви спинилися читати." },
+          "bad": { "en": "“That is not for outsiders.” You have time to see the seal, and the sergeant's thumb, with which he is taking care to cover something.", "uk": "«Це не для сторонніх». Ви встигаєте побачити печатку й сержантів великий палець, яким він щось старанно прикрив." }
+        },
+        {
+          "label": { "en": "Eat bread with him and say nothing", "uk": "Мовчки поїсти з ним хліба" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He does not touch the half he has wrapped up. “That's not for me,” he says, though you had not asked. Time goes by, and that seems to be just what he wants.", "uk": "Загорнутої половини він не чіпає. «То не мені», каже, хоч ви не питали. Час іде, і, здається, саме цього йому й треба." }
+        },
+        {
+          "label": { "en": "Get him on his feet and march him to the mill", "uk": "Підняти його й повести до млина" },
+          "approach": "leadership", "stake": "time", "gives": "won",
+          "good": { "en": "He gets up, brushes himself down and goes. Before the dam he says “thank you”, as if you had taken a sack off his back.", "uk": "Він устає, обтрушується і йде. Перед греблею каже «дякую», наче ви зняли з нього мішок." },
+          "bad": { "en": "He gets up, walks a few steps and remembers that he has forgotten the rope. Then that he has forgotten his cap. The cap is on his head.", "uk": "Він устає, робить кілька кроків і згадує, що забув мотузку. Потім що забув шапку. Шапка в нього на голові." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The sergeant folds the orders in four. “My little brother. I taught him to swim in this pond. When the paper came I ran out in front of them all: give it to me. Because somebody would have taken it.” He twists the rope in his hands. “That is my whole plan. I haven't thought of the rest.”",
+        "uk": "Сержант складає наказ учетверо. «Молодший мій. Я його в цьому ставку плавати вчив. Як прийшов папір, я вибіг перед усіма: давайте мені. Бо хтось би таки взяв». Він крутить у руках мотузку. «Оце й весь мій план. Далі я не придумав»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what he wants himself", "uk": "Спитати, чого хоче він сам" },
+          "approach": "oratory", "stake": "standing", "gives": "deal",
+          "good": { "en": "“I want him to swear at me. He is good at it,” says the sergeant. “Then I'll know what to do.” That is more than there was before.", "uk": "«Щоб він мене вилаяв. Він уміє», каже сержант. «Тоді я знатиму, що робити». Це вже більше, ніж було." },
+          "bad": { "en": "He points a finger at the stripes on his sleeve, as if the answer were there. And his look says that such things are not asked in front of people.", "uk": "Він показує пальцем на свої нашивки, ніби відповідь там. І з погляду видно, що такого в людей не питають." }
+        },
+        {
+          "label": { "en": "Reckon with him how much time there is", "uk": "Полічити з ним, скільки є часу" },
+          "approach": "tactics", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "His report is expected tomorrow. A patrol uses this road, but only stops at the mill for water. As he reckons, he begins to look like a sergeant again.", "uk": "Рапорту чекають завтра. Роз'їзд буває на цій дорозі, та в млин заходить хіба по воду. Доки лічить, він знову стає схожий на сержанта." },
+          "bad": { "en": "You reckon it three times, and each time there is less of it. The sergeant thanks you and turns pale.", "uk": "Лічите тричі, і щоразу часу виходить менше. Сержант дякує і блідне." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "On the step of the mill stands the miller's wife with a broom. “There's nobody here,” she says, though you have not asked yet. Behind her the prints of bare feet cross the floury boards to the ladder and up. None of them come back. The sergeant looks at them and says nothing.",
+        "uk": "На порозі млина стоїть мірошничка з мітлою. «Нікого немає», каже вона, хоч ви ще не питали. За нею по борошні тягнуться сліди босих ніг, до драбини й нагору. Назад не вертається жоден. Сержант дивиться на ті сліди й мовчить."
+      },
+      "options": [
+        {
+          "label": { "en": "Say that you have come for flour", "uk": "Сказати, що прийшли по борошно" },
+          "approach": "deceit", "stake": "standing", "gives": "opened",
+          "good": { "en": "“Oh, for flour, then come in,” she says with relief. You have no sack. She can see that, and says nothing about it.", "uk": "«А, по борошно, то заходьте», каже вона з полегкістю. Мішка у вас немає. Вона це бачить і нічого не каже." },
+          "bad": { "en": "“How much, and how fine?” Your answer gives you away. In the end she lets the sergeant in, and you after him, with some help from the broom.", "uk": "«А скільки вам, і якого помелу?» Відповідь вас виказує. Впускає вона врешті сержанта, а вас уже за ним, і мітлою підганяє." }
+        },
+        {
+          "label": { "en": "Point at the footprints", "uk": "Показати їй на сліди" },
+          "approach": "intimidation", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "She sighs and steps aside. “He dressed my millstones, he mended the bins. I never had a better hand.”", "uk": "Вона зітхає і відступає. «Він мені жорна насік, засіки полагодив. Кращого наймита в мене не було»." },
+          "bad": { "en": "She begins to sweep, right over your feet, and sweeps until there are no prints left. After that you may come in.", "uk": "Вона береться мести, просто вам по ногах, і мете, доки слідів не лишається. Тоді вже можна й заходити." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Upstairs, by the stones, stands a barefoot lad with a shovel. He sees the sergeant and lowers it. “I knew they would send you.” “They didn't. I came myself, brother.” Both are silent. “Father died,” says the younger. “They wouldn't let me go and bury him, so I went. And after that it was too late to come back.” The sergeant sits down on a sack. He had not known about their father.",
+        "uk": "Нагорі, біля жорен, стоїть босий хлопець із лопатою. Бачить сержанта й лопату опускає. «Я знав, що пошлють тебе». «Не послали. Я сам, брате». Обидва мовчать. «Тато помер», каже молодший. «Мене на похорон не пустили, то я пішов сам. А потім вертатися було вже пізно». Сержант сідає на мішок. Про батька він не знав."
+      },
+      "options": [
+        {
+          "label": { "en": "Leave the two of them together", "uk": "Лишити їх удвох" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "Through the boards you hear voices: first one, then both at once, then neither. It is long before they call you. The cloth that held the bread lies empty.", "uk": "Крізь дошки чути голоси: спершу один, потім обидва разом, потім жодного. Кличуть вас не скоро. Хустка з-під хліба лежить порожня." }
+        },
+        {
+          "label": { "en": "Bandage the lad's feet", "uk": "Перев'язати хлопцеві ноги" },
+          "approach": "healing", "stake": "standing", "gives": "ally",
+          "good": { "en": "He had walked home barefoot, so as not to be known for a soldier, and rubbed his feet raw. You bandage them, and the sergeant silently takes out the boots.", "uk": "Він ішов додому босий, щоб не впізнали солдата, і стер ступні до крові. Ви перев'язуєте, а сержант мовчки дістає чоботи." },
+          "bad": { "en": "The lad jerks, the basin goes over, and water runs between the boards onto the flour. The miller's wife can be heard from below, and she is not whispering.", "uk": "Хлопець смикається, миска летить, вода тече між дошками на борошно. Знизу озивається мірошничка, і то не пошепки." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There are hoofs on the road. Three riders, a patrol, are turning towards the mill. For water or not, there is no telling from here. The sergeant tugs his tunic straight out of habit. The younger one is not looking at the road but at his brother.",
+        "uk": "На дорозі тупотять копита. Троє верхи, роз'їзд, повертають до млина. По воду чи не по воду, звідси не розбереш. Сержант за звичкою обсмикує мундир. Молодший дивиться не на дорогу, а на брата."
+      },
+      "options": [
+        {
+          "label": { "en": "Hide the lad in the bin, under the grain", "uk": "Сховати хлопця в засік, під зерно" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The grain closes over him like water. The sergeant lays his cap on top, to know where to dig.", "uk": "Зерно змикається над ним, як вода. Сержант кладе зверху шапку, щоб знати, де копати." },
+          "bad": { "en": "The lad cannot be seen. But the lid comes down on your fingers, and what you say about it can be heard out in the yard.", "uk": "Хлопця не видно. Зате ляда падає вам на пальці, і те, що ви при цьому кажете, чути аж надворі." }
+        },
+        {
+          "label": { "en": "Carry out buckets and water their horses", "uk": "Винести відра й напоїти їхніх коней" },
+          "approach": "taming", "stake": "time", "gives": "won",
+          "good": { "en": "The horses drink for a long time. The riders take still longer to tell you how tired they are. None of them goes into the mill: what for, when the water has been brought out?", "uk": "Коні п'ють довго. Вершники ще довше розповідають, як потомилися. До млина ніхто з них не заходить: нащо, коли воду винесли." },
+          "bad": { "en": "The leader's mare knocks the bucket out of your hands and walks into the mill by herself. The leader goes in after the mare.", "uk": "Кобила старшого вибиває у вас відро й іде до млина сама. Старший іде по кобилу." }
+        },
+        {
+          "label": { "en": "Shout from the step that there is fever here", "uk": "Крикнути з порога, що тут пропасниця" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "The riders back away as far as the dam, as neatly as if they had been drilled for it. One of them wishes everybody a quick recovery, from a distance.", "uk": "Вершники здають назад аж на греблю, рівно, наче їх того вчили. Один здалеку бажає всім одужати." },
+          "bad": { "en": "The leader says he has had the fever and here he is, alive. Now he will ask all the neighbours about you.", "uk": "Старший каже, що пропасницю вже мав і нічого, живий. Про вас він тепер розпитає в усіх сусідів." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The patrol is standing on the dam. They have seen the sergeant and are waiting for his report. The younger one's tunic hangs on a nail by the back door; behind the door is the pond, behind the pond the willows. The sergeant asks you with his lips alone: “What do I tell them?”",
+      "uk": "Роз'їзд стоїть на греблі. Вони побачили сержанта й чекають, що він доповість. Мундир молодшого висить на цвяху біля задніх дверей, за дверима ставок, за ставком верби. Сержант питає вас самими губами: «Що мені казати?»"
+    },
+    "options": [
+      { "label": { "en": "Set the tunic afloat: he has drowned", "uk": "Пустити мундир на воду: утопився" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Open the back door for the lad", "uk": "Відчинити хлопцеві задні двері" }, "kind": "safe" },
+      { "label": { "en": "Hand the lad over and take the bounty", "uk": "Видати хлопця й узяти нагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The report says: drowned, the body carried off by the water, tunic enclosed. The sergeant is long over the writing and makes mistakes, for in their family it was the younger one who wrote. For the tunic they count him out some silver, as for half a deserter, and he gives it to you without looking. And at the mill there is a hired man, a silent one, in new boots that fit him.", "uk": "У рапорті стоїть: утопився, тіло забрала вода, мундир додається. Сержант пише довго й з помилками, бо в родині писав молодший. За мундир йому відраховують срібло, як за пів дезертира, і він віддає його вам, не дивлячись. А в млині тепер наймит, мовчазний, у нових чоботях, які йому якраз." },
+    "part": { "en": "The younger one goes off among the willows in his new boots and does not look back, for that was agreed. The sergeant reports that he found nobody. They do not quite believe him, and he will be standing night watches for a long time. He gives you the money he had for the road. He can walk back, he says, there is no hurry.", "uk": "Молодший іде поміж вербами в нових чоботях і не озирається, бо так домовилися. Сержант доповідає: не знайшов. Йому не дуже вірять, і стояти йому тепер на нічних вартах. Вам він віддає гроші, які мав на дорогу. Назад, каже, дійде й пішки, поспішати нема куди." },
+    "fail": { "en": "The tunic has caught on the mill wheel and goes round and round before everybody's eyes. The leader of the patrol looks at it, and then at the back door. They bring the younger one out. The sergeant walks beside him, talking to him all the time, and carries the boots in his hand. Nobody asks you anything.", "uk": "Мундир зачепився за млинове колесо й крутиться в усіх перед очима. Старший роз'їзду дивиться на нього, потім на задні двері. Молодшого виводять. Сержант іде поруч і весь час щось йому каже, а чоботи несе в руках. Вас ніхто ні про що не питає." },
+    "dark": { "en": "The younger one is put on a horse with his hands tied. The leader of the patrol counts out the bounty to you there on the dam, coin by coin. The sergeant says nothing. He walks up, straightens his brother's collar and steps back. The miller's wife stands on the step with her broom and waits for you to get off it.", "uk": "Молодшого садять на коня зі зв'язаними руками. Старший роз'їзду відлічує вам нагороду просто на греблі, по монеті. Сержант не каже нічого. Він підходить, поправляє братові комір і відступає. Мірошничка стоїть на порозі з мітлою і чекає, доки ви з нього зійдете." },
+    "refused": { "en": "“A squad, yes. To be sure,” nods the sergeant. Looking back from the road, you see him sitting where he was, behind the willows, with the rope across his knees. From the little window of the mill somebody is looking at him too.", "uk": "«Загін, так. Аякже», киває сержант. Коли ви озираєтеся з дороги, він сидить там само, за вербами, з мотузкою на колінах. З млинового віконця на нього теж хтось дивиться." }
+  }
+}

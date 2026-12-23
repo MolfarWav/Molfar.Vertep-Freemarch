@@ -19,14 +19,20 @@ const KIND: Record<string, [Cat, IconName, boolean?]> = {
   questoffer: ["jobs", "journal"], questdone: ["jobs", "guild"], done: ["jobs", "guild"], contractpay: ["jobs", "pay"], refused: ["jobs", "loss"], debtpaid: ["jobs", "pay"],
   debtdefault: ["jobs", "loss"], debtleft: ["jobs", "leave"], expired: ["jobs", "moon"], presslost: ["jobs", "loss"],
   jobtaken: ["jobs", "journal"], jobdone: ["jobs", "guild"], joblost: ["jobs", "loss"], jobexpired: ["jobs", "moon"], jobdropped: ["jobs", "leave"], jobback: ["jobs", "journal"], jobbetrayed: ["jobs", "loss"],
+  guestask: ["people", "talk"], guestjoin: ["jobs", "join"], guesthome: ["jobs", "guild"], guesthurt: ["fights", "loss"], guestlost: ["jobs", "loss"], guestlate: ["jobs", "moon"], guestleft: ["jobs", "leave"], // somebody seen to a place
+  escortgo: ["jobs", "journal"], escortnight: ["travel", "camp"], escortheld: ["fights", "defend"], escorthome: ["jobs", "guild"], escortlost: ["jobs", "loss"], escortleft: ["jobs", "leave"], // a caravan guarded for pay
   mategot: ["people", "join"], mateleft: ["people", "leave"], mateshare: ["people", "pay"], matepaid: ["people", "pay"], mateowed: ["people", "worry"], matewarn: ["people", "worry"],
-  matewants: ["people", "smile"], matejoined: ["people", "help", true], matesaidno: ["people", "wary"], folkhelped: ["people", "help"], folklet: ["people", "leave"], offended: ["people", "anger"], lovers: ["people", "smile", true], notyet: ["people", "wary"], jealous: ["people", "anger"], parted: ["people", "leave"], gave: ["people", "smile"], traveller: ["people", "party"], thanks: ["people", "help"],
+  askprice: ["people", "coin"], askbed: ["people", "help"], askloan: ["people", "coin"], vowmade: ["people", "quill"], vowkept: ["people", "help"], vowbroken: ["people", "loss"], // passes A4 and 473
+  matewants: ["people", "smile"], matejoined: ["people", "help", true], matesaidno: ["people", "wary"], folkhelped: ["people", "help"], folklet: ["people", "leave"], offended: ["people", "anger"], talkshut: ["people", "wary"], talkgossip: ["people", "talk"], talkfine: ["people", "coin"], talkheard: ["people", "wary"], lovers: ["people", "smile", true], notyet: ["people", "wary"], jealous: ["people", "anger"], parted: ["people", "leave"], gave: ["people", "smile"], traveller: ["people", "party"], thanks: ["people", "help"],
   level: ["growth", "win", true], rank: ["growth", "win", true], skillup: ["growth", "quick"], mateup: ["growth", "quick"], mateskill: ["growth", "quick"], mategear: ["people", "worry"], mateused: ["goods", "bag"],
   title: ["growth", "win"], titlelost: ["growth", "loss"],
   injured: ["fights", "loss"], treated: ["people", "help"], healed: ["people", "help"], scarred: ["fights", "loss"], // injuries (step 6)
   perkused: ["growth", "quick"], marchend: ["travel", "worry"], campunseen: ["fights", "hide"], // world actives
   fame: ["growth", "win", true], nick: ["growth", "talk"], // pass P31
   repute: ["people", "wary"], // The name turns ill or clears
+  robbed: ["fights", "coin"], robfailed: ["fights", "run"], guards: ["fights", "foe"], finepaid: ["fights", "pay"], fined: ["fights", "loss"], // crimes and guards
+  chased: ["fights", "foe"], chaselost: ["fights", "run"], bounty: ["fights", "worry", true], bountytaken: ["fights", "worry"], bountyoff: ["people", "help"], bountypaid: ["fights", "pay"], bountyclaimed: ["fights", "loss"], hunters: ["fights", "foe"], // the chase and bounties
+  jailed: ["fights", "loss"], escaped: ["fights", "run"], released: ["fights", "loss"], brokeout: ["fights", "foe"], extorted: ["fights", "coin"], extortrefused: ["fights", "loss"], extortcalled: ["fights", "foe"], // capture and crimes in a settlement
   itemgot: ["goods", "bag"], itemsold: ["goods", "pay"], sold: ["goods", "pay"], bought: ["goods", "pay"], worn: ["goods", "loss"], broke: ["goods", "loss"], repaired: ["goods", "coin"], healerpaid: ["people", "coin"], whetbought: ["goods", "coin"], sharpened: ["goods", "help"], equip: ["goods", "hero"], unequip: ["goods", "hero"], belted: ["goods", "bag"],
   discard: ["goods", "bag"], itemlost: ["goods", "loss"], used: ["goods", "bag"], livingpaid: ["goods", "pay"], livingwarn: ["goods", "worry"], livingdrop: ["goods", "loss"],
   // dungeons: a trap hurts, a spring heals, a box pays, a boss falls, a floor is reached

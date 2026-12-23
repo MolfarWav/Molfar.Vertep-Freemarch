@@ -1,0 +1,159 @@
+{
+  "id": "buy-back-the-fiddle",
+  "size": "adventure",
+  "doors": ["board", "road"],
+  "title": { "en": "A fiddle under covered lamps", "uk": "Скрипка під накритими лампами" },
+  "asker": { "en": "A fiddle maker with a candle", "uk": "Скрипковий майстер зі свічкою" },
+  "trouble": {
+    "en": "My best fiddle has been stolen and tonight it will be sold at the night market, where no one asks and no one shows a face. I'll buy it back, but I am not made for such places. Come with me.",
+    "uk": "У мене вкрали найкращу скрипку, а вночі її продадуть на нічному торгу, де не питають і облич не показують. Я її викуплю, тільки самому мені в такі місця боязко. Ходіть зі мною."
+  },
+  "truth": {
+    "en": "His wife sold it to pay for medicine he knows nothing about. She meant to tell him, and he announced a theft to the whole street first.",
+    "uk": "Скрипку продала дружина, щоб заплатити за ліки, про які він не знає. Вона хотіла сказати, але він раніше розголосив на всю вулицю про крадіжку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The fiddle maker shields his candle and stops at the mouth of the market lane. Inside, every lamp wears a cloth and every buyer a hood. A very large man collects the entrance toll in silence, palm out. The maker asks, too loudly, whether one should bow.",
+        "uk": "Майстер прикриває свічку долонею й спиняється біля входу в торговий завулок. Усередині кожна лампа під ганчіркою, кожен покупець під каптуром. Здоровило мовчки бере за вхід, підставивши долоню. Майстер, надто голосно, питає, чи треба вклонитися."
+      },
+      "options": [
+        {
+          "label": { "en": "Pull up hoods and drift in with a crowd", "uk": "Накинути каптури й пройти з гуртом" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "You slide in behind a party of furriers. The maker copies your walk, badly but quietly.", "uk": "Ви прослизаєте за ватагою кушнірів. Майстер переймає вашу ходу, незграбно, зате тихо." },
+          "bad": { "en": "His candle gives you both away. “No lights,” says the large man, pinches it out and looks you over for a long while.", "uk": "Свічка видає вас із головою. «Без вогню», каже здоровило, гасить її пальцями й довго вас розглядає." }
+        },
+        {
+          "label": { "en": "Pay the toll and ask the man nothing", "uk": "Заплатити за вхід без жодних питань" },
+          "stake": "coins", "gives": "wary",
+          "good": { "en": "The palm closes. As you pass he breathes that good strings go quickly tonight.", "uk": "Долоня стискається. Уже в спину він видихає, що добрі струни нині розходяться хутко." }
+        },
+        { "label": { "en": "Tell him a fiddle is not worth this", "uk": "Сказати, що скрипка того не варта" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Prices here are whispered into sleeves. At the end stall a fiddle lies under a shawl. Near it stands a small man whose hood has a hole cut for one ear, a fine pink ear that turns toward every scrape of a string. The stall keeper will not say who brought the thing.",
+        "uk": "Ціни тут шепочуть у рукав. На крайній ятці під хусткою лежить скрипка. Поруч чоловічок із прорізом у каптурі під одне вухо: гарне, рожеве, воно повертається на кожен скрип струни. Крамар не каже, хто приніс крам."
+      },
+      "options": [
+        {
+          "label": { "en": "Loom over the keeper until he remembers", "uk": "Нависнути над крамарем, доки згадає" },
+          "approach": "intimidation", "stake": "standing", "gives": "lead", "risks": "closed",
+          "good": { "en": "He mutters that the seller was a woman, in a very good shawl for this hour, and that she counted the money twice.", "uk": "Він бурмоче, що продавала жінка в надто гарній, як на таку годину, хустці й гроші перелічила двічі." },
+          "bad": { "en": "He simply drops the flap of his stall and sits behind it, humming, until you give up looming.", "uk": "Крамар опускає запону ятки й мугикає за нею, поки вам не набридає нависати." }
+        },
+        {
+          "label": { "en": "Sniff the shawl for where it has lain", "uk": "Принюхатися, де та хустка лежала" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Rosin, camphor and mustard plaster. Somewhere this cloth lives beside a fiddle and a sickbed.", "uk": "Каніфоль, камфора й гірчичник. Десь ця тканина живе поруч зі скрипкою й ліжком хворого." },
+          "bad": { "en": "A man sniffing other people's cloth at night draws comment, in whispers, from three stalls.", "uk": "Людину, яка нюхає вночі чуже ганчір'я, пошепки обговорюють одразу три ятки." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bidder with the ear offers a price, very softly. The maker offers more than he has and looks surprised at himself. “She sounds sweet only to her owner,” says the keeper. “Anyone may say he is that.” Somewhere behind the stalls a woman coughs and then stifles it.",
+        "uk": "Власник вуха тихесенько називає свою ціну. Майстер перебиває більшою, ніж має, і сам із себе дивується. «Вона співає тільки господареві, а господарем кожен назветься», знизує плечима крамар. Десь за ятками кахикає жінка й одразу душить кашель."
+      },
+      "options": [
+        {
+          "label": { "en": "Swear on the market lamp that it is his", "uk": "Присягнути на торговій лампі, що це його" },
+          "approach": "rites", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "Even here an oath with a hand on the lamp counts. The keeper allows that an owner may sound it, once.", "uk": "Клятва з рукою на лампі важить і тут. Крамар згоджується, що господар має право раз на ній заграти." },
+          "bad": { "en": "You burn a finger on the glass and swear rather than swear an oath. Heads turn, none kindly.", "uk": "Ви обпікаєтеся об скло, і замість присяги виходить лайка. Каптури повертаються, і неласкаво." }
+        },
+        {
+          "label": { "en": "Slip behind the stalls after the cough", "uk": "Шмигнути за ятки на той кашель" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "She sits on an upturned basket with a brown bottle in her lap. It is the maker's wife, and she begs you with her eyes to hush.", "uk": "Вона сидить на перевернутому коші з темною пляшечкою в подолі. Це майстрова дружина, і вона очима благає мовчати." },
+          "bad": { "en": "Guy ropes, in the dark, at the height of a shin. When you get up there is only an empty basket behind the stall.", "uk": "Напнуті в темряві мотузки саме на висоті гомілки. Поки ви підводитеся, за яткою лишається самий порожній кошик." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Behind the stall the wife whispers fast. The apothecary wanted paying for drops she takes for her chest, and her husband was not to fret while he had an order to finish. She was going to tell him over breakfast. By breakfast he was shouting “thief” from the window.",
+        "uk": "За яткою дружина шепоче скоромовкою. Аптекар вимагав плати за краплі від задухи, а чоловікові не слід було хвилюватися, поки мав замовлення. За сніданком хотіла все сказати. Та ще перед сніданком він уже горлав із вікна «злодії»."
+      },
+      "options": [
+        {
+          "label": { "en": "Persuade her that he would rather know", "uk": "Переконати її, що він волів би знати" },
+          "approach": "oratory", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "She thinks of him tuning all night by one candle and nods. She will stand by you when the time comes.", "uk": "Вона згадує, як він ночами настроює скрипки при одній свічці, і киває. Коли настане час, стане поруч." },
+          "bad": { "en": "You do not know him, she says, and you have known him since supper. It is true and you hear it at length.", "uk": "Ви його не знаєте, каже вона, бо знайомі з вечері. Заперечити нічого, а слухати доводиться довго." }
+        },
+        {
+          "label": { "en": "Agree to say nothing yet", "uk": "Згодитися поки що мовчати" },
+          "stake": "standing", "gives": "deal",
+          "good": { "en": "She gives you half the money back from her stocking. “Bid with it,” she says, “and say it is yours.”", "uk": "Вона дістає з панчохи половину виторгу. «Торгуйтеся цим», каже, «і кажіть, що ваше»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The maker is staring at the shawl over the fiddle. There is a darn in one corner, a neat cross of green thread. He says it is a very common darn. He says so again, and his candle hand begins to shake.",
+        "uk": "Майстер не зводить очей із хустки на скрипці. Один кутик зацеровано: акуратний хрестик зеленою ниткою. Так церує пів світу, каже він. Повторює це ще раз, і свічка в руці починає тремтіти."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit him down and get some water into him", "uk": "Посадити його й дати води" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "Between sips he recalls his wife's cough of late, and how she laughed it off. He wants to hear her, not accuse her.", "uk": "Між ковтками він згадує, як дружина останнім часом кахикала й віджартовувалася. Тепер хоче її вислухати." },
+          "bad": { "en": "The water here is sold by the cup and tastes of the barrel. He spits, and complains for some time.", "uk": "Воду тут продають горнятками, і тхне вона бочкою. Майстер плюється й довго бідкається." }
+        },
+        {
+          "label": { "en": "Ask him who darns in green at home", "uk": "Спитати, хто вдома церує зеленим" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "“My wife,” he says, “has no reason.” Then he thinks of several reasons, each worse than the last.", "uk": "«У дружини нема жодної причини», каже він. А тоді вигадує причини, і кожна гірша за попередню." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The keeper lifts the shawl. It is time: no fiddle changes hands here until it has sung. The bidder swings his ear round. The maker reaches for the bow with fingers that have had a bad night, and the whole lane goes still under its cloths.",
+        "uk": "Крамар знімає хустку. Час: тут жодна скрипка не міняє господаря, доки не заспіває. Покупець наставляє вухо. Майстер тягнеться по смичок пальцями, яким випала кепська ніч, і завулок під ганчірками завмирає."
+      },
+      "options": [
+        {
+          "label": { "en": "Calm his hands before the first note", "uk": "Заспокоїти йому руки перед першою нотою" },
+          "approach": "healing", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "He plays a cradle tune, the plainest thing he knows. The ear closes its eye, so to speak, and lowers.", "uk": "Він грає колискову, найпростіше з усього. Вухо мовби заплющується й опускається." },
+          "bad": { "en": "The first stroke sounds like a gate. The bidder winces, and two stalls ask what is being butchered.", "uk": "Перший мах смичка скрипить, як немазана брама. Покупець кривиться, з сусідніх яток питають, кого ріжуть." }
+        },
+        {
+          "label": { "en": "Mention what the lady's own money bought", "uk": "Натякнути, на що пішли жіночі гроші" },
+          "needs": "deal", "stake": "standing", "gives": "opened",
+          "good": { "en": "The keeper, who has a mother, drops part of his margin at once and says nothing about why.", "uk": "Крамар, у якого теж є мати, одразу скидає частину свого навару і не пояснює чому." }
+        },
+        {
+          "label": { "en": "Tap time on the stall and hum along", "uk": "Відбивати такт по ятці й підмугикувати" },
+          "stake": "wound", "gives": "clue",
+          "good": { "en": "A splinter for your trouble. The fiddle answers the humming, and even the hoods can tell it knows him.", "uk": "У долоню заходить скалка. Скрипка озивається на мугикання, і навіть каптурам чути, що вона його знає." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The last note hangs. The keeper raises his little hammer. The ear turns from the fiddle to the maker, to you, and back. The maker's purse is light, and something behind the stall rustles like skirts.",
+      "uk": "Остання нота ще висить. Крамар підносить молоточок. Вухо повертається від скрипки до майстра, до вас і назад. Гаман у майстра легкий, а за яткою щось шарудить, наче спідниця."
+    },
+    "options": [
+      { "label": { "en": "Stare the ear down until it stops bidding", "uk": "Переважити вухо поглядом, щоб відступило" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Call husband and wife to settle it together", "uk": "Звести чоловіка й жінку, хай вирішать" }, "kind": "safe" },
+      { "label": { "en": "Snuff the lamps and take the fiddle", "uk": "Загасити лампи й поцупити скрипку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The ear turns politely away. The maker pays what he has and the keeper lets it be enough. Halfway home he learns about the drops from his wife herself, and takes her arm. She pays your fee out of his purse, without asking.", "uk": "Вухо чемно відвертається. Майстер віддає, що має, і крамареві цього досить. На півдорозі додому дружина сама розповідає про краплі, і він бере її під руку. Платню вам вона, не питаючи, відлічує з його гаманця." },
+    "part": { "en": "They come to terms in whispers: the fiddle goes home on a debt, to be paid off in repaired strings. Husband and wife walk a little apart at first, then closer. You get what is left in the candle box.", "uk": "Сходяться пошепки: скрипка вертається додому в борг, а борг відроблятиметься лагодженням струн. Подружжя спершу йде нарізно, далі ближче. Вам дістається те, що лишилося в скриньці з-під свічок." },
+    "fail": { "en": "The hammer falls and the ear walks off with the fiddle under its cloak. The maker stands there with a bow in his hand. No fee is mentioned, and you do not care to mention it.", "uk": "Молоточок падає, і вухо зникає зі скрипкою під полою. Майстер стоїть зі смичком у руці. Про платню ніхто не згадує, та й вам не з руки." },
+    "dark": { "en": "In the dark you have the fiddle and several elbows in the ribs. You sell it back to its maker for twice the price, since it was such a risk. Behind you the wife is trying to explain that the money is already spent on drops.", "uk": "У темряві ви здобуваєте скрипку й кілька ліктів під ребра. Віддаєте її майстрові за подвійну ціну, адже такий ризик. Позаду дружина намагається пояснити, що грошей уже нема, пішли на краплі." },
+    "refused": { "en": "He goes in alone, holding the candle high. You hear the large man say “no lights”, a hiss of wick, and then a very polite apology.", "uk": "Він іде сам, тримаючи свічку високо. Чути, як здоровило каже «без вогню», шипить ґнотик і хтось дуже чемно перепрошує." }
+  }
+}

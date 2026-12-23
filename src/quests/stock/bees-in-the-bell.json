@@ -1,0 +1,100 @@
+{
+  "id": "bees-in-the-bell",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Bees in the bell", "uk": "Бджоли в дзвоні" },
+  "asker": { "en": "The bride's mother", "uk": "Мати нареченої" },
+  "trouble": {
+    "en": "A swarm has settled right inside our bell, and my daughter is about to be married. Nobody weds here without the bell. The beekeeper and the ringer don't speak, so I carry every word between them. I've gone hoarse for the pair of them.",
+    "uk": "Рій сів просто в наш дзвін, а донька ось-ось іде до шлюбу. Без дзвону в нас не женять. Пасічник із дзвонарем не розмовляють, то все між ними переказую я. Уже охрипла за обох."
+  },
+  "truth": {
+    "en": "The bell-ringer smeared the bell with honey water himself, to rest his bad shoulder. It is the shoulder he is ashamed of, not the honey.",
+    "uk": "Дзвонар сам намастив дзвін медовою водою, щоб дати спочинок хворому плечу. Соромиться він не меду, а плеча."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The bell hums by itself, with nobody at the rope, and a dark beard of bees hangs out of it. The beekeeper stands to the left of the belfry, the ringer to the right. “Tell him it's his bell,” says one. “Tell him they're his bees,” says the other. The bride's mother stands between them and begs you to do the telling from now on: without the bell there will be no wedding.",
+        "uk": "Дзвін гуде сам, без мотуза, і з-під нього звисає темна борода з бджіл. Пасічник стоїть ліворуч від дзвіниці, дзвонар праворуч. «Скажіть йому, що то його дзвін», каже один. «Скажіть йому, що то його бджоли», каже другий. Мати нареченої стоїть посередині й просить, щоб далі казали ви: без дзвону весілля не буде."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb the belfry while the bees don't mind", "uk": "Вилізти на дзвіницю, поки бджоли не проти" },
+          "approach": "evasion", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "The lip of the bell is sticky and smells of honey. The swarm didn't stray here, it was invited. You come down on tiptoe.", "uk": "Край дзвона липкий і пахне медом. Рій сюди не заблукав, його запросили. Злазите ви навшпиньки." },
+          "bad": { "en": "The bees do mind. Down goes faster than up, and one of your ears is now noticeably larger than the other.", "uk": "Бджоли проти. Униз виходить швидше, ніж угору, і одне вухо у вас тепер помітно більше за друге." }
+        },
+        {
+          "label": { "en": "Carry words between the two of them", "uk": "Побути посланцем між цими двома" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The third time round they forget they are talking through you. The ringer once gave the bell such a hearty pull that a whole swarm took off for good. That was the last they spoke.", "uk": "За третім разом вони забувають, що говорять через вас. Колись дзвонар бемкнув так щиро, що пасічників рій знявся й полетів. Відтоді й мовчать." },
+          "bad": { "en": "You mix up which of them called the other an old clapper. Now neither is speaking to you either.", "uk": "Ви переплутали, хто кого назвав старим калаталом. Тепер обидва не розмовляють іще й з вами." }
+        },
+        { "label": { "en": "Suggest a wedding without a bell", "uk": "Порадити весілля без дзвону" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The ringer brings you water and praises the bees: useful creatures, and lucky too, let them sit there as long as they please. He hands you the mug with his left. The beekeeper grumbles to the mother that no swarm settles on cold bronze without a reason. The ringer takes a great interest in the sky.",
+        "uk": "Дзвонар виносить вам води й хвалить бджіл: і корисні вони, і до щастя, і хай би сиділи там хоч рік. Кухоль подає лівою. Пасічник бурчить до матері, що без причини рій на холодну мідь не сяде. Дзвонар дуже цікавиться хмарами."
+      },
+      "options": [
+        {
+          "label": { "en": "See why he is so careful of his right arm", "uk": "Придивитися, чого він береже праву руку" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "The shoulder has seized up; the arm won't lift above his belt. The ringer catches your eye and whispers: “Not in front of him.”", "uk": "Плече задубіло, рука не підіймається вище пояса. Дзвонар ловить ваш погляд і шепоче: «Тільки не при ньому»." },
+          "bad": { "en": "“Nothing wrong with it!” says the ringer, and swings his right arm to prove it. After that he cannot speak for a while, only breathe.", "uk": "«Та здорова вона!» каже дзвонар і махає правою, щоб ви переконалися. Далі говорити він якийсь час не може, тільки дихає." }
+        },
+        {
+          "label": { "en": "Follow the bees and see where they go", "uk": "Простежити, куди літають бджоли" },
+          "approach": "bestiary", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "They are not flying to the fields but under the belfry stairs. Somebody has left a pail and a brush there, and the water in the pail is sweet.", "uk": "Літають вони не в поле, а під сходи дзвіниці. Там хтось лишив відро й квач, і вода у відрі солодка." },
+          "bad": { "en": "The bees go where they fancy, and they fancy the nettles. You follow them faithfully, all the way.", "uk": "Бджоли летять, куди їм заманеться, а заманулося їм у кропиву. Ви йдете за ними чесно, до кінця." }
+        },
+        {
+          "label": { "en": "Buy a basket for the swarm from the beekeeper", "uk": "Купити в пасічника кошик під рій" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He is glad to sell it, and then remarks, to nobody, just to the air, that he can't hold it up there alone. It takes two.", "uk": "Кошик він продає радо, а тоді каже, не комусь, а так, у повітря, що сам його нагорі не вдержить. Там треба двох." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Round the corner the ringer tells you himself. He smeared the bell with honey water so that the shoulder could rest while the bees sat there. The wedding slipped his mind. “They can scold me for the honey,” he says. “But not a word about the shoulder. A ringer without a shoulder is just an old man beside a rope.”",
+        "uk": "За рогом дзвонар розповідає сам. Дзвін він намастив медовою водою, щоб плече спочило, поки там сидять бджоли. Про весілля якось не подумав. «За мед хай лають», каже він. «А про плече мовчіть. Дзвонар без плеча то просто дід біля мотуза»."
+      },
+      "options": [
+        {
+          "label": { "en": "Rub the shoulder and bind warm burdock on it", "uk": "Розім'яти плече й прикласти теплий лопух" },
+          "approach": "herbalism", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "The arm reaches his ear. The ringer scratches that ear, slowly and with great pleasure, though it doesn't itch.", "uk": "Рука дістає до вуха. Дзвонар чухає те вухо, довго й задоволено, хоч воно не свербить." },
+          "bad": { "en": "He bears it in silence, and then not in silence. From round the corner the beekeeper asks the air who is being slaughtered.", "uk": "Терпить він мовчки, а тоді вже не мовчки. З-за рогу пасічник питає в повітря, кого там ріжуть." }
+        },
+        {
+          "label": { "en": "Give your word that nobody will hear of the shoulder", "uk": "Дати слово, що про плече ніхто не почує" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He takes a long time deciding whether you can be trusted, and in the end he shakes on it. With his left.", "uk": "Він довго думає, чи можна вам вірити, і врешті тисне вам руку. Лівою." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bride is dressed, the guests are arriving. And now the beekeeper finds the pail of honey water under the stairs. Everyone looks at the ringer, and he nods: yes, he smeared it, old fool that he is, go on and scold. His right arm hangs as if it were somebody else's. He says nothing about it, and you seem to be the only ones who noticed.",
+      "uk": "Наречена вбрана, гості сходяться. І тут пасічник знаходить під сходами відро медової води. Усі дивляться на дзвонаря, а той киває: так, він намастив, дурень старий, лайте. Права рука в нього висить, як чужа. Про неї він не каже нічого, і помітили це, здається, тільки ви."
+    },
+    "options": [
+      { "label": { "en": "Take the swarm down and call both men to help", "uk": "Зняти рій, гукнувши обох на поміч" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Declare that by old custom it takes two to ring for a wedding", "uk": "Оголосити, що за давнім звичаєм на весілля дзвонять удвох" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Leave the bees alone and ring the wedding in on kettles", "uk": "Не чіпати бджіл і вибивати весілля в казани" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The swarm sits in its basket, the bell rings over the whole village, and there are two men on the rope: the beekeeper says he always wanted a go. Nobody asks about any shoulder. They still don't speak, but now they do it side by side. The bride's mother hands you a bundle of pies, with silver under the pies.", "uk": "Рій сидить у кошику, дзвін гуде на все село, і за мотуз тягнуть двоє: пасічник каже, що давно хотів спробувати. Про плече ніхто не питає. Вони й далі не розмовляють, але тепер мовчать поруч. Мати нареченої дає вам пирогів, а під пирогами срібло." },
+    "part": { "en": "The couple are married to kettles and lids, because the swarm moves into its basket only when the guests have started on the pie. The ringer blames himself for the honey and keeps quiet about the shoulder. The bride's mother says kettles are louder anyway, and does pay you something.", "uk": "Молодих женять під казани й кришки, бо рій перебирається до кошика аж тоді, як гості взялися до пирога. Дзвонар лає себе за мед, а про плече так і мовчить. Мати нареченої каже, що казани навіть голосніші, і дещо вам таки платить." },
+    "fail": { "en": "The swarm takes off, visits every guest for a closer look, and settles back in the bell. The bride goes to her wedding at a run, under a towel. The beekeeper and the ringer are again passing messages through her mother, and the first message is what they think of you.", "uk": "Рій знімається, облітає гостей, щоб роздивитися кожного зблизька, і сідає назад. Наречена біжить до шлюбу, накрившись рушником. Пасічник і дзвонар знову переказують усе через її матір, і найперше те, що думають про вас." },
+    "refused": { "en": "The last houses are behind you, and the bell is still humming. Low and even, as if somebody in there had at last lain down for a rest.", "uk": "Останні хати вже позаду, а дзвін усе гуде. Рівно, тихо, наче хтось там нарешті ліг спочити." }
+  }
+}

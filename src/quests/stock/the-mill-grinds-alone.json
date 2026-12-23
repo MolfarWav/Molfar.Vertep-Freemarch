@@ -1,0 +1,81 @@
+{
+  "id": "the-mill-grinds-alone",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The mill that grinds at night", "uk": "Млин, що меле вночі" },
+  "asker": { "en": "A miller", "uk": "Мірошник" },
+  "trouble": {
+    "en": "My mill grinds by itself at night. I hear the stones, I find them warm, and nothing is missing. Nothing! The floor is swept better than my lad sweeps it. I nailed a horseshoe over the door, and it still grinds. Find out what lives in there.",
+    "uk": "Мій млин уночі меле сам. Я чую жорна, вранці вони теплі, а нічого не бракує. Нічогісінько! Підлога заметена краще, ніж мій учень мете. Я прибив над дверима підкову, а воно все одно меле. З'ясуйте, що там завелося."
+  },
+  "truth": {
+    "en": "Poor neighbours grind their grain at night because the miller's toll is more than they can pay. His wife, who grew up on their street, leaves them the key and empties the little toll they pay into her apron.",
+    "uk": "Бідні сусіди мелють уночі своє зерно, бо мірошників мірчук їм не по кишені. Його жінка, що виросла на тій вулиці, лишає їм ключ, а дрібне мито, яке вони платять, висипає собі у фартух."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The miller shows you round as if it were a crime scene: the sacks, counted and chalked; the stones, swept; the horseshoe over the door, nailed on upside down by a careful hand. His wife brings bread and says the mill has always had its ways. The miller says it has not.",
+        "uk": "Мірошник водить вас по млину, мов по місцю злочину: мішки пораховані й мічені крейдою, жорна заметені, над дверима підкова, прибита догори ногами старанною рукою. Мірошничка приносить хліба й каже, що млин завжди мав свої звичаї. Мірошник каже, що не мав."
+      },
+      "options": [
+        {
+          "label": { "en": "Study the sluice gate and its lock", "uk": "Роздивитися заставку та її замок" },
+          "approach": "scouting", "stake": "wound", "gives": "lead",
+          "good": { "en": "The lock is not forced. It is oiled, and better than the miller oils anything. Whoever comes here has a key and cares for it.", "uk": "Замок не зламаний. Він змащений, і краще, ніж мірошник будь-що змащує. Хто сюди ходить, має ключ і дбає про нього." },
+          "bad": { "en": "The wheel shifts while you lean on it, and you learn how hard the paddles are. The miller says that is exactly what he means.", "uk": "Колесо зрушує, поки ви на нього спираєтеся, і ви дізнаєтеся, які тверді в нього лопаті. Мірошник каже, що саме про це він і говорить." }
+        },
+        {
+          "label": { "en": "Ask the miller what he charges for grinding", "uk": "Спитати мірошника, скільки він бере за помел" },
+          "approach": "haggling", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He tells you, proudly. It is a lot. His wife, at the door, says nothing in a way that is very loud.", "uk": "Він каже, і з гордістю. Це багато. Мірошничка у дверях мовчить так, що аж гучно." },
+          "bad": { "en": "“What has my toll to do with devils?” He decides you are working for the neighbours and keeps one eye on you from now on.", "uk": "«До чого тут мій мірчук, коли в млині нечисте?» Він вирішує, що ви з сусідами заодно, і тепер пильнує вас одним оком." }
+        },
+        { "label": { "en": "Leave the mill to whatever grinds in it", "uk": "Лишити млин тому, хто в ньому меле" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You sit in the dark among the sacks. Late, the lock clicks softly and the wheel starts. People come in with small bags: a widow, a lame man, two children with a bucket. They grind in turns without a word, sweep the floor, and each drops a pinch of flour into a box by the door.",
+        "uk": "Ви сидите в темряві між мішками. Пізно тихо клацає замок, і колесо рушає. Заходять люди з маленькими торбинками: вдова, кульгавий чоловік, двоє дітей із відром. Мелють по черзі, мовчки, замітають підлогу, і кожне кидає дрібку борошна в скриньку біля дверей."
+      },
+      "options": [
+        {
+          "label": { "en": "Step out of the dark and talk to them", "uk": "Вийти з темряви й заговорити з ними" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "noticed",
+          "good": { "en": "The widow does not run. She says they pay what they can, the box is the toll, and the key came from someone who knows what hunger is.", "uk": "Вдова не тікає. Каже, що платять, скільки можуть, скринька і є мито, а ключ дала людина, яка знає, що таке голод." },
+          "bad": { "en": "The children drop the bucket, the lame man runs faster than you would think, and in a breath you are alone with the turning stones.", "uk": "Діти кидають відро, кульгавий тікає швидше, ніж можна подумати, і за мить ви самі з жорнами, що крутяться." }
+        },
+        {
+          "label": { "en": "Follow the key when they leave", "uk": "Простежити, куди піде ключ" },
+          "approach": "stealth", "stake": "time", "gives": "inside",
+          "good": { "en": "The widow hides the key under a stone by the miller's own porch. In the morning the miller's wife sweeps exactly that spot, twice.", "uk": "Вдова ховає ключ під камінь біля мірошникового ж ґанку. Вранці мірошничка двічі замітає саме те місце." },
+          "bad": { "en": "You follow the wrong shadow and spend half the night watching a cat. The cat clearly knows more than you.", "uk": "Ви йдете не за тою тінню й пів ночі стежите за котом. Кіт явно знає більше за вас." }
+        },
+        {
+          "label": { "en": "Look into the toll box once they are gone", "uk": "Зазирнути в скриньку, коли підуть" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "Pinches of flour, and under them a few copper coins, carefully counted. Thieves do not pay. These people do, only less.", "uk": "Дрібки борошна, а під ними кілька мідяків, ретельно полічених. Злодії не платять. Ці платять, тільки менше." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Morning. The miller waits on the porch for his answer, his wife behind him with a broom. Along the street, over every fence, somebody is hanging out washing very slowly.",
+      "uk": "Ранок. Мірошник чекає відповіді на ґанку, позаду мірошничка з мітлою. Уздовж вулиці, над кожним тином, хтось дуже повільно розвішує прання."
+    },
+    "options": [
+      { "label": { "en": "Haggle out a night toll the street can pay", "uk": "Виторгувати нічний мірчук, який вулиці під силу" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Get the wife to tell him herself", "uk": "Схилити мірошничку розповісти йому самій" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Name the night grinders and take your pay", "uk": "Назвати нічних мельників і взяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The mill keeps a night toll now, a pinch and a copper a bag, and the box is emptied in daylight. The miller grumbles that all he has lost is his devil, then pays you, and his wife slips you a loaf.", "uk": "Тепер у млині є нічний мірчук, дрібка й мідяк із торбини, і скриньку спорожняють при денному світлі. Мірошник бурчить, що втратив хіба свого чорта, тоді платить вам, а мірошничка ще й тицяє хлібину." },
+    "part": { "en": "The miller learns enough to change the lock and not enough to lower his price. The street goes back to hand querns. He pays you a little for the quiet nights; his wife does not look at you.", "uk": "Мірошник дізнається досить, щоб поміняти замок, але замало, щоб скинути ціну. Вулиця вертається до ручних жорен. Він трохи платить вам за тихі ночі, а мірошничка на вас не дивиться." },
+    "fail": { "en": "The talk turns into a row on the porch, and the broom is used for something other than sweeping. The miller pays nobody, and by evening there is a new lock on the door and a sad queue at the old woman's quern.", "uk": "Розмова переходить у сварку на ґанку, і мітлою вже не замітають. Мірошник нікому не платить. До вечора на дверях уже новий замок, а до бабиних жорен вишиковується сумна черга." },
+    "dark": { "en": "You give him every face. He pays you well and goes down the street with a list. The washing comes off the fences fast, and nobody on that street will sell you so much as a drink of water.", "uk": "Ви називаєте всіх. Він щедро платить і йде вулицею зі списком. Прання хутко зникає з тинів, а на тій вулиці вам тепер і води не продадуть." },
+    "refused": { "en": "You leave the miller with his horseshoe. That night, they say, the mill ground as usual and swept up after itself.", "uk": "Ви лишаєте мірошника з його підковою. Кажуть, тієї ночі млин, як завжди, змолов і прибрав за собою." }
+  }
+}

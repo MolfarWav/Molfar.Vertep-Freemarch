@@ -1,0 +1,109 @@
+{
+  "id": "the-hen-in-the-helmet",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A hen in the captain's helmet", "uk": "Квочка в капітанському шоломі" },
+  "asker": { "en": "A young guard at a post", "uk": "Молоденький вартовий на заставі" },
+  "trouble": {
+    "en": "There's a broody hen in the captain's parade helmet, and the inspector is on the road. Whoever puts a hand in gets it back in ribbons. I've tried. Look at my thumbs! Please, you're not under orders.",
+    "uk": "У парадному шоломі капітана квокче курка, а ревізор уже в дорозі. Хто сунеться рукою, витягає її всю в дірках. Я пробував, ось гляньте на пальці! Виручіть, ви ж нікому не підлеглі."
+  },
+  "truth": {
+    "en": "The captain laid the straw in the helmet himself. He is fonder of that hen than of any soldier under him, and would die before he admitted it.",
+    "uk": "Солому в шолом настелив сам капітан. Ту курку він любить більше за будь-кого з підлеглих і радше вмре, ніж зізнається."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the guardroom shelf, where the parade helmet should gleam, sits a speckled hen with the helmet's crest sticking out from under her like a second tail. She looks at the young guard. The guard looks at the floor. Somewhere down the road an inspector is coming to count helmets.",
+        "uk": "У вартівні на полиці, де мав би сяяти парадний шолом, сидить ряба курка, а гребінь шолома стирчить з-під неї, мов другий хвіст. Курка дивиться на вартового. Вартовий дивиться в долівку. Десь по дорозі вже суне ревізор лічити шоломи."
+      },
+      "options": [
+        {
+          "label": { "en": "Sing her the hush used over sick beasts", "uk": "Замовити її тихим шепотом, як хвору худобу" },
+          "approach": "rites", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Her eyelid creeps up from below. In a drowsy moment you learn there are five eggs, and that the straw was laid with care.", "uk": "Повіка в курки повзе знизу догори. Поки вона клює носом, ви бачите п'ять яєць і солому, дбайливо викладену вінчиком." },
+          "bad": { "en": "She hears you out to the last word, rises on the helmet and goes for your wrist.", "uk": "Вона вислуховує все до останнього слова, підводиться в шоломі й береться за ваш зап'ясток." }
+        },
+        {
+          "label": { "en": "Order her off in your best parade voice", "uk": "Наказати їй звільнити шолом командним голосом" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "She does not budge, but the captain's door flies open. “Who is shouting at her?” he says, and then “at it”.", "uk": "Курка ані з місця, зате розчахуються капітанові двері. «Хто це на неї кричить?» питає він, а тоді виправляється: «На ту птицю»." },
+          "bad": { "en": "She shouts back. The cook comes to see who is murdering whom and meanwhile his own pot boils over.", "uk": "Вона горлає у відповідь. Кухар прибігає глянути, кого тут ріжуть, а тим часом його юшка збігає." }
+        },
+        { "label": { "en": "Say you have no quarrel with that hen", "uk": "Сказати, що з тією куркою вам нічого ділити" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The captain, a grey man with a long back, explains that the bird is nothing to him. He explains it while filling a thimble with water and setting it where she can reach. His head is bare. The inspector expects to see him crowned in steel.",
+        "uk": "Капітан, сивий і довготелесий, пояснює, що та птиця йому ніщо. Пояснює, наливаючи води в наперсток і підсовуючи, щоб вона дотяглася. Голова в нього непокрита. А ревізор сподівається побачити ту голову увінчаною залізом."
+      },
+      "options": [
+        {
+          "label": { "en": "Make him a second helmet out of the cauldron lid", "uk": "Змайструвати йому шолом із покришки від казана" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "With the plume from a hearth broom it passes at twenty paces. The captain practises not nodding.", "uk": "З гребенем із віника вона за двадцять кроків сходить за справжню. Капітан учиться не кивати." }
+        },
+        {
+          "label": { "en": "Slide her out, helmet and all, to the loft", "uk": "Перенести її разом із шоломом на горище" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Inch by inch up the ladder. She never knows she has moved, and the captain takes his boots off to follow.", "uk": "Щабель за щаблем нагору. Курка й не знає, що її несуть, а капітан роззувається, щоб лізти слідом." },
+          "bad": { "en": "A rung creaks. She opens both eyes, and the whole procession goes down again faster than it went up.", "uk": "Рипить щабель. Вона розплющує обидва ока, і процесія спускається куди швидше, ніж піднімалася." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The inspector arrives on a fat pony. Before looking at a single spear he stops by the dung heap, picks up a speckled feather and smells it. He was raised among poultry, he says cheerfully. The captain turns the colour of wet ash.",
+        "uk": "Ревізор в'їжджає на гладкому коникові. Ще не глянувши на жоден спис, стає біля купи гною, підіймає рябу пір'їну й нюхає. Сам, каже весело, виріс межи птицею. Капітан сіріє, як мокрий попіл."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw him into talk of his mother's hens", "uk": "Завести з ним мову про материних курей" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He speaks of a one-eyed layer with great warmth and forgets for a while what he came to count.", "uk": "Про однооку несучку він розповідає так тепло, що на якийсь час забуває, по що приїхав." }
+        },
+        {
+          "label": { "en": "Draw his pony off with a handful of oats", "uk": "Відманити його коника жменею вівса" },
+          "approach": "taming", "stake": "standing", "gives": "opened",
+          "good": { "en": "The pony strolls to the far paddock and the inspector waddles after, which buys you the whole guardroom.", "uk": "Коник поважно йде в дальню загорожу, ревізор перевальцем за ним, і вартівня на цей час ваша." },
+          "bad": { "en": "The pony takes the oats, then your sleeve, and follows you straight to wherever she is sitting.", "uk": "Коник з'їдає овес, тоді прихоплює ваш рукав і йде за вами просто туди, де сидить вона." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The inspector stands before the captain with a list and a charcoal stick. “One parade helmet,” he reads. From somewhere comes a soft, contented cluck. The captain opens his mouth and nothing comes out.",
+      "uk": "Ревізор стає перед капітаном зі списком і вуглиною. «Шолом парадний, один», читає він. Звідкись чується тихе, задоволене «ко-ко». Капітан розтуляє рота, але звідти нічого не виходить."
+    },
+    "options": [
+      { "label": { "en": "Lean on the captain to own up to the inspector", "uk": "Дотиснути капітана, щоб зізнався ревізорові" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Declare the helmet gone to the smith", "uk": "Доповісти, що шолом віддали ковалеві" }, "kind": "safe" },
+      { "label": { "en": "Threaten to tell the barracks, for a fee", "uk": "Пригрозити розголосом у казармі й узяти гроші" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The captain says she is a very fine hen. The inspector asks to see her, takes off his hat and writes “helmet in active service”. Before leaving he begs a chick for his wife. The captain pays you from his own pocket and swears you to silence.",
+      "uk": "Капітан визнає, що курка в нього чудова. Ревізор просить показати, знімає шапку й записує: «шолом при ділі». На прощання випрошує курча для жінки. Капітан платить вам зі своєї кишені й бере слово мовчати."
+    },
+    "part": {
+      "en": "The word “at the smith's” goes on the list with a question mark. The inspector will look again another time, the hen sits on, and the captain slips you a little for the respite.",
+      "uk": "У списку з'являється «у коваля» зі знаком питання. Ревізор обіцяє навідатися ще, курка сидить собі, а капітан за перепочинок тицяє вам дещицю."
+    },
+    "fail": {
+      "en": "The captain says there is no hen. She walks in between his legs trailing straw. The inspector writes at length, the captain stops speaking to you, and the young guard is sent to scrub pots.",
+      "uk": "Капітан каже, що ніякої курки нема. Та проходить у нього між ногами, тягнучи солому. Ревізор довго пише, капітан перестає вас помічати, а молодого відряджають шкребти казани."
+    },
+    "refused": {
+      "en": "You wish the lad luck. He sucks his thumb, rolls up his sleeve and turns back toward the shelf.",
+      "uk": "Ви зичите хлопцеві щастя. Він посмоктує палець, закочує рукав і знову рушає до полиці."
+    },
+    "dark": {
+      "en": "The captain pays without looking at you. The young guard, who brought you in, looks at you for both of them. By the time you reach the bend the hen has not moved, and the post has no kind word left for travellers.",
+      "uk": "Капітан платить, відвернувшись. Хлопчина, який вас покликав, дивиться на вас за двох. Ви вже за поворотом, курка так і не зворухнулась, а на заставі для подорожніх не лишилося доброго слова."
+    }
+  }
+}

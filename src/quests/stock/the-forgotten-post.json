@@ -1,0 +1,309 @@
+{
+  "id": "the-forgotten-post",
+  "size": "adventure",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "The post nobody relieved",
+    "uk": "Застава, яку забули змінити"
+  },
+  "asker": {
+    "en": "A guard with a mended uniform",
+    "uk": "Вартовий у латаному мундирі"
+  },
+  "trouble": {
+    "en": "Halt! This is the border of the kingdom. The password, if you please. And if you haven't got one, at least tell those men with crowbars that a post is not pulled down without a written relief.",
+    "uk": "Стій! Тут кордон королівства. Прошу пароль. А коли не маєте, то хоч поясніть отим із ломами, що заставу не розбирають, поки варту не змінено за письмовим наказом."
+  },
+  "truth": {
+    "en": "The two old guards have known for years that the border moved away. They have nowhere else to go, and the hamlet nearby feeds them because it sleeps better with them there.",
+    "uk": "Обидва старі вартові давно знають, що кордон пересунули. Їм нікуди подітися, а сусідній хутірець годує їх, бо з ними йому спиться спокійніше."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A striped bar lies across the road, though the grass on both sides is worn by people walking round it. The guard holds a halberd polished like a spoon. His comrade weeds onions. A foreman and his crew wait with crowbars: he has a paper, and the new road is to run straight through the hut today.",
+        "uk": "Упоперек дороги лежить смугаста жердина, а трава обабіч витоптана тими, хто її обходить. Вартовий тримає алебарду, начищену, як ложка. Його товариш полє цибулю. Чекає й десятник, а в його людей ломи напоготові: у нього папір, і нова дорога сьогодні ляже просто крізь будку."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Answer the challenge with a confident word",
+            "uk": "Відповісти на оклик упевненим слівцем"
+          },
+          "approach": "deceit",
+          "stake": "time",
+          "gives": "ally",
+          "risks": "suspected",
+          "good": {
+            "en": "“Turnip,” you say. He thinks, grants that it was turnip once, and admits you as persons known to the post.",
+            "uk": "«Ріпа», кажете ви. Він думає, визнає, що колись таки була ріпа, і записує вас у люди, відомі заставі."
+          },
+          "bad": {
+            "en": "He takes out a notebook and writes you down, height and boots included, very slowly, while the foreman sighs.",
+            "uk": "Він дістає зошит і дуже повільно вас описує, зі зростом і чобітьми, а десятник тим часом зітхає."
+          }
+        },
+        {
+          "label": {
+            "en": "Borrow the foreman's paper and study it",
+            "uk": "Узяти в десятника папір і перечитати"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "The order is for the road, not for the men. Of who is to relieve a guard it says nothing whatever.",
+            "uk": "Наказ стосується дороги, а не людей. Про те, хто має змінити варту, там нема ані рядка."
+          },
+          "bad": {
+            "en": "The foreman has been sitting on it since breakfast, and it now smells of bacon and says very little.",
+            "uk": "Десятник сидів на ньому від самого сніданку, тож папір пахне салом і мало що повідомляє."
+          }
+        },
+        {
+          "label": {
+            "en": "Walk round the bar like everyone else",
+            "uk": "Обійти жердину, як усі люди"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The weeding guard brings out the rule book, tied up in a foot wrapping. Page after page on how to stand, when to shave and what to do about a goat on the frontier. The foreman's men have sat down on their crowbars. One has already started on a radish.",
+        "uk": "Той, що полов, виносить статут, загорнутий в онучу. Сторінка за сторінкою: як стояти, коли голитися і що чинити з козою, яка порушила рубіж. Десятникові люди посідали на ломи. Один уже хрумає редьку."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Find the chapter on relieving the guard",
+            "uk": "Знайти розділ про зміну варти"
+          },
+          "approach": "arcana",
+          "stake": "time",
+          "gives": "opened",
+          "good": {
+            "en": "Under three seals and much old script: a guard is relieved by his captain, or by any traveller who takes the halberd and swears to the onions.",
+            "uk": "Серед трьох печаток і старого письма стоїть: пост здають капітанові або першому подорожньому, котрий візьме алебарду й присягне доглядати цибулю."
+          },
+          "bad": {
+            "en": "The pages are stuck with candle fat. You prise open only the page about lice.",
+            "uk": "Сторінки злиплися від свічкового лою. Вам вдається розліпити хіба сторінку про воші."
+          }
+        },
+        {
+          "label": {
+            "en": "Share their soup and let them talk",
+            "uk": "Підсісти до їхньої юшки й слухати"
+          },
+          "stake": "standing",
+          "gives": "lead",
+          "good": {
+            "en": "The bread comes from the hamlet, so do the eggs, and a woman there brings them. “For protection,” says the older one, and blushes.",
+            "uk": "Хліб із хутора, яйця звідти ж, носить їх одна жіночка. «За охорону», каже старший і червоніє."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask, as friends of the post, to see the tin box",
+            "uk": "Як свої на заставі, попросити показати бляшанку"
+          },
+          "needs": "ally",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "Buttons, a medal and letters to headquarters about boots, every one of them returned unopened.",
+            "uk": "Там ґудзики, медаль і листи до штабу щодо чобіт, усі до одного повернуті нерозпечатаними."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The woman with the eggs comes along the path with a basket, sees the crowbars and sets it down very gently. No thief has touched her hens since these two took to coughing at night, she says. She does not care which kingdom they cough for.",
+        "uk": "Стежкою йде жіночка з кошиком, бачить ломи й дуже обережно ставить ношу на землю. Відколи ці двоє кахикають ночами, каже вона, її курей не крав ніхто. А на чиє королівство вони кахикають, їй байдуже."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask her to get the hamlet to speak up",
+            "uk": "Попросити, щоб хутір за них заступився"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "deal",
+          "good": {
+            "en": "By the time you finish she has whistled, and grandfathers with rakes are lining up behind the bar.",
+            "uk": "Ви ще не договорили, а вона вже свиснула, і за жердиною шикуються дідусі з граблями."
+          },
+          "bad": {
+            "en": "The hamlet, she explains, does not speak to foremen. It feeds people and keeps its head down.",
+            "uk": "Хутір, пояснює вона, з десятниками не розмовляє. Він годує людей і не висовується."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask what the old men know of the border",
+            "uk": "Спитати, чи старі чули про кордон"
+          },
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "“Heard? They watched the stones carried off on a cart,” she says, “and saluted the cart.”",
+            "uk": "«Чи чули? Вони бачили, як межові камені везли на возі, і тому возові козиряли»."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "While the guards argue over whether radish counts as contraband, the foreman's mule wanders under the bar and into the vegetable patch. The guard with the halberd goes rigid. This, it seems, is an invasion, and the rule book is very clear about invasions.",
+        "uk": "Поки вартові сперечаються, чи є редька контрабандою, десятників мул заходить під жердину й далі на город. Вартовий з алебардою кам'яніє. Це, виходить, вторгнення, а про вторгнення статут висловлюється цілком ясно."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Coax the mule out before it is arrested",
+            "uk": "Виманити мула, доки його не взяли під варту"
+          },
+          "approach": "taming",
+          "stake": "wound",
+          "gives": "won",
+          "good": {
+            "en": "It follows you out with a leek in its mouth. The guards agree that the enemy has withdrawn and shake your hand.",
+            "uk": "Він виходить за вами з пореєм у зубах. Вартові визнають, що ворог відступив, і тиснуть вам руку."
+          },
+          "bad": {
+            "en": "The mule declines to retreat without booty and treads on your foot on the way to the cabbages.",
+            "uk": "Без здобичі мул відступати не згоден і дорогою до капусти наступає вам на ногу."
+          }
+        },
+        {
+          "label": {
+            "en": "Peep into the hut while all are busy",
+            "uk": "Заглянути в будку, поки всім не до того"
+          },
+          "approach": "thievery",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "noticed",
+          "good": {
+            "en": "Under the straw mattress lies the order moving the frontier, read so often that it is as soft as cloth.",
+            "uk": "Під сінником лежить наказ про перенесення рубежу, читаний стільки разів, що став м'який, як ганчірочка."
+          },
+          "bad": {
+            "en": "The older guard finds you on your knees by the bed and reminds you that this is a military secret.",
+            "uk": "Старший вартовий застає вас навколішки біля тапчана й нагадує, що це військова таємниця."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The foreman takes you aside. He is not a brute, he says, but his wages stop if the road stops. The older guard has followed and stands near, chin up. His trousers are patched with a piece of the old flag.",
+        "uk": "Десятник відводить вас убік. Він не звір, каже, але стане дорога, і платня стане теж. Старший вартовий підходить слідом і стає поруч, задерши підборіддя. Штани в нього залатані клаптем колишнього прапора."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Persuade the foreman to bend the road a little",
+            "uk": "Умовити десятника трохи вигнути дорогу"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "inside",
+          "good": {
+            "en": "Bending past the hut costs his men an afternoon. He will think about it, he says, and is already pacing it out.",
+            "uk": "Гак повз будку забере в його людей півдня. Він подумає, каже, а сам уже відміряє той гак кроками."
+          },
+          "bad": {
+            "en": "Roads, he says, are straight by nature, and offers to show you what a crowbar is like.",
+            "uk": "Дороги, каже він, прямі від природи, і пропонує показати вам зблизька, який буває лом."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell the old man that the hamlet needs him",
+            "uk": "Сказати старому, що він потрібен хуторові"
+          },
+          "needs": "truth",
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "He lowers his chin. “If there is no border,” he asks under his breath, “may a man guard hens?”",
+            "uk": "Підборіддя опускається. «А коли кордону нема», питає він пошепки, «курей стерегти дозволяється?»"
+          }
+        },
+        {
+          "label": {
+            "en": "Rest on the bench while they cool off",
+            "uk": "Посидіти на лавці, хай прохолонуть"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "From the bench you hear the two old ones quarrel in whispers about which of them will carry the onions.",
+            "uk": "З лавки чути, як двоє старих пошепки гризуться, кому з них нести цибулю."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The foreman hefts his crowbar and eyes the hut. The two guards stand shoulder to shoulder behind the striped bar with the rule book between them. Somebody must end this watch or find it another one, in words all of them can swallow.",
+      "uk": "Десятник підкидає в руці лом і нетерпляче поглядає на будку. Двоє вартових стоять плече в плече за смугастою жердиною, між ними статут. Хтось мусить скінчити цю варту або знайти їй іншу, та ще такими словами, щоб проковтнули всі."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Relieve them properly and post them to the hamlet",
+          "uk": "Змінити варту за статутом і перевести на хутір"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Get the foreman to wait while they pack",
+          "uk": "Вмовити десятника зачекати, поки зберуться"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Forge a relief order and pocket their arrears",
+          "uk": "Підробити наказ і забрати їхню платню"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You take the halberd, recite the oath to the onions and hand it straight back with a new charge: the hens. They march off with the bar on their shoulders. The hamlet finds them a shed, and the woman with the eggs pays your trouble out of a knotted kerchief.",
+      "uk": "Ви берете алебарду, проказуєте присягу на вірність цибулі й одразу вертаєте з новим завданням: кури. Вони крокують геть із жердиною на плечах. Хутір відводить їм повітку, а жіночка з яйцями платить вам за клопіт із зав'язаної хустинки."
+    },
+    "part": {
+      "en": "The hut stands till evening, long enough to dig up the onions. The guards shuffle off toward the hamlet without saying what they will do there. The foreman, relieved, slips you a little for sparing him a fight.",
+      "uk": "Будка стоїть до вечора, якраз щоб викопати цибулю. Вартові чвалають на хутір і не кажуть, що там робитимуть. Десятник, якому відлягло, тицяє вам трохи за те, що обійшлося без бійки."
+    },
+    "fail": {
+      "en": "You fumble the oath, and by the rule book that makes you spies. While the guards march you once round the bar, the crowbars do their work. Everybody is cross with you, including the mule.",
+      "uk": "Ви збиваєтеся на присязі, а за статутом це означає, що ви шпигуни. Поки вартові обводять вас під конвоєм довкола жердини, ломи роблять своє. Сердяться на вас усі, і мул теж."
+    },
+    "refused": {
+      "en": "Behind you the guard calls after you that you have left the kingdom without permission, and that he will have to report it to somebody.",
+      "uk": "Услід вартовий гукає, що ви покинули королівство без дозволу і він буде змушений комусь про це доповісти."
+    },
+    "dark": {
+      "en": "The paper passes. The old ones salute it, give you their purses to carry to the treasury and set off with nothing but a sack of onions. The hamlet has thieves before long, and it knows whom to thank.",
+      "uk": "Папірець сходить за справжній. Старі йому козиряють, віддають вам гаманці «для передачі в скарбницю» й рушають самим лиш мішком цибулі. На хуторі невдовзі заводяться злодії, і там знають, кому дякувати."
+    }
+  }
+}

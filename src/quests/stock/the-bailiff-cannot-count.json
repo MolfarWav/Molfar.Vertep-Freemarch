@@ -1,0 +1,165 @@
+{
+  "id": "the-bailiff-cannot-count",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The book is the book", "uk": "Книга є книга" },
+  "asker": { "en": "A village elder with a tally stick", "uk": "Староста з биркою" },
+  "trouble": {
+    "en": "The bailiff's book says we owe double this year. We paid every sack, I have each one cut on my stick. He won't even look: the book is the book. Find the mistake before he takes our cows.",
+    "uk": "За книгою економа ми цього року винні вдвічі більше. Ми віддали кожен мішок, у мене все вирізано на бирці. А він і дивитися не хоче: книга є книга. Знайдіть помилку, поки він не позабирав корів."
+  },
+  "truth": {
+    "en": "The bailiff's clerk, his nephew, has a beautiful hand and cannot count past twenty, and is too proud to say so. He keeps count with knots on a string, loses his place, starts over and writes the same sacks twice.",
+    "uk": "Писар, економів небіж, має гарний почерк, але не вміє лічити далі двадцяти й надто гордий, щоб у цьому зізнатися. Він рахує вузликами на шворці, збивається, починає знову й записує ті самі мішки двічі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the barnyard the bailiff sits behind a table with a fat book open in front of him, and a young clerk in a fine coat writes in it with a goose quill, slowly and with flourishes. The villagers stand about with empty sacks. The elder holds up his tally stick; the bailiff does not look at it. “The book is the book.”",
+        "uk": "Посеред току за столом сидить економ, перед ним розгорнута товста книга, а молодий писар у доброму каптані виводить у ній гусячим пером, поволі й із завитками. Селяни стоять навколо з порожніми мішками. Староста піднімає бирку; економ на неї навіть не дивиться. «Книга є книга»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask to look into the book", "uk": "Попросити зазирнути в книгу" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The hand is lovely and the sums are strange: the rows run up to twenty, and then, as if someone forgot, the same names begin again.", "uk": "Почерк чудовий, а рахунок дивний: рядки доходять до двадцяти, а тоді, наче хтось забув, ті самі імена йдуть по новому колу." },
+          "bad": { "en": "The bailiff lets you look, but only from across the table and upside down. You make out the word “oats” and a blot.", "uk": "Економ дозволяє глянути, але тільки з-за столу й догори ногами. Ви розбираєте слово «овес» і ляпку." }
+        },
+        {
+          "label": { "en": "Have the villagers stack sacks in rows of ten", "uk": "Звеліти селянам скласти мішки рядами по десять" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "The barnyard turns into a field of neat rows; anyone can see how many there are without counting high. The bailiff glances at them and frowns.", "uk": "Тік перетворюється на поле рівних рядів: і без великого рахунку видно, скільки їх. Економ кидає оком і супиться." },
+          "bad": { "en": "Everyone stacks by his own idea of ten. The rows come out crooked, and the bailiff says that proves the village can't count.", "uk": "Кожен складає так, як сам розуміє десять. Ряди виходять криві, і економ каже, що це якраз доводить: село лічити не вміє." }
+        },
+        { "label": { "en": "Leave the village to the book", "uk": "Лишити село на поталу книзі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk never counts aloud. He moves his lips, and every so often he ties a knot in a string that hangs from his belt. Once he stops, stares at the knots, goes red, unties them all and starts again. The bailiff, his uncle, is proud of him: the lord himself, he says, has no such hand.",
+        "uk": "Писар ніколи не лічить уголос. Він ворушить губами, а час від часу зав'язує вузлик на шворці, що звисає з пояса. Раз він зупиняється, довго дивиться на вузлики, червоніє, розв'язує всі й починає знову. Економ, його дядько, ним пишається: такої руки, каже, і в самого пана нема."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the clerk from behind a cart", "uk": "Спостерігати за писарем із-за воза" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "He counts on his fingers, then, judging by his boots, on his toes. After twenty he goes back to one. Every single time.", "uk": "Він лічить на пальцях, а тоді, судячи з того, як ворушаться чоботи, і на пальцях ніг. Після двадцяти починає з одного. Щоразу." },
+          "bad": { "en": "He catches you peeping and covers the page with his sleeve, like a schoolboy his slate. From now on he writes even slower.", "uk": "Він помічає, що ви підглядаєте, і затуляє сторінку рукавом, як школяр свою табличку. Відтепер пише ще повільніше." }
+        },
+        {
+          "label": { "en": "Ask the clerk to count aloud before everyone", "uk": "Попросити писаря полічити вголос при всіх" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He reaches nineteen in a ringing voice, then coughs for a long time. Nobody says anything, but everybody saw.", "uk": "Він дзвінко доходить до дев'ятнадцяти, а тоді довго кашляє. Люди мовчать, але бачили всі." },
+          "bad": { "en": "The bailiff stands up for his nephew: “A scholar does not count aloud like a market woman!” Now the village owes for your cheek as well.", "uk": "Економ заступається за небожа: «Учена людина не лічить уголос, як перекупка на базарі!» Тепер село винне ще й за ваше нахабство." }
+        },
+        {
+          "label": { "en": "Bring the clerk a jug of something cool", "uk": "Принести писареві глечик чогось холодного" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "Over the jug he warms up and complains how hard the work is: so many sacks, and all alike. He says “many” a great deal, and never once a number.", "uk": "За глечиком він відтаює й скаржиться, яка тяжка робота: стільки мішків, і всі однакові. Він раз у раз каже «багато», і жодного разу не називає числа." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "While the bailiff goes to dine, the clerk dozes in the shade with his string beside him. Close up the knots tell their own story: a row of small ones, a big one, small ones again, and far more big knots than there were carts.",
+        "uk": "Поки економ іде обідати, писар дрімає в холодку, а шворка лежить поруч. Зблизька вузлики розповідають усе самі: ряд дрібних, великий, знову дрібні, а великих вузлів куди більше, ніж було возів."
+      },
+      "options": [
+        {
+          "label": { "en": "Borrow the string while he dozes", "uk": "Позичити шворку, поки він дрімає" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "suspected",
+          "good": { "en": "You lay the knots beside the elder's tally stick. Notch for knot they agree up to twenty; after that every sack is tied in twice.", "uk": "Ви прикладаєте вузлики до старостиної бирки. Карб за вузлик, вони збігаються до двадцяти, а далі кожен мішок зав'язано двічі." },
+          "bad": { "en": "He wakes with your hand at his belt and yells “thief!” across the whole barnyard. You get away with a bruise, and without the string.", "uk": "Він прокидається, коли ваша рука вже біля його пояса, і кричить «злодій!» на весь тік. Ви вириваєтеся з синцем, але без шворки." }
+        },
+        {
+          "label": { "en": "Wake him and count the knots with him, kindly", "uk": "Розбудити його й лагідно перелічити вузлики разом" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He lets you, scowling. After twenty he stops and looks at you, and you look back, and neither of you says the word.", "uk": "Він дозволяє, хоч і супиться. Після двадцяти він замовкає й дивиться на вас, а ви на нього, і ніхто не вимовляє того слова." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The bailiff runs out of patience and sends the clerk to count the cows for taking. The clerk goes into the cowshed with his string and his scholar's face. The cows have no wish to be counted and wander about in the straw, and the clerk keeps starting over.",
+        "uk": "Економові уривається терпець, і він посилає писаря лічити корів, яких заберуть. Писар іде в корівник зі своєю шворкою й ученим обличчям. Корови лічитися не бажають і бродять по соломі, а писар раз у раз починає спочатку."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer to help him count, and watch how", "uk": "Зголоситися допомогти й подивитися, як він лічить" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "suspected",
+          "good": { "en": "You call the cows out, he ties the knots. At the twentieth he whispers “and one” and ties the first knot again. He sees that you saw.", "uk": "Ви вигукуєте корів, він в'яже вузлики. На двадцятій він шепоче «і ще одна» й знову зав'язує перший вузлик. Він бачить, що ви це бачили." },
+          "bad": { "en": "He sends you away: help from strangers is an insult to a scholar. Through the crack in the door you see only cows' backs.", "uk": "Він вас проганяє: допомога чужих ображає вчену людину. Крізь щілину у дверях видно лише коров'ячі спини." }
+        },
+        {
+          "label": { "en": "Keep the herd walking round and round", "uk": "Не давати череді стояти на місці" },
+          "approach": "taming", "stake": "wound", "gives": "opened",
+          "good": { "en": "The herd goes round, the clerk counts round, and at last he throws down the string. “There are a great many of them,” he reports. Even his uncle frowns at that.", "uk": "Череда ходить по колу, писар лічить по колу, і нарешті він кидає шворку. «Їх дуже багато», доповідає він. Навіть дядько від такого супиться." },
+          "bad": { "en": "One cow decides that you are what should be taken away. You leave the shed faster than you came in, with a hoof mark on your thigh.", "uk": "Одна корова вирішує, що забрати треба саме вас. Ви вилітаєте з корівника швидше, ніж зайшли, зі слідом копита на стегні." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the barn you come upon the clerk on a log, red to the ears, crumpling his string. Nobody ever taught him past twenty, he says at last. His uncle gave him the post for his handwriting, and if he owns up now he is out, and the whole village will laugh. His mother has told everyone he is a scholar.",
+        "uk": "За клунею ви натрапляєте на писаря: він сидить на колоді, червоний аж до вух, і мне шворку. Ніхто його ніколи не вчив лічити далі двадцяти, зізнається він нарешті. Дядько взяв його на посаду за почерк, і як він тепер признається, то вилетить, а село сміятиметься. Мати ж усім розповіла, що він учений."
+      },
+      "options": [
+        {
+          "label": { "en": "Teach him to count by tens with pebbles", "uk": "Навчити його лічити десятками на камінцях" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "Pebble by pebble he gets to thirty, then forty, and laughs as if he had found money. Then he counts the notches on the elder's stick again, under his breath.", "uk": "Камінець за камінцем він доходить до тридцяти, тоді до сорока й сміється, наче гроші знайшов. Потім іще раз перелічує карби на старостиній бирці, собі під ніс." }
+        },
+        {
+          "label": { "en": "Persuade him to tell his uncle himself", "uk": "Умовити його самому зізнатися дядькові" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "He nods, very pale. He will say it himself, only you must stand close by, in case his uncle has a stroke.", "uk": "Він киває, дуже блідий. Скаже сам, тільки ви маєте стояти поруч, раптом дядька вдарить грець." },
+          "bad": { "en": "“And then what, sweep the yard?” He goes back to the table and writes even more beautifully, out of spite.", "uk": "«А тоді що, подвір'я мести?» Він вертається до столу й пише ще гарніше, назло." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bailiff comes out with two men and halters for the cows. The elder stands in the gateway with a pitchfork, the women behind him with rolling pins. Nobody wants to be the first to move, and the cows chew and watch.",
+        "uk": "Економ виходить із двома чоловіками й налигачами для корів. Староста стоїть у воротах із вилами, за ним жінки з качалками. Ніхто не хоче рушити першим, а корови жують і дивляться."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand in the gateway beside the elder", "uk": "Стати у ворота поруч зі старостою" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The bailiff's men look at you, at the pitchforks, at each other, and decide the halters can wait. The bailiff calls for the book instead.", "uk": "Економові люди дивляться на вас, на вила, одне на одного й вирішують, що налигачі почекають. Натомість економ кличе подати книгу." },
+          "bad": { "en": "One of the men tries to push through, and the halter catches you across the cheek. The gate holds, but your face stings.", "uk": "Один із чоловіків пробує прорватися, і налигач шмагає вас по щоці. Ворота встояли, а лице пече." }
+        },
+        {
+          "label": { "en": "Ask the bailiff for one recount, with all watching", "uk": "Попросити економа перелічити ще раз, при всіх" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "He agrees, if only to show you up. The sacks are carried out again, the clerk opens the book, and the whole barnyard holds its breath.", "uk": "Він погоджується, хоча б для того, щоб вас осоромити. Мішки знову виносять, писар розгортає книгу, і весь тік затамовує подих." }
+        },
+        {
+          "label": { "en": "Show the bailiff the knots on the string", "uk": "Показати економові вузлики на шворці" },
+          "stake": "time", "gives": "clue", "needs": "truth",
+          "good": { "en": "The bailiff looks at the string, at the book and at his nephew for a long while. He says nothing, which for him is a great deal.", "uk": "Економ довго дивиться на шворку, на книгу й на небожа. Він мовчить, а як на нього, це дуже багато." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The book lies open on the table with the elder's tally stick beside it and the clerk between them, white as his collar. The bailiff waits with folded arms; behind him the halters, behind you the whole village. One count will settle it, and everyone will hear it.",
+      "uk": "Книга лежить розгорнута на столі, поруч старостина бирка, а між ними писар, білий, як його комір. Економ чекає, схрестивши руки; за ним налигачі, за вами все село. Усе вирішить один рахунок, і чутимуть його всі."
+    },
+    "options": [
+      { "label": { "en": "Check the book against the stick aloud, page by page", "uk": "Звірити книгу з биркою вголос, сторінку за сторінкою" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Settle on half, and let the book be wrong quietly", "uk": "Зійтися на половині, і хай книга помиляється тихо" }, "kind": "safe" },
+      { "label": { "en": "Take the bailiff's coin and say the book is right", "uk": "Узяти в економа гроші й сказати, що книга не бреше" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The count goes aloud, by tens, and at the end it is the book that owed the village. The bailiff crosses out the second half with a heavy sigh. The clerk writes the true sum in his finest hand, and the elder pays you out of the very sacks the village kept.", "uk": "Рахують уголос, десятками, і наприкінці виходить, що це книга була винна селу. Економ із важким зітханням закреслює другу половину. Писар найгарнішим почерком вписує правдиву суму, а староста платить вам із тих самих мішків, які село вберегло." },
+    "part": { "en": "The bailiff agrees to take half the extra, for the honour of the book. The village grumbles but keeps its cows. The elder pays you less than agreed, as though the half were your fault.", "uk": "Економ погоджується взяти половину зайвого, задля честі книги. Село бурчить, але корів лишає собі. Староста платить менше, ніж домовлялися, наче та половина на вашій совісті." },
+    "fail": { "en": "You lose count yourselves on the third page, with the whole barnyard listening. The bailiff laughs, the clerk laughs loudest, and the cows go out of the gate on halters.", "uk": "Ви самі збиваєтеся на третій сторінці, і це чує весь тік. Економ сміється, писар сміється найголосніше, а корови виходять із воріт на налигачах." },
+    "dark": { "en": "The bailiff's coin is heavy and the book stays right. The cows go to the manor, and the elder breaks his tally stick over his knee. The clerk is the only one who will not look at you.", "uk": "Економові гроші важкі, і книга лишається правою. Корів женуть до двору, а староста ламає бирку об коліно. Тільки писар не може на вас дивитися." },
+    "refused": { "en": "You leave, and behind you the clerk ties another knot, unties it and starts again. The elder goes on holding his stick up to the bailiff, who goes on not looking at it.", "uk": "Ви йдете, а за спиною писар зав'язує ще один вузлик, розв'язує його й починає знову. Староста й далі тримає бирку перед економом, а той і далі на неї не дивиться." }
+  }
+}

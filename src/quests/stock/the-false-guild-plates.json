@@ -1,0 +1,126 @@
+{
+  "id": "the-false-guild-plates",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Plates for farm boys", "uk": "Бляхи для сільських хлопців" },
+  "asker": { "en": "A guild clerk", "uk": "Писар гільдії" },
+  "trouble": {
+    "en": "Somebody sells rank plates to farm boys. Good ones, with our own stamp. Then the boys take contracts far above them and come back bandaged, if they come back. Find the forger, and quietly: my seniors must not hear of it.",
+    "uk": "Хтось продає сільським хлопцям бляхи рангу. Добрі, з нашою власною печаткою. Хлопці беруть із ними замовлення, до яких їм ще рости й рости, і вертаються в бинтах, якщо вертаються. Знайдіть, хто це робить, і тихо: старшим знати не треба."
+  },
+  "truth": {
+    "en": "The clerk lost the guild's stamp at dice. The winner, an adventurer who never made a rank himself, makes the plates and half believes he is giving the boys their chance.",
+    "uk": "Писар програв печатку гільдії в кості. Виграв її шукач пригод, який сам так і не дослужився до рангу. Він робить бляхи й наполовину вірить, що дає хлопцям шанс."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The clerk shuts the office door, then the shutter, then lowers his voice. On the table lies a false plate, a little too shiny, on a farmer's string. The clerk keeps one hand on the empty hook by the window, as if something might still be hanging there.",
+        "uk": "Писар зачиняє двері контори, потім віконницю, а тоді стишує голос. На столі фальшива бляха, трохи заблискуча, на сільському шнурку. Писар тримає руку на порожньому гачку біля вікна, наче там іще може щось висіти."
+      },
+      "options": [
+        {
+          "label": { "en": "Compare the false plate with a true one", "uk": "Порівняти фальшиву бляху зі справжньою" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The stamp is real, down to the chip in one corner. The metal is not: it is cut from a cooking pot, with a rivet hole still in it.", "uk": "Печатка справжня, аж до щербинки в кутику. А от метал ні: його вирізано з казанка, і на ньому навіть дірка від заклепки лишилася." },
+          "bad": { "en": "To you they look like two plates. The clerk sighs and says that is exactly the trouble.", "uk": "Як на вас, то це просто дві бляхи. Писар зітхає й каже, що саме в цьому й біда." }
+        },
+        {
+          "label": { "en": "Ask what used to hang on that hook", "uk": "Спитати, що висіло на тому гачку" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He turns the colour of old parchment. The stamp. It went missing after a certain evening, of which he would rather say nothing, and so says nothing.", "uk": "Він стає кольору старого пергаменту. Печатка. Вона зникла після одного вечора, про який він волів би мовчати, тож і мовчить." },
+          "bad": { "en": "“A coat,” he says firmly. “A coat hung there.” He stays offended for the rest of the day.", "uk": "«Свитка», каже він твердо. «Там висіла свитка». І ображається до кінця дня." }
+        },
+        { "label": { "en": "Advise him to own up to his seniors", "uk": "Порадити йому зізнатися старшим" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In a farmhouse at the edge of the village a boy sits on the bench with his arm bound to the shoulder. The plate still hangs round his neck, and he is proud of it even now. His mother would like to throw it in the stove, and he will not let her.",
+        "uk": "У хаті на краю села на лаві сидить хлопець із рукою, забинтованою по плече. Бляха досі висить у нього на шиї, і він пишається нею навіть тепер. Мати хоче кинути її в піч, а він не дає."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the boy where he got the plate", "uk": "Спитати хлопця, де він узяв бляху" },
+          "approach": "leadership", "stake": "time", "gives": "lead",
+          "good": { "en": "From a real adventurer, he says, scarred all over, in the tavern by the ford. The man said courage is the rank and the plate is only tin.", "uk": "У справжнього шукача пригод, каже він, увесь у шрамах, у корчмі коло броду. Той сказав, що ранг це сміливість, а бляха то так, залізяка." },
+          "bad": { "en": "The boy will not betray the one man who believed in him. You get a speech about courage, delivered from the bench.", "uk": "Хлопець не видасть того, хто в нього повірив. Ви вислуховуєте з лави промову про сміливість." }
+        },
+        {
+          "label": { "en": "See to his arm properly", "uk": "Як слід оглянути його руку" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "The bandage was tied by someone brave and clumsy. You redo it, and his mother brings you milk and stops looking at you like a recruiter.", "uk": "Пов'язку робив хтось сміливий і незграбний. Ви перев'язуєте наново, і мати приносить вам молока й більше не дивиться на вас, як на вербувальника." },
+          "bad": { "en": "You press the wrong place. The boy is very brave about it; his mother is not.", "uk": "Ви натискаєте не туди. Хлопець тримається дуже мужньо, а от мати ні." }
+        },
+        {
+          "label": { "en": "Buy the plate off him", "uk": "Викупити в нього бляху" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "He parts with it sadly. On the back someone has scratched, small and neat: “Take only the easy ones.”", "uk": "Він розлучається з нею з жалем. На звороті хтось дрібненько й акуратно видряпав: «Бери тільки легкі»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The tavern by the ford. A man with old scars and a newer belly holds court at the long table, farm boys round him like chicks. He tells them the guild is a closed door, and a door can be walked through. Then he sells a plate, with a short speech, to a boy who still has milk on his lip.",
+        "uk": "Корчма коло броду. За довгим столом чоловік зі старими шрамами й новішим черевцем, а довкола нього сільські хлопці, як курчата. Він каже їм, що гільдія це зачинені двері, а крізь двері можна пройти. Тоді продає бляху, з короткою промовою, хлопцеві, в якого ще молоко на губах не обсохло."
+      },
+      "options": [
+        {
+          "label": { "en": "Pose as farm lads and buy a plate", "uk": "Прикинутися сільськими хлопцями й купити бляху" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He sells to you as well, with the same speech, slightly shortened. Afterwards, adventurer to adventurer, he tells you where he works the tin.", "uk": "Він продає й вам, із тією самою промовою, трохи скороченою. А тоді, як шукач пригод шукачам пригод, каже, де в нього робота з бляхою." },
+          "bad": { "en": "He looks at your hands, your boots and your scars, and laughs until the whole tavern turns round.", "uk": "Він дивиться на ваші руки, чоботи й шрами й регоче так, що обертається вся корчма." }
+        },
+        {
+          "label": { "en": "Follow him when he leaves", "uk": "Піти за ним, коли він вийде" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "He walks to a shed behind the smithy, looks round and goes in. Through the cracks you see a small fire catch.", "uk": "Він іде до повітки за кузнею, озирається й заходить. Крізь щілини видно, як розгоряється маленький вогонь." },
+          "bad": { "en": "He leads you twice round the village, then sits on a bench and waits for you to get bored.", "uk": "Він двічі водить вас довкола села, а тоді сідає на лаву й чекає, поки вам набридне." }
+        },
+        {
+          "label": { "en": "Tell him about the boy's arm", "uk": "Розповісти йому про хлопцеву руку" },
+          "stake": "standing", "gives": "truth", "needs": "ally",
+          "good": { "en": "He goes quiet in the middle of the din. “I told them easy ones,” he says. “I scratched it on every plate.”", "uk": "Він замовкає посеред гамору. «Я ж казав їм, легкі», каже він. «На кожній бляхі видряпав»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The shed behind the smithy: a little forge, a heap of old pots, and on the bench the guild's stamp, polished like a relic. The man stands over it and says, unasked, that he won it fairly at dice from a clerk who did not know when to stop. He says the boys get their chance. He says it as if he badly needs it to be true.",
+        "uk": "Повітка за кузнею: маленьке горно, купа старих казанків, а на лаві печатка гільдії, начищена, як святиня. Чоловік стоїть над нею й без питання каже, що виграв її чесно в кості, у писаря, який не вмів вчасно зупинитися. Каже, що хлопці дістають свій шанс. І каже так, наче йому дуже треба, щоб це була правда."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the stamp while he talks", "uk": "Забрати печатку, поки він говорить" },
+          "approach": "thievery", "stake": "item_gained", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The stamp goes into your pocket in the middle of a sentence about courage. He finishes the sentence before he notices.", "uk": "Печатка зникає у вашій кишені посеред речення про сміливість. Він договорює речення, перш ніж помічає." },
+          "bad": { "en": "He sees your hand and covers the stamp with his own, and the talk after that is shorter and louder.", "uk": "Він бачить вашу руку й накриває печатку своєю, і далі розмова коротша й гучніша." }
+        },
+        {
+          "label": { "en": "Argue that boys die above their rank", "uk": "Довести йому, що хлопці гинуть не на своєму рівні" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "He argues back, then less, then sits down on the pots. He never made a rank himself, he says. He only wanted somebody to.", "uk": "Він заперечує, тоді все тихіше, тоді сідає на казанки. Каже, що сам так і не дістав рангу. Хотів тільки, щоб бодай хтось дістав." },
+          "bad": { "en": "He takes it as an insult to every scar he has, and shows you several of them.", "uk": "Він сприймає це як образу всіх своїх шрамів і показує вам кілька з них." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The clerk arrives out of breath and stops in the doorway. He and the man know each other at once: they have sat over the same dice cup before. Between them lies the stamp, and somewhere behind them are a dozen farm boys with plates round their necks.",
+      "uk": "Прибігає захеканий писар і спиняється в дверях. Він і чоловік одразу впізнають один одного: вони вже сиділи над одним кухликом із костями. Між ними печатка, а десь за ними з десяток сільських хлопців із бляхами на шиї."
+    },
+    "options": [
+      { "label": { "en": "Make the two of them put it right together", "uk": "Змусити їх двох разом усе виправити" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Return the stamp and keep quiet about how it went", "uk": "Повернути печатку й промовчати, як вона загубилася" }, "kind": "safe" },
+      { "label": { "en": "Keep the stamp and charge the clerk for silence", "uk": "Лишити печатку собі й брати з писаря за мовчання" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "It is hard bargaining, and dice come up more than once. In the end the man will train the boys in the yard behind the smithy, and the clerk will test them honestly and give true plates to those who pass. The clerk pays you from his own purse, which is lighter than he would like.", "uk": "Торгуються довго, і кості згадують не раз. Нарешті домовляються: чоловік навчатиме хлопців на подвір'ї за кузнею, а писар чесно їх перевірятиме й видаватиме справжні бляхи тим, хто витримає. Писар платить вам зі свого гаманця, а той легший, ніж писареві хотілося б." },
+    "part": { "en": "The stamp goes back on its hook, and the forge in the shed goes cold. The false plates stay round the boys' necks, and the clerk promises to do something about them one day. He pays you less than he said and begs you, please, not to mention dice.", "uk": "Печатка вертається на свій гачок, а горно в повітці холоне. Фальшиві бляхи так і висять на хлопцях, і писар обіцяє колись із ними щось зробити. Платить він менше, ніж казав, і просить забути про кості." },
+    "fail": { "en": "The man is out through the back of the shed with the stamp inside his shirt. The clerk sits down on the pots where the man stood and says he is finished. In the tavern the boys are still buying.", "uk": "Чоловік вислизає з повітки задніми дверима, з печаткою за пазухою. Писар сідає на казанки, де той щойно стояв, і каже, що йому кінець. А в корчмі хлопці все ще купують." },
+    "dark": { "en": "The stamp stays with you, and the clerk pays for your silence with shaking hands. The man goes back to his tavern. Here you will be known as the ones who hold the clerk by the collar.", "uk": "Печатка лишається у вас, і писар тремтячими руками платить за мовчання. Чоловік вертається до своєї корчми. А тут вас знатимуть як тих, хто тримає писаря за комір." },
+    "refused": { "en": "The clerk opens the shutter again and stares at the empty hook.", "uk": "Писар знову відчиняє віконницю й дивиться на порожній гачок." }
+  }
+}

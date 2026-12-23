@@ -1,0 +1,98 @@
+{
+  "id": "the-smith-works-at-night",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Horseshoes nobody ordered", "uk": "Підкови, яких ніхто не замовляв" },
+  "asker": { "en": "A village smith", "uk": "Сільський коваль" },
+  "trouble": {
+    "en": "Somebody works my forge at night. Every morning there are horseshoes on the bench that nobody ordered, good ones too, and my coal is gone. The neighbours laugh: free horseshoes, what is wrong with that? Everything is wrong with that.",
+    "uk": "Хтось уночі працює в моїй кузні. Щоранку на лаві лежать підкови, яких ніхто не замовляв, ще й добрі, а вугілля як не було. Сусіди сміються: дармові підкови, що тут поганого? Усе тут погане."
+  },
+  "truth": {
+    "en": "The smith's old father, whom everyone believes too weak to leave his bed, creeps to the forge at night because he wants to be of use again.",
+    "uk": "Старий батько коваля, якого всі вважають надто кволим, щоб устати з ліжка, ночами крадеться до кузні, бо хоче знову бути комусь потрібним."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The smithy still smells of a fire the smith did not light. On the bench lies a neat row of horseshoes, heavier in the heel than his own. His wife has set a bowl of milk under the anvil for the forge spirit. The smith has kicked it over twice; she has filled it twice.",
+        "uk": "У кузні ще пахне вогнем, якого коваль не розпалював. На лаві рівненький рядок підков, у п'ятці важчих за його власні. Жінка поставила під ковадло миску молока для духа кузні. Коваль двічі її перекидав, а вона двічі наливала."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the horseshoes over", "uk": "Роздивитися підкови" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Thick heels, nail holes set wide, the old way. Nobody forges like that any more. The smith turns one over in his hands: “My father did.”", "uk": "Товсті п'ятки, дірки для цвяхів широко, по-старому. Так тепер ніхто не кує. Коваль крутить одну в руках: «Батько так кував»." },
+          "bad": { "en": "You announce that these are horseshoes. The smith thanks you for it with great dignity.", "uk": "Ви оголошуєте, що це підкови. Коваль з великою гідністю дякує вам за це." }
+        },
+        {
+          "label": { "en": "Sift the old ash under the anvil", "uk": "Перегорнути старий попіл під ковадлом" },
+          "approach": "scouting", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "Under the top layer the ash is still warm, and at its edge there is a print: a bare foot, narrow, the toes dragging as if every step cost something.", "uk": "Під верхнім шаром попіл ще теплий, а з краю відбиток: боса нога, вузька, пальці волочаться, наче кожен крок чогось вартує." },
+          "bad": { "en": "There is an ember in there after all. You find it with your fingers and the rest of the ash with a sneeze.", "uk": "Жаринка там таки є. Ви знаходите її пальцями, а решту попелу чханням." }
+        },
+        { "label": { "en": "Tell him free horseshoes are a fine trouble to have", "uk": "Сказати, що з дармовими підковами жити можна" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The smith's father lives in the back room of the house. He lies under a heap of sheepskins, thin as a poker, and his daughter-in-law feeds him from a spoon though he asks her not to. He wants to know whether there are many horses in the village these days. He asks it twice.",
+        "uk": "Батько коваля живе в задній кімнаті хати. Лежить під купою кожухів, худий, як кочерга, і невістка годує його з ложки, хоч він і просить не треба. Він питає, чи багато тепер у селі коней. Питає двічі."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the old man's hands", "uk": "Глянути на руки старого" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Fresh soot in the creases of his knuckles and a new burn on one thumb. Hands that lie on a blanket all day do not look like that.", "uk": "У зморшках на кісточках свіжа сажа, а на великому пальці нове опечення. Руки, що цілий день лежать на ковдрі, такими не бувають." },
+          "bad": { "en": "He whips his hands under the sheepskins, quick as a boy, and the daughter-in-law asks what you think you are doing.", "uk": "Він ховає руки під кожухи, швидко, як хлопчак, а невістка питає, що це ви собі дозволяєте." }
+        },
+        {
+          "label": { "en": "Talk with him about how shoeing was done of old", "uk": "Поговорити з ним про те, як кували колись" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "He brightens at once and shows you with his hands how a heel should be drawn out. The daughter-in-law says he has not talked so much in ages.", "uk": "Він одразу жвавішає й показує руками в повітрі, як треба витягати п'ятку. Невістка каже, що він уже бозна-відколи стільки не говорив." },
+          "bad": { "en": "He tires in the middle of a word and turns to the wall. The daughter-in-law shows you out, holding the spoon like a club.", "uk": "Посеред слова він утомлюється й одвертається до стіни. Невістка випроваджує вас, тримаючи ложку, як булаву." }
+        },
+        {
+          "label": { "en": "Bring him a jug of good beer", "uk": "Принести йому глечик доброго пива" },
+          "stake": "coins", "gives": "honest",
+          "good": { "en": "He drinks half and winks at you over the jug. “Tell my son his tongs hang too high,” he says.", "uk": "Він випиває половину й підморгує вам поверх глечика. «Скажіть синові, що кліщі в нього висять зависоко», каже він." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You wait in the dark smithy behind the bellows. For a long time there is only a mouse. Then the door creaks, and in comes the old man in his shirt, leaning on a pair of tongs like a stick. He lights the forge with shaking hands. Once the iron glows, the shaking stops.",
+        "uk": "Ви чекаєте в темній кузні за міхом. Довго не чути нічого, крім миші. Тоді рипають двері, і заходить старий, у самій сорочці, спираючись на кліщі, як на палицю. Тремтячими руками він розпалює горно. Щойно залізо зажевріє, руки перестають тремтіти."
+      },
+      "options": [
+        {
+          "label": { "en": "Step out and take up the bellows", "uk": "Вийти й узятися за міх" },
+          "stake": "wound", "gives": "ally",
+          "good": { "en": "He is not startled. He nods as if you had always been his striker, and a spark lands on your wrist. “That's how the trade says hello,” he says.", "uk": "Він не лякається. Киває, наче ви здавна в нього за молотобійця, і на зап'ясток вам сідає іскра. «Це ремесло так вітається», каже він." }
+        },
+        {
+          "label": { "en": "Fetch the smith without the old man hearing", "uk": "Покликати коваля так, щоб старий не почув" },
+          "approach": "stealth", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "The smith stands in the doorway in his shirt and watches for a long time. “He held the hammer like that when I was small,” he whispers.", "uk": "Коваль стоїть у дверях у самій сорочці й довго дивиться. «Він так тримав молот, коли я був малий», шепоче він." },
+          "bad": { "en": "The smith trips on the threshold. The old man drops the tongs and is back under his sheepskins faster than anyone believed he could move.", "uk": "Коваль чіпляється за поріг. Старий кидає кліщі й опиняється під кожухами швидше, ніж будь-хто вірив, що він здатен." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Morning. A new horseshoe cools on the bench, the old man pretends to be asleep, and the smith stands between the house and the forge with a key in his hand. He asks you what to do. Lock the smithy, and his father will lie there to the end. Leave it open, and one night he will fall into the fire.",
+      "uk": "Ранок. На лаві холоне нова підкова, старий удає, що спить, а коваль стоїть між хатою й кузнею з ключем у руці. Він питає вас, що робити. Замкнути кузню, то батько так і лежатиме до кінця. Лишити відчиненою, то колись уночі він упаде просто в горно."
+    },
+    "options": [
+      { "label": { "en": "Persuade the smith to let his father work by day", "uk": "Умовити коваля пустити батька до горна вдень" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Leave the door unlocked and say nothing", "uk": "Лишити двері незамкненими й нічого не казати" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Now the old man comes to the forge by day, on his son's arm, sits on a stool by the anvil and tells everyone how to hold the tongs. The horseshoes come out heavier in the heel. The smith pays you and says his father has never been so unbearable, and plainly he is glad of it.", "uk": "Тепер старий приходить до кузні вдень, під руку з сином, сідає на стільчик коло ковадла й повчає всіх, як тримати кліщі. Підкови виходять важчі в п'ятці. Коваль платить вам і каже, що батько ще зроду не був такий нестерпний, і видно, що він тому радий." },
+    "part": { "en": "The door stays unlocked. The smith says nothing, the old man says nothing, and the horseshoes keep appearing. The smith takes to leaving a little more coal by the forge, and a stool. You get part of the fee and a horseshoe nobody ordered.", "uk": "Двері лишаються незамкненими. Коваль мовчить, старий мовчить, а підкови з'являються далі. Коваль почав лишати коло горна трохи більше вугілля, ще й стільчик. Вам дають частину плати й підкову, яку ніхто не замовляв." },
+    "fail": { "en": "The smith hears the words “your father” and “at night” and locks the smithy with a bang. The old man turns to the wall. The daughter-in-law pours milk for the forge spirit, and nobody pays you, the spirit least of all.", "uk": "Коваль чує слова «ваш батько» й «уночі» і з грюкотом замикає кузню. Старий одвертається до стіни. Невістка наливає молока для духа кузні, а вам ніхто не платить, дух і поготів." },
+    "refused": { "en": "The smith shrugs and goes back to his anvil. By morning there will be another horseshoe, and a little less coal.", "uk": "Коваль знизує плечима й вертається до ковадла. До ранку буде ще одна підкова, а вугілля трохи менше." }
+  }
+}

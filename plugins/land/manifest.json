@@ -1,6 +1,6 @@
 {
   "name": "Land",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "The world of the first slice: one province on a hidden terrain grid, a party, a band, a guild board. Code only: no prose, no model call.",
   "origin": "local",
   "permissions": ["routes", "fs"]

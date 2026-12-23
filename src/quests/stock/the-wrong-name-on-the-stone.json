@@ -1,0 +1,119 @@
+{
+  "id": "the-wrong-name-on-the-stone",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The wrong name on the stone", "uk": "Чуже ім'я на камені" },
+  "asker": { "en": "A stone-cutter", "uk": "Каменяр" },
+  "trouble": {
+    "en": "I cut a name on a gravestone, and the family says it is the wrong one. They want their money back and my hands broken. But I cut exactly what the dead man told me, letter by letter. Come and tell them.",
+    "uk": "Я вибив ім'я на надгробку, а родина каже, що ім'я не те. Вимагають гроші назад і погрожують поламати мені руки. Але я вибив саме те, що сказав мені покійний, літера в літеру. Ходіть, скажіть їм."
+  },
+  "truth": {
+    "en": "The dead carter ran away from a lord's stable as a boy and took his name off an inn's sign. Before he died he paid the stone-cutter to carve his real one. His family never knew.",
+    "uk": "Покійний візник хлопчиськом утік із панської стайні й узяв собі ім'я з вивіски корчми. Перед смертю він заплатив каменяреві, щоб той вибив справжнє. Родина нічого не знала."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the stone-cutter's yard a widow and her two grown sons stand round a fresh gravestone as round a thief caught in the act. The name on it means nothing to them. The carter they buried went by another name all his life, says the elder son, and the whole village will swear to it. The stone-cutter keeps his hands behind his back.",
+        "uk": "На подвір'ї каменяра вдова з двома дорослими синами обступили свіжий надгробок, як спійманого злодія. Ім'я на ньому їм нічого не каже. Візника, якого вони поховали, все життя звали інакше, каже старший син, і за це поручиться все село. Каменяр тримає руки за спиною."
+      },
+      "options": [
+        {
+          "label": { "en": "Look closely at the carving", "uk": "Придивитися до різьби" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The letters are cut slowly and with care, deeper than anything else in the yard. Nobody carves like that by mistake. And under the name is a tiny horseshoe that nobody ordered.", "uk": "Літери вибито повільно й дбайливо, глибше за все інше на цьому подвір'ї. Помилково так ніхто не робить. А під ім'ям крихітна підкова, якої ніхто не замовляв." },
+          "bad": { "en": "You run your fingers along the letters so long that the widow asks whether you mean to buy the stone. The sons laugh unpleasantly.", "uk": "Ви так довго водите пальцями по літерах, що вдова питає, чи не збираєтеся ви цей камінь купити. Сини недобре сміються." }
+        },
+        {
+          "label": { "en": "Calm the family down", "uk": "Заспокоїти родину" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "The sons lower their voices, and the widow sits down on a block of stone. She is not angry, she says, she is frightened: as if they had buried a stranger.", "uk": "Сини стишують голоси, а вдова сідає на брилу. Вона не сердиться, каже, їй страшно: наче поховали чужого." },
+          "bad": { "en": "“And who are you, his kin?” The elder son points at the stone-cutter, then at you, and now there are more people to beat.", "uk": "«А ви хто, його родичі?» Старший син показує на каменяра, тоді на вас, і бити тепер є кого більше." }
+        },
+        { "label": { "en": "Say that the dead never complain of spelling", "uk": "Сказати, що мертві на правопис не скаржаться" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last the stone-cutter tells it. The carter came to him not long before he died, paid in old coins and spelled the name out letter by letter, as if afraid he would forget it. The widow shakes her head: he never had a coin of his own in his life, she kept the money.",
+        "uk": "Нарешті каменяр розповідає. Візник прийшов до нього незадовго до смерті, заплатив старими монетами й продиктував ім'я по літері, наче боявся забути. Вдова хитає головою: власної монети він зроду не мав, гроші тримала вона."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the old coins he paid with", "uk": "Роздивитися старі монети, якими він платив" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "Coins from a mint long closed, somewhere far off where the lords keep great stables. Someone saved them for years: each is rubbed smooth on one side, as if by a thumb.", "uk": "Монети давно закритого монетного двору, звідкись здалеку, де пани тримають великі стайні. Хтось беріг їх довгі роки: кожна з одного боку стерта, наче пальцем." },
+          "bad": { "en": "You pronounce them foreign, then false, then foreign again. The stone-cutter quietly takes them back.", "uk": "Ви оголошуєте їх чужоземними, потім фальшивими, потім знову чужоземними. Каменяр тихенько забирає їх назад." }
+        },
+        {
+          "label": { "en": "Ask the widow where he came from", "uk": "Спитати вдову, звідки він узявся" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He came on foot one night, barefoot, still a boy. Never spoke of home. She never asked: a man who mends harness like that, she says, may come from wherever he likes.", "uk": "Прийшов однієї ночі пішки, босий, іще хлопчиськом. Про дім ніколи не казав. А вона й не питала: хто так лагодить збрую, каже, той може бути звідки завгодно." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The widow takes you home. The carter left little behind: a whip, a pair of boots and a cap he would never let anyone wash. The younger son remembers that his father sometimes talked in his sleep and called himself by some other name, and in the morning laughed it off.",
+        "uk": "Вдова веде вас додому. Від візника лишилося небагато: батіг, пара чобіт і шапка, яку він нікому не давав прати. Молодший син пригадує, що батько часом говорив уві сні й називав себе якось інакше, а вранці відсміювався."
+      },
+      "options": [
+        {
+          "label": { "en": "Unpick the lining of the cap", "uk": "Розпороти підкладку шапки" },
+          "approach": "thievery", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "Under the lining is a brass stable token with a lord's mark and the very name from the stone. A runaway stable boy. The widow holds it in her palm for a long while.", "uk": "Під підкладкою мідний стаєнний жетон із панським знаком і тим самим ім'ям, що на камені. Утеклий конюшок. Вдова довго тримає жетон на долоні." },
+          "bad": { "en": "The cap splits along the seam. The widow snatches it from your hands and holds it as if it could still feel the cold.", "uk": "Шапка розлазиться по шву. Вдова вихоплює її у вас із рук і тримає так, наче вона ще може змерзнути." }
+        },
+        {
+          "label": { "en": "Stand the oldest neighbour a drink", "uk": "Почастувати найстаршого сусіда" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "The old man laughs. That night they asked the boy his name, and he looked about and read one off the sign of the inn across the road. He wore the inn's name all his life.", "uk": "Дід сміється. Того вечора хлопця спитали, як його звати, а він роззирнувся й прочитав ім'я з вивіски корчми навпроти. Так і носив його все життя, корчмине." }
+        },
+        {
+          "label": { "en": "Talk to the sons away from their mother", "uk": "Поговорити із синами окремо від матері" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "The elder admits he shouted because he feared his father had lied to them. The younger says that if he did, he lied well, and all his life on their side.", "uk": "Старший зізнається, що кричав, бо злякався, ніби батько їм брехав. Молодший каже, що коли й брехав, то гарно, і все життя на їхньому боці." },
+          "bad": { "en": "The brothers fall to arguing about which of them loved their father more. It ends in a split lip and an upturned bench, and their mother shouts at everyone, you included.", "uk": "Брати сперечаються, хто з них більше любив батька. Кінчається розбитою губою й перекинутою лавою, і мати кричить на всіх, на вас теж." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back in the yard the family stands round the stone again, but closer now, and nobody is shouting. The stone-cutter has fetched his chisel, ready to cut whatever they decide. The widow reads the name aloud, slowly, the way one tries on somebody else's coat.",
+        "uk": "На подвір'ї родина знову стоїть довкола каменя, але тепер ближче, і ніхто не кричить. Каменяр приніс долото, готовий вибити, що скажуть. Вдова читає ім'я вголос, повільно, як приміряють чужу свиту."
+      },
+      "options": [
+        {
+          "label": { "en": "Speak of what a gravestone is for", "uk": "Сказати, для чого ставлять надгробок" },
+          "approach": "rites", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "A stone is not for the living, you say; it is the last thing a man asks for himself. The widow nods. The sons look at each other and stop arguing.", "uk": "Камінь ставлять не для живих, кажете ви, це останнє, що людина просить для себе. Вдова киває. Сини переглядаються й більше не сперечаються." },
+          "bad": { "en": "You get tangled in old customs, and the elder son recalls another one, by which a stone-cutter who errs goes into the river.", "uk": "Ви заплутуєтеся в старих звичаях, а старший син пригадує інший, за яким каменяра, що схибив, кидають у річку." }
+        },
+        {
+          "label": { "en": "Leave the widow alone with the stone a while", "uk": "Лишити вдову з каменем на самоті" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "When you come back her eyes are dry and her mind is made up, though she does not say to what. “He was a fool,” she says tenderly.", "uk": "Коли ви вертаєтеся, очі в неї сухі, а рішення вже є, хоч вона й не каже яке. «Дурень він був», каже ніжно." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The chisel waits. The sons look at their mother, the mother at the stone, and the stone-cutter at you, since it was you who stirred all this up. One word now, and the stone either stays as it is, or goes back under the chisel, or goes to pieces.",
+      "uk": "Долото чекає. Сини дивляться на матір, мати на камінь, а каменяр на вас, бо це ви все розворушили. Одне слово, і камінь або лишиться як є, або знову ляже під долото, або розлетиться на шматки."
+    },
+    "options": [
+      { "label": { "en": "Propose both names, one under the other", "uk": "Запропонувати обидва імені, одне під одним" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Have the stone recut, and pay for it yourselves", "uk": "Хай каменяр переб'є, а заплатите ви" }, "kind": "safe" },
+      { "label": { "en": "Back the family and take a share of the refund", "uk": "Стати за родину й узяти частку з повернених грошей" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The stone gets both names: on top the one the village knew him by, below it, smaller, the one he paid for. The little horseshoe stays. The stone-cutter waives the rest of his fee, the widow pays you, and the sons stand the first round at the inn whose sign once gave their father a name.", "uk": "На камені стає два імені: згори те, під яким його знало село, а нижче, дрібніше, те, за яке він заплатив. Підкова лишається. Каменяр не бере решти плати, вдова платить вам, а сини ставлять першу чарку в корчмі, з вивіски якої їхній батько колись узяв собі ім'я." },
+    "part": { "en": "The stone goes up on the grave at last, and the family stops shouting about it, if not thinking. The stone-cutter keeps both hands and shares his fee with you. The widow keeps the old coins in a cup on the shelf and does not spend them.", "uk": "Камінь нарешті ставлять на могилу, і родина більше про нього не кричить, хоч і думати не перестає. Каменяр лишається при обох руках і ділиться з вами платою. Старі монети вдова тримає в кухлику на полиці й не витрачає." },
+    "fail": { "en": "The elder son takes a hammer to the stone before anyone can stop him. The carter lies under a fresh mound with no name at all, and the stone-cutter is left with the pieces. Nobody pays anybody, and the village argues for ages about who was in the right.", "uk": "Старший син бере молот і розбиває камінь, перш ніж хтось устигає його спинити. Візник лежить під свіжим горбиком зовсім без імені, а каменяреві лишаються уламки. Ніхто нікому не платить, а село ще довго сперечається, хто мав рацію." },
+    "dark": { "en": "You tell the family the stone-cutter is a known cheat, and he pays back every coin to be rid of you. Your share goes into your purse. The stone is ground smooth and sold to somebody else. The village hears the story in both versions, and neither speaks well of you.", "uk": "Ви кажете родині, що каменяр відомий шахрай, і він повертає все до монети, аби тільки здихатися вас. Ваша частка йде вам до гаманця. Камінь шліфують і продають комусь іншому. Село чує цю історію в обох переказах, і в жодному про вас не кажуть доброго." },
+    "refused": { "en": "Leaving the village you pass the inn. Its sign is old and faded, but you can still read the name on it. It is the very name the family kept shouting in the yard.", "uk": "Виходячи з села, ви минаєте корчму. Вивіска стара й вилиняла, але ім'я на ній ще можна прочитати. Те саме, яке родина вигукувала на подвір'ї." }
+  }
+}

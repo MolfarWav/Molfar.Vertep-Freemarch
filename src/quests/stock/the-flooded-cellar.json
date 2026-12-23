@@ -1,0 +1,158 @@
+{
+  "id": "the-flooded-cellar",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Water in the wine cellar", "uk": "Вода у винному льоху" },
+  "asker": { "en": "An innkeeper in wet boots", "uk": "Шинкар у мокрих чоботях" },
+  "trouble": {
+    "en": "Every night my cellar fills to the knee, and by morning it's gone, and my wine with it, soured or floating. The well is low, the ditch is dry, and still it comes. My wife says a water spirit. I say the inn across the road. Find out which.",
+    "uk": "Щоночі мій льох набирає води по коліно, а зранку її нема, і вина разом із нею: те скисло, те спливло. Криниця мілка, рів сухий, а вода однак приходить. Жінка каже, що водяник. Я кажу, що корчма навпроти. Дізнайтеся, хто правий."
+  },
+  "truth": {
+    "en": "His wife opens an old drain into the cellar each night to spoil the wine he drinks too much of. She would sooner lose the stock than the husband.",
+    "uk": "Його жінка щоночі відкриває старий стік у льох, щоб псувати вино, якого він п'є забагато. Краще вже втратити запаси, ніж чоловіка."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The innkeeper shows you the cellar: barrels with a line of slime at knee height, a ladle afloat in a puddle, a smell of wet wine. He draws a cup to see whether a barrel has spoiled, then another to be sure. His wife, calm as a millpond, brings you soup and says the water spirit has always been fond of this house.",
+        "uk": "Шинкар показує вам льох: діжки зі смугою слизу на висоті коліна, ополоник, що плаває в калюжі, і запах мокрого вина. Він наточує кухоль, щоб перевірити, чи не скисла діжка, тоді ще один, для певності. Його жінка, спокійна, як ставок у безвітря, приносить вам юшки й каже, що водяник завжди любив цю хату."
+      },
+      "options": [
+        {
+          "label": { "en": "Sound the walls and floor for the leak", "uk": "Обстукати стіни й долівку, шукаючи теч" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Above the slime line the walls are bone dry. The floor slopes to one corner, where a flagstone sits a little proud, as if lifted more than once.", "uk": "Вище смуги слизу стіни сухісінькі. Долівка похила до одного кута, де камінь трохи випинається, ніби його піднімали не раз." },
+          "bad": { "en": "You knock on every stone in the cellar and on one barrel, which is full and very much his. He takes it badly.", "uk": "Ви простукуєте кожен камінь у льоху й одну діжку, повну й дуже йому дорогу. Він сприймає це болісно." }
+        },
+        {
+          "label": { "en": "Talk water spirits with the wife", "uk": "Поговорити з жінкою про водяників" },
+          "approach": "bestiary", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Water spirits, you tell her, have no use for oak barrels and leave no bootprints. She agrees, far too readily, and fills your bowl again.", "uk": "Водяникам, кажете ви, дубові діжки ні до чого, і слідів чобіт вони не лишають. Вона погоджується, аж надто охоче, і знову наливає вам юшки." },
+          "bad": { "en": "She knows a great deal more about water spirits than you do and tells you all of it, kindly, until the soup is cold.", "uk": "Про водяників вона знає куди більше за вас і все це лагідно розповідає, аж поки юшка не вистигає." }
+        },
+        { "label": { "en": "Advise him to keep his wine in the loft", "uk": "Порадити йому тримати вино на горищі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The innkeeper drinks while he talks, and talks a great deal: about the inn across the road, its keeper's cousin, its keeper's dog. Each complaint needs a cup. By the end he has drunk most of what the water spared. His wife watches the cups go and counts them on her fingers under her apron.",
+        "uk": "Шинкар п'є, поки говорить, а говорить багато: про корчму навпроти, про кузена тамтешнього шинкаря, про його пса. Кожна скарга потребує кухля. Під кінець він випиває майже все, що пощадила вода. Жінка проводжає кухлі поглядом і лічить їх на пальцях під фартухом."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep watch in the dark cellar", "uk": "Чатувати в темному льоху" },
+          "approach": "stealth", "stake": "wound", "gives": "lead", "risks": "noticed",
+          "good": { "en": "You find a dry place on top of a barrel and wait. You do not wait long before the corner flagstone begins to move.", "uk": "Ви знаходите сухе місце на діжці й чекаєте. Чекати доводиться недовго: камінь у кутку починає ворушитися." },
+          "bad": { "en": "You doze off on a barrel and wake up in water to the knee, with a cold and no idea how it came in.", "uk": "Ви задрімали на діжці й прокидаєтеся по коліно у воді, із застудою і без жодного уявлення, звідки вона взялася." }
+        },
+        {
+          "label": { "en": "Buy a round at the rival inn and listen", "uk": "Почастуватися в корчмі навпроти й послухати" },
+          "approach": "haggling", "stake": "coins", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The rival laughs. His cellar floods? His wife was here not long ago, asking where the old drain from the stables used to run.", "uk": "Суперник сміється. Льох у нього заливає? А його жінка нещодавно тут питала, куди колись ішов старий стік від стаєнь." },
+          "bad": { "en": "The rival guesses whose guests you are and charges you double. His beer, at least, is dry.", "uk": "Суперник здогадується, чиї ви гості, і бере з вас удвічі. Пиво в нього хоч сухе." }
+        },
+        {
+          "label": { "en": "Water his cup when he looks away", "uk": "Долити йому води, коли відвернеться" },
+          "approach": "thievery", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "He drinks it, frowns, and blames the flood. His wife sees exactly what you did and for once her calm slips as she turns to you.", "uk": "Він п'є, кривиться й звинувачує повінь. Жінка бачить, що ви зробили, і вперше дивиться на вас без того свого спокою." },
+          "bad": { "en": "He catches your hand over his cup and asks if you are working for the inn across the road.", "uk": "Він ловить вашу руку над своїм кухлем і питає, чи не корчма навпроти вас найняла." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "In the dark the corner flagstone lifts. A lantern, two hands, a spade. The wife clears the mouth of an old drain, and water from the stable trough runs in with a pleased gurgle. Then she sees you. She sits down on a barrel and says: well, now you know.",
+        "uk": "У темряві камінь у кутку піднімається. Ліхтар, дві руки, заступ. Жінка прочищає гирло старого стоку, і вода від кінського корита весело булькає всередину. Тоді вона помічає вас. Сідає на діжку й каже: ну от, тепер ви знаєте."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her why, and listen", "uk": "Спитати чому і вислухати" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He was the best innkeeper on the road, she says, until the inn began to drink him. She can't hide barrels, he finds them. Water was the one thing that didn't argue.", "uk": "Він був найкращим шинкарем на всю дорогу, каже вона, поки шинок не почав пити його. Діжок не сховаєш, він знаходить. А вода єдина не сперечалася." }
+        },
+        {
+          "label": { "en": "Shut the drain in front of her", "uk": "Закрити стік у неї на очах" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "She does not stop you. When the stone is down she says it will open again tomorrow, unless something else changes.", "uk": "Вона не заважає. Коли камінь ляже на місце, вона каже, що завтра стік знову відкриється, хіба що зміниться щось інше." },
+          "bad": { "en": "She stands on the flagstone and will not move, and you are not going to move her. The water runs on round her feet.", "uk": "Вона стає на камінь і не сходить, а зрушити її ви не наважуєтеся. Вода далі біжить їй попід ноги." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The cellar floods again, and still nobody is caught. The innkeeper, mournful, means to sleep down there to catch the spirit, with a jug for company. His wife takes you aside and begs you, quietly, to stop him. Not for the spirit's sake.",
+        "uk": "Льох знову заливає, а винного й досі не впіймали. Похмурий шинкар збирається ночувати внизу, щоб застукати водяника, і бере собі за компанію глек. Жінка відводить вас набік і тихо благає його спинити. Не заради водяника."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the water back to where it enters", "uk": "Пройти за водою туди, звідки вона заходить" },
+          "approach": "survival", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "Out of the cellar, under the yard, to the stable trough, where an old drain has been dug clean very lately, with a woman's spade.", "uk": "З льоху, під подвір'ям, до кінського корита, де старий стік зовсім недавно прочистили жіночим заступом." },
+          "bad": { "en": "You follow it into the stable and lose it in the straw. A horse takes an interest in your ear.", "uk": "Ви йдете за водою в стайню й губите її в соломі. Кінь виявляє цікавість до вашого вуха." }
+        },
+        {
+          "label": { "en": "Ask the wife what she is afraid of", "uk": "Спитати жінку, чого вона боїться" },
+          "approach": "healing", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "That he will fall asleep in knee-deep water with a jug in his hand. She looks at you to see if you understand what she has just said. You do.", "uk": "Що він засне в воді по коліно з глеком у руці. Вона дивиться, чи ви зрозуміли, що вона щойно сказала. Ви зрозуміли." },
+          "bad": { "en": "She only shakes her head and goes to fetch him a blanket, for the cellar.", "uk": "Вона тільки хитає головою й іде по ковдру для нього, у льох." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The innkeeper has decided to fight the spirit himself. He has a sack of salt, a candle, his late father's poker and a full jug, and he is going down the cellar steps, a little unsteadily. If he goes, he will either catch his wife at the drain or sit drunk in rising water. Neither is a good end to his night.",
+        "uk": "Шинкар вирішив сам битися з водяником. У нього мішок солі, свічка, кочерга покійного батька й повний глек, і він спускається сходами в льох, трохи хитаючись. Якщо піде, то або застукає жінку біля стоку, або сидітиме п'яний у воді, що прибуває. І те, і те для нього погано."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the jug off him on the stairs", "uk": "Забрати в нього глек просто на сходах" },
+          "approach": "evasion", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "A quick hand, and the jug is yours and he is holding a poker and a candle and looking puzzled. He sits down on the step to think.", "uk": "Спритний рух, і глек уже у вас, а він тримає кочергу й свічку та розгублено кліпає. Сідає на сходинку подумати." },
+          "bad": { "en": "The jug survives. The poker catches your shin on the way down, and he says sorry to the spirit.", "uk": "Глек цілий. Кочерга дорогою вниз влучає вам у гомілку, а він перепрошує водяника." }
+        },
+        {
+          "label": { "en": "Sit with him on the steps and talk", "uk": "Сісти з ним на сходах і поговорити" },
+          "approach": "oratory", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "He talks about his father, who also kept this inn, and who also drank, and whom he buried. He stops talking and looks at the jug.", "uk": "Він розповідає про батька, який теж тримав цей шинок, теж пив і якого він поховав. Тоді замовкає й дивиться на глек." },
+          "bad": { "en": "He talks about the inn across the road for a long, long time, and pours for you both.", "uk": "Він довго-довго розповідає про корчму навпроти й наливає вам обом." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cellar, the flagstone in the corner, the innkeeper on the steps with his salt, and his wife at the top of the stairs with the lantern. One way or another, he is about to learn where the water comes from.",
+      "uk": "Льох, камінь у кутку, шинкар на сходах зі своєю сіллю, а жінка нагорі з ліхтарем. Так чи так, а зараз він дізнається, звідки береться вода."
+    },
+    "options": [
+      { "label": { "en": "Bring them face to face and let her tell him", "uk": "Звести їх віч-на-віч і дати їй сказати" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Seal the drain and declare the spirit gone", "uk": "Замурувати стік і оголосити, що водяник пішов" }, "kind": "safe" },
+      { "label": { "en": "Name the inn across the road and take his fee", "uk": "Назвати винною корчму навпроти й узяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "She tells him on the steps, all of it, the drain and the counting under her apron. He sits with the jug in his lap for a long while, then hands it to her. The barrels left are sold to the inn across the road, which is astonished. The innkeeper pays you, sober, and his hand is steady as he counts.",
+      "uk": "Вона розповідає йому на сходах усе, і про стік, і про лічбу під фартухом. Він довго сидить із глеком на колінах, а тоді віддає його їй. Решту діжок продають корчмі навпроти, яка не може отямитися з подиву. Шинкар платить вам тверезим і рука, що лічить монети, не тремтить."
+    },
+    "part": {
+      "en": "The drain is sealed, the spirit is declared gone, and the cellar stays dry. He drinks a little less, being frightened of the spirit coming back. His wife pays you at the back door, and says nothing about how long that will last.",
+      "uk": "Стік замуровано, водяника оголошено відсутнім, і льох лишається сухим. Він п'є трохи менше, бо боїться, що водяник повернеться. Жінка платить вам біля задніх дверей і нічого не каже про те, надовго чи ні."
+    },
+    "fail": {
+      "en": "He finds the drain and his wife beside it at the same moment, and there is shouting until the whole road can hear. She goes to her sister's. He goes back to the cellar with the jug. Nobody pays you.",
+      "uk": "Він знаходить стік і жінку біля нього одночасно, і крик стоїть такий, що чути на всю дорогу. Вона йде до сестри. Він вертається в льох із глеком. Вам ніхто не платить."
+    },
+    "dark": {
+      "en": "He pays you gladly for the name and storms across the road to settle it. The water keeps coming, and so does the wine, and now the two inns are at war. His wife watches you go from the window, and the lantern is out.",
+      "uk": "Він радо платить за підказку й мчить через дорогу розбиратися. Вода далі приходить, вино далі ллється, а тепер ще й дві корчми ворогують. Жінка дивиться вам услід із вікна, і ліхтар у неї погашений."
+    },
+    "refused": {
+      "en": "He takes your advice seriously and starts carrying a barrel up the loft ladder. You leave before it ends, and you hear it end anyway.",
+      "uk": "Він сприймає вашу пораду всерйоз і пре діжку драбиною на горище. Ви йдете, не дочекавшись кінця, але кінець усе одно чути."
+    }
+  }
+}

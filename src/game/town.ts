@@ -273,7 +273,9 @@ export async function hearRumours(): Promise<void> {
   const place = current.place.id;
   const day = L.clockOf(g.st.clock.t).day;
   if (current.rumourDay === day) return;
-  const plain: string[] = V.plainRumours(V.gateFacts(g.st, g.words, place), currentLang());
+  const facts = V.gateFacts(g.st, g.words, place);
+  const plain: string[] = V.plainRumours(facts, currentLang());
+  L.hearNews(g.st, place, facts.map((f: any) => f.id).filter((id: any) => /^d\d+$/.test(id || ""))); // the field book keeps the news told here
   current = { ...current, rumours: plain, rumourDay: day };
   emit();
   let lines: string[] = [];

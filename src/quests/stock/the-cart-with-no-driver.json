@@ -1,0 +1,81 @@
+{
+  "id": "the-cart-with-no-driver",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The cart with no driver", "uk": "Віз без візника" },
+  "asker": { "en": "A goose girl", "uk": "Гусятниця" },
+  "trouble": {
+    "en": "A beer cart just went by with nobody on it! The horse trots along as if it knows where it's going. Either the driver lies dead somewhere, or something unclean holds the reins. Go and look, I've got geese.",
+    "uk": "Щойно проїхав віз із пивом, а на ньому нікого! Кінь собі біжить, наче знає куди. Або візник десь лежить неживий, або віжки тримає щось нечисте. Подивіться, а в мене гуси."
+  },
+  "truth": {
+    "en": "The driver had a mug too many from his own barrels and fell asleep in a ditch back along the road. The horse has made the trip so often that it is simply going home.",
+    "uk": "Візник хильнув зайвого з власних барил і заснув у рові позаду на дорозі. Кінь ходив цим шляхом стільки разів, що просто йде додому."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The cart rolls along at an easy trot: four barrels, a hat on the box, the reins knotted round the brake. The horse is a sturdy bay with a white blaze and the face of a clerk. It neither hurries nor stops, and at the bend it keeps to its own side of the road, which is more than most drivers do.",
+        "uk": "Віз котиться легкою риссю: чотири барила, на передку капелюх, віжки намотані на гальмо. Кінь гнідий, кремезний, з лисиною на лобі й виразом писаря. Не поспішає й не спиняється, а на повороті тримається свого боку дороги, що вміє не кожен візник."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch the horse by the bridle", "uk": "Перехопити коня за вуздечку" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "The horse lets you hold it just long enough to look everything over, then sighs and walks on the moment you let go. It has somewhere to be.", "uk": "Кінь дозволяє себе притримати рівно стільки, щоб ви все оглянули, а тоді зітхає й рушає, щойно ви відпускаєте. Йому є куди йти." },
+          "bad": { "en": "The horse does not care to be held. It drags you politely along for a stretch and then shakes you off into the grass.", "uk": "Кінь не любить, коли його тримають. Він чемно протягує вас трохи дорогою, а тоді струшує в траву." }
+        },
+        {
+          "label": { "en": "Jump on behind and look over the load", "uk": "Скочити ззаду й оглянути вантаж" },
+          "approach": "evasion", "stake": "time", "gives": "clue",
+          "good": { "en": "One barrel is tapped and lighter than the rest; a mug hangs by it on a string, still wet. Under the hat lies a heel of bread with one bite gone. Nobody gets murdered over that.", "uk": "Одне барило почате й легше за інші, при ньому на мотузку висить кухоль, ще мокрий. Під капелюхом окраєць хліба, надкушений один раз. За таке нікого не вбивають." },
+          "bad": { "en": "You land on the barrels, the barrels roll, and you land on the road. The horse does not even look round.", "uk": "Ви стрибаєте на барила, барила котяться, і ви вже на дорозі. Кінь навіть не озирається." }
+        },
+        { "label": { "en": "Tell her a horse that knows the way needs no help", "uk": "Сказати, що кінь, який знає дорогу, допомоги не потребує" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Whoever drove the cart, he is behind you now, somewhere along the road the horse came by. There are ditches on both sides, deep and full of tall grass, and plenty of trees to sleep under. The goose girl has followed you, geese and all, and the geese hiss at every ditch.",
+        "uk": "Хоч хто правив возом, тепер він десь позаду, на дорозі, якою приїхав кінь. Обабіч глибокі рови, зарослі високою травою, а дерев, під якими можна поспати, чимало. Гусятниця пішла за вами разом із гусьми, і гуси сичать на кожен рів."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the ditches, beating the grass with sticks", "uk": "Пройти ровами, збиваючи траву палицями" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "You turn up a lost boot, a sleepy fox and at last a long dent in the grass, still warm, with a trail of crushed stalks leading on.", "uk": "Ви знаходите загублений чобіт, сонного лиса й нарешті довгу вм'ятину в траві, ще теплу. Далі тягнеться слід прим'ятих стебел." },
+          "bad": { "en": "The ditches are full of nettles, and every one of them seems to know you. When you climb out, your hands look like a plucked goose.", "uk": "У ровах кропива, і вся вона, здається, вас знає. Коли ви вилазите, руки у вас, як скубана гуска." }
+        },
+        {
+          "label": { "en": "Stand still and listen for snoring", "uk": "Завмерти й прислухатися, чи не хропе хтось" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "Through the hissing of the geese comes a sound like a saw in wet wood. It comes from the left, from under a willow. The dead do not snore like that.", "uk": "Крізь гусяче сичання пробивається звук, наче пилкою ріжуть мокру колоду. Він долинає ліворуч, з-під верби. Мертві так не хропуть." },
+          "bad": { "en": "The geese will not hush. You hear the geese, the goose girl shushing the geese, and once, very far off, a cow.", "uk": "Гуси не замовкають. Ви чуєте гусей, гусятницю, що на них шикає, і раз, десь дуже далеко, корову." }
+        },
+        {
+          "label": { "en": "Pay the goose girl to say where carters stop", "uk": "Заплатити гусятниці, щоб сказала, де спиняються візники" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "Under the big willow by the little bridge, she says at once, they all do. There's shade, and no wife can see it from the road.", "uk": "Під великою вербою біля містка, одразу каже вона, там усі спиняються. Там тінь, і жодна дружина з дороги не побачить." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Under a willow at the bottom of the ditch lies the driver, red-faced and blissful, an empty mug on his chest. He wakes enough to ask where his horse is, and goes white: the horse will be home before him, and at home is a wife who will see the empty box and weep, and then, when he turns up, stop weeping.",
+      "uk": "Під вербою на дні рову лежить візник, червоний і блаженний, із порожнім кухлем на грудях. Він прокидається настільки, щоб спитати, де кінь, і біліє: кінь буде вдома раніше за нього, а вдома жінка, яка побачить порожній передок і заплаче, а коли він прийде, плакати перестане."
+    },
+    "options": [
+      { "label": { "en": "Sober him up and race the horse home", "uk": "Протверезити його й наздогнати коня" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Walk him home slowly, whatever waits there", "uk": "Повести його додому поволі, хай що там чекає" }, "kind": "safe" },
+      { "label": { "en": "Go after the cart and sell its barrels yourselves", "uk": "Наздогнати воза й продати барила самим" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Cold water, a crust and a good deal of shoving, and he is up on the box just as the horse turns in at his gate. His wife sees a husband driving home like a decent man and sniffs his breath only once. He pays you out of the beer money, and the horse gives you a look that says it knew all along.", "uk": "Холодна вода, окраєць і чимало штурханів, і він сидить на передку саме тоді, як кінь завертає до його воріт. Жінка бачить чоловіка, що вертається, як порядний, і тільки раз принюхується. Він платить вам із пивних грошей, а кінь дивиться так, ніби знав усе наперед." },
+    "part": { "en": "He comes home on foot, behind the horse and somewhat behind his own wits. His wife has done her weeping and now has a great deal to say, and the whole street hears it. Afterwards he slips you a few coins at the gate and asks you, kindly, never to come this way again.", "uk": "Додому він приходить пішки, слідом за конем і трохи слідом за власним розумом. Жінка вже наплакалася, а тепер має що сказати, і чує це вся вулиця. Потім він тицяє вам біля воріт кілька монет і просить, по-доброму, ніколи більше не ходити цією дорогою." },
+    "fail": { "en": "Half sober, he shakes you off, swears he knows a shorter way and plunges into the fields. The shorter way runs past another inn. The horse is home long before him; the driver, they say, turns up the next day. Nobody thinks of thanking you.", "uk": "Протверезівши наполовину, він вас відштовхує, божиться, що знає коротшу дорогу, і пірнає в поле. Коротша дорога веде повз іще одну корчму. Кінь удома набагато раніше, а візник, кажуть, аж наступного дня. Дякувати вам нікому не спадає на думку." },
+    "dark": { "en": "You catch the cart, turn the patient horse round and sell three barrels at the next inn, no questions asked. The horse goes home with one barrel and a grudge. On this stretch of road you are now the people who rob drunk men's horses.", "uk": "Ви наздоганяєте воза, завертаєте терплячого коня й продаєте три барила в найближчій корчмі, ніхто нічого не питає. Кінь іде додому з одним барилом і образою. На цьому відтинку дороги ви тепер ті, хто обкрадає коней п'яниць." },
+    "refused": { "en": "A little later the goose girl's voice reaches you from behind, loud with triumph: she has found him herself, by the snoring. The geese are pecking at his boots.", "uk": "Трохи згодом позаду лунає переможний голос гусятниці: вона знайшла його сама, по хропінню. Гуси скубуть йому чоботи." }
+  }
+}

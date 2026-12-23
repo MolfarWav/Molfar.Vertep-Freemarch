@@ -1,0 +1,205 @@
+{
+  "id": "the-wager-of-silence",
+  "size": "trifle",
+  "doors": [
+    "road",
+    "board"
+  ],
+  "title": {
+    "en": "Whoever speaks loses the bed",
+    "uk": "Хто озветься, той спить на лаві"
+  },
+  "asker": {
+    "en": "A housewife with a slate",
+    "uk": "Господиня з грифельною дошкою"
+  },
+  "trouble": {
+    "en": "My husband and my brother have a bet: whoever speaks first gives up the good bed. Not a word for days. Now something is smouldering in the chimney, and each of them is waiting for the other to mention it.",
+    "uk": "Чоловік із братом заклалися: хто перший озветься, той віддає добре ліжко. Кілька днів ані пари з вуст. А тепер у димарі щось тліє, і кожен чекає, щоб про це сказав другий."
+  },
+  "truth": {
+    "en": "The wife thought up the bet herself to get some quiet, and now she cannot call it off without losing face.",
+    "uk": "Заклад вигадала сама дружина, щоб трохи побути в тиші, а тепер не може його скасувати, не осоромившись."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two grown men sit at one table saying nothing with enormous force. A thread of smoke leaks from the chimney breast. The woman of the house, chalk in hand, writes on her slate: help, the bet, do not speak for them.",
+        "uk": "Двоє дорослих чоловіків сидять за одним столом і щосили мовчать. З димаря точиться тоненький димок. Господиня з крейдою в руці пише на дошці: рятуйте, у них заклад, за них не говоріть."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Make out what their eyebrows are saying",
+            "uk": "Розгадати, що вони кажуть бровами"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "sour",
+          "good": {
+            "en": "Both know about the smoke. Husband: your nose is nearer. Brother: your house. Both glance at her before each new insult, as if for approval.",
+            "uk": "Про дим знають обидва. Чоловік: твій ніс ближче. Брат: твоя хата. А перед кожною новою образою обидва позирають на неї, наче питають дозволу."
+          },
+          "bad": {
+            "en": "You join in with your own eyebrows and apparently insult somebody's mother.",
+            "uk": "Ви долучаєтеся власними бровами й, здається, ображаєте чиюсь матір."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask her on the slate how it all began",
+            "uk": "Спитати на дошці, з чого все почалося"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "She writes that they quarrelled about the bed, from morning to night, without stopping. Then she wipes off the rest very fast.",
+            "uk": "Вона пише, що вони гризлися за те ліжко з ранку до ночі без угаву. Решту рядка дуже швидко стирає."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave the household to smoke in peace",
+            "uk": "Лишити родину чадіти в мирі"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The smoke thickens and begins to smell of burnt feathers. The husband opens a shutter without looking up. The brother moves his stool nearer the door. Neither so much as coughs.",
+        "uk": "Дим густішає й відгонить паленим пір'ям. Чоловік, не підводячи очей, прочиняє віконницю. Брат пересуває ослінчик ближче до порога. Жоден навіть не кахикне."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Climb up and look down the chimney",
+            "uk": "Вилізти на дах і зазирнути в димар"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "opened",
+          "risks": "tired",
+          "good": {
+            "en": "A starlings' nest, half caught, and resting on a ledge, well within reach of a long hook.",
+            "uk": "На уступі шпаче гніздо, з одного боку вже тліє. Довгим гаком дістати легко."
+          },
+          "bad": {
+            "en": "You look down at the wrong moment and come back with a face like a sweep's.",
+            "uk": "Ви заглядаєте не в ту мить і злазите з пикою, як у сажотруса."
+          }
+        },
+        {
+          "label": {
+            "en": "Put sneezing herbs on the coals",
+            "uk": "Підкинути на жар чхальної трави"
+          },
+          "approach": "herbalism",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "noticed",
+          "good": {
+            "en": "Both sneeze like oxen and glare: sneezing, they have agreed by signs, does not count.",
+            "uk": "Обидва чхають, аж шибки дзенькають, і показують на мигах: чхання не рахується."
+          },
+          "bad": {
+            "en": "The only one who sneezes without end is you, and they watch it with deep pleasure.",
+            "uk": "Чхаєте без кінця тільки ви, а вони спостерігають це з великою втіхою."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the pantry, with the door shut, the woman speaks at last, fast and low. The bet was her notion. She wanted one quiet day. It is so quiet now that she cannot bear it, and to call it off is to say who began it.",
+        "uk": "У коморі за зачиненими дверима господиня нарешті заговорює, швидко й пошепки. Заклад її витівка. Хотіла один тихий день. Тепер тиша така, що несила терпіти, а скасувати її означає признатися, хто все почав."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Promise that her secret stays in the pantry",
+            "uk": "Пообіцяти, що таємниця лишиться в коморі"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "She breathes out and takes down the poker and the biggest lid, just in case.",
+            "uk": "Вона видихає й про всяк випадок знімає з кілка коцюбу та найбільшу покришку."
+          }
+        },
+        {
+          "label": {
+            "en": "Carry the good bed out into the yard",
+            "uk": "Винести добре ліжко на подвір'я"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "rift",
+          "good": {
+            "en": "Two faces appear at the window. With no bed in sight the whole matter looks smaller.",
+            "uk": "У вікні з'являються дві фізіономії. Без ліжка перед очима вся справа видається дрібнішою."
+          },
+          "bad": {
+            "en": "It sticks in the doorway. Now nobody can get out, and the smoke has not stopped.",
+            "uk": "Воно застрягає в одвірку. Тепер нікому не вийти, а дим і не думає вщухати."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Something in the chimney pops, and sparks patter down on the hearth. Both men half rise, mouths shut tight, eyes on each other. There is very little time for good manners.",
+      "uk": "У димарі щось лускає, на припічок сиплються іскри. Обидва чоловіки напівпідводяться, міцно стуливши роти й не зводячи одне з одного очей. На чемність часу обмаль."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Set them up to yell at the very same moment",
+          "uk": "Підлаштувати, щоб обидва крикнули разом"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Shout “fire” yourselves and take the blame",
+          "uk": "Самим гукнути «горить!» і взяти вину на себе"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Sell her secret to the two silent men",
+          "uk": "Продати її таємницю обом мовчунам"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The nest is out, the house stands, and the bet is declared a draw that nobody can dispute. The bed goes to the wife. The men accept this in complete silence, out of habit, and she pays you before they recover.",
+      "uk": "Гніздо погашене, хата стоїть, а заклад визнано нічиєю, і заперечити нічим. Ліжко дістається дружині. Чоловіки за звичкою приймають це мовчки, і вона розплачується з вами, доки вони не отямилися."
+    },
+    "part": {
+      "en": "Somebody else breaks the silence, so neither has lost, and both claim to have won. The argument about the bed resumes at full voice. She hands you your pay with a wistful look towards the pantry.",
+      "uk": "Тишу порушує хтось третій, тож не програв жоден, а виграли, за їхніми словами, обидва. Сварка за ліжко вертається на повний голос. Вона віддає вам плату й тужно поглядає на комору."
+    },
+    "fail": {
+      "en": "The curtain catches. All three of them shout at once, at you. Water goes everywhere, the good bed gets the worst of it, and you leave with nothing but the smell.",
+      "uk": "Займається завіска. Усі троє кричать водночас, і то на вас. Вода летить куди трапиться, найдужче дістається доброму ліжку, і ви йдете звідти тільки із запахом чаду."
+    },
+    "dark": {
+      "en": "For a price you write one line on the slate. Husband and brother break their silence together and turn on her. You count the coins on the way out to the sound of crockery.",
+      "uk": "За плату ви пишете на дошці один рядок. Чоловік із братом заговорюють разом і накидаються на неї. Монети ви лічите вже за порогом, під брязкіт полумисків."
+    },
+    "refused": {
+      "en": "You close the gate behind you. Nobody calls goodbye. From the roof rises a thin grey curl, and a shutter opens without comment.",
+      "uk": "Ви зачиняєте за собою хвіртку. Ніхто не гукає на прощання. Над дахом кучерявиться сивий димок, і мовчки прочиняється віконниця."
+    }
+  }
+}

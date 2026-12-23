@@ -1,0 +1,157 @@
+{
+  "id": "the-bear-who-bowed",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The bear who bowed", "uk": "Ведмедиця, яка вклонилася" },
+  "asker": { "en": "A beekeeper", "uk": "Пасічник" },
+  "trouble": {
+    "en": "A she-bear has emptied my fourth hive. The hunters are sharpening their spears and drinking what is left. And the old woman from the last house says that the bear bowed to her. Go and find out which of them has gone mad.",
+    "uk": "Ведмедиця спорожнила мені четвертий вулик. Мисливці вже гострять списи й допивають те, що лишилося. А стара з крайньої хати каже, що ведмедиця їй уклонилася. Розберіться, хто з них здурів."
+  },
+  "truth": {
+    "en": "She is a dancing bear from the fairs. She broke her chain and looks for people, because it was people who fed her. The iron ring is still in her lip.",
+    "uk": "Ведмедиця ярмаркова, вчена танцювати. Вона зірвалася з ланцюга й шукає людей, бо годували її люди. У губі в неї й досі залізне кільце."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The bee garden is quiet and sticky. Four hives are empty. The beekeeper wants you to stop the bear before the hunters drink the rest of the honey. On the bench by the wall sits the old woman from the last house and tells it for perhaps the tenth time: “She bowed to me. To the ground. Like a person.”",
+        "uk": "На пасіці тихо й липко. Чотири вулики порожні. Пасічник хоче, щоб ви спинили ведмедицю, поки мисливці не випили решту меду. На призьбі сидить стара з крайньої хати й розповідає, мабуть, удесяте: «Уклонилася вона мені. До землі. Як людина»."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over a hive that the bear has visited", "uk": "Оглянути вулик, у якому побувала ведмедиця" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue",
+          "good": { "en": "The hive has not been smashed. The lid was taken off and laid beside it, just as the beekeeper does. No wild beast would think of that.", "uk": "Вулик не розтрощено. Кришку знято й покладено поруч, як робить сам пасічник. Дикий звір до такого не додумається." },
+          "bad": { "en": "The bees decide that it was you who robbed them. Your ear swells at once, and your lip soon after.", "uk": "Бджоли вирішують, що то ви до них лазили. Вухо пухне одразу, губа слідом за ним." }
+        },
+        {
+          "label": { "en": "Ask the old woman how exactly the bear bowed", "uk": "Розпитати стару, як саме та вклонялася" },
+          "approach": "oratory", "stake": "time", "gives": "lead",
+          "good": { "en": "“Paw to the chest, and then down. And held it out, like this, palm up. So I gave her a pie. Why, shouldn't I have?”", "uk": "«Лапу до грудей, а тоді вниз. І простягла, отак, догори долонею. То я дала їй пиріжка. А що, не треба було?»" },
+          "bad": { "en": "The old woman begins with her own wedding. By the time the story gets to the bear, you have forgotten what you asked.", "uk": "Стара починає від свого весілля. Коли розповідь доходить до ведмедиці, ви вже не пам'ятаєте, про що питали." }
+        },
+        { "label": { "en": "Decline: let the hunters earn their honey", "uk": "Відмовитися: хай мисливці відробляють мед" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Five hunters sit by a cart with their spears. The hide they have already shared out, now they are quarrelling over the head. “We'll finish this and be off,” says the eldest. There are two fingers left in the jug.",
+        "uk": "П'ятеро мисливців сидять коло воза зі списами. Шкуру вони вже поділили, тепер сваряться за голову. «Ось доп'ємо й рушимо», каже старший. У глечику лишилося на два пальці."
+      },
+      "options": [
+        {
+          "label": { "en": "Bargain with them for some time", "uk": "Виторгувати в них трохи часу" },
+          "approach": "haggling", "stake": "coins", "gives": "deal",
+          "good": { "en": "The eldest promises not to stir until the fire burns down, and to hear you out before that. He does stop putting wood on it.", "uk": "Старший обіцяє не рушати, поки не догорить вогнище, а до того ще й послухати вас. Дров він, щоправда, більше не підкидає." },
+          "bad": { "en": "He has time, and he sells it to you. He is a better trader than hunter.", "uk": "Час у нього є, і він вам його продає. Торгується він краще, ніж полює." }
+        },
+        {
+          "label": { "en": "Send them to look by the marsh", "uk": "Послати їх шукати коло болота" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "They set off stealthily, like true huntsmen. You can hear them all the way to the marsh.", "uk": "Вони йдуть тихцем, як справжні ловці. Чути їх аж до самого болота." },
+          "bad": { "en": "“What marsh?” asks the eldest. There is no marsh here. The beekeeper moves one step away from you.", "uk": "«Коло якого болота?» питає старший. Болота тут нема. Пасічник відступає від вас на крок." }
+        },
+        {
+          "label": { "en": "Slip the heads off their spears", "uk": "Поскидати з їхніх списів наконечники" },
+          "approach": "thievery", "stake": "standing", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Two spearheads out of the five move into an empty hive. Nobody will ever look for them there.", "uk": "Два наконечники з п'яти перебираються в порожній вулик. Там їх точно ніхто не шукатиме." },
+          "bad": { "en": "They catch you by the hand. “I thought that bear had help,” says the eldest, and nobody laughs.", "uk": "Вас ловлять за руку. «Я так і думав, що ведмідь тут не сам ходить», каже старший, і ніхто не сміється." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The trail does not hide in the forest. It goes through the kitchen gardens, from gate to gate, and by each the grass is flattened: somebody sat here and waited. A thin furrow runs beside it in the dust, as if something had been dragged. Further on the prints turn into an alder grove.",
+        "uk": "Слід не ховається в ліс. Він іде городами, від хвіртки до хвіртки, і коло кожної прим'ята трава: тут сиділи й чекали. Поруч у поросі тягнеться тоненька борозенка, ніби щось волочили. Далі сліди завертають у вільшину."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the trail and keep the wind in your face", "uk": "Іти слідом і триматися проти вітру" },
+          "approach": "hunting", "stake": "time", "gives": "lead",
+          "good": { "en": "She is not running away at all. Each time she lies down where voices can be heard, and stays as long as they can.", "uk": "Вона й не тікає. Лягає щоразу там, звідки чути людські голоси, і лежить, поки їх чути." },
+          "bad": { "en": "The trail winds from house to house, and you after it. In the third yard they ask whether you too have come for pies.", "uk": "Слід крутиться від хати до хати, а ви за ним. У третьому дворі вас питають, чи ви теж по пиріжки." }
+        },
+        {
+          "label": { "en": "Go along the furrow", "uk": "Піти вздовж борозенки" },
+          "approach": "scouting", "stake": "wound", "gives": "clue",
+          "good": { "en": "A chain link lies in the dust, worn bright. That is not a chain for tying up, it is a chain for leading.", "uk": "У поросі лежить ланка ланцюга, стерта до блиску. На таких не припинають, на таких водять." },
+          "bad": { "en": "The furrow leads through nettles. Then back through the nettles. You find nothing else.", "uk": "Борозенка веде через кропиву. Потім назад через кропиву. Більше ви нічого не знаходите." }
+        },
+        {
+          "label": { "en": "Buy a bowl of honey from the beekeeper and wait", "uk": "Купити в пасічника миску меду й сісти чекати" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "The bowl stands in the grass. First come the ants, then a dog, and then somebody in the bushes gives a very heavy sigh.", "uk": "Миска стоїть у траві. Спершу приходять мурахи, потім собака, а потім у кущах хтось дуже важко зітхає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "She comes out by herself. She rises on her hind legs, lays a paw on her chest and bows to you, down to the ground. Then she holds out a paw, palm up. There is an iron ring in her lip, a piece of chain hangs from it, and the skin around is inflamed. Such bears are led about the fairs. She waits: people always give something.",
+        "uk": "Вона виходить сама. Стає на задні лапи, прикладає лапу до грудей і вклоняється вам до землі. Тоді простягає лапу, долонею догори. У губі в неї залізне кільце, з кільця звисає уривок ланцюга, і шкіра довкола запалена. Таких водять по ярмарках. Вона чекає: люди завжди щось дають."
+      },
+      "options": [
+        {
+          "label": { "en": "Bow back to her", "uk": "Уклонитися їй у відповідь" },
+          "approach": "taming", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "She tilts her head and bows once more, lower. So do you. At last she sits down, content that everyone knows the rules.", "uk": "Вона схиляє голову набік і кланяється ще раз, нижче. Ви теж. Нарешті вона сідає, вдоволена, що порядок знають усі." },
+          "bad": { "en": "She lays a paw on your shoulder, as she was taught. The paw weighs as much as a good sack, and it has claws.", "uk": "Вона кладе вам лапу на плече, як її вчили. Лапа важить як добрий лантух, і на ній пазурі." }
+        },
+        {
+          "label": { "en": "Examine her sore lip", "uk": "Оглянути її хвору губу" },
+          "approach": "healing", "stake": "wound", "gives": "truth",
+          "good": { "en": "The ring has grown in, but it moves. She breathes honey into your face and stands stock still. That too she has been taught.", "uk": "Кільце приросло, але рухається. Вона дихає вам в обличчя медом і стоїть нерухомо. Цього її теж навчили." },
+          "bad": { "en": "You touch the ring, and she knocks you aside like a pillow. Then she sits down beside you and bows, guiltily.", "uk": "Ви торкаєтеся кільця, і вона відкидає вас, як подушку. Потім сідає поруч і винувато кланяється." }
+        },
+        {
+          "label": { "en": "Give her all the food you have", "uk": "Віддати їй усі свої харчі" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "She takes the bread in both paws, eats it to the last crumb, then gets up and turns clumsily on the spot. For bread one has to dance.", "uk": "Вона бере хліб обома лапами, з'їдає до крихти, а тоді стає й незграбно обертається довкола себе. За хліб належить танцювати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "She walks at your heels like a dog. She does not want the forest: at its edge she sits down and looks back at the chimney smoke. The forest is strange to her. And from the village comes a din: the hunters are on their way after all.",
+        "uk": "Вона йде за вами крок у крок, як собака. До лісу не хоче: на узліссі сідає й озирається на дими. Ліс для неї чужий. А від села вже чути гамір: мисливці таки рушили."
+      },
+      "options": [
+        {
+          "label": { "en": "Take her through the gardens to the old woman's", "uk": "Провести її городами до старої" },
+          "approach": "stealth", "stake": "standing", "gives": "inside",
+          "good": { "en": "Two gardens, a fence and one very surprised goat. The old woman opens her shed and asks nothing.", "uk": "Два городи, тин і одна дуже здивована коза. Стара відчиняє хлів і ні про що не питає." },
+          "bad": { "en": "In the second garden a young woman with a bucket sees you. The bucket falls. Now the whole street knows about the bear, and about you with her.", "uk": "На другому городі вас бачить молодиця з відром. Відро падає. Тепер про ведмедицю знає вся вулиця, і про вас коло неї." }
+        },
+        {
+          "label": { "en": "Show her what can be eaten in a forest", "uk": "Показати їй, що в лісі можна їсти" },
+          "approach": "survival", "stake": "wound", "gives": "opened",
+          "good": { "en": "You chew a root, she chews a root. Both of you pull faces, but then she goes on digging by herself.", "uk": "Ви жуєте корінець, вона жує корінець. Кривитеся обоє, але далі вона копає вже сама." },
+          "bad": { "en": "They turn out to be the wrong berries. She, unlike you, spat them out in time.", "uk": "Ягоди виявляються не ті. Вона, на відміну від вас, вчасно їх виплюнула." }
+        },
+        {
+          "label": { "en": "Remind the eldest hunter of what he promised", "uk": "Нагадати старшому мисливцеві, що він обіцяв" },
+          "stake": "time", "gives": "ally", "needs": "deal",
+          "good": { "en": "He scratches his beard for a long time, but he remembers his word. The hunters come on slowly, and two of them now have their spears on their shoulders.", "uk": "Він довго чухає бороду, але слово пам'ятає. Мисливці йдуть далі повільно, і двоє вже несуть списи на плечі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hunters beat on kettles to scare the beast and come out right upon you. The bear hears the beat, rises on her hind legs and begins to dance. Round and round, heavily, with the ring in her lip. The spears stop, but they do not come down.",
+      "uk": "Мисливці гатять у казани, щоб налякати звіра, і виходять просто на вас. Ведмедиця чує стукіт, стає на задні лапи й починає танцювати. По колу, важко, з кільцем у губі. Списи завмирають, але не опускаються."
+    },
+    "options": [
+      { "label": { "en": "Go up to her and take out the ring before their eyes", "uk": "Підійти й зняти кільце просто в них на очах" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Drive her into the forest with shouts and a stick", "uk": "Прогнати її в ліс криком і палицею" }, "kind": "safe" },
+      { "label": { "en": "Put a rope on her and sell her to the fair", "uk": "Накинути на неї мотузку й продати на ярмарок" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The ring drops in the grass. The bear feels her lip with a paw and bows, no telling to whom. The eldest hunter takes off his cap; the rest think about it and do the same. She lives in the alders behind the last house now and calls on the old woman for pies. The beekeeper pays you what he had promised for the hide and sets one hive apart. By accident, he says.", "uk": "Кільце падає в траву. Ведмедиця мацає лапою губу й кланяється, вже не знати кому. Старший мисливець скидає шапку, решта, подумавши, теж. Живе вона тепер у вільшині за крайньою хатою й ходить до старої по пиріжки. Пасічник платить вам те, що обіцяв за шкуру, і ставить один вулик окремо. Каже, випадково." },
+    "part": { "en": "She backs towards the forest, stops, looks round, and for a long time does not believe that she may go. Then the branches close behind her. Nobody touches the hives any more. The beekeeper pays you, though less, since there is no hide. And every evening the old woman puts a pie on her fence. In the morning it is gone, and the hunters say it is the magpies.", "uk": "Вона задкує до лісу, спиняється, озирається й довго не вірить, що можна йти. Потім гілки за нею стуляються. Вуликів більше ніхто не чіпає. Пасічник платить вам, хоч і скупіше, бо шкури нема. А стара щовечора кладе на тин пиріжок. Уранці його там не буває, і мисливці кажуть, що то сороки." },
+    "fail": { "en": "Somebody's nerve gives and he throws his spear. It does not even hit, but the dance is over. The bear drops on all fours and tears off through the gardens, over the fence and away. The hunters run after her, and the beekeeper after the hunters, for their way lies straight through his hives. He has no time to pay you, and nothing to pay you for.", "uk": "Хтось не витримує й кидає спис. Він навіть не влучає, але танець скінчено. Ведмедиця падає на всі чотири й мчить через городи, через тин і геть. Мисливці женуться за нею, а пасічник за мисливцями, бо біжать вони якраз через пасіку. Платити вам йому нема коли й нема за що." },
+    "dark": { "en": "At the fair you get a good price: the beast is gentle and already trained. The new master hooks on a chain and claps his hands. She bows to him, then turns and bows to you. The old woman from the last house, when she sees you, goes in and shuts the door.", "uk": "На ярмарку вам дають добру ціну: звір смирний, уже вчений. Новий хазяїн чіпляє ланцюг і плескає в долоні. Вона кланяється йому, тоді повертається й кланяється вам. Стара з крайньої хати, забачивши вас, іде всередину й зачиняє двері." },
+    "refused": { "en": "From the road you can see the last house. The old woman stands on her doorstep and bows to somebody. To whom, you cannot make out behind the fence.", "uk": "З дороги видно крайню хату. На порозі стоїть стара й комусь кланяється. Кому саме, за тином не розгледиш." }
+  }
+}

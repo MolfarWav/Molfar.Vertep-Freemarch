@@ -1,0 +1,100 @@
+{
+  "id": "the-well-that-answers",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The well that answers", "uk": "Колодязь, що відповідає" },
+  "asker": { "en": "A water carrier", "uk": "Водоноска" },
+  "trouble": {
+    "en": "Our well answers when you call into it. First people laughed; now they throw it bread and coins and ask its advice. And I carry that water to their houses, with crusts in the bucket. See who is down there.",
+    "uk": "Наш колодязь відповідає, як у нього гукнути. Спершу сміялися, а тепер кидають йому хліб і гроші та питають поради. А я з нього людям воду ношу, і у відрі плавають шкоринки. Гляньте, хто там сидить."
+  },
+  "truth": {
+    "en": "A travelling tinker's boy and girl sit in a niche beside the old rungs. Their father burnt his hands and cannot work, so the well feeds the family.",
+    "uk": "У ніші біля старих щаблів сидять хлопець і дівчинка мандрівного лудильника. Батько попік руки й не може працювати, тож колодязь годує всю родину."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The village well has begun to talk, and the water carrier wants to know who is in it. People queue round it with bread. A man with a big moustache leans over the rim and asks if he should sell his cow. Below, a long think. “Does she give milk?” “She does.” “Then why sell her?” He takes off his cap and drops in a pie.",
+        "uk": "Колодязь на майдані заговорив, і водоноска просить з'ясувати, хто там. Довкола стоїть черга з хлібом. Вусатий дядько перехиляється через цямрину й питає, чи продавати корову. Унизу довго думають. «А молоко дає?» «Дає». «То нащо продавати?» Дядько знімає шапку й кидає вниз пиріг."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the well which pie was the best", "uk": "Спитати колодязь, який пиріг був найсмачніший" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "“The cabbage one,” says the well at once. The queue gasps. The water carrier looks at you, and you at her: since when does water have a favourite pie?", "uk": "«З капустою», каже колодязь не думаючи. Черга ахає. Водоноска дивиться на вас, ви на неї: звідки воді знати смак капусти?" },
+          "bad": { "en": "The well is silent and the queue hisses: one does not ask such things. An old woman elbows you aside before you bring bad luck on everybody.", "uk": "Колодязь мовчить, а черга сичить: про таке не питають. Якась бабця відсуває вас ліктем, щоб не накликали лиха." }
+        },
+        {
+          "label": { "en": "Throw in a coin and listen for the splash", "uk": "Кинути монету й послухати, чи булькне" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "No splash. The coin rings on stone, rolls a little and stops short, as if somebody had put a hand on it.", "uk": "Не булькнуло. Монета дзенькнула об камінь, трохи покотилася й стихла, наче її накрили долонею." }
+        },
+        { "label": { "en": "Let it talk, so long as it is polite", "uk": "Хай собі говорить, аби не лаявся" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The water carrier shows you old rungs, set in the wall when the well was dug. They go down into the dark, and nobody has used them since the windlass was put up. The queue is against it: climb in there with your boots on, and it will take offence and stop talking. The air from below smells of damp and, oddly, of pies.",
+        "uk": "Водоноска показує старі щаблі, вбиті в мур іще тоді, як колодязь копали. Ведуть вони в темряву, і ніхто ними не лазить, відколи поставили корбу. Черга проти: влізете до нього в чоботях, а він образиться й замовкне. Знизу тягне вогкістю й чомусь пирогами."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb down the old rungs", "uk": "Спуститися старими щаблями" },
+          "approach": "evasion", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "The rungs are mossy at the ends and polished in the middle. Somebody climbs here every day, somebody light: under you they groan.", "uk": "Щаблі з боків поросли мохом, а посередині витерті до блиску. Лазять ними щодня, і хтось легенький: під вами вони стогнуть." },
+          "bad": { "en": "The third rung comes away in your hand. You go on by the rope, at the cost of some skin, and hear the well say “ouch” for you.", "uk": "Третій щабель лишається у вас у руці. Далі ви їдете мотузкою, обдираючи долоні, і чуєте, як колодязь співчутливо ойкає." }
+        },
+        {
+          "label": { "en": "Look for tracks round the well", "uk": "Пошукати навколо колодязя сліди" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "In the mud behind the trough are bare footprints, two pairs, both small. They go to a strange wagon beyond the last house.", "uk": "У болоті за жолобом сліди босих ніг, дві пари, обидві малі. Ведуть вони до чужого воза за крайньою хатою." },
+          "bad": { "en": "The whole queue has walked here, and two cows, and some geese. All you find is a lost horseshoe, and you find it with your foot.", "uk": "Тут пройшла вся черга, дві корови й гуси. Знаходите ви лише загублену підкову, і то ногою." }
+        },
+        {
+          "label": { "en": "Move the queue away and get some quiet", "uk": "Відвести чергу подалі, щоб стало тихо" },
+          "approach": "leadership", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "People step back, grumbling. In the quiet the well sneezes. Then it sneezes again, in a higher voice.", "uk": "Люди відходять і бурчать. У тиші колодязь чхає. Тоді чхає ще раз, але вже тоншим голосом." },
+          "bad": { "en": "Nobody will give up a place in the queue. You are told to go to the end of it and stop giving orders.", "uk": "Губити місце в черзі ніхто не хоче. Вам радять стати в кінець і не командувати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Look long enough, and where the rungs pass a niche in the wall, the dark blinks at you with two pairs of eyes. A boy and a smaller girl sit there among the pies. “We're the tinker's,” whispers the boy. “Dad burnt his hands and can't work. We only shouted down the well for fun, and somebody threw us bread. So we kept shouting.”",
+        "uk": "Якщо добре придивитися, то там, де щаблі минають бічну нішу, темрява кліпає двома парами очей. У ніші сидять хлопець і менша дівчинка, обкладені пирогами. «Ми лудильникові», шепоче хлопець. «Тато попік руки, робити не може. Ми тільки гукнули вниз, погратися, а нам кинули хліба. То ми й гукаємо»."
+      },
+      "options": [
+        {
+          "label": { "en": "Go to the wagon and see to the father's hands", "uk": "Піти до воза й оглянути батькові руки" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "The burns are clean and the fingers bend. A few days and he will hold a hammer. He hears about the well for the first time and goes red to the ears.", "uk": "Опіки чисті, пальці гнуться. Кілька днів, і він триматиме молоток. Про колодязь лудильник чує вперше й червоніє по самі вуха." },
+          "bad": { "en": "The tinker hides his hands behind his back and says he is quite all right. While you argue, his youngest eats your bread.", "uk": "Лудильник ховає руки за спину й каже, що в нього все добре. Поки ви його вмовляєте, хтось із малих з'їдає ваш хліб." }
+        },
+        {
+          "label": { "en": "Ask the children what advice they gave", "uk": "Розпитати дітей, що вони радили людям" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "noticed",
+          "good": { "en": "No lies at all. Keep the cow, make peace with your sister, mend the roof. Half the village has done as it was told, and nobody is sorry.", "uk": "Нікому не брехали. Корову не продавати, з кумою помиритися, дах полатати. Пів села вже послухалося, і ніхто не шкодує." },
+          "bad": { "en": "The girl begins to sob, and the well picks it up and doubles it. Up in the queue they are already saying that you made it cry.", "uk": "Дівчинка починає схлипувати, а колодязь це підхоплює й множить. Нагорі вже кажуть, що він плаче через вас." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The queue is pressing up to the rim again. The man with the moustache asks if the well has been taken ill, and leans over to look. In the niche the boy puts a hand over his sister's mouth and waits to see what you will do.",
+      "uk": "Черга знову тисне до цямрини. Вусатий дядько питає, чи колодязь, бува, не захворів, і вже нахиляється подивитися. Хлопець у ніші затуляє сестрі рота долонею й чекає, що зробите ви."
+    },
+    "options": [
+      { "label": { "en": "Teach the well how to say goodbye", "uk": "Підказати колодязеві, як попрощатися" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Tell people the truth and stand up for the children", "uk": "Розказати людям правду й заступитися за дітей" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Slip the children out and say that the well is tired", "uk": "Вивести дітей потай, а людям сказати, що колодязь стомився" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Now the queue is at the tinker's wagon: everybody has found a pot with a hole in it, and they are willing to wait until his hands heal. The man with the moustache is first, with his cow. The well is silent and its water clean. The water carrier thanks you in coin and takes the children home to eat at a table, like people.", "uk": "До лудильникового воза стоїть черга: у кожного знайшовся дірявий казан, і всі згодні чекати, поки загояться руки. Перший вусатий дядько, і корова з ним. Колодязь мовчить, вода в ньому чиста. Водоноска дякує вам грішми, а дітей веде обідати, за стіл, як людей." },
+    "part": { "en": "The well falls silent. Some still call down and take offence at the echo. The tinker's wagon moves on before his hands have healed, but with a full sack of bread. The water carrier pushes a few coins at you: no more crusts in the bucket.", "uk": "Колодязь замовкає. Дехто ще довго гукає вниз і ображається на луну. Лудильників віз рушає далі, хоч руки в батька не загоїлися, зате з повною торбою хліба. Водоноска тицяє вам кілька монет: шкоринок у відрі більше нема." },
+    "fail": { "en": "Somebody does look down with a lantern, and the shouting starts. The children scramble out and run, dropping pies. People want their coins back, and for some reason they want them from you. By the time it is over, there is no wagon behind the last house.", "uk": "Хтось таки зазирає вниз із ліхтарем, і зчиняється лемент. Діти вискакують нагору й тікають, гублячи пироги. Люди вимагають свої монети назад, і чомусь у вас. Поки сваряться, від чужого воза вже й сліду нема." },
+    "refused": { "en": "Behind you somebody asks the well if you will ever come back. It thinks for a while and says that you may, if you bring bread.", "uk": "За спиною хтось питає колодязь, чи ви ще повернетеся. Той думає й відповідає, що як із хлібом, то хай вертаються." }
+  }
+}

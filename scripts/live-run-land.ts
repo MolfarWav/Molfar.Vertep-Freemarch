@@ -114,7 +114,7 @@ try {
     }
     const a = call(`day ${d + 1}`, "POST", "/land/saves/w1/advance", { minutes: 1440 });
     const k = a.pause && a.pause.kind;
-    if (k) call(`day ${d + 1} pause`, "POST", "/land/saves/w1/resolve", { choice: k === "traveller" ? "talk" : k === "quest" || k === "site" ? "pass" : k === "raid" ? "hide" : "fight" });
+    if (k) call(`day ${d + 1} pause`, "POST", "/land/saves/w1/resolve", { choice: k === "traveller" ? "talk" : k === "quest" || k === "site" || k === "guest" ? "pass" : k === "raid" ? "hide" : "fight" });
   }
   const chronicles: any[] = [];
   for (let i = 0; i < 3; i++) {

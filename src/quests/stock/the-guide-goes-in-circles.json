@@ -1,0 +1,510 @@
+{
+  "id": "the-guide-goes-in-circles",
+  "size": "matter",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "The oak that keeps coming back",
+    "uk": "Дуб, що вертається знову"
+  },
+  "asker": {
+    "en": "A pilgrim who marks trees",
+    "uk": "Прочанин, що дряпає дерева"
+  },
+  "trouble": {
+    "en": "Our guide has brought us past one split oak three times and swears it is a different oak. I scratched it. We paid him, the bread is nearly gone, and our elder has started looking at the rope.",
+    "uk": "Наш проводир утретє виводить нас до того самого розколотого дуба й божиться, що це інший. А я на ньому подряпав хрест. Гроші йому сплачено, хліба обмаль, і старший наш уже позирає на мотузку."
+  },
+  "truth": {
+    "en": "A robber camp sits on the straight road, and the guide's younger brother is in it. Too ashamed to say so, he is leading the pilgrims round until the band moves on.",
+    "uk": "На прямій дорозі став табором розбійницький гурт, а в ньому молодший брат проводиря. Соромлячись признатися, він водить прочан колами, поки гурт не зніметься з місця."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A dozen pilgrims sit under a split oak and argue about whose fault it is. Their elder, a man with a very long staff, wants a culprit before supper. The guide stands apart and whittles a peg that nobody needs.",
+        "uk": "Під розколотим дубом сидить з десяток прочан і з'ясовує, хто винен. Старший, дядько з довжелезним ціпком, хоче знайти винуватця ще до вечері. Проводир стоїть осторонь і стругає нікому не потрібний кілочок."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Read the scratches on the split oak",
+            "uk": "Роздивитися подряпини на дубі"
+          },
+          "approach": "survival",
+          "stake": "time",
+          "gives": "wary",
+          "risks": "tired",
+          "good": {
+            "en": "Three crosses, each fresher than the one before. Beside the first, a boot turned back on purpose: the guide did not stray, he chose the turn.",
+            "uk": "Три хрести, кожен свіжіший за попередній. Біля першого слід чобота, що навмисне звернув назад. Проводир не заблукав, він сам обрав поворот."
+          },
+          "bad": {
+            "en": "Every oak around is split somewhere. You walk from one to another until your calves complain.",
+            "uk": "Кожен дуб довкола десь та розколотий. Ви ходите від стовбура до стовбура, аж литки гудуть."
+          }
+        },
+        {
+          "label": {
+            "en": "Talk the elder out of the rope",
+            "uk": "Відмовити старшого від мотузки"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "sour",
+          "good": {
+            "en": "The elder gives you until morning. The guide saw it and nods to you, the first friendly thing he has done all day.",
+            "uk": "Старший дає вам час до ранку. Проводир це бачить і киває вам, уперше за день по-людськи."
+          },
+          "bad": {
+            "en": "The elder says a man who defends a cheat is half a cheat. The rope stays on his knees.",
+            "uk": "Старший каже, що хто боронить дурисвіта, той сам наполовину дурисвіт. Мотузка лишається в нього на колінах."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave the pilgrims to their oak",
+            "uk": "Лишити прочан із їхнім дубом"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Supper is whatever the guide digs up. He knows every root: which one is sweet, which one makes you wish you had never been born. He peels each with his thumbnail in one long curl, very neatly, and will not meet anyone's eye.",
+        "uk": "На вечерю те, що проводир накопає. Він знає кожен корінець: котрий солодкий, а від котрого пожалкуєш, що на світ народився. Шкурку знімає нігтем одним довгим кучерем, дуже охайно, і нікому в очі не дивиться."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Dig beside him and let him talk",
+            "uk": "Копати поруч і дати йому виговоритися"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "heard",
+          "risks": "shaken",
+          "good": {
+            "en": "Over a stubborn root he mentions that his little one used to steal these from the pot. Then he says no more.",
+            "uk": "Над упертим корінням він обмовляється, що його менший колись тягав такі просто з казана. І замовкає."
+          },
+          "bad": {
+            "en": "You bite the wrong one. Your tongue goes numb and the talk is his alone, all about which root you should have picked.",
+            "uk": "Ви надкушуєте не той. Язик дерев'яніє, і говорить тепер тільки він: про те, який треба було брати."
+          }
+        },
+        {
+          "label": {
+            "en": "Share out your own bread and cheese",
+            "uk": "Поділитися власним хлібом і сиром"
+          },
+          "stake": "coins",
+          "gives": "deal",
+          "good": {
+            "en": "The elder softens with his mouth full. The guide takes his share, wraps it up and hides it away for somebody else.",
+            "uk": "З повним ротом старший добрішає. Проводир бере свою пайку, загортає й ховає, наче для когось іншого."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask why the straight road will not do",
+            "uk": "Спитати, чим не годиться пряма дорога"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "wary",
+          "risks": "sour",
+          "good": {
+            "en": "“Washed out,” he says at once, then “fallen trees”, then “bad water”. Three reasons for one road is two too many.",
+            "uk": "«Розмило», каже він одразу, тоді «повалило дерева», тоді «вода погана». Три причини на одну дорогу, це вже забагато."
+          },
+          "bad": {
+            "en": "He puts down his roots and says that whoever knows better is welcome to lead. Nobody moves.",
+            "uk": "Він кладе коріння й каже, що хто знає краще, хай веде сам. Ніхто не ворушиться."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The fire burns low and the pilgrims snore in several keys. The guide lies under his coat without moving, too well for a man asleep. His satchel is by his head and his boots are still on his feet.",
+        "uk": "Багаття пригасає, прочани хропуть на різні голоси. Проводир лежить під свиткою й не ворухнеться, надто старанно, як на сонного. Торба в нього під головою, а чоботи так і не зняті."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Creep after him when he gets up",
+            "uk": "Скрадатися за ним, коли встане"
+          },
+          "approach": "stealth",
+          "stake": "wound",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "Soon the coat rises and goes off into the hazel, straight toward the road he called washed out. You stay a bush behind.",
+            "uk": "Невдовзі свитка підводиться й іде в ліщину, просто до тієї нібито розмитої дороги. Ви тримаєтеся на кущ позаду."
+          },
+          "bad": {
+            "en": "A dry branch and a face full of thorns. He stops, listens, and goes back to being the soundest sleeper in the world.",
+            "uk": "Суха гілляка, а тоді колючки в обличчя. Він завмирає, дослухається й знову вдає наймертвішого сплюха на світі."
+          }
+        },
+        {
+          "label": {
+            "en": "Ease the satchel from under his head",
+            "uk": "Обережно витягти торбу з-під голови"
+          },
+          "approach": "thievery",
+          "stake": "standing",
+          "gives": "clue",
+          "risks": "suspected",
+          "good": {
+            "en": "Roots, a whetstone and a child's wooden whistle, mended with pitch. Under them lies a heel of bread, saved for somebody.",
+            "uk": "Коріння, брусок і дитяча свищалка, заліплена смолою. А під ними окраєць, для когось прибережений."
+          },
+          "bad": {
+            "en": "His hand closes on the strap without his eyes opening. By morning the whole company hears who goes through bags.",
+            "uk": "Його рука стискає ремінь, хоч очі заплющені. Зранку весь гурт знає, хто порпається в чужих торбах."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit up across the fire and watch him",
+            "uk": "Сісти по той бік вогню й стерегти"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "You watch till your eyelids droop. Just before they shut he opens one eye and sighs: “I am not running off with your money.” You believe that much.",
+            "uk": "Стережете, доки злипаються очі. Наостанок він розплющує одне око й зітхає: «Не втечу я з вашими грошима». Цьому ви вірите."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "At the edge of the wood he climbs a leaning birch and stays there, watching the thin smoke of several fires along the straight road. When somebody over there laughs, high and cracked, he lays his forehead against the bark.",
+        "uk": "На узліссі він видирається на похилу березу й довго дивиться на димки кількох багать уздовж прямої дороги. Коли там хтось сміється, тонко, з надривом, він притуляється чолом до кори."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Count the fires and who sits by them",
+            "uk": "Порахувати багаття й тих, хто біля них"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "won",
+          "risks": "noticed",
+          "good": {
+            "en": "Few men, much laziness, one sentry asleep on a sack. They are packing a cart: this camp will not stay long.",
+            "uk": "Людей мало, ліні багато, вартовий спить на лантуху. Вже вантажать воза, тож довго цей табір не простоїть."
+          },
+          "bad": {
+            "en": "A dog lifts its head your way and keeps it there. You lie in the nettles long enough to know each one.",
+            "uk": "Пес повертає морду в ваш бік і не відвертається. Ви лежите в кропиві так довго, що знайомитеся з кожною стеблиною."
+          }
+        },
+        {
+          "label": {
+            "en": "Call him softly down from the tree",
+            "uk": "Тихо покликати його з дерева"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "He climbs down, scraped and red-eyed. “The thin one by the fire used to sleep with his feet on my back,” he says.",
+            "uk": "Він злазить, подряпаний, з червоними очима. «Отой худий біля вогню колись спав, закинувши на мене ноги», каже."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the morning the guide is back under his coat as if he had never stirred. But there are burrs to his knees, his hair smells of somebody else's smoke, and the supper he never touched is gone.",
+        "uk": "Зранку проводир лежить під свиткою, ніби й не вставав. Тільки реп'яхи в нього по коліна, волосся пахне чужим димом, а вечерю, якої він не торкнувся, мов корова язиком злизала."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Backtrack the burrs to where he went",
+            "uk": "Пройти за реп'яхами туди, де він був"
+          },
+          "approach": "hunting",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "tired",
+          "good": {
+            "en": "The trail ends at a hollow stump near the straight road. The food is inside, and a camp smokes a short shout away.",
+            "uk": "Слід уривається біля трухлявого пня край прямої дороги. Усередині та вечеря, а за один оклик звідти куриться чийсь табір."
+          },
+          "bad": {
+            "en": "The burdock patch is bigger than the county. You come out wearing most of it and knowing nothing.",
+            "uk": "Лопухи тягнуться без кінця. Ви виходите з них, обвішані реп'яхами з голови до п'ят, і нічого не дізнавшись."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask him quietly who got his supper",
+            "uk": "Тихенько спитати, кому дісталася вечеря"
+          },
+          "approach": "healing",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "rift",
+          "good": {
+            "en": "He looks at his nails a long while. “Somebody who never learned to feed himself,” he says, and walks on.",
+            "uk": "Він довго роздивляється нігті. «Тому, хто так і не навчився сам себе годувати», каже й відходить."
+          },
+          "bad": {
+            "en": "He asks whether you count his mouthfuls now, loudly enough to wake the elder.",
+            "uk": "Він питає, чи ви вже й шматки йому лічите, та так гучно, що старший прокидається."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A lanky youth walks into the camp and calls himself a charcoal burner who lost his way. His hands are clean as a clerk's. He counts the bundles, asks who carries the money, and yawns: he seems sick of his own errand.",
+        "uk": "До стоянки прибивається довгов'язий хлопчина й називає себе вуглярем, що збився зі шляху. Руки в нього чисті, як у писаря. Він лічить клунки, питає, в кого гроші, і позіхає, наче йому самому осточортіло це доручення."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sit him down and feed him",
+            "uk": "Посадити його й нагодувати"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "He eats like someone long fed on stolen onions. The guide has turned his back and is busy with a strap that is not broken.",
+            "uk": "Їсть він, як людина, довго годована краденою цибулею. Проводир повернувся спиною й лагодить цілий ремінь."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask where his charcoal pit smokes",
+            "uk": "Розпитати, де курить його яма"
+          },
+          "approach": "lore",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "suspected",
+          "good": {
+            "en": "He cannot say what wood he burns or how long. No charcoal burner alive: he came from the camp to size you up.",
+            "uk": "Він не знає, яке дерево палить і скільки днів. Такий з нього вугляр: прислали з табору приглянутися до вас."
+          },
+          "bad": {
+            "en": "He mumbles about ash and beech, and the elder, who knows nothing of either, scolds you for pestering a poor lad.",
+            "uk": "Він бурмоче щось про ясен і бук, а старший, не тямлячи ні в тому, ні в тому, сварить вас за чіпляння до бідахи."
+          }
+        },
+        {
+          "label": {
+            "en": "Mention the mended whistle",
+            "uk": "Згадати при ньому заліплену свищалку"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "He stops chewing. “I broke that,” he says to nobody, and then remembers that he is a stranger here.",
+            "uk": "Він перестає жувати. «Це ж я її зламав», каже в порожнечу й аж тоді згадує, що він тут чужий."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "Full, the youth lingers. He complains of wet straw, of a leader who snores on the loot, of having to smile at travellers he means to rob. He says all this loudly, toward the guide's back.",
+        "uk": "Наївшись, хлопчина не квапиться. Жаліється на мокру солому, на отамана, що хропе на здобичі, на потребу шкіритися подорожнім перед тим, як їх обібрати. Каже це голосно, в спину проводиреві."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Offer him a place among the pilgrims",
+            "uk": "Покликати його до прочанського гурту"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "won",
+          "risks": "sour",
+          "good": {
+            "en": "He weighs a dry blanket against his share of the loot and finds the share very light. He will tell you when the band sleeps.",
+            "uk": "Він зважує суху ковдру проти своєї пайки зі здобичі, і пайка виявляється легенька. Обіцяє сказати, коли гурт спить."
+          },
+          "bad": {
+            "en": "He laughs that praying is for people with sore feet and nothing to carry, and helps himself to more.",
+            "uk": "Він регоче, що молитви для тих, у кого ноги болять, а нести нема чого, і бере добавку."
+          }
+        },
+        {
+          "label": {
+            "en": "Make him and the guide look at each other",
+            "uk": "Змусити їх двох глянути один на одного"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "inside",
+          "risks": "rift",
+          "good": {
+            "en": "The guide turns round. “You have not washed your ears,” he says, and the youth begins, horribly, to cry.",
+            "uk": "Проводир обертається. «Вуха знову не миті», каже, і хлопчина раптом починає невтішно ревіти."
+          },
+          "bad": {
+            "en": "Neither will. The youth whistles, the guide ties and unties his strap, and the pilgrims stare at all three of you.",
+            "uk": "Жоден не хоче. Хлопчина насвистує, проводир зав'язує й розв'язує ремінь, а прочани витріщаються на вас трьох."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The youth leaves as suddenly as he came, with one long look at the bundles. The guide has gone the colour of a peeled root. He says the company must move at once, and points back the way it came.",
+        "uk": "Гість зникає так само раптово, як з'явився, і наостанок довго міряє оком клунки. Проводир стає блідий, як очищений корінь, каже, що треба негайно рушати, і показує назад, звідки прийшли."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Shadow the visitor to the road",
+            "uk": "Простежити гостя аж до шляху"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "He dawdles, kicks a stump, peels a root with his thumbnail in one long curl, and goes to report to the camp.",
+            "uk": "Він плентається, копає пеньки, нігтем чистить корінець одним довгим кучерем і йде доповідати в табір."
+          },
+          "bad": {
+            "en": "He knows the thickets better than you. You end up in a bog up to the belt while he is already gone.",
+            "uk": "Хащі він знає краще за вас. Ви опиняєтеся по пояс у твані, а його й слід прохолов."
+          }
+        },
+        {
+          "label": {
+            "en": "Have the pilgrims hide the money and bundles",
+            "uk": "Сховати з прочанами гроші й клунки"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "Coins go into loaves and shoes. The guide helps, expert at it, and murmurs that the lad never looked in shoes.",
+            "uk": "Монети йдуть у паляниці й постоли. Проводир помагає дуже вправно й мимрить, що той малий у взуття ніколи не зазирав."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder has had enough of oaks. He calls a court on a fallen log, lays the rope across his lap and asks the guide which way, straight or round. The guide opens his mouth and shuts it again.",
+        "uk": "Старшому досить дубів. Він влаштовує суд на поваленій колоді, кладе мотузку собі на коліна й питає проводиря, куди йти, прямо чи в обхід. Той розтуляє рота й знову стуляє."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Say aloud for him whom he fears to meet",
+            "uk": "Сказати за нього, кого він боїться стріти"
+          },
+          "needs": "heard",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "The guide does not deny it. The women shift along the log and make room for him to sit.",
+            "uk": "Проводир не заперечує. Жінки посуваються на колоді й звільняють йому місце."
+          }
+        },
+        {
+          "label": {
+            "en": "Bluff that you know a third way",
+            "uk": "Збрехати, що знаєте третю стежку"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "opened",
+          "risks": "suspected",
+          "good": {
+            "en": "The elder folds the rope. Out of pure professional pain at your directions, the guide starts correcting you, and draws the whole land in the dust.",
+            "uk": "Старший згортає мотузку. Проводир, не стерпівши ваших вказівок, береться виправляти й малює в поросі всю місцину."
+          },
+          "bad": {
+            "en": "Your third way runs through a lake. The elder notes that there is rope enough for more than one.",
+            "uk": "Ваша стежка веде просто крізь озеро. Старший зауважує, що мотузки стане не на самого проводиря."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the court to eat before it judges",
+            "uk": "Попросити спершу поїсти, а тоді судити"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "No man ties up the only one who can tell supper from poison. The rope goes back into the sack for an hour.",
+            "uk": "Ніхто не в'яже єдиного, хто відрізнить вечерю від отрути. Мотузка на годину повертається в мішок."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The camp on the straight road, the long way with no bread, and the rope. The pilgrims have run out of patience and look to you. The guide waits too, with the face of one who would be glad to be told.",
+      "uk": "Табір на прямій дорозі, довгий обхід без хліба і мотузка. Прочанам урвався терпець, і всі дивляться на вас. Проводир теж чекає з таким лицем, наче радий, якби йому нарешті наказали."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Slip the company past while the band sleeps",
+          "uk": "Провести гурт повз сонних розбійників"
+        },
+        "kind": "risk",
+        "approach": "tactics"
+      },
+      {
+        "label": {
+          "en": "Take the long way and live on roots",
+          "uk": "Піти в обхід і харчуватися корінням"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Bind the guide and keep his fee",
+          "uk": "Зв'язати проводиря й забрати його платню"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Shoes in hand, the pilgrims file past the last snore. At the far milestone a lanky shape catches them up, carrying nothing, and the guide boxes his ear and gives him the bread. The elder pays you handsomely.",
+      "uk": "Тримаючи постоли в руках, прочани чимчикують повз останнє хропіння. Біля дальнього стовпа їх наздоганяє знайома худа постать без жодного вантажу. Проводир дає їй потиличника, а тоді хліба. Старший щедро розраховується з вами."
+    },
+    "part": {
+      "en": "They arrive by the long way, thin and tired of turnips that are not turnips. The guide keeps looking over his shoulder to where the smoke was. The fee is modest, and your pilgrim marks one last tree from habit.",
+      "uk": "Обхідною стежкою вони добираються охлялі й ситі по горло тим, що лише схоже на ріпу. Проводир усе озирається туди, де курів дим. Старший платить вам скромно, а ваш прочанин зі звички дряпає ще одне дерево."
+    },
+    "fail": {
+      "en": "A pot clanks and the night fills with shouting. The pilgrims scatter into the wood and gather again at the split oak without their bundles. The elder has no money left and several opinions about you.",
+      "uk": "Брязкає казанок, і ніч сповнюється криком. Прочани розбігаються лісом і сходяться знову під розколотим дубом, уже без клунків. Грошей у старшого не лишилося, зате про вас є що сказати."
+    },
+    "dark": {
+      "en": "The guide holds out his wrists without a word. You pocket his pay while the company wanders on without him, and whoever meets them later hears how you helped. A root nobody can name makes them very ill that evening.",
+      "uk": "Проводир мовчки підставляє руки. Ви ховаєте його гроші, гурт бреде далі навмання, і кожен стрічний невдовзі чує, як ви їм прислужилися. Увечері всіх скручує від корінця, якого ніхто не вмів назвати."
+    },
+    "refused": {
+      "en": "You take your own road. Some way off you hear the elder asking again which oak this is, and a patient voice answering that it is quite another one.",
+      "uk": "Ви йдете своїм шляхом. Здалеку ще чути, як старший питає, що це за дуб, а терплячий голос запевняє, що геть інший."
+    }
+  }
+}

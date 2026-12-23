@@ -1,0 +1,119 @@
+{
+  "id": "the-fools-treasure",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The simpleton's treasure", "uk": "Скарб простака" },
+  "asker": { "en": "A goose-herd's elder sister", "uk": "Старша сестра гусятника" },
+  "trouble": {
+    "en": "My brother says he dug up a treasure under the old pear tree and somebody took it. The whole village laughs at him. Find it, or else tell him kindly that he dreamed it. He will believe you. He believes everybody.",
+    "uk": "Брат каже, що викопав під старою грушею скарб, а хтось його забрав. Усе село з нього сміється. Знайдіть той скарб або хоч лагідно скажіть йому, що наснилося. Він вам повірить. Він усім вірить."
+  },
+  "truth": {
+    "en": "He did find a pot of old coins. The miller's son took them “to keep them safe”, and has already spent two on a ribbon for a girl who will not look at him.",
+    "uk": "Він таки знайшов глечик старих монет. Мельників син забрав їх «на збереження» й дві вже витратив на стрічку для дівчини, яка на нього й не дивиться."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The goose-herd, a big man with a child's smile, leads you to the old pear tree and shows you the hole. He shows it proudly, the way others show a new roof. Beside it lies a broken pot lid. Two neighbours lean on the fence to watch, and one is already laughing.",
+        "uk": "Гусятник, великий чоловік із дитячою усмішкою, веде вас до старої груші й показує яму. Показує гордо, як інші показують новий дах. Поряд лежить розбита покришка від глечика. Двоє сусідів спираються на тин подивитися, і один уже сміється."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the hole and the lid", "uk": "Оглянути яму й покришку" },
+          "approach": "lore", "stake": "clue",
+          "good": { "en": "The pot was old when the pear tree was young; there is green stain at the bottom of the hole, the kind copper leaves. And beside it, a second set of boot marks, smaller than his.", "uk": "Глечик був старий, ще коли груша була молода; на дні ями зелені плями, які лишає мідь. А поряд ще одні сліди чобіт, менші за його." },
+          "bad": { "en": "By learning alone, the pot could have held a hoard or the thing one empties in the morning. The neighbours on the fence enjoy that very much.", "uk": "Якщо вірити науці, у глечику могло бути що завгодно, від скарбу до того, що виносять зранку. Сусідам на тину це дуже до вподоби." }
+        },
+        {
+          "label": { "en": "Hear his story properly, from the start", "uk": "Вислухати його як слід, від самого початку" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "It is long and full of geese. But he counts the coins on his fingers twice, gets the same both times, and describes a crowned head on them. The neighbours laugh at you now.", "uk": "Розповідь довга й повна гусей. Але монети він двічі лічить на пальцях, і двічі виходить однаково, а ще описує на них голову в короні. Тепер сусіди сміються з вас." }
+        },
+        { "label": { "en": "Side with the neighbours and leave", "uk": "Погодитися з сусідами й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Old coins do not hide well in a village: sooner or later somebody tries to spend one. Here money goes to the baker, the pedlar's tray and the tavern. The goose-herd follows you everywhere, telling everybody you have come about his treasure. Some people stop smiling when he says it.",
+        "uk": "Старі монети в селі добре не сховаєш: рано чи пізно хтось спробує одну витратити. Гроші тут ідуть до пекаря, на лоток рознощика й у корчму. Гусятник ходить за вами слід у слід і кожному розповідає, що ви прийшли по його скарб. Дехто, почувши це, перестає всміхатися."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the baker to show you his takings", "uk": "Умовити пекаря показати виторг" },
+          "approach": "haggling", "stake": "coins", "gives": "lead", "risks": "closed",
+          "good": { "en": "Among the coppers lies one green coin with a crowned head. The baker frowns: the miller's son paid with it, for honey cakes, and was in a great hurry.", "uk": "Серед мідяків лежить одна зелена монета з головою в короні. Пекар хмуриться: нею розплатився мельників син, за медяники, і дуже поспішав." },
+          "bad": { "en": "The baker will open his takings for a price, and the price is an armful of loaves you did not want. Inside is ordinary copper.", "uk": "Пекар покаже виторг лише за плату, а плата це оберемок хлібин, яких вам не треба. Усередині звичайні мідяки." }
+        },
+        {
+          "label": { "en": "Ask the children who was near the pear tree", "uk": "Розпитати дітлахів, хто крутився біля груші" },
+          "approach": "oratory", "stake": "time", "gives": "lead",
+          "good": { "en": "For a handful of nothing the children tell you everything: the miller's son was digging there too, after dark, with his father's spade.", "uk": "Діти за жменю нічого розповідають усе: мельників син теж там копав, коли стемніло, батьковою лопатою." },
+          "bad": { "en": "The children want to know what is in it for them, and when they learn it is nothing, they go back to throwing mud at the geese.", "uk": "Діти хочуть знати, що їм із того буде, а дізнавшись, що нічого, знову кидають у гусей грязюкою." }
+        },
+        {
+          "label": { "en": "Let the goose-herd tell the whole tavern", "uk": "Дозволити гусятникові розповісти всій корчмі" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "The tavern roars. Only one table does not laugh: the miller's son, who suddenly remembers he has to be somewhere else.", "uk": "Корчма регоче. Не сміється тільки один стіл: мельників син, який раптом згадує, що мав бути деінде." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The miller's son is behind the mill, not hiding exactly, just standing where nobody walks. In his hand is a ribbon, very red and very new. He sees you, then the goose-herd behind you, and puts the ribbon behind his back like a small boy.",
+        "uk": "Мельників син стоїть за млином і не те щоб ховається, просто стоїть там, де ніхто не ходить. У руці в нього стрічка, дуже червона й дуже нова. Він бачить вас, тоді гусятника за вашими спинами й ховає стрічку за спину, як мала дитина."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what the ribbon cost", "uk": "Спитати, скільки коштувала стрічка" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Two old coins, he mutters. The rest are safe, he swears, he only took them so the fool would not lose them. He has not yet decided whether he believes that himself.", "uk": "Дві старі монети, бурмоче він. Решта ціла, божиться, він же забрав їх, щоб дурник не загубив. Сам він іще не вирішив, чи в це вірить." },
+          "bad": { "en": "He shouts that you have no right and runs into the mill. A moment later his father comes out, floury and much larger.", "uk": "Він кричить, що ви не маєте права, і тікає до млина. За мить звідти виходить його батько, увесь у борошні й значно більший." }
+        },
+        {
+          "label": { "en": "Let the goose-herd speak to him first", "uk": "Хай гусятник заговорить до нього першим" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "The goose-herd admires the ribbon, says it is very fine, and asks whom it is for. The miller's son goes red to the ears and cannot look at him.", "uk": "Гусятник милується стрічкою, каже, що дуже гарна, і питає, для кого. Мельників син червоніє по самі вуха й не може на нього глянути." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Talk of the treasure has gone round the village, and suddenly a few people remember how kind they always were to the goose-herd. The elder says a find under the pear tree belongs to the village. The goose-herd only wants his pot back, and perhaps to show it to his geese.",
+        "uk": "Чутка про скарб уже обійшла село, і дехто раптом пригадує, який він завжди був добрий до гусятника. Староста каже, що знахідка під грушею належить громаді. А гусятник хоче тільки свій глечик назад, і, може, ще показати його гусям."
+      },
+      "options": [
+        {
+          "label": { "en": "Argue to the elder that a find is the finder's", "uk": "Довести старості, що знахідка належить тому, хто знайшов" },
+          "approach": "lore", "stake": "standing", "gives": "deal", "risks": "closed",
+          "good": { "en": "You recall an old custom, and the elder finds he cannot argue with it in front of everyone. The pot is the goose-herd's, if it can be got back.", "uk": "Ви згадуєте давній звичай, а староста виявляє, що при людях проти нього не попреш. Глечик належить гусятникові, якщо його вдасться повернути." },
+          "bad": { "en": "The elder knows older customs than you do, and longer ones. By the time he stops, half the village agrees with him out of weariness.", "uk": "Староста знає звичаї старіші за ваші, і довші. Поки він договорить, пів села погоджується з ним від утоми." }
+        },
+        {
+          "label": { "en": "Walk the goose-herd home and keep him out of it", "uk": "Відвести гусятника додому й не втягувати його" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "His sister meets you at the gate and holds his hand a long moment. Then she tells you what she did not tell the elder: where the miller's son keeps his things.", "uk": "Сестра зустрічає вас біля хвіртки й довго тримає брата за руку. А тоді каже вам те, чого не сказала старості: де мельників син ховає своє добро." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the end it all comes to the mill. The miller's son has the pot, two coins short; the goose-herd has a big hopeful smile; the elder has his hand out; and the miller stands in the doorway, not yet sure whose side he is on.",
+      "uk": "Зрештою все сходиться біля млина. У мельникового сина глечик, без двох монет; у гусятника велика усмішка, сповнена надії; староста простягає руку; а мельник стоїть у дверях і ще не знає, на чиєму він боці."
+    },
+    "options": [
+      { "label": { "en": "Shame the miller's son into giving it all back", "uk": "Присоромити мельникового сина, щоб віддав усе" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Settle for the sister keeping the pot", "uk": "Домовитися, що глечик берегтиме сестра" }, "kind": "safe" },
+      { "label": { "en": "Take the pot “as the guild's fee” and go", "uk": "Забрати глечик «за послуги гільдії» й піти" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The miller's son hands over the pot and, after a long struggle with himself, the ribbon too. The goose-herd ties the ribbon round his favourite goose. His sister pays you from the pot, the elder gets nothing, and the village has to stop laughing.", "uk": "Мельників син віддає глечик, а після довгої боротьби з собою ще й стрічку. Гусятник пов'язує стрічку на шию улюбленій гусці. Сестра платить вам із глечика, староста не дістає нічого, а селу доводиться перестати сміятися." },
+    "part": { "en": "The pot goes into the sister's chest, two coins short, and the miller promises to make it up in flour. The elder sulks. The goose-herd is happy anyway, and his sister pays you a little, carefully.", "uk": "Глечик опиняється в сестриній скрині, без двох монет, а мельник обіцяє відшкодувати борошном. Староста дметься. Гусятник щасливий і так, а сестра обережно платить вам трохи." },
+    "fail": { "en": "The miller decides whose side he is on, and it is his son's. The pot is “lost”, the goose-herd is told he dreamed it, and this time, hearing it from you, he believes it.", "uk": "Мельник вирішує, на чиєму він боці, і це бік сина. Глечик «загубився», гусятникові кажуть, що йому наснилося, і цього разу, почувши це від вас, він вірить." },
+    "dark": { "en": "You walk off with the pot under your arm, and nobody quite dares to stop you. The goose-herd waves goodbye: he thinks you are taking it somewhere safe.", "uk": "Ви йдете з глечиком під пахвою, і ніхто так і не наважується вас спинити. Гусятник махає вам услід: він думає, що ви несете його кудись у безпечне місце." },
+    "refused": { "en": "Behind you the neighbours are still laughing. The goose-herd is not. He is digging another hole under the pear tree, just in case.", "uk": "Позаду сусіди ще сміються. А гусятник ні. Він копає під грушею нову яму, про всяк випадок." }
+  }
+}

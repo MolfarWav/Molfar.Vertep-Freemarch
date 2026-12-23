@@ -1,0 +1,360 @@
+{
+  "id": "the-red-brook",
+  "size": "adventure",
+  "doors": [
+    "board",
+    "road"
+  ],
+  "title": {
+    "en": "The brook runs red",
+    "uk": "Червоний струмок"
+  },
+  "asker": {
+    "en": "A shepherd with a pink lamb",
+    "uk": "Чабан із рожевим ягням"
+  },
+  "trouble": {
+    "en": "Every dawn the brook comes down red. They say it is blood, nobody will drink, and the butcher has had his window broken. Look at my lamb. Does blood come out that pretty?",
+    "uk": "Щосвітанку струмок тече червоний. Кажуть, кров, воду ніхто не п'є, а різникові вже вибили шибку. Ви гляньте на моє ягня. Хіба кров фарбує так гарно?"
+  },
+  "truth": {
+    "en": "The dyer's widow dyes by night. Guild rule says a widow may not keep the vat, yet her red beats anything her husband made, for it was hers from the first.",
+    "uk": "Вдова фарбаря фарбує поночі. За цеховим статутом вдові чана тримати не вільно, а червінь у неї краща, ніж була в чоловіка, бо від початку була її."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The flock stands in the brook up to its knees, pink to match. Washing on the hedges has turned the colour of boiled crayfish. A small crowd with empty jugs looks from the water to the butcher's apron.",
+        "uk": "Отара стоїть у струмку по коліна, і ноги в неї рожеві. Білизна на тинах стала як варені раки. Гурт із порожніми глеками переводить очі з води на різницький фартух."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Smell and taste the water with care",
+            "uk": "Обережно понюхати й покуштувати воду"
+          },
+          "approach": "healing",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "No iron, no salt. It is earthy and sourish, like a root. Blood does not taste of alum.",
+            "uk": "Ні заліза, ні солі. Віддає землею й кислить, наче корінь. А кров галуном не тхне."
+          },
+          "bad": {
+            "en": "It is not blood, but it is not for drinking either. You spend a while behind the willows.",
+            "uk": "Кров чи ні, а пити це не варто. Ви надовго відлучаєтеся за верби."
+          }
+        },
+        {
+          "label": {
+            "en": "Swear you have seen blood, and this is none",
+            "uk": "Забожитися, що це не кров, бо ви на крові знаєтесь"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "wary",
+          "risks": "suspected",
+          "good": {
+            "en": "The muttering stops. They want to know what it is, then, and give you till the next dawn to say.",
+            "uk": "Гомін стихає. А що ж тоді, питають, і дають вам час до нового світанку."
+          },
+          "bad": {
+            "en": "Someone asks where you saw so much of it, and the jugs edge away from you.",
+            "uk": "Хтось питає, де це ви стільки крові надивилися, і гурт із глеками відсувається."
+          }
+        },
+        {
+          "label": {
+            "en": "Keep your own flasks full and pass by",
+            "uk": "Обійтися своєю баклагою й іти далі"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The butcher sits among the splinters of his window, a large, soft man who faints at a nosebleed, or so his wife says. He has not slaughtered since the fast began, and nobody believes him.",
+        "uk": "Різник сидить серед скалок власної шибки, здоровенний лагідний чоловік, який мліє, щойно в когось піде носом кров, як запевняє жінка. Від самого посту ножа не брав, а віри йому ніхто не йме."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Go over his drain and his buckets",
+            "uk": "Оглянути його стік і відра"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "Dry as a biscuit, and his drain runs away from the brook. He is so grateful that he offers to stand guard at night.",
+            "uk": "Сухо, як у печі, та й стік веде геть від струмка. З удячності різник напрошується чатувати вночі."
+          }
+        },
+        {
+          "label": {
+            "en": "Drip the red on a white stone and watch",
+            "uk": "Капнути червоним на білий камінь і стежити"
+          },
+          "approach": "arcana",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "It dries bright, where blood would go brown. This is a dyer's red, fixed to last.",
+            "uk": "Пляма сохне ясною, а кров побуріла б. Це фарбарська червінь, закріплена навіки."
+          },
+          "bad": {
+            "en": "The stone, the spoon and your fingers turn the same colour, and the neighbours draw conclusions.",
+            "uk": "Камінь, ложка й ваші пальці стають одного кольору, і сусіди роблять висновки."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Upstream stands the late dyer's house, its vat said to be cold since the funeral. Pink children race about the yard in pink shirts, the happiest people in the parish. The widow's hands stay under her apron.",
+        "uk": "Вище за течією стоїть хата покійного фарбаря, де чан, кажуть, вистиг із самого похорону. Подвір'ям гасають рожеві діти в рожевих сорочках, найщасливіші на всю парафію. Вдова тримає руки під фартухом."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Join the children's game and ask away",
+            "uk": "Пристати до дитячої гри й розпитати"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "Their pink comes from paddling before breakfast. Before breakfast, they add, is when mother rinses.",
+            "uk": "Рожеві вони тому, що хлюпаються до сніданку. А до сніданку, додають, мама полоще."
+          }
+        },
+        {
+          "label": {
+            "en": "Get into the shed while she feeds them",
+            "uk": "Залізти в повітку, поки вона їх годує"
+          },
+          "approach": "thievery",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "suspected",
+          "good": {
+            "en": "The latch yields. It smells of wet wool and sour bran inside, and something warm touches your knee.",
+            "uk": "Клямка піддається. Усередині пахне мокрою вовною й квашеними висівками, а коліна торкається щось тепле."
+          },
+          "bad": {
+            "en": "The shed window is a child's size. You stick halfway while the porridge ends.",
+            "uk": "Віконце в повітці під дитину. Ви застрягаєте посередині, а каша тим часом кінчається."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Madder roots hang from the rafters like old men's fingers. The vat is warm under its sacking. On the wall, in chalk, are sums and trials, many seasons of them, older than the widowhood, all in one round hand. Her market slips lie on a shelf.",
+        "uk": "Під сволоком гронами висить корінь марени. Чан під ряднами теплий. На стіні крейдою проби й рахунки, старші за вдівство на багато літ, і все одним круглим письмом. На полиці лежать її базарні записки."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Compare the chalk with her market slips",
+            "uk": "Звірити крейду з її базарними записками"
+          },
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "The same curled tail on every seven. Her husband could not write at all.",
+            "uk": "Той самий закручений хвостик на кожній сімці. А чоловік її грамоти не знав зовсім."
+          }
+        },
+        {
+          "label": {
+            "en": "Unpick how she fixes the colour",
+            "uk": "Розібратися, чим вона закріплює колір"
+          },
+          "needs": "clue",
+          "stake": "standing",
+          "gives": "won",
+          "good": {
+            "en": "Alum, bran, and a second bath nobody in the guild uses. It is why her cloth does not fade.",
+            "uk": "Галун, висівки й друга купіль, якої ніхто в цеху не робить. Тому її сукно й не линяє."
+          }
+        },
+        {
+          "label": {
+            "en": "Wait in the dark and hear her out",
+            "uk": "Дочекатися вдову й вислухати"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "She comes with a candle stub, sees you, and says that the children have to eat from something.",
+            "uk": "Вона заходить із недогарком, бачить вас і каже, що діти ж мають щось їсти."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Behind the house a length of cloth is drying under old sheets, meant to be hidden. A cat drags a corner aside. The red is so deep that the shepherd takes off his hat. Her husband, he says, never got near it.",
+        "uk": "За хатою під старими простирадлами сохне сувій, схований від чужих очей. Кіт лапою стягує ріжок простирадла. Червінь така густа, що чабан скидає шапку. Покійник, каже, і близько такої не мав."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Get the butcher to watch the yard by night",
+            "uk": "Поставити різника чатувати коло подвір'я"
+          },
+          "needs": "ally",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "He reports at cockcrow: the widow, sleeves up, singing, and no help from anyone living or dead.",
+            "uk": "Удосвіта він звітує: вдова, закасавши рукави, співає й порається сама, без живих і мертвих помічників."
+          }
+        },
+        {
+          "label": {
+            "en": "Say you know dyeing and draw her out",
+            "uk": "Удати знавців і викликати її на суперечку"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "honest",
+          "risks": "sour",
+          "good": {
+            "en": "You praise the wrong mordant. She cannot bear it, and corrects you for a quarter of an hour.",
+            "uk": "Ви хвалите не ту протраву. Вона такого не стерпить і добрих пів години вас поправляє."
+          },
+          "bad": {
+            "en": "Your first word about madder is nonsense, and she shuts the door on it.",
+            "uk": "Перше ж ваше слово про марену виявляється дурницею, і двері зачиняються."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the shepherd when the water first turned",
+            "uk": "Спитати чабана, відколи тече червоне"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "The week the last of her husband's bales was sold. Since then, he says, somebody has had nothing else to sell.",
+            "uk": "З того тижня, як продали останній покійників тюк. Відтоді, мовляв, комусь не лишилося чого нести на торг."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The guild's inspector rides in to look into the blood, and stops at a cloth drying behind the widow's fence. He fingers it, holds it to the light, and says he has not seen such work in twenty years. Whose is it?",
+        "uk": "Приїжджає цеховий наглядач розбиратися з кров'ю й застрягає біля сукна, що сохне за вдовиним тином. Мне полотнище, дивиться на світло й каже, що такої роботи не бачив двадцять літ. Чия?"
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Say a trader brought it from far away",
+            "uk": "Сказати, що завіз далекий купець"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "suspected",
+          "good": {
+            "en": "He believes in far away. He would pay well, he says, for more from that trader.",
+            "uk": "У далекі краї він вірить охоче й каже, що за таке сукно добре заплатив би ще."
+          },
+          "bad": {
+            "en": "He asks the trader's name, then why the far cloth is still dripping.",
+            "uk": "Він питає, як звати купця, а далі, чого заморське сукно досі крапає."
+          }
+        },
+        {
+          "label": {
+            "en": "Draw him to praise it at length, before witnesses",
+            "uk": "Розхвалювати з ним при свідках"
+          },
+          "needs": "heard",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "“Master's work,” he declares to the whole lane, three times over, and cannot well swallow it afterwards.",
+            "uk": "«Робота майстра», тричі оголошує він на всю вулицю, і назад цього вже не проковтне."
+          }
+        },
+        {
+          "label": {
+            "en": "Turn the vat's runoff into a ditch",
+            "uk": "Відвести злив із чана в рівчак"
+          },
+          "approach": "healing",
+          "stake": "wound",
+          "gives": "ally",
+          "risks": "tired",
+          "good": {
+            "en": "The brook clears by noon. The widow watches you dig and then brings the best shovel.",
+            "uk": "До полудня струмок світлішає. Вдова дивиться, як ви копаєте, а тоді виносить найкращий заступ."
+          },
+          "bad": {
+            "en": "The ground is all root, and the ditch comes out shaped like a question.",
+            "uk": "Земля сама коріння, і рівчак виходить кривий, як знак питання."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The inspector has his seal out and the village its jugs. He wants a name for the red before he leaves. The widow stands by her gate with her hands, at last, outside the apron.",
+      "uk": "Наглядач дістав печатку, село тримає глеки. Без імені майстра гість не поїде. Вдова стоїть біля хвіртки, і руки нарешті лежать поверх фартуха."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Prove to him the red was always hers",
+          "uk": "Довести, що ця червінь завжди була її"
+        },
+        "kind": "risk",
+        "approach": "arcana"
+      },
+      {
+        "label": {
+          "en": "Clear the butcher and leave the maker unnamed",
+          "uk": "Обілити різника, а майстра не називати"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Sell the inspector her name for silver",
+          "uk": "Продати наглядачеві її ім'я за срібло"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He sets the old root and her cloth side by side, mutters about the statute and finds that it says nothing of a woman who was master before she was widow. He seals her licence on a butcher's block. The children are sorry the brook runs clear, and the widow pays you well.",
+      "uk": "Він кладе поряд корінь і сувій, бурмоче статут і з'ясовує, що про жінку, яка була майстринею ще до вдівства, там мовчок. Дозвіл припечатує на різницькій колоді. Дітям шкода, що вода знов прозора, а вдова щедро платить вам."
+    },
+    "part": {
+      "en": "The red is plant dye, you report, and the village passes the hat for the butcher's window and gives you what is over. The inspector rides off puzzled with a sample. She goes on working by night, further from the water, with one eye on the road.",
+      "uk": "Це рослинна фарба, доповідаєте ви, і різникові на шибку скидаються всім миром, а решту віддають вам. Наглядач їде спантеличений, зі шматком за пазухою. Вона працює далі поночі, подалі від води, і поглядає на шлях."
+    },
+    "fail": {
+      "en": "Your proof stains the inspector's cuffs beyond saving. He reads the statute aloud, has the vat staved in on the spot, and the brook runs its reddest yet. She will not look at any of you.",
+      "uk": "Від вашого доказу манжети наглядача пропадають навіки. Він зачитує статут, велить тут таки розбити чан, і струмок тече червоніший, ніж будь-коли. Вона й не гляне в ваш бік."
+    },
+    "dark": {
+      "en": "He counts coins into your hand and marches to her gate. By evening the vat is split and the recipe is in his saddlebag, to be sold in town under his cousin's mark.",
+      "uk": "Він відлічує вам монети й крокує до хвіртки. Надвечір чан розколотий, а спосіб фарбування записано й сховано в сідельну сумку: у місті його продадуть під клеймом наглядачевого свояка."
+    },
+    "refused": {
+      "en": "You pass the flock on your way out. The lamb follows a little, very pink, and behind it someone is shouting about the butcher again.",
+      "uk": "Виходячи, ви минаєте отару. Ягня, зовсім рожеве, трохи дріботить услід, а позаду знову щось горлають про різника."
+    }
+  }
+}

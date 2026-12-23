@@ -1,0 +1,245 @@
+{
+  "id": "sanctuary-at-the-ring",
+  "size": "matter",
+  "doors": ["board", "road"],
+  "title": { "en": "Hand on the ring", "uk": "Рука на кільці" },
+  "asker": { "en": "A sexton at a chapel door", "uk": "Паламар біля дверей каплиці" },
+  "trouble": {
+    "en": "That poor soul holds the ring on my door, and while he holds it no hand may seize him. The guards just sit and wait for him to nod off. They say he killed the ferry owner's son. Keep him awake till the magistrate, I beg you.",
+    "uk": "Той бідолаха тримається за кільце на моїх дверях, і поки тримається, ніхто не сміє його взяти. Варта сидить і чекає, коли задрімає. Кажуть, він убив сина поромника. Не дайте йому заснути до приїзду судді, благаю."
+  },
+  "truth": {
+    "en": "The son is alive. He hides in the chapel loft from his father's debts and pays the sexton for it, never knowing that another man would be blamed.",
+    "uk": "Син живий. Він ховається від батькових боргів на горищі каплиці й платить паламареві, не знаючи, що звинуватять іншу людину."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A ropemaker hangs from the iron ring of the chapel door, his chin sinking and jerking up. Guards sit round him on sacks, watching like cats at a hole. The sexton, in a coat with shining new buttons, wrings his hands and begs you to keep the man awake.",
+        "uk": "Мотузяр висить на залізному кільці дверей каплиці, підборіддя то падає, то смикається вгору. Навколо на мішках сидить варта й пильнує, мов коти біля нірки. Паламар у каптані з блискучими новими ґудзиками ламає руки: тільки б той не заснув."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold a loud vigil with endless hymns", "uk": "Влаштувати гучне чування з піснеспівами" },
+          "approach": "rites", "stake": "time", "gives": "ally", "risks": "sour",
+          "good": { "en": "Old women join with stools and strong lungs. They declare the ring theirs to watch and will sing whenever you ask.", "uk": "Підтягуються бабусі з ослінчиками й міцними легенями. Вони беруть кільце під свою опіку й готові співати, коли скажете." },
+          "bad": { "en": "You start too low and drag. The ropemaker finds it soothing, and a guard wakes him only by laughing.", "uk": "Ви берете занизько й тягнете. Мотузяра це заколисує, і будить його лише регіт вартового." }
+        },
+        {
+          "label": { "en": "Take turns keeping him talking", "uk": "По черзі заговорювати йому зуби" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He explains rope: hemp, twist, tar. It is dull enough to fell an ox, yet it holds him up, and he calls you friends.", "uk": "Він розповідає про мотузки: коноплі, сукання, смолу. Від цього звалився б і віл, а йому, навпаки, очі тільки ширшають, і вас він уже зве друзями." }
+        },
+        { "label": { "en": "Say that sanctuary is the chapel's business", "uk": "Сказати, що це клопіт самої каплиці" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Between yawns he tells it. He fought the ferry owner's son over a borrowed boat hook, loudly, in front of half the landing. Next morning the young man's skiff floated upside down with his cap beside it. Nobody has found a body.",
+        "uk": "Між позіхами він розповідає. Посварився з поромниковим сином за позичений багор, та так, що чула вся пристань. А вранці човник хлопця плавав догори дном і поруч шапка. Тіла досі не знайшли."
+      },
+      "options": [
+        {
+          "label": { "en": "Examine his knuckles for marks of a fight", "uk": "Оглянути, чи є сліди бійки на руках" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "rift",
+          "good": { "en": "Tar, hemp burns, an old blister. Not a split knuckle anywhere. These hands have hit nothing harder than a table.", "uk": "Смола, опіки від конопель, давній мозоль. Жодної збитої кісточки. Нічого твердішого за стіл ці руки не били." },
+          "bad": { "en": "He thinks you are fitting him for irons and clutches the ring so hard that he will not show you either hand.", "uk": "Йому здається, що ви приміряєте йому кайдани, і він так вчеплюється в кільце, що не показує жодної руки." }
+        },
+        {
+          "label": { "en": "Wade out and inspect the upturned skiff", "uk": "Залізти у воду й оглянути човник" },
+          "approach": "survival", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "Oars tied neatly under the seat, so they would not drift off. A drowning man seldom stops to tidy.", "uk": "Весла акуратно прив'язані під лавкою, щоб не попливли. Потопельникам зазвичай не до порядку." },
+          "bad": { "en": "The hull rolls and cracks you on the shin. You limp back with weed in your boots and nothing else.", "uk": "Човен перевертається й б'є вас по гомілці. Назад ви шкандибаєте з жабуринням у чоботах і без новин." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The captain of the guard strolls up with a jug of dark, heavy ale. “For the poor wretch. To settle him.” The magistrate is expected, and the captain would like the matter tidy before then. His men keep glancing from the jug to the ring.",
+        "uk": "Підходить капітан варти з глеком темного густого пива. «Бідоласі. Щоб заспокоївся». Чекають суддю, а капітанові хочеться все владнати до нього. Його хлопці поглядають то на глек, то на кільце."
+      },
+      "options": [
+        {
+          "label": { "en": "Claim the magistrate comes by the night road", "uk": "Збрехати, що суддя їде нічним шляхом" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The captain pales, buttons his collar and marches half his men off to meet the great man with torches.", "uk": "Капітан блідне, застібає комір і веде пів варти зі смолоскипами назустріч поважному гостеві." },
+          "bad": { "en": "“He writes that he comes by water,” says the captain, showing the letter. He takes a closer seat beside you.", "uk": "«Він пише, що пливе водою», каже капітан і показує листа. А тоді сідає ближче до вас." }
+        },
+        {
+          "label": { "en": "Swap the jug for bitter herb water", "uk": "Підмінити пиво гірким відваром" },
+          "approach": "thievery", "stake": "standing", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The ropemaker drinks, shudders from ears to heels and is more awake than he has been since noon.", "uk": "Мотузяр п'є, здригається від вух до п'ят і прокидається так, як не прокидався з самого обіду." },
+          "bad": { "en": "A sergeant catches your wrist. He makes you drink the ale yourselves, and it is very good, which is the trouble.", "uk": "Десятник ловить вас за руку й змушує самих випити те пиво. Воно дуже добре, і в цьому вся біда." }
+        },
+        {
+          "label": { "en": "Start a dice game to busy the guards", "uk": "Затіяти з вартою гру в кості" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "You lose handsomely. Grateful winners forget the jug, and the captain ends up drinking it himself out of boredom.", "uk": "Ви щедро програєте. Щасливці забувають про глек, і капітан з нудьги випиває його сам." }
+        }
+      ]
+    },
+    {
+      "only_if": "won",
+      "scene": {
+        "en": "With half the guard gone up the road, the door yard grows quiet. In the hush a board creaks overhead, then again, slow as somebody turning over. The sexton coughs very loudly and says the old place has its habits.",
+        "uk": "Коли пів варти подалося на шлях, біля дверей стихає. У тиші вгорі рипить дошка, потім ще раз, поволі, наче хтось перевертається на другий бік. Паламар гучно кашляє й каже, що стара споруда має свої звички."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep to the foot of the loft ladder", "uk": "Підкрастися до драбини на горище" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Crumbs on every rung and a smell of fried onion. Something up there dines well for a draught.", "uk": "Крихти на кожному щаблі й дух смаженої цибулі. Як для протягу, там нагорі харчуються непогано." },
+          "bad": { "en": "The lowest rung shrieks. All creaking stops at once, and the sexton appears with a broom to sweep just there.", "uk": "Найнижчий щабель верещить. Рипіння вмить замовкає, а паламар з'являється з віником замести саме тут." }
+        },
+        {
+          "label": { "en": "Admire the sexton's coat and ask its price", "uk": "Похвалити каптан і спитати, скільки дали" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "“A gift,” he says. Then “an inheritance.” Then he remembers that he is wanted at the candles.", "uk": "«Подарунок», каже він. Далі: «Спадок». А тоді згадує, що його чекають свічки." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The captain keeps every man at the door and ties his hound beside the step to growl the sleeper back against the wall. But the hound has ideas of his own. He sits with his nose pointing up at the chapel roof and drools.",
+        "uk": "Капітан тримає всіх людей біля дверей і прив'язує коло порога пса, щоб гарчанням тиснув бідаку до стіни. Та пес має власні думки. Він сидить, задерши носа до покрівлі каплиці, і пускає слину."
+      },
+      "options": [
+        {
+          "label": { "en": "Befriend the hound and let him show you", "uk": "Подружитися з псом і довіритися носу" },
+          "approach": "taming", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "Slipped from his rope, he trots round the back and whines under a little window where a pie dish is cooling.", "uk": "Відв'язаний, він оббігає каплицю й скиглить під віконцем, на якому стигне миска з-під пирога." },
+          "bad": { "en": "He accepts your crust and your finger together. The captain remarks that the dog is a fine judge.", "uk": "Він приймає скоринку разом із вашим пальцем. Капітан зауважує, що пес добре знається на людях." }
+        },
+        {
+          "label": { "en": "Shadow the sexton when he goes indoors", "uk": "Нишком піти за паламарем досередини" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "He lays a sausage in a basket, covers it with an altar cloth and looks over both shoulders like a schoolboy.", "uk": "Він кладе в кошик ковбасу, накриває її рушником з вівтаря й озирається через обидва плечі, мов школяр." },
+          "bad": { "en": "You bump the poor box. He turns, very hurt, and asks whether guests usually creep about a holy house.", "uk": "Ви зачіпаєте карнавку. Він обертається, дуже ображений, і питає, чи гостям личить скрадатися по святому дому." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Toward evening the sexton slips inside with a covered basket: a whole pie, half a cheese, two pickles. Caught on the threshold, he says it is for the mice. He says it to the ceiling, and his ears turn the colour of beetroot.",
+        "uk": "Під вечір паламар прошмигує всередину з накритим кошиком: цілий пиріг, пів голівки сиру, два огірки. Спійманий на порозі, пояснює, що це мишам. Каже це стелі, а вуха в нього стають буряковими."
+      },
+      "options": [
+        {
+          "label": { "en": "Have him swear to the mice on the altar", "uk": "Хай присягне про мишей перед вівтарем" },
+          "approach": "rites", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "His hand rises and stops halfway. “Not all of them are mice,” he whispers, and sits down on the step.", "uk": "Рука підіймається й зависає на півдорозі. «Не всі вони миші», шепоче він і сідає на приступку." },
+          "bad": { "en": "He is a man of rank in this house, he says, and you are not. He takes the basket and bangs the inner door.", "uk": "У цьому домі, каже він, чин має він, а не ви. Забирає кошик і грюкає внутрішніми дверима." }
+        },
+        {
+          "label": { "en": "Lift the cloth and count the spoons", "uk": "Підняти рушник і перелічити ложки" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "One spoon, a napkin and a comb. Mice in this parish keep themselves very tidy.", "uk": "Ложка, серветка й гребінець. Миші в цій парафії дуже дбають про свій вигляд." }
+        },
+        {
+          "label": { "en": "Say you have heard who walks up there", "uk": "Натякнути, що чули, хто там ходить" },
+          "needs": "lead", "stake": "standing", "gives": "inside",
+          "good": { "en": "He crumples. He will not say a name, having promised, but he leaves the loft key lying where anyone could pick it up.", "uk": "Він не витримує. Імені не назве, бо обіцяв, зате «забуває» ключ від горища там, де його візьме хто завгодно." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "On the step the sexton pours it out. Somebody pays him by the week for the loft, with coins still damp, and he never asked why. “I bought a coat,” he says miserably. “And now that fellow may hang for my silence.”",
+        "uk": "Сидячи на приступці, паламар усе викладає. Хтось платить йому щотижня за горище, і монети ще вогкі, а чого й до чого, він не питав. «Каптан собі купив», каже жалібно. «А того чоловіка тепер повісять, бо я мовчу»."
+      },
+      "options": [
+        {
+          "label": { "en": "Send him up first and follow behind", "uk": "Пустити його вперед і лізти слідом" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "He gives the knock agreed for suppers, two soft and one loud, and the hatch swings up without a question.", "uk": "Він стукає так, як завжди з вечерею, двічі тихо й раз гучно, і ляда відчиняється без жодних запитань." }
+        },
+        {
+          "label": { "en": "Toll the chapel bell as for a burial", "uk": "Задзвонити в дзвін, як по небіжчику" },
+          "approach": "rites", "stake": "time", "gives": "opened", "risks": "shaken",
+          "good": { "en": "Nobody likes hearing his own knell. Overhead somebody cries “Stop that!” and drops a plate.", "uk": "Слухати подзвін по собі неприємно. Нагорі хтось гукає «Та годі вже!» й упускає тарілку." },
+          "bad": { "en": "The rope whips you off your feet. The guards come running, and you must explain who died.", "uk": "Мотузка підкидає вас у повітря. Прибігає варта, і доводиться пояснювати, хто помер." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The ferry owner arrives, sobbing loud enough for both banks, with a mason and a cart. On it lies a gravestone with a carved boat. He wants it set up where the murderer can see it. Just then, up under the roof, somebody sneezes.",
+        "uk": "Приходить поромник і ридає так, що чути на обох берегах. З ним муляр і віз, а на возі надгробок з вирізьбленим човном. Батько хоче поставити його так, щоб убивця бачив. І саме тоді під дахом хтось чхає."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb the wall to the loft window", "uk": "Видертися по стіні до горищного вікна" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "A pale face, a blanket, a dish of crumbs. The face mouths “Please” and unlatches the shutter for you.", "uk": "Бліде обличчя, ковдра, миска з крихтами. Обличчя самими губами каже «прошу вас» і відкидає гачок віконниці." },
+          "bad": { "en": "A shingle comes away in your hand. You land among the guards, and the shutter above clicks shut.", "uk": "Дранка лишається у вас у руці. Ви приземляєтеся посеред варти, а віконниця вгорі клацає." }
+        },
+        {
+          "label": { "en": "Read the unpaid bills stuffed in his hat", "uk": "Прочитати рахунки, заткнуті за його бриль" },
+          "approach": "lore", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "The father owes on the ferry, the ropes and the stone. One note pledges his son's labour to a lender for years.", "uk": "Батько винен за пором, за канати й за сам надгробок. Одна розписка на роки віддає сина в роботу лихвареві." },
+          "bad": { "en": "He snatches back his hat and weeps on you for being heartless. It takes a long while to get free.", "uk": "Він вихоплює бриль і довго ридає вам у плече про вашу безсердечність. Вивільнитися вдається не скоро." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last you are up in the loft. Among the bell ropes sits the ferry owner's son, very much alive and rather fat. His father had promised him to a moneylender, so he upset his own skiff and came here. “Murder? What murder?” he says, with his mouth full.",
+        "uk": "Кінець кінцем ви на горищі. Серед дзвонових мотузок сидить поромників син, цілком живий і навіть погладшалий. Батько пообіцяв його лихвареві, тож хлопець сам перекинув човника й прийшов сюди. «Яке вбивство?» питає він із повним ротом."
+      },
+      "options": [
+        {
+          "label": { "en": "Make him look down at the man on the ring", "uk": "Змусити його глянути на чоловіка внизу" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "He watches the ropemaker's knees give way and catch again. He stops chewing, and it is a while before he swallows.", "uk": "Він дивиться, як мотузярові підгинаються коліна. Перестає жувати й довго не може проковтнути." }
+        },
+        {
+          "label": { "en": "Work out how the debt could be paid off", "uk": "Прикинути, як сплатити той борг" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "A pledge signed for a grown son without his mark is weak. He brightens: the lender may have to settle for coin.", "uk": "Розписка за дорослого сина без його знака мало чого варта. Він веселішає: лихвареві доведеться брати грішми." },
+          "bad": { "en": "Your sums come out worse than his father's. He crawls behind the bell and says he lives here now.", "uk": "Ваші підрахунки виходять гірші за батькові. Він залазить за дзвін і заявляє, що тепер тут живе." }
+        },
+        {
+          "label": { "en": "Set the old singers under his window", "uk": "Поставити під вікном співучих бабусь" },
+          "needs": "ally", "stake": "time", "gives": "opened",
+          "good": { "en": "They sing his funeral hymn with feeling and name his virtues. Nobody can bear that, and he reaches for his boots.", "uk": "Вони з чуттям співають по ньому та перелічують його чесноти. Такого ніхто не витримає, і він тягнеться по чоботи." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The ropemaker's fingers are sliding on the ring and his eyes are shut more than open. The captain has risen, the father stands by his stone, and the loft is just overhead. Whatever is to be shown must be shown now.",
+      "uk": "Пальці мотузяра сповзають з кільця, очі більше заплющені, ніж розплющені. Капітан уже звівся на ноги, батько стоїть біля надгробка, а горище просто над головами. Показувати, що маєте, треба зараз."
+    },
+    "options": [
+      { "label": { "en": "Ring the bell and call the dead man down", "uk": "Вдарити в дзвін і прикликати «покійного»" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Stage his return, dripping, from the river", "uk": "Інсценувати повернення з ріки, мокрим" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Sell the son your silence and let him doze", "uk": "Продати синові мовчання, а той хай спить" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The son walks out into the yard. His father embraces him, then remembers the price of the stone. The ropemaker lets go of the ring and is asleep before his head meets the sack. The captain goes off to polish something, and you are paid.",
+      "uk": "Син виходить на подвір'я. Батько обіймає його, а тоді згадує, скільки віддав за надгробок. Мотузяр відпускає кільце й засинає, ще не торкнувшись головою мішка. Капітан іде щось чистити, а вам платять."
+    },
+    "part": {
+      "en": "The magistrate hears it out, climbs the ladder himself and finds crumbs and a young man under a blanket. The charge is torn up. The ropemaker sleeps on the step, the father argues about debts, and a few coins come your way.",
+      "uk": "Суддя все вислуховує, сам лізе по драбині й знаходить крихти та хлопця під ковдрою. Звинувачення рвуть. Мотузяр спить на приступці, батько сперечається про борги, а вам перепадає дещиця."
+    },
+    "fail": {
+      "en": "The fingers open. The captain has the sleeper bundled off before anyone looks up, and up in the loft nothing is left but a cold pie dish and an open shutter. Nobody pays for a vigil that failed.",
+      "uk": "Пальці розтискаються. Капітан спроваджує сонного, перш ніж хтось гляне вгору, а на горищі тим часом лишаються тільки холодна миска й відчинена віконниця. За невдале чування не платять."
+    },
+    "dark": {
+      "en": "A damp purse passes from the loft into your pocket. Below, the ropemaker dreams at last and wakes in irons. The sexton will not meet your eye, and the old women say aloud what sort of people pass this way.",
+      "uk": "Вогкий капшук переходить з горища у вашу кишеню. Унизу мотузяр нарешті бачить сон, а прокидається в кайданах. Паламар ховає очі, а бабусі вголос кажуть, що то за люди тут тепер ходять."
+    },
+    "refused": {
+      "en": "You leave them round the door, the guards on their sacks and the ropemaker nodding. The sexton looks after you, then up at his roof, and fingers a button.",
+      "uk": "Ви залишаєте їх біля дверей: варту на мішках і мотузяра, що клює носом. Паламар дивиться вам услід, тоді на свій дах і крутить ґудзик."
+    }
+  }
+}

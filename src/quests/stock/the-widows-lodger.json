@@ -1,0 +1,156 @@
+{
+  "id": "the-widows-lodger",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The lodger who owes", "uk": "Постоялець у боргах" },
+  "asker": { "en": "A widow who lets a room", "uk": "Вдова, що здає кімнату" },
+  "trouble": {
+    "en": "My lodger hasn't paid a copper for months, and the street talks of nothing else. I won't throw him out, I'm not a beast. But somebody with authority must make him speak. You'll know how.",
+    "uk": "Мій постоялець уже кілька місяців не платить ані мідяка, і вулиця більше ні про що не говорить. Виганяти не стану, я ж не звір. Але хтось поважний мусить змусити його заговорити. Ви вже знайдете як."
+  },
+  "truth": {
+    "en": "The lodger, a bookbinder, has spent every coin on a ring for her and cannot bring himself to say so. She knows: she saw him at the goldsmith's. She wants someone to make him speak first.",
+    "uk": "Постоялець, палітурник, віддає всі гроші за перстень для неї й ніяк не наважиться сказати. Вона знає: бачила його в золотарки. Їй треба, щоб хтось змусив його заговорити першим."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The widow tells you the trouble in a voice meant for the whole street, and the whole street is at its windows. The lodger, a thin bookbinder, has shut himself in his room and is gluing something very loudly. While she talks the widow keeps knocking on his door: not angrily, more like a woodpecker that expects an answer.",
+        "uk": "Вдова розповідає вам про свою біду голосом, розрахованим на всю вулицю, і вся вулиця стоїть біля вікон. Постоялець, худий палітурник, замкнувся в кімнаті й дуже гучно щось клеїть. Розповідаючи, вдова раз у раз стукає в його двері: не сердито, а як дятел, що чекає відповіді."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk to the bookbinder through the door", "uk": "Поговорити з палітурником крізь двері" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "sour",
+          "good": { "en": "He will pay, he will, very soon. His money is only, how to put it, invested. Bookbinders, as a rule, do not invest.", "uk": "Він заплатить, конче заплатить, і скоро. Просто гроші в нього, як би це сказати, вкладені. А палітурники, як відомо, нічого не вкладають." },
+          "bad": { "en": "He answers with the glue pot: one more loud slap of paper, then silence.", "uk": "Відповідає він клейовим горщиком: ще один гучний ляпас паперу, і тиша." }
+        },
+        {
+          "label": { "en": "Nod along with the gossips at the well", "uk": "Підтакувати пліткаркам біля криниці" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Three tales: he gambles, he has a wife somewhere, he is a spy. All three agree on one thing: he goes out each week with a full purse and comes back with it flat.", "uk": "Три версії: він грає, у нього десь жінка, він шпигун. Одне в усіх трьох сходиться: щотижня він виходить із повним гаманцем, а вертається з порожнім." },
+          "bad": { "en": "You nod a little too hard. By evening the street is saying the guild has come to arrest him for spying.", "uk": "Ви киваєте трохи завзято. До вечора вулиця вже каже, що гільдія прийшла брати його за шпигунство." }
+        },
+        { "label": { "en": "Say that rent is not a matter for blades", "uk": "Сказати, що плата за кімнату не справа для зброї" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last the bookbinder comes out, ink on his cuffs. He swears he lost his money: to a pickpocket, at dice, in a flood, a different misfortune each time he is asked. The widow folds her arms and listens to every one of them with great interest, as if she would quite like to hear another.",
+        "uk": "Нарешті палітурник виходить, манжети в чорнилі. Він божиться, що гроші загубив: кишеньковий злодій, кості, повінь, щоразу інша халепа, як тільки спитаєш. Вдова схрещує руки й слухає кожну з великим інтересом, наче залюбки послухала б іще одну."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow him when he goes out with his purse", "uk": "Піти за ним, коли вийде з гаманцем" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Straight to the goldsmith's. He counts coins on her counter, looks a long time into a little box, and gives it back to her.", "uk": "Просто до золотарки. Він відлічує монети їй на прилавок, довго дивиться в маленьку скриньку й віддає її назад." },
+          "bad": { "en": "He looks round at every corner, and at the third he sees you. He takes a very slow walk to the pond and back.", "uk": "Він озирається на кожному розі, а на третьому помічає вас. І дуже повільно прогулюється до ставка й назад." }
+        },
+        {
+          "label": { "en": "Catch him out between his stories", "uk": "Зловити його на суперечностях" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "He gives up the stories, though not the secret. “I spent it,” he says, “on a thing that isn't finished yet.” The widow studies the ceiling.", "uk": "Від вигадок він відмовляється, але таємниці не видає. «Я їх витратив», каже, «на одну річ, яка ще не готова». Вдова уважно роздивляється стелю." },
+          "bad": { "en": "He goes white and then red, and the widow takes his side against you, sharply.", "uk": "Він біліє, тоді червоніє, а вдова різко стає на його бік проти вас." }
+        },
+        {
+          "label": { "en": "Pay a week of his rent and ask nothing", "uk": "Заплатити за тиждень його постою й нічого не питати" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "He stares as though you had thrown him a rope over a cliff, and promises to explain everything. Later.", "uk": "Він дивиться на вас, ніби ви кинули йому мотузку над прірвою, і обіцяє все пояснити. Згодом." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The goldsmith is a stout woman with a lens on a string. The bookbinder, she says, is her most patient customer: a little every week, for a ring that would not go past his first knuckle. She says this to you, and to the lens, and winks with the other eye.",
+        "uk": "Золотарка, огрядна жінка зі скельцем на шворці, каже, що палітурник її найтерплячіший покупець: щотижня потроху, за перстень, який йому не налізе й на перший суглоб. Каже це вам і скельцю, а другим оком підморгує."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the goldsmith whose finger it was made for", "uk": "Спитати золотарку, на чий палець його робили" },
+          "approach": "haggling", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He brought a ribbon tied in a knot to measure. A widow's ribbon, black, the goldsmith says, and keeps polishing a clean spoon.", "uk": "Він приніс мірку: стрічечку, зав'язану вузликом. Удовину, чорну, каже золотарка й далі полірує чисту ложку." },
+          "bad": { "en": "A goldsmith who gossiped would have no customers. She sells you a polish for your buckles instead, at length.", "uk": "Золотарка, яка пліткує, лишилася б без покупців. Натомість вона довго продає вам засіб для пряжок." }
+        },
+        {
+          "label": { "en": "Look at the ring itself", "uk": "Роздивитися сам перстень" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Plain silver, and on the inside a tiny open book cut with great care. Somebody was not thinking of himself.", "uk": "Просте срібло, а всередині дбайливо вирізьблена крихітна розгорнута книжечка. Хтось думав зовсім не про себе." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The street has made up its mind: the bookbinder gambles, or spies, or both. Children follow him chanting about it. The widow, of all people, chases them off with a broom and then stands in the lane, out of breath, looking cross with herself.",
+        "uk": "Вулиця вже все вирішила: палітурник грає, чи шпигує, чи все разом. Діти ходять за ним і виспівують про це. І саме вдова розганяє їх мітлою, а тоді стоїть у провулку, засапана, і сердиться сама на себе."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the widow why she defends him", "uk": "Спитати вдову, чого вона його боронить" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "“Because he's mine to scold,” she says, and then hears herself, and goes inside without the broom.", "uk": "«Бо сварити його можу тільки я», каже вона, тоді чує себе й іде в хату, забувши мітлу." },
+          "bad": { "en": "She tells you that a guild should mind its own business, and then, to the street, that so should everyone.", "uk": "Вона каже, що гільдії варто пильнувати свого, а тоді вулиці, що й усім іншим теж." }
+        },
+        {
+          "label": { "en": "Peek into his satchel while he sees off the children", "uk": "Зазирнути в його торбу, поки він відганяє дітей" },
+          "approach": "thievery", "stake": "wound", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Glue, thread, and a goldsmith's paper: so much paid, so much still owed, for one silver ring, small size.", "uk": "Клей, нитки й папірець від золотарки: стільки сплачено, стільки ще винен, за один срібний перстень, малий розмір." },
+          "bad": { "en": "The buckle bites like a dog. He turns round to find your hand in his bag and says nothing, which is worse.", "uk": "Пряжка кусається, як пес. Він обертається, помічає вашу руку в торбі та мовчить, а це гірше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Later the widow brings you tea and sits down. She knows. She saw him at the goldsmith's window, trying a ring on his little finger as if it were somebody else's hand. She does not want the rent. She wants him to say it first, because she said it first once in her life and is not doing that again.",
+        "uk": "Згодом вдова приносить вам чаю й сідає поруч. Вона знає. Бачила його крізь вікно золотарки: міряв перстень на мізинець, наче на чужу руку. Плата їй не потрібна. Їй треба, щоб він сказав першим, бо першою вона вже казала раз у житті, і вдруге не буде."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise her he will be made to speak", "uk": "Пообіцяти, що його таки змусять заговорити" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "She nods, pours you more tea than you want, and goes to bed humming, which the street hears and discusses until morning.", "uk": "Вона киває, доливає вам більше чаю, ніж хочеться, і йде спати, наспівуючи, а вулиця це чує й обговорює до ранку." }
+        },
+        {
+          "label": { "en": "Tell her she could just ask him herself", "uk": "Сказати, що вона могла б спитати й сама" },
+          "approach": "healing", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "She laughs for the first time. Perhaps she could, at her age. But not first. Still, she agrees to be in the yard tomorrow.", "uk": "Вона вперше сміється. Може, у її літа й могла б. Але не першою. Утім, погоджується завтра бути на подвір'ї." },
+          "bad": { "en": "Her cup goes down hard. Guildsmen, she says, know a great deal about rent and nothing about anything else.", "uk": "Горнятко стукає об стіл. Гільдійці, каже вона, знаються на платі за постій і більше ні на чому." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The whole street has come to see the debt settled. Somebody has brought sunflower seeds. The bookbinder stands in the yard with his purse turned out, and the shape of a little box shows through his coat. The widow stands opposite with her ledger, waiting. He will not take the box out unless somebody gives him a push.",
+      "uk": "Уся вулиця зійшлася подивитися, як розрахуються з боргом. Хтось приніс насіння. Палітурник стоїть на подвір'ї з вивернутим гаманцем, а крізь каптан проступають обриси маленької скриньки. Навпроти стоїть вдова з книгою записів і чекає. Сам він скриньки не дістане, хіба хтось його підштовхне."
+    },
+    "options": [
+      { "label": { "en": "Get him to say it in his own words", "uk": "Допомогти йому сказати власними словами" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Seize the box “for the debt” so he must explain", "uk": "Забрати скриньку «за борг», щоб мусив пояснити" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Take the ring for the rent, and your fee from it", "uk": "Забрати перстень за постій, а з нього й свою плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He takes out the box, opens it with shaking hands and says, to the street rather than to her, that it is paid for now. She says then he owes her only the rent, and puts out her hand. The ring fits. The street spits out its seeds in disappointment, and the widow pays the guild's fee and a good deal over.",
+      "uk": "Він дістає скриньку, тремтячими руками відкриває й каже, радше вулиці, ніж їй, що тепер усе сплачено. Вона відповідає, що тоді він винен їй тільки за постій, і простягає руку. Перстень пасує. Вулиця розчаровано спльовує лушпиння, а вдова платить гільдії все, що належить, і ще чимало зверху."
+    },
+    "part": {
+      "en": "The box ends up on the table between them, and nobody says a word. She opens it, he looks at his boots, the street hears nothing worth repeating. It will do. The widow pays the fee and closes the gate on the street.",
+      "uk": "Скринька опиняється на столі між ними, і ніхто нічого не каже. Вона відкриває, він дивиться на свої чоботи, вулиця не чує нічого вартого переказу. Хай буде так. Вдова платить, що належить, і зачиняє хвіртку перед вулицею."
+    },
+    "fail": {
+      "en": "He bolts for his room and locks the door, and the street laughs till it chokes on its seeds. The widow sends you off without a coin and with a look that says you made it worse. From the room comes the sound of glue, very loud.",
+      "uk": "Він тікає до кімнати й замикається, а вулиця регоче, аж давиться насінням. Вдова відпускає вас без жодної монети й з поглядом, який каже, що ви все зіпсували. З кімнати лунає клеєння, дуже гучне."
+    },
+    "dark": {
+      "en": "The goldsmith buys the ring back at a fair price, and the rent is paid to the last copper, once your fee is taken. The widow takes the money, counts it and goes inside. The street has something new to talk about, and it is you.",
+      "uk": "Золотарка викуповує перстень за чесну ціну, і за постій сплачено до мідяка, а свою частку ви взяли наперед. Вдова бере гроші, перелічує й іде в хату. Вулиця має нову тему для балачок, і ця тема ви."
+    },
+    "refused": {
+      "en": "You leave the widow at the door, still knocking. Behind it the glue goes on, slap, slap, as if nothing in the world could be settled without it.",
+      "uk": "Ви лишаєте вдову біля дверей, вона й далі стукає. За дверима далі ляпає клей, ніби на світі нічого не владнати без нього."
+    }
+  }
+}

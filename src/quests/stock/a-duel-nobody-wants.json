@@ -1,0 +1,115 @@
+{
+  "id": "a-duel-nobody-wants",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "A duel nobody wants", "uk": "Двобій, якого ніхто не хоче" },
+  "asker": { "en": "The lad who takes the bets", "uk": "Хлопець, що приймає ставки" },
+  "trouble": { "en": "Good people, we are short of a judge! Two fellows are fighting for their honour, there are swords, there is a ring, the bets are placed. But without a judge from outside the bets don't count. All you have to do is wave a kerchief.", "uk": "Люди добрі, нам бракує судді! Двоє б'ються за честь, мечі є, коло є, ставки зроблено. А без чужого судді ставки не рахуються. Усього й роботи, що махнути хусткою." },
+  "truth": { "en": "Each of the fighters has asked his second to stop the duel. Both seconds have bet on blood, and each has lied that the other side will not make peace.", "uk": "Обидва бійці просили своїх секундантів спинити двобій. Обидва секунданти поставили на кров і збрехали, що суперник миритися не хоче." },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the middle of the common two youths stand in a ring with borrowed swords. They have plainly been standing a while: one has a numb arm, the other has a fly on his nose. Their friends are laying wagers all round. The lad who takes the bets asks you to be the judge. Behind each fighter stands his second, cheering him on.",
+        "uk": "Посеред вигону в колі стоять двоє хлопців із позиченими мечами. Стоять, видно, давно: в одного затерпла рука, в другого на носі сидить муха. Довкола б'ються об заклад приятелі. Хлопець, що приймає ставки, просить вас бути суддею. За кожним бійцем стоїть секундант і підбадьорює."
+      },
+      "options": [
+        {
+          "label": { "en": "Inspect the swords, as a judge should", "uk": "Перевірити мечі, як належить судді" },
+          "approach": "tactics", "stake": "wound", "gives": "clue",
+          "good": { "en": "One sword used to hang on a tavern wall and still smells of beer. The other is all rust, and its owner asks hopefully: “Perhaps it won't do?”", "uk": "Один меч висів у шинку на стіні й досі пахне пивом. Другий весь в іржі, і хлопець питає з надією: «Може, він не годиться?»" },
+          "bad": { "en": "The first sword cuts your finger, the second sheds rust into your sleeve. The crowd claps: some blood at last.", "uk": "Перший меч ріже вам пальця, другий сипле іржею в рукав. Гурт плескає: нарешті хоч якась кров." }
+        },
+        {
+          "label": { "en": "Ask each of them what they are fighting for", "uk": "Спитати кожного, за що вони б'ються" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Over an insult. One cannot recall which, the other heard it from his own second. While you are asking, the stakes go up.", "uk": "За образу. Один не пригадує, за яку саме, другий чув її вже від свого секунданта. Доки ви питаєте, ставки ростуть." }
+        },
+        { "label": { "en": "Say that you have no kerchief", "uk": "Сказати, що у вас немає хустки" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "One of the fighters suddenly has to lace his boot, and right beside you. “I sent him to make peace,” he whispers into the boot. “He went. He says the other one won't have it.” On the far side of the ring his opponent has begun to busy himself with a boot too.",
+        "uk": "Одному з бійців раптом треба перев'язати чобіт, і то просто біля вас. «Я ж посилав його миритися», шепоче він у халяву. «Він ходив. Каже, той не хоче». На другому краю кола суперник теж заходився коло чобота."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip across and bend down to the other one", "uk": "Нишком нахилитися й до другого" },
+          "approach": "stealth", "stake": "standing", "gives": "truth", "risks": "noticed",
+          "good": { "en": "The other whispers the very same, word for word. Only in his story it is the first who will not have it.", "uk": "Другий шепоче те саме, слово в слово. Тільки в нього миритися не хоче перший." },
+          "bad": { "en": "A second takes you by the elbow: a judge stands up straight, where he can be seen. The crowd roars that the judge has lost his nerve too.", "uk": "Секундант бере вас під лікоть: суддя має стояти рівно й на видноті. Гурт регоче, що й суддя злякався." }
+        },
+        {
+          "label": { "en": "Advise him to take his time with the boot", "uk": "Порадити йому не квапитися з чоботом" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "It proves to be a very complicated boot. A good deal of time goes by, the crowd grows bored, and some are asking for their money back.", "uk": "Чобіт виявляється дуже складним чоботом. Минає багато часу, гурт нудиться, і дехто вже просить свої гроші назад." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The seconds are pacing out the ring. One takes long steps, the other short ones, but each time they meet in the middle, head to head, and finish the measuring in whispers. The fighters wait at the edges. The fly has moved over to the other one.",
+        "uk": "Секунданти міряють коло кроками. Один ступає широко, другий дрібно, але сходяться вони щоразу посередині, голова до голови, і там щось доміряють пошепки. Бійці чекають по краях. Муха перелетіла до другого."
+      },
+      "options": [
+        {
+          "label": { "en": "Pace the ring along with them", "uk": "Поміряти коло разом із ними" },
+          "approach": "deceit", "stake": "standing", "gives": "truth",
+          "good": { "en": "“Mine has begged for peace three times.” “Mine twice. Say he refuses.” Then they notice you and begin to whistle.", "uk": "«Мій уже тричі просив миру». «Мій двічі. Кажи, що не згоден». Тут вас помічають і починають насвистувати." },
+          "bad": { "en": "You are asked not to tread on the line. Now it must all be measured again, and it is not the seconds that the crowd is hissing.", "uk": "Вас просять не топтати лінію. Тепер усе доводиться міряти наново, і гурт свистить уже не секундантам." }
+        },
+        {
+          "label": { "en": "Propose that they fight with sticks", "uk": "Запропонувати битися на палицях" },
+          "approach": "leadership", "stake": "wound", "gives": "opened",
+          "good": { "en": "The fighters agree so quickly that one drops his sword on his own foot. The seconds say “no” with one voice.", "uk": "Бійці погоджуються так швидко, що один упускає меч собі на ногу. Секунданти в один голос кажуть «ні»." },
+          "bad": { "en": "The crowd is outraged: nobody has bet on sticks! Somebody throws one at you, to show that it is no weapon at all.", "uk": "Гурт обурюється: на палиці ніхто не ставив! Хтось кидає у вас палицею, щоб показати, яка це несерйозна зброя." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lad with the bets shows you his tally board. Some notches are for the one, some for the other, and the two longest rows stand “for blood”. Beside them are the same marks that both seconds have stitched on their sleeves. Nobody has bet on peace. “Who would bet on a thing like that?” wonders the lad.",
+        "uk": "Хлопець зі ставками показує вам дощечку із зарубками. Є за першого, є за другого, а найдовші два рядки стоять «за кров». Коло них ті самі значки, що вишиті на рукавах в обох секундантів. На мир не поставив ніхто. «А хто ж на таке ставить?» дивується хлопець."
+      },
+      "options": [
+        {
+          "label": { "en": "Bet on peace", "uk": "Поставити на мир" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The lad reckons, turns pale and reckons again. If you win, it is the seconds who pay. All at once he is most polite to you.", "uk": "Хлопець лічить, блідне й лічить знову. Якщо ви виграєте, платитимуть секунданти. Він раптом стає до вас дуже ґречний." }
+        },
+        {
+          "label": { "en": "Filch the board and show it to the fighters", "uk": "Поцупити дощечку й показати бійцям" },
+          "approach": "thievery", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The fighters study the notches, and then each turns round to look at his second. The swords slowly sink.", "uk": "Бійці розглядають зарубки, тоді кожен обертається до свого секунданта. Мечі помалу опускаються." },
+          "bad": { "en": "“The judge is stealing the bank!” The board is taken from you, and you have to turn out your pockets with everybody looking on.", "uk": "«Суддя краде касу!» Дощечку у вас відбирають, а кишені доводиться вивертати на очах у всіх." }
+        },
+        {
+          "label": { "en": "Take the seconds behind a bush for a talk", "uk": "Відвести секундантів за кущ на розмову" },
+          "approach": "intimidation", "stake": "wound", "gives": "inside",
+          "good": { "en": "Behind the bush they understand nothing at first, and then they do. One of them even offers you a third.", "uk": "За кущем вони спершу нічого не розуміють, а потім розуміють. Один навіть пропонує вам третину." },
+          "bad": { "en": "The bush turns out to be a blackthorn, and the seconds know every branch of it. You come back scratched and without an answer.", "uk": "Кущ виявився терном, а секунданти знають тут кожну гілку. Повертаєтеся ви подряпані й без відповіді." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The crowd claps: it is time. The seconds have moved in close behind the fighters, in case they should change their minds. The two with the swords look at your kerchief, and both, very slightly, shake their heads.",
+      "uk": "Гурт плескає в долоні: пора. Секунданти поставали бійцям за спинами, щоб ті, бува, не передумали. Двоє з мечами дивляться на вашу хустку, і обидва ледь помітно хитають головами."
+    },
+    "options": [
+      { "label": { "en": "Declare that by custom the seconds fight first", "uk": "Оголосити, що за звичаєм починають секунданти" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Have each of them repeat the insult aloud", "uk": "Звеліти кожному вголос повторити образу" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Bet on blood and wave the kerchief", "uk": "Поставити на кров і махнути хусткою" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "It grows very quiet. Then one second recalls that the other side was, it seems, not against peace. The other recalls it even faster. The youths shake hands and carry the sword back to its wall in the tavern. The judge is due a share of the bank, and it is paid by the two who had bet on blood.", "uk": "Стає дуже тихо. Потім один секундант пригадує, що суперник, здається, був не проти миру. Другий пригадує це ще швидше. Хлопці тиснуть один одному руки й несуть меч назад у шинок, на стіну. Судді належить частка з каси, і платять її ті двоє, що ставили на кров." },
+    "part": { "en": "There are a few blows after all, mostly at the grass. Then one treads on his own bootlace and falls, the other gives him a hand up, and that is the end of it. Whether a split lip counts as blood, the crowd will argue for a long time. The judge gets only coppers, but both of them walk home on their own legs.", "uk": "Кілька ударів таки є, здебільшого по траві. Тоді один наступає на власного шнурка й падає, другий подає йому руку, і на тому все. Чи розбита губа рахується за кров, гурт сперечається ще довго. Судді дістаються самі мідяки, зате додому обидва йдуть на своїх ногах." },
+    "fail": { "en": "They do not hear you out: somebody has waved a kerchief of his own. It does not take long. One sits on the grass and holds his shoulder, the other kneels beside him and keeps saying that he did not mean it. The seconds count their winnings. Nobody calls the judge to the reckoning.", "uk": "Вас не дослухали: хтось махнув своєю хусткою. Усе триває недовго. Один сидить на траві й тримається за плече, другий стоїть навколішки поруч і повторює, що не хотів. Секунданти рахують виграш. Суддю ніхто не кличе до розрахунку." },
+    "dark": { "en": "The kerchief falls. There is a short clink, and the same kerchief is used to bind up one lad's arm. The other has thrown down his sword and will not leave him. The bank is split in three: two shares for the seconds and one for you. During the sharing everyone takes care not to look that way.", "uk": "Хустка падає. Коротко дзенькнуло, і ось уже нею перев'язують руку одному з хлопців. Другий кинув меч і не відходить від нього. Касу ділять на три частки: дві секундантам, одну вам. За поділом у той бік намагаються не дивитися." },
+    "refused": { "en": "Somebody else, of course, has a kerchief. You walk away, and behind you there is a long argument about who should wave it. The two in the ring are in no hurry. They seem willing to wait until they are old.", "uk": "Хустка, звісно, знаходиться в когось іншого. Ви відходите, а позаду довго сперечаються, хто махатиме. Двоє в колі не квапляться. Здається, вони згодні чекати хоч до старості." }
+  }
+}

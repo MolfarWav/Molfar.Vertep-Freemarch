@@ -1,0 +1,141 @@
+{
+  "id": "the-rival-inns",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "Two inns, one recipe", "uk": "Дві корчми, один рецепт" },
+  "asker": { "en": "A taster with a spoon", "uk": "Куштувальник із ложкою" },
+  "trouble": {
+    "en": "The two inns on this road are holding a cooking match, and I am the judge. I must be fair. I have been paid to be fair by both of them, you see, and now whatever I say, I am a cheat. Get me out of this.",
+    "uk": "Дві корчми на цій дорозі влаштовують змагання куховарів, а я суддя. Я мушу бути справедливим. Бачте, мені за справедливість заплатили обидві, і тепер хай що скажу, я шахрай. Витягніть мене з цього."
+  },
+  "truth": {
+    "en": "The keepers are brother and sister. Each claims their late mother's recipe, and each cooks it a little wrong, because she left each of them only half.",
+    "uk": "Корчмарі брат і сестра. Кожне вважає мамин рецепт своїм, і кожне готує трохи не так, бо мати лишила кожному лише половину."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two inns face each other across the road, so close a cat could cross in one leap, and their keepers have not spoken in years. Each has hung a board: “The real one” on the left, “The first one” on the right. The taster sits on a milestone between them, holding two purses and a spoon.",
+        "uk": "Дві корчми стоять одна навпроти одної через дорогу, так близько, що кіт перестрибне, а господарі не розмовляють уже багато років. Кожна почепила дошку: ліворуч «Справжня», праворуч «Перша». Куштувальник сидить на придорожньому камені між ними, тримаючи два гаманці й ложку."
+      },
+      "options": [
+        {
+          "label": { "en": "Taste from both pots", "uk": "Скуштувати з обох казанів" },
+          "approach": "herbalism", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Both are very good and both are wrong. The left one wants something sour it lacks, the right one something sweet. Together, you suspect, they would make one dish.", "uk": "Обидві страви дуже добрі, і обидві не такі. Лівій бракує якоїсь кислинки, правій якоїсь солодкості. Разом, здається вам, вийшла б одна страва." },
+          "bad": { "en": "The left pot is peppered for enemies and you are not ready. You weep, and each keeper takes it as praise for the other.", "uk": "Лівий казан наперчено для ворогів, і ви до такого не готові. Ви плачете, а кожен із корчмарів вважає це похвалою суперникові." }
+        },
+        {
+          "label": { "en": "Ask the taster why he took both purses", "uk": "Спитати куштувальника, навіщо він узяв обидва гаманці" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He took the first because he was afraid of the brother, and the second because he was afraid of the sister. He is afraid of everyone, he admits, except soup.", "uk": "Перший узяв, бо боявся брата, а другий, бо боявся сестри. Він узагалі всіх боїться, зізнається він, окрім юшки." }
+        },
+        { "label": { "en": "Tell him to sort it out himself", "uk": "Сказати, хай сам розбирається" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The brother keeps the left inn, loud and red-faced, and salts everything twice. The sister keeps the right, thin and exact, and measures with a thimble. Each comes out in turn to tell you the other stole their mother's recipe on the day of the funeral. Each tells it the same way, word for word.",
+        "uk": "Ліву корчму тримає брат, гучний і червонолиций, що все солить двічі. Праву сестра, худа й точна, що міряє наперстком. Кожне по черзі виходить розповісти, що друге вкрало мамин рецепт у день похорону. І обоє розповідають однаково, слово в слово."
+      },
+      "options": [
+        {
+          "label": { "en": "Poke about the brother's kitchen", "uk": "Понишпорити на братовій кухні" },
+          "approach": "stealth", "stake": "standing", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Behind the salt crock, wrapped in oilcloth, a scrap of paper in an old woman's hand: the first half of a recipe, torn neatly down the middle.", "uk": "За макітрою з сіллю, загорнутий у церату, клапоть паперу, списаний старечою рукою: перша половина рецепта, акуратно розірвана посередині." },
+          "bad": { "en": "The brother finds you among his pots and carries you out by the collar like a kitten. He will not forget your faces.", "uk": "Брат знаходить вас серед своїх горщиків і виносить за комір, мов кошенят. Ваших облич він не забуде." }
+        },
+        {
+          "label": { "en": "Help the sister measure, and let her talk", "uk": "Допомогти сестрі відміряти й дати їй виговоритися" },
+          "approach": "oratory", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "She talks of her mother, who cooked without measuring and drove her mad. The thimble, she says, is so she can never get it wrong. She gets it wrong every day.", "uk": "Вона розповідає про матір, яка готувала без мірок і цим доводила її до сказу. Наперсток, каже вона, щоб ніколи не помилитися. А помиляється вона щодня." },
+          "bad": { "en": "You spill the thimble. She looks at you as at a ruined sauce and asks you, very calmly, to wait outside.", "uk": "Ви розсипаєте наперсток. Вона дивиться на вас, як на зіпсовану підливу, і дуже спокійно просить почекати надворі." }
+        },
+        {
+          "label": { "en": "Buy a bowl from each and eat slowly", "uk": "Купити по мисці в кожного й їсти поволі" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The brother watches you eat his, the sister watches you eat hers, and for once in many years both of them are looking at one table.", "uk": "Брат дивиться, як ви їсте його страву, сестра, як ви їсте її, і вперше за багато років обоє дивляться на один стіл." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Half a recipe is no recipe. If the brother has the first half, somebody has the second. The sister's inn has a cellar, a chimney and an old dresser with a locked drawer, and the sister herself has gone to the well.",
+        "uk": "Половина рецепта ще не рецепт. Якщо в брата перша половина, то в когось є й друга. У сестриній корчмі є льох, комин і старий креденс із замкненою шухлядою, а сама сестра пішла по воду."
+      },
+      "options": [
+        {
+          "label": { "en": "Open the dresser's drawer", "uk": "Відімкнути шухляду креденса" },
+          "approach": "thievery", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Inside, in a clean cloth, lies the second half, torn to match. The two would fit like a broken plate. The sister keeps it with her mother's thimble.", "uk": "Усередині, загорнута в чисту хустинку, лежить друга половина, розірвана якраз до пари. Обидві склалися б, як розбита тарілка. Сестра тримає її разом із маминим наперстком." },
+          "bad": { "en": "The lock gives at the very moment the sister comes back with her bucket. She does not shout. She sets the bucket down very slowly.", "uk": "Замок піддається саме тієї миті, коли сестра повертається з відром. Вона не кричить. Вона дуже повільно ставить відро на підлогу." }
+        },
+        {
+          "label": { "en": "Ask the sister outright for her half", "uk": "Прямо попросити в сестри її половину" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "She stares, then laughs, short and bitter. So he has a half too. All these years she thought he had the whole of it and cooked it wrong to spite her.", "uk": "Вона вражено дивиться, а тоді коротко й гірко сміється. Отже, і в нього половина. Усі ці роки вона думала, що в нього цілий рецепт і він навмисне готує не так, їй на зло." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "With nothing in hand, you are left with the two keepers and their story, told twice word for word. The brother's boy and the sister's girl play together behind the woodpile, where neither parent can see them. They know a great deal about both kitchens.",
+        "uk": "Без жодного доказу в руках вам лишаються двоє корчмарів і їхня історія, розказана двічі слово в слово. Братів хлопчик і сестрина дівчинка граються разом за дровітнею, де жоден із батьків їх не бачить. Про обидві кухні вони знають чимало."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the children what their grandmother cooked", "uk": "Спитати дітей, що готувала бабуся" },
+          "approach": "oratory", "stake": "time", "gives": "clue",
+          "good": { "en": "Both say she cooked it sour and sweet at once, and gave each parent half the paper so they would have to cook together. Neither ever did.", "uk": "Обоє кажуть, що вона готувала кисло й солодко водночас і дала кожному з батьків по половині папірця, щоб довелося куховарити разом. Ніхто з них так і не спробував." },
+          "bad": { "en": "The children decide you are spies from the other inn, from both at once, and pelt you with woodchips until you go.", "uk": "Діти вирішують, що ви шпигуни з другої корчми, з обох одночасно, і закидають вас трісками, доки не підете." }
+        },
+        {
+          "label": { "en": "Keep an eye on both kitchens from the road", "uk": "Стежити з дороги за обома кухнями" },
+          "approach": "scouting", "stake": "time", "gives": "opened",
+          "good": { "en": "At the same moment each keeper slips out the back with a pinch of something and a guilty look. The brother adds honey, the sister vinegar. Each fixing the dish, each in secret.", "uk": "Тієї ж миті кожне з корчмарів вислизає через чорний хід із дрібкою чогось і винуватим виглядом. Брат додає меду, сестра оцту. Обоє виправляють страву, і обоє потай." },
+          "bad": { "en": "You watch so long that both keepers come out to ask what you will order. You order nothing and lose the trust of both.", "uk": "Ви стежите так довго, що обоє корчмарів виходять спитати, що замовлятимете. Ви нічого не замовляєте й утрачаєте довіру обох." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The match is set for the middle of the road. Two tables, two pots, two keepers who will not look at each other, and the taster between them sweating into his spoon. A crowd of carters has gathered, because a quarrel is free and the soup is cheap.",
+        "uk": "Змагання призначено посеред дороги. Два столи, два казани, двоє корчмарів, що не дивляться одне на одного, а посередині куштувальник, що пітніє над ложкою. Зібралися візники, бо сварка безкоштовна, а юшка дешева."
+      },
+      "options": [
+        {
+          "label": { "en": "Make the taster give both purses back, in public", "uk": "Змусити куштувальника при всіх повернути обидва гаманці" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He does it with shaking hands, and both keepers go red at once, the same red. The carters cheer, mostly for the scandal.", "uk": "Він робить це тремтячими руками, і обоє корчмарів червоніють одночасно, однаково. Візники радіють, здебільшого скандалові." },
+          "bad": { "en": "He clutches the purses to his chest and squeaks that you are robbing him. The carters take his side, on principle.", "uk": "Він притискає гаманці до грудей і пищить, що ви його грабуєте. Візники з принципу стають на його бік." }
+        },
+        {
+          "label": { "en": "Carry a spoon from each pot to the other keeper", "uk": "Піднести кожному корчмареві ложку з чужого казана" },
+          "approach": "tactics", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "The brother tastes and says nothing. The sister tastes and puts her thimble down. Each knows what the other's pot is missing, and it is just what their own has.", "uk": "Брат куштує й мовчить. Сестра куштує й відкладає наперсток. Кожне знає, чого бракує чужому казанові, і саме це є в їхньому власному." },
+          "bad": { "en": "The brother knocks the spoon away and the soup lands on you, hot. The sister will not even open her mouth.", "uk": "Брат вибиває ложку, і гаряча юшка опиняється на вас. Сестра навіть рота не розтуляє." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The taster must speak. The carters are waiting, the keepers are waiting, the two pots are going cold. Whatever is said now will be retold at every inn along this road, and there are, of course, only two.",
+      "uk": "Куштувальник мусить сказати своє. Візники чекають, корчмарі чекають, обидва казани холонуть. Що б не прозвучало зараз, переказуватимуть у кожній корчмі на цій дорозі, а їх тут, звісно, лише дві."
+    },
+    "options": [
+      { "label": { "en": "Pour both pots into one and let the road judge", "uk": "Злити обидва казани в один, і хай судить дорога" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Declare a draw and send the taster home", "uk": "Оголосити нічию й відпустити куштувальника" }, "kind": "safe" },
+      { "label": { "en": "Sell the verdict to whoever pays more", "uk": "Продати вирок тому, хто більше дасть" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The two pots go into one, sour and sweet, and the carters fall silent with spoons in their mouths. The brother and sister stand on either side and say, at the same moment, “That's hers.” Nobody knows which of them means whom. Both pay you, and both boards come down.", "uk": "Два казани зливають в один, кисле й солодке разом, і візники замовкають із ложками в ротах. Брат і сестра стоять обабіч і водночас кажуть: «Це її». Хто з них кого має на увазі, ніхто не знає. Обоє вам платять, і обидві дошки знімають." },
+    "part": { "en": "A draw is declared, which pleases nobody and offends nobody. The taster goes home without either purse, the keepers go back to their kitchens, and each pays you a little, so as not to be outdone.", "uk": "Оголошують нічию, яка нікого не тішить і нікого не ображає. Куштувальник іде додому без обох гаманців, корчмарі повертаються на свої кухні, і кожне платить вам трохи, аби не відстати від другого." },
+    "fail": { "en": "The taster panics and names the brother, then the sister, then the brother again. Both pots are kicked over, the carters cheer the brawl, and the boards on both inns now say something much ruder.", "uk": "Куштувальник панікує й називає брата, тоді сестру, тоді знову брата. Обидва казани перекинуто, візники вітають бійку, а на дошках обох корчем тепер написано щось значно грубіше." },
+    "dark": { "en": "The sister bids higher, and the taster, with your help, finds her soup divine. The brother takes his board down himself. You leave with a share of the purse and a sour taste in your mouth.", "uk": "Сестра дає більше, і куштувальник за вашою допомогою визнає її страву божественною. Брат сам знімає свою дошку. Ви йдете з часткою гаманця й кислим присмаком у роті." },
+    "refused": { "en": "Behind you the taster still sits on the milestone with two purses and a spoon. As far as anyone knows, he is sitting there yet.", "uk": "Позаду куштувальник так і сидить на камені з двома гаманцями й ложкою. Скільки відомо, сидить там і досі." }
+  }
+}

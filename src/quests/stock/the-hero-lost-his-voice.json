@@ -1,0 +1,173 @@
+{
+  "id": "the-hero-lost-his-voice",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The hero who lost his voice", "uk": "Герой без голосу" },
+  "asker": { "en": "Mistress of a travelling theatre", "uk": "Господиня мандрівного театру" },
+  "trouble": {
+    "en": "I've a barn full of people, the takings are taken and already eaten, and my leading man has suddenly gone mute. He points at his throat and blinks. Save the show, I beg you: this audience is blacksmiths to a man.",
+    "uk": "У мене повна клуня глядачів, гроші за вхід узято й уже проїдено, а головний герой раптом онімів. Показує на горло й кліпає. Рятуйте виставу, бо глядачі тут усі як один ковалі."
+  },
+  "truth": {
+    "en": "The actor's voice is fine. In the front row he saw a man he once cheated at cards, and he is afraid of being recognised.",
+    "uk": "З голосом усе гаразд. Актор побачив у першому ряду чоловіка, якого колись нечесно обіграв у карти, і боїться, що той його впізнає."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Behind a curtain sewn from two blankets the audience is stamping. The hero, in a tin crown, sits on a throne, points at his throat and spreads his hands. The mistress of the theatre begs you to bring back his voice, or at least to think how to play without it. She can't return the money: they have eaten it, with mustard.",
+        "uk": "За завісою, зшитою з двох ковдр, тупотять глядачі. Герой у бляшаній короні сидить на троні, показує на горло й розводить руками. Господиня театру благає повернути йому голос або хоч придумати, як грати без нього. Гроші віддати вона не може: їх уже з'їли, з гірчицею."
+      },
+      "options": [
+        {
+          "label": { "en": "Look down the hero's throat", "uk": "Зазирнути героєві в горло" },
+          "approach": "healing", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "The throat is pink and healthy enough to show at a fair. The hero remembers himself and coughs, very unconvincingly.", "uk": "Горло рожеве й здорове, хоч на ярмарку показуй. Герой спохоплюється й кашляє, дуже непереконливо." },
+          "bad": { "en": "The hero bites you. Not out of malice, he explains by signs, but from nerves.", "uk": "Герой вас кусає. Не зі зла, пояснює він на мигах, а від хвилювання." }
+        },
+        {
+          "label": { "en": "Go out to the audience and play for time", "uk": "Вийти до глядачів і потягти час" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "You tell them who is the king and who is going to die. The blacksmiths ask for the king to die first, and sit down to wait.", "uk": "Ви розповідаєте, хто тут король, а хто помре. Ковалі просять, щоб король помер першим, і сідають чекати." },
+          "bad": { "en": "A cabbage flies out of the audience. The mistress catches it, looks it over and puts it in her bag, and lets you go.", "uk": "З зали летить капустина. Господиня ловить її, оглядає й ховає в торбу, а вас відпускає." }
+        },
+        { "label": { "en": "Suggest that they put on something silent", "uk": "Порадити їм поставити щось мовчазне" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The hero writes on a shield in chalk: “Voice gone for ever. Perhaps until tomorrow.” After some thought he adds: “No doctors.” The prompter whispers to you that not long ago he was singing into an empty barrel, for the echo. Behind the curtain they have started to clap, slowly and all together.",
+        "uk": "Герой пише крейдою на щиті: «Голос пропав назавжди. Може, до завтра». Подумавши, дописує: «Без лікарів». Суфлерка шепоче вам, що ще недавно він співав у порожній діжці, бо там луна. За завісою вже плещуть, повільно й усі разом."
+      },
+      "options": [
+        {
+          "label": { "en": "Dose him with a brew of onion and pepper", "uk": "Напоїти його відваром із цибулі й перцю" },
+          "approach": "herbalism", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "He swallows, and out of him comes a pure and velvety “oh”. The prompter raises an eyebrow. The hero covers his mouth with his crown.", "uk": "Він ковтає, і з нього виривається чисте, оксамитове «ох». Суфлерка зводить брову. Герой затуляє рота короною." },
+          "bad": { "en": "The hero drinks it bravely, to the bottom. It is everybody standing near who weeps, you first.", "uk": "Герой п'є мужньо, до дна. Плачуть натомість усі, хто стояв поруч, і ви перші." }
+        },
+        {
+          "label": { "en": "Creep up behind him and bark in his ear", "uk": "Підкрастися ззаду й гаркнути йому у вухо" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "“Help!” cries the hero, in a baritone that shakes dust from the rafters. Then he gives you a sad look and writes: “That was an echo.”", "uk": "«Рятуйте!» кричить герой таким баритоном, що з крокв сиплеться порох. Тоді сумно дивиться на вас і пише: «Це луна»." },
+          "bad": { "en": "The hero is mute but not slow. The wooden sword turns out to be far from light.", "uk": "Герой німий, але не повільний. Дерев'яний меч, як виявилося, зовсім не легкий." }
+        },
+        {
+          "label": { "en": "Look through the hole in the curtain for what scared him", "uk": "Глянути крізь дірку в завісі, що його так налякало" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "It is something in the front row. One man there is staring straight at the hole, as if he knew there was somebody on this side.", "uk": "Дивиться він на перший ряд. Один чоловік там утупився просто в дірку, наче знає, що по цей бік хтось є." },
+          "bad": { "en": "There is only one hole, and somebody on the other side is already looking through it. You spend a long time eye to eye.", "uk": "Дірка одна, і з того боку в неї вже хтось дивиться. Ви довго дивитеся одне одному в око." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Now that he is caught, the hero whispers, looking over his shoulder. His voice is where it always was. But in the front row sits a man from whom he once won a cow at cards. Not honestly. “He'll know me from the first word,” says the hero. “I have an unforgettable voice.” You can see that he is both frightened and flattered.",
+        "uk": "Упійманий герой шепоче, озираючись. Голос на місці. Але в першому ряду сидить чоловік, якого він колись обіграв у карти на корову. Нечесно обіграв. «Він упізнає мене з першого слова», каже герой. «У мене незабутній голос». Видно, що йому і страшно, і приємно."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the price of a cow out of the mistress's cashbox", "uk": "Виторгувати в господині ціну корови з каси" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "She will pay for a cow, but a thin one. The hero suggests adding a calf, to be safe, and gets a slap on the crown.", "uk": "На корову вона дає, але на худу. Герой просить додати на теля, для певності, і дістає по короні." },
+          "bad": { "en": "“A cow?!” can be heard right out in the yard. Now everyone knows about the cow, except the man who used to own it.", "uk": "«Корову?!» чути аж надворі. Відтепер про корову знають усі, крім того, чия вона була." }
+        },
+        {
+          "label": { "en": "Promise that you won't let him be beaten", "uk": "Пообіцяти, що бити його не дасте" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He asks if that includes the face. He needs the face, he says, for work.", "uk": "Він питає, чи обличчя теж рахується. Обличчя, каже, в нього робоче." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The hero takes a look through the hole himself and comes back white, even under the rouge. Among the smiths in the front row sits a huge man. He doesn't stamp and he doesn't crack seeds, he waits. The prompter says she saw him in the last two villages as well. The hero is trying to climb into the barrel.",
+        "uk": "Герой і сам зазирає в дірку й вертається білий, навіть під рум'янами. Поміж ковалів у першому ряду сидить здоровило. Він не тупотить і не гризе насіння, він чекає. Суфлерка каже, що бачила його і в двох попередніх селах. Герой намагається залізти в діжку."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the hero that the big man has gone", "uk": "Сказати героєві, що здоровило вже пішов" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "suspected",
+          "good": { "en": "“Thank heavens!” says the hero aloud. After that he has to tell you everything: the cards, the extra ace, the other man's cow.", "uk": "«Слава небу!» каже герой уголос. Далі доводиться розказувати все: карти, зайвий туз, чужа корова." },
+          "bad": { "en": "The hero writes: “Still there.” Unfortunately he can see through the hole too.", "uk": "Герой пише: «Сидить». Крізь дірку, на жаль, видно й йому." }
+        },
+        {
+          "label": { "en": "Go through the hero's things", "uk": "Перебрати речі героя" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "At the bottom of the wig chest lies a pack of cards with five aces in it. On one of them is written, very small: “Cow”.", "uk": "На дні скрині з перуками лежить колода карт, а в ній п'ять тузів. На одному дрібно підписано: «Корова»." },
+          "bad": { "en": "There is a mousetrap among the wigs. Of all the props it is the only real one.", "uk": "Між перуками стоїть мишоловка. З усього реквізиту вона одна справжня." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There is no more putting it off, and the curtain creeps up. The hero stands in the middle of the stage, handsome and mute. The king has said his first lines and is waiting for an answer, and so are the blacksmiths. The mistress pushes you from behind: do something, only let it look like the play.",
+        "uk": "Тягти далі нема куди, завіса повзе вгору. Герой стоїть посеред сцени, гарний і німий. Король уже промовив свої перші слова й чекає на відповідь, ковалі теж. Господиня штовхає вас у спину: робіть щось, тільки щоб було схоже на п'єсу."
+      },
+      "options": [
+        {
+          "label": { "en": "Speak the hero's lines from under the stage", "uk": "Говорити за героя з-під помосту" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He opens his mouth, you speak, and it is almost at the same time. The audience decides that his voice comes right from his heels.", "uk": "Він розтуляє рота, говорите ви, і майже водночас. Зала вирішує, що голос у нього йде від самих п'ят." },
+          "bad": { "en": "You speak while he is drinking and fall silent while he is shouting. The smiths whistle, though some ask to see it again.", "uk": "Ви говорите, коли він п'є, і мовчите, коли він кричить. Ковалі свистять, хоч дехто просить повторити." }
+        },
+        {
+          "label": { "en": "Leap on stage as the dragon and start a fight", "uk": "Вискочити на сцену драконом і почати бій" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The dragon fights for a long time and for some reason wins. The audience is delighted, and the hero lies there gratefully.", "uk": "Дракон б'ється довго і чомусь перемагає. Зала в захваті, а герой із вдячністю лежить." },
+          "bad": { "en": "The dragon has a long tail, and everybody steps on it, the king twice. Your fall is most convincing.", "uk": "Хвіст у дракона довгий, і наступають на нього всі, а король двічі. Падаєте ви дуже переконливо." }
+        },
+        {
+          "label": { "en": "Share the hero's lines out among the troupe", "uk": "Роздати слова героя решті трупи" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "The king speaks of love, the watchman of revenge, and the horse of everything else, since there are two people in it.", "uk": "Про кохання говорить король, про помсту сторож, а про все інше кінь, бо їх там двоє." },
+          "bad": { "en": "Three of them start on the best speech at once. It comes to blows earlier than in the play.", "uk": "За найкращий монолог беруться троє нараз. До бійки доходить раніше, ніж у п'єсі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the interval the big man comes backstage himself, and the hero vanishes into the wig chest. But the big man is crumpling his cap and asks if he might see the hero up close. This is the third village he has followed the theatre to. “He sounds just like a card player I met,” he says. “I lost my cow to him. It was the best evening of my life.”",
+        "uk": "У перерві здоровило сам приходить за лаштунки, і герой зникає в скрині з перуками. А здоровило мне шапку й питає, чи не можна глянути на героя зблизька. Третє село за театром ходить. «Голос у нього, як в одного картяра», каже він. «Я йому корову програв. То був найкращий вечір у моєму житті»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him about that evening", "uk": "Розпитати про той вечір" },
+          "approach": "oratory", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "“He took the tricks so beautifully!” sighs the big man. “I never missed the cow. My wife did.”", "uk": "«Він так гарно брав!» зітхає здоровило. «Я за коровою і не шкодував. Жінка шкодувала»." },
+          "bad": { "en": "He tells you the whole game, card by card, and at each one asks if you remember the last.", "uk": "Він переказує всю гру, карту за картою, і на кожній питає, чи пам'ятаєте попередню." }
+        },
+        {
+          "label": { "en": "See him back to his seat and explain nothing", "uk": "Провести його на місце й нічого не пояснювати" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "He goes on tiptoe so as not to creak, and asks you to pass on that he is very much looking forward to the last speech.", "uk": "Він іде навшпиньки, щоб не рипіло, і просить передати, що дуже чекає на останній монолог." }
+        },
+        {
+          "label": { "en": "Ask what he would do if that player had cheated", "uk": "Спитати, що було б, якби той картяр махлював" },
+          "stake": "standing", "gives": "honest", "needs": "truth",
+          "good": { "en": "He thinks for a long time. “Then it wasn't me he was playing with, it was the cow,” he says at last. He looks at you with less warmth than before.", "uk": "Він довго думає. «Тоді виходить, що він грав не зі мною, а з коровою», каже врешті. На вас він дивиться вже не так привітно." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Only the last speech is left. Without it there is no play, and nobody else can say it: this is where the hero must weep in person. The big man in the front row is leaning forward. The hero peers out of the chest. “If I speak, he'll know me,” he whispers. “And if I don't, the rest of them will kill us.”",
+      "uk": "Лишився останній монолог. Без нього це не вистава, а з чужих вуст він не піде: тут герой має заплакати сам. Здоровило в першому ряду подався вперед. Герой визирає зі скрині. «Якщо заговорю, він мене впізнає», шепоче він. «А якщо не заговорю, нас уб'ють усі інші»."
+    },
+    "options": [
+      { "label": { "en": "Push the hero on stage to repent in the middle of his speech", "uk": "Виштовхати героя на сцену, і хай кається просто в монолозі" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Give the big man the price of his cow and end the play early", "uk": "Віддати здоровилові ціну корови й закінчити раніше" }, "kind": "safe" },
+      { "label": { "en": "Sell the big man the truth and a place backstage", "uk": "Продати здоровилові правду й місце за лаштунками" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The hero walks out and says it all: love, revenge, and the fifth ace, which was never in the play. The barn sobs, the big man loudest of all. Afterwards he shakes the hero's hand until the hero's eyes water, and they settle on a heifer, to be paid in parts. The mistress passes the hat round for silver and pours some out for you before she can think better of it.", "uk": "Герой виходить і каже все: про кохання, про помсту і про п'ятого туза, якого в п'єсі не було. Зала ридає, а здоровило найгучніше. Потім він тисне героєві руку, аж тому сльозяться очі, і вони сходяться на телиці, частинами. Господиня збирає шапкою срібло й відсипає вам, поки не передумала." },
+    "part": { "en": "The last speech comes out short and forgets to rhyme. The big man takes home the price of a cow, and looks back at the hero on his way out as if trying to remember something. The smiths argue whether the hero died or merely sat down. The mistress counts what is left in the cashbox, and a little of it goes to you.", "uk": "Останній монолог виходить куций і не в риму. Здоровило несе додому ціну корови й на прощання озирається на героя, наче щось пригадує. Ковалі сперечаються, помер той герой чи просто сів. Господиня лічить, що лишилося в касі, і трохи з того дістається вам." },
+    "fail": { "en": "The hero walks out, draws a breath, sees the big man and says: “Moo.” Then he leaves through the back wall of the barn with the crown and the cashbox. The smiths wait a little, in case it was meant. Then they get up. You had better not wait.", "uk": "Герой виходить, набирає повітря, бачить здоровила і каже: «Му». Тоді вибігає крізь задню стіну клуні, в короні та з касою. Ковалі ще трохи чекають, чи так задумано. Потім підводяться. Вам краще не чекати." },
+    "dark": { "en": "The big man pays, thanks you, goes backstage and shuts the door behind him. The hero's voice really is unforgettable: you can hear it from the road. There will be no last speech today, and the mistress folds up her blankets without a word.", "uk": "Здоровило платить, дякує й заходить за лаштунки, причинивши за собою двері. Голос у героя справді незабутній: чути аж на дорозі. Останнього монологу сьогодні не буде, і господиня мовчки складає ковдри." },
+    "refused": { "en": "Even from the road you can hear them stamping in the barn. Then the stamping stops, and somebody with a very fine voice shouts: “Not the face!”", "uk": "Ви вже далеченько, а в клуні все тупотять. Тоді тупіт ущухає, і хтось дуже гарним голосом кричить: «Тільки не в обличчя!»" }
+  }
+}

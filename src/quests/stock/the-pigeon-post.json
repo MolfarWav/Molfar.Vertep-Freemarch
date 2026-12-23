@@ -1,0 +1,198 @@
+{
+  "id": "the-pigeon-post",
+  "size": "trifle",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "The army wants ten pigeons",
+    "uk": "Війську треба десять голубів"
+  },
+  "asker": {
+    "en": "A pigeon keeper's son",
+    "uk": "Син голуб'ятника"
+  },
+  "trouble": {
+    "en": "A bird came home with a note: the army wants ten good pigeons at once. Father is packing the cage and airing his old uniform. The trouble is, there is no such army any more.",
+    "uk": "Прилетів голуб із запискою: війську негайно треба десяток добрих птахів. Батько вже ладнає клітку й провітрює старий мундир. Біда в тому, що того війська давно нема."
+  },
+  "truth": {
+    "en": "The father writes the notes himself and lets the birds bring them. Since his dismissal nobody has needed his pigeons.",
+    "uk": "Батько сам пише ті записки й дає птахам приносити їх. Відколи його звільнили, його голуби нікому не потрібні."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The old man stands in the yard in a faded coat with brass buttons, one of them a button from a woman's blouse. He is choosing ten birds by name and saluting each. His son holds the note out to you behind his back.",
+        "uk": "Старий стоїть посеред подвір'я у злинялому мундирі з мідними ґудзиками, один із них від жіночої кофтини. Вибирає десятьох птахів на ім'я й кожному віддає честь. Син з-за батькової спини тицяє вам записку."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Examine the bird that brought the note",
+            "uk": "Оглянути голуба, що приніс записку"
+          },
+          "approach": "bestiary",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "Plump, dry and clean of foot. This traveller has crossed nothing wider than the yard.",
+            "uk": "Гладкий, сухий, лапки чисті. Цей мандрівник не долав нічого ширшого за подвір'я."
+          },
+          "bad": {
+            "en": "The bird refuses to be examined. You chase him round the dovecote until you are both breathless.",
+            "uk": "Птах не дається на огляд. Ви ганяєте його довкола голубника, доки обоє не захекаєтеся."
+          }
+        },
+        {
+          "label": {
+            "en": "Read the note aloud, with due ceremony",
+            "uk": "Урочисто зачитати записку вголос"
+          },
+          "stake": "standing",
+          "gives": "heard",
+          "good": {
+            "en": "The old man mouths the words along with you, a beat ahead, then coughs and turns to the cage.",
+            "uk": "Старий ворушить губами разом із вами, ще й трохи випереджає, тоді кахикає й відвертається до клітки."
+          }
+        },
+        {
+          "label": {
+            "en": "Wish the army well and take your leave",
+            "uk": "Побажати війську успіхів і попрощатися"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Indoors the table is laid for a last supper before marching: bread, onion, a list of what to pack. Beside it are a pot of purple ink, a quill and a pair of spectacles. The note is in purple too. The son glances at the note, at the pot and finally up at the beams.",
+        "uk": "У хаті стіл накритий на прощальну вечерю перед походом: хліб, цибуля, список, що пакувати. Поряд каламар із фіолетовим чорнилом, перо й окуляри. Записка теж фіолетова. Син зиркає на записку, на каламар і, врешті, на стелю."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Compare the hands gently, out of his sight",
+            "uk": "Делікатно порівняти почерки, поки не бачить"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "noticed",
+          "good": {
+            "en": "The same hooked tail on every letter, in “pigeons” and in “onions”. The son sits down on the bench.",
+            "uk": "Той самий гачкуватий хвостик у літерах, і в «голубах», і в «цибулі». Син опускається на лаву."
+          },
+          "bad": {
+            "en": "The old man catches you with both papers and demands to know whose spy you are. It takes a while.",
+            "uk": "Старий застає вас із обома папірцями й допитується, хто вас підіслав. Виправдовуєтеся довго."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask him about his years with the army",
+            "uk": "Розпитати про службу у війську"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "He talks until the onion wilts. They sent him home with a handshake, he says, and no one has sent word since.",
+            "uk": "Він говорить, доки цибуля не в'яне. Відправили, каже, додому, потиснувши руку, і відтоді ніхто нічого не передавав."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A neighbour leans over the fence to complain that news of her sister's lying-in takes a week to walk from the next village. The old man, buttoning his coat, hears it and pauses. A pigeon settles on his shoulder and pecks the false button.",
+        "uk": "Сусідка звішується через тин і бідкається, що звістка про сестрині пологи чимчикує з того села цілий тиждень. Старий, защіпаючи мундир, чує й завмирає. Голуб сідає йому на плече й дзьобає не той ґудзик."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Get her to pay a bird to carry her news",
+            "uk": "Умовити сусідку платити за голубину звістку"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "A dozen eggs a month, she says, and throws in her brother-in-law, who has the same complaint.",
+            "uk": "Яйцями раз на місяць, каже вона, і приводить ще свояка з тією самою скаргою."
+          },
+          "bad": {
+            "en": "She suspects the bird will read her letters. There follows a long talk about pigeons' discretion.",
+            "uk": "Вона підозрює, що голуб читатиме її листи. Далі довга розмова про голубину скромність."
+          }
+        },
+        {
+          "label": {
+            "en": "Help the son load the cage",
+            "uk": "Допомогти синові вантажити клітку"
+          },
+          "stake": "wound",
+          "gives": "ally",
+          "good": {
+            "en": "The birds peck your fingers. Over the bars the boy whispers that he thinks Father knows that he knows.",
+            "uk": "Голуби клюють вам пальці. Через лозини хлопець шепоче: здається, тато знає, що син усе знає."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cage is tied, the coat is brushed. The old man stands at the gate, looking down a road where nobody is expecting him. He glances at his son, then at you, and waits to be either sent or stopped.",
+      "uk": "Клітка прив'язана, мундир вичищений. Старий стоїть біля воріт і дивиться на дорогу, де його ніхто не жде. Зиркає на сина, потім на вас і чекає, щоб його або пустили, або спинили."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Name him postmaster of a village post",
+          "uk": "Настановити його сільським поштарем"
+        },
+        "kind": "risk",
+        "approach": "oratory"
+      },
+      {
+        "label": {
+          "en": "Dictate one last report and let him unpack",
+          "uk": "Надиктувати рапорт, і хай розпаковується"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Take the ten birds as the army's men",
+          "uk": "Забрати десяток птахів від імені війська"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He hears himself called postmaster, takes off the coat and at once puts it back on: a post needs a uniform. The neighbour brings the first letter. Father and son pay you together, out of the eggs and the savings tin.",
+      "uk": "Почувши слово «поштар», він знімає мундир і тут же вдягає назад: пошті личить форма. Сусідка несе першого листа. Батько з сином платять вам удвох, із яєчного виторгу та з бляшанки."
+    },
+    "part": {
+      "en": "The report says the army has birds enough and thanks him for his readiness. He reads it twice, although he wrote half of it, folds the coat away and feeds the pigeons. The son presses your fee on you at the gate.",
+      "uk": "У рапорті сказано, що птахів уже досить, а за готовність дяка. Він перечитує двічі, хоч половину сам і підказав, згортає мундир і йде сипати зерно. Син біля воріт віддає вам платню."
+    },
+    "fail": {
+      "en": "He marches off with his cage before you have finished speaking. The son runs after him barefoot, and nobody remembers about paying. Toward night a bird comes back with a purple note asking for bread.",
+      "uk": "Він вирушає з кліткою, не дослухавши. Син біжить за ним босий, і про платню не згадує ніхто. Під ніч прилітає голуб із фіолетовою запискою: пришліть хліба."
+    },
+    "dark": {
+      "en": "He hands over ten birds, standing stiffly to attention, and will not take a receipt. They sell well. For days afterwards the boy says his father watches the sky and leaves the dovecote door open.",
+      "uk": "Він віддає десяток, виструнчившись, і розписки не бере. Продаються вони добре. Син потім казатиме, що батько ще довго дивиться в небо й не зачиняє голубник."
+    },
+    "refused": {
+      "en": "As you go, the old man is counting to ten over the cage, gets to eight, and begins again. The boy stands holding the note.",
+      "uk": "Коли ви йдете, старий лічить над кліткою до десяти, доходить до восьми й починає спочатку. Хлопець так і стоїть із запискою."
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "the-sweet-tonic",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The sweet tonic", "uk": "Солодка настоянка" },
+  "asker": { "en": "A girl with an empty bottle", "uk": "Дівчина з порожньою пляшкою" },
+  "trouble": {
+    "en": "That pedlar sold my mother a tonic for her cough, a whole bottle, and since she started on it she coughs worse. He is still at the crossroads selling more. Make him give the money back, or make him drink the lot himself.",
+    "uk": "Оцей торговець продав мамі настоянку від кашлю, цілу пляшку, а відтоді, як вона її п'є, кашляє ще гірше. Він і досі на перехресті, продає далі. Хай верне гроші, або хай сам усе й вип'є."
+  },
+  "truth": {
+    "en": "The tonic is honey water and harmless. The mother has quietly stopped the herb-woman's bitter tea, because the pedlar's bottle tastes so much nicer.",
+    "uk": "Настоянка то медова вода, нешкідлива. А мама тишком покинула гірку травницину заварку, бо з пляшки куди смачніше."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the crossroads a pedlar has set up his cart under a painted board that promises a cure for everything. Before it stands a girl with an empty bottle, shouting, and the pedlar smiles at her the way one smiles at a dog that may bite. A few onlookers listen with great interest and buy nothing.",
+        "uk": "На перехресті торговець поставив візок під мальованою вивіскою, яка обіцяє ліки від усього. Перед візком стоїть дівчина з порожньою пляшкою й кричить, а торговець усміхається їй так, як усміхаються собаці, що може й укусити. Кілька роззяв слухають дуже уважно й нічого не купують."
+      },
+      "options": [
+        {
+          "label": { "en": "Taste what is left in the bottle", "uk": "Скуштувати, що лишилося на дні пляшки" },
+          "approach": "herbalism", "stake": "wound", "gives": "clue",
+          "good": { "en": "Honey, water, a breath of mint and nothing else. You could drink a bucket of it and only end up sticky.", "uk": "Мед, вода, трішки м'яти й більш нічого. Можна випити відро, і хіба що злипнешся." },
+          "bad": { "en": "The last drops have turned in the sun. Your stomach takes offence and goes on saying so for some time.", "uk": "Останні краплі скисли на сонці. Шлунок ображається й ще довго вам про це нагадує." }
+        },
+        {
+          "label": { "en": "Lean on the pedlar before his customers", "uk": "Притиснути торговця при покупцях" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He pales and whispers that it is only honey water, it never hurt a soul. “Just not so loud,” he begs, “please.”", "uk": "Він блідне й шепоче, що то просто медова вода, нікому ще не зашкодила. «Тільки не так голосно», благає він, «прошу вас»." },
+          "bad": { "en": "The onlookers take the pedlar's side, for he sobs very skilfully. The girl gives you a look that says you have made it worse.", "uk": "Роззяви стають на бік торговця, бо плаче він дуже вміло. Дівчина дивиться на вас так, наче ви все тільки зіпсували." }
+        },
+        { "label": { "en": "Leave them to their shouting and go on", "uk": "Хай кричать собі, а ви далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The girl's house stands at the edge of the village. Her mother sits up in bed in a shawl, coughing and in fine spirits. A fresh bottle stands on the stool, half drunk. On the shelf above it sits a jar of dried herbs tied with the herb-woman's knot, and a cup of cold brown tea with a skin on it.",
+        "uk": "Дівчина живе на краю села. Мама сидить у ліжку, закутана в хустку, кашляє й має чудовий настрій. На ослінчику нова пляшка, вже наполовину порожня. А на полиці над нею глечик сушених трав, зав'язаний травничиним вузликом, і кухоль холодної бурої заварки, вкритої плівкою."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the mother about the herb tea", "uk": "Спитати маму про трав'яну заварку" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "“That stuff? Bitter as a mother-in-law,” she says. “The pedlar's is sweet, and he swore it cures everything. So why drink both?”", "uk": "«Оте? Гірке, як свекруха», каже вона. «А в торговця солоденька, і він божився, що від усього помагає. То нащо пити обидві?»" },
+          "bad": { "en": "She takes you for the herb-woman's people and shuts her mouth and her shawl. “I am getting better,” she coughs.", "uk": "Вона вирішує, що вас прислала травниця, і закривається, і ротом, і хусткою. «Мені вже краще», каже вона, кашляючи." }
+        },
+        {
+          "label": { "en": "Look her over and listen to her chest", "uk": "Оглянути її й послухати груди" },
+          "approach": "healing", "stake": "time", "gives": "opened",
+          "good": { "en": "It is the same cough, no worse than such coughs go. Nothing in the bottle hurts her. What hurts is what is missing from her cup.", "uk": "Кашель той самий, не гірший, ніж буває. Пляшка їй не шкодить. Шкодить те, чого бракує в її кухлі." },
+          "bad": { "en": "She will not be fussed over by strangers. All you learn is that she has strong elbows.", "uk": "Чужим вона себе крутити не дає. Ви дізнаєтеся тільки, що лікті в неї міцні." }
+        },
+        {
+          "label": { "en": "Pay the herb-woman for a fresh brew", "uk": "Заплатити травниці за свіжу заварку" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "She brews it while you wait and grumbles that the bitterness is the whole point. “Nobody ever got well on sweet,” she says, and hands over a steaming pot.", "uk": "Вона заварює при вас і бурчить, що вся сила якраз у гіркоті. «Від солодкого ще ніхто не одужав», каже вона й подає парующий горщик." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The pedlar himself knocks at the door, a fresh bottle in his hand and a smile on his face. Word is this house is a good customer, so he has brought the next one cheaper. The girl reaches for the poker. Her mother reaches for the bottle.",
+        "uk": "У двері стукає сам торговець, у руці нова пляшка, на обличчі усмішка. Кажуть, у цій хаті добрі покупці, тож наступну він приніс дешевше. Дівчина тягнеться по коцюбу. Мама тягнеться по пляшку."
+      },
+      "options": [
+        {
+          "label": { "en": "Strike a bargain with the pedlar outside", "uk": "Домовитися з торговцем надворі" },
+          "approach": "haggling", "stake": "standing", "gives": "ally", "risks": "suspected",
+          "good": { "en": "He hears you out, sighs and agrees: from now on his tonic works only when taken with a good bitter tea. He even writes it on the label.", "uk": "Він вислуховує, зітхає й погоджується: віднині його настоянка діє тільки разом із доброю гіркою заваркою. Навіть дописує це на наліпці." },
+          "bad": { "en": "He thinks you want a share and starts talking louder, so the mother hears. Now she thinks you are after her bottle.", "uk": "Він вирішує, що ви хочете свою частку, і починає говорити голосніше, щоб мама чула. Тепер вона думає, що ви полюєте на її пляшку." }
+        },
+        {
+          "label": { "en": "Let the girl and her poker see him off", "uk": "Хай дівчина з коцюбою його проводить" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "The pedlar backs down the path holding his bottle high, like a banner. The girl comes back very pleased with herself.", "uk": "Торговець задкує стежкою, тримаючи пляшку над головою, мов корогву. Дівчина вертається дуже задоволена собою." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On one side of the bed stands the honey bottle, on the other a cup of the herb-woman's bitter tea. The mother says twice that she is a grown woman and will drink what she pleases. The girl looks at you: getting that cup into her mother is the whole matter now.",
+      "uk": "З одного боку ліжка медова пляшка, з другого кухоль травничиної гіркої заварки. Мама вже двічі сказала, що вона доросла жінка й питиме, що схоче. Дівчина дивиться на вас: тепер уся справа в тому, щоб той кухоль таки випили."
+    },
+    "options": [
+      { "label": { "en": "Sweeten the bitter tea with the pedlar's honey water", "uk": "Підсолодити гірку заварку торговцевою медовою водою" }, "kind": "risk", "approach": "herbalism" },
+      { "label": { "en": "Convince her the tonic works only with the tea", "uk": "Переконати її, що настоянка діє тільки із заваркою" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Make the pedlar pay you to keep his secret", "uk": "Узяти з торговця плату за мовчанку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The mother drains the cup, pulls a face, and asks for a spoonful of the sweet to chase it. Her cough eases over the next days. The girl brings you what the house can spare, knotted in a cloth, and says that next time she will taste the bottle first herself.", "uk": "Мама випиває кухоль до дна, кривиться й просить ложечку солоденького навздогін. За кілька днів кашель відпускає. Дівчина приносить вам, що в хаті знайшлося, зав'язане у хусточку, і каже, що наступного разу сама спершу скуштує з пляшки." },
+    "part": { "en": "The mother drinks the tea when her daughter watches and the tonic when she does not. Her cough is no worse, and in this house that counts as a victory. The girl pays you a little and goes back to watching.", "uk": "Заварку мама п'є, коли донька дивиться, а настоянку, коли не дивиться. Кашель не гіршає, і в цій хаті це вже перемога. Дівчина трохи вам платить і знову береться наглядати." },
+    "fail": { "en": "The mother hears the word “bitter” once too often and throws the cup out of the window. The herb-woman is offended, the pedlar is gone with the money, and the girl stops speaking to everyone, you first of all.", "uk": "Слово «гірке» мама чує на один раз більше, ніж треба, і вихлюпує кухоль у вікно. Травниця ображена, торговець зник разом із грошима, а дівчина перестає говорити з усіма, і з вами найперше." },
+    "dark": { "en": "The pedlar pays well to keep his secret, and the next day he sells three bottles at the same crossroads. The girl saw you counting the coins. By evening the whole village knows whose side you took.", "uk": "Торговець добре платить за мовчанку, а наступного дня продає на тому самому перехресті ще три пляшки. Дівчина бачила, як ви лічили монети. Надвечір усе село знає, чий бік ви взяли." },
+    "refused": { "en": "The girl's shouting follows you a long way down the road. By the sound of it, the pedlar has just sold another bottle.", "uk": "Дівочий крик ще довго лунає вам услід. Судячи з усього, торговець щойно продав іще одну пляшку." }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "the-ring-that-will-not-come-off",
+  "size": "trifle",
+  "doors": ["board", "road"],
+  "title": { "en": "The ring will not come off", "uk": "Перстень не злазить" },
+  "asker": { "en": "A maid with her hand in butter", "uk": "Служниця з рукою в маслі" },
+  "trouble": {
+    "en": "I only tried it on. Only to see how it feels to be a bride! Now it will not budge, the guests are in the yard, and upstairs the young mistress is asking where her ring has got to.",
+    "uk": "Я тільки приміряла. Тільки глянути, як воно, бути нареченою! А тепер ані туди ані сюди, гості вже на подвір'ї, а панночка нагорі гукає, де її обручка."
+  },
+  "truth": {
+    "en": "The ring is brass washed with gold, and the finger has swollen from the bad metal. The bridegroom gave the real one away to pay the bride's father's debt, and the goldsmith knows.",
+    "uk": "Обручка латунна, ледь позолочена, і палець розпух від поганого металу. Справжню жених віддав за борг батька нареченої, а золотар про це знає."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the pantry the maid sits with her whole hand in the butter crock. The finger around the ring is as fat as a sausage. Overhead light feet run back and forth, and a voice calls her name.",
+        "uk": "У коморі служниця сидить, по зап'ясток засунувши руку в маслянку. Палець коло персня товстий, як ковбаска. Нагорі тупотять легкі ніжки, і дзвінкий голос кличе її на ім'я."
+      },
+      "options": [
+        {
+          "label": { "en": "Wind thread under the ring and coax it", "uk": "Підвести нитку під перстень і викручувати" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "It moves a hair and stops. Where it was, the skin is as green as pond weed.", "uk": "Зсувається на волосину й стає. Шкіра під ним зелена, як жабуриння." },
+          "bad": { "en": "The thread snaps, she shrieks, and you all hold your breath under the stairs.", "uk": "Нитка лопає, дівчина верещить, і всі в коморі завмирають." }
+        },
+        {
+          "label": { "en": "Head the bride off on the stairs", "uk": "Перепинити наречену на сходах" },
+          "approach": "evasion", "stake": "standing", "gives": "wary", "risks": "noticed",
+          "good": { "en": "You admire her veil from every side until her aunts carry her off to pin it again.", "uk": "Ви милуєтеся вельоном з усіх боків, доки тітки не тягнуть панночку перешпилювати." },
+          "bad": { "en": "She steps round you and asks why you smell of butter.", "uk": "Вона обминає вас і питає, чого це від вас несе маслом." }
+        },
+        { "label": { "en": "Leave the maid to confess it herself", "uk": "Хай дівчина сама йде з повинною" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A pail of well water comes in. The maid plunges her hand and weeps quietly, partly from the cold and partly from picturing her mistress's face. Gold, she says, is not supposed to hurt.",
+        "uk": "Приносять відро з криниці. Дівчина стромляє туди руку й тихенько плаче: і від холоду, і від думки про панноччині очі. Золото, каже, не повинно пекти."
+      },
+      "options": [
+        {
+          "label": { "en": "Press the goldsmith about this metal", "uk": "Притиснути золотаря щодо металу" },
+          "approach": "haggling", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He is at the feast already, mug in hand. He looks into the mug a while and says: brass.", "uk": "Він уже за столом із кухлем. Довго дивиться на денце й каже: латунь." },
+          "bad": { "en": "He says his work never turns anything green and goes to sit by the bride's father.", "uk": "Каже, що від його роботи ніщо не зеленіє, і пересідає під бік до батька молодої." }
+        },
+        {
+          "label": { "en": "Hold her wrist in the pail and wait", "uk": "Потримати їй зап'ясток у відрі й зачекати" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The swelling eases a little. She says the bridegroom went pale when the box was opened this morning.", "uk": "Пухлина трохи спадає. Дівчина згадує, що зранку, як відкрили скриньку, жених пополотнів." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The goldsmith follows you to the pantry door, sweating. The boy ordered it in brass, he whispers. The true one paid off a debt that was not the boy's own: her father's.",
+        "uk": "Золотар плентається за вами до комори й пітніє. Латунну, шепоче, замовив сам хлопець. А щира пішла на борг, і борг той не його, а тестів."
+      },
+      "options": [
+        {
+          "label": { "en": "Borrow his finest file and set to work", "uk": "Позичити в нього найтонший терпуг і пиляти" },
+          "approach": "healing", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "Brass yields kindly. The cut is half through and the finger has not a scratch.", "uk": "Латунь піддається охоче. Уже півдороги пропиляно, а на пальці ні дряпинки." },
+          "bad": { "en": "The file skids, and you nurse your own thumb while she looks on with sympathy.", "uk": "Терпуг зривається, і тепер дівчина співчуває вашому пальцеві." }
+        },
+        {
+          "label": { "en": "Fetch the bridegroom in by the back door", "uk": "Привести жениха чорним ходом" },
+          "approach": "evasion", "stake": "time", "gives": "ally", "risks": "noticed",
+          "good": { "en": "He comes with a flower askew, sees the green, and sits down on a sack of peas.", "uk": "Він заходить із квіткою набакир, бачить зелень і сідає на мішок гороху." },
+          "bad": { "en": "Three uncles insist on coming too, and are shut out with difficulty.", "uk": "Слідом сунуть три дядьки, і виперти їх вдається насилу." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The bridegroom comes down the back stairs for a drink of water, sees the hand in the pail and the green ring of skin, and grips the doorpost. He does not ask how she got it on.",
+        "uk": "Жених спускається чорними сходами напитися, бачить руку у відрі, зелену смужку на шкірі й хапається за одвірок. Як вона його надягла, не питає."
+      },
+      "options": [
+        {
+          "label": { "en": "Get him to say what he really bought", "uk": "Вивідати в нього, що він насправді купив" },
+          "approach": "haggling", "stake": "standing", "gives": "heard", "risks": "rift",
+          "good": { "en": "Brass. The gold one went to settle a creditor before her father could be shamed at his own feast.", "uk": "Латунь. Золота пішла позикодавцеві, щоб тестя не ганьбили на власному весіллі." },
+          "bad": { "en": "He says it is an heirloom, too loudly, and leaves to find his best man.", "uk": "Надто гучно заявляє, що це прадідівська річ, і йде шукати дружбу." }
+        },
+        {
+          "label": { "en": "Wrap the finger in a cabbage leaf", "uk": "Обгорнути палець капустяним листком" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "The finger cools under the leaf. He stands holding the string, and tells you more than he meant to.", "uk": "Під листком палець холоне. Жених тримає мотузочку й сам незчувається, як вибовкує зайве." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The musicians strike up. The bridegroom stands in the pantry between the butter and the pickles, wringing his cap. “If she learns it now,” he says, and cannot find the end of that.",
+      "uk": "Надворі вже грають музики. Жених стоїть між маслянкою та діжкою з огірками й мне шапку. «Якщо вона зараз дізнається», починає він і не знає, чим докінчити."
+    },
+    "options": [
+      { "label": { "en": "Cut the ring off and let him tell her why", "uk": "Розрізати перстень, а пояснює хай жених" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Lend him a curtain ring for the vows", "uk": "Позичити йому на вінчання кільце з фіранки" }, "kind": "safe" },
+      { "label": { "en": "Name a price for keeping quiet", "uk": "Назвати ціну за своє мовчання" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The brass parts with a click. He takes both halves upstairs and tells her. She comes down in her veil, looks at him, then at the maid's finger, and says she will marry him with the curtain cord if need be. Her father counts the rafters.",
+      "uk": "Латунь клацає й розходиться. Він несе обидві половинки нагору й розповідає. Вона сходить у вельоні, дивиться на нього, тоді на палець служниці й каже, що піде за нього хоч із шнурком від фіранки. Батько лічить сволоки."
+    },
+    "part": {
+      "en": "The vows go off with a curtain ring, which the bride takes for some old family custom. The maid serves all evening in mittens. The goldsmith will saw her free tomorrow, and the groom has one night to find his words. He pays you for keeping yours to yourselves.",
+      "uk": "Вінчаються з кільцем від фіранки, і наречена має це за прадавній звичай женихової рідні. Служниця весь вечір подає в рукавичці. Золотар визволить її завтра, а жених має ніч на пошуки слів. За мовчанку вам дещо тицяють."
+    },
+    "fail": {
+      "en": "Your hand slips at the worst moment, the maid screams, and the whole wedding crowds into the pantry. The bride sees the green finger and her own ring in one look. The music stops by stages.",
+      "uk": "Рука здригається в найгіршу мить, дівчина кричить, і все весілля набивається в комору. Наречена одним поглядом бачить зелений палець і свою обручку. Музики стихають по черзі."
+    },
+    "dark": {
+      "en": "He empties his pocket, which was meant for the musicians. The maid's finger is left to swell, since sawing would make a noise. By the second dance she has fainted into the pickles and you are past the gate.",
+      "uk": "Він вивертає кишеню з грошима для музик. Палець служниці лишають пухнути, бо пиляти гучно. На другому танці вона падає без тями просто на діжку з огірками, а ви вже за ворітьми."
+    },
+    "refused": {
+      "en": "You pass through the yard among the guests. Upstairs the voice calls the maid again, sharper, and from the pantry comes a very small answer.",
+      "uk": "Ви йдете через двір повз гостей. Нагорі знову кличуть служницю, вже гостріше, а з комори озивається тоненьке «зараз»."
+    }
+  }
+}

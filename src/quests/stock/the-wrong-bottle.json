@@ -1,0 +1,121 @@
+{
+  "id": "the-wrong-bottle",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The wrong bottle", "uk": "Не та пляшечка" },
+  "asker": { "en": "An apothecary's apprentice", "uk": "Учень аптекаря" },
+  "trouble": {
+    "en": "I handed out the wrong bottle this morning. The brown one, not the green. It went to the house with the blue shutters, and if anyone drinks it before I fetch it back, my master will skin me. Please hurry.",
+    "uk": "Я зранку віддав не ту пляшечку. Брунатну замість зеленої. Вона пішла в дім із синіми віконницями, і якщо хтось її вип'є, перш ніж я заберу, хазяїн мене живцем облупить. Прошу, швидше."
+  },
+  "truth": {
+    "en": "The brown bottle holds only a strong purge. The house is the apothecary's own, the syrup was for his cough, and the apprentice, often beaten, is not sure himself that it was a slip.",
+    "uk": "У брунатній пляшечці лише сильне проносне. Дім той належить самому аптекареві, сироп був від його кашлю, а учень, якого часто б'ють, і сам не певен, що помилився випадково."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The apprentice is a thin lad with stained fingers who talks fast and walks slowly. He has told you twice that the brown bottle is dangerous, and once that it is not all that dangerous. The blue shutters are at the end of the street, and he keeps finding reasons to stop.",
+        "uk": "Учень худий, пальці в плямах, говорить швидко, а йде повільно. Він уже двічі сказав, що брунатна пляшечка небезпечна, і раз, що не так уже й дуже. Сині віконниці в кінці вулиці, а він раз у раз знаходить причину спинитися."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what exactly is in the brown bottle", "uk": "Розпитати, що саме в брунатній пляшечці" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Buckthorn bark, senna and honey to hide the taste. It keeps a man near the privy till morning and does no harm after. The lad blushes while you work it out.", "uk": "Кора крушини, сена й мед, щоб перебити смак. Чоловіка протримає біля нужника до ранку, а більше лиха не буде. Поки ви це з'ясовуєте, хлопець червоніє." },
+          "bad": { "en": "He answers in the master's private signs and crabbed shortenings. You make out only “twice a day” and “never in wine”.", "uk": "Він відповідає хазяїновими значками й химерними скороченнями. Ви розбираєте тільки «двічі на день» і «ніколи у вині»." }
+        },
+        {
+          "label": { "en": "Take him by the elbow and hurry him along", "uk": "Узяти його під лікоть і пришвидшити" },
+          "approach": "leadership", "stake": "time", "gives": "lead", "risks": "sour",
+          "good": { "en": "He trots beside you, protesting. At the gate it bursts out of him: the house with the blue shutters is his master's own.", "uk": "Він дріботить поруч і бурчить. Біля хвіртки в нього вихоплюється: дім із синіми віконницями належить його хазяїнові." },
+          "bad": { "en": "He digs his heels in like a goat at a ford. By the time you reach the gate he has lost a shoe twice and his temper once.", "uk": "Він упирається, як коза перед бродом. Поки ви доходите до хвіртки, він двічі губить черевик і раз терпець." }
+        },
+        { "label": { "en": "It's your bottle, lad; good luck with it", "uk": "Пляшечка твоя, хлопче, щасти тобі" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "So the patient is the master himself. Through the kitchen window you see him in a nightcap, coughing loudly for nobody's benefit, the brown bottle by his spoon. The apprentice crouches under the sill and whispers that his master once made him sleep in the woodshed over a cracked mortar.",
+        "uk": "Отже, хворий і є сам хазяїн. У кухонне вікно видно, як він сидить у нічному ковпаку й гучно кашляє невідомо для кого, а біля ложки стоїть брунатна пляшечка. Учень присів під підвіконням і шепоче, що якось за тріснуту ступку хазяїн поклав його спати в дровітні."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the lad if he did it on purpose", "uk": "Спитати малого, чи він це навмисне" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "rift",
+          "good": { "en": "He says no. Then he says he doesn't know. Then that the master hits with the handle of the pestle, never the heavy end, and calls that kindness.", "uk": "Він каже, що ні. Тоді, що не знає. Тоді, що хазяїн б'є ручкою товкачика, ніколи не важким кінцем, і вважає це добротою." },
+          "bad": { "en": "He hears a charge in it and turns stiff and polite. From now on he calls you “good people” and tells you nothing.", "uk": "Він чує в цьому звинувачення й стає дерев'яно чемним. Відтепер він звертається до вас «добрі люди» і нічого не розповідає." }
+        },
+        {
+          "label": { "en": "Slip in by the back door", "uk": "Прослизнути чорним ходом" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The back door is on the latch. You stand in the pantry among the jars, with a fine view of the spoon.", "uk": "Чорний хід на клямці. Ви стоїте в коморі між слоїками, і ложку звідти чудово видно." },
+          "bad": { "en": "The yard dog is old but loyal. It does not bark; it just hangs on to your leg until you take the hint.", "uk": "Пес на подвір'ї старий, зате вірний. Він не гавкає, просто тримає вас за ногу, доки ви не зрозумієте натяку." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The house with the blue shutters smells of camphor. The door is opened by a man in a nightcap with a spoon in his hand, and the apprentice behind you makes a small sound, like a mouse trodden on. “My master,” he breathes. “It's his house.”",
+        "uk": "Дім із синіми віконницями пахне камфорою. Двері відчиняє чоловік у нічному ковпаку, з ложкою в руці, і учень позаду вас тоненько пискає, наче миша, на яку наступили. «Мій хазяїн», видихає він. «Це його дім»."
+      },
+      "options": [
+        {
+          "label": { "en": "Say the shop sent you to ask after his cough", "uk": "Сказати, що з аптеки прислали спитати про кашель" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He lets you in, pleased that the shop is so attentive. The brown bottle waits on the table beside a pot of honey.", "uk": "Він впускає вас, задоволений, що в аптеці такі уважні. Брунатна пляшечка чекає на столі коло горщика з медом." },
+          "bad": { "en": "“I am the shop,” he says, and looks at his apprentice. He lets you in, but keeps the spoon pointed at you like a finger.", "uk": "«Аптека це я», каже він і дивиться на учня. Він таки впускає вас, але тримає ложку, наставивши на вас, як палець." }
+        },
+        {
+          "label": { "en": "Let the lad speak for himself", "uk": "Дати малому самому все пояснити" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "The lad mumbles something about a mix-up. The master catches only “mix-up” and waves everyone in to hear the rest. The bottle stays on the table.", "uk": "Малий бубонить щось про плутанину. Аптекар чує тільки «плутанину» й махає, щоб заходили всі й розповіли решту. Пляшечка лишається на столі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now everyone is in the kitchen. The master pours the brown syrup into his spoon with a steady hand, telling anyone who will listen how clumsy the lad is. The apprentice stares at the spoon. Some part of him, you can see, would quite like to watch it go down.",
+        "uk": "Тепер усі на кухні. Аптекар твердою рукою наливає брунатний сироп у ложку й розповідає кожному, хто слухає, який малий незграба. Учень не зводить очей із ложки. І видно, що якась частина його дуже хоче подивитися, як вона спорожніє."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock the spoon with your elbow, as if by chance", "uk": "Ніби ненароком зачепити ложку ліктем" },
+          "approach": "evasion", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The syrup goes on the floor and straight into the cat. The master swears and reaches for the bottle again, but first he must find a clean spoon.", "uk": "Сироп опиняється на підлозі, а звідти просто в коті. Аптекар лається й знову тягнеться до пляшечки, але спершу мусить знайти чисту ложку." },
+          "bad": { "en": "You miss the spoon and hit the honey pot. Now the master is sticky, and the spoon is still full.", "uk": "Ви не влучаєте в ложку, зате влучаєте в горщик із медом. Тепер аптекар липкий, а ложка й далі повна." }
+        },
+        {
+          "label": { "en": "Question him about his cough like a healer", "uk": "Розпитати про кашель, як годиться цілителям" },
+          "approach": "healing", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "He warms to it and puts the spoon down to show you his tongue, and the apprentice finds his voice: “Master, wait. That's the wrong bottle.”", "uk": "Він охоче розповідає й кладе ложку, щоб показати вам язика, і тут учень знаходить голос: «Хазяїне, стривайте. Це не та пляшечка»." },
+          "bad": { "en": "Nobody advises him on cures in his own kitchen. He says so twice, waving the spoon, and syrup drips on your boots.", "uk": "У його власній кухні йому ніхто не радитиме, як лікуватися. Він повторює це двічі, вимахуючи ложкою, і сироп капає вам на чоботи." }
+        },
+        {
+          "label": { "en": "Slip the lad a coin for courage", "uk": "Тицьнути малому монету для хоробрості" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "He squeezes the coin and stands up straighter. “Master, wait.” It comes out as a squeak, but it comes out.", "uk": "Він стискає монету й випростується. «Хазяїне, стривайте». Виходить писк, але виходить." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The spoon hangs in the air. The master looks from the bottle to his apprentice and back, frowning like a man who has begun to suspect something. Who speaks first, and how, decides the rest.",
+      "uk": "Ложка зависає в повітрі. Аптекар переводить погляд із пляшечки на учня й назад і хмуриться, як той, хто вже щось запідозрив. Хто заговорить першим і як, від того й залежить решта."
+    },
+    "options": [
+      { "label": { "en": "Make the master laugh at the mix-up", "uk": "Розсмішити аптекаря цією плутаниною" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Swear a purge is the newest cure for coughs", "uk": "Забожитися, що проносне нині найкраще від кашлю" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Take the bottle and let the lad answer for it", "uk": "Забрати пляшечку, а відповідає хай малий" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The master laughs, coughs, laughs again and confesses that in his young days he gave a priest the horse liniment. The lad is sent for the green bottle and comes back with a pie as well. You are paid from the till, and the lad walks you to the gate looking a little taller.", "uk": "Аптекар сміється, кашляє, знову сміється й зізнається, що замолоду дав попові кінську мазь. Малого посилають по зелену пляшечку, і він вертається ще й із пирогом. Вам платять із каси, а учень проводжає вас до хвіртки, ніби трохи вищий, ніж був." },
+    "part": { "en": "The brown bottle goes back on the shelf, and the master goes on coughing. The lad will hear about this for a week, from the master's mouth if not his pestle. A few coins come your way, counted out with a sigh.", "uk": "Брунатна пляшечка вертається на полицю, а аптекар кашляє далі. Малий цілий тиждень слухатиме про це, хай хоч язиком, а не товкачиком. Вам перепадає кілька монет, відлічених зі зітханням." },
+    "fail": { "en": "The master drinks out of pure stubbornness, to show who is right in his kitchen. The privy door is soon very busy, and the lad is told it was all your doing. Nobody in this street pays strangers who poison apothecaries.", "uk": "Аптекар випиває з самої впертості, щоб показати, хто правий у його кухні. Невдовзі двері нужника не мають спокою, а малому кажуть, що це все через вас. На цій вулиці чужинцям, які труять аптекарів, не платять." },
+    "refused": { "en": "Behind you the lad stays in the street with the green bottle in his hand, walking very slowly in no particular direction.", "uk": "Позаду лишається учень із зеленою пляшечкою в руці. Він бреде дуже повільно, і не скажеш, куди саме." }
+  }
+}

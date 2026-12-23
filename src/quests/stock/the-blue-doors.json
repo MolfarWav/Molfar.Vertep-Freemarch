@@ -1,0 +1,109 @@
+{
+  "id": "the-blue-doors",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Every door blue", "uk": "Усі двері сині" },
+  "asker": { "en": "A cooper with a wet blue hand", "uk": "Бондар із синьою долонею" },
+  "trouble": {
+    "en": "Overnight somebody painted every door in our street blue. Two coats, not a drip, even the hen house! Half the street wants his hide. The other half wants to know how he got the hinges so neat.",
+    "uk": "За ніч хтось пофарбував на нашій вулиці всі двері в синє. У два шари, без патьоків, навіть курник! Пів вулиці хоче здерти з того маляра шкуру, а другій половині цікаво, як він так чисто обійшов завіси."
+  },
+  "truth": {
+    "en": "The old house painter is losing his sight. Blue is the last colour he sees clearly, and he wanted to find his way home by it.",
+    "uk": "Старий маляр сліпне. Синя лишилася останньою барвою, яку він ще бачить виразно, і за нею він хотів знаходити дорогу додому."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The cooper holds up his palm, blue to the wrist: he opened his door as usual. All down the street doors gleam and neighbours stand in their shirts, comparing hands. Whoever did this knew his trade.",
+        "uk": "Бондар показує долоню, синю по зап'ястя: відчинив двері, як завжди. Уздовж вулиці лисніють двері, а сусіди в самих сорочках порівнюють долоні. Працював хтось, хто знає своє діло."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the blue drips on the ground", "uk": "Піти за синіми краплями по землі" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "There are only a few, very round, and they stop by the pump, where someone washed his hands with care.", "uk": "Крапель лічені, кругленькі, й уриваються біля помпи, де хтось старанно мив руки." },
+          "bad": { "en": "A blue cat crosses your trail and you follow her prints up a woodpile and down again.", "uk": "Слід перетинає синя кішка, і ви лізете за її лапками на стіс дров і назад." }
+        },
+        {
+          "label": { "en": "Haggle a buyer's name out of the paint seller", "uk": "Виторгувати в крамаря, хто брав фарбу" },
+          "approach": "haggling", "stake": "standing", "gives": "clue",
+          "good": { "en": "Somebody paid for two tubs with his winter coat and asked which blue was the loudest.", "uk": "Хтось віддав за дві діжки свій кожух і все питав, котра синя найгорлатіша." },
+          "bad": { "en": "He will not name a customer for less than a purchase, and you have no door to paint.", "uk": "Покупця він не назве, поки самі чогось не купите, а вам фарбувати нема чого." }
+        },
+        { "label": { "en": "Say a painted door is still a door", "uk": "Сказати, що фарбовані двері все одно двері" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By the pump the quarrel is at its loudest. A pail stands there with a brush in it, the handle still warm from somebody's grip. Right at the end of the row one door alone has been left bare and grey.",
+        "uk": "Біля помпи сварка найгучніша. Там стоїть відро з пензлем, і держак ще теплий від чиєїсь руки. А в самому кінці вулиці одні двері лишилися голі й сірі."
+      },
+      "options": [
+        {
+          "label": { "en": "Dodge the crowd and carry the brush away", "uk": "Прошмигнути крізь юрбу й забрати пензель" },
+          "approach": "evasion", "stake": "wound", "gives": "clue",
+          "good": { "en": "The handle is wound with rag exactly where an old thumb would ache. It has been in one hand for decades.", "uk": "Держак обмотано ганчіркою там, де болить старий великий палець. Пензель десятиліттями знав одну руку." },
+          "bad": { "en": "A housewife takes you for the painter and lays about you with a wet towel.", "uk": "Якась молодиця вважає вас за того самого маляра й періщить мокрим рушником." }
+        },
+        {
+          "label": { "en": "Go and knock at the bare grey door", "uk": "Піти постукати в голі сірі двері" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Nobody answers. The threshold is worn and swept, and a painter's apron hangs on a nail, stiff with old colours.", "uk": "Ніхто не озивається. Поріг стертий і виметений, а на цвяшку фартух, цупкий від давніх барв." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "An old man comes slowly along the houses, touching each door frame and counting under his breath. At a blue one he stops, brings his face close and smiles. The angry half of the street has not noticed him yet.",
+        "uk": "Уздовж хат повагом іде дід, торкається кожного одвірка й нишком лічить. Біля синіх дверей спиняється, присуває обличчя впритул і всміхається. Сердита половина вулиці його ще не помітила."
+      },
+      "options": [
+        {
+          "label": { "en": "Look into his eyes by the light of a candle", "uk": "Глянути йому в очі при свічці" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "Both are clouded like whey. He does not blink at the flame, but turns at once to your blue sleeve.", "uk": "Очі заволокло, наче сироваткою. На полум'я він не кліпає, зате одразу повертається до синьої плями на вашому рукаві." },
+          "bad": { "en": "He knocks the candle aside and says he has had enough of people peering.", "uk": "Він відбиває свічку вбік і каже, що досить із нього тих заглядань." }
+        },
+        {
+          "label": { "en": "Walk beside him and count along", "uk": "Піти поруч і лічити разом із ним" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "At thirteen he should be home. “It's the grey one,” he says. “Don't see it at all. So it's the one after the last I do.”", "uk": "Тринадцяті двері мали б бути його. «Ота сіра», каже. «Її я геть не бачу. Отже, вона наступна після останньої, яку бачу»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The street has found him. The old man stands with his back to a neighbour's door and blue on his fingers, while a dozen people shout about the cost of scraping.",
+      "uk": "Вулиця його знайшла. Дід стоїть спиною до сусідських дверей, пальці в синьому, а з десяток людей галасують, скільки коштуватиме все те віддирати."
+    },
+    "options": [
+      { "label": { "en": "Show the street what he can and cannot see", "uk": "Показати вулиці, що він бачить, а що ні" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Bargain the neighbours into keeping the blue", "uk": "Виторгувати в сусідів, щоб лишили синє" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Collect scraping money and leave with it", "uk": "Зібрати гроші на відчищення й піти з ними" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Each neighbour shuts one eye behind a smear of lard and looks for home. Nobody finds it. The blue stays, the cooper paints the old man's own door the brightest of all, and the street pays you for stopping the fight.",
+      "uk": "Кожен мружить око за скельцем, намащеним смальцем, і шукає свою хату. Ніхто не знаходить. Синє лишається, бондар фарбує дідові двері найяскравіше з усіх, а вулиця платить вам за припинену бійку."
+    },
+    "part": {
+      "en": "They will scrape, most of them, when they have time. The old man's grey door gets its two coats of blue, and two neighbours quietly decide to keep theirs as markers. Some coppers are found for your trouble.",
+      "uk": "Більшість таки здере фарбу, коли матиме час. Дідові сірі двері дістають свої два шари синяви, а двоє сусідів нишком вирішують свої не чіпати, йому за прикмету. Для вас нашкрібають трохи мідяків."
+    },
+    "fail": {
+      "en": "The shouting wins. They march him home, take his brush and send you packing, blue fingerprints on your back. That evening he stands out in the roadway, not knowing which way to turn.",
+      "uk": "Перемагає крик. Діда відводять додому, забирають пензель, а вас випроваджують із синіми відбитками на спині. Надвечір він стоїть посеред вулиці й не знає, в який бік рушити."
+    },
+    "dark": {
+      "en": "Every household chips in for a man who scrapes paint. The man is very thirsty and lives, it turns out, a long way off. You are gone with the coins while the doors are still tacky.",
+      "uk": "Кожна хата дає гроші на майстра, що здирає фарбу. Майстер виявляється дуже спраглим і живе, як з'ясовується, далеченько. Ви зникаєте з монетами, поки двері ще липнуть."
+    },
+    "refused": {
+      "en": "The cooper wipes his hand on his breeches, looks at the result and goes back to shouting.",
+      "uk": "Бондар витирає долоню об штани, дивиться, що вийшло, і вертається галасувати."
+    }
+  }
+}

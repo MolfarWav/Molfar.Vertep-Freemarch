@@ -1,0 +1,205 @@
+{
+  "id": "the-witch-at-the-crossroads",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The witch at the crossroads", "uk": "Відьма на роздоріжжі" },
+  "asker": { "en": "A woman with bound hands", "uk": "Жінка зі зв'язаними руками" },
+  "trouble": {
+    "en": "They mean to drown me in the millpond for a witch, because the cattle died and I keep herbs. Stall them, only stall them. I know who did it, but from my mouth they will hear nothing but a scream.",
+    "uk": "Мене хочуть утопити в ставку як відьму: худоба подохла, а я тримаю зілля. Затримайте їх, хоч трохи. Я знаю, хто це зробив, але з моїх уст вони почують хіба крик."
+  },
+  "truth": {
+    "en": "The farmer leading the crowd put yew from his own hedge in the common trough and kept his cows home that day. He wants her meadow by the stream, and a drowned witch's land goes cheap.",
+    "uk": "Хазяїн, що веде натовп, кинув у спільне корито тис із власного живоплоту, а свою худобу того дня тримав удома. Йому треба її луг над потоком, а земля втопленої відьми йде за безцінь."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the crossroads a crowd has stopped to rest a cart. On it sits a woman with her hands tied, back straight. Pitchforks, a sack, a long rope. At the head stands a broad farmer in a good coat, the only one not sweating. “A witch,” he tells you pleasantly. “Killed our cattle. We'll see if she floats.” The woman looks at you once.",
+        "uk": "На роздоріжжі юрба спинилася перепочити коло воза. На возі сидить жінка зі зв'язаними руками, спина рівна. Вила, мішок, довга мотузка. Попереду стоїть кремезний хазяїн у добрій свитці, єдиний, хто не спітнів. «Відьма», привітно пояснює він. «Худобу нам поморила. Подивимося, чи спливе». Жінка дивиться на вас лише раз."
+      },
+      "options": [
+        {
+          "label": { "en": "Demand she be judged by the elder, as custom says", "uk": "Вимагати, щоб її судив староста, як велить звичай" },
+          "approach": "lore", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "A witch is tried before the elder and the whole village, with witnesses. The crowd grumbles, but custom is custom, and the cart turns toward the square. The farmer smiles less.", "uk": "Відьму судять перед старостою й цілим селом, при свідках. Юрба бурчить, але звичай є звичай, і віз завертає до майдану. Хазяїн усміхається менше." },
+          "bad": { "en": "The farmer knows the custom better and turns it on you: the elder is his cousin, and he is busy. The crowd laughs, and the cart rolls on, only slower.", "uk": "Хазяїн знає звичай краще за вас і обертає його проти вас: староста йому брат у других, і він зайнятий. Юрба регоче, а віз котиться далі, хіба повільніше." }
+        },
+        {
+          "label": { "en": "Climb up and ask the woman what she knows", "uk": "Вилізти на віз і спитати жінку, що вона знає" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She whispers fast: yew. Somebody put yew in the common trough. Who, she will not say, not here, not with him watching. Her eyes slide to the good coat.", "uk": "Вона швидко шепоче: тис. Хтось кинув тис у спільне корито. Хто, не скаже, не тут і не тоді, як він дивиться. Її очі ковзають на добру свитку." }
+        },
+        { "label": { "en": "Keep clear of village justice and go on", "uk": "Не пхатися в сільський суд і йти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cart stands by the well in the square. The elder, called from his dinner, chews and listens. The farmer speaks for everyone: cows swelled and died in one night all over the village, and this woman picks herbs by moonlight, so what more is needed? The crowd agrees loudly. The elder looks for the quickest way back to his soup.",
+        "uk": "Віз стоїть коло криниці на майдані. Староста, якого відірвали від обіду, жує й слухає. Хазяїн говорить за всіх: корови за одну ніч роздулися й подохли по всьому селу, а ця жінка збирає зілля при місяці, то чого ще треба? Юрба голосно згоджується. Староста шукає найкоротшу дорогу назад до своєї юшки."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the elder for time to find proof", "uk": "Попросити в старости часу на докази" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "Time suits the elder: it means soup now. He grants you as long as his dinner takes, and a little after. The farmer shrugs as if it were all the same to him.", "uk": "Час старості до вподоби: це означає юшку просто зараз. Він дає вам стільки, скільки триватиме обід, і ще трохи. Хазяїн знизує плечима, ніби йому байдуже." },
+          "bad": { "en": "He hears “strangers telling us our business” and so does the crowd. You get a little time anyway, and a great many looks.", "uk": "Він чує «чужі вчать нас жити», і юрба теж. Трохи часу ви таки дістаєте, а з ним купу косих поглядів." }
+        },
+        {
+          "label": { "en": "Stand between the cart and the crowd", "uk": "Стати між возом і юрбою" },
+          "approach": "intimidation", "stake": "wound", "gives": "wary", "risks": "shaken",
+          "good": { "en": "Not a soul cares to be first past you. The farmer says it hardly matters, she will not run far. But from now on he watches you.", "uk": "Ніхто не хоче першим пхатися повз вас. Хазяїн каже, що це не має значення, далеко вона не втече. Але відтепер він стежить за вами." },
+          "bad": { "en": "Somebody does want to be first. A pitchfork handle finds your ribs, and the crowd cheers.", "uk": "Таки знаходиться охочий бути першим. Держак вил влучає вам у ребра, і юрба радісно гуде." }
+        },
+        {
+          "label": { "en": "Stand the crowd a round at the inn", "uk": "Почастувати юрбу в корчмі" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Half the crowd finds it is thirsty after all. The square thins, and the shouting turns to grumbling over mugs.", "uk": "Половина юрби раптом виявляє, що хоче пити. Майдан рідшає, а крик переходить у бурчання над кухлями." }
+        }
+      ]
+    },
+    {
+      "only_if": "wary",
+      "scene": {
+        "en": "A little later the farmer comes up to you as if by chance, friendly, a hand on your shoulder. He hears you are travellers. The road is long. A purse rides in his palm. It would grieve him to see good people held up by a witch's lies.",
+        "uk": "Трохи згодом хазяїн підходить до вас ніби випадково, приязно, кладе руку на плече. Він чув, що ви подорожні. Дорога довга. На його долоні гойдається гаманець. Йому було б гірко дивитися, як добрих людей затримують відьмині брехні."
+      },
+      "options": [
+        {
+          "label": { "en": "Seem tempted and let him talk", "uk": "Удати, що спокусилися, і дати йому виговоритися" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Pleased men talk too much. Her meadow by the stream, the best grass in the valley, wasted on a woman with herbs. He stops himself, but late.", "uk": "Задоволені люди говорять забагато. Її луг над потоком, найкраща трава в долині, і пропадає в баби з травами. Він спиняється, але пізно." },
+          "bad": { "en": "He sees through you, pockets the purse and tells the square that the strangers are in league with the witch.", "uk": "Він вас розкушує, ховає гаманець і повідомляє всьому майданові, що чужі заодно з відьмою." }
+        },
+        {
+          "label": { "en": "Turn the purse down flatly", "uk": "Навідріз відмовитися від гаманця" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He takes it back with a smile that stops below his eyes. Now you know who wants her gone the most, and he knows you know.", "uk": "Він забирає гаманець з усмішкою, яка не доходить до очей. Тепер ви знаєте, хто найбільше хоче її позбутися, і він знає, що ви знаєте." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the square a herd boy tugs at your sleeve, careful that nobody sees. He waters the village cattle at the common trough every morning. That morning all came but the farmer's: his stayed in the barn, for the first time ever. The boy thought it odd.",
+        "uk": "На майдані вас смикає за рукав пастушок, пильнуючи, щоб ніхто не бачив. Він щоранку напуває сільську худобу біля спільного корита. Того ранку прийшла вся, крім хазяйської: та лишилася в хліві, уперше за весь час. Хлопцеві це здалося дивним."
+      },
+      "options": [
+        {
+          "label": { "en": "Hear the boy out somewhere quiet", "uk": "Вислухати хлопця десь у тихому місці" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Behind the smithy it all comes out: a cart by the trough before anyone was up, dark needled branches, and the farmer's horse. He would know it anywhere.", "uk": "За кузнею він викладає все: віз коло корита, ще як усі спали, темне гілля з голками й хазяїнів кінь. Того коня він упізнає будь-де." }
+        },
+        {
+          "label": { "en": "Ask the boy why he kept quiet", "uk": "Спитати хлопця, чому він мовчав" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "Because the farmer pays his mother's rent, he says, and because nobody asks herd boys anything. He looks at you as if to check that you really asked.", "uk": "Бо хазяїн платить за матір оренду, каже він, і бо пастушків ніхто ні про що не питає. Він дивиться на вас, ніби перевіряє, чи ви справді спитали." },
+          "bad": { "en": "He hears blame in it and bolts into the crowd. You see his cap twice more, always moving away.", "uk": "Він чує в цьому докір і пірнає в юрбу. Його шапку ви бачите ще двічі, і щоразу вона віддаляється." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Her hut stands at the edge of a fine meadow that runs down to the stream. The crowd has been through it already: jars smashed, bunches of herbs trampled, a loom on its side. A thin cat sits on the doorstep and will not let anyone in without a look.",
+        "uk": "Її хата стоїть край гарного лугу, що збігає до потоку. Юрба вже тут побувала: глечики побиті, в'язки зілля потоптані, кросна лежать на боці. На порозі сидить худий кіт і нікого не пускає, не зміривши поглядом."
+      },
+      "options": [
+        {
+          "label": { "en": "Search what the crowd left of her hut", "uk": "Перебрати те, що юрба лишила від її хати" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Under a broken jar lies a paper with the farmer's mark: an offer for the meadow, made twice and refused twice, the second time in a very firm hand.", "uk": "Під розбитим глечиком лежить папір із хазяйською позначкою: пропозиція купити луг, зроблена двічі й двічі відкинута, удруге дуже твердою рукою." },
+          "bad": { "en": "Glass, herbs and splinters, and the cat watching you like a judge. You come away with cut fingers and nothing else.", "uk": "Скло, зілля й тріски, а кіт стежить за вами, як суддя. Ви йдете з порізаними пальцями, і більше ні з чим." }
+        },
+        {
+          "label": { "en": "Ask the neighbours who came in first", "uk": "Розпитати сусідів, хто вломився першим" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "rift",
+          "good": { "en": "The farmer, of course, though he touched nothing. He stood in the meadow and paced it, toe to heel, the way a man measures what he means to plough.", "uk": "Хазяїн, звісно, хоч сам нічого не чіпав. Він стояв на лузі й міряв його ступнями, від п'яти до носка, як міряють те, що збираються орати." },
+          "bad": { "en": "Doors shut one after another along the lane. A herb-woman's friends, it seems, are hard to find today.", "uk": "Уздовж провулка одні за одними зачиняються двері. Друзів у зіллярки сьогодні, схоже, не знайти." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The dead cattle lie in a byre at the end of the village, swollen, waiting for the knacker. Flies, and a sweet sick smell. The owners stand in the doorway: a widow who lost three, a young couple who had only the one. Nobody wants to go in.",
+        "uk": "Подохла худоба лежить у повітці на краю села, роздута, чекає на шкуродера. Мухи й солодкаво-нудотний сморід. Господарі стоять у дверях: вдова, що втратила трьох, і молоде подружжя, яке мало одну-єдину. Заходити ніхто не хоче."
+      },
+      "options": [
+        {
+          "label": { "en": "Open a dead cow and see what she ate", "uk": "Розтяти здохлу корову й глянути, що вона їла" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "In the cud, among the grass, dark flat needles: yew. Yew kills cattle in a night, as everyone with cows knows. And no yew grows on the common.", "uk": "У жуйці, серед трави, темні пласкі голки: тис. Тис убиває худобу за одну ніч, це знає кожен, хто тримає корів. А на толоці тис не росте." },
+          "bad": { "en": "The smell gets you before the knife does. You come out green, and the widow pats your back.", "uk": "Сморід дістає вас раніше, ніж ви беретеся до ножа. Ви виходите зелені, і вдова поплескує вас по спині." }
+        },
+        {
+          "label": { "en": "Look for poison plants along the cattle path", "uk": "Пошукати отруйного зілля вздовж скотопрогону" },
+          "approach": "herbalism", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "Nothing worse than nettle grows along the path. But in the mud at the bottom of the common trough lies a fistful of yew needles, sunk and forgotten.", "uk": "Уздовж стежки нічого гіршого за кропиву не росте. Зате в мулі на дні спільного корита лежить жменя тисових голок, затонулих і забутих." },
+          "bad": { "en": "You find hemlock, henbane and a dozen worse things, all far from any cow. The crowd hears of it and is delighted: so she does grow poisons.", "uk": "Ви знаходите болиголов, блекоту й ще з десяток гіршого, і все далеко від корів. Юрба про це чує й тішиться: то вона таки вирощує отруту." }
+        },
+        {
+          "label": { "en": "Help the owners drag the carcasses out", "uk": "Допомогти господарям витягти туші" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "Heavy, dirty work. Afterwards the widow wipes her face and says she never believed the herb-woman did it. She only did not dare to say so.", "uk": "Важка й брудна робота. Потім вдова витирає обличчя й каже, що ніколи не вірила, ніби це зіллярка. Просто не наважувалася сказати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Everyone knows there is only one yew in the village: a great dark hedge round the farmer's yard, clipped square, his pride. Today it has been freshly clipped on the side away from the road, and the cuttings swept up, nearly all of them. His dog barks at you through the gate.",
+        "uk": "Усі знають, що тис у селі один: великий темний живопліт довкола хазяйського двору, підстрижений рівно, його гордість. Сьогодні його свіжо підрізали з того боку, що від дороги, і обрізки замели, майже всі. Пес гавкає на вас крізь ворота."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip into the yard and look behind the hedge", "uk": "Прослизнути у двір і зазирнути за живопліт" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Behind the hedge, under a sack, lie clippings enough to fill a cart. And in his barn, sleek and shining, every one of his cows, alive.", "uk": "За живоплотом під мішком лежать обрізки, на цілий віз. А в хліві, гладкі й лискучі, усі його корови, живі." },
+          "bad": { "en": "His dog has its own ideas. You leave over the fence with one sleeve fewer.", "uk": "Пес має власну думку. Ви йдете через тин, на один рукав біднішими." }
+        },
+        {
+          "label": { "en": "Bring the cattle owners to see the hedge", "uk": "Привести господарів худоби подивитися на живопліт" },
+          "approach": "tactics", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "Quietly, one by one, they come: the widow, the young couple, a few others. They stand at the gate and look at the raw cut side with their own eyes.", "uk": "Тихо, по одному вони приходять: вдова, молоде подружжя, ще кілька людей. Стоять біля воріт і на власні очі бачать свіжий зріз." },
+          "bad": { "en": "The couple lose heart halfway and go home. The widow comes, but one widow is not a village.", "uk": "Подружжя на півдорозі занепадає духом і вертається додому. Вдова приходить, але одна вдова ще не село." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder has finished his soup, and the crowd its beer. The cart rolls to the millpond after all, and the farmer walks beside it, talking softly to the men with the rope. The woman is set on the bank. The water is deep and green, and the miller has stopped his wheel to watch.",
+        "uk": "Староста доїв юшку, а юрба допила пиво. Віз таки котиться до ставка, і хазяїн іде поруч, стиха говорячи з чоловіками, що несуть мотузку. Жінку ставлять на березі. Вода глибока й зелена, а мірошник зупинив колесо, щоб подивитися."
+      },
+      "options": [
+        {
+          "label": { "en": "Get between the rope men and the bank", "uk": "Стати між чоловіками з мотузкою й берегом" },
+          "approach": "evasion", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "You are quicker than men with a rope, and the bank is slippery for everyone but you. The rope ends up in the water, without the woman.", "uk": "Ви спритніші за чоловіків із мотузкою, а берег слизький для всіх, крім вас. Мотузка опиняється у воді, тільки без жінки." },
+          "bad": { "en": "The bank is slippery for you as well. You go in up to the waist, and the crowd finds this almost as good as a witch.", "uk": "Берег слизький і для вас. Ви сідаєте у воду по пояс, і юрба вважає, що це майже так само цікаво, як відьма." }
+        },
+        {
+          "label": { "en": "Call the cattle owners to the front", "uk": "Покликати господарів худоби наперед" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "They push through, the widow first. It is their cows, she says loudly, and their say. The rope men look at one another and lower the rope.", "uk": "Вони проштовхуються, вдова попереду. Корови були їхні, каже вона на весь голос, то й слово їхнє. Чоловіки з мотузкою перезираються й опускають її." },
+          "bad": { "en": "Your voice is lost in the crowd's. Only the widow hears, and she cannot get through.", "uk": "Ваш голос тоне в гаморі юрби. Чує тільки вдова, але й вона не може пробитися." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Everyone is at the pond: the crowd, the elder licking his spoon, the owners of the dead cattle, the farmer with his hand on the rope. The woman looks at him. He looks at the water. Whatever you have, this is the moment to show it.",
+      "uk": "Біля ставка всі: юрба, староста, що облизує ложку, господарі подохлої худоби, хазяїн із рукою на мотузці. Жінка дивиться на нього. Він дивиться на воду. Що б у вас не було, саме час це показати."
+    },
+    "options": [
+      { "label": { "en": "Lay the yew before the crowd and name him", "uk": "Показати юрбі тис і назвати його" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Get the woman away on the cart while they argue", "uk": "Вивезти жінку на возі, поки вони сперечаються" }, "kind": "safe" },
+      { "label": { "en": "Take the farmer's purse and stand aside", "uk": "Узяти хазяїнів гаманець і відійти" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The crowd turns slowly from the water to the farmer. He lets go of the rope first. The elder, braver with soup inside him, sends him to pay for every cow, and it is the widow who unties the woman's hands. She pays you what she can, and the cattle owners add to it, coin by coin.", "uk": "Юрба повільно обертається від води до хазяїна. Він перший відпускає мотузку. Староста, хоробріший із юшкою в животі, велить йому заплатити за кожну корову, а руки жінці розв'язує вдова. Вона платить вам, скільки може, і господарі худоби докладають, монету за монетою." },
+    "part": { "en": "Nobody drowns today. The woman is let go “until things are clearer”, and the crowd breaks up muttering. The farmer walks home unpunished, and she will bar her door for a long time yet. She thanks you and presses a few coins into your hand.", "uk": "Сьогодні ніхто не тоне. Жінку відпускають, «поки не проясниться», і юрба розходиться, бурчачи. Хазяїн іде додому некараний, а вона ще довго замикатиме двері на засув. Вона дякує вам і тицяє в долоню кілька монет." },
+    "fail": { "en": "The crowd shouts you down and the farmer laughs. They put her in the water; she floats, as people do, and for them that is proof. She is driven out by the next road, and you with her, followed by stones.", "uk": "Юрба вас перекрикує, а хазяїн сміється. Її кидають у воду, вона спливає, як спливають усі люди, і для них це доказ. Її виганяють найближчою дорогою, а з нею й вас, навздогін летить каміння." },
+    "dark": { "en": "The farmer pays you quietly, behind the willows. At your back she floats, as everyone floats, and that settles it for the crowd. She is gone from the village by evening, and soon after he buys her meadow for a song.", "uk": "Хазяїн тихенько платить вам за вербами. За вашою спиною вона спливає, як спливають усі, і для юрби це вирішує справу. Надвечір її вже нема в селі, а невдовзі він купує її луг за безцінь." },
+    "refused": { "en": "Behind you the cart creaks on toward the pond. The crowd's noise follows you a long way, and then it stops.", "uk": "За спиною віз рипить далі, до ставка. Довго ще чути юрбу, а потім уже ні." }
+  }
+}

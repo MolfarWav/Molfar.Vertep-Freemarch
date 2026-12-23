@@ -1,0 +1,344 @@
+{
+  "id": "the-walking-boundary-stone",
+  "size": "adventure",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "The stone that will not stay put",
+    "uk": "Межовий камінь, що мандрує"
+  },
+  "asker": {
+    "en": "A farmer with a measuring rope",
+    "uk": "Хазяїн із мірною мотузкою"
+  },
+  "trouble": {
+    "en": "The boundary stone between my field and the widow's walks. A pace a week, sometimes into hers, sometimes into mine, though mostly into mine. She says it walks on its own and the field is cursed. I say it walks with her help.",
+    "uk": "Межовий камінь між моїм полем і вдовиним ходить. На крок щотижня, то до неї, то до мене, хоч здебільшого до мене. Вона каже, що він ходить сам і поле прокляте. А я кажу, що ходить він із її поміччю."
+  },
+  "truth": {
+    "en": "Both of them shift it a little at night, each into the other's field. Her daughter and his son, who are in love, drag it back to the middle and spread the tale that it walks, hoping to scare their parents into peace.",
+    "uk": "Обоє потроху посувають його вночі, кожне в чуже поле. А її донька і його син, закохані, тягнуть камінь назад на середину й пускають чутку, що він ходить сам, аби налякати батьків і помирити."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The boundary stone is grey, waist-high, and older than both families. Around its foot the earth is freshly turned, and drag marks run from it in two directions, like a dog that cannot decide. The farmer measures from the stone to his fence with his rope, then measures again, and his lips move with each knot.",
+        "uk": "Межовий камінь сірий, по пояс заввишки й старший за обидві родини. Довкола підніжжя свіжа земля, а від нього в два боки тягнуться сліди волоку, як від пса, що ніяк не вибере дорогу. Хазяїн міряє мотузкою від каменя до свого тину, тоді ще раз, і на кожному вузлі ворушить губами."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Read the drag marks",
+            "uk": "Розібратися в слідах волоку"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "There are three kinds of tracks: a heavy man's boots, a woman's clogs, and two pairs of light feet side by side, always pulling towards the middle.",
+            "uk": "Слідів три види: важкі чоловічі чоботи, жіночі постоли й дві пари легких ніг поруч, які щоразу тягнуть до середини."
+          },
+          "bad": {
+            "en": "The farmer has walked all over them with his rope. All you can say for certain is that the stone did not walk barefoot.",
+            "uk": "Хазяїн усе затоптав зі своєю мотузкою. Напевно можна сказати одне: босоніж камінь не ходив."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask about the stone's old custom",
+            "uk": "Розпитати про старий звичай цього каменя"
+          },
+          "approach": "lore",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "Long ago, the farmer grumbles, both families set it together at a wedding. Nobody remembers whose. He changes the subject quickly.",
+            "uk": "Колись давно, бурчить хазяїн, обидві родини поставили його разом, на якомусь весіллі. Чиєму, ніхто вже не пам'ятає. І швиденько переводить мову."
+          },
+          "bad": {
+            "en": "He hears “custom” and starts on the widow's grandfather, who was also a thief. It goes on for a good while.",
+            "uk": "Він чує «звичай» і береться за вдовиного діда, що теж був злодій. Це триває доволі довго."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him stones do what stones do",
+            "uk": "Сказати, що камені знають, що роблять"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Over the boundary the widow is hoeing her rows with great energy and an ear turned your way. She is sure the stone walks by itself and the field is cursed, and she would like the farmer to know she has said so to everyone. Her daughter brings you a jug of milk and asks, in passing, a great many questions about the farmer's son.",
+        "uk": "За межею вдова завзято сапає свої грядки, нашорошивши вухо у ваш бік. Вона певна, що камінь ходить сам і поле прокляте, і хоче, щоб хазяїн знав, що вона вже всім про це розказала. Її донька приносить вам глечик молока й мимохідь розпитує, дуже докладно, про хазяйського сина."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Let the widow tell you everything",
+            "uk": "Дати вдові виговоритися"
+          },
+          "stake": "time",
+          "gives": "wary",
+          "good": {
+            "en": "She talks for an hour. In the middle of it, without noticing, she says that she “only nudged it back where it belongs, once or twice.”",
+            "uk": "Вона говорить годину. Посередині, не помітивши, каже, що «тільки раз чи двічі підсунула його туди, де йому місце»."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the daughter what she has heard",
+            "uk": "Спитати доньку, що вона чула"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "lead",
+          "risks": "sour",
+          "good": {
+            "en": "She says the stone walks, of course, everyone knows it, and blushes so hard that the milk is in danger. She looks at the farmer's yard while she says it.",
+            "uk": "Камінь, звісно, ходить, усі знають, каже вона й так шаріється, що молоко ледь не скисає. А дивиться при цьому на хазяйське подвір'я."
+          },
+          "bad": {
+            "en": "Her mother calls her back to the hoe at once, and gives you a look that could move a stone by itself.",
+            "uk": "Мати одразу кличе її назад до сапки й кидає на вас такий погляд, що й камінь би зрушив."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You decide to watch the stone through the night. It stands in the open between the two fields, with only a strip of rye for cover and a hawthorn bush a little way off. Lights go out in both houses, one after the other, with the air of people who have not gone to bed at all.",
+        "uk": "Ви вирішуєте попильнувати камінь уночі. Він стоїть на відкритому між двома полями, сховатися можна хіба в смузі жита та за кущем глоду трохи далі. У обох хатах одне за одним гасне світло, з таким виглядом, ніби там ніхто й не лягав."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Lie in the rye and wait",
+            "uk": "Залягти в житі й чекати"
+          },
+          "approach": "stealth",
+          "stake": "wound",
+          "gives": "truth",
+          "risks": "noticed",
+          "good": {
+            "en": "First the farmer comes and shoves it a pace towards the widow. Later the widow comes and shoves it a pace towards the farmer. Neither sees the other. You see both.",
+            "uk": "Спершу приходить хазяїн і зсуває камінь на крок до вдови. Пізніше приходить вдова й зсуває його на крок до хазяїна. Одне одного вони не бачать. Ви бачите обох."
+          },
+          "bad": {
+            "en": "A hedgehog finds you before anyone else does and makes itself at home on your hand. Your yelp carries over both fields.",
+            "uk": "Їжак знаходить вас раніше за всіх і вмощується на вашій руці. Ваш зойк чути на обидва поля."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit up openly by a small fire",
+            "uk": "Сидіти відкрито біля невеликого вогнища"
+          },
+          "approach": "survival",
+          "stake": "time",
+          "gives": "honest",
+          "risks": "tired",
+          "good": {
+            "en": "Nobody comes near a stone with a fire beside it. In the morning both parents greet you with the faces of people who were kept from their work.",
+            "uk": "До каменя з вогнищем поруч ніхто не підходить. Уранці обоє батьків вітаються з вами з таким виглядом, наче їм не дали попрацювати."
+          },
+          "bad": {
+            "en": "You doze off towards dawn. When you wake the stone has moved anyway, and the fire is out.",
+            "uk": "Під ранок ви задрімуєте. Коли прокидаєтеся, камінь таки посунувся, а вогонь згас."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Just before dawn two more shadows slip out from the rye, the widow's daughter and the farmer's son, giggling and shushing each other. They put their shoulders to the stone and heave it back to the very middle, exactly where it started. Then they sit on it, holding hands, and the son says that soon the whole village will believe it walks.",
+        "uk": "Перед світанком із жита вислизають іще двоє, вдовина донька й хазяйський син, хихочучи й шикаючи одне на одного. Вони впираються плечима в камінь і пересувають його назад на саму середину, туди, де він стояв спочатку. Потім сідають на нього, тримаючись за руки, і син каже, що скоро все село повірить, ніби камінь ходить."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Step out and sit down beside them",
+            "uk": "Вийти й присісти поруч"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "They jump, then laugh, then tell you everything at once. They mean to join the fields by marrying, and the stone is only to keep their parents from killing each other first.",
+            "uk": "Вони підскакують, потім сміються, а тоді розповідають усе разом. Вони збираються поєднати поля шлюбом, а камінь тільки для того, щоб батьки до того часу одне одного не повбивали."
+          },
+          "bad": {
+            "en": "They bolt in two directions, like the drag marks. In the morning neither will look at you.",
+            "uk": "Вони дременуть у два боки, як ті сліди волоку. Уранці жодне з них на вас не дивиться."
+          }
+        },
+        {
+          "label": {
+            "en": "Let them go and follow the son home",
+            "uk": "Відпустити їх і провести сина додому назирці"
+          },
+          "stake": "time",
+          "gives": "inside",
+          "good": {
+            "en": "The son climbs in through his own window. On the sill inside lies a ribbon that belongs to no one in his house.",
+            "uk": "Син залазить додому через власне вікно. На підвіконні всередині лежить стрічка, якої в його хаті ні в кого нема."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the morning the whole village gathers at the boundary to see the walking stone, because somebody has spread the tale overnight. The farmer swears at the widow, the widow swears at the stone. At the back of the crowd the farmer's son and the widow's daughter stand rather close together and look very innocent.",
+        "uk": "Уранці все село сходиться до межі подивитися на камінь, що ходить, бо хтось уночі пустив чутку. Хазяїн лає вдову, вдова лає камінь. Позаду юрби хазяйський син і вдовина донька стоять якось надто близько одне до одного й мають дуже невинний вигляд."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Follow the two light pairs of tracks",
+            "uk": "Піти по двох парах легких слідів"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "lead",
+          "good": {
+            "en": "The prints lead from the stone to a haystack, and in the haystack there is a nest made for two, with a crust of bread and a ribbon.",
+            "uk": "Сліди ведуть від каменя до скирти, а в скирті кубло на двох, зі скоринкою хліба й стрічкою."
+          },
+          "bad": {
+            "en": "Half the village has trampled the field by now. The only tracks left are the cows'.",
+            "uk": "Пів села вже витоптало поле. Лишилися тільки коров'ячі сліди."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask around the crowd who first told the tale",
+            "uk": "Розпитати в юрбі, хто перший пустив чутку"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "Everyone heard it from somebody's cousin. Followed back, every cousin turns out to be the widow's daughter or the farmer's son.",
+            "uk": "Кожен чув від чийогось кума. А як піти по ниточці, то кожен кум виявляється вдовиною донькою або хазяйським сином."
+          },
+          "bad": {
+            "en": "Everybody tells you the tale itself instead, with new details each time. By noon the stone has walked to the river and back.",
+            "uk": "Вам натомість переказують саму чутку, щоразу з новими подробицями. До обіду камінь уже сходив до річки й назад."
+          }
+        },
+        {
+          "label": {
+            "en": "Pay the elder for a look at the old field map",
+            "uk": "Заплатити старості, щоб показав стару мапу полів"
+          },
+          "stake": "coins",
+          "gives": "clue",
+          "good": {
+            "en": "On the old map the two fields are drawn as one, with a little heart where the stone is now. Somebody's great-grandparents had a sense of humour.",
+            "uk": "На старій мапі обидва поля намальовано одним, а там, де тепер камінь, маленьке серце. Хтось із прадідів мав почуття гумору."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now the elder wants a ruling, since the tale of the walking stone has reached the next village and people are laughing. The farmer and the widow stand on either side of the stone, each with a spade, and each demands that you name the other as the one who moves it. Their children stand behind them and say nothing, very loudly.",
+        "uk": "Тепер староста вимагає присуду, бо чутка про камінь, що ходить, дійшла до сусіднього села, і там сміються. Хазяїн і вдова стоять по два боки каменя, кожне з лопатою, і кожне вимагає, щоб ви назвали винним другого. Їхні діти стоять позаду й дуже гучно мовчать."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Measure the true line with both of them holding the rope",
+            "uk": "Виміряти справжню межу, щоб мотузку тримали обоє"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "opened",
+          "risks": "rift",
+          "good": {
+            "en": "Holding opposite ends of one rope, they have to walk towards each other. They meet at the middle, at the stone, and both look away.",
+            "uk": "Тримаючи кінці однієї мотузки, вони мусять іти назустріч. Сходяться посередині, біля каменя, і обоє відводять очі."
+          },
+          "bad": {
+            "en": "Each pulls the rope towards their own side until it snaps. The two halves are, at last, exactly even.",
+            "uk": "Кожне тягне мотузку до себе, аж поки та не рветься. Обидві половини нарешті виходять точнісінько рівні."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell them both what you saw at night",
+            "uk": "Розповісти обом, що ви бачили вночі"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "rift",
+          "good": {
+            "en": "The farmer opens his mouth, sees the widow's face, and shuts it. “Once or twice,” they both mutter at the same moment, and both scowl at that.",
+            "uk": "Хазяїн розтуляє рота, бачить вдовине обличчя й стуляє. «Раз чи двічі», бурмочуть обоє водночас, і обоє за це насуплюються."
+          },
+          "bad": {
+            "en": "Each of them hears only the part about the other. They advance on the stone with spades, and the elder steps back.",
+            "uk": "Кожне чує тільки те, що про другого. Вони наступають на камінь із лопатами, а староста відступає."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "So everyone is at the stone: the farmer, the widow, the elder, half the village, and the two young ones holding hands now and no longer hiding it. The stone stands where it stands. It has been walked about by four people, and someone has to say where it stays.",
+      "uk": "Отож усі біля каменя: хазяїн, вдова, староста, пів села й обоє молодих, які вже тримаються за руки й більше цього не ховають. Камінь стоїть, де стоїть. Його ганяли полем четверо, і хтось мусить сказати, де йому лишитися."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Let the young pair say what they want, out loud",
+          "uk": "Дати молодим сказати вголос, чого вони хочуть"
+        },
+        "kind": "risk",
+        "approach": "oratory"
+      },
+      {
+        "label": {
+          "en": "Revive the old custom: the pair walk the bounds",
+          "uk": "Відродити старий звичай: молоді обходять межу"
+        },
+        "kind": "risk",
+        "approach": "rites"
+      },
+      {
+        "label": {
+          "en": "Sink the stone deep and draw a line in the earth",
+          "uk": "Вкопати камінь глибоко й провести борозну"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The stone stays where the children left it, and the farmer and the widow agree to argue about the wedding instead. The elder declares the stone has walked its last. Both parents pay you, each insisting on paying more than the other, which suits you very well.",
+      "uk": "Камінь лишається там, куди його поставили діти, а хазяїн із вдовою погоджуються сперечатися тепер про весілля. Староста оголошує, що камінь своє відходив. Платять вам обоє батьків, і кожне наполягає заплатити більше за друге, що вас цілком улаштовує."
+    },
+    "part": {
+      "en": "The stone goes down to its shoulders, and a furrow is drawn from it both ways. Nobody can move it now, not even at night. The young pair will have to find another reason to meet there, and they will. You are paid, though not generously, by both sides.",
+      "uk": "Камінь закопують по самі плечі, і від нього в обидва боки проводять борозну. Тепер його не зрушиш навіть уночі. Молодим доведеться шукати інший привід там зустрічатися, і вони знайдуть. Вам платять обидва боки, хоч і не щедро."
+    },
+    "fail": {
+      "en": "The farmer and the widow both refuse, and the young ones are marched home by the ears. That very night the stone walks again, a pace towards the elder's field this time. Nobody pays you, and the whole village is now quite sure it is cursed.",
+      "uk": "Хазяїн і вдова обоє відмовляються, а молодих розводять по хатах за вуха. Тієї ж ночі камінь знову мандрує, цього разу на крок до старостиного поля. Ніхто вам не платить, а все село тепер певне, що він таки проклятий."
+    },
+    "refused": {
+      "en": "Glancing back from the road, you see the farmer still at the stone with his rope, measuring. Behind him, in the rye, something shakes that might be two people laughing.",
+      "uk": "Коли ви озираєтеся з дороги, хазяїн досі біля каменя з мотузкою, міряє. А позаду нього в житі щось ворушиться, ніби там сміються двоє."
+    }
+  }
+}

@@ -181,7 +181,7 @@ export function partyAfterEncounter(log: any[]): void {
     const e = tail.find((x) => x.k === k);
     if (e) {
       // the encounter closes just before this runs; let the page settle a moment so the bark is not hidden by it
-      setTimeout(() => bark(k, eventLine(e)), 400);
+      setTimeout(() => { if (game().st) bark(k, eventLine(e)); }, 400); // the world may be left meanwhile
       return;
     }
   }

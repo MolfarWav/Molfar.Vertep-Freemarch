@@ -1,0 +1,175 @@
+{
+  "id": "the-tree-that-grants",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The tree that delivers", "uk": "Липа, що все виконує" },
+  "asker": { "en": "An elder with a rag in his hand", "uk": "Староста з ганчіркою в жмені" },
+  "trouble": {
+    "en": "We tie wishes on the old lime, and lately they come true: a goat, a roof, shoes. So now nobody works. They all sit and write. Find out what's doing it before the hay rots.",
+    "uk": "Ми в'яжемо бажання на стару липу, а тепер вони збуваються: то коза, то стріха, то черевики. Ніхто й пальцем не кивне, всі сидять і пишуть. З'ясуйте, хто це робить, поки сіно не згнило."
+  },
+  "truth": {
+    "en": "The moneylender, whom the whole village hates, reads the rags at night and grants what he can. It is the only way of giving they would take from him.",
+    "uk": "Лихвар, якого ненавидить усе село, вночі читає клаптики й виконує, що може. Інакше від нього нічого б не взяли."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The old lime is so hung with rags that no leaf shows. Below it the whole village sits on upturned pails, sucking charcoal sticks and thinking what else to want. The elder shows you his own rag, still blank, and hides it in shame.",
+        "uk": "Стара липа так обвішана клаптиками, що листя не видно. Під нею все село сидить на перекинутих відрах, гризе вуглинки й придумує, чого б іще захотіти. Староста показує вам свою ганчірку, ще чисту, і засоромлено ховає."
+      },
+      "options": [
+        {
+          "label": { "en": "Read your way through the lower rags", "uk": "Перечитати нижні клаптики" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "Granted wishes are all small and sensible. A ladder, lamp oil, a pair of shoes. Nobody has yet received a palace or a dead uncle's mill.", "uk": "Збулося тільки дрібне й путнє: драбина, олія в каганець, черевики. Ні палацу, ні дядькового млина ще ніхто не одержав." },
+          "bad": { "en": "The second rag is private. Its author explains this while taking it back, and your ear.", "uk": "Другий клаптик виявляється особистим. Власниця пояснює це, відбираючи його разом із вашим вухом." }
+        },
+        {
+          "label": { "en": "Ask who got something first, and what", "uk": "Спитати, кому першому перепало й що" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The widow by the ford, a sack of seed, when she had none left to sow. She had not wished for much else and was ashamed even of that.", "uk": "Удова коло броду: мішок насіння, коли їй уже не було чим засіяти город. Більше вона нічого й не просила, та й того соромилася." }
+        },
+        { "label": { "en": "Say you would not quarrel with free goats", "uk": "Сказати, що з дармовою козою не сперечаються" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "This morning's miracle stands on a doorstep: a brown goat with a frayed tether, eating the doormat. Its new mistress weeps with joy and has left the milking pail to her neighbour, who is busy writing.",
+        "uk": "Сьогоднішнє диво стоїть на порозі: бура коза з обшарпаним налигачем дожовує рогожку. Нова господиня плаче з радощів, а дійницю віддала сусідці, якій ніколи, бо вона пише."
+      },
+      "options": [
+        {
+          "label": { "en": "Find out from the dealer who paid for the goat", "uk": "Вивідати в баришника, хто платив за козу" },
+          "approach": "haggling", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "The dealer was paid in advance, at night, to the copper, and was made to give change. Nobody else in this district asks for change.", "uk": "Баришникові заплатили наперед, уночі, і ще й зажадали решту до мідяка. Решту в цій окрузі більше ніхто не питає." },
+          "bad": { "en": "He thinks you mean to claim the goat and shuts up as tight as his purse.", "uk": "Він думає, що ви прийшли відсуджувати козу, і стуляється тугіше за власний капшук." }
+        },
+        {
+          "label": { "en": "Try the lime itself for any magic", "uk": "Перевірити, чи є в липі хоч якісь чари" },
+          "approach": "arcana", "stake": "wound", "gives": "honest", "risks": "shaken",
+          "good": { "en": "A sound old tree with bees in it and not a whisper of anything else. Whatever carries goats here has legs.", "uk": "Добре старе дерево з бджолиним гніздом, і більше нічогісінько. Те, що носить сюди кіз, ходить ногами." },
+          "bad": { "en": "The bees object to being examined. You conclude, at a run, that the tree has defenders.", "uk": "Бджоли не згодні, щоб їхній дім вивчали. Уже навтікача ви доходите висновку, що липа під охороною." }
+        },
+        {
+          "label": { "en": "Admire the roof and ask how it went up", "uk": "Похвалити нову стріху й спитати, як клали" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Thatchers came from over the river, paid already and told to say nothing. They said nothing at great length, over dinner.", "uk": "Покрівельники прийшли з того берега, вже з грішми й із наказом мовчати. Мовчали вони довго й докладно, за обідом." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "A giver who counts his change. The dealer, warming to you, adds that the man wore a hood, smelled of tallow and recited from memory who in the village was in arrears, so as to know who could not afford a goat of their own.",
+        "uk": "Дарувальник, що лічить решту. Баришник, розговорившись, додає: той був у відлозі, пахнув лойовою свічкою й напам'ять знав, хто в селі по вуха в боргах і на власну козу не стягнеться."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask who in the village keeps such a list", "uk": "Спитати, хто в селі веде такий список" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "One man, and everyone spits when they name him. He has a ledger, a tallow candle and no visitors.", "uk": "Один чоловік, і, називаючи його, всі плюються. У нього боргова книга, лойова свічка й жодного гостя." }
+        },
+        {
+          "label": { "en": "Peer through the lender's shutter", "uk": "Зазирнути лихвареві крізь віконницю" },
+          "approach": "thievery", "stake": "standing", "gives": "inside", "risks": "noticed",
+          "good": { "en": "He sits knotting a child's shoes together by the laces and writing “from the tree” on a scrap, in a careful round hand he never uses for bills.", "uk": "Він зв'язує шнурівками дитячі черевики й виводить на папірці «від липи» круглим почерком, яким боргових розписок не пише." },
+          "bad": { "en": "His dog is as charitable as the village thinks he is. You leave part of your breeches behind.", "uk": "Пес у нього саме такий добрий, яким хазяїна вважає село. Шмат ваших штанів лишається у дворі." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "At the inn the debts are chalked on the wall by the lender's order, and the wishes hang a few steps away. A serving girl remarks, idly, that the tree never gives anything to the two households that owe nobody.",
+        "uk": "У шинку на стіні крейдою виписано борги, так звелів лихвар, а бажання висять за кілька кроків. Дівчина при шинквасі знічев'я каже, що двом дворам, які нікому не винні, липа ще нічогісінько не дала."
+      },
+      "options": [
+        {
+          "label": { "en": "Match the gifts against the chalk marks", "uk": "Звірити дарунки з крейдяними рисками" },
+          "needs": "clue", "stake": "time", "gives": "truth",
+          "good": { "en": "The deeper in debt, the sooner served. Only one man is interested in exactly how deep each of them is.", "uk": "Хто глибше загруз, тому й несуть раніше. А наскільки хто загруз, цікавить одну людину на все село." }
+        },
+        {
+          "label": { "en": "Hang a false wish as bait and sit up", "uk": "Почепити вигадане бажання й чатувати" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "A hooded man reads it, checks your invented name against a little book, shakes his head and hangs it back.", "uk": "Чоловік у відлозі читає, шукає вигадане ім'я в книжечці, хитає головою й чіпляє клаптик назад." },
+          "bad": { "en": "You doze off. At dawn your bait is gone and a child is wearing it as a hair ribbon.", "uk": "Ви куняєте. На світанку приманки нема, а одна мала носить її в косі замість стрічки." }
+        },
+        {
+          "label": { "en": "Ask in the taproom who goes out to the tree late", "uk": "Спитати в шинку, хто ходить до липи поночі" },
+          "stake": "standing", "gives": "wary",
+          "good": { "en": "Nobody, they say. Well, you see the moneylender's candle out there sometimes, but he only goes to gloat.", "uk": "Ніхто, кажуть. Ну, часом блимає там лихварева свічка, та то він ходить потішитися з чужої біди." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A new rag has gone up, high and in big letters, so that nobody can miss it: it wishes the moneylender dead. Villagers read it, look pleased, and look at the tree with real expectation.",
+        "uk": "Угорі з'явився новий клаптик, літери такі, щоб ніхто не проминув: хай здохне лихвар. Люди читають, веселішають і поглядають на липу з великою надією."
+      },
+      "options": [
+        {
+          "label": { "en": "Lift it down before he can see it", "uk": "Зняти його, поки той не побачив" },
+          "approach": "thievery", "stake": "standing", "gives": "owed", "risks": "noticed",
+          "good": { "en": "A hand up, a hand down, and it is in your boot. The one who tied it looks about, puzzled, then oddly relieved.", "uk": "Рука вгору, рука вниз, і клаптик у вас за халявою. Автор спантеличено озирається, а тоді чомусь наче й радий." },
+          "bad": { "en": "The branch cracks. Now everyone has read it twice, and you are explaining why you defend the leech.", "uk": "Гілка тріщить. Тепер прочитали всі, та ще й двічі, а ви пояснюєте, чому заступаєтеся за п'явку." }
+        },
+        {
+          "label": { "en": "Say aloud that a gift tree takes no curses", "uk": "Оголосити, що липа проклять не приймає" },
+          "approach": "arcana", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "You put it very learnedly: wish harm and the goats go back. Several rags come down in a hurry.", "uk": "Викладаєте ви це вельми вчено: хто зичить лиха, в того коза піде назад. Кілька клаптиків хутко зникає." },
+          "bad": { "en": "A grandmother who has cursed from this tree for years says she knows better, and the rest side with her.", "uk": "Бабуся, яка не перший рік вішає на цю липу прокльони, каже, що їй видніше, і село стає за неї." }
+        },
+        {
+          "label": { "en": "Leave it hanging and see what happens", "uk": "Не чіпати й подивитися, що буде" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "At dusk a bent figure stops under it, reads, reads again and stands a long while with his hat in his hands.", "uk": "Присмерком під тим клаптиком спиняється згорблена постать, читає, перечитує й довго стоїть, тримаючи шапку в руках." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night. The moneylender comes to the lime with a candle stump and a little book, and reads the rags one after another, lips moving. He has found no kind word about himself there, and still he does not leave. He takes the next.",
+        "uk": "Ніч. Під липу приходить лихвар із недогарком і книжечкою й читає клаптик за клаптиком, ворушачи губами. Доброго слова про себе він тут не вичитав, та не йде. Береться за наступний."
+      },
+      "options": [
+        {
+          "label": { "en": "Step out and ask him how he sleeps", "uk": "Вийти до нього й спитати, як йому спиться" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Badly. He tried giving alms once and they threw it in the pond. From a tree, he says, they thank you. He has been enjoying that.", "uk": "Кепсько. Раз він подав милостиню, то гроші шпурнули в ставок. А липі, каже, дякують. Йому це сподобалося." },
+          "bad": { "en": "He drops the candle, calls you robbers and reads you the law on night assault until the watch wakes.", "uk": "Він випускає з рук недогарок, обзиває вас грабіжниками й цитує закон про нічний напад, доки не прокидається сторож." }
+        },
+        {
+          "label": { "en": "Borrow the little book from his pocket", "uk": "Позичити книжечку з його кишені" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Debts on the left page, goats and shoes on the right. Some left-hand lines have been quietly struck out as well.", "uk": "Ліворуч борги, праворуч кози й черевики. А дещо ліворуч ще й тихенько викреслене." },
+          "bad": { "en": "The book is on a chain. You find this out together with him, nose to nose.", "uk": "Книжечка на ланцюжку. Дізнаєтеся ви про це разом із ним, ніс у ніс." }
+        },
+        {
+          "label": { "en": "Tell him his list and the gifts agree", "uk": "Сказати, що дарунки збігаються з боргами" },
+          "needs": "clue", "stake": "time", "gives": "deal",
+          "good": { "en": "He does not deny it. He asks, in a small voice, whether you must tell them, and offers to hear what you would do.", "uk": "Він не відпирається. Тихенько питає, чи конче їм казати, і готовий послухати, що ви радите." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Morning. The village is back on its pails under the lime, and the hay is still lying. The elder looks to you for an answer. The moneylender stands apart by the fence, where he always stands, clutching his hat.",
+      "uk": "Ранок. Село знову сидить на відрах під липою, сіно так і лежить. Староста чекає від вас відповіді. Лихвар стоїть осторонь під тином, де й завжди, і бгає шапку."
+    },
+    "options": [
+      { "label": { "en": "Turn the gifts into loans with no day to repay", "uk": "Назвати дарунки позикою без строку" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Strip the rags and say the lime is worn out", "uk": "Зняти все ганчір'я: липа, мовляв, видихлась" }, "kind": "safe" },
+      { "label": { "en": "Sell him your silence and tie a wish of your own", "uk": "Продати йому мовчання й загадати своє" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "A loan from him they understand, and a loan with no date they can bear. Somebody even nods to him at the fence. People go to the hay, since a debt is a debt. The elder pays your fee, and the lender tries to slip you more.", "uk": "Позику від нього вони тямлять, а позику без строку навіть терплять. Хтось біля тину йому киває. Люди йдуть до сіна, бо борг є борг. Староста платить вам, а лихвар нишком намагається докинути." },
+    "part": { "en": "The rags come down and go into the rag bag. There is grumbling, then raking. At night someone still leaves shoes at a poor door, but with no tree to credit, they are taken for lost ones. You get your pay, minus grumbling.", "uk": "Клаптики знімають і складають у мішок. Люди бурчать, а тоді беруть граблі. Уночі під бідними дверима ще з'являються черевики, та без липи їх мають за чиюсь пропажу. Вам платять, хоч і з бурчанням." },
+    "fail": { "en": "The word “moneylender” is hardly out when the pails fly. They decide the gifts are a trap, pile them at his gate and pelt the house. The elder cannot find his purse, or you.", "uk": "Щойно звучить слово «лихвар», як летять відра. Село вирішує, що дарунки з підступом, звалює їх йому під ворота й закидає хату грудками. Староста не знаходить ні гамана, ні вас." },
+    "dark": { "en": "Your rag asks for silver and gets it that very night. The village goes on writing and the hay goes black. By and by someone notices who collected, and your name is said with a spit.", "uk": "Ваша ганчірка просить срібла й дістає його тієї ж ночі. Село пише далі, сіно чорніє. Згодом хтось допетрав, кому перепало, і ваше ім'я вимовляють із плювком." },
+    "refused": { "en": "You leave the elder chewing his charcoal. Behind you someone calls out, asking how to spell “featherbed”.", "uk": "Ви лишаєте старосту гризти вуглинку. Услід хтось гукає, питаючи, як правильно пишеться «перина»." }
+  }
+}

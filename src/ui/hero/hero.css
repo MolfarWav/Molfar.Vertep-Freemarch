@@ -345,3 +345,11 @@
 @media (pointer: coarse) {
   .hs-sets button { min-width: 32px; height: 32px; }
 }
+
+/* the spell book: a row per school, the spells still to learn drawn dim */
+.hs-page { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.hs-page + .hs-page { border-top: 1px solid var(--line); }
+.hs-school { flex: none; width: 104px; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.hs.phone .hs-page { flex-wrap: wrap; gap: 5px; }
+.hs.phone .hs-school { width: 100%; }
+.hs-pk.unlearned .hs-ico { opacity: .38; filter: grayscale(.9); }

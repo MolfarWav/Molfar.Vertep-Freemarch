@@ -1,0 +1,155 @@
+{
+  "id": "the-wet-nurse",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The wet nurse", "uk": "Годувальниця" },
+  "asker": { "en": "The steward of a noble house", "uk": "Управитель панського дому" },
+  "trouble": { "en": "My lady sends for her child. It was given to a nurse as a newborn, she was paid on the day, and now the woman has bolted herself in and will not give it up. I do not want to break down doors. You talk to her. She has heard enough from me.", "uk": "Пані посилає по дитину. Віддали її годувальниці немовлям, платили справно, а тепер жінка замкнулася і не віддає. Ламати двері я не хочу. Поговоріть із нею ви. Мене вона вже наслухалася." },
+  "truth": { "en": "The noble child died in its first month. The nurse did not know how to tell anyone, and went on taking the pay. The child behind the door is her own.", "uk": "Панська дитина померла першого ж місяця. Годувальниця не знала, як про це сказати, і далі брала платню. За дверима її власне дитя." },
+  "layers": [
+    {
+      "scene": {
+        "en": "By a cottage stands a carriage, and in it an empty cradle trimmed with lace. The old steward asks you to reason with the wet nurse: she has shut herself in with the noble child and opens to nobody. Behind the door something heavy is being dragged across the floor, a chest most likely.",
+        "uk": "Біля хати стоїть карета, а в ній порожня колиска з мереживом. Старий управитель просить вас умовити годувальницю: вона замкнулася з панською дитиною і нікому не відчиняє. Чути, як за дверима тягнуть по підлозі щось важке, мабуть, скриню."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down by the door and start talking", "uk": "Сісти під дверима й заговорити" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "She does not answer at once. “A year. Not one of them came in a whole year. And now they bring a cradle. His legs would hang out of it.”", "uk": "Озивається вона не зразу. «Рік. Хоч би хто приїхав за цілий рік. А тепер колиску привезли. Він із неї вже ноги звісить»." },
+          "bad": { "en": "It is the chest that answers you: it is pushed closer still. You will have to wait and begin again.", "uk": "Відповідає вам скриня: її підсувають іще щільніше. Доведеться почекати й почати знову." }
+        },
+        {
+          "label": { "en": "Fetch her water and step away", "uk": "Наносити їй води й відійти" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The well is far, and it takes you a long time. The door opens just wide enough for a bucket. “Thank you,” says the gap.", "uk": "Криниця далеко, ходите ви довго. Двері відчиняються рівно на відро. «Дякую», каже щілина." }
+        },
+        { "label": { "en": "Say that you do not take children away", "uk": "Сказати, що дітей не забираєте" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The steward takes out the paper by which he is to receive the child: a boy, grey eyes, fair hair, a birthmark on the wrist. It was written a year ago. For a moment a little one appears at the window, dark-haired and round, a spoon in his fist. Somebody takes him away from the glass.",
+        "uk": "Управитель дістає папір, за яким має прийняти дитину: хлопчик, очі сірі, волосся світле, на зап'ястку родима пляма. Писано рік тому. На мить у шибці з'являється мале, чорняве й кругле, з ложкою в кулаці. Хтось забирає його від вікна."
+      },
+      "options": [
+        {
+          "label": { "en": "Take a closer look at the little one", "uk": "Роздивитися мале ближче" },
+          "approach": "scouting", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The eyes are brown. The wrist is clean, apart from the porridge. You tell the steward that you could not see, and for some reason he does not ask again.", "uk": "Очі карі. Зап'ясток чистий, якщо не рахувати каші. Управителеві ви кажете, що не роздивилися, і він чомусь не перепитує." },
+          "bad": { "en": "A neighbour asks you, for the whole street to hear, why you are peering into people's windows. The little one waves his spoon gladly, and the curtain drops.", "uk": "Сусідка на всю вулицю питає, чого це ви зазираєте людям у вікна. Мале радо махає ложкою, і завіска падає." }
+        },
+        {
+          "label": { "en": "Ask a neighbour when the woman's own was born", "uk": "Спитати сусідку, коли жінка сама родила" },
+          "approach": "healing", "stake": "time", "gives": "clue",
+          "good": { "en": "“Why, at the same time, the very same week. She gave her own to an aunt, so as to nurse the gentlefolk's.” The neighbour thinks. “She said she did.”", "uk": "«Та тоді ж, у той самий тиждень. Своє вона тітці віддала, щоб панове годувати». Сусідка думає. «Казала, що віддала»." },
+          "bad": { "en": "The neighbour says it is no business of hers and shuts her gate. Then the next one does. You walk along the street, and the gates shut of themselves.", "uk": "Сусідка каже, що то не її діло, і зачиняє хвіртку. За нею друга. Ви йдете вздовж вулиці, і хвіртки зачиняються самі." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "You go round the cottage. Behind the beehives, under an elder bush, there is a small mound edged with white pebbles. The grass about it has been plucked by hand, and the pebbles are freshly washed, still wet. There is no sign on it. The curtain moves in the back window.",
+        "uk": "Обходите хату. За вуликами, під бузиною, невеликий горбик, обкладений білими камінцями. Траву довкола вискубано руками, камінці щойно перемиті, ще мокрі. Знаку ніякого. У задньому вікні ворушиться завіска."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand by the mound, as is proper", "uk": "Постояти над горбиком, як годиться" },
+          "approach": "rites", "stake": "time", "gives": "inside",
+          "good": { "en": "One pebble has rolled away. You put it back and keep silent for as long as is right. In the house the floor creaks: the chest is being moved aside.", "uk": "Один камінець відкотився. Ви кладете його на місце й мовчите, скільки треба. У хаті скрипить підлога: скриню відсувають." },
+          "bad": { "en": "You do not know how silence is kept here, and somebody coughs at the wrong moment. The curtain drops, and there is more waiting to do.", "uk": "Як тут заведено мовчати, ви не знаєте, і хтось із вас невчасно кашляє. Завіска опускається, і доводиться чекати ще." }
+        },
+        {
+          "label": { "en": "Tell the back window what you have found", "uk": "Сказати в заднє вікно, що ви знайшли" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "shaken",
+          "good": { "en": "“I saw you see it,” she says through the pane. “Come in. Only don't call the old man yet.”", "uk": "«Я бачила, що ви бачили», каже вона крізь шибку. «Заходьте. Старого тільки поки не кличте»." },
+          "bad": { "en": "Inside, something breaks. The little one cries, and the woman hisses at you to get out of her garden. The neighbours are already standing at the fence.", "uk": "У хаті щось розбивається. Плаче мале, жінка шипить, щоб ви забиралися з її саду. Сусіди вже стоять коло тину." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The steward sits down on the carriage step. My lady, he says, never once asked if there were teeth yet. But now the old lord has died and left everything to his grandson. “So the cradle was wanted.” He shakes the dust from the lace and looks at the cottage.",
+        "uk": "Управитель сідає на підніжку карети. Пані, каже він, жодного разу не спитала, чи є вже зуби. А тепер помер старий пан і відписав усе онукові. «От і знадобилася колиска». Він струшує з мережива порох і дивиться на хату."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask when he last saw the child himself", "uk": "Спитати, чи давно він сам бачив дитину" },
+          "approach": "oratory", "stake": "time", "gives": "truth",
+          "good": { "en": "He brought the pay every month. “The first time, the eyes were grey,” he says slowly. Then he folds his paper, and it will not fold right.", "uk": "Платню він возив щомісяця. «Першого разу очі були сірі», каже повільно. Потім складає свій папір, і той ніяк не складається." },
+          "bad": { "en": "“A child is a child,” he says, and sets about polishing the carriage lamp. The lamp is shining as it is.", "uk": "«Дитина як дитина», каже він і береться протирати ліхтар на кареті. Ліхтар і так блищить." }
+        },
+        {
+          "label": { "en": "Bargain with him for a little more time", "uk": "Виторгувати в нього ще трохи часу" },
+          "approach": "haggling", "stake": "standing", "gives": "deal",
+          "good": { "en": "He looks at the cottage, then at the horses, and tells the coachman to unharness. The coachman does not ask why.", "uk": "Він дивиться на хату, тоді на коней, і каже візникові розпрягати. Візник не питає чому." },
+          "bad": { "en": "“Nobody pays me for standing in a field!” shouts the coachman to the whole village. The steward turns red. You have until the horses finish eating.", "uk": "«За постій у полі мені не платять!» гукає візник на все село. Управитель червоніє. Часу у вас, доки коні доїдять." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The door is open, and you are called in. The little one sits on her arm and holds her by the ear. “I couldn't save the other,” says the woman. “In the fourth week. I sent for a doctor, he never got here. I meant to say it, and then they brought the pay. And they kept bringing it. This one is mine.” Her voice grows lower and lower.",
+        "uk": "Двері відчинено, вас кличуть до хати. Мале сидить у неї на руках і тримає її за вухо. «Того я не вберегла», каже жінка. «На четвертому тижні. Лікаря кликала, він не доїхав. Хотіла сказати, а тут привезли платню. І далі возили. А це мій». Вона говорить щораз тихіше."
+      },
+      "options": [
+        {
+          "label": { "en": "Let her talk herself out", "uk": "Дати їй виговоритися" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She tells you what song she sang to them both, and which of them listened and which fell asleep. The fire burns low, and you put on more wood.", "uk": "Вона розповідає, яку пісню співала обом і хто з них слухав, а хто засинав. У печі прогоряє, і ви підкладаєте дров." }
+        },
+        {
+          "label": { "en": "Ask if the pay is still there", "uk": "Спитати, чи ціла платня" },
+          "approach": "haggling", "stake": "standing", "gives": "opened",
+          "good": { "en": "Nearly all of it, in a pot behind the stove. What is missing went on the doctor who never got there, and on a small white shirt.", "uk": "Майже вся, в горщику за піччю. Бракує на лікаря, який не доїхав, і на маленьку білу сорочку." },
+          "bad": { "en": "She decides that you have come for the money and pours it out at your feet. Until it is all picked up there is no more talk.", "uk": "Вона вирішує, що ви прийшли по гроші, і висипає їх вам під ноги. Доки все не зібрано, розмови немає." }
+        },
+        {
+          "label": { "en": "Say that the steward has guessed", "uk": "Сказати, що управитель сам здогадується" },
+          "stake": "time", "gives": "won", "needs": "truth",
+          "good": { "en": "She thinks about it. “So that is why he asked me about the weather every month. He would stand there, look at the boy and ask about the weather.”", "uk": "Вона думає. «То ось чого він щомісяця питав мене про погоду. Стоїть, дивиться на малого і питає про погоду»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The steward is standing on the doorstep. There is no telling how much he has heard, but he has his hat in his hands. “I am told to bring a boy,” he says. “My lady doesn't know which. There would be tutors, a doctor in the house. I say it because I must.” Behind his back the coachman is tightening a girth with great attention.",
+        "uk": "На порозі стоїть управитель. Скільки він чув, невідомо, але шапку тримає в руках. «Мені велено привезти хлопчика», каже він. «Котрого, пані не знає. Там були б учителі, лікар у домі. Я кажу, бо мушу сказати». Візник за його спиною дуже уважно підтягує попругу."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask if he would send his own child there", "uk": "Спитати, чи він би туди свого віддав" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "The steward looks at the cradle, then at the little one. “I have been forty years in that house,” he says. “It is cold there.”", "uk": "Управитель дивиться на колиску, тоді на мале. «Я в тому домі сорок років», каже він. «Там холодно»." },
+          "bad": { "en": "He draws himself up: his business is to fetch, not to give away. And from then on he talks as if he were reading from a paper.", "uk": "Він випростується: його справа возити, а не віддавати. І далі говорить так, ніби читає з паперу." }
+        },
+        {
+          "label": { "en": "Find out who else saw the noble baby", "uk": "Дізнатися, хто ще бачив панське немовля" },
+          "approach": "tactics", "stake": "time", "gives": "clue",
+          "good": { "en": "The coachman counts on his fingers: an old nanny whose eyes are gone, my lady herself, who did not look, and he. And he only minds the horses.", "uk": "Візник загинає пальці: нянька, яка вже не добачає, сама пані, яка не дивилася, і він. А він при конях." },
+          "bad": { "en": "The coachman says that everybody saw it, then that nobody did, and then that a horse is lame. The horse is not lame.", "uk": "Візник каже, що бачили всі, потім що ніхто, а потім що кінь кульгає. Кінь не кульгає." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Something must be taken back to the great house, a child or news of one. The steward smooths his paper on his knee and waits. The woman is silent and looks through the window at the elder bush. The little one holds out his spoon to the steward, and he takes it.",
+      "uk": "До панського дому треба везти або дитину, або звістку. Управитель розгладжує на коліні папір і чекає. Жінка мовчить і дивиться крізь вікно на бузину. Мале простягає управителеві ложку, і той її бере."
+    },
+    "options": [
+      { "label": { "en": "Help her to tell the steward everything", "uk": "Помогти їй розказати управителеві все" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Write that the child is ill and cannot travel", "uk": "Написати, що дитина хвора й дороги не стерпить" }, "kind": "safe" },
+      { "label": { "en": "Talk her into giving up hers: who will know", "uk": "Умовити її віддати свого: пані не помітить" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The steward hears it out, goes to the elder bush and stands there with his hat off. Then he writes: died in the fourth week, well cared for, the rest of the pay returned. He unpicks the lace from the cradle and leaves it with the woman, not explaining what for. You he pays out of the travelling money. The carriage drives off empty, and the coachman does not whistle.", "uk": "Управитель дослухав, вийшов під бузину й постояв там без шапки. Тоді пише: помер на четвертому тижні, доглянутий, решту платні повернуто. Мереживо з колиски він відпорює й лишає жінці, не пояснюючи навіщо. Вам платить із дорожніх грошей. Карета їде порожня, і візник не свистить." },
+    "part": { "en": "The steward writes: poorly, not fit for the road, we shall ask again later. He writes with great care. He gives you something for your trouble and has the empty cradle unloaded: it is awkward to cart it back and forth. When the carriage starts, the chest is standing near the door again. Not against it, but near.", "uk": "Управитель пише: слабий, у дорогу не можна, спитаємо згодом. Пише дуже старанно. Вам дає дещо за клопіт, а порожню колиску велить вивантажити: возити її туди й сюди незручно. Коли карета рушає, скриня вже знову стоїть недалеко від дверей. Не під ними, але недалеко." },
+    "fail": { "en": "The words come out wrong. All the steward hears in them is that pay was taken for a whole year. He turns red, orders the horses put to and promises to return with men. When they come, the door is wide open, and there is neither woman nor child in the house. And the pebbles under the elder are wet again.", "uk": "Слова виходять не ті. Управитель чує в них тільки одне: цілий рік брали платню. Він червоніє, велить запрягати й обіцяє вернутися з людьми. Коли вони приїздять, двері навстіж, у хаті ні жінки, ні малого. А камінці під бузиною знову мокрі." },
+    "dark": { "en": "You talk good sense: tutors, a doctor, warm clothes. She nods. The little one is asleep in the lace before the first bend. The steward pays you more than he had said and asks you to forget the way to this cottage. He forgot to give back the spoon. The woman came right out to the road for it, but the carriage is far off by now.", "uk": "Ви говорите розумно: учителі, лікар, тепла одежа. Вона киває. Мале засинає в мереживі ще до повороту. Управитель платить вам більше, ніж казав, і просить забути дорогу до цієї хати. Ложку він повернути забув. Жінка вийшла за нею аж на шлях, але карета вже далеко." },
+    "refused": { "en": "The steward does not argue. “I would rather not either,” he says, and sits down on the carriage step to wait. From the cottage comes the sound of somebody small banging a spoon on a bowl.", "uk": "Управитель не сперечається. «Я б теж не хотів», каже він і сідає на підніжку карети чекати. З хати чути, як хтось маленький гатить ложкою по мисці." }
+  }
+}

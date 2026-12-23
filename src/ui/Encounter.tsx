@@ -1,7 +1,7 @@
 // The pause: the world stops, the plain scene text shows at once, and the model's text replaces it if it arrives.
 import { useEffect, useRef } from "react";
 import * as L from "@/shared/land.js";
-import { backToChoices, bandName, chooseEncounter, closeEncounter, encounterOdds, failBattle, finishBattle, personName, setToEnd, useGame } from "@/game/store";
+import { backToChoices, bandName, chooseEncounter, closeEncounter, encounterOdds, escortTitle, failBattle, finishBattle, personName, placeName, setToEnd, useGame } from "@/game/store";
 import { currentLang, translate as t } from "@/lib/i18n";
 import { useBackClose } from "@/lib/use-back-close";
 import { TalkView } from "@/ui/Panels";
@@ -10,8 +10,10 @@ import { QuestView } from "@/ui/QuestView";
 import { FoeScene } from "@/ui/enc/FoeScene";
 import { QuestScene } from "@/ui/enc/QuestScene";
 import { SitePicture } from "@/ui/MapSites";
+import { countryHere } from "@/ui/map-country";
 import { Icon, type IconName } from "@/ui/icons";
 import { inviteOf } from "@/game/quest";
+import { GuestTerms } from "@/ui/Guest";
 
 export function Encounter() {
   const g = useGame();
@@ -50,12 +52,23 @@ export function Encounter() {
   // a place to search has no foe; an attack on somebody else may be walked past
   const site = kind === "site" ? L.siteById(st, st.pause?.site || enc.site) : null;
   const rescue = !!st.pause?.rescue;
-  const noFoe = kind === "traveller" || kind === "site";
-  const title = kind === "site" ? site?.name || "" : rescue ? t(`enc.rescue.${st.pause.victim}`) : kind === "quest" && st.pause?.kind === "quest" ? inviteOf(st.pause).title : kind === "band" ? t("enc.band", { name: bandName() }) : kind === "raid" ? t("enc.raid") : st.pause?.lair && kind === "robbers" ? t("enc.lairRobbers") : st.pause?.lair && kind === "beasts" ? t("enc.lair", { name: t(`enc.beasts.name${family}`) }) : kind === "robbers" ? t("enc.robbers") : kind === "beasts" ? t(`enc.beasts${family}`) : t("enc.traveller");
+  // the party's own crime on the road, and a lord's guards who answer an ill name
+  const rob = st.pause?.rob ? String(st.pause.victim || "pilgrim") : "";
+  const guards = st.pause?.kind === "robbers" && st.pause.guards !== undefined && !rob;
+  // a settlement's watch: after an attack, or called by an extortion gone wrong
+  const watch = st.pause?.kind === "robbers" && st.pause.town ? (L.placeById(st, st.pause.town)?.kind === "village" ? "militia" : "guards") : "";
+  const called = !!watch && !!st.pause?.extort;
+  const hunters = guards && !!st.pause?.bounty; // bounty hunters
+  const fine = hunters ? Number(st.pause.bounty) : guards ? L.fineOf(st) : 0;
+  const huntersName = hunters ? L.companyById(st, st.pause.co)?.name || "" : "";
+  const guest = st.pause?.kind === "guest" ? st.pause.guest : null; // somebody asks to be seen to a town
+  const wagon = !!st.pause?.escort; // an attack on the caravan the party guards
+  const noFoe = kind === "traveller" || kind === "site" || kind === "guest";
+  const title = wagon ? escortTitle(st.pause) : guest ? `${guest.name}, ${L.guestTitle(guest, currentLang())}` : watch ? t(`enc.town.${watch}`, { place: placeName(st.pause.town) }) : rob ? t(`enc.rob.${rob}`) : hunters ? t("enc.hunters") : guards ? t("enc.guards") : kind === "site" ? site?.name || "" : rescue ? t(`enc.rescue.${st.pause.victim}`) : kind === "quest" && st.pause?.kind === "quest" ? inviteOf(st.pause).title : kind === "band" ? t("enc.band", { name: bandName() }) : kind === "raid" ? t("enc.raid") : st.pause?.lair && kind === "robbers" ? t("enc.lairRobbers") : st.pause?.lair && kind === "beasts" ? t("enc.lair", { name: t(`enc.beasts.name${family}`) }) : kind === "robbers" ? t("enc.robbers") : kind === "beasts" ? t(`enc.beasts${family}`) : t("enc.traveller");
   const vsBand = kind === "band" || kind === "raid";
   // a named monster leads the pack: its name before its kind
   const monster = kind === "beasts" && st.pause ? L.monsterName(L.namedMonster(st), currentLang()) : null;
-  const foeName0 = vsBand ? bandName() : kind === "robbers" ? t("enc.robbers") : t(`enc.beasts.name${family}`);
+  const foeName0 = watch ? t(`enc.town.foe.${watch}`) : rob ? t(`enc.rob.foe.${rob}`) : hunters ? huntersName || t("enc.hunters") : guards ? t("enc.guards.foe") : vsBand ? bandName() : kind === "robbers" ? t("enc.robbers") : t(`enc.beasts.name${family}`);
   const foeName = monster ? `${monster} · ${foeName0}` : foeName0;
   // only the choosing screen shows this line, and only it still has a pause: a settled one is null
   // a roaming party's level, after the count when it is past the first
@@ -78,7 +91,7 @@ export function Encounter() {
           <QuestView />
         ) : (
           <div className="en-body">
-            {kind === "site" && site ? <div className="km-sitestage"><SitePicture kind={site.kind} id={site.id} width={180} /></div> : kind === "quest" || kind === "site" ? <QuestScene t={enc.t} tone={out?.tone} /> : <FoeScene kind={kind} family={st.pause?.family} t={enc.t} tone={out?.tone} />}
+            {kind === "site" && site ? <div className="km-sitestage"><SitePicture country={countryHere(g)} kind={site.kind} id={site.id} width={180} /></div> : kind === "quest" || kind === "site" || kind === "guest" ? <QuestScene t={enc.t} tone={out?.tone} /> : <FoeScene kind={kind} family={st.pause?.family} t={enc.t} tone={out?.tone} />}
             <div className="en-main">
               <h2 className="en-title"><span>{out ? out.title : title}</span></h2>
               {enc.phase === "choose" && (
@@ -103,12 +116,18 @@ export function Encounter() {
                       <span className="km-sub">{enc.toEnd ? t("enc.toEndOn", { n: Math.round(odds.lose * 100) }) : t("enc.toEndOff")}</span>
                     </div>
                   )}
+                  {guest && <GuestTerms guest={guest} />}
+                  {wagon && <p className="km-note">{t("enc.escort.note")}</p>}
                   <div className="en-choices">
+                    {guest && choice("accept", "help", t("guest.take"), { cta: true })}
+                    {guest && choice("pass", "run", t("enc.pass"))}
                     {kind === "band" && choice("talk", "talk", t("enc.talk"))}
                     {kind === "band" && choice("pay", "pay", t("enc.pay", { n: toll }), { disabled: st.party.purse < toll })}
                     {kind === "raid" && choice("hide", "hide", t("enc.hide"))}
-                    {!noFoe && !rescue && choice("flee", "run", t("enc.flee"))}
-                    {rescue && choice("pass", "run", t("enc.pass"))}
+                    {rob && choice("threaten", "talk", t("enc.rob.threaten"))}
+                    {guards && choice("fine", "pay", t(hunters ? "enc.hunters.pay" : "enc.guards.fine", { n: fine }), { disabled: st.party.purse < fine })}
+                    {!noFoe && !rescue && !rob && (!watch || called) && choice("flee", "run", t(wagon ? "enc.escort.flee" : "enc.flee"))}
+                    {(rescue || rob || (watch && !called)) && choice("pass", "run", t(rob || watch ? "enc.rob.leave" : "enc.pass"))}
                     {!noFoe && choice("battle", "fight", t(kind === "raid" ? "enc.fieldRaid" : "enc.field"), { cta: true })}
                     {kind === "raid" && choice("defend", "defend", t("enc.defend", { word: odds.word }))}
                     {!noFoe && kind !== "raid" && choice("fight", "quick", t("enc.fight", { word: odds.word }))}
@@ -118,6 +137,9 @@ export function Encounter() {
                     {kind === "site" && choice("pass", "run", t("enc.pass"))}
                   </div>
                   {kind === "raid" && <p className="km-note">{t("enc.raidNote")}</p>}
+                  {rob && <p className="km-note">{t("enc.rob.note")}</p>}
+                  {watch && <p className="km-note">{t(called ? "enc.town.calledNote" : "enc.town.note")}</p>}
+                  {guards && <p className="km-note">{t(hunters ? "enc.hunters.note" : "enc.guards.note")}</p>}
                   {!noFoe && odds.perks > 0 && <p className="km-note">{t("enc.perkEdge", { n: odds.perks })}</p>}
                   {!noFoe && odds.foes !== 0 && <p className="km-note">{t(odds.foes > 0 ? "enc.foeEdge" : "enc.foeHard", { n: Math.abs(odds.foes) })}</p>}
                   {kind === "band" && st.party.purse < toll && <p className="km-note">{t("enc.cantPay", { n: toll })}</p>}

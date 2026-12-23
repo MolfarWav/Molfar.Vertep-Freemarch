@@ -1,0 +1,80 @@
+{
+  "id": "the-snoring-guest",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The guest who snores", "uk": "Гість, що хропе" },
+  "asker": { "en": "An innkeeper with red eyes", "uk": "Корчмар із червоними очима" },
+  "trouble": {
+    "en": "A guest the size of a wardrobe snores so the shutters rattle. Nobody under my roof has slept for nights. He pays well and I daren't wake him. Make him stop, or make him go.",
+    "uk": "Гість завбільшки з шафу хропе так, що віконниці бряжчать. Під моїм дахом уже кілька ночей ніхто не спить. Платить він добре, а будити його я боюся. Зробіть, щоб замовк, або щоб поїхав."
+  },
+  "truth": {
+    "en": "He is a wrestler who lost the great bout at a fair and broke his nose doing it. He hides here out of shame, and the broken nose is what snores.",
+    "uk": "Він борець, що програв великий двобій на ярмарку й зламав собі там носа. Ховається тут від сорому, а хропе саме зламаний ніс."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Night at the inn. The snoring goes through the walls like a saw through a log. Guests doze on the benches below with their fingers in their ears; the cat has moved to the roof. The innkeeper holds his candle at a door that shudders on its hinges with every breath.",
+        "uk": "Ніч у корчмі. Хропіння йде крізь стіни, як пилка крізь колоду. Гості дрімають унизу на лавах, позатикавши пальцями вуха, а кіт переселився на дах. Корчмар світить свічкою на двері, що здригаються на завісах від кожного вдиху."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep in and roll him on his side", "uk": "Прокрастися всередину й перевернути його на бік" },
+          "approach": "stealth", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Turning him is like turning a haystack, but he goes over, sighs, and for a while the inn hears crickets. Then it starts again, quieter.", "uk": "Перевертати його однаково, що копицю сіна, але він таки повертається, зітхає, і якийсь час у корчмі чути цвіркунів. Потім усе починається знову, тихіше." },
+          "bad": { "en": "A hand like a shovel sweeps you away in his sleep. You land among his boots, and the snoring never even falters.", "uk": "Рука, як лопата, уві сні змітає вас геть. Ви падаєте між його чобіт, а хропіння навіть не збивається." }
+        },
+        {
+          "label": { "en": "Ask the stable boy about this guest", "uk": "Розпитати конюшенного хлопця про цього гостя" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He came on foot by night, the boy says, hood over his face, and asked for the room with no window on the yard. His shoulders barely went through the door.", "uk": "Прийшов він пішки, уночі, каже хлопець, із каптуром на обличчі, і попросив кімнату, де вікно не на подвір'я. Плечі ледве пролізли в двері." }
+        },
+        { "label": { "en": "Find a quieter roof for yourselves", "uk": "Пошукати собі тихішого даху" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the giant breakfasts alone in the darkest corner, hood up, face to the wall. He eats a whole basket of eggs, very carefully, as if eggs were the last thing left to be careful with. On the wall by him hangs a fair bill, and somebody has turned that to the wall as well.",
+        "uk": "Уранці велетень снідає сам у найтемнішому кутку, у каптурі, обличчям до стіни. Він з'їдає цілий кошик яєць, дуже обережно, наче яйця лишилися єдиним, із чим ще варто бути обережним. Поруч на стіні висить ярмаркова афіша, і її теж хтось обернув до стіни."
+      },
+      "options": [
+        {
+          "label": { "en": "Turn the fair bill round and read it", "uk": "Обернути афішу й прочитати" },
+          "approach": "lore", "stake": "clue", "gives": "truth",
+          "good": { "en": "A painted strongman with a fine straight nose: the fair's champion, never beaten. Under it, in fresh ink, somebody has added that he was, and how.", "uk": "Намальований силач із гарним рівним носом: переможець ярмарку, ніким не битий. А внизу свіжим чорнилом хтось дописав, що таки битий, і як саме." },
+          "bad": { "en": "His hand lands on the bill before yours does. He says nothing at all, which is worse than anything he might say.", "uk": "Його долоня лягає на афішу раніше, ніж ваша. Він не каже нічого, і це гірше за будь-які слова." }
+        },
+        {
+          "label": { "en": "Challenge him to arm-wrestle at the table", "uk": "Викликати його на руки просто за столом" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "He sighs, plants his elbow and lets you hold out a while for politeness. Then he smiles for the first time, crookedly, because his nose is crooked too.", "uk": "Він зітхає, ставить лікоть і з чемності дає вам трохи протриматися. Тоді вперше всміхається, криво, бо й ніс у нього кривий." },
+          "bad": { "en": "It is over before it starts. Your arm hums for an hour, and the whole inn saw.", "uk": "Усе скінчилося, не почавшись. Рука гуде ще годину, і бачила це вся корчма." }
+        },
+        {
+          "label": { "en": "Stand him a jug of the good beer", "uk": "Поставити йому глечик доброго пива" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He lifts the hood a little. Under it the nose is swollen and bent like a root. “Thanks,” he says through it, and you hear where the snoring lives.", "uk": "Він трохи піднімає каптур. Під ним ніс, набряклий і вигнутий, як корінь. «Дякую», каже він крізь нього, і ви чуєте, де живе хропіння." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "By evening he has paid and is tying up his bundle, meaning to slip out in the dark to the next inn, and the next. The innkeeper hovers at your elbow. At the door the giant stops and touches his nose, as if asking it something.",
+      "uk": "Надвечір він уже розрахувався й зав'язує клунок: хоче потемки вислизнути до наступної корчми, а тоді до наступної. Корчмар тупцяє коло вас. На порозі велетень спиняється й торкається носа, наче щось у нього питає."
+    },
+    "options": [
+      { "label": { "en": "Set his nose straight so he can breathe", "uk": "Вправити йому носа, щоб дихав" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Offer him the far barn to sleep in", "uk": "Запропонувати йому дальню клуню для спання" }, "kind": "safe" },
+      { "label": { "en": "Tell the fair folk where their beaten champion hides", "uk": "Сказати ярмарковим, де ховається їхній битий силач" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "It takes a towel, a firm grip and one great crack. The giant roars, the shutters rattle one last time, and then he breathes, softly, through his nose. That night the whole inn sleeps. In the morning he pays the innkeeper twice over, pays you, and asks the way to the next fair.", "uk": "Знадобився рушник, міцна хватка й один гучний хрускіт. Велетень реве, віконниці бряжчать востаннє, а тоді він дихає, тихенько, носом. Тієї ночі спить уся корчма. Уранці він платить корчмареві вдвічі, платить вам і питає дорогу на найближчий ярмарок." },
+    "part": { "en": "The giant ends up in the far barn, snoring to the cows, who do not mind. His nose is no worse, perhaps a little better. The inn sleeps at last, and the innkeeper pays you something with a yawn.", "uk": "Зрештою велетень опиняється в дальній клуні й хропе коровам, які не заперечують. Носові не гірше, а може, й трохи краще. Корчма нарешті спить, і корчмар, позіхаючи, вам дещо платить." },
+    "fail": { "en": "The nose will not go back, and the giant leaves that very night in a temper, without paying for his last supper. The innkeeper eyes you as though the snoring had been yours.", "uk": "Ніс на місце не стає, і велетень тієї ж ночі сердито йде геть, не заплативши за останню вечерю. Корчмар дивиться на вас так, ніби це ви хропли." },
+    "dark": { "en": "The fair folk pay well for the news and arrive next day with a crowd to jeer at the beaten champion. He leaves by the back door, hood down to his chin. The inn sleeps, but the innkeeper no longer looks you in the eye.", "uk": "Ярмаркові добре платять за новину й наступного дня приходять із юрбою глузувати з битого силача. Він іде чорним ходом, насунувши каптур аж на підборіддя. Корчма спить, але корчмар більше не дивиться вам в очі." },
+    "refused": { "en": "You sleep that night under another roof. Even so, faintly, from across the fields, you can hear the inn snoring.", "uk": "Тієї ночі ви спите під іншим дахом. І все одно десь далеко, з-за полів, чутно, як хропе корчма." }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "id": "the-searchers-are-lost",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The searchers are lost", "uk": "Шукачі заблукали" },
+  "asker": { "en": "A cooper with a lantern", "uk": "Бондар із ліхтарем" },
+  "trouble": {
+    "en": "Have you seen a boy? Red hair, no shoes, he never has shoes, don't be alarmed. The whole party of us is looking for him, we've shouted ourselves hoarse. And also... you wouldn't know which way our village is?",
+    "uk": "Малого не бачили? Рудий, босий, він завжди босий, не лякайтеся. Ми його всім гуртом шукаємо, вже й голоси зірвали. А ще... ви часом не знаєте, в якому боці наше село?"
+  },
+  "truth": {
+    "en": "The boy came home by himself long ago. Now the whole village is out looking for the people who went to look for him.",
+    "uk": "Хлопець давно вернувся додому сам. Тепер усе село вийшло шукати тих, хто пішов шукати його."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Lanterns wander among the trees. Eight grown people and a dog are looking for a small red-haired boy, and so far have found only you. “We've been here before,” says the smith's wife. “We have not,” says the stove builder. On the tree beside them are three fresh notches, one under another, all cut with the same knife.",
+        "uk": "Між деревами блукають ліхтарі. Восьмеро дорослих і пес шукають малого рудого хлопця, а знайшли поки що тільки вас. «Тут ми вже були», каже ковалиха. «Не були», каже пічник. На дереві коло них три свіжі зарубки, одна під одною, усі зроблені тим самим ножем."
+      },
+      "options": [
+        {
+          "label": { "en": "Count them all and put them in pairs", "uk": "Полічити всіх і поставити парами" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "It comes to nine: the stove builder has answered twice. At the second count everybody is there, in pairs, and nobody lags.", "uk": "Виходить дев'ятеро: пічник назвався двічі. Після другого разу всі на місці, усі в парах і ніхто не відстає." },
+          "bad": { "en": "“And who are you to count us?” Everybody has somebody they will not be paired with. The blame, of course, is yours.", "uk": "«А ви тут хто, щоб нас лічити?» Кожен має кого-небудь, з ким у пару не стане. Винні, звісно, ви." }
+        },
+        {
+          "label": { "en": "Hold a light down and study the tracks", "uk": "Присвітити й роздивитися сліди" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "There are many tracks, but all the same ones. The party has been round this tree three times. No child's foot has ever trodden here.", "uk": "Слідів багато, але всі одні й ті самі. Гурт обійшов це дерево тричі. А дитячої ноги тут не ступало." },
+          "bad": { "en": "It is trampled like a market. You crawl about so long that the stove builder asks whether it is the boy you have dropped there.", "uk": "Натоптано, як на торзі. Ви так довго лазите навкарачки, що пічник питає, чи ви, бува, не хлопця там загубили." }
+        },
+        { "label": { "en": "Wish them luck and go your way", "uk": "Побажати їм щастя й іти своєю дорогою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At a fork the party halts. The smith's wife shouts that the cooper was to mind the boy. The cooper shouts that the boy is her own nephew, if it comes to that. She is crushing the child's cap in her hand. The dog sits apart, yawns and looks down the left path.",
+        "uk": "На роздоріжжі гурт спиняється. Ковалиха кричить, що глядіти малого мав бондар. Бондар кричить, що це взагалі її небіж. У руці вона мне хлопчикову шапку. Пес сидить осторонь, позіхає й дивиться на ліву стежку."
+      },
+      "options": [
+        {
+          "label": { "en": "Let the dog smell the cap and go ahead", "uk": "Дати псові понюхати шапку й пустити вперед" },
+          "approach": "taming", "stake": "wound", "gives": "lead",
+          "good": { "en": "The dog smells the cap out of politeness and at once pulls to the left. “He only wants to go home, the idler,” says the stove builder. But they all follow.", "uk": "Пес нюхає шапку з чемності й одразу тягне ліворуч. «Та він додому хоче, дармоїд», каже пічник. Але йдуть за псом усі." },
+          "bad": { "en": "The dog decides that the cap is a present. Getting it back takes a while, and there are tooth marks on your wrist.", "uk": "Пес вирішує, що шапку йому подарували. Ви забираєте її довго, і на зап'ястку лишаються сліди зубів." }
+        },
+        {
+          "label": { "en": "Come between the cooper and the smith's wife", "uk": "Розборонити бондаря з ковалихою" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "It turns out that both saw the boy on the fence, and each thought the other was minding him. They walk on side by side and say nothing.", "uk": "Виявляється, обоє бачили малого на тину, і кожне подумало, що глядить друге. Далі йдуть поруч і мовчки." },
+          "bad": { "en": "“Get children of your own first!” Now they are shouting at you, and the party lines up on both sides of the path, for him and for her.", "uk": "«Своїх дітей спершу заведіть!» Тепер вони кричать на вас, а гурт стає по два боки стежки: хто за кого." }
+        },
+        {
+          "label": { "en": "Share out your food among them", "uk": "Роздати гуртові свої харчі" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "For a time there is nothing but chewing. “And the boy is hungry,” says the smith's wife with her mouth full, and they all get up.", "uk": "Якийсь час чути тільки, як жують. «А малий же голодний», каже ковалиха з повним ротом, і гурт підводиться." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The dog runs ahead and does not smell the ground: so one runs to supper, not along a trail. It leaps a stream and waits on the far side. There is no footbridge. People shuffle on the bank, shine lights in each other's eyes, and the stove builder says that he said so.",
+        "uk": "Пес біжить попереду й землі не нюхає: так біжать на вечерю, а не по сліду. Струмок він перескакує й чекає на тому боці. Кладки нема. Люди мнуться над водою, світять одне одному в очі, а пічник каже, що він же казав."
+      },
+      "options": [
+        {
+          "label": { "en": "Run across the slippery stones and give the rest a hand", "uk": "Перебігти слизьким камінням і подати руку решті" },
+          "approach": "evasion", "stake": "wound", "gives": "inside",
+          "good": { "en": "They all come over after you, even the stove builder, with his eyes shut. The dog looks on with respect.", "uk": "За вами переходять усі, навіть пічник, із заплющеними очима. Пес дивиться на це з повагою." },
+          "bad": { "en": "The third stone turns out to be a frog. From there you wade, and your knee will remember the fourth.", "uk": "Третій камінь виявляється жабою. Далі ви йдете бродом, а коліно пам'ятатиме четвертий." }
+        },
+        {
+          "label": { "en": "Find a dead tree and lay it across the stream", "uk": "Знайти сухостій і покласти через струмок" },
+          "approach": "survival", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "The trunk lies true at the first try. The party goes over in single file and, for some reason, in whispers.", "uk": "Стовбур лягає з першого разу. Гурт переходить гуськом і чомусь пошепки." },
+          "bad": { "en": "The first trunk is short, the second rotten. By the time a third is found, half of them have waded over and are drying their foot rags.", "uk": "Перший стовбур короткий, другий трухлявий. Поки знаходиться третій, половина гурту вже перебрела й сушить онучі." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The party decides to cut straight across, for the stove builder knows the place. Straight across ends in a gully. The stove builder is at the bottom already, lantern and all, and calls up that it is soft down here. The rest stand at the edge and are in no hurry to find out.",
+        "uk": "Гурт вирішує йти навпростець, бо пічник знає місцину. Навпростець кінчається яром. Пічник уже внизу, разом із ліхтарем, і гукає звідти, що тут м'яко. Решта стоїть над краєм і не поспішає перевіряти."
+      },
+      "options": [
+        {
+          "label": { "en": "Tie belts together and pull him out", "uk": "Зв'язати докупи паски й витягти його" },
+          "approach": "tactics", "stake": "time", "gives": "ally",
+          "good": { "en": "There are just belts enough. The stove builder comes up with dignity, as if from a cellar, and the men hold up their breeches for some time.", "uk": "Пасків вистачає якраз. Пічник вилазить поважно, як із льоху, а чоловіки довго підтримують штани руками." },
+          "bad": { "en": "One buckle parts halfway up. It was soft only the first time, and everything has to be begun again.", "uk": "Одна пряжка розходиться на півдорозі. М'яко там було тільки першого разу, і тепер усе доводиться починати спочатку." }
+        },
+        {
+          "label": { "en": "Climb down and lead them all along the bottom", "uk": "Спуститися самим і вивести всіх дном яру" },
+          "approach": "survival", "stake": "wound", "gives": "opened",
+          "good": { "en": "Water runs along the bottom, and water always comes out somewhere. After it the party reaches a path, wet to the ankles.", "uk": "Дном тече вода, а вода кудись та витікає. За нею гурт виходить на стежку, хоч і по кісточки мокрий." },
+          "bad": { "en": "The bottom of the gully is all brambles. You do get through, but your faces look as after a quarrel with cats.", "uk": "Дном яру росте ожина. Наскрізь ви таки проходите, але обличчя у вас тепер, як після сварки з котами." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Little lights are winking ahead, a whole row of them. Somebody is calling from there, long and hoarse, but not for the boy. “Coo-per!” cries the wood. “Smith's wi-ife!” The party huddles together. “It's luring us,” whispers the stove builder. “It knows who we are.”",
+        "uk": "Попереду блимають вогники, цілим рядком. Звідти гукають, протяжно й хрипко, але не хлопця. «Бон-да-рю!» кричить ліс. «Ко-ва-ли-хо!» Гурт збивається докупи. «Воно нас манить», шепоче пічник. «Воно знає, хто ми»."
+      },
+      "options": [
+        {
+          "label": { "en": "Say the charm against straying with them", "uk": "Проказати з гуртом замову від блуду" },
+          "approach": "rites", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "They repeat it after you, more and more firmly. On the other side somebody sneezes loudly and swears. Evil things, they say, cannot do that.", "uk": "Гурт повторює за вами, дедалі твердіше. З того боку хтось голосно чхає й лається. Нечисте, кажуть, так не вміє." },
+          "bad": { "en": "You mix up the words, and the stove builder hears it. Now he is afraid of the wood and of you as well.", "uk": "Ви плутаєте слова, і пічник це чує. Тепер він боїться і лісу, і вас." }
+        },
+        {
+          "label": { "en": "Creep up and see who is calling", "uk": "Підкрастися й глянути, хто там гукає" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "There are people there with pitchforks and a pot of soup. “Went for the boy and never came back,” someone grumbles. While you fetch your party, the lights move off again.", "uk": "Там бредуть люди з вилами й казаном юшки. «Пішли по малого, і нема», бубонить хтось. Поки ви вертаєтеся по гурт, вогники знову відходять." },
+          "bad": { "en": "You step on a dry twig, and a stick comes flying. While you hold your ear, the lights flee deeper into the wood.", "uk": "Ви наступаєте на суху гілку, і назустріч летить палиця. Поки ви тримаєтеся за вухо, вогники тікають далі в ліс." }
+        },
+        {
+          "label": { "en": "Ask the wood what the cooper charges for a barrel", "uk": "Спитати в лісу, почім у бондаря діжка" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "“As much as for two!” the wood replies hotly, from all sides at once. The cooper blushes. No phantom could know that, it is somebody from home.", "uk": "«Здер, як за дві!» обурено відгукується ліс, з усіх боків одразу. Бондар червоніє. Мана такого знати не може, це хтось свій." },
+          "bad": { "en": "“Wha-at?” asks the wood. The echo chases the question to and fro until nobody remembers who asked it.", "uk": "«Що-о?» перепитує ліс. Луна ганяє запитання туди й назад, аж поки вже ніхто не пам'ятає, хто питав." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bushes crackle, and the boy steps into the light. Red-haired, barefoot, with a lantern not much smaller than himself. “Found you!” he says and counts the grown-ups with his finger. He has been home for ages, he has even eaten, and the whole village has gone to look for the people who were looking for him. “And do they know you are here?” The boy thinks. “No,” he says.",
+        "uk": "Тріщать кущі, і на світло виходить малий. Рудий, босий, із ліхтарем, трохи меншим за нього. «Знайшов!» каже він і лічить дорослих пальцем. Він давно вдома, вже й поїв, а все село пішло шукати тих, хто шукав його. «А там знають, що ти тут?» Малий думає. «Ні», каже він."
+      },
+      "options": [
+        {
+          "label": { "en": "Let the boy lead: he alone was never lost", "uk": "Пустити малого вперед: він один тут не губився" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "He takes you through gaps where grown people go on all fours, and stops to look at a hedgehog. It takes long, but not one turn is wrong.", "uk": "Він веде лазами, де дорослі стають рачки, і спиняється глянути на їжака. Виходить довго, але жодного разу не туди." }
+        },
+        {
+          "label": { "en": "Put him on somebody's shoulders so he can't vanish", "uk": "Посадити його комусь на плечі, щоб не зник" },
+          "approach": "leadership", "stake": "standing", "gives": "ally",
+          "good": { "en": "The boy settles on the smith's wife and gives light to all from above. He bends down only once, when her eyes need wiping.", "uk": "Малий умощується на ковалисі й світить усім згори. Нахиляється він тільки раз, витерти їй очі." },
+          "bad": { "en": "Three of them grab the boy at once, each his own way. He screams as if he were being stolen, and then they are all cross, oddly enough, with you.", "uk": "Малого хапають одразу троє, кожен до себе. Він верещить, наче його крадуть, і злі чомусь усі на вас." }
+        },
+        {
+          "label": { "en": "Climb a tree and look for the village's lights", "uk": "Вилізти на дерево й пошукати вогні села" },
+          "approach": "evasion", "stake": "wound", "gives": "opened",
+          "good": { "en": "From above you see the string of lights and the black patch of mire it is creeping towards. Now you know where to hurry.", "uk": "Згори видно і ланцюжок вогників, і чорну латку трясовини, до якої він повзе. Тепер ви знаєте, куди поспішати." },
+          "bad": { "en": "The branch holds just long enough for you to look the wrong way. The way down is much quicker.", "uk": "Гілка тримає рівно стільки, щоб ви встигли глянути не в той бік. Донизу виходить куди швидше." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The voices of the village are moving away: they have turned straight towards the mire. And with you are eight hoarse grown-ups, a few lanterns, a dog, and a boy who must not be lost a second time.",
+      "uk": "Голоси села віддаляються: там завернули просто до трясовини. А коло вас восьмеро захриплих дорослих, кілька ліхтарів, пес і малий, якого не можна загубити вдруге."
+    },
+    "options": [
+      { "label": { "en": "Set the lanterns in a chain right up to those lights", "uk": "Розставити ліхтарі ланцюжком аж до тих вогнів" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Strike up a song the whole village knows and keep it up", "uk": "Завести пісню, яку знає все село, і не змовкати" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Take these home and let the others find their own way", "uk": "Вести цих додому, а решта хай вертається сама" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The two parties meet at the very edge of the mire, and for a time everybody counts everybody. There is one too many: somebody has counted the dog. The soup the village has been carrying about is eaten straight from the pot. The boy sleeps on the smith's wife's shoulder, and his cap goes round the circle and comes back to you with money in it.", "uk": "Два гурти сходяться над самою трясовиною, і якийсь час усі лічать усіх. Виходить на одного більше: хтось полічив пса. Юшку, яку село носило за собою, їдять просто з казана. Малий спить у ковалихи на плечі, а його шапка йде по колу й вертається до вас із грішми." },
+    "part": { "en": "You bring the boy and his searchers to the first house. The rest of the village trickles in, wet and covered in burrs, and each is asked at the door whether he has been found yet. The cooper gives you money and asks you to tell nobody about the three notches on the tree.", "uk": "Малого й шукачів ви доводите до крайньої хати. Решта села сходиться потроху, мокра, в реп'яхах, і кожного з порога питають, чи він уже знайшовся. Бондар дає вам грошей і просить нікому не казати про три зарубки на дереві." },
+    "fail": { "en": "The lanterns drift apart one by one, each sure that he alone is going the right way. They all get home separately, from every side, and the boy, naturally, before anyone. The village decides that but for you they would have come out together.", "uk": "Ліхтарі розходяться по одному, і кожен певен, що правильно йде саме він. Додому всі добираються нарізно, хто звідки, а малий, ясна річ, раніше за всіх. У селі вирішують, що якби не ви, то вийшли б гуртом." },
+    "refused": { "en": "The lights wink among the trees, now on the left, now on the right. Then you hear a small voice: “Mister coo-per!” The party does not answer. They must be quarrelling just then.", "uk": "Вогники блимають за деревами то ліворуч, то праворуч. Потім ви чуєте тоненьке: «Дядьку бондарю-у!» Гурт не озивається. Певно, саме свариться." }
+  }
+}

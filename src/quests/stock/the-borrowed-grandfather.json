@@ -1,0 +1,112 @@
+{
+  "id": "the-borrowed-grandfather",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "A grandfather for one evening", "uk": "Дід напрокат на один вечір" },
+  "asker": { "en": "A bride-to-be at a fence", "uk": "Наречена біля тину" },
+  "trouble": {
+    "en": "I have no family, so for the betrothal I hired an old beggar to be my grandfather. He is too good at it. He has just promised my groom's people two cows and a mill. I own a hen.",
+    "uk": "Родини в мене нема, тож на заручини я найняла старця за діда. А він увійшов у смак. Щойно пообіцяв сватам дві корови й млин. У мене є курка."
+  },
+  "truth": {
+    "en": "The old man once had a granddaughter of his own and lost sight of her. He is not cheating anyone: he simply cannot stop being a grandfather.",
+    "uk": "Колись у старого була власна онука, але він згубив її з очей. Він нікого не дурить: просто не може перестати бути дідом."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The bride leads you in as her cousins. At the head of the table an old man in a borrowed shirt is pouring for the groom's people and giving away property. “And the mill,” he adds warmly, with a pat on her hand. She smiles with all her teeth.",
+        "uk": "Наречена заводить вас до хати як двоюрідну рідню. На покуті старий у позиченій сорочці наливає сватам і роздає майно. «І млин», додає лагідно й гладить її по руці. Вона усміхається самими зубами."
+      },
+      "options": [
+        {
+          "label": { "en": "Give him a hard look across the table", "uk": "Грізно глянути на нього через стіл" },
+          "approach": "intimidation", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "He catches it and drops the orchard he was about to add. For a moment he looks lost.", "uk": "Він ловить ваш погляд і ковтає садок, який уже хотів докинути. На мить у нього розгублений вигляд." },
+          "bad": { "en": "He asks the company why his relation is squinting, and recommends a compress for the eyes.", "uk": "Він питає все товариство, чого це родич так мружиться, і радить примочки на очі." }
+        },
+        {
+          "label": { "en": "Keep his mouth busy with dumplings", "uk": "Займати йому рота варениками" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "He eats like one who has not in days, and between bites saves the best ones for the girl's plate.", "uk": "Він їсть, як людина, що кілька днів не їла, а найкращі вареники перекладає дівчині в миску." }
+        },
+        { "label": { "en": "Leave before the mill gets a second wheel", "uk": "Піти, поки млин не отримав друге колесо" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The groom's aunt has sharp elbows and sharper questions: where the mill stands, what the cows are called. The old man, untroubled, is now at war. He alone held a bridge against a hundred, and then, he says, against a bear.",
+        "uk": "У женихової тітки гострі лікті, а питання ще гостріші: де той млин, як звуть корів. Старий і бровою не веде, він уже воює. Сам тримав міст проти сотні, а далі, каже, ще й проти ведмедя."
+      },
+      "options": [
+        {
+          "label": { "en": "Back his bear with details of your own", "uk": "Підтвердити ведмедя власними подробицями" },
+          "approach": "bestiary", "stake": "time", "gives": "lead", "risks": "suspected",
+          "good": { "en": "You say how a bear stands and what it smells of. The table forgets the cows. The old man gazes at you, grateful, and nods to the door.", "uk": "Ви розповідаєте, як стоїть ведмідь і чим тхне. За столом забувають про корів. Старий вдячно дивиться й киває на двері." },
+          "bad": { "en": "The aunt's husband has trapped bears. He asks about the tail, and you describe one at length.", "uk": "Тітчин чоловік сам ходив на ведмедя. Питає про хвіст, а ви описуєте його довго й пишно." }
+        },
+        {
+          "label": { "en": "Steer the aunt toward the pickles", "uk": "Перевести тітку на соління" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "Her own cucumbers are a matter she cannot leave. In the lull you catch the old man humming to himself.", "uk": "Про власні огірки вона мовчати не здатна. У затишку ви чуєте, як старий тихенько мугикає сам собі." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Out in the yard he lowers himself onto the chopping block. He had a girl like this one, he says. She went to service beyond the next town and the next, and the letters stopped. He would have given her a mill if he had had one.",
+        "uk": "Надворі він моститься на колоду. Була, каже, і в нього отака. Пішла в найми, спершу в сусіднє містечко, далі ще далі, і звістки перестали доходити. Мав би млин, то віддав би."
+      },
+      "options": [
+        {
+          "label": { "en": "Let him talk about her to the end", "uk": "Дати виговоритися про неї до кінця" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "When he has done he wipes his nose on the borrowed sleeve. “Tonight I had one again,” he says.", "uk": "Наговорившись, він витирає носа позиченим рукавом. «Сьогодні в мене знов була», каже." }
+        },
+        {
+          "label": { "en": "Slip him out by the orchard gate", "uk": "Вивести його хвірткою через садок" },
+          "approach": "stealth", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "He is nearly away when he turns back of his own accord, but sober now and quiet as a mouse.", "uk": "Майже вивели, та він сам повертає назад, уже протверезілий і тихий, мов миша." },
+          "bad": { "en": "The gate is wired shut. The whole table comes out to see who is thrashing about in the currants.", "uk": "Хвіртка замотана дротом. Весь стіл виходить подивитися, хто борсається в порічках." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The candles burn down. The old man, half asleep, takes the bride's hand and begins a counting rhyme, the kind for small children. He ends it with a name. It is not hers, and the aunt's eyebrows go up.",
+        "uk": "Свічки догоряють. Старий, уже куняючи, бере наречену за руку й заводить лічилку, якою забавляють малят. І закінчує ім'ям. Ім'я чуже, і в тітки брови лізуть угору."
+      },
+      "options": [
+        {
+          "label": { "en": "Call it a pet name from her cradle", "uk": "Сказати, що так її пестили в колисці" },
+          "approach": "deceit", "stake": "standing", "gives": "ally", "risks": "shaken",
+          "good": { "en": "The bride catches on and sings the last line with him. He opens his eyes and looks at her for a long time.", "uk": "Наречена тямить і доспівує останній рядок разом із ним. Він розплющує очі й довго на неї дивиться." },
+          "bad": { "en": "You say it so fast that you give a different name yourselves. The aunt counts them on her fingers.", "uk": "Ви так поспішаєте, що самі називаєте третє ім'я. Тітка загинає пальці." }
+        },
+        {
+          "label": { "en": "Ask him softly whose name that was", "uk": "Тихо спитати, чиє то ім'я" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“My little one's,” he murmurs into the tablecloth, and the girl stops pulling her hand away.", "uk": "«Моєї малої», бурмоче він у скатертину, і дівчина перестає висмикувати руку." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The groom's father stands up with his cup to settle the dowry in front of witnesses. The groom is gazing at the girl and has heard nothing about cows. The old man rises too, swaying, with the air of someone about to add a meadow.",
+      "uk": "Жениховий батько встає з чаркою, щоб при свідках закріпити посаг. Молодий не зводить очей з дівчини й про корів не чув нічогісінько. Старий і собі підводиться, хитаючись, із виглядом людини, яка зараз докине луг."
+    },
+    "options": [
+      { "label": { "en": "Whisper him a dowry he can honestly give", "uk": "Підказати старому посаг, який він здужає" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Stand up and admit there are no cows", "uk": "Встати й зізнатися, що корів нема" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "“I give her my blessing,” says the old man, “and a grandfather who will rock your children.” The groom cheers before his father can object. The girl keeps the old man, unpaid, and pays you out of his hire.", "uk": "«Даю за нею благословення», виголошує старий, «і діда, який колихатиме ваших дітей». Молодий кричить «згода», поки батько не встиг заперечити. Старий лишається при ній без платні, а вона з тих грошей платить вам." },
+    "part": { "en": "There is a long silence, then the groom says he was not marrying a cow. His people mutter and agree to take her as she is, with the hen. The old man is given a bowl to take away, and you a small purse.", "uk": "Довго тихо, а тоді молодий каже, що не з коровою одружується. Свати бурчать і згоджуються брати її так, із куркою. Старому насипають миску з собою, а вам дають невеликий гаманець." },
+    "fail": { "en": "The mill is sworn to before two witnesses. When the groom's father asks to see it in the morning, the grandfather has gone, and you follow by the orchard with nothing for your pains.", "uk": "Млин закріплюють при двох свідках. Коли вранці жениховий батько проситься на нього глянути, діда вже нема, а ви без жодного шеляга відступаєте садком услід." },
+    "refused": { "en": "You slip out past the fence. Through the window you hear the old man say that of course there is also the fishpond.", "uk": "Ви вислизаєте попід тином. З вікна чути, як старий каже, що є ж іще, звісно, і ставок." }
+  }
+}

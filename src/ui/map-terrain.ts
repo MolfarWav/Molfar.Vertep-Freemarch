@@ -21,7 +21,7 @@ export function drawTerrain(cv: HTMLCanvasElement, grid: any): void {
     }
 }
 
-export function drawRivers(cv: HTMLCanvasElement, grid: any, seen: string[]): void {
+export function drawRivers(cv: HTMLCanvasElement, grid: any, seen: string[], colour = "#4388ad"): void {
   cv.width = grid.w * PX;
   cv.height = grid.h * PX;
   const ctx = cv.getContext("2d")!;
@@ -32,7 +32,7 @@ export function drawRivers(cv: HTMLCanvasElement, grid: any, seen: string[]): vo
     if (seen[y]?.[x] === "1") ctx.rect(x * PX, y * PX, PX, PX);
   }
   ctx.clip();
-  ctx.strokeStyle = "#4388ad";
+  ctx.strokeStyle = colour;
   ctx.lineWidth = PX * 0.48;
   ctx.lineJoin = "round";
   ctx.lineCap = "round";

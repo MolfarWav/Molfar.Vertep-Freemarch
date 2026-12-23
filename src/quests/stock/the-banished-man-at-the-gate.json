@@ -1,0 +1,257 @@
+{
+  "id": "the-banished-man-at-the-gate",
+  "size": "matter",
+  "doors": ["board", "road"],
+  "title": { "en": "The old man outside the gate", "uk": "Дід під брамою" },
+  "asker": { "en": "An old man sitting outside the gate", "uk": "Старий, що сидить під брамою" },
+  "trouble": {
+    "en": "Thirty years I was sent off for burning a barn. They ran out this morning, and there is the bolt, still shot. I want no feast. I want to be buried on that side of the wall, and I have not long to wait.",
+    "uk": "Мене прогнали на тридцять років за спалену клуню. Сьогодні вранці вони вийшли, а засув як стирчав, так і стирчить. Гостини мені не треба. Хочу лягти в землю по той бік муру, а чекати вже недовго."
+  },
+  "truth": {
+    "en": "He never burned it. The elder did, as a boy, fooling with a pipe, and the man took the blame for him. He remembers it all, and waits for somebody else to say it.",
+    "uk": "Клуні він не палив. Її ненароком спалив теперішній війт, іще хлопчиськом, бавлячись люлькою, а вину на себе взяв цей чоловік. Старий пам'ятає все й чекає, щоб це сказав хтось інший."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "He sits on a milestone with a bundle and a short spade. Behind the gate someone is kneading dough and someone is scolding a calf. The banished man listens with his eyes shut and names the yard each noise comes from.",
+        "uk": "Він сидить на межовому камені з клунком і коротким заступом. За брамою хтось місить тісто, хтось лає теля. Вигнанець слухає з заплющеними очима й каже, з котрого двору який гамір."
+      },
+      "options": [
+        {
+          "label": { "en": "Share your bread and sit with him", "uk": "Поділитися хлібом і посидіти з ним" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He breaks the crust, smells it and says the oven that baked such bread used to stand where his bed was.", "uk": "Він ламає скоринку, нюхає й каже, що піч із таким духом стоїть тепер там, де було його ліжко." }
+        },
+        {
+          "label": { "en": "Tell the watchman you come to hear the law", "uk": "Набрехати вартовому, що ви по закон" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "The wicket creaks. Strangers who want the law are rare, and the watchman puts on his hat in its honour.", "uk": "Хвіртка скрипить. Чужинці, яких цікавить закон, трапляються нечасто, і вартовий на честь такого натягає шапку." },
+          "bad": { "en": "The watchman asks which law, you guess, and he shuts the hatch on your guess.", "uk": "Вартовий питає, котрий саме закон, ви вгадуєте навмання, і віконечко захряскується." }
+        },
+        { "label": { "en": "Go in by the side path and leave him", "uk": "Обійти стежкою й лишити його сидіти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside, three ages tell three crimes. The grandmother says he burned the barn over a jilting. Her son says drink and a lantern. The grandchildren say he had a sack full of fire and still comes for those who will not sleep.",
+        "uk": "У селі кожне покоління має свій злочин. Бабуся каже: підпалив, бо дівка відмовила. Син: напився й зачепив ліхтар. Онуки: у нього повний лантух вогню, і він досі забирає тих, хто не спить."
+      },
+      "options": [
+        {
+          "label": { "en": "Question the grandmother about that night", "uk": "Розпитати бабусю про ту ніч" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "She recalls the smell before the flames: not lamp oil, tobacco. Then she goes to rummage in her chest.", "uk": "Вона пригадує запах перед полум'ям: тхнуло не олією, а тютюном. Тоді лізе порпатися в скриню." },
+          "bad": { "en": "She begins with her own wedding and you do not get past the second cousin.", "uk": "Бабуся заходить здалеку, від власного весілля, і далі троюрідної тітки ви не дістаєтесь." }
+        },
+        {
+          "label": { "en": "Hear it from the elder himself", "uk": "Вислухати самого війта" },
+          "stake": "standing", "gives": "wary",
+          "good": { "en": "The elder says it was long ago and pours himself water. He spills most of it.", "uk": "Війт каже, що то давня справа, і наливає собі води. Більша половина летить мимо." }
+        },
+        {
+          "label": { "en": "Trade honey cakes for the children's tale", "uk": "Виміняти дитячу казку на медяники" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "The sack of fire has a hole in it, they explain, mouths full. That is why it got the barn and nothing else.", "uk": "У лантуха з вогнем була дірка, пояснюють вони з повними ротами. Тому згоріла тільки клуня." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "The grandmother unwraps a rag. In it lies the black bowl of a small clay pipe, raked out of the ashes with her own fork. A toy of a thing, made for a short arm. She kept it, she says, because it was nobody's.",
+        "uk": "Бабуся розгортає ганчірочку. Там чорна чашечка від глиняної люльки, яку вона власними граблями вигребла з попелу. Маленька, наче під дитячу руку. Берегла, каже, бо нічия."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask which potter made pipes so small", "uk": "Дізнатися, який гончар ліпив такі малі" },
+          "approach": "lore", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "A potter made just one, to stop a child pestering his father. The child's name the potter's widow prefers not to utter.", "uk": "Гончар зліпив таку одну, щоб малий не морочив батькові голову. Чий то був малий, гончарева вдова вголос не каже." },
+          "bad": { "en": "Every potter's kin swears the work was too poor to be theirs, and there are many kin.", "uk": "Уся гончарська рідня божиться, що така погана робота не їхня, а рідні тієї багато." }
+        },
+        {
+          "label": { "en": "Show the bowl to the man at the gate", "uk": "Показати черепок дідові під брамою" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "He looks, then looks away for a long time, and asks you to give it back to the woman and be careful not to drop it.", "uk": "Він глянув і надовго відвернувся. Просить віддати жінці й нести так, щоб не впало." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Back at the gate the watchman, sorry for him, holds out a pouch. The old man shakes his head: never smoked in his life, cannot bear it. Yet the whole village says it was his fire.",
+        "uk": "Біля брами вартовий, пожалівши діда, простягає кисет. Той хитає головою: зроду не палив, на дух не зносить. А все село певне, що вогонь був його."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him who did smoke in that barn", "uk": "Спитати, а хто в тій клуні курив" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“Swallows did not,” he says, and pats his spade, and that is the whole of the answer.", "uk": "«Ластівки не курили», каже він, гладить заступ, і на тому відповідь скінчено." }
+        },
+        {
+          "label": { "en": "Search his bundle while he dozes", "uk": "Перетрусити клунок, поки він куняє" },
+          "approach": "thievery", "stake": "standing", "gives": "lead", "risks": "shaken",
+          "good": { "en": "A shirt, a heel of cheese and a boy's wooden whistle with a letter scratched on it. It is not his letter.", "uk": "Сорочка, окраєць сиру й хлопчача дерев'яна свистілка з видряпаною літерою. Літера не з його імені." },
+          "bad": { "en": "He wakes with your hand in the shirt and is hurt in a way that is hard to watch.", "uk": "Він прокидається, коли ваша рука вже в сорочці, і дивиться так, що хоч крізь землю." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The law hangs in the meeting house, browned by flies: who has served his years returns to his own hearth. On that hearth stands a baker's house with a blue door, five children and a dog that bites by the calendar.",
+        "uk": "Закон висить у громадській хаті, засиджений мухами: хто відбув свій строк, вертається до власного вогнища. На тому вогнищі стоїть пекарева хата з синіми дверима, п'ятьма дітьми й дуже кусючим псом."
+      },
+      "options": [
+        {
+          "label": { "en": "Calm the dog and look at the old hearthstone", "uk": "Вгамувати пса й оглянути давній припічок" },
+          "approach": "taming", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "Under the baker's oven the first stone still shows, with two heights of a child cut into its edge. Not his child: he had none.", "uk": "З-під пекаревої печі видно перший камінь із двома зарубками на дитячий зріст. Дітей у діда не було, отже мірявся чужий." },
+          "bad": { "en": "The dog takes a mouthful of your cloak and will not give it back until the baker comes out.", "uk": "Пес вигризає чималий клапоть плаща й не віддає, доки не виходить пекар." }
+        },
+        {
+          "label": { "en": "Borrow the old court roll from the chest", "uk": "Позичити зі скрині давній судовий сувій" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "One witness only: a boy of ten, son to the elder of that day, who saw the man run towards the smoke, not away.", "uk": "Свідок був один: десятилітній синок тодішнього війта. Бачив, як чоловік біг на дим, а не від диму." },
+          "bad": { "en": "The chest lid squeals like a stuck gate, and you leave with nothing but mouse droppings on your sleeve.", "uk": "Віко верещить, як немащена хвіртка, і ви тікаєте з самим тільки мишачим добром на рукаві." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "After dark the wicket opens without a sound, oiled by someone who uses it often. The elder comes out with a pot wrapped in a kitchen cloth and two spoons. He has, it appears, done this before.",
+        "uk": "Поночі хвіртка відчиняється нечутно: хтось часто нею ходить і не шкодує мастила. Виходить війт із горщиком у ганчірці й двома ложками. Видно, не вперше."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch them from the ditch", "uk": "Підглядати за ними з рівчака" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "They eat from one pot and talk about radishes. When the old man coughs, the elder takes off his own coat.", "uk": "Їдять з одного горщика й гомонять про редьку. Коли дід закашлюється, війт скидає з себе кожух." },
+          "bad": { "en": "A frog objects to you loudly. The elder gathers up the pot, and both look straight into the ditch.", "uk": "Жаба голосно протестує проти вашого сусідства. Війт хапає горщик, і обидва дивляться просто в рівчак." }
+        },
+        {
+          "label": { "en": "Walk up and ask for a third spoon", "uk": "Підійти й попросити третю ложку" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "There is no third spoon, and the elder gives you his, and sits hungry, looking at the bolt.", "uk": "Третьої ложки нема, тож війт віддає свою й сидить голодний, втупившись у засув." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Going home, the elder stops under the eaves of the meeting house, takes out a pipe and holds it a long while. It stays cold. His wife says he has carried that pipe since they married and never once filled it.",
+        "uk": "Дорогою назад війт спиняється під стріхою громадської хати, дістає люльку й довго тримає в кулаці. Не запалює. Його жінка каже: носить від самого весілля й жодного разу не набив."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer him a light from your tinder", "uk": "Подати йому вогню з вашого кресала" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The spark makes him jerk back. “Not near straw,” he says, and there is no straw anywhere.", "uk": "Від іскри він сахається. «Тільки не біля соломи», каже, хоч соломи довкола ані стеблинки." },
+          "bad": { "en": "He knocks the steel from your hand and asks whether you came to feed an old man or to hunt a young one.", "uk": "Він вибиває кресало з руки й питає, чи ви прийшли годувати старого, чи цькувати когось іншого." }
+        },
+        {
+          "label": { "en": "Stand with him and say nothing", "uk": "Постояти з ним мовчки" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "After a long while he says the soup was oversalted, and that he has been oversalting it for years.", "uk": "Нарешті він озивається: юшка пересолена, і пересолює він її вже багато років." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The old man scrubs the empty pot with sand until it shines, as if it mattered. The elder's hands, he remarks, always shook, even when they were small. He says it to the pot and not to you.",
+        "uk": "Дід тре порожній горщик піском до блиску, наче це страх як важливо. У війта, каже, руки тремтіли змалку. Каже це горщикові, не вам."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what those small hands held", "uk": "Спитати, що тримали ті малі руки" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "“Something a father would have beaten him for,” he says, and then asks you, please, not to carry it further.", "uk": "«Таке, за що батько вбив би різками», каже він і просить далі з цим не ходити." },
+          "bad": { "en": "He turns the pot upside down on the grass and becomes perfectly deaf.", "uk": "Він перекидає горщик догори дном і глухне начисто." }
+        },
+        {
+          "label": { "en": "Take the clean pot back to the elder", "uk": "Віднести чистий горщик війтові" },
+          "stake": "standing", "gives": "deal",
+          "good": { "en": "The elder turns it in the light and finds his own face in the bottom. He puts it down rather fast.", "uk": "Війт крутить посудину проти світла, бачить у денці власне обличчя й поспіхом відставляє." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Morning. The children play the barn game at the gate, and the man with the sack of fire is always caught. The real one watches through a crack and advises them where to hide. The meeting is called for noon.",
+        "uk": "Ранок. Малі під брамою бавляться в клуню, і чоловіка з вогненним лантухом щоразу ловлять. Справжній дивиться крізь шпарину й підказує, де краще ховатися. Сходку скликають на полудень."
+      },
+      "options": [
+        {
+          "label": { "en": "Speak the old words of return at the bolt", "uk": "Проказати біля засува давні слова повернення" },
+          "approach": "rites", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "The grandmothers take up the answer without being asked. Once those words are said, somebody is bound to reply from within.", "uk": "Бабусі самі підхоплюють відповідь. Коли ці слова сказано, хтось зсередини мусить озватися." },
+          "bad": { "en": "You swap two lines and it comes out as a blessing for livestock. The watchman is moved, the meeting is not.", "uk": "Ви плутаєте два рядки, і виходить благословення худоби. Вартовий зворушений, громада ні." }
+        },
+        {
+          "label": { "en": "Remind the elder of that night over his bread", "uk": "Нагадати війтові за сніданком про ту ніч" },
+          "needs": "clue", "stake": "standing", "gives": "truth",
+          "good": { "en": "He stops chewing, lowers his eyes and sits a long while over the bitten crust.", "uk": "Він перестає жувати, опускає очі й довго сидить над надкушеним шматком." }
+        },
+        {
+          "label": { "en": "Help the baker's wife and hear her fear", "uk": "Помогти пекарисі й вислухати, чого вона боїться" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "It is her roof she fears for; she has nothing against the man. There is a warm bench by the oven that nobody sits on.", "uk": "Боїться вона за дах, а проти самого діда нічого не має. Біля печі є тепла лава, на якій ніхто не сидить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Before noon the elder sends for you. He has put on his chain of office and then taken it off again. What, he asks, does the old man mean to say at the meeting? He does not sit down while he waits.",
+        "uk": "Перед полуднем війт кличе вас до себе. Надягнув урядовий ланцюг, тоді зняв. Що, питає, старий збирається казати на сходці? Чекаючи відповіді, навіть не сідає."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him the man will never say it", "uk": "Відповісти, що той нічого не скаже ніколи" },
+          "needs": "honest", "stake": "time", "gives": "deal",
+          "good": { "en": "You watched him hold his tongue even over a crust. The elder hears this and at last drops onto the bench.", "uk": "Ви бачили, як той мовчить навіть над скоринкою. Війт це чує й нарешті сідає." }
+        },
+        {
+          "label": { "en": "Warn that the whole village half knows", "uk": "Натякнути, що село вже дещо чуло" },
+          "approach": "deceit", "stake": "standing", "gives": "wary", "risks": "suspected",
+          "good": { "en": "He goes to the window and reads every passing face for it. Every face looks as though it might.", "uk": "Він іде до вікна й шукає це на кожному обличчі. І кожне, як на те, здається, щось знає." },
+          "bad": { "en": "He asks who, exactly, and you have no name to give. He puts the chain back on.", "uk": "Він питає, хто саме, а назвати вам нікого. Ланцюг вертається на шию." }
+        },
+        {
+          "label": { "en": "Ask him to bring the soup by daylight", "uk": "Попросити його винести юшку вдень" },
+          "approach": "healing", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "He thinks about daylight as about a cold ford. Then he asks his wife for the big pot.", "uk": "Він думає про білий день, як про холодний брід. Тоді просить у жінки великий казанок." },
+          "bad": { "en": "Soup, he says, is his own affair, and so are the hours at which he carries it.", "uk": "Юшка, каже він, його власний клопіт, і години, коли її носити, теж." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The meeting stands in the gateway with the bolt still across. The baker has flour to his elbows, the old man has his spade, and the elder has the first word. He opens his mouth, shuts it and looks to you.",
+      "uk": "Громада товпиться в самій брамі, засув досі на місці. Пекар по лікті в борошні, дід тримається за заступ, а перше слово за війтом. Він розтуляє рота, стуляє й дивиться на вас."
+    },
+    "options": [
+      { "label": { "en": "Lead the rite so the elder can own it", "uk": "Повести обряд так, щоб війт міг зізнатися" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Ask only a grave for him inside the wall", "uk": "Випросити йому тільки могилу в межах муру" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“The pipe was mine,” says the elder, in a boy's voice, and draws the bolt himself. Nobody knows where to look. The old man says it was a poor pipe anyway. He is given the bench by the oven, where he complains of the heat every evening with great satisfaction.",
+      "uk": "«Люлька була моя», каже війт дитячим голосом і сам відсуває засув. Ніхто не знає, куди очі діти. Дід відказує, що люлька все одно була паскудна. Йому віддають лаву біля печі, і він щовечора з великою втіхою нарікає на жар."
+    },
+    "part": {
+      "en": "The meeting grants him a place by the inner wall, under a pear tree, when the time comes. Of the barn not a word is said. He paces out the plot, lies down to try it and says it will do. The elder's soup goes on arriving after dark.",
+      "uk": "Сходка відводить йому місце під грушею з внутрішнього боку муру, коли прийде час. Про клуню ані пари з уст. Дід відміряє ділянку, лягає приміряти й каже, що годиться. Юшка від війта й далі прибуває поночі."
+    },
+    "fail": {
+      "en": "The rite goes crooked, the elder finds his official voice and declares the matter closed, and the gate with it. The old man nods as though he had expected nothing else and unties his bundle on the milestone.",
+      "uk": "Обряд іде навскоси, війт знаходить свій урядовий бас і оголошує справу закритою, а з нею й браму. Старий киває, наче іншого й не чекав, і знову розв'язує клунок на камені."
+    },
+    "refused": {
+      "en": "He wishes you a good road and goes back to naming yards by their noises. From the far end of the village you can still make him out on the stone, with the spade across his knees.",
+      "uk": "Він зичить вам щасливої дороги й далі вгадує двори на слух. Навіть з другого кінця села видно, як він сидить на камені із заступом на колінах."
+    }
+  }
+}

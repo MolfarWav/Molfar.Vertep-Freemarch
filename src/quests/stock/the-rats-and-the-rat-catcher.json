@@ -1,0 +1,226 @@
+{
+  "id": "the-rats-and-the-rat-catcher",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "Three times the rats", "uk": "Щурів утричі більше" },
+  "asker": { "en": "A town elder with a gnawed hat", "uk": "Війт із погризеним капелюхом" },
+  "trouble": {
+    "en": "Our town is overrun with rats. The rat-catcher wanted double pay, the council said no, and now there are three times as many. Everyone says he breeds them to spite us. Prove it, or prove he doesn't, but do something.",
+    "uk": "Наше містечко заполонили щури. Щуролов захотів подвійної плати, рада відмовила, і тепер їх утричі більше. Усі кажуть, що він їх розводить нам на зло. Доведіть це, або доведіть, що ні, але зробіть щось."
+  },
+  "truth": {
+    "en": "The rat-catcher does let his catch go beyond the mill-race, to be paid for them twice. But the swarm lives on the town's reserve grain, which the miller let rot in his back store and hides, since he sold the good grain as his own.",
+    "uk": "Щуролов таки випускає впійманих за млинівкою, щоб йому платили за них двічі. Але зграя живе з громадського запасу зерна, який мірошник згноїв у задній коморі й ховає, бо добре зерно продав як своє."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Rats cross the market square in broad view, without hurry, like citizens. The elder shows you his hat, nibbled round the brim, and a tax roll with the corners eaten. On the well sits the rat-catcher, a thin man with a ferret round his neck like a collar, smiling at nobody in particular.",
+        "uk": "Щури переходять ринкову площу у всіх на виду, неквапом, як поважні міщани. Війт показує вам свій капелюх, обгризений по крисах, і податковий сувій з об'їденими кутами. На цямрині колодязя сидить щуролов, худий чоловік із тхором на шиї замість коміра, і всміхається невідомо кому."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch which way the rats run", "uk": "Простежити, куди біжать щури" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "They come and go along the mill-race, all of them, in a busy stream. Whatever feeds them is down by the mill.", "uk": "Вони снують уздовж млинівки, усі до одного, жвавим потоком. Хоч що їх годує, воно там, біля млина." },
+          "bad": { "en": "They run in every direction at once, including over your boots. You learn only that the rats are not afraid of you.", "uk": "Вони біжать у всі боки водночас, зокрема й по ваших чоботях. Ви дізнаєтеся тільки, що щури вас не бояться." }
+        },
+        {
+          "label": { "en": "Question the rat-catcher on his well", "uk": "Допитати щуролова біля колодязя" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "He stops smiling. He does not breed rats, he says. He only catches them. “Ask the town what it eats,” he adds, “and where it keeps it.”", "uk": "Він перестає всміхатися. Щурів він не розводить, каже, тільки ловить. «Спитайте місто, що воно їсть», додає він, «і де тримає»." },
+          "bad": { "en": "The ferret dislikes your tone and says so with its teeth. The rat-catcher strokes it and has nothing more to say to you.", "uk": "Тхорові не подобається ваш тон, і він повідомляє про це зубами. Щуролов гладить його й більше не має вам що сказати." }
+        },
+        { "label": { "en": "Leave the town to its rats", "uk": "Лишити містечко його щурам" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The miller finds you before you find him. He is large, floury and the loudest man on the council. He says the rat-catcher should be thrown out of town, ferret and all, and offers you a coin to prove it quickly. His own mill, he says, is clean as a plate, and he will show you. He shows you the front of it.",
+        "uk": "Мірошник знаходить вас раніше, ніж ви його. Він великий, весь у борошні й найгучніший у раді. Щуролова, каже, треба вигнати з містечка разом із тхором, і пропонує вам монету, щоб ви довели це швидше. Його млин, каже, чистий, як тарілка, і він вам це покаже. Показує він вам перед млина."
+      },
+      "options": [
+        {
+          "label": { "en": "Look for rat signs round the mill", "uk": "Пошукати щурячих слідів довкола млина" },
+          "approach": "bestiary", "stake": "time", "gives": "lead", "risks": "suspected",
+          "good": { "en": "The front is clean, but round the back the grass is worn into runs, and the runs all lead to a low stone store with its shutters nailed.", "uk": "Спереду чисто, а позаду трава витоптана в стежки, і всі стежки ведуть до низької кам'яної комори з забитими віконницями." },
+          "bad": { "en": "The miller walks so close beside you that you see nothing but his floury elbow. He takes your interest in the back as rudeness.", "uk": "Мірошник іде так близько, що ви не бачите нічого, крім його борошняного ліктя. Ваш інтерес до задвірків він уважає неввічливістю." }
+        },
+        {
+          "label": { "en": "Hear the miller out over his pie", "uk": "Вислухати мірошника за його пирогом" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "The pie is excellent and the story is long. He mentions the town's reserve grain three times, always to say it is in perfect order. Nobody asked.", "uk": "Пиріг чудовий, а розповідь довга. Про громадський запас зерна він згадує тричі, і щоразу каже, що там усе гаразд. Ніхто не питав." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "After dark you keep watch near the rat-catcher's hut at the edge of town. Late in the night he comes out with a sack over his shoulder, and the sack is moving. He walks not into town but away from it, towards the mill-race, whistling softly, and the ferret rides on top of the sack like a coachman.",
+        "uk": "Поночі ви чатуєте біля щуроловової хатини на краю містечка. Глупої ночі він виходить із мішком на плечі, і мішок ворушиться. Іде він не в містечко, а геть із нього, до млинівки, тихенько посвистуючи, а тхір їде на мішку, як візник на передку."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow him to the water", "uk": "Піти за ним до води" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "At the far side of the mill-race he opens the sack and tips out a heap of rats, as kindly as a farmer setting out chicks. Then he counts the empty sack and goes home.", "uk": "На тому боці млинівки він розв'язує мішок і висипає купу щурів, дбайливо, як господар випускає курчат. Тоді лічить порожній мішок і йде додому." },
+          "bad": { "en": "The ferret smells you first, and the rat-catcher walks straight back home without a word. Somewhere in the dark you twisted an ankle.", "uk": "Тхір чує вас першим, і щуролов мовчки вертається додому. Десь у темряві ви підвернули ногу." }
+        },
+        {
+          "label": { "en": "Stop him on the path and open the sack", "uk": "Перестріти його на стежці й розв'язати мішок" },
+          "approach": "intimidation", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "Live rats, two dozen at least. He does not deny it. “I let them out over there,” he says, “and they come back over here. I'm paid for each one.”", "uk": "Живі щури, щонайменше два десятки. Він не заперечує. «Я їх випускаю там», каже, «а вони вертаються сюди. Мені платять за кожного»." },
+          "bad": { "en": "He swings the sack, you dodge, and the knot comes loose. For the next while it is hard to say who is catching whom.", "uk": "Він замахується мішком, ви ухиляєтеся, і вузол розв'язується. Якийсь час важко сказати, хто кого ловить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The rat-catcher's hut is all cages, traps and tally sticks, very orderly. He sits down on a crate and talks, since there is little point in not. Yes, he lets some go, to be paid twice; the council would not pay him once. But a sackful a night does not make a plague, he says. The town has ten sacks' worth of rats for every one of his.",
+        "uk": "Щуроловова хатина вся в клітках, пастках і бирках, дуже охайно. Він сідає на скриньку й говорить, бо мовчати вже нема сенсу. Так, частину випускає, щоб платили двічі: рада й одного разу платити не хотіла. Але мішок на ніч це ще не пошесть, каже він. На кожен його мішок у містечку десять мішків власних щурів."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him where the rest come from", "uk": "Спитати, звідки решта" },
+          "approach": "oratory", "stake": "time", "gives": "lead",
+          "good": { "en": "He hesitates, then takes his lantern. “I'll show you,” he says. “But not by daylight, and not by the front.”", "uk": "Він вагається, а тоді бере ліхтар. «Покажу», каже. «Тільки не вдень і не з парадного боку»." },
+          "bad": { "en": "He shrugs: ask the people who feed them. He will say no more, and he starts feeding the ferret, pointedly.", "uk": "Він знизує плечима: питайте тих, хто їх годує. Більше він нічого не каже й демонстративно береться годувати тхора." }
+        },
+        {
+          "label": { "en": "Check his tally sticks against the town's count", "uk": "Звірити його бирки з міським рахунком" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "His notches are honest, even the ones he was paid for twice. They show that the rats began to swarm long before he asked for more money.", "uk": "Зарубки в нього чесні, навіть ті, за які заплачено двічі. І з них видно, що щури почали плодитися задовго до того, як він попросив більше грошей." },
+          "bad": { "en": "The notches are in a system known only to him and the ferret. By the end your eyes ache and you have counted the same stick twice.", "uk": "Зарубки зроблено за способом, відомим тільки йому й тхорові. Під кінець у вас болять очі, а одну й ту саму бирку ви полічили двічі." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The rat-catcher leads you by the back paths to the low stone store behind the mill. The shutters are nailed and the smell is thick and sour. You can hear it before you see it: a sound like rain on straw, which is a great many small teeth. “The town's reserve,” he whispers. “Ask the miller when he last looked in.”",
+        "uk": "Щуролов веде вас задвірками до низької кам'яної комори за млином. Віконниці забиті, а запах густий і кислий. Ви чуєте це раніше, ніж бачите: шелест, як од дощу по соломі, а насправді безліч дрібних зубів. «Громадський запас», шепоче він. «Спитайте мірошника, коли він туди востаннє зазирав»."
+      },
+      "options": [
+        {
+          "label": { "en": "Prise a shutter and get inside", "uk": "Відірвати віконницю й залізти всередину" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "suspected",
+          "good": { "en": "Inside, sacks rotted through, grain gone to black mush, and rats on every heap like lords on cushions. The sacks bear the town's mark.", "uk": "Усередині мішки, прогнилі наскрізь, зерно, що стало чорною кашею, і щури на кожній купі, як пани на подушках. На мішках міське тавро." },
+          "bad": { "en": "The shutter comes away with a crack loud enough to wake the mill, and a rat comes away with a piece of your hand.", "uk": "Віконниця відривається з таким тріском, що прокидається весь млин, а щур відриває шматочок вашої руки." }
+        },
+        {
+          "label": { "en": "Count the runs going in from outside", "uk": "Полічити щурячі стежки ззовні" },
+          "approach": "bestiary", "stake": "time", "gives": "truth",
+          "good": { "en": "More runs lead into this store than into the rest of the town together. This is not a nest. It is a capital.", "uk": "Сюди веде більше стежок, ніж до решти містечка разом. Це не гніздо. Це столиця." },
+          "bad": { "en": "The rats count you first and decide you are interesting. You retreat with dignity and a few passengers in your boots.", "uk": "Щури лічать вас першими й вирішують, що ви цікаві. Ви відступаєте з гідністю й кількома пасажирами в чоботях." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "You follow the smell yourselves, past the mill to a low stone store with nailed shutters. It reeks of sour grain. The mill hands, sitting on the step at the back, go quiet when they see you and become very interested in their boots. One of them, the youngest, has a key on a string round his neck and keeps touching it.",
+        "uk": "Ви самі йдете на запах, повз млин до низької кам'яної комори з забитими віконницями. Від неї тхне кислим зерном. Млинарчуки, що сидять на задньому ґанку, замовкають, побачивши вас, і раптом дуже цікавляться своїми чобітьми. У наймолодшого на шиї ключ на мотузці, і він раз у раз його мацає."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the mill hands what is in the store", "uk": "Спитати млинарчуків, що в коморі" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "The oldest spits and says it: the town's reserve, gone bad long ago, and the master told them to nail it up and forget.", "uk": "Найстарший спльовує й каже: міський запас, зіпсувався ще давно, і хазяїн звелів забити й забути." },
+          "bad": { "en": "They know whose bread they eat. One by one they remember work inside, and the step is empty.", "uk": "Вони знають, чий хліб їдять. Один за одним згадують, що мають роботу в млині, і ґанок порожніє." }
+        },
+        {
+          "label": { "en": "Pay the youngest for a look with his key", "uk": "Заплатити наймолодшому, щоб відімкнув на хвильку" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "The door opens on black, rotten sacks marked with the town's sign, and rats sitting on them like lords. The boy shuts it again quickly.", "uk": "Двері відчиняються на чорні гнилі мішки з міським тавром, а на них, як пани, сидять щури. Хлопець швиденько зачиняє знову." }
+        },
+        {
+          "label": { "en": "Wait and see who comes to check the door", "uk": "Почекати, хто прийде перевірити двері" },
+          "approach": "survival", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Near dawn the miller himself comes, alone, tests the nails, and pours a bucket of lime under the door. He has done this before.", "uk": "Перед світанком приходить сам мірошник, сам-один, перевіряє цвяхи й висипає під двері відро вапна. Видно, що не вперше." },
+          "bad": { "en": "Nobody comes, except the rats, and the night is very long. You learn their schedule better than you wished.", "uk": "Ніхто не приходить, крім щурів, а ніч дуже довга. Їхній розклад ви тепер знаєте краще, ніж хотілося б." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The miller catches you by his back store. For a moment he blusters, all flour and outrage. Then he sits down heavily on a millstone. The reserve was in his keeping, he says. The good grain fetched a good price, and he meant to put it back before anyone asked. Then the roof of the store leaked, and then there were rats, and then it was too late to say.",
+        "uk": "Мірошник застає вас біля задньої комори. Якусь мить він бушує, весь у борошні й обуренні. А тоді важко сідає на жорно. Запас був у нього на зберіганні, каже він. Добре зерно добре продалося, і він збирався повернути все, перш ніж хтось спитає. А потім протекла покрівля, потім з'явилися щури, а потім стало запізно зізнаватися."
+      },
+      "options": [
+        {
+          "label": { "en": "Press him to say it before the council", "uk": "Натиснути, щоб сказав це перед радою" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He swallows and nods. If the rat-catcher says his part too, he will say his. He wants not to be the only one standing up.", "uk": "Він ковтає й киває. Якщо щуролов скаже своє, то й він скаже. Він не хоче стояти там сам-один." },
+          "bad": { "en": "He gets up, flour flying, and swears he never saw you. On the way out he tells the mill hands to bar the gate behind you.", "uk": "Він підводиться так, що летить борошно, і клянеться, що вас ніколи не бачив. Дорогою кидає млинарчукам, щоб замкнули за вами ворота." }
+        },
+        {
+          "label": { "en": "Promise quiet if he helps clear the store", "uk": "Пообіцяти мовчанку, якщо він допоможе розчистити комору" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He takes your hand in both floury paws and shakes it a long time. Quiet is not quite what he gets, but help is what you get.", "uk": "Він бере вашу руку в обидві борошняні лапи й довго трясе. Мовчанки він, може, й не дістане, але допомогу ви вже маєте." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder calls the council to the town hall, and the whole town squeezes in after it. The miller sits at one end of the bench, the rat-catcher at the other, his ferret on his knee. Each one, when asked, points at the other. Each one is telling the truth, which makes it very hard to follow.",
+        "uk": "Війт скликає раду до ратуші, і за нею втискається все містечко. Мірошник сидить на одному кінці лави, щуролов на другому, з тхором на колінах. Кожен, коли його питають, показує на другого. І кожен каже правду, тому стежити за цим дуже важко."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay out what each of them did, in order", "uk": "Викласти по черзі, що зробив кожен" },
+          "stake": "standing", "gives": "opened", "needs": "truth",
+          "good": { "en": "The sack at night, the store behind the mill, the reserve sold, the pay refused. Laid side by side, it is nobody's plague and everybody's. The hall goes quiet.", "uk": "Мішок уночі, комора за млином, проданий запас, зрізана плата. Розкладене поруч, це не чиясь пошесть, а спільна. У ратуші запановує тиша." }
+        },
+        {
+          "label": { "en": "Let them accuse each other until one slips", "uk": "Дати їм звинувачувати одне одного, доки хтось не прохопиться" },
+          "approach": "tactics", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "The miller, shouting, says the catcher's rats eat his grain. “What grain?” asks the elder. “The town's is in the town store.” The miller goes white under the flour.", "uk": "Мірошник, кричачи, каже, що щуроловові щури їдять його зерно. «Яке зерно?» питає війт. «Міське лежить у міській коморі». Мірошник біліє під борошном." },
+          "bad": { "en": "They shout until the hall is a fair, and the elder bangs the table until the table breaks. Nobody slips but you, off the bench.", "uk": "Вони кричать, аж поки ратуша не стає ярмарком, а війт гупає по столу, аж поки стіл не тріскає. Ніхто не прохоплюється, крім вас, і то з лави." }
+        },
+        {
+          "label": { "en": "Ask the townsfolk who refused the rat-catcher's pay", "uk": "Спитати міщан, хто відмовив щуроловові в платні" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "Many hands go up, then come slowly down. The miller's hand was the first, someone remembers. The rat-catcher strokes his ferret and says nothing.", "uk": "Підіймається багато рук, а тоді повільно опускається. Мірошникова була першою, згадує хтось. Щуролов гладить тхора й мовчить." },
+          "bad": { "en": "Nobody likes being asked that in public. The hall turns on you, and briefly nothing in it is less loved than you, rats included.", "uk": "Нікому не до вподоби таке питання прилюдно. Ратуша обертається проти вас, і якусь мить ви тут найнелюбиміші, навіть більше за щурів." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Right in the middle of the council, a rat drops from the rafters onto the elder's table, followed by its relatives. Women climb on benches, the clerk onto his own desk, and the ferret, seeing its chance, leaps from the rat-catcher's knee and vanishes under the bench with a hound from the doorway after it.",
+        "uk": "Просто посеред ради з крокви на війтів стіл падає щур, а за ним уся його рідня. Жінки вилазять на лави, писар на свій стіл, а тхір, побачивши нагоду, зіскакує з щуроловових колін і зникає під лавою, і за ним кидається пес від дверей."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the ferret out before the hound does", "uk": "Витягти тхора раніше, ніж пес" },
+          "approach": "evasion", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "You come up from under the bench with the ferret in one hand and a bite in the other. The rat-catcher takes it back and looks at you differently.", "uk": "Ви вилазите з-під лави з тхором в одній руці й укусом на другій. Щуролов забирає тхора й дивиться на вас уже інакше." },
+          "bad": { "en": "You collide with the hound under the bench. The ferret escapes on its own, and the hound decides you are the more interesting catch.", "uk": "Під лавою ви стикаєтеся з псом. Тхір вибирається сам, а пес вирішує, що ви здобич цікавіша." }
+        },
+        {
+          "label": { "en": "Let the rat-catcher show his trade, right here", "uk": "Дати щуроловові показати своє ремесло просто тут" },
+          "approach": "taming", "stake": "time", "gives": "won",
+          "good": { "en": "With a whistle, a sack and the ferret, he clears the hall in the time it takes to tell. The council watches with its mouths open. Some begin to clap.", "uk": "Свистком, мішком і тхором він очищає ратушу швидше, ніж про це можна розповісти. Рада дивиться, пороззявлявши роти. Дехто починає плескати." },
+          "bad": { "en": "The hall is too loud for the whistle and the ferret is too excited for the sack. Half the rats are caught, and half the council has fled.", "uk": "У ратуші надто гамірно для свистка, а тхір надто збуджений для мішка. Піймано половину щурів, а половина ради втекла." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hall settles, more or less. The miller sits with his floury hands between his knees, the rat-catcher with his ferret back round his neck. The elder looks at them, then at the hole in the rafters, then at you. “Well,” he says, “you have seen more of this than anybody. What do we do?”",
+      "uk": "У ратуші сяк-так стихає. Мірошник сидить, звісивши борошняні руки між колінами, щуролов із тхором знову на шиї. Війт дивиться на них, тоді на дірку в кроквах, тоді на вас. «Ну», каже він, «ви бачили цього більше за всіх. Що нам робити?»"
+    },
+    "options": [
+      { "label": { "en": "Set the miller to pay and the catcher to work", "uk": "Звеліти мірошникові платити, а щуроловові працювати" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Hand them both to the council and step aside", "uk": "Віддати обох раді й відступити" }, "kind": "safe" },
+      { "label": { "en": "Take the miller's coin and pin it on the catcher", "uk": "Узяти мірошникову монету й звалити все на щуролова" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The rotten store is burned out with the whole town standing round it with sticks. The miller pays for new grain, slowly, and the rat-catcher is paid once per rat, fairly, and lets none of them go. Soon you can walk the square without stepping on anyone. The elder pays you and buys himself a new hat.", "uk": "Гнилу комору випалюють, а все містечко стоїть довкола з палицями. Мірошник помалу платить за нове зерно, а щуроловові платять раз за кожного щура, чесно, і він жодного не випускає. Невдовзі площею можна пройти, ні на кого не наступивши. Війт платить вам і купує собі новий капелюх." },
+    "part": { "en": "The council takes both men in hand, and the arguing goes on for days. The store is nailed up tighter, the rat-catcher is paid a little more, and the rats are fewer, though not few. The elder pays you a modest sum and keeps his gnawed hat, out of thrift.", "uk": "Рада береться за обох, і суперечки тривають днями. Комору забивають міцніше, щуроловові трохи додають, і щурів меншає, хоч і не до краю. Війт платить вам скромно й з ощадливості лишає собі погризений капелюх." },
+    "fail": { "en": "The miller shouts louder, the rat-catcher walks out with his ferret and does not come back, and the council blames whoever is nearest, which is you. You leave the town at a brisk walk. The rats see you to the gate.", "uk": "Мірошник кричить гучніше, щуролов виходить зі своїм тхором і не вертається, а рада звинувачує того, хто найближче, тобто вас. Ви покидаєте містечко швидким кроком. Щури проводжають вас до брами." },
+    "dark": { "en": "With the miller's coin in your purse, you tell the council it was the rat-catcher all along. They drive him out, ferret and all. The store behind the mill stays nailed shut, and the rats stay with it. People here will remember who gave that verdict.", "uk": "З мірошниковою монетою в гаманці ви кажете раді, що винен був щуролов. Його виганяють, разом із тхором. Комора за млином лишається забитою, а щури лишаються з нею. Тут довго пам'ятатимуть, хто виніс той присуд." },
+    "refused": { "en": "On your way out of town a rat crosses the road in front of you, stops, and looks at you as if you owed it something. Then it goes on towards the mill.", "uk": "Коли ви виходите з містечка, дорогу вам перебігає щур, спиняється й дивиться так, ніби ви йому щось винні. А тоді прямує далі, до млина." }
+  }
+}

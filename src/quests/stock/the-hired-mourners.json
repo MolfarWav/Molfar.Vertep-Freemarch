@@ -1,0 +1,145 @@
+{
+  "id": "the-hired-mourners",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Mourners on strike", "uk": "Плакальниці страйкують" },
+  "asker": { "en": "A rich man's eldest son", "uk": "Старший син багатія" },
+  "trouble": {
+    "en": "Father lies in the front room, and the mourners we paid sit on the bench cracking seeds. Not one sob! The whole street is listening. Make them do what they were hired for, before the bier goes out.",
+    "uk": "Батько лежить у світлиці, а плакальниці, яким ми заплатили, сидять на лаві й лузають насіння. Ані схлипу! Уся вулиця слухає. Змусьте їх робити те, за що їм платили, поки домовину не винесли."
+  },
+  "truth": {
+    "en": "The will leaves a purse to whoever weeps for the dead man most truly. Each heir tried to buy the mourners' tears for himself, so they refuse to weep for anyone. The only true tears are the old cook's, and the heirs keep her in the kitchen.",
+    "uk": "За заповітом гаманець дістанеться тому, хто найщиріше оплакуватиме покійного. Кожен спадкоємець пробував купити сльози плакальниць для себе, тож ті не плачуть ні за кого. Щиро плаче лише стара куховарка, а її тримають на кухні."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the front room the dead man lies in his best coat, looking more content than anyone else here. The heirs stand along the walls in black, a son, a daughter and a son-in-law, each avoiding the others' eyes. On a bench by the door three mourners sit with folded arms and spit husks into a bowl, very neatly.",
+        "uk": "У світлиці лежить покійник у найкращій свиті й має вигляд вдоволеніший за всіх присутніх. Уздовж стін стоять спадкоємці в чорному, син, дочка й зять, і не дивляться одне на одного. На лаві під дверима сидять три плакальниці, руки складені, лушпиння спльовують у миску, дуже охайно."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the eldest mourner what it would take", "uk": "Спитати старшу плакальницю, чого їй треба" },
+          "approach": "haggling", "stake": "coins", "gives": "heard", "risks": "sour",
+          "good": { "en": "“Nothing you can pay,” she says. “We were paid. Then we were paid again, and again. That is the trouble.” She nods at the heirs, all three.", "uk": "«Нічого такого, що ви можете заплатити», каже вона. «Нам заплатили. А тоді ще раз заплатили, і ще. Отож-бо й біда». Вона киває на спадкоємців, на всіх трьох." },
+          "bad": { "en": "She takes your coin, puts it in her apron and goes on cracking seeds. “That was for listening,” she explains.", "uk": "Вона бере вашу монету, кладе у фартух і лузає далі. «Це за те, що вислухала», пояснює вона." }
+        },
+        {
+          "label": { "en": "Listen to what the heirs whisper in the passage", "uk": "Підслухати, що шепочуть спадкоємці в сінях" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The daughter hisses at the son that the purse is hers by right. The son-in-law hisses that tears cannot be bought by right. All three mean the same purse.", "uk": "Дочка сичить на брата, що гаманець їй належить по праву. Зять сичить, що сльози по праву не купиш. Усі троє мають на увазі той самий гаманець." },
+          "bad": { "en": "The door opens into your forehead. The heirs find you rubbing it and, for once, agree: you are a spy for the others.", "uk": "Двері відчиняються вам просто в лоб. Спадкоємці бачать, як ви його терете, і вперше погоджуються між собою: ви шпигуєте для інших." }
+        },
+        { "label": { "en": "Leave the dead to his heirs", "uk": "Лишити покійника його спадкоємцям" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The eldest mourner takes you out to the porch. The will, she says, leaves a fat purse to whoever weeps over him most truly, and the notary will be at the grave to judge. Since dawn each heir has come to her in secret, purse in hand. “We weep for the dead,” she says. “Not for a will.”",
+        "uk": "Старша плакальниця виводить вас на ґанок. За заповітом, каже вона, тугий гаманець дістанеться тому, хто найщиріше над ним плакатиме, а судити буде нотар біля могили. Відранку кожен спадкоємець потай приходив до неї з грішми. «Ми плачемо за мертвими», каже вона. «А не за заповітом»."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the will over the notary's clerk's shoulder", "uk": "Прочитати заповіт через плече нотаревого писаря" },
+          "approach": "lore", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "It is short and strange: the purse to “the one who weeps for me, not for this purse”. And below, in a shaky hand: “The cook knows why.”", "uk": "Він короткий і дивний: гаманець тому, «хто плакатиме за мною, а не за цим гаманцем». А нижче тремтливою рукою: «Куховарка знає, чому»." },
+          "bad": { "en": "The clerk snaps the folder shut on your fingers and says loudly that strangers are trying to read the will. Everybody hears.", "uk": "Писар ляскає текою по ваших пальцях і голосно каже, що чужі намагаються прочитати заповіт. Чують усі." }
+        },
+        {
+          "label": { "en": "Promise the mourners to keep the heirs away from them", "uk": "Пообіцяти плакальницям не підпускати до них спадкоємців" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "The eldest looks you over and nods. “Then perhaps we will sing him out after all. He was a fair man in the market.”", "uk": "Старша міряє вас поглядом і киває. «Тоді, може, таки проведемо його з голосінням. На торгу він був чесний»." }
+        },
+        {
+          "label": { "en": "Tip the mourners for their honesty", "uk": "Дати плакальницям на чай за чесність" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "The eldest takes it and blinks. “First money today that wants nothing from us,” she says, and puts it somewhere separate.", "uk": "Старша бере гроші й кліпає. «Перші сьогодні гроші, що нічого від нас не хочуть», каже вона й кладе їх окремо." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "From the kitchen comes a sound nobody in the front room has made all day. The old cook is kneading dough for the wake and crying into it, steadily, without fuss. The door is bolted from the outside. “The heirs said she was in the way,” says the kitchen boy, eating raisins.",
+        "uk": "З кухні долинає звук, якого у світлиці за цілий день не видав ніхто. Стара куховарка місить тісто на поминки й плаче в нього, рівно, без метушні. Двері засунуті ззовні на засув. «Спадкоємці сказали, що вона заважає», пояснює кухарчук, жуючи родзинки."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw the bolt and sit with her a while", "uk": "Відсунути засув і посидіти з нею" },
+          "approach": "healing", "stake": "time", "gives": "honest",
+          "good": { "en": "She served him forty years. He ate her cabbage pie every day and never once said it was good. Last year he finally said it. She has not stopped crying since.", "uk": "Вона служила йому сорок років. Він щодня їв її пиріг із капустою й ні разу не сказав, що смачно. А торік нарешті сказав. Відтоді вона й не перестає плакати." },
+          "bad": { "en": "She takes you for heirs' spies and goes on kneading with her back to you. The dough gets the worst of it.", "uk": "Вона має вас за шпигунів від спадкоємців і місить далі, повернувшись спиною. Найгірше доводиться тісту." }
+        },
+        {
+          "label": { "en": "Get the kitchen boy to tell you who bolted it", "uk": "Вивідати в кухарчука, хто засунув засув" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "rift",
+          "good": { "en": "All three, he says, one after another. Each of them came to check that the bolt was shut. It was shut every time.", "uk": "Усі троє, каже він, один за одним. Кожен приходив перевірити, чи засунуто. Щоразу було засунуто." },
+          "bad": { "en": "The boy says he knows nothing, and goes straight to the son to tell him you asked. Raisins can buy a great deal of loyalty.", "uk": "Малий каже, що нічого не знає, й одразу біжить до сина переказати, що ви питали. За родзинки можна купити багато вірності." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the yard the heirs are getting ready in their own ways. The son has a sliced onion in his sleeve. The daughter is practising a sob behind the woodpile and does not like how it sounds. The son-in-law is offering the mourners double, in a whisper that carries across the yard.",
+        "uk": "На подвір'ї спадкоємці готуються, кожен по-своєму. Син має в рукаві розрізану цибулину. Дочка за дровітнею тренує схлип, і він їй не подобається. Зять пропонує плакальницям удвічі більше, пошепки, але так, що чути на все подвір'я."
+      },
+      "options": [
+        {
+          "label": { "en": "Swap the son's onion for an apple", "uk": "Підмінити синові цибулину на яблуко" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "The apple sits snugly in his sleeve. He will find out at the grave, and you would rather like to see his face.", "uk": "Яблуко зручно вмощується в рукаві. Він дізнається вже біля могили, і на його обличчя вам кортить подивитися." },
+          "bad": { "en": "He catches your wrist and squeezes, and the onion goes into your eye. Now you are the only one in the yard who is weeping.", "uk": "Він перехоплює ваше зап'ястя й стискає, а цибуля потрапляє вам в око. Тепер на подвір'ї плачете тільки ви." }
+        },
+        {
+          "label": { "en": "Tell the heirs to their faces what the will says", "uk": "Сказати спадкоємцям в обличчя, що в заповіті" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "A silence falls. “Not for the purse,” the daughter repeats, and looks at the woodpile as if it had cheated her. The son quietly drops his onion.", "uk": "Западає тиша. «Не за гаманцем», повторює дочка й дивиться на дровітню так, наче та її ошукала. Син тихенько впускає цибулину." },
+          "bad": { "en": "They decide you have been hired by one of them and shout at each other about who. The son-in-law throws a bucket, at no one in particular.", "uk": "Вони вирішують, що вас найняв хтось із них, і кричать одне на одного, хто саме. Зять жбурляє відром, ні в кого конкретно." }
+        },
+        {
+          "label": { "en": "Ask the son-in-law how much he offered", "uk": "Спитати зятя, скільки він пропонував" },
+          "stake": "time", "needs": "heard", "gives": "wary",
+          "good": { "en": "He tells you, then realises what he told you. From then on he stays well away from the mourners and very close to the gate.", "uk": "Він каже, а тоді розуміє, що сказав. Відтак тримається подалі від плакальниць і дуже близько до хвіртки." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The notary arrives, a dry little man with a satchel and a slate for notes. He says he will walk behind the bier and watch every face, and he has done this before. He looks at the heirs the way a buyer looks at a horse with painted teeth.",
+        "uk": "Приходить нотар, сухенький чоловічок із сумкою та грифельною дощечкою для записів. Каже, що йтиме за домовиною й дивитиметься кожному в обличчя, і що робить це не вперше. На спадкоємців він дивиться так, як покупець на коня з фарбованими зубами."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep the notary talking about old wills", "uk": "Забалакати нотаря про давні заповіти" },
+          "approach": "deceit", "stake": "time", "gives": "inside",
+          "good": { "en": "He loves the subject. By the time he stops, the cook is out of the kitchen and in the procession, and he did not see who let her out.", "uk": "Цю тему він обожнює. Поки він замовкає, куховарка вже вийшла з кухні й стала в процесію, а хто її випустив, він не бачив." },
+          "bad": { "en": "He hears where you are going and stops you with a dry finger. “I have heard better lies from heirs,” he says, “and believed none.”", "uk": "Він чує, до чого ви хилите, і спиняє вас сухим пальцем. «Я чув від спадкоємців кращу брехню», каже він, «і жодній не повірив»." }
+        },
+        {
+          "label": { "en": "Ask the mourners to start, for the dead man alone", "uk": "Попросити плакальниць почати, лише заради покійника" },
+          "approach": "rites", "stake": "standing", "gives": "won",
+          "good": { "en": "The eldest rises, smooths her apron and lifts her voice. It is old and long and fills the street, and the heirs fall back from it as from a cold draught.", "uk": "Старша підводиться, обсмикує фартух і заводить голосіння. Воно старе й довге, заповнює вулицю, і спадкоємці відступають від нього, як від холодного протягу." },
+          "bad": { "en": "You start the old lament with the wrong verse. The mourners wince, the eldest shakes her head, and they sit back down.", "uk": "Ви починаєте давнє голосіння не з того куплету. Плакальниці кривляться, старша хитає головою, і вони знову сідають." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bier goes out of the gate. Behind it walk the heirs, each with a face arranged for the notary, and behind them the notary with his slate. At the very back, in a floury apron, comes the cook. The street is watching to see who will weep.",
+      "uk": "Домовину виносять за ворота. За нею йдуть спадкоємці, кожен із виразом, підготованим для нотаря, за ними нотар із дощечкою. Позаду всіх, у обсипаному борошном фартусі, іде куховарка. Вулиця чекає, хто ж заплаче."
+    },
+    "options": [
+      { "label": { "en": "Lead the cook to the front, beside the bier", "uk": "Вивести куховарку вперед, до домовини" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Let the mourners wail as usual and keep out of it", "uk": "Хай плакальниці голосять, як заведено, а ви осторонь" }, "kind": "safe" },
+      { "label": { "en": "Weep louder than anyone yourselves", "uk": "Самим заплакати голосніше за всіх" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The cook walks beside him all the way and weeps quietly, and the mourners sing for her. At the grave the notary hands her the purse without a word of argument. The heirs say nothing, and the son pays you, since the mourners did mourn.", "uk": "Куховарка йде поруч із ним усю дорогу й тихо плаче, а плакальниці голосять для неї. Біля могили нотар без жодних суперечок віддає гаманець їй. Спадкоємці мовчать, а син таки платить вам, бо плакальниці ж голосили." },
+    "part": { "en": "The funeral goes as funerals go, with wailing at the usual price. The notary cannot name one true mourner and keeps the purse in his satchel for the judges to fight over. The son pays you a little for the noise.", "uk": "Похорон іде, як похорони ходять, із голосінням за звичну ціну. Нотар не може назвати жодного щирого плакальника й лишає гаманець у сумці, хай судді розбираються. Син трохи платить вам за галас." },
+    "fail": { "en": "At the grave the heirs start to quarrel over who wept first, and then in earnest. The mourners leave. The notary writes something on his slate about everyone present, you included, and nobody pays a thing.", "uk": "Біля могили спадкоємці починають сваритися, хто заплакав першим, а тоді вже по-справжньому. Плакальниці йдуть геть. Нотар пише на дощечці щось про всіх присутніх, і про вас теж, і ніхто нікому не платить." },
+    "dark": { "en": "Your sobs drown out the heirs and even the mourners. The notary, deeply moved, hands you the purse. On the way back the cook passes you without a glance, and the street will remember who got rich at a stranger's grave.", "uk": "Ваше ридання заглушує і спадкоємців, і навіть плакальниць. Зворушений нотар віддає гаманець вам. Дорогою назад куховарка проходить повз, навіть не глянувши, а вулиця запам'ятає, хто розбагатів на чужій могилі." },
+    "refused": { "en": "As you leave, the street is still listening at the windows. From the house comes only the sound of seeds being cracked, very evenly.", "uk": "Коли ви йдете, вулиця ще слухає під вікнами. З хати долинає тільки рівне лускання насіння." }
+  }
+}

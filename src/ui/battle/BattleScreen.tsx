@@ -6,11 +6,15 @@ import { GLIDE_MS, STEPS, between, centeredView, clampView, follow, isDrag, star
 import {
   active, beginBattle, cancel, closeTutorial, confirmMove, confirmTarget, draughts, drink, endTurn, guard, myTurn, nameOf, pickFigure,
   placeAll, retreatBattle, selectFigure, setMode, steers, tap, toFigure, toggleAuto,
-  toggleControl, toggleLayer, toggleMenu, orderAbility, orderSkill, perkLine, perkName, setsOf, skillsOf, swapSet, TYPES, useBattle, type BattleUi,
+  toggleControl, toggleLayer, toggleMenu, orderAbility, orderSkill, partingWarning, carefulStep, openBook, closeBook, perkLine, perkName, setsOf, skillsOf, swapSet, TYPES, useBattle, type BattleUi,
 } from "@/game/battle";
 import { currentLang, translate as t } from "@/lib/i18n";
 import * as L from "@/shared/land.js";
 import { useGame } from "@/game/store";
+import { creatureSkillsKnown } from "@/game/field-book";
+import { isSpell } from "@/game/spellbook";
+import { SheetIcon } from "@/ui/hero/art";
+import { SpellBook } from "@/ui/battle/SpellBook";
 import { useBackClose } from "@/lib/use-back-close";
 import { useIsPhone } from "@/lib/use-phone";
 import { useHoldHint } from "@/lib/use-hold-hint";
@@ -159,7 +163,7 @@ const RU = B.RULES;
 const tipNums = (uses: number) => ({ hit: RU.hit.guard, share: Math.round(RU.volleyShare * 100), flank: RU.flankStrike, range: RU.support.range, heal: Math.round(RU.support.heal * 100), morale: RU.support.morale, guard: RU.morale.guard, u: uses });
 const abilityTip = (ability: string, uses: number) => t(`battle.tip.ability.${ability}`, tipNums(uses));
 const weaponTip = (type: string) => t(`battle.tip.weapon.${type}`, { n: TYPES[type].range });
-function tagsOf(b: any, u: any): Tag[] {
+function tagsOf(b: any, u: any, st: any): Tag[] {
   const m = mood(u.morale);
   const num = tipNums(u.uses);
   const out: Tag[] = [[u.side, t(`battle.side.${u.side}`), u.side === "us" ? "ally" : "enemy", t(`battle.tip.side.${u.side}`)], [["bad", "warn", "good"][m], t(`battle.mood.${m}`), MOOD_ICON[m], t(`battle.tip.mood.${m}`)]];
@@ -184,6 +188,10 @@ function tagsOf(b: any, u: any): Tag[] {
     if (kinds([-1])) out.push(["good", t("battle.tag.weak", { list: kinds([-1]) }), undefined, t("battle.tip.weak", { n: pc("-1") })]);
     if (kinds([1, 2])) out.push(["warn", t("battle.tag.resist", { list: kinds([1, 2]) }), undefined, t("battle.tip.resist", { n: pc("1"), m: pc("2") })]);
   }
+  // what a creature does by its nature, as far as the party has seen or studied it
+  const known = u.side === "them" && u.beast ? creatureSkillsKnown(st, u.beast, b.seen?.[u.beast]) : { shown: [], hidden: 0 };
+  for (const id of known.shown) out.push(["skill", perkName(id), "aura", perkLine(id)]);
+  if (known.hidden) out.push(["", t("battle.tag.unseen"), undefined, t(known.shown.length ? "field.skills.more" : "field.skills.locked")]);
   const ability = TYPES[u.type].ability;
   out.push([u.uses > 0 ? "skill" : "warn", `${t(`battle.ability.${ability}`)} ×${u.uses}`, ABILITY_ICON[ability], abilityTip(ability, u.uses)]);
   return out;
@@ -213,7 +221,8 @@ function Card({ ui, u }: { ui: BattleUi; u: any }) {
   // the same points the blows are counted in ("−4"): what is left of what the figure had, or the men of a squad
   const hpText = u.max > 1 ? `${u.count}/${u.max}` : `${Math.max(0, Math.ceil(u.pool))}/${u.per}`;
   // the hero's health on the map is counted in other, smaller points: the same share, said in them (the design notes)
-  const mapMax: number = useGame().st.party.hpMax;
+  const { st } = useGame();
+  const mapMax: number = st.party.hpMax;
   const mapText = u.hero && u.side === "us" ? t("battle.onMap", { a: Math.max(u.pool > 0 ? 1 : 0, Math.round(x.hp * mapMax)), b: mapMax }) : "";
   const [expanded, setExpanded] = useState(false);
   const [showTitles, setShowTitles] = useState(false);
@@ -253,7 +262,7 @@ function Card({ ui, u }: { ui: BattleUi; u: any }) {
       <p className="line">
         {t("battle.stat.move")} <b>{B.moveOf(u)}</b> · {t(T.range > 1 ? "battle.stat.range" : "battle.stat.reach")} <b>{T.range}</b> · {t("battle.stat.init")} <b>{u.init}</b>
       </p>
-      <Tags list={tagsOf(ui.b, u)} />
+      <Tags list={tagsOf(ui.b, u, st)} />
     </div>
   );
 }
@@ -269,7 +278,8 @@ function Preview({ ui }: { ui: BattleUi }) {
   const onFriend = !!skill && (u.side === a.side || !(B.BATTLE_ACTIVES as Record<string, { blow?: boolean }>)[skill]?.blow);
   const support = ability === "support" || onFriend;
   const mode = skill === "aimed_shot" ? "aimed" : skill === "rain_of_arrows" ? "rain" : ability === "volley" ? "volley" : ability === "flank" ? "flank" : "strike";
-  const p = support ? null : B.preview(b, a, u, null, mode);
+  // a spell shows its own numbers: its kind of damage and its factor
+  const p = support ? null : skill ? B.skillPreview(b, a, u, skill, mode) : B.preview(b, a, u, null, mode);
   const give = ability === "support" ? B.supportOf(a, u) : null;
   const squad = u.max > 1;
   const weapon = skill ? perkName(skill) : ability ? t(`battle.ability.${ability}`) : t(`battle.weapon.${a.type}`);
@@ -313,7 +323,7 @@ function Preview({ ui }: { ui: BattleUi }) {
       )}
       <div className="pv-btns">
         <button className="act go" onClick={() => confirmTarget()}>
-          <Emblem id={support ? ABILITY_ICON.support : WEAPON_ICON[a.type]} />
+          {skill ? <SheetIcon id={ui.skill!} size={30} /> : <Emblem id={support ? ABILITY_ICON.support : WEAPON_ICON[a.type]} />}
           {support || skill ? weapon : t(TYPES[a.type].range > 2 ? "battle.act.shoot" : "battle.act.hit")}
         </button>
         {close && (
@@ -333,11 +343,16 @@ function Actions({ ui }: { ui: BattleUi }) {
   // while others act the bar keeps the hero's own words, greyed out
   const a = mine ? active() : B.unitById(ui.b, "hero");
   if (ui.ghost && mine) {
+    const parting = partingWarning();
     return (
-      <div className="acts two">
-        <button className="act go" onClick={confirmMove}><Emblem id="move" />{t("battle.act.go")}</button>
-        <button className="act" onClick={cancel}>{t("common.cancel")}</button>
-      </div>
+      <>
+        {parting && <p className="line parting" role="status">{t("battle.parting", { list: parting.names.join(", ") })}</p>}
+        <div className={`acts two${parting?.step ? " step" : ""}`}>
+          <button className="act go" onClick={confirmMove}><Emblem id="move" />{t("battle.act.go")}</button>
+          {parting?.step && <button className="act" onClick={carefulStep} title={t("battle.tip.step")}><Emblem id="guard" />{t("battle.act.step")}</button>}
+          <button className="act" onClick={cancel}>{t("common.cancel")}</button>
+        </div>
+      </>
     );
   }
   const type = a?.type ?? "line";
@@ -348,6 +363,9 @@ function Actions({ ui }: { ui: BattleUi }) {
   const over = ui.b.phase !== "fight";
   const sips = draughts();
   const learned = mine ? skillsOf(a) : [];
+  // the spells lie in a book of their own; the one being aimed shows on its button
+  const spells = learned.filter((s) => isSpell(s.id)), skills = learned.filter((s) => !isSpell(s.id));
+  const aimed = ui.mode === "skill" ? spells.find((s) => s.id === ui.skill) : undefined;
   const sets = mine ? setsOf(a) : [];
   return (
     <>
@@ -367,9 +385,14 @@ function Actions({ ui }: { ui: BattleUi }) {
     )}
     {learned.length > 0 && (
       <div className="sips skills" aria-label={t("battle.skills")}>
-        {learned.map((s) => {
+        {spells.length > 0 && (
+          <button className={`act bookbtn${aimed ? " on" : ""}`} onClick={openBook} disabled={!spells.some((s) => s.left > 0)} aria-haspopup="dialog" title={t("battle.tip.book")}>
+            <SheetIcon id={aimed ? aimed.id : "lore"} size={34} /><span>{aimed ? `${aimed.name} ×${aimed.left}` : t("battle.book")}</span>
+          </button>
+        )}
+        {skills.map((s) => {
           const on = ui.mode === "skill" && ui.skill === s.id;
-          return <button key={s.id} className={`act${on ? " on" : ""}`} onClick={() => orderSkill(s.id)} disabled={s.left <= 0} aria-pressed={on} title={perkLine(s.id)}><Emblem id="aura" /><span>{s.name} ×{s.left}</span></button>;
+          return <button key={s.id} className={`act${on ? " on" : ""}`} onClick={() => orderSkill(s.id)} disabled={s.left <= 0} aria-pressed={on} title={perkLine(s.id)}><SheetIcon id={s.id} size={30} /><span>{s.name} ×{s.left}</span></button>;
         })}
       </div>
     )}
@@ -475,7 +498,8 @@ function Screen({ ui, onDone }: { ui: BattleUi; onDone: () => void }) {
   const a = active();
   // the back gesture and Escape drop what is picked; they never leave the battle
   const drop = (): false => {
-    if (ui.menu) toggleMenu(false);
+    if (ui.book) closeBook();
+    else if (ui.menu) toggleMenu(false);
     else cancel();
     return false;
   };
@@ -554,6 +578,7 @@ function Screen({ ui, onDone }: { ui: BattleUi; onDone: () => void }) {
           </aside>
         </div>
       )}
+      <SpellBook ui={ui} />
     </div>
   );
 }

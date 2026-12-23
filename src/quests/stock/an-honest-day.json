@@ -1,0 +1,128 @@
+{
+  "id": "an-honest-day",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "A day of nothing but truth", "uk": "Один день самої правди" },
+  "asker": { "en": "A miller's wife hiding from her son", "uk": "Мельничиха, що ховається від сина" },
+  "trouble": {
+    "en": "My boy swore to tell the truth and nothing else until evening, and he answers anybody who asks. Three betrothals are off and the priest has gone home. I am behind this flour bin till dark. Do something!",
+    "uk": "Мій малий поклявся до вечора казати саму правду й відповідає кожному, хто спитає. Троє заручин розірвано, панотець пішов додому. Я до ночі сидітиму за цим засіком. Зробіть щось!"
+  },
+  "truth": {
+    "en": "He is waiting for one question nobody asks: who left the gate open the night his father's horse was lost. He was punished for it, and it was his father.",
+    "uk": "Він чекає на одне запитання, якого ніхто не ставить: хто не зачинив ворота тієї ночі, коли пропав батьків кінь. Покарали малого, а винен батько."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Shutters slam all down the street. A small boy marches along the middle of it, chin up, while a neighbour flees from him with her apron over her head. He has just told her what her husband says about her dumplings.",
+        "uk": "Вулицею одна за одною грюкають віконниці. Посередині крокує хлопчик, задерши носа, а від нього, накривши голову фартухом, тікає сусідка. Він щойно переказав їй, що її чоловік каже про її вареники."
+      },
+      "options": [
+        {
+          "label": { "en": "Head him off behind the goose pen", "uk": "Перейняти його за гусячим загоном" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "Trapped, he folds his arms and waits politely to be asked something.", "uk": "Оточений, він складає руки на грудях і чемно чекає, щоб його про щось спитали." },
+          "bad": { "en": "The geese take his side. He watches the battle and truthfully reports that you are losing.", "uk": "Гуси стають на його бік. Він стежить за битвою й чесно повідомляє, що ви програєте." }
+        },
+        {
+          "label": { "en": "Try him with something harmless", "uk": "Спитати його про щось безневинне" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Asked the time, he says it is not evening yet and that your boots want mending. “That wasn't it,” he adds.", "uk": "На запитання, котра година, відповідає, що ще не вечір і що ваші чоботи просять латки. «Не те», додає він." }
+        },
+        { "label": { "en": "Get out before he is asked about you", "uk": "Забратися, доки його не спитали про вас" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A crowd trails the boy at a safe distance. The baker begs you not to ask him about weights. A maiden pays in cherries for you to ask him about the cooper. The boy hears them all and looks bored.",
+        "uk": "За малим на безпечній відстані плентається юрба. Пекар благає не питати про гирі. Дівчина дає жменю вишень, щоб спитали про бондаря. Хлопчик усе це чує, і йому нудно."
+      },
+      "options": [
+        {
+          "label": { "en": "Collect every question he has had today", "uk": "Перебрати всі запитання, які йому ставили" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "Love, money, pies, the elder's hair. Nobody has asked him one thing about his own house.", "uk": "Кохання, гроші, пироги, старостин чуб. Про його власну хату не спитала жодна душа." },
+          "bad": { "en": "Each person recalls only what was said about somebody else, with improvements.", "uk": "Кожен пам'ятає лиш те, що сказано про інших, ще й прикрашає." }
+        },
+        {
+          "label": { "en": "Send the crowd home to their own secrets", "uk": "Розігнати юрбу по домівках берегти таємниці" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "suspected",
+          "good": { "en": "They go gratefully. The boy sits down and says that of all who ran off today, his father ran the furthest.", "uk": "Вони йдуть із вдячністю. Малий сідає й каже, що найдалі за всіх утік тато." },
+          "bad": { "en": "They decide you want the answers for yourselves, and come closer.", "uk": "Люди вирішують, що ви хочете вивідати все самі, й підступають ближче." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boy leads the way to the stable and swings on the yard gate. One stall stands empty, swept clean, with a new halter still hanging on the nail. His father, seeing you there, remembers work elsewhere.",
+        "uk": "Малий приводить вас до стайні й гойдається на воротах. Одне стійло порожнє, чисто виметене, а на цвяху й досі висить нова вуздечка. Батько, загледівши вас тут, згадує про роботу деінде."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the latch and the old tracks", "uk": "Оглянути засув і давні сліди" },
+          "approach": "survival", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The latch sits high, above the boy's reach even on tiptoe.", "uk": "Засув прибитий високо, малому не дістати й навшпиньки." },
+          "bad": { "en": "The yard has been trodden by goats ever since. Goats tell nothing.", "uk": "Відтоді подвір'я витоптали кози. А кози нічого не розкажуть." }
+        },
+        {
+          "label": { "en": "Slip back and ask his mother about that night", "uk": "Вернутися до матері й спитати про ту ніч" },
+          "stake": "standing", "gives": "truth",
+          "good": { "en": "The horse walked out, says his mother from behind the bin, and the little one went to bed without supper for it.", "uk": "Кінь вийшов із двору, каже мати з-за засіка, і малий за це ліг спати без вечері." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The day is nearly done. The boy sits astride the gate and watches your mouth every time it opens. He has answered everything today. His lower lip is not quite steady.",
+        "uk": "День добігає кінця. Хлопчик сидить верхи на воротах і пасе очима ваші губи, щойно ви їх розтуляєте. Сьогодні він відповів на все на світі. Нижня губа в нього трохи тремтить."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit on the gate beside him without asking", "uk": "Сісти поруч на воротах і нічого не питати" },
+          "approach": "healing", "stake": "time", "gives": "honest", "risks": "sour",
+          "good": { "en": "After a while he says that grown people ask about everything except what happened.", "uk": "Перегодя він каже, що дорослі питають про все на світі, крім того, що було." },
+          "bad": { "en": "He edges away and tells you, truthfully, that you smell of the road.", "uk": "Він відсувається й чесно каже, що від вас тхне дорогою." }
+        },
+        {
+          "label": { "en": "Fetch the father and show him how high the latch is", "uk": "Покликати батька й показати, як високо засув" },
+          "needs": "clue", "stake": "standing", "gives": "won",
+          "good": { "en": "The miller reaches up without thinking, stops, and leaves his hand there.", "uk": "Мельник несвідомо тягнеться вгору, завмирає й так і лишає руку на засуві." }
+        },
+        {
+          "label": { "en": "Play riddles with him until dusk", "uk": "Грати з ним у загадки, доки смеркне" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "His last riddle is about something with four legs that left while somebody slept.", "uk": "Його остання загадка про щось на чотирьох ногах, що пішло, поки дехто спав." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening. The father comes to fetch the boy to supper, and the mother peers out, white with flour. The child looks at you. This is the last chance to ask him anything and be sure of the answer.",
+      "uk": "Вечір. Батько приходить кликати малого вечеряти, мати визирає, біла від борошна. Дитина дивиться на вас. Це остання нагода спитати будь-що й почути чисту правду."
+    },
+    "options": [
+      { "label": { "en": "Ask the question you think he waits for", "uk": "Поставити запитання, на яке він, певно, чекає" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Keep quiet and let the vow run out", "uk": "Промовчати й дати клятві скінчитися" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“Who left the gate open?” you ask. “Dad,” says the boy at once, and bursts into tears. The miller takes off his cap and agrees, in front of the fence full of neighbours. The wife comes out and pays you in silver and flat cakes.",
+      "uk": "«Хто не зачинив ворота?» питаєте ви. «Тато», випалює малий і заливається слізьми. Мельник скидає шапку й визнає це перед усім тином, обліпленим сусідами. Жінка виходить із-за засіка й платить вам сріблом та коржами."
+    },
+    "part": {
+      "en": "Evening falls and the boy is free to fib again. “I'm not hungry,” he says, and it is plainly false. His mother weeps with relief and gives you something. His father is unusually gentle at table.",
+      "uk": "Смеркає, і малому знову вільно брехати. «Я не голодний», заявляє він, і це очевидна неправда. Мати плаче з полегші й дещо вам дає. Батько за столом лагідний, як ніколи."
+    },
+    "fail": {
+      "en": "You ask the wrong thing, and the answer is about your employer and the baker's cousin. The shutters open just to hear it. The miller's wife stays behind her bin and calls out that you will not get a crumb.",
+      "uk": "Ви питаєте не те, і відповідь стосується вашої наймачки та пекаревого родича. Заради такого віконниці аж розчиняються. Мельничиха гукає з-за засіка, що ви не дістанете ані крихти."
+    },
+    "refused": {
+      "en": "You hurry past the last house. Behind you a clear young voice is telling somebody exactly where you have gone, and why.",
+      "uk": "Ви проминаєте крайню хату мало не бігом. Позаду дзвінкий голосок комусь докладно пояснює, куди ви подалися й чого."
+    }
+  }
+}

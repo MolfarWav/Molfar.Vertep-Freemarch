@@ -1,0 +1,119 @@
+{
+  "id": "the-old-soldiers-medal",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The old soldier's medal", "uk": "Медаль старого вояка" },
+  "asker": { "en": "An old soldier on a bench", "uk": "Старий вояк на лавці" },
+  "trouble": {
+    "en": "Brats took my medal, right off my coat. I've worn it every feast since before their fathers were born. I'll march in it this time too, or not at all. Find it, and find who.",
+    "uk": "Шибеники поцупили мою медаль, просто з каптана. Я носив її на кожне свято, ще коли їхніх батьків на світі не було. І цього разу пройду з нею або не піду зовсім. Знайдіть її, і хто взяв."
+  },
+  "truth": {
+    "en": "One evening a small boy pulled him out of a ditch, and the old man, tipsy and moved, pinned the medal on the boy for bravery. He forgot by morning. The boy is afraid to say.",
+    "uk": "Якось увечері малий хлопець витяг його з рову, і старий, напідпитку й зворушений, причепив йому медаль за хоробрість. Зранку забув. А малий боїться сказати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On a bench by the road sits an old soldier in a coat brushed till it shines, all but one dark round patch on the chest where the cloth never saw the light. He points at it as at a wound. Children peep over a fence across the road and duck when you look.",
+        "uk": "На лавці край дороги сидить старий вояк у каптані, вичищеному до блиску, крім однієї темної круглої латки на грудях, куди сукно світла не бачило. Він показує на неї, як на рану. З-за тину через дорогу визирають діти й пірнають, щойно ви глянете."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what he did the evening before it went", "uk": "Спитати, що він робив того вечора, коли вона зникла" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "The tavern, he says, then home. Then a ditch, he thinks, and somebody small tugging at his sleeve. He frowns. The rest has gone.", "uk": "Корчма, каже він, а тоді додому. Потім, здається, рів, і хтось маленький смикав його за рукав. Він супиться. Далі нічого не пам'ятає." },
+          "bad": { "en": "He hears a hint that he drinks and tells you about a siege instead, at length, to prove he never touches the stuff.", "uk": "Він чує в цьому натяк, що він п'є, і замість відповіді розповідає про облогу, довго й докладно, щоб довести, що й краплі в рот не бере." }
+        },
+        {
+          "label": { "en": "Look round the bench and the ditch for small tracks", "uk": "Пошукати малих слідів коло лавки й рову" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "By the ditch, in dried mud, small bare feet walk beside heavy boots, both pairs wobbling the same way. Somebody was holding somebody up.", "uk": "Коло рову в засохлій грязюці малі босі ноги йдуть поруч із важкими чобітьми, і обидві пари хитаються однаково. Хтось когось підтримував." },
+          "bad": { "en": "The children see grown people crawling in a ditch. By evening you have a nickname, and it is not kind.", "uk": "Діти бачать, як дорослі повзають у рові. До вечора у вас уже є прізвисько, і не дуже лагідне." }
+        },
+        { "label": { "en": "Tell him medals come and go, and walk on", "uk": "Сказати, що медалі приходять і йдуть, і рушити далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By the pond the children are playing at soldiers with sticks for swords. One small boy stands apart and does not play. All the while he holds a hand flat over his shirt pocket, the way you would with a stomach ache, or a secret.",
+        "uk": "Коло ставка діти граються у вояків, із палицями замість шабель. Один малий стоїть осторонь і не грається. Весь час він тримає долоню на кишені сорочки, так, як тримають, коли болить живіт або коли є таємниця."
+      },
+      "options": [
+        {
+          "label": { "en": "Join their game of tag", "uk": "Пристати до їхньої гри в квача" },
+          "approach": "evasion", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "In the chase the small boy slips away alone toward the sheds, still holding his pocket. Nobody else seems to notice. You do.", "uk": "Під час біганини малий сам-один вислизає до повіток, досі тримаючись за кишеню. Ніхто, здається, не помічає. А ви помічаєте." },
+          "bad": { "en": "You are caught first, then every time after. The game ends with your shins black and blue and the children in great spirits.", "uk": "Вас ловлять першими, а тоді щоразу. Гра кінчається синцями на ваших гомілках і чудовим настроєм у дітвори." }
+        },
+        {
+          "label": { "en": "Ask the eldest straight out who took it", "uk": "Прямо спитати найстаршого, хто взяв" },
+          "approach": "intimidation", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "He folds his arms: nobody here stole anything. The others close round the small boy at once, like geese round a gosling.", "uk": "Він схрещує руки: ніхто тут нічого не крав. Решта одразу обступає малого, як гуси гусеня." },
+          "bad": { "en": "The eldest bursts into a howl so loud that mothers come running. You explain yourselves to the mothers for a long time.", "uk": "Найстарший так голосно реве, що збігаються матері. Ви довго пояснюєтеся перед матерями." }
+        },
+        {
+          "label": { "en": "Promise a honey bun for the truth", "uk": "Пообіцяти медовий бублик за правду" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "Everybody talks at once. Out of the din comes: grandad gave something to the little one. No he didn't. Yes he did, at night, in the ditch.", "uk": "Говорять усі разом. Із гамору вдається виловити: дідусь щось дав малому. Не давав. Давав, уночі, у рові." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Behind the sheds the small boy sits on an upturned bucket. The medal is pinned to his shirt. He salutes a hen and whispers orders to it. When he sees you, he goes white and covers the medal with both hands.",
+        "uk": "За повітками малий сидить на перекинутому відрі. Медаль приколота йому до сорочки. Він віддає честь курці й пошепки віддає їй накази. Побачивши вас, він блідне й затуляє медаль обома долонями."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down by him and ask how he earned it", "uk": "Сісти поруч і спитати, за що вона йому" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He pulled grandad out of the ditch, and grandad pinned it on him and said he was braver than a whole regiment. Now grandad says brats stole it. And he is a brat.", "uk": "Він витяг дідуся з рову, а дідусь причепив йому медаль і сказав, що він хоробріший за цілий полк. А тепер дідусь каже, що її вкрали шибеники. А він же шибеник." },
+          "bad": { "en": "He is through a gap in the fence before you finish the question. The gap is exactly his size and not yours.", "uk": "Він пірнає в дірку в паркані раніше, ніж ви доказуєте питання. Дірка якраз на нього і зовсім не на вас." }
+        },
+        {
+          "label": { "en": "Salute him and wait", "uk": "Віддати йому честь і почекати" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "He salutes back, slowly. After a while he lets you look at the medal and asks, very quietly, whether soldiers go to prison.", "uk": "Він повільно віддає честь у відповідь. Згодом дозволяє глянути на медаль і дуже тихо питає, чи вояків садять у в'язницю." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The children march to the old man's bench in a body, the small boy pushed to the front and crying. “Grandad gave it to him!” shouts the eldest. “In the ditch! You did!” The old soldier sits up stiff as a post, and the boy pulls the medal from his pocket.",
+        "uk": "Діти гуртом марширують до дідової лавки, малого виштовхнули наперед, і він плаче. «Дідусь сам йому дав!» кричить найстарший. «У рові! Сам!» Старий вояк випростується, як кілок, а малий витягає медаль із кишені."
+      },
+      "options": [
+        {
+          "label": { "en": "Calm the little one down", "uk": "Заспокоїти малого" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Between sobs it comes out: the dark, the ditch, grandad's heavy arm, and the medal pinned on crooked “for bravery”.", "uk": "Крізь схлипи все виходить назовні: темрява, рів, важка дідова рука й медаль, приколота навскіс, «за хоробрість»." },
+          "bad": { "en": "The more you soothe him, the harder he cries. The old man starts shouting at all of you together.", "uk": "Що більше ви його втішаєте, то гірше він плаче. Старий починає кричати на всіх разом." }
+        },
+        {
+          "label": { "en": "Let the children tell it in turns", "uk": "Хай діти розкажуть по черзі" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "It takes a while, with a great deal of “and then”. But every version has a ditch, a dark evening and a medal given, not taken.", "uk": "Це триває довго, з купою «а тоді». Але в кожній версії є рів, темний вечір і медаль, яку дали, а не взяли." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the end the boy stands in front of the bench with the medal in his fist. The old soldier looks at the medal, then at the boy, and something moves slowly behind his eyes, like a cart on a muddy road.",
+      "uk": "Зрештою малий стоїть перед лавкою з медаллю в кулаці. Старий вояк дивиться на медаль, тоді на малого, і в його очах щось повільно рушає, як віз розгрузлою дорогою."
+    },
+    "options": [
+      { "label": { "en": "Have the boy report to him like a soldier", "uk": "Звеліти малому доповісти йому, як вояк вояку" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Give the medal back and let the rest lie", "uk": "Віддати медаль і не ворушити решти" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The boy reports: a ditch, a soldier down, the soldier recovered. The old man stands, very slowly, and remembers. Then he pins the medal back on the boy, straight this time, and says he can borrow his grandad for the feast. He finds a few coins for you, and the two of them march off to practise.", "uk": "Малий доповідає: рів, вояк упав, вояка винесено. Старий дуже повільно підводиться і згадує. Тоді знову чіпляє медаль малому, цього разу рівно, і каже, що на свято той може позичити собі дідуся. Він тицяє вам кілька монет, і обидва марширують геть, тренуватися." },
+    "part": { "en": "The medal goes back on the old coat, over its dark patch. Nobody is called a thief any more, and the old man gives you a coin or two. Whether he remembers the ditch, he does not say, but he nods to the small boy on his way home.", "uk": "Медаль вертається на старий каптан, на свою темну латку. Злодієм уже нікого не звуть, і старий дає вам монету чи дві. Чи згадав він рів, не каже, але дорогою додому киває малому." },
+    "fail": { "en": "The old man sees only the medal in a small fist and roars “thief”. The boy drops it and runs. The medal is back, the feast is saved, and somehow everything is worse.", "uk": "Старий бачить тільки медаль у малому кулаці й реве «злодій». Хлопець кидає її й тікає. Медаль на місці, свято врятовано, а якось усе стало гірше." },
+    "refused": { "en": "Behind you the old man goes on telling the road about the brats. Across it, a small boy listens with a hand pressed to his pocket.", "uk": "За спиною старий і далі розповідає дорозі про шибеників. А через дорогу малий хлопець слухає, притиснувши долоню до кишені." }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "id": "the-sour-milk",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The milk of one street", "uk": "Молоко однієї вулиці" },
+  "asker": { "en": "A dairywoman", "uk": "Молочарка" },
+  "trouble": {
+    "en": "Every cow in our street gives milk that turns before the pail is full. It's the old woman at the end, the one who stares. Everybody says so. Come and make her lift it, before somebody does something worse.",
+    "uk": "У нашій вулиці всі корови дають молоко, яке скисає, ще дійниця не повна. Це та стара з краю, що так дивиться. Усі кажуть. Прийдіть і змусьте її зняти пристріт, поки хтось не втнув чогось гіршого."
+  },
+  "truth": {
+    "en": "A new tannery stands upstream, and the herd boy waters this street's cows at the ditch below it because it is nearer. The old woman stares because she can barely see.",
+    "uk": "Вище за течією стала нова чинбарня, а пастушок напуває корів цієї вулиці з канави під нею, бо так ближче. Стара дивиться пильно, бо ледь бачить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Women stand at the last fence in the street with pails of sour milk, brought as proof. Behind the fence an old woman shells peas and stares at them hard, very hard, without blinking. Each time she looks up somebody makes a sign against harm. The dairywoman whispers that she has stared like that ever since the milk went.",
+        "uk": "Біля останнього тину на вулиці стоять жінки з дійницями кислого молока, принесеного як доказ. За тином стара лущить горох і дивиться на них пильно, дуже пильно, не кліпаючи. Щойно вона зводить очі, хтось складає пальці від лихого. Молочарка шепоче, що так вона дивиться відтоді, як скисло молоко."
+      },
+      "options": [
+        {
+          "label": { "en": "Taste the sour milk", "uk": "Скуштувати кисле молоко" },
+          "approach": "herbalism", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Under the sourness lies something bitter, like chewed oak bark. An evil eye, as far as you know, tastes of nothing.", "uk": "Під кислим ховається щось гірке, наче жована дубова кора. Пристріт, наскільки ви знаєте, на смак ніякий." },
+          "bad": { "en": "It tastes of sour milk. You have learned that and nothing more, and your stomach has opinions about it.", "uk": "На смак це кисле молоко. Більше ви нічого не дізналися, а шлунок має щодо цього свою думку." }
+        },
+        {
+          "label": { "en": "Go up and meet the old woman's stare", "uk": "Підійти й витримати погляд старої" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "Up close she squints and asks whose children you are. She cannot see past her own peas.", "uk": "Зблизька вона мружиться й питає, чиї ви діти. Далі власного гороху вона не бачить." },
+          "bad": { "en": "The women gasp as you go in, the old woman drops her peas in fright, and now you are under suspicion too.", "uk": "Жінки ахають, коли ви заходите, стара з переляку розсипає горох, і тепер підозрюють і вас." }
+        },
+        { "label": { "en": "Say that sour milk makes good cheese", "uk": "Сказати, що з кислого молока добрий сир" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cows of this street come home in one herd behind a boy who whistles through a gap in his teeth. The other streets' cows go to the common pond. This herd goes some shorter way and comes back with brown legs up to the knee. The herd boy says water is water.",
+        "uk": "Корови цієї вулиці вертаються одним гуртом за хлопцем, який свистить крізь щербину в зубах. Корови з інших вулиць ходять до спільного ставка. А цей гурт ходить якоюсь коротшою дорогою й вертається з бурими ногами по коліна. Пастушок каже, що вода є вода."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk out with the herd and see where it drinks", "uk": "Піти з чередою й побачити, де вона п'є" },
+          "approach": "taming", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "The cows know the way better than the boy. They head straight for a ditch that smells like an old boot and drink with pleasure.", "uk": "Корови знають дорогу краще за пастушка. Вони прямують просто до канави, що пахне старим чоботом, і п'ють із насолодою." },
+          "bad": { "en": "One cow decides you are a gate and leans on you. By the time you are out from under her, the herd is home.", "uk": "Одна корова вирішує, що ви ворота, і спирається на вас. Поки ви з-під неї вибираєтеся, череда вже вдома." }
+        },
+        {
+          "label": { "en": "Ask the herd boy why he takes the short way", "uk": "Спитати пастушка, чого він ходить навпростець" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Because there is a new ditch now, much nearer, and a man up there who waves. The pond is a long walk, and the boy is a short one.", "uk": "Бо тепер є нова канава, куди ближче, а там нагорі чоловік, який махає рукою. До ставка далеко ходити, а пастушок невеличкий." },
+          "bad": { "en": "He whistles at you through the gap and runs off. His mother comes out to ask why you frighten children.", "uk": "Він свистить на вас крізь щербину й тікає. Виходить його мати й питає, чого ви лякаєте дітей." }
+        },
+        {
+          "label": { "en": "Pay the herd boy to try the pond instead", "uk": "Заплатити пастушкові, щоб погнав до ставка" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He takes the coin, sighs at the length of the road and goes. That evening one pail stays sweet, and the street argues about why.", "uk": "Він бере монету, зітхає над довгою дорогою й жене. Того ж вечора одна дійниця лишається солодкою, і вулиця сперечається, чому." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Upstream, behind fresh planks, stands a new tannery. A cheerful tanner is rinsing hides in a vat and tipping the vat into the ditch, singing. He is very proud of his tannery: the best hides for three villages round, and the smell, he says, you stop noticing. He waves to you with a hide.",
+        "uk": "Вище за течією, за свіжими дошками, стоїть нова чинбарня. Веселий чинбар полоще шкури в кадобі й зливає кадіб у канаву, наспівуючи. Він дуже пишається своєю чинбарнею: найкращі шкури на три села довкола, а сморід, каже, з часом не помічаєш. Він махає вам шкурою."
+      },
+      "options": [
+        {
+          "label": { "en": "Show the tanner a pail of sour milk", "uk": "Показати чинбареві дійницю кислого молока" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "He sniffs it, sniffs his vat, and stops singing. “That's my bark,” he says, in the voice of a man who has a cow of his own.", "uk": "Він нюхає молоко, тоді свій кадіб, і перестає співати. «Це ж моя кора», каже він голосом чоловіка, у якого теж є корова." },
+          "bad": { "en": "He says milk sours, it's well known, and his hides have nothing to do with cows. Well, they did once.", "uk": "Він каже, що молоко скисає, це всім відомо, і шкури до корів не мають жодного стосунку. Ну, хіба колись мали." }
+        },
+        {
+          "label": { "en": "Trace where his ditch really runs", "uk": "Простежити, куди насправді тече його канава" },
+          "approach": "scouting", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "Past the street's back gardens and into the herd's short way, and nowhere near the pond. A low bank and a spade would send it to the stream below the village.", "uk": "Попри городи цієї вулиці, через пастушкову коротку дорогу, а до ставка й не близько. Невисокий вал і заступ відвели б її до потічка нижче села." },
+          "bad": { "en": "It splits, joins, splits again and disappears under a hedge full of nettles. So, briefly, do you.", "uk": "Вона розгалужується, сходиться, знову розгалужується й зникає під живоплотом із кропивою. На хвильку зникаєте й ви." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The street wants a witch, the tanner wants his hides, the herd boy wants the short way. In the last yard the old woman shells her peas, and nobody has told her yet that she is not to blame.",
+      "uk": "Вулиця хоче відьму, чинбар хоче шкур, пастушок хоче ходити навпростець. А в кінці вулиці стара лущить горох, і їй досі ніхто не сказав, що вона ні в чому не винна."
+    },
+    "options": [
+      { "label": { "en": "Get the tanner to turn his ditch below the village", "uk": "Домовитися, щоб чинбар відвів канаву нижче села" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Sell the street a charm against the old woman", "uk": "Продати вулиці оберіг від старої" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The tanner digs, grumbling, and the street, a little ashamed, digs with him. Within a few milkings the pails stay sweet. The women take the old woman a jug of the first good milk and explain, loudly, so she can hear. She asks whose children they are. They pay you between them.",
+      "uk": "Чинбар копає, бурчить, а вулиця, трохи присоромлена, копає разом із ним. За кілька доїнь молоко вже не кисне. Жінки несуть старій глечик першого доброго молока й пояснюють, голосно, щоб почула. Вона питає, чиї вони діти. Вам платять гуртом."
+    },
+    "part": {
+      "en": "The tanner agrees to rinse his hides further down, some of the time. The milk is sour only now and then, and the street argues whether that is better. Nobody stares at the old woman's fence any more. You are paid, not generously.",
+      "uk": "Чинбар погоджується полоскати шкури нижче, принаймні інколи. Молоко скисає тільки зрідка, і вулиця сперечається, чи це вже краще. На тин старої більше ніхто не косується. Вам платять, хоч і не щедро."
+    },
+    "fail": {
+      "en": "The tanner will not move a spadeful, and the street will not believe a vat over a stare. The old woman's fence is daubed with tar that night. You leave with sour milk on your boots and nothing in your purse.",
+      "uk": "Чинбар і лопати землі не перекине, а вулиця не повірить кадобові більше, ніж поглядові. Того ж вечора тин старої мажуть дьогтем. Ви йдете з кислим молоком на чоботях і з порожнім гаманцем."
+    },
+    "dark": {
+      "en": "Your charms sell fast, a bundle of twigs per house. The milk stays sour, and so does the street towards the end house. When it all comes out, you will be far away, and the old woman will still be squinting at her peas.",
+      "uk": "Обереги розходяться швидко, по жмутику гілочок на хату. Молоко й далі кисне, а вулиця й далі кисло дивиться на крайню хату. Коли все з'ясується, ви будете далеко, а стара так само мружитиметься на свій горох."
+    },
+    "refused": {
+      "en": "The dairywoman says cheese is for people who have time. Behind you the women go on staring at the old woman, and she, without seeing, stares back.",
+      "uk": "Молочарка каже, що сир для тих, хто має час. За вашою спиною жінки далі витріщаються на стару, а вона, нічого не бачачи, витріщається на них."
+    }
+  }
+}

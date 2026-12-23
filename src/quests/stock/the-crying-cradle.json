@@ -1,0 +1,230 @@
+{
+  "id": "the-crying-cradle",
+  "size": "trifle",
+  "doors": [
+    "road",
+    "board"
+  ],
+  "title": {
+    "en": "The cradle that will not let sleep",
+    "uk": "Колиска, що не дає спати"
+  },
+  "asker": {
+    "en": "A young father, very tired",
+    "uk": "Молодий батько, дуже втомлений"
+  },
+  "trouble": {
+    "en": "Our cradle has rocked four generations, and now every baby put in it screams all night. The wise woman says it is cursed and wants a black hen to lift it. We have no black hen. We have no sleep either.",
+    "uk": "Наша колиска гойдала чотири покоління, а тепер кожне немовля в ній кричить цілу ніч. Знахарка каже, що на ній прокляття, і хоче чорну курку, щоб його зняти. Чорної курки в нас нема. Сну теж нема."
+  },
+  "truth": {
+    "en": "The grandfather, who made the cradle, mended a crack in it this month and drove a nail through from below. Its point sticks up under the lining. He is deaf, proud and certain his work is sound.",
+    "uk": "Дід, який колись зробив колиску, цього місяця лагодив у ній тріщину й забив цвях знизу. Вістря стирчить під підкладкою. Дід глухуватий, гордий і певен, що його робота бездоганна."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In a low cottage a baby is howling. The cradle is old oak, carved all over with little birds, and it rocks by itself from the force of the screaming. The wise woman walks round it with smoking herbs and a speckled hen under her arm, since the black one could not be found. The young father leans on the doorpost with his eyes shut.",
+        "uk": "У низенькій хаті верещить немовля. Колиска стара, дубова, уся порізьблена пташками, і гойдається сама від того крику. Знахарка ходить довкола з димучим зіллям і рябою куркою під пахвою, бо чорної так і не знайшли. Молодий батько стоїть, прихилившись до одвірка, із заплющеними очима."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Take the baby out and rock it in your arms",
+            "uk": "Узяти дитину на руки й поколисати"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "In your arms the baby hiccups twice and falls asleep. You lay it back in the cradle, and the screaming starts at once. It is not the baby, then.",
+            "uk": "У вас на руках маля двічі гикає й засинає. Ви кладете його назад у колиску, і крик здіймається одразу. Отже, справа не в дитині."
+          },
+          "bad": {
+            "en": "The baby screams in your arms just as loud, straight into your ear. The wise woman nods: curses travel.",
+            "uk": "На руках маля верещить так само, просто вам у вухо. Знахарка киває: прокляття, мовляв, переходить."
+          }
+        },
+        {
+          "label": {
+            "en": "Hear the wise woman out about the curse",
+            "uk": "Вислухати знахарку про прокляття"
+          },
+          "approach": "lore",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "Her curse, it turns out, began this very month, on the day the grandfather took the cradle to his shed. She says it as proof of a curse. You hear it differently.",
+            "uk": "Прокляття, виявляється, почалося цього місяця, того дня, коли дід забирав колиску до себе в повітку. Вона каже це як доказ прокляття. Ви чуєте інше."
+          },
+          "bad": {
+            "en": "You ask one question too many about the hen. The wise woman decides you have come to steal her trade and stops talking to you.",
+            "uk": "Ви ставите на одне запитання про курку більше, ніж треба. Знахарка вирішує, що ви прийшли відбити в неї ремесло, і замовкає."
+          }
+        },
+        {
+          "label": {
+            "en": "Wish them sleep and go",
+            "uk": "Побажати їм сну й піти"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the bench by the stove sits the grandfather, white-bearded and very upright. He made this cradle for his own son, he announces, much louder than needed, and he mended it again this month with his own hands. Nothing he makes is cursed. Then he asks the young father, just as loudly, why the guests have not been fed.",
+        "uk": "На лаві біля печі сидить дід, білобородий і дуже рівний. Цю колиску, оголошує він, набагато гучніше, ніж треба, він зробив для свого сина, а цього місяця ще й полагодив власними руками. На його роботі прокляття не буває. Тоді так само гучно питає в молодого батька, чому гостей досі не нагодовано."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Run your hand along inside the cradle",
+            "uk": "Провести рукою всередині колиски"
+          },
+          "approach": "scouting",
+          "stake": "wound",
+          "gives": "truth",
+          "risks": "noticed",
+          "good": {
+            "en": "Halfway along the lining something bites your palm. Under the cloth there is a small, sharp point, right where a baby's back would lie.",
+            "uk": "На півдорозі по підкладці щось кусає вас у долоню. Під полотном стирчить маленьке гостре вістря, якраз там, де лежить спинка немовляти."
+          },
+          "bad": {
+            "en": "The grandfather sees a stranger feeling his work and takes it badly. He moves the cradle away from you with his stick, and keeps the stick handy.",
+            "uk": "Дід бачить, що чужий мацає його роботу, і дуже ображається. Він відсуває від вас колиску ціпком і ціпка вже не випускає."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the grandfather how he mended it",
+            "uk": "Розпитати діда, як він лагодив"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "tired",
+          "good": {
+            "en": "You have to shout, but he is delighted to tell it. A crack in the bottom, a good dry board, a nail from below, “so it will hold another four generations.”",
+            "uk": "Кричати доводиться, зате розповідає він залюбки. Тріщина в денці, добра суха дошка, цвях знизу, «щоб іще чотири покоління трималося»."
+          },
+          "bad": {
+            "en": "He hears “mend” as “mean” and is offended for some time. By the end you are both hoarse, and you have learned about every cradle but this one.",
+            "uk": "Він чує не те слово й довго ображається. Наприкінці ви обоє хрипите, і ви знаєте про всі колиски на світі, крім цієї."
+          }
+        },
+        {
+          "label": {
+            "en": "Pay the wise woman to put off the rite",
+            "uk": "Заплатити знахарці, щоб відклала обряд"
+          },
+          "stake": "coins",
+          "gives": "deal",
+          "good": {
+            "en": "The wise woman pockets the coin and agrees that curses sometimes keep till morning. The hen is very relieved.",
+            "uk": "Знахарка ховає монету й погоджується, що прокляття часом може й до ранку почекати. Курка дуже рада."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The wise woman has made up her mind: the cradle must go into the fire, tonight, and the curse with it. The grandfather stands over it with his stick like a sentry. The young father looks from one to the other and has, you can see, stopped understanding words some days ago.",
+        "uk": "Знахарка вирішила остаточно: колиску треба спалити, сьогодні ж, і прокляття разом із нею. Дід стоїть над колискою з ціпком, як вартовий. Молодий батько переводить погляд з одного на другу, і видно, що слова він перестав розуміти ще кілька днів тому."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Get the wise woman to lie her own palm in it",
+            "uk": "Умовити знахарку покласти в колиску власну долоню"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "rift",
+          "good": {
+            "en": "She presses her palm into the lining to show there is nothing to fear, and jumps. “Well,” she says, sucking her finger, “that is a very small curse.”",
+            "uk": "Вона притискає долоню до підкладки, щоб показати, що боятися нічого, і підскакує. «Ну», каже, смокчучи палець, «це дуже маленьке прокляття»."
+          },
+          "bad": {
+            "en": "She refuses: one does not put hands where a curse sleeps. The grandfather hears “curse” and starts shouting again.",
+            "uk": "Вона відмовляється: туди, де спить прокляття, рук не кладуть. Дід чує «прокляття» й знову здіймає крик."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell the grandfather the wise woman praised his work",
+            "uk": "Сказати дідові, що знахарка хвалила його роботу"
+          },
+          "approach": "deceit",
+          "stake": "time",
+          "gives": "ally",
+          "risks": "suspected",
+          "good": {
+            "en": "He puffs up, lowers his stick and turns the cradle over to show you the nail head from below. “Right in to the hilt,” he says proudly.",
+            "uk": "Дід надимається, опускає ціпок і перевертає колиску, щоб показати вам шляпку цвяха знизу. «Аж по саму голівку», каже він гордо."
+          },
+          "bad": {
+            "en": "He looks at the wise woman, the wise woman looks at you, and both of them understand that nobody praised anybody.",
+            "uk": "Дід дивиться на знахарку, знахарка на вас, і обоє розуміють, що ніхто нікого не хвалив."
+          }
+        },
+        {
+          "label": {
+            "en": "Lift the lining and show everyone the point",
+            "uk": "Підняти підкладку й показати всім вістря"
+          },
+          "stake": "time",
+          "gives": "opened",
+          "needs": "truth",
+          "good": {
+            "en": "The nail point gleams in the lamplight. The wise woman looks at it a long while. The grandfather looks longer, and for once says nothing at all.",
+            "uk": "Вістря цвяха блищить у світлі каганця. Знахарка довго на нього дивиться. Дід дивиться ще довше й уперше нічого не каже."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cradle stands on the table. Around it are the wise woman with her hen, the grandfather with his stick, and the young father with the baby, who has gone hoarse at last. Everyone is waiting for somebody to do something with the old oak, and it seems that somebody is you.",
+      "uk": "Колиска стоїть на столі. Довкола знахарка з куркою, дід із ціпком і молодий батько з немовлям, яке нарешті охрипло. Усі чекають, що хтось щось зробить зі старим дубом, і, схоже, цей хтось ви."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Draw the nail out without splitting the old wood",
+          "uk": "Витягти цвях, не розколовши старого дерева"
+        },
+        "kind": "risk",
+        "approach": "thievery"
+      },
+      {
+        "label": {
+          "en": "Pad the bottom with a folded shawl and leave it",
+          "uk": "Підкласти на дно складену хустку, і хай так буде"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The nail comes out whole, and the grandfather, muttering, drives a wooden peg in its place. The baby sleeps till morning. So does its father, so does the grandfather, and so, after a while, does the hen. The wise woman says she lifted the curse; nobody argues. They pay you in coin and in a great deal of quiet.",
+      "uk": "Цвях виходить цілим, і дід, бурмочучи, забиває на його місце дерев'яний кілочок. Немовля спить до ранку. Спить і батько, і дід, а згодом і курка. Знахарка каже, що це вона зняла прокляття, і ніхто не сперечається. Вам платять монетою й чималою тишею."
+    },
+    "part": {
+      "en": "The shawl blunts the point well enough. The baby whimpers now and then but mostly sleeps, and the grandfather says he will see to it properly, one day. The young father thanks you in a whisper and finds something for you in the drawer.",
+      "uk": "Хустка притуплює вістря, і цього досить. Маля часом схлипує, але здебільшого спить, а дід обіцяє колись полагодити як слід. Молодий батько дякує вам пошепки й знаходить для вас дещо в шухляді."
+    },
+    "fail": {
+      "en": "The old oak splits along the crack with a sound like a shot. The wise woman cries that the curse is out, the grandfather cries louder, and the baby, of course, wakes up. Nobody is in a mood to pay you for a broken heirloom.",
+      "uk": "Старий дуб тріскає по тріщині, гучно, ніби хто ляснув батогом. Знахарка кричить, що прокляття вийшло, дід кричить ще гучніше, а немовля, звісно, прокидається. Платити за розколоту родинну колиску нікому не хочеться."
+    },
+    "refused": {
+      "en": "For a good while down the road you can still hear the crying. Then, suddenly, a hen cackles, and the crying stops for a moment, as if in surprise.",
+      "uk": "Іще довго на дорозі чути плач. А тоді раптом кудкудакає курка, і плач на мить уривається, наче від подиву."
+    }
+  }
+}

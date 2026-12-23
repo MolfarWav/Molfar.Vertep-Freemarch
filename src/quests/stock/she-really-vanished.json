@@ -1,0 +1,310 @@
+{
+  "id": "she-really-vanished",
+  "size": "adventure",
+  "doors": [
+    "road",
+    "board"
+  ],
+  "title": {
+    "en": "She really did vanish",
+    "uk": "Помічниця зникла по-справжньому"
+  },
+  "asker": {
+    "en": "A conjurer beside an open box",
+    "uk": "Фокусник біля відчиненої скрині"
+  },
+  "trouble": {
+    "en": "I vanish her every evening and every evening she comes back. Not tonight. Listen to them clapping. I am smiling, do you see me smiling? Please find her before they notice.",
+    "uk": "Щовечора я роблю так, що вона зникає, і щовечора вона вертається. Тільки не сьогодні. Чуєте, як плещуть? Я всміхаюся, бачите, як я всміхаюся? Знайдіть її, доки вони не втямили."
+  },
+  "truth": {
+    "en": "She asked him three times to change the act. She left by the trapdoor on purpose, and she has worked out a far better trick, in which it is he who vanishes.",
+    "uk": "Вона тричі просила його змінити номер. Пішла крізь потайну ляду навмисне й уже придумала куди кращий фокус, у якому зникає він сам."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A crowd by the road claps and stamps at an empty box on a cart. The conjurer bows again and again, smiling like a painted jug, and between bows begs you through his teeth: she was to be back three rounds of applause ago.",
+        "uk": "Юрба при дорозі плеще й тупотить перед порожньою скринею на возі. Фокусник кланяється й кланяється, шкіриться, мов мальований дзбанок, а між поклонами цідить: вона мала вийти ще три оплески тому."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Examine the box while he bows",
+            "uk": "Оглянути скриню, доки він кланяється"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "sour",
+          "good": {
+            "en": "The floor swings both ways, and the catch has been oiled today, from underneath.",
+            "uk": "Дно ходить в обидва боки, а засувку сьогодні змастили, і змастили знизу."
+          },
+          "bad": {
+            "en": "He slaps the lid on your fingers without ceasing to smile. Trade secrets.",
+            "uk": "Не перестаючи всміхатися, він грюкає віком вам по пальцях. Секрет ремесла."
+          }
+        },
+        {
+          "label": {
+            "en": "Hold the crowd with a tall tale",
+            "uk": "Заговорити юрбу якоюсь небилицею"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "suspected",
+          "good": {
+            "en": "You explain that she is travelling under the earth and it is slow going. They sit down to wait.",
+            "uk": "Ви пояснюєте, що вона мандрує під землею, а там повільно. Люди сідають чекати."
+          },
+          "bad": {
+            "en": "A man at the front asks to see the hole. Others like the idea.",
+            "uk": "Дядько з першого ряду просить показати дірку. Решті задум подобається."
+          }
+        },
+        {
+          "label": {
+            "en": "Applaud politely and be on your way",
+            "uk": "Чемно поплескати й рушити далі"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the curtain the smile drops off him. There is a trapdoor, yes, and a way under the cart, but he will not say how it works: that was his father's, and his father's aunt's. He would sooner eat the wand.",
+        "uk": "За завісою усмішка з нього спадає. Так, є ляда і хід під возом, але як воно влаштоване, він не скаже: то ще батькове, а перед тим тітчине. Радше паличку з'їсть."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Coax the secret out of him",
+            "uk": "Вмовити його відкрити таємницю"
+          },
+          "approach": "leadership",
+          "stake": "time",
+          "gives": "honest",
+          "risks": "sour",
+          "good": {
+            "en": "He shows you the peg and the mirror. Then he adds that she has oiled it better than he ever did.",
+            "uk": "Він показує кілочок і дзеркало. І докидає, що змащує вона краще, ніж він будь-коли вмів."
+          },
+          "bad": {
+            "en": "He draws himself up and says there are things a passer-by has not earned.",
+            "uk": "Він випростується й каже, що є речі, яких перехожі не заслужили."
+          }
+        },
+        {
+          "label": {
+            "en": "Crawl under the cart and look for tracks",
+            "uk": "Залізти під віз і пошукати сліди"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "lead",
+          "risks": "tired",
+          "good": {
+            "en": "Spangles in the dust, one every few paces, going calmly towards the inn stable. Nobody dragged her.",
+            "uk": "У пилюці блискітки, одна за одною, спокійною стежечкою до стайні при заїзді. Ніхто її не тяг."
+          },
+          "bad": {
+            "en": "The axle meets your skull, and the crowd mistakes the noise for her return.",
+            "uk": "Вісь знаходить вашу маківку, а юрба вирішує, що то вертається помічниця."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The stable holds a horse, a crate and no assistant. On the planks of the wall somebody has drawn in chalk, many times over and with care: two boxes, a rope and a little man in a tall hat who steps into one of them.",
+        "uk": "У стайні кінь, ящик і жодної помічниці. На дошках стіни хтось старанно, по багато разів, намалював крейдою: дві скрині, мотузку й чоловічка у високому капелюсі, що залазить в одну з них."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Puzzle out how the drawing works",
+            "uk": "Розібрати, як працює намальоване"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "tired",
+          "good": {
+            "en": "It is a new trick, and a clever one. The hat goes into the box and does not come out till she says so.",
+            "uk": "Це новий номер, і то хитрий. Капелюх залазить у скриню й не вилазить, доки вона не звелить."
+          },
+          "bad": {
+            "en": "After a long stare you have it upside down, with the horse in the leading part.",
+            "uk": "Після довгого споглядання у вас виходить, що головну роль грає кінь."
+          }
+        },
+        {
+          "label": {
+            "en": "Question the stable lad about her",
+            "uk": "Розпитати про неї конюха"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "suspected",
+          "good": {
+            "en": "She has been chalking here all week, he says, and muttering: “I asked him nicely three times.”",
+            "uk": "Вона, каже, увесь тиждень тут малює й бурмоче: «Тричі ж по-доброму просила»."
+          },
+          "bad": {
+            "en": "The lad has been paid not to talk, and finds it very restful.",
+            "uk": "Конюхові заплачено за мовчання, і це заняття йому дуже до душі."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The clapping has worn out. Now they want her back or their coppers, and a tanner with large hands has taken hold of the cart shaft. The conjurer offers to produce a pigeon instead. Nobody wants the pigeon.",
+        "uk": "Оплески вичерпалися. Тепер люди хочуть або її, або свої мідяки назад, і чинбар з ручиськами вже взявся за голоблю. Фокусник пропонує натомість добути голуба. Голуба ніхто не хоче."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Calm them with a promise of a finale",
+            "uk": "Вгамувати людей обіцянкою фіналу"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "ally",
+          "risks": "shaken",
+          "good": {
+            "en": "The tanner lets go. If the ending is good, he says, he will pay twice and bring his wife.",
+            "uk": "Чинбар відпускає голоблю. Як кінець буде добрий, каже, заплатить удвічі й жінку приведе."
+          },
+          "bad": {
+            "en": "A turnip flies. It was meant for the hat, and you were near the hat.",
+            "uk": "Летить ріпа. Цілили в капелюх, а ви стояли поруч із капелюхом."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask a boy at the back what he saw",
+            "uk": "Спитати хлопчиська ззаду, що він бачив"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "A lady in a sparkly skirt bought a loaf, he says, and laughed to herself all the way out.",
+            "uk": "Тітка в блискучій спідниці, каже, купила хлібину й сміялася сама до себе, поки йшла."
+          }
+        },
+        {
+          "label": {
+            "en": "Show the crowd the freshly greased catch",
+            "uk": "Показати людям свіжозмащену засувку"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "inside",
+          "good": {
+            "en": "A carter sniffs his finger and announces that nobody greases a lock she never means to open again.",
+            "uk": "Візник нюхає палець і заявляє: замка, якого більше не думають відмикати, ніхто не змащує."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The conjurer sits down on the cart step with the pigeon in his lap. She asked him three times to change the act, he says. The first time he laughed, the second he said later, the third he was busy brushing his hat.",
+        "uk": "Фокусник сідає на приступку воза з голубом на колінах. Вона, каже, тричі просила змінити номер. Першого разу він засміявся, другого сказав «потім», а третього чистив капелюх."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Make him say aloud what he would change",
+            "uk": "Хай скаже вголос, що він готовий змінити"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "It comes hard: her name on the cart, half the takings, and a turn at holding the wand.",
+            "uk": "Виходить туго: її ім'я на возі, половина виручки й паличка по черзі."
+          },
+          "bad": {
+            "en": "The best he can come up with is a new skirt for her. Even the pigeon looks away.",
+            "uk": "Його вистачає лише на нову спідницю для неї. Навіть голуб відвертається."
+          }
+        },
+        {
+          "label": {
+            "en": "Remind him what he let slip about her",
+            "uk": "Нагадати, як він сам її хвалив"
+          },
+          "needs": "honest",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "She knows that box better than he does, he admits again, and this time it does not sound like a complaint.",
+            "uk": "Скриню вона знає краще за нього, визнає він удруге, і тепер це вже не скидається на скаргу."
+          }
+        },
+        {
+          "label": {
+            "en": "Send him to brew her favourite tea",
+            "uk": "Послати його заварити її улюблений чай"
+          },
+          "stake": "time",
+          "gives": "inside",
+          "good": {
+            "en": "He has to stop and think how she takes it. It takes him an alarmingly long while, but he remembers.",
+            "uk": "Йому доводиться згадувати, з чим вона п'є. Згадує тривожно довго, але таки згадує."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "At the edge of the crowd stands somebody in a plain hood, a spangle on her cheek. She does not come forward. She chalks on the cart a little man in a tall hat stepping into a box, looks at the conjurer and waits for one word.",
+      "uk": "Скраю юрби стоїть постать у простій каптурині, з блискіткою на щоці. Наперед не виходить. Крейдою малює на борту воза чоловічка в капелюсі, що залазить у скриню, дивиться на фокусника й чекає одного слова."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Play her new trick with him as the vanisher",
+          "uk": "Зіграти її новий номер, де зникає він"
+        },
+        "kind": "risk",
+        "approach": "tactics"
+      },
+      {
+        "label": {
+          "en": "Return the coppers and let them talk in private",
+          "uk": "Вернути мідяки й дати їм поговорити віч-на-віч"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He climbs in, hat and all. She shuts the lid, spins the box and opens it on a startled pigeon. The road roars. He is let out when he has agreed to everything, and the tanner pays twice. Your share comes out of the hat.",
+      "uk": "Він залазить у скриню разом із капелюхом. Вона зачиняє віко, крутить і відчиняє, а там ошелешений голуб. Дорога реве. Випускають його, коли він уже на все згоден, чинбар платить удвічі, а вашу частку витрушують із капелюха."
+    },
+    "part": {
+      "en": "They argue in low voices behind the cart for a long while. She comes back to the old act for a while, on terms she writes in chalk on his hat. The crowd gets some coppers back, and you get a few.",
+      "uk": "Вони довго й стиха сперечаються за возом. Вона лишається ще трохи в старому номері, а умови пише крейдою йому на капелюсі. Людям вертають частину мідяків, кілька перепадає й вам."
+    },
+    "fail": {
+      "en": "He says the wrong word, something about who the real artist is. The hood turns and is gone, properly this time. The tanner tips the cart, the pigeon leaves too, and nobody is paying anyone.",
+      "uk": "Він каже не те слово, щось про те, хто тут справжній митець. Каптурина відвертається й зникає, цього разу начисто. Чинбар перекидає воза, голуб теж відлітає, і ніхто нікому не платить."
+    },
+    "refused": {
+      "en": "You clap twice and walk on. Far down the road the applause is still going, a little thinner, and a voice is asking for more time.",
+      "uk": "Ви плескаєте двічі й ідете. Здалеку ще чути оплески, уже ріденькі, і чийсь голос просить зачекати."
+    }
+  }
+}

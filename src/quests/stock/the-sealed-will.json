@@ -1,0 +1,167 @@
+{
+  "id": "the-sealed-will",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The sealed will", "uk": "Запечатаний заповіт" },
+  "asker": { "en": "A notary with a satchel", "uk": "Нотар із торбою" },
+  "trouble": {
+    "en": "I carry a sealed will to be read before the heirs, and two men have dogged me since the crossroads, one for each heir. Walk with me until it is opened. I am a man of paper, not of fists.",
+    "uk": "Я несу запечатаний заповіт, щоб прочитати його перед спадкоємцями, а за мною від самого роздоріжжя тягнуться двоє, по одному від кожного. Проведіть мене, доки його не відкриють. Я людина паперу, а не кулаків."
+  },
+  "truth": {
+    "en": "The will is blank. The old man who sealed it is alive and well, and follows the notary in a covered cart to see which heir will try to steal or change it.",
+    "uk": "Заповіт порожній. Старий, що його запечатав, живий-здоровий і їде слідом за нотарем у критому возі, щоб побачити, котрий зі спадкоємців спробує його вкрасти чи підмінити."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The notary is a thin man who holds his satchel to his chest like a sick cat. Behind you on the road two men keep a careful distance: one in a green hood who stops whenever you stop, and a heavy one who does not bother to hide. Further back a covered cart creaks along, and it too keeps your pace.",
+        "uk": "Нотар худий і тримає торбу біля грудей, як хворого кота. Позаду на дорозі обачно тримаються двоє: один у зеленому каптурі, що спиняється, коли спиняєтеся ви, і кремезний, який і не думає ховатися. Ще далі рипить критий віз, і він теж іде вашим кроком."
+      },
+      "options": [
+        {
+          "label": { "en": "Fall back and take a look at the followers", "uk": "Відстати й роздивитися переслідувачів" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "The hood is a clerk, by the ink on his cuffs; the heavy one is a carter, by his hands. Both watch the satchel and nothing else. Neither so much as glances at the covered cart.", "uk": "Каптур, судячи з чорнила на манжетах, писар, а кремезний, судячи з рук, візник. Обидва дивляться тільки на торбу. На критий віз жоден навіть не зиркає." },
+          "bad": { "en": "The hood stops when you stop, so you stop too, and for a while all of you stand on the road admiring the view.", "uk": "Каптур спиняється, коли спиняєтеся ви, ви теж стоїте, і якийсь час усі разом милуєтеся краєвидом." }
+        },
+        {
+          "label": { "en": "Ask the notary whose will it is", "uk": "Спитати нотаря, чий це заповіт" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "An old horse breeder's, he says, and swallows. The heirs: a nephew who counts and a daughter who shouts. He sealed it himself. He says “himself” rather too often.", "uk": "Старого конярника, каже він і ковтає слину. Спадкоємців двоє: небіж, що вміє рахувати, і донька, що вміє кричати. Запечатував він сам. Слово «сам» він каже якось занадто часто." },
+          "bad": { "en": "“Professional secrecy!” He hugs the satchel tighter and walks faster, so that now you have to dog him as well.", "uk": "«Професійна таємниця!» Він міцніше притискає торбу й прискорює крок, тож тепер і вам доводиться за ним бігти." }
+        },
+        { "label": { "en": "Tell him you do not guard other people's legacies", "uk": "Сказати, що чужих спадків ви не стережете" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At a well by the road you stop to drink. The man in the green hood comes up with his hat in his hand and a purse in his hat. He only wants a look at the seal, he says, nothing more, to be sure it is whole. The heavy one watches from the far side of the well and cracks his knuckles.",
+        "uk": "Біля криниці при дорозі ви спиняєтеся напитися. Каптур підходить із капелюхом у руці, а в капелюсі гаманець. Він хоче тільки глянути на печатку, каже, більше нічого, переконатися, що ціла. Кремезний дивиться з другого боку криниці й хрустить пальцями."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the satchel up to the light yourselves", "uk": "Самим подивитися торбу на світло" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The seal is real and whole. But the paper under it is so thin you can see the sky through it, and there is not one stroke of ink on it. A will with nothing in it.", "uk": "Печатка справжня й ціла. Але папір під нею такий тонкий, що крізь нього видно небо, і на ньому ані рисочки чорнила. Заповіт, у якому нічого немає." },
+          "bad": { "en": "The notary snatches it back, white with fury. Now he trusts you no more than the two men behind.", "uk": "Нотар вихоплює торбу, білий від люті. Тепер він довіряє вам не більше, ніж тим двом позаду." }
+        },
+        {
+          "label": { "en": "Take the purse and promise nothing", "uk": "Узяти гаманець і нічого не обіцяти" },
+          "approach": "deceit", "stake": "standing", "gives": "deal", "risks": "noticed",
+          "good": { "en": "You weigh the purse, nod gravely and say that the seal is whole, which is true. The hood goes off content. The purse is light: somebody is not generous.", "uk": "Ви зважуєте гаманець, поважно киваєте й кажете, що печатка ціла, і це правда. Каптур іде задоволений. Гаманець легенький: хтось не надто щедрий." },
+          "bad": { "en": "The heavy one saw the purse change hands. He comes round the well and tells you, slowly, that his side can pay as well, in another coin.", "uk": "Кремезний бачив, як гаманець перейшов із рук у руки. Він обходить криницю й повільно каже, що його сторона теж уміє платити, тільки іншою монетою." }
+        },
+        {
+          "label": { "en": "Send both of them packing", "uk": "Прогнати обох геть" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "The hood goes at once; the heavy one tests you first and goes a little later, rubbing his wrist. The notary looks at you with new respect.", "uk": "Каптур іде одразу, кремезний спершу пробує вас на міцність і йде трохи згодом, потираючи зап'ясток. Нотар дивиться на вас із новою повагою." },
+          "bad": { "en": "The heavy one turns out heavier than he looks. When you get up, both men are back at their careful distance, and your ear is ringing.", "uk": "Кремезний виявляється важчим, ніж здавався. Коли ви підводитеся, обидва знову на обачній відстані, а у вас дзвенить у вусі." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "You tell the notary what you saw against the light. He sits down on the rim of the well and wipes his face. Yes, it is blank. The old man asked for it so, paid him well and told him to say everywhere that he had died. He did not say why. The notary has not slept since.",
+        "uk": "Ви кажете нотареві, що побачили на світло. Він сідає на цямрину й витирає обличчя. Так, порожній. Старий так попросив, заплатив добре й наказав усім казати, що помер. Навіщо, не пояснив. Відтоді нотар не спить."
+      },
+      "options": [
+        {
+          "label": { "en": "Have him repeat exactly what the old man said", "uk": "Хай перекаже слово в слово, що казав старий" },
+          "approach": "leadership", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Word for word: “Carry it slowly, let them follow, open it only before both.” Slowly, so somebody can keep up. The notary turns and looks at the covered cart for the first time.", "uk": "Слово в слово: «Неси повільно, хай ідуть слідом, і відкрий тільки при обох». Повільно, щоб хтось устигав. Нотар уперше обертається й дивиться на критий віз." },
+          "bad": { "en": "He remembers the fee to the last coin and not one word besides. He is very sorry. He is a man of paper.", "uk": "Плату він пам'ятає до монети, а решту ні слова. Йому дуже прикро. Він людина паперу." }
+        },
+        {
+          "label": { "en": "Promise to keep his secret", "uk": "Пообіцяти зберегти його таємницю" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He grips your hand in both of his. From now on he walks between you, not ahead, and stops looking back at every step.", "uk": "Він тисне вам руку обома руками. Відтепер він іде між вами, а не попереду, і вже не озирається на кожному кроці." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "When you stop for the night, the heavy one makes his try: a shadow by the fire, a hand reaching for the satchel under the notary's head. The notary sleeps on, clutching a corner of it, and snores.",
+        "uk": "Коли ви спиняєтеся на ночівлю, кремезний робить свою спробу: тінь біля вогню, рука тягнеться до торби в нотаря під головою. Нотар спить, учепившись у ріжок, і хропе."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch the hand in the dark", "uk": "Перехопити руку в темряві" },
+          "approach": "tactics", "stake": "wound", "gives": "inside", "risks": "tired",
+          "good": { "en": "You catch a wrist as thick as a cart shaft. Caught, the heavy one only sighs: the daughter sent him to see nobody else got it first. He never meant to read it. He can't read.", "uk": "Ви перехоплюєте зап'ясток, товстий, як голобля. Спійманий кремезний тільки зітхає: донька послала, щоб ніхто не забрав першим. Читати він не збирався. Він не вміє." },
+          "bad": { "en": "You catch a hand, and it is the notary's. In the scuffle the heavy one slips away, and the notary spends the rest of the night sitting on the satchel.", "uk": "Ви перехоплюєте руку, і вона виявляється нотаревою. У метушні кремезний тікає, а нотар до ранку сидить на торбі." }
+        },
+        {
+          "label": { "en": "Pretend to sleep and see where he goes", "uk": "Вдавати сон і стежити, куди він піде" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Empty-handed, he goes back past the hooded man asleep under a tree and stops at the covered cart. He speaks to someone inside, cap in hand, and walks off scratching his head.", "uk": "З порожніми руками він вертається повз чоловіка в каптурі, що спить під деревом, і спиняється біля критого воза. З кимось усередині говорить, мнучи шапку, і йде, чухаючи потилицю." },
+          "bad": { "en": "You pretend so well that you wake at dawn. The satchel is still there. So is a muddy footprint right beside the notary's ear.", "uk": "Ви так добре вдаєте, що прокидаєтеся вже на світанку. Торба на місці. Як і брудний слід просто біля нотаревого вуха." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The covered cart has stopped at the roadside, as if waiting for you. Its horse is old and well fed. From under the canvas comes a cough and a whiff of pipe smoke. Both followers give the cart a wide berth without knowing why.",
+        "uk": "Критий віз спинився на узбіччі, наче чекає на вас. Кінь у нього старий і вгодований. З-під полотна чути кашель і тягне люлькою. Обидва переслідувачі обходять віз десятою дорогою, самі не знаючи чому."
+      },
+      "options": [
+        {
+          "label": { "en": "Make friends with the old horse first", "uk": "Спершу затоваришувати зі старим конем" },
+          "approach": "taming", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The horse lets you stroke it and shifts a step, and the canvas swings open. Inside sits an old man in a good coat, with a pipe, very much alive. He eyes you and says: “Well?”", "uk": "Кінь дозволяє себе погладити й переступає, і полотно відхиляється. Усередині сидить старий у добрій свиті, з люлькою і вельми живий. Він цікаво дивиться на вас і каже: «Ну?»" },
+          "bad": { "en": "The old horse takes one look at you and bites, slowly and thoroughly. From inside a voice tells it fondly to stop that.", "uk": "Старий кінь глипає на вас і кусає, повільно й ґрунтовно. Зсередини чийсь голос лагідно велить йому перестати." }
+        },
+        {
+          "label": { "en": "Wish the cart good day, loudly", "uk": "Голосно побажати возові доброго дня" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "A pause, then the canvas lifts and an old man with a pipe looks out, very much alive. “Polite,” he says. “Politer than my heirs.” He knows perfectly well whom you are walking with.", "uk": "Пауза, тоді полотно відхиляється, і виглядає старий із люлькою, вельми живий. «Чемні», каже він. «Чемніші за моїх спадкоємців». З ким ви йдете, він знає чудово." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The road ends at the inn where the will is to be opened. The nephew sits at one end of the table with an inkpot, the daughter at the other with her arms folded. The two followers stand behind their masters. The notary sits down too, as far from both as the bench allows.",
+        "uk": "Дорога кінчається біля корчми, де мають відкрити заповіт. Небіж сидить на одному краю столу з каламарем, донька на другому, схрестивши руки. Переслідувачі стоять за спинами своїх. Нотар теж сідає, якнайдалі від обох, наскільки дозволяє лава."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask each heir what they want from the will", "uk": "Спитати кожного спадкоємця, чого він хоче від заповіту" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "rift",
+          "good": { "en": "The nephew wants the horse farm, to sell it. The daughter wants it, to run it. And both, it turns out, want the old man's grey mare, and both blush when the other says so.", "uk": "Небіж хоче конярню, щоб продати. Донька хоче конярню, щоб господарювати. А ще обоє, виявляється, хочуть стару сиву кобилу, і обоє червоніють, коли це каже інший." },
+          "bad": { "en": "The question sets them off at once. From the shouting you learn a great deal about a childhood quarrel over a sledge, and nothing about the will.", "uk": "Від запитання їх одразу прориває. З крику ви багато дізнаєтеся про дитячу сварку за санки, а про заповіт нічого." }
+        },
+        {
+          "label": { "en": "Stand both heirs a drink to cool them", "uk": "Пригостити обох спадкоємців, щоб охолонули" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "They drink at opposite ends of the table, but they drink the same thing, and after a while the nephew passes the jug along unasked.", "uk": "П'ють вони на протилежних кінцях столу, але те саме, і згодом небіж сам, непрошений, передає глек на той бік." }
+        },
+        {
+          "label": { "en": "Seat the notary between the two followers", "uk": "Посадити нотаря між двома переслідувачами" },
+          "approach": "tactics", "stake": "time", "gives": "inside", "risks": "shaken",
+          "good": { "en": "With the notary between them, neither man can reach the satchel without elbowing the other. They sit very still and glare across him like two dogs over one bone.", "uk": "Між ними нотар, і жоден не дотягнеться до торби, не штурхнувши іншого. Сидять тихо й зизять одне на одного через нього, як два пси над однією кісткою." },
+          "bad": { "en": "The notary will not sit between them for any money. He sits on the satchel instead, and there it stays.", "uk": "Між ними нотар не сяде ні за які гроші. Він сідає на торбу, там вона й лишається." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The notary puts the satchel on the table. Everyone leans in. Outside a cart creaks to a stop, and somebody coughs. Whatever is under that seal, the next words spoken in this room will seat the two heirs side by side or set them at each other's throats.",
+      "uk": "Нотар кладе торбу на стіл. Усі нахиляються. Знадвору рипить і спиняється віз, і хтось кашляє. Хоч що там під печаткою, від наступних слів у цій кімнаті залежить, чи сядуть спадкоємці поруч, чи вчепляться одне одному в горло."
+    },
+    "options": [
+      { "label": { "en": "Break the seal and call the old man in", "uk": "Зламати печатку й покликати старого" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Hand over the satchel and leave before it opens", "uk": "Віддати торбу й піти, поки не відкрили" }, "kind": "safe" },
+      { "label": { "en": "Sell the satchel to the higher bidder first", "uk": "Спершу продати торбу тому, хто дасть більше" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The paper is blank, and before anyone can shout, the old man walks in on his own two feet. A dreadful silence. Then the daughter laughs, and after a moment the nephew does too. The old man says the mare goes to whoever helps him back to his cart, and both get up together. He pays you, and so, to his own surprise, does the notary.", "uk": "Папір порожній, і перш ніж хтось устигає крикнути, на власних ногах заходить старий. Западає страшна тиша. Тоді донька сміється, а за мить і небіж. Старий каже, що кобила дістанеться тому, хто допоможе йому дійти до воза, і обоє підводяться разом. Він платить вам, а за ним, сам собі дивуючись, і нотар." },
+    "part": { "en": "Word gets about soon enough: the seal broke on a blank sheet, the old man came in coughing, and the room did not know whether to weep or swear. The heirs left by different doors, quarrelling with each other rather than with him, which he counts a start. The notary pays you, glad it is over.", "uk": "Звістка розходиться швидко: печатка зламалася над порожнім аркушем, старий зайшов, кашляючи, і в кімнаті не знали, плакати чи лаятися. Спадкоємці пішли різними дверима, сварячись одне з одним, а не з ним, і старий вважає це початком. Нотар вам платить, радий, що все скінчилося." },
+    "fail": { "en": "Both followers lunge at once, the satchel tears, and the blank sheet floats down into the beer. Each heir is sure the other has stolen the real will. When the old man walks in, nobody believes he is alive. He drives home alone, and nobody pays you.", "uk": "Переслідувачі кидаються разом, торба рветься, і порожній аркуш падає в пиво. Кожен спадкоємець певен, що справжній заповіт поцупив інший. Коли заходить старий, ніхто не вірить, що він живий. Додому він їде сам, а вам ніхто не платить." },
+    "dark": { "en": "The nephew pays more, so the satchel goes to the nephew, out by the back door. He finds a blank sheet and a seal. The old man, who watched it all from his cart, now has his answer about his heir and another about you, and he shares the second one freely.", "uk": "Небіж дає більше, тож торба йде до небожа, через задні двері. Він знаходить порожній аркуш і печатку. Старий, що бачив усе зі свого воза, тепер має відповідь про спадкоємця і ще одну про вас, і другою охоче ділиться з усіма." },
+    "refused": { "en": "Behind you the notary trots on alone, satchel to his chest, two men following at a careful distance and a covered cart creaking after all three.", "uk": "Позаду нотар дріботить далі сам, притискаючи торбу до грудей, за ним на обачній відстані двоє, а за всіма трьома рипить критий віз." }
+  }
+}

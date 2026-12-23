@@ -1,0 +1,80 @@
+{
+  "id": "the-borrowed-racehorse",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The winner on three legs", "uk": "Переможець на трьох ногах" },
+  "asker": { "en": "A stable boy", "uk": "Хлопчина-конюх" },
+  "trouble": {
+    "en": "I took the master's grey to the village race. Only to see. And he won! Then on the way back he started limping, now he stands on three legs, the master is back from the fair any moment, and I am dead.",
+    "uk": "Я взяв хазяйського сірого на сільські перегони. Тільки глянути. І він виграв! А дорогою назад почав шкутильгати, тепер стоїть на трьох ногах, хазяїн от-от вернеться з ярмарку, і мені кінець."
+  },
+  "truth": {
+    "en": "A sharp stone is wedged in the horse's shoe. The leg is sound, but the boy, sure he has broken it, is too frightened to lift the hoof and look.",
+    "uk": "У підкові коня застряг гострий камінець. Нога ціла, але хлопець певен, що зламав її, і боїться підняти копито й подивитися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Behind a hedge stands a tall grey horse with the race ribbon still plaited in his mane, holding one forefoot just off the ground. The boy beside him looks like a man on his way to the gallows, the prize, a copper cup, stuffed inside his shirt. The grey bites at anyone who comes near, except the boy.",
+        "uk": "За живоплотом стоїть високий сірий кінь із переможною стрічкою, ще вплетеною в гриву, і тримає передню ногу трохи над землею. Хлопець поруч має такий вигляд, ніби його ведуть на шибеницю, а приз, мідний кухлик, запхав за пазуху. Сірий кусає кожного, хто підходить, окрім хлопця."
+      },
+      "options": [
+        {
+          "label": { "en": "Run your hand down the leg yourselves", "uk": "Самим провести рукою по нозі" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "The grey snaps by your ear but lets you. No heat in the leg, no swelling: the trouble is lower, down in the hoof.", "uk": "Сірий клацає зубами біля вашого вуха, але дозволяє. Нога не гаряча й не набрякла: біда десь нижче, в копиті." },
+          "bad": { "en": "The grey decides your shoulder is a fair price for the insult. The leg stays a mystery, and the shoulder goes purple.", "uk": "Сірий вирішує, що ваше плече буде справедливою платою за образу. Нога лишається загадкою, а плече синіє." }
+        },
+        {
+          "label": { "en": "Make the boy breathe and tell it in order", "uk": "Змусити хлопця видихнути й розповісти все по черзі" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He won by a head, he says, then rode back too fast along the old quarry track and felt the grey stumble. He has not looked since. He cannot.", "uk": "Виграв на голову, каже він, а назад гнав надто швидко старою дорогою повз каменоломню й відчув, як сірий спіткнувся. Відтоді він не дивився. Не може." }
+        },
+        { "label": { "en": "Tell him it is his own trouble", "uk": "Сказати, що це його клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The grey lets nobody lift that hoof but the boy, and the boy will not touch it: he is sure he will feel the bone move. Far down the road a cart raises dust, and the boy stares at it like a rabbit at a fox. A horse that stands on three legs too long starts to stand wrong on all four.",
+        "uk": "Це копито сірий не дає підняти нікому, окрім хлопця, а хлопець не торкається: певен, що відчує, як там рухається кістка. Далеко на дорозі здіймає куряву віз, і хлопець дивиться на нього, мов кролик на лиса. Кінь, що надто довго стоїть на трьох ногах, починає ставати криво на всі чотири."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the grey's head while the boy takes the hoof", "uk": "Тримати сірого за голову, поки хлопець бере копито" },
+          "approach": "taming", "stake": "wound", "gives": "won",
+          "good": { "en": "You murmur nonsense into the grey's ear and he listens, astonished. The boy, shaking, lifts the hoof at last.", "uk": "Ви шепочете сірому у вухо всілякі дурниці, і він слухає, вражений. Хлопець, тремтячи, нарешті піднімає копито." },
+          "bad": { "en": "The grey throws up his head and takes you with it. You come down hard, and the boy jumps back as if the hoof were on fire.", "uk": "Сірий закидає голову, а з нею й вас. Ви важко падаєте, а хлопець відскакує, ніби копито горить." }
+        },
+        {
+          "label": { "en": "Watch from a little way off how he stands and steps", "uk": "Подивитися здалеку, як він стоїть і ступає" },
+          "approach": "healing", "stake": "time", "gives": "truth",
+          "good": { "en": "He puts the toe down, never the heel, and the shoe clicks on the road where it should thud. Something hard is lodged in there.", "uk": "Він ступає на зачіп і ніколи на п'яту, а підкова клацає об дорогу там, де мала б глухо тупнути. Щось тверде там застрягло." },
+          "bad": { "en": "You walk round him so many times that the grey starts turning to watch you, and now he limps in a circle.", "uk": "Ви стільки разів обходите його довкола, що сірий починає повертатися слідом, і тепер шкутильгає по колу." }
+        },
+        {
+          "label": { "en": "Remind the boy he rode the winner, he can hold a hoof", "uk": "Нагадати, що він осідлав переможця, то й копито втримає" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "needs": "honest",
+          "good": { "en": "He wipes his nose on his sleeve and squats by the hoof. “You won,” he tells it. “Didn't you.” His hands still shake, but they stay.", "uk": "Він утирає носа рукавом і присідає біля копита. «Ти ж виграв», каже він йому. «Правда ж». Руки ще тремтять, але не відсмикуються." },
+          "bad": { "en": "The praise makes it worse: now he has a winner to ruin. He backs away from the hoof as if it might accuse him.", "uk": "Від похвали ще гірше: тепер він має що зіпсувати. Він задкує від копита, наче воно от-от його звинуватить." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cart is close now, and it is the master's: a heavy man, half asleep on the box. In a moment he will see his grey behind the hedge. The boy is holding either the hoof or his breath, and either may give out at once.",
+      "uk": "Віз уже близько, і це хазяйський: на передку дрімає огрядний чоловік. Ще трохи, і він побачить свого сірого за живоплотом. Хлопець тримає чи то копито, чи то подих, і будь-що з цього може не витримати."
+    },
+    "options": [
+      { "label": { "en": "Prise out whatever is in the shoe, quickly", "uk": "Швидко виколупати те, що застрягло в підкові" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Lead the grey out proudly, as a winner should be", "uk": "Вивести сірого гордо, як і годиться переможцеві" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Walk the boy to the cart and let him own up", "uk": "Підвести хлопця до воза, хай зізнається сам" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "A sharp grey pebble pops out of the shoe, and the grey sets his foot down, astonished. The master sees a sound horse with a ribbon in its mane and a cup in his boy's hands. He shouts, then laughs, and lets the boy keep the cup. Some of the prize money finds its way to you.", "uk": "З підкови вискакує гострий сірий камінець, і сірий, здивований, ставить ногу на землю. Хазяїн бачить здорового коня зі стрічкою в гриві й кухлик у руках свого хлопця. Він кричить, тоді регоче й лишає кухлик хлопцеві. Частина призових перепадає вам." },
+    "part": { "en": "One way or another, the master hears it all with his jaw set. The boy will muck out alone for a long while, and the grey is led home slowly, to the farrier. But nobody is turned out, and the boy gives you a coin he was saving.", "uk": "Так чи інак, хазяїн дізнається все й вислуховує, стиснувши щелепи. Хлопець ще довго чиститиме стайню сам, а сірого повільно ведуть додому, до коваля. Але нікого не виганяють, і хлопець віддає вам монетку, яку відкладав." },
+    "fail": { "en": "Whatever you did, the grey is limping worse by the time the master climbs down. He gathers reins, boy and cup in one grip, and nobody thanks you for anything.", "uk": "Хай що ви робили, коли хазяїн злазить із воза, сірий шкутильгає ще гірше. Він згрібає однією рукою і віжки, і хлопця, і кухлик, а вам ніхто не дякує." },
+    "refused": { "en": "Behind you the boy sits down in the grass beside the grey. Neither of them moves, and the dust of the cart comes closer.", "uk": "Позаду хлопець сідає в траву біля сірого. Жоден із них не ворушиться, а курява від воза наближається." }
+  }
+}

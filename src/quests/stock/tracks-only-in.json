@@ -1,0 +1,98 @@
+{
+  "id": "tracks-only-in",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Tracks that only go in", "uk": "Сліди тільки туди" },
+  "asker": { "en": "The owner of an old barn", "uk": "Господар старої клуні" },
+  "trouble": {
+    "en": "Every morning there are tracks to my old barn. They go in, and none come out. By my count there should be six of them sitting there now. I keep away, and I keep the dog away, but my harrow is in there. Go and see who they are.",
+    "uk": "Щоранку до моєї старої клуні ведуть сліди. Туди ведуть, а назад ні. Я рахував: їх там має сидіти вже шестеро. Я туди не ходжу й пса не пускаю, а борона моя там. Гляньте, хто вони."
+  },
+  "truth": {
+    "en": "It is the owner's brother, to whom he has not spoken for years. He comes in secret to mend their father's old cart, and he leaves walking backwards.",
+    "uk": "То ходить господарів брат, з яким той не розмовляє багато років. Він потай лагодить старий батьків віз, а назад виходить задки."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Tracks cross the yard to the old barn, every toe towards the door. Not one comes back. The owner stands behind you with a pitchfork, counting aloud; at six he loses his place and starts again. The dog on its chain never takes its eyes off the door. Your job is to find out who is in there.",
+        "uk": "Через двір до старої клуні тягнуться сліди, усі носаками до воріт. Назад жодного. Господар стоїть за вами з вилами й рахує вголос, на шести збивається й починає знову. Пес на ланцюгу не зводить із воріт очей. Вам треба дізнатися, хто там, у клуні."
+      },
+      "options": [
+        {
+          "label": { "en": "Take a close look at the tracks", "uk": "Роздивитися сліди зблизька" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The boots are the same all over, with a patch on the left sole. But in half of the tracks the toe is deeper than the heel, and the step is short and unsure.", "uk": "Чоботи всюди ті самі, з латкою на лівій підошві. А в кожному другому сліді носак вдавлений глибше за п'яту, і крок там куций, непевний." },
+          "bad": { "en": "While you crawl over the tracks, the owner walks beside you and looks over your shoulder. Now half of the tracks are his.", "uk": "Поки ви рачкуєте над слідами, господар ходить поруч і зазирає через плече. Тепер половина слідів його." }
+        },
+        {
+          "label": { "en": "Let the dog off and follow it", "uk": "Відпустити пса й піти за ним" },
+          "approach": "taming", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "The dog flies to the door, whining, its tail going like a flail. That is no way to greet strangers. The owner sees it and for some reason frowns.", "uk": "Пес летить до воріт, скавулить і молотить хвостом. Чужих він так не зустрічає. Господар бачить це й чомусь супиться." },
+          "bad": { "en": "The dog is so glad to go that the chain winds round your legs. You cross the rest of the yard on your side.", "uk": "Пес рветься до клуні так радо, що ланцюг обмотує вам ноги. Далі ви їдете через двір на боці." }
+        },
+        { "label": { "en": "Advise him to buy a new harrow, and move on", "uk": "Порадити купити нову борону й рушити далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A door like this should be heard across half the village, but it opens without a sound: somebody has greased the hinges. Inside it is dark and smells of tar and fresh shavings. In the middle stands something big under sackcloth. The tracks go up to it and end there.",
+        "uk": "Такі ворота мали б скрипіти на пів села, а відчиняються тихо: завіси хтось змастив. Усередині темно, пахне дьогтем і свіжою стружкою. Посеред клуні стоїть щось велике, накрите ряднами. Сліди ведуть до нього й там уриваються."
+      },
+      "options": [
+        {
+          "label": { "en": "Tiptoe round the thing under the cloth", "uk": "Навшпиньки обійти накрите" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "On the far side a small lamp flickers, and a shadow is working a plane with great care. One shadow, not six, and it is humming.", "uk": "З того боку блимає каганець, і чиясь тінь обережно водить рубанком. Тінь одна, не шість, і вона мугикає." },
+          "bad": { "en": "In the dark you find a wagon shaft. First with one knee, then with the other. On the far side somebody stops breathing.", "uk": "У темряві ви знаходите дишло. Одним коліном, а тоді й другим. По той бік хтось різко перестає дихати." }
+        },
+        {
+          "label": { "en": "Lift the cloth and see what it hides", "uk": "Підняти рядно й подивитися, що там" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "An old cart. The boards are ancient, but the spokes are new and white. On the side a child has carved two little men, one pulling the other by the ear.", "uk": "Старий віз. Дошки давні, а спиці в колесах нові, білі. На боковині дитячою рукою вирізано двох чоловічків, один тягне другого за вухо." },
+          "bad": { "en": "The cloth slides down on your head with all the dust it has saved up over the years. While you sneeze, something rustles close by and goes quiet.", "uk": "Рядно з'їжджає вам на голову разом із порохом, який воно збирало роками. Доки ви чхаєте, поруч щось шарудить і стихає." }
+        },
+        {
+          "label": { "en": "Call from the door and ask who is there", "uk": "Гукнути з порога, хто тут є" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "“Nobody,” a man's voice says out of the dark. Then it sighs and adds: “Only don't tell him.”", "uk": "«Нікого», відповідає з темряви чоловічий голос. Тоді зітхає й додає: «Тільки йому не кажіть»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A man with shavings in his beard comes out from behind the cart. He has the owner's face, only thinner. It is his brother, and they have not spoken since they divided their father's house. “Father's cart was rotting here, so I mend it. And I go home backwards. That's how we fooled him as boys, when we ran off.”",
+        "uk": "З-за воза виходить чоловік зі стружкою в бороді. Лице точнісінько як у господаря, тільки худіше. Це його брат, і вони не розмовляють, відколи ділили батьківську хату. «Батьків віз тут гнив, то я й лагоджу. А назад іду задки. Ми малими так батька дурили, коли тікали з двору»."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold up the cart while he puts a wheel on", "uk": "Потримати воза, поки він насадить колесо" },
+          "stake": "wound", "gives": "ally",
+          "good": { "en": "The wheel goes on as if it had never been off. Your finger very nearly stays there with it. The brother hands you a rag and smiles for the first time.", "uk": "Колесо сідає на вісь, ніби й не злазило. Ваш палець мало не лишається там само. Брат дає вам ганчірку й уперше всміхається." }
+        },
+        {
+          "label": { "en": "Ask him what they quarrelled about", "uk": "Спитати, за що вони посварилися" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "About their father's sheepskin coat. While they quarrelled, the moths ate it. “I'd speak first,” says the brother, “if only he would speak first.”", "uk": "За батьків кожух. Поки сварилися, його з'їла міль. «Я б уже й заговорив перший», каже брат, «якби він перший заговорив»." },
+          "bad": { "en": "He begins with a sheepskin coat, goes on to a boundary, then a pear tree, and gets louder all the way. Out in the yard the owner hears you quarrelling with someone.", "uk": "Починає він із кожуха, далі згадує межу, потім грушу, і все голосніше. Господар надворі вже чує, що ви з кимось лаєтеся." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The owner is on the threshold with his pitchfork. In the dark he can see nobody but you, and he asks: “Well, how many of them?” Behind the cart the brother shakes his head: don't tell. But he has taken off his cap and is twisting it in his hands.",
+      "uk": "Господар уже на порозі, з вилами. У темряві він бачить тільки вас і питає: «То скільки їх там?» Брат за возом хитає головою: не кажіть. А сам зняв шапку й мне її в руках."
+    },
+    "options": [
+      { "label": { "en": "Call the owner to put his shoulder to the cart", "uk": "Покликати господаря підперти воза плечем" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Say that it is his brother, and leave them to it", "uk": "Сказати, що там брат, і лишити їх на самоті" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Two men with the same beard lift the cart, and for a while the talk is only of the axle. Then it is of the coat. The owner pays you as promised; his brother adds something, so as not to be in his debt. And that brother, for the first time, walks out of the barn face forward.", "uk": "Двоє однакових бородатих чоловіків піднімають воза, і якийсь час ідеться тільки про вісь. Потім про кожух. Господар платить вам, як обіцяв, а брат додає від себе, щоб не бути йому винним. І вперше виходить із клуні лицем уперед." },
+    "part": { "en": "The owner says nothing for a long time. Then he tells the darkness that there is a draught in here and a man should keep his cap on. He does not go near the cart. But as he pays you, he asks you to put a bucket of tar by the door: it is only in his way, he says.", "uk": "Господар довго мовчить, а тоді каже кудись у темряву, що в клуні протяг і без шапки там робити нема чого. До воза він не підходить. Але, віддаючи вам обіцяне, просить поставити біля воріт відро дьогтю: йому воно, мовляв, заважає." },
+    "fail": { "en": "The brothers remember everything at once: the house, the boundary, the pear tree, the coat. The pitchfork flies one way and the plane the other. When the dust settles, two lines of tracks lead away from the barn, in opposite directions. Nobody mentions your pay.", "uk": "Брати згадують усе зразу: хату, межу, грушу, кожух. Вила летять в один бік, рубанок у другий. Коли курява осідає, від клуні ведуть дві стежки слідів, і обидві геть, у різні боки. Про плату ніхто не згадує." },
+    "refused": { "en": "The owner is left in the middle of his yard with the pitchfork. When you look back from the road he is counting again, and the dog is no longer watching the barn but him.", "uk": "Господар лишається посеред двору з вилами. Коли ви озираєтеся з дороги, він рахує знову, а пес дивиться вже не на клуню, а на нього." }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "the-man-who-sold-his-name",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The man who sold his name", "uk": "Чоловік, що продав ім'я" },
+  "asker": { "en": "A cooper with his hands tied", "uk": "Бондар зі зв'язаними руками" },
+  "trouble": {
+    "en": "They are marching me to the debtors' tower for sums I never borrowed. The papers have my name, my village, even the nick on my chin. It is me and it is not me. Tell them, somebody, before the gate shuts.",
+    "uk": "Мене ведуть у боргову вежу за гроші, яких я зроду не позичав. У паперах моє ім'я, моє село, навіть зарубка на підборідді. Це я й не я. Скажіть їм хто-небудь, поки брама не зачинилась."
+  },
+  "truth": {
+    "en": "Years ago he lent his name to a stranger who needed to start afresh, and took a coat for it. He is ashamed to say he sold himself for a coat.",
+    "uk": "Колись він позичив своє ім'я незнайомцеві, якому треба було почати все спочатку, і взяв за це жупан. Соромиться сказати, що продав себе за одяганку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two guards walk a cooper down the road with a rope round his wrists, one of them eating a radish. The cooper keeps repeating that he owes nobody more than a barrel hoop, and the radish man says the paper says otherwise.",
+        "uk": "Двоє стражників ведуть дорогою бондаря з мотузкою на зап'ястках, і один гризе редьку. Бондар торочить, що нікому не винен більше за обруч, а той із редькою відповідає, що в папері інакше."
+      },
+      "options": [
+        {
+          "label": { "en": "Block the road and demand to see the warrant", "uk": "Перегородити шлях і вимагати грамоту" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "The radish stops halfway. Guards of the letter cannot refuse a demand to read the letter, so they unroll it.", "uk": "Редька застигає біля рота. Служаки, що тримаються букви, не можуть відмовити в проханні її прочитати, тож розгортають." },
+          "bad": { "en": "They note your faces in the margin, under the cooper's name, and give you the warrant only to hold the corners.", "uk": "Вони записують ваші прикмети на берегах, під бондаревим іменем, а грамоту дають лише потримати за кутики." }
+        },
+        {
+          "label": { "en": "Walk alongside and share your bread with him", "uk": "Піти поруч і поділитися з ним хлібом" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He eats with his tied hands raised and says he was cold once, so cold a man would do anything for wool. Then he clams up.", "uk": "Їсть, піднявши зв'язані руки, і згадує, як колись так мерз, що за теплу вовну на все пішов би. І замовкає." }
+        },
+        { "label": { "en": "Let the law take its road", "uk": "Не заважати закону йти своєю дорогою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The warrant is thorough: the name, the village, a nick on the chin from a slipping adze. Below the debts is a flowing signature with a loop like a pig's tail. The cooper's own hands are all calluses.",
+        "uk": "Грамота докладна: ім'я, село, зарубка на підборідді від тесла. Під боргами розмашистий підпис із закарлюкою, мов свинячий хвостик. А в бондаря руки суцільні мозолі."
+      },
+      "options": [
+        {
+          "label": { "en": "Have him write his name in the road dust", "uk": "Дати йому вивести своє ім'я в дорожній куряві" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "He makes two crooked sticks and a ring, and the last letter faces the wrong way. No pig's tail anywhere.", "uk": "Виходять дві криві палички й кружальце, а остання літера дивиться не в той бік. Жодного свинячого хвостика." },
+          "bad": { "en": "He scrawls something that could be a hoop or a cart. The guards decide it is a confession in picture form.", "uk": "Він шкрябає щось схоже чи то на обруч, чи то на віз. Стражники вирішують, що це зізнання в малюнках." }
+        },
+        {
+          "label": { "en": "Snare a rabbit for the guards' supper", "uk": "Наставити сильце стражникам на вечерю" },
+          "approach": "hunting", "stake": "time", "gives": "owed", "risks": "tired",
+          "good": { "en": "Fat rabbit, fire, contentment. The elder guard says he has been known to take the longer road when full.", "uk": "Жирний заєць, вогонь, блаженство. Старший стражник признається, що на повний живіт любить вибирати довшу дорогу." },
+          "bad": { "en": "The snare catches the guard's own ankle. He hops about, and the whole company marches faster to get rid of you.", "uk": "Сильце ловить стражника за ногу. Він скаче на другій, а тоді вся валка пришвидшує ходу, щоб вас здихатися." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At a halt the cooper shakes out his coat. It is splendid: good green cloth, horn buttons, mended with great care at both elbows. Nobody who makes barrels ever paid for such a coat.",
+        "uk": "На привалі бондар обтрушує поли. Жупан розкішний: добре зелене сукно, рогові ґудзики, на ліктях дбайливі латки. Жоден бочкар на такий не заробив."
+      },
+      "options": [
+        {
+          "label": { "en": "Demand to know whose coat this was", "uk": "Притиснути його: з чийого це плеча" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He turns his back to the guards. A man with no name, soaked, at his door: “He took mine and left this. I was freezing.”", "uk": "Він відвертається від стражників і шепоче: колись до нього прибився мокрий чоловік без імені, узяв собі бондареве, а за те лишив жупан. Стояли такі холоди." },
+          "bad": { "en": "He draws the coat shut and says a man's coat is his own business, then won't say another word to any of you.", "uk": "Він запинається полою, каже, що чужий одяг не ваш клопіт, і більше ні слова." }
+        },
+        {
+          "label": { "en": "Look closely at the horn buttons", "uk": "Придивитися до рогових ґудзиків" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Each is stamped with a little vat, a dyer's mark. A dye works with that sign stands two villages on.", "uk": "На кожному витиснуто маленький чан, знак красильника. Красильня з таким знаком стоїть за два села звідси." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The dyer's village lies off the tower road. Blue water runs in the ditches there, and somebody owns a mule with a blue back. The guards have no order to go that way.",
+        "uk": "Красильне село осторонь від дороги на вежу. Там у канавах тече синя вода, а в когось ходить мул із синьою спиною. Наказу звертати туди стражники не мають."
+      },
+      "options": [
+        {
+          "label": { "en": "Trail the blue cart ruts to the dyer's yard", "uk": "Пройти синіми коліями до красильника" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "In the yard hangs a slate of payments, and the debts in the warrant are on it, half of them scored through.", "uk": "На подвір'ї висить дощечка з виплатами: борги з грамоти там є, і половину вже закреслено." },
+          "bad": { "en": "Every rut is blue. After the fourth dead end you come back stained to the knees and no wiser.", "uk": "Тут сині всі колії. Після четвертого глухого кута ви вертаєтеся по коліна в фарбі й ні з чим." }
+        },
+        {
+          "label": { "en": "Slip the cooper off while the guards doze", "uk": "Вивести бондаря, поки стража куняє" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "suspected",
+          "good": { "en": "You walk him across the ditch in his stockings. He is halfway to the dyer's, grinning, before they come trotting sleepily after.", "uk": "Ви переводите його через канаву в самих панчохах. Він уже на півдорозі й шкіриться, а стража заспано трюхикає слідом." },
+          "bad": { "en": "The radish guard wakes with your knee in his hat. You all walk on, with the cooper on a shorter rope.", "uk": "Стражник прокидається з вашим коліном у своїй шапці. Далі йдете всі разом, а мотузку вкорочено." }
+        },
+        {
+          "label": { "en": "Show the guards his sticks next to the loops", "uk": "Показати варті його палички поряд із завитком" },
+          "stake": "standing", "gives": "deal", "needs": "clue",
+          "good": { "en": "They compare the two for some time. The elder agrees that the letter says a signer must be able to sign.", "uk": "Вони довго порівнюють. Старший погоджується: у букві закону сказано, що хто підписав, той мусить уміти писати." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A carter overtakes you, sees the face on the rope and whistles. There is a fellow of that very name two villages on, he says, who pays his debts a few coins at a time and is thought a marvel for it.",
+        "uk": "Вас обганяє візник, зиркає на арештанта й присвистує: за два села живе чоловік із точнісінько таким іменем, віддає борги по кілька монет, і всі мають його за диво."
+      },
+      "options": [
+        {
+          "label": { "en": "Make the guards take the road past that village", "uk": "Змусити варту звернути через те село" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "You say a sergeant who locks up one of two namesakes without looking will hear of it. They turn left.", "uk": "Ви кажете, що сержантові, який посадить одного з двох тезок не дивлячись, це колись пригадають. Валка звертає ліворуч." },
+          "bad": { "en": "They turn left to be rid of your voice, but complain to every passer-by about the company they keep.", "uk": "Вони звертають, аби ви замовкли, але кожному стрічному скаржаться, з ким доводиться йти." }
+        },
+        {
+          "label": { "en": "Ask the carter what the other one is like", "uk": "Розпитати візника, який той другий" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Quiet, dyes cloth blue, drinks nothing but water, and signs with a flourish that he is very proud of.", "uk": "Тихий, п'є тільки воду, фарбує сукно в синє й дуже пишається своїм підписом із викрутасом." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Thirst brings the whole company to the dyer's well. A man comes out wiping blue hands and answers to the cooper's name. He has a wife, a child on his hip and the same nick on his chin, cut deeper to match the papers.",
+        "uk": "Спрага зрештою приводить усю валку до красильникової криниці. Виходить чоловік, витирає сині руки й відгукується на бондареве ім'я. За ним жінка. У нього на руці дитя, а на підборідді така сама зарубка, тільки глибша, щоб збігалася з паперами."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch how the dyer's dog takes to the cooper", "uk": "Подивитися, як бондаря стріне красильників пес" },
+          "approach": "bestiary", "stake": "time", "gives": "ally", "risks": "shaken",
+          "good": { "en": "The dog knows the coat, not the man inside it, and lays its chin on the hem. The dyer sees and his face gives way.", "uk": "Пес упізнає жупан, а не того, хто в ньому, і кладе морду на полу. Красильник це бачить, і обличчя в нього ламається." },
+          "bad": { "en": "The dog takes him for a thief of the coat and has a piece of the hem to prove it.", "uk": "Пес вирішує, що це злодій жупана, і добуває собі клапоть поли на доказ." }
+        },
+        {
+          "label": { "en": "Ask how much of the debt he has paid off", "uk": "Спитати, скільки боргу він уже виплатив" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He fetches a knotted cord, one knot for each payment, and counts them off on his fingers in front of the child.", "uk": "Він виносить мотузку з вузлами, по вузлу на виплату, і лічить їх пальцями просто при дитині." }
+        },
+        {
+          "label": { "en": "Tell him you know where his name came from", "uk": "Сказати, що знаєте, звідки в нього це ім'я" },
+          "stake": "standing", "gives": "deal", "needs": "truth",
+          "good": { "en": "He holds the child tighter and says he has never forgotten who opened the door to him that night.", "uk": "Він міцніше пригортає дитя й каже, що ніколи не забував, хто тієї ночі відчинив йому двері." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The guards have the warrant out again. One name, two chins, two men who both say it is theirs and one who is not sure he wants it back. The elder guard says he will take exactly one, and asks you which.",
+      "uk": "Стражники знову розгортають грамоту. Одне ім'я, два підборіддя, двоє чоловіків, і обидва його визнають, а один не певен, чи хоче назад. Старший каже, що забере рівно одного, і питає вас, котрого саме."
+    },
+    "options": [
+      { "label": { "en": "Browbeat the guards into seeing two men", "uk": "Притиснути варту, щоб побачила двох людей" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Spirit the papers away while he squints", "uk": "Умкнути грамоту, поки стражник мружиться" }, "kind": "risk", "approach": "stealth" },
+      { "label": { "en": "Split what is left of the debt between them", "uk": "Поділити решту боргу між ними обома" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The guards go home with an empty rope and no paper to say they should not. The dyer asks to keep the name and go on paying, the cooper says he has made do without it well enough, and takes a new coat from the dye vat instead. They pay you between them.",
+      "uk": "Стража вертається додому з порожньою мотузкою, і жоден папірець їй цього не забороняє. Красильник просить лишити ім'я за ним і платити далі, бондар каже, що якось без нього обходився, і бере натомість новий жупан із чана. Вам платять удвох."
+    },
+    "part": {
+      "en": "The guards accept a split: a few coins today, the rest some other time, two marks where one signature was. The cooper keeps half his name and all of his coat. They pay you something and argue on about who is older.",
+      "uk": "Стражники пристають на поділ: трохи монет нині, решта колись потім, два хрестики замість одного підпису. Бондареві лишається половина імені й увесь жупан. Вам дають дещо й сперечаються далі, хто з них старший."
+    },
+    "fail": {
+      "en": "The guard says a paper is a paper and takes the one with the shallower nick. The dyer stands in the road holding the child, and the rope goes off towards the tower. Nobody thinks of your pay.",
+      "uk": "Стражник каже, що папір є папір, і забирає того, в кого зарубка мілкіша. Красильник стоїть на дорозі з дитиною, а мотузка тягнеться далі до вежі. Про плату вам ніхто не згадує."
+    },
+    "refused": {
+      "en": "The rope passes you by. Over his shoulder the cooper calls out that he only ever wanted to be warm, and the radish guard writes that down too.",
+      "uk": "Валка минає вас. Бондар гукає через плече, що хотів тільки зігрітися, і стражник із редькою записує й це."
+    }
+  }
+}

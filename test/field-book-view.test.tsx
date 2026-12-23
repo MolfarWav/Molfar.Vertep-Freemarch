@@ -74,6 +74,65 @@ describe("the field book page", () => {
     expect(ph).toContain(en["field.pl.show"]);
   });
 
+  test("one the world forgot, one only heard of and a wrong rumour read plainly, in both languages", () => {
+    const st = g.st as any;
+    const home = st.places.find((p: any) => p.kind === "village");
+    const lord = st.people.filter((p: any) => p.role === "lord").at(-1);
+    st.field.people.t900 = { opened: [{ t: null, how: "met" }, { t: 1440, how: "talked" }], last: { t: 2880, name: "Osyp Reed", role: "townsfolk", trade: "smith", sex: "m", home: home.id, homeName: home.name, race: "human", talks: 1, first: 1440, last: 1440, tier: 1, traits: [] } };
+    st.field.people[lord.id] = { opened: [{ t: 1500, how: "heard", by: "rumour", at: home.id }] };
+    st.field.news = [{ id: "d1", t: 1500, at: home.id, k: "hunt", place: null, who: lord.id }, { id: "d2", t: 1500, at: home.id, k: "raid", place: home.id, real: "p1", fixed: 4400 }];
+    const heard = lord.met ? null : personCards(st).find((c) => c.id === lord.id)!;
+    const gone = personCards(st).find((c) => c.id === "t900")!;
+    const html = renderToStaticMarkup(<PersonEntry card={gone} onBack={() => undefined} />);
+    expect(html).toContain("Osyp Reed");
+    expect(html).toContain(en["field.away.lost"].replace("{n}", "3"));
+    expect(html).toContain(en["field.p.towardThen"]);
+    expect(html).toContain(en["field.sources"]);
+    expect(html).toContain(en["field.note"]);
+    expect(html).not.toContain("undefined");
+    if (heard) {
+      const hh = renderToStaticMarkup(<PersonEntry card={heard} onBack={() => undefined} />);
+      expect(hh).toContain(en["field.p.level.heard"]);
+      expect(hh).toContain(en["field.by.rumour"].replace("{place}", home.name));
+      expect(hh).toContain(en["field.news"]);
+    }
+    home.found = true;
+    const ph = renderToStaticMarkup(<PlaceEntry card={placeCards(st).find((c) => c.id === home.id)!} onBack={() => undefined} onShow={() => undefined} />);
+    expect(ph).toContain("<s>");
+    expect(ph).toContain(en["field.news.wrong"].replace("{n}", "4"));
+    expect(ph).not.toContain(st.places.find((p: any) => p.id === "p1").name === home.name ? "\u0000" : "p1");
+    // the grids draw them too
+    expect(renderToStaticMarkup(<FieldBook paged={false} start="people" />)).toContain("Osyp Reed");
+    delete st.field.news;
+    delete st.field.people.t900;
+  });
+
+  test("a group's mood is a whole sentence for every word, and a lair says who lives there only once seen", () => {
+    const guild = groupCards(g.st).find((c) => c.id === "guild")!;
+    for (const [mood, word] of [[-100, "hostile"], [-20, "unfriendly"], [0, "neutral"], [20, "friendly"], [100, "allied"]] as const) {
+      const w = ["hostile", "unfriendly", "neutral", "friendly", "allied"][L.standingTier(mood) + 2];
+      if (Math.abs(mood) !== 20) expect(w).toBe(word);
+      expect(renderToStaticMarkup(<GroupEntry card={{ ...guild, mood }} onBack={() => undefined} onPlace={() => undefined} />)).toContain(en[`field.g.mood.${w}`]);
+    }
+    const l = (g.st as any).lairs[0];
+    l.found = true;
+    const card = placeCards(g.st).find((c) => c.id === l.id)!;
+    const html = renderToStaticMarkup(<PlaceEntry card={card} onBack={() => undefined} onShow={() => undefined} />);
+    expect(html).toContain(en["field.pl.lairFound"]);
+    expect(html).not.toContain(en["field.pl.show"]);
+    expect(renderToStaticMarkup(<PlaceEntry card={{ ...card, lair: "wolves", level: 1 }} onBack={() => undefined} onShow={() => undefined} />)).toContain(en["field.pl.lair.wolves"]);
+  });
+
+  test("every line the book can say has its words in both languages", () => {
+    const uk = strings.uk as Record<string, string>;
+    const keys = [
+      ...(["people", "groups", "places"] as const).flatMap((sec) => L.BOOK_HOWS[sec].map((h: string) => `field.how.${{ people: "p", groups: "g", places: "pl" }[sec]}.${h}`)),
+      ...L.BOOK_BY.map((b: string) => `field.by.${b}.plain`), "field.by.rumour", "field.by.talk",
+      "field.pl.lair.robbers", ...Object.keys(L.PACKS).map((f) => `field.pl.lair.${f}`),
+    ];
+    for (const k of keys) for (const d of [en, uk]) expect(d[k]?.length, k).toBeGreaterThan(2);
+  });
+
   test("the dock has the field book, with a dot while something in it is new", () => {
     const html = renderToStaticMarkup(<Dock section="place" unseen={false} moreOpen={false} onMore={() => undefined} />);
     expect(html).toContain(en["nav.book"]);

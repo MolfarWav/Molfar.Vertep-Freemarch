@@ -1,0 +1,184 @@
+{
+  "id": "four-masters-in-a-week",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "Four masters in a week", "uk": "Чотири хазяї за тиждень" },
+  "asker": { "en": "An inn's cook with a ladle", "uk": "Куховарка заїзду з ополоником" },
+  "trouble": {
+    "en": "Every night the inn gets lost at dice. I've had four masters this week, and not one paid me for so much as an onion. They're sitting down again tonight. Do something, or I'll do it with this ladle.",
+    "uk": "Щоночі цей заїзд програють у кості. За тиждень у мене було чотири хазяї, і жоден не заплатив навіть за цибулину. Увечері знову сядуть. Зробіть щось, бо зроблю я, оцим ополоником."
+  },
+  "truth": {
+    "en": "A moneylender is on his way, and whoever owns the inn that day pays its hidden debt. Everyone who finds out hurries to get rid of it.",
+    "uk": "Їде лихвар, і хто того дня буде господарем заїзду, той сплатить його прихований борг. Кожен, хто дізнається, поспішає його здихатися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The cook stands in the middle of the common room, pointing her ladle at an empty chair. That is the master's. It has not had time to get warm since the start of the week. At the long table men are already shaking a leather cup.",
+        "uk": "Куховарка стоїть посеред зали й тицяє ополоником у порожній стілець. То хазяйський. Від початку тижня він не встиг і нагрітися. За довгим столом уже торохтять шкіряним кухликом."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand by the table and study the throws", "uk": "Стати біля столу й придивитися до кидків" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The stake is the inn itself, and the low throw goes free. The winner gets the keys, turns pale and orders something strong.", "uk": "На кону сам заїзд, а менший кидок виходить сухим. Переможець отримує ключі, блідне й замовляє чогось міцного." },
+          "bad": { "en": "The rules are chalked on the table and smeared by elbows. You follow them as far as the second round.", "uk": "Правила написано крейдою на столі й затерто ліктями. Розбираєтеся ви в них рівно до другого кола." }
+        },
+        {
+          "label": { "en": "Ask the cook for supper and the whole story", "uk": "Попросити в куховарки вечерю й усю історію" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "Over dumplings she counts them off: a carter, a dyer, a widow, a man with a ferret. All came in happy and left relieved.", "uk": "За варениками вона загинає пальці: візник, красильник, вдова, чоловік із тхором. Усі сідали веселі, а вставали з полегшею." },
+          "bad": { "en": "She takes the request for a complaint about her cooking. The dumplings come without the story, and cold.", "uk": "У проханні їй вчувається скарга на її куховарство. Вареники приносить без історії та ще й холодні." }
+        },
+        { "label": { "en": "Say that other men's dice are their own affair", "uk": "Сказати, що чужі кості то чужий клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Tonight's master is a carter. He has just thrown the lowest possible and sprung up for joy, only to be told that the throw does not count, because the cup slipped. He looks ready to cry. The others nod solemnly.",
+        "uk": "Сьогодні за хазяїна візник. Щойно викинув найменше, що тільки буває, і підскочив з радощів, а йому кажуть, що кидок не лічиться, бо кухлик вислизнув. Візник ось-ось заплаче. Решта поважно кивають."
+      },
+      "options": [
+        {
+          "label": { "en": "Feel the weight of the dice in your palm", "uk": "Зважити кубики на долоні" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Lead on the wrong side. These are made to fall small. Somebody has spent real care on never winning.", "uk": "Свинець залито не з того боку. Ці кубики падають на мале. Хтось добряче постарався ніколи не вигравати." },
+          "bad": { "en": "Six hands grab your wrist. Touching another man's dice, it seems, is how one steals his bad luck.", "uk": "У ваше зап'ястя вчіплюються шість рук. Торкати чужі кубики, виявляється, означає красти чуже нещастя." }
+        },
+        {
+          "label": { "en": "Call a halt and demand honest rules", "uk": "Зупинити гру й зажадати чесних правил" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "They obey at once, grateful for any delay. The carter kisses your sleeve.", "uk": "Слухаються миттю, раді будь-якій затримці. Візник цілує вам рукав." },
+          "bad": { "en": "Honest rules, they say, are what winners want. You have just been spotted as winners.", "uk": "Чесних правил, кажуть, хочуть ті, кому щастить. Тепер вас записали в щасливчики." }
+        },
+        {
+          "label": { "en": "Buy your way onto the bench", "uk": "Купити собі місце на лаві" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "Squeezed between two players, you hear one mutter to the other: “Before he gets here, or it's you that pays.”", "uk": "Затиснуті між двома гравцями, ви чуєте, як один бурчить другому: «Поки той не приїхав, бо платитимеш ти»." }
+        }
+      ]
+    },
+    {
+      "only_if": "suspected",
+      "scene": {
+        "en": "The players have put you out into the yard as dangerously lucky people. Through the window you watch each of them study the ceiling before he throws, praying. Above the stable a shutter creaks, and somebody sneezes.",
+        "uk": "Гравці виставили вас на подвір'я як людей небезпечно щасливих. У вікно видно, як кожен перед кидком дивиться в стелю й молиться. Над стайнею рипить віконниця, і хтось чхає."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb the wall toward the sneeze", "uk": "Видертися по стіні на звук чхання" },
+          "approach": "survival", "stake": "wound", "gives": "lead",
+          "good": { "en": "In the loft window a pair of old boots is just being drawn inside. Hay sticks to them.", "uk": "У горищному віконці якраз хтось утягує пару старих чобіт, обліплених сіном." },
+          "bad": { "en": "The gutter comes away in your hand. You sit down in the manure heap and hear a second sneeze.", "uk": "Ринва лишається у вас у руці. Ви сідаєте в купу гною й чуєте згори друге «апчхи»." }
+        },
+        {
+          "label": { "en": "Wait at the trough for the first loser", "uk": "Дочекатися біля корита першого, хто програє" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He comes out singing. Asked why, he says only that the old master was the cleverest of them all, to get out first.", "uk": "Він виходить, співаючи. На ваше «чого б це» відказує тільки, що старий хазяїн найрозумніший: вискочив перший." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The game breaks up toward morning. The newest owner is the dyer's widow, who sits with the keys in her lap, not moving. The cook sweeps around her. On the flour by the back door there are boot prints leading to the stable.",
+        "uk": "Під ранок гра розходиться. Нова господиня, красильникова вдова, сидить із ключами на колінах і не ворушиться. Куховарка замітає довкола неї. На борошні біля задніх дверей сліди чобіт у бік стайні."
+      },
+      "options": [
+        {
+          "label": { "en": "Trace the floury prints", "uk": "Пройти по борошняних слідах" },
+          "approach": "survival", "stake": "time", "gives": "lead",
+          "good": { "en": "They go up the loft ladder and do not come down. Beside it stands a plate, licked clean.", "uk": "Вони ведуть на горище по драбині й назад не спускаються. Поруч стоїть вилизана миска." },
+          "bad": { "en": "The hens have walked the same road since. You follow a speckled one a surprisingly long way.", "uk": "Після того тією ж дорогою пройшлися кури. Ви напрочуд довго йдете за рябою." }
+        },
+        {
+          "label": { "en": "Help the cook put the room to rights", "uk": "Допомогти куховарці прибрати залу" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "Between benches she admits that she orders the flour, mends the roof and pays the tax man. Masters only sit.", "uk": "Переставляючи лави, вона зізнається, що й борошно замовляє, і дах латає, і податки носить. Хазяї тільки сидять." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Deep in the hay of the loft lies the man who owned the inn before all this started. He has a blanket, a sausage and no wish to come down. “I lost it fair,” he says, and pulls straw over his head.",
+        "uk": "Глибоко в сіні на горищі лежить той, хто тримав заїзд до всієї цієї веремії. Має рядно, кільце ковбаси й жодного бажання злазити. «Програв чесно», каже й нагортає солому на голову."
+      },
+      "options": [
+        {
+          "label": { "en": "Order him out in your sternest voice", "uk": "Наказати вилізти найсуворішим голосом" },
+          "approach": "leadership", "stake": "wound", "gives": "truth", "risks": "rift",
+          "good": { "en": "Up he comes like a recruit. A note fell due, he says; the lender rides in any day now, and the keys carry the debt.", "uk": "Підхоплюється, мов рекрут. Настав строк розписки, каже, лихвар буде з дня на день, а борг іде разом із ключами." },
+          "bad": { "en": "He bolts, the two of you collide at the ladder, and both descend the quick way.", "uk": "Він кидається навтьоки, ви стикаєтеся біля драбини й спускаєтеся разом найкоротшим шляхом." }
+        },
+        {
+          "label": { "en": "Tell him you know why nobody wants to win", "uk": "Сказати, що знаєте, чому ніхто не хоче вигравати" },
+          "needs": "clue", "stake": "time", "gives": "truth",
+          "good": { "en": "He groans and hands over the sausage as if it were a surrender. A debt comes with the keys, and he ran first.", "uk": "Він стогне й віддає ковбасу, наче здає фортецю. Разом із ключами переходить борг, а він утік перший." }
+        },
+        {
+          "label": { "en": "Sit in the hay until he wants company", "uk": "Посидіти в сіні, доки йому не стане нудно" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "By the second hour he asks if the cook is angry. Very. He asks if she has found the loose brick. What loose brick?", "uk": "Через годину-другу питає, чи куховарка сердиться. Ще й як. А чи знайшла вона хитку цеглину? Яку цеглину?" }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A boy runs in: a grey man with a cashbox on a mule has been asking the way to the inn. Benches scrape. Every former master finds that he has business elsewhere. By the stove one brick sits loose. The cook plants herself in the doorway with the ladle.",
+        "uk": "Вбігає хлопчисько: якийсь сивий на мулі, зі скринькою, питав дорогу до заїзду. Гримлять лави. У кожного колишнього хазяїна раптом справи деінде. Біля печі хитається одна цеглина. Куховарка стає в дверях з ополоником."
+      },
+      "options": [
+        {
+          "label": { "en": "Pull the brick and read the paper behind it", "uk": "Витягти цеглину й прочитати, що за нею" },
+          "needs": "lead", "stake": "time", "gives": "deal",
+          "good": { "en": "A note for a new roof, a cellar and a great many barrels, signed by the man in the hay. The sum can be argued with.", "uk": "Розписка за новий дах, льох і силу-силенну бочок, підписана мешканцем сіна. Про суму ще можна посперечатися." }
+        },
+        {
+          "label": { "en": "Make every former owner stay and face it", "uk": "Змусити всіх колишніх хазяїв лишитися" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "They sit back down one by one, a man with a ferret last, and argue about who drank what under whose rule.", "uk": "Сідають назад по одному, останнім якийсь чоловік із тхором, і сперечаються, за чийого панування що випито." },
+          "bad": { "en": "One of them, a stout widow, goes out through the window. She is surprisingly quick for her size.", "uk": "Одна огрядна вдова вилазить у вікно. Як на таку поставу, напрочуд швидко." }
+        },
+        {
+          "label": { "en": "Ask the cook what she would do with an inn", "uk": "Спитати куховарку, що б вона робила з заїздом" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "Fix the stove, sack the dice, raise the price of dumplings. She answers so fast that she must have been thinking of it for years.", "uk": "Полагодила б піч, викинула б кості, підняла б ціну на вареники. Відповідає так швидко, ніби обдумувала це роками." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The grey man sets his box on the table, takes out a paper and asks, very politely, who is master here. All eyes go to you. The cup of dice stands within everybody's reach.",
+      "uk": "Сивий ставить скриньку на стіл, дістає папір і дуже чемно питає, хто тут господар. Усі дивляться на вас. Кухлик із кістками стоїть так, що кожен дотягнеться."
+    },
+    "options": [
+      { "label": { "en": "Split the debt among all who held the keys", "uk": "Поділити борг між усіма, хто тримав ключі" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Pick the moneylender's sum to pieces", "uk": "Розібрати лихварів рахунок по кісточках" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "For a fee, let the cook “win” inn and debt", "uk": "За плату дати куховарці «виграти» заїзд із боргом" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The sum shrinks to something a kitchen can carry. The cook gets the keys, sits in the master's chair and stays there long enough to warm it. Her first act is to pay your fee, and her second is to drop the dice into the soup pot.",
+      "uk": "Борг усихає до такого, що кухня здужає. Куховарка бере ключі, сідає в хазяйське крісло й сидить, доки воно не нагріється. Спершу вона платить вам, а тоді вкидає кубики в казан."
+    },
+    "part": {
+      "en": "The moneylender agrees to wait and takes a ham on account. The cook runs the place, and the former masters work off their shares by turns. She counts your pay out from the flour jar.",
+      "uk": "Лихвар згоден зачекати, а в рахунок боргу бере окіст. Куховарка порядкує в заїзді, колишні хазяї відробляють їй по черзі. Вам вона відлічує платню з горщика з-під борошна."
+    },
+    "fail": {
+      "en": "Somebody pushes the keys into your hands, and the whole room steps back. It takes until dawn to talk your way out of owning an inn. The cook does not offer breakfast.",
+      "uk": "Хтось устромляє вам ключі в руки, і вся зала відступає на крок. До світанку доводите, що заїзд не ваш. Сніданку куховарка не пропонує."
+    },
+    "dark": {
+      "en": "The cook throws high, shrieks with delight and calls herself mistress before she has read a line. You take your cut from the relieved and leave by the back door while the grey man unrolls his paper.",
+      "uk": "Куховарка викидає найбільше, верещить з утіхи й називається господинею, ще не прочитавши ні рядка. Ви берете своє з тих, кому відлягло, і йдете задніми дверима, поки сивий розгортає папір."
+    },
+    "refused": {
+      "en": "Behind you the leather cup rattles, somebody groans at his good luck, and the ladle comes down on the table.",
+      "uk": "За спиною торохтить шкіряний кухлик, хтось стогне, бо знов пощастило, і ополоник гепає об стіл."
+    }
+  }
+}

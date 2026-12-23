@@ -1,0 +1,95 @@
+{
+  "id": "the-honest-thief",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A thief who says thank you", "uk": "Злодій, що дякує" },
+  "asker": { "en": "A pedlar with a strongbox", "uk": "Крамар зі скринею" },
+  "trouble": {
+    "en": "Somebody opens my strongbox at this inn every time I fall asleep. And every time, it is all back by morning, with a polite little note. Polite! I would rather be robbed properly than laughed at.",
+    "uk": "У цьому заїзді хтось щоразу відмикає мою скриню, тільки-но я засну. І щоразу до ранку все на місці, ще й із чемною записочкою. Чемною! Краще б мене обікрали як слід, ніж отак глузували."
+  },
+  "truth": {
+    "en": "A locksmith's apprentice is practising on every lock his master ever made, for his master's test. He returns everything because he is honest, and leaves notes because he was brought up well.",
+    "uk": "Учень слюсаря тренується на всіх замках, які будь-коли зробив його майстер, бо скоро в нього іспит. Усе вертає, бо чесний, а записки лишає, бо добре вихований."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The pedlar spreads the notes on a cart tail like evidence: “Thank you, all is returned. The lid hinge squeaks.” “Thank you again. The second lock is better.” The strongbox is heavy, iron-bound, with two locks stamped with a maker's mark. Last time the pedlar slept on top of it. The note came anyway.",
+        "uk": "Крамар розкладає записки на задку воза, як докази: «Дякую, усе повернено. Завіса на кришці рипить». «Ще раз дякую. Другий замок кращий». Скриня важка, окута залізом, із двома замками з клеймом майстра. Минулого разу крамар спав просто на ній. Записка все одно з'явилася."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the notes closely and study the hand", "uk": "Уважно прочитати записки й придивитися до почерку" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "A careful hand that learned its letters late, and every note speaks of the locks, never of the goods. Whoever it is cares for the iron, not the silver.", "uk": "Старанний почерк людини, що пізно вчилася грамоти, і в кожній записці мова лише про замки, ані слова про крам. Хто б це не був, йому цікаве залізо, а не срібло." },
+          "bad": { "en": "You hold the notes to the light, sniff them, turn them over. The pedlar watches as if you might start eating them.", "uk": "Ви роздивляєтеся записки проти світла, нюхаєте, перевертаєте. Крамар дивиться на вас так, ніби ви от-от почнете їх їсти." }
+        },
+        {
+          "label": { "en": "Stand the grooms a round and listen", "uk": "Пригостити конюхів і послухати" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "Over the second mug the grooms mention a lanky lad from the village locksmith's, who drops by with a bag of tools and asks everybody about their locks.", "uk": "За другим кухлем конюхи згадують худорлявого хлопця від сільського слюсаря, що заходить сюди з торбою інструментів і в усіх розпитує про замки." }
+        },
+        { "label": { "en": "Advise him to sleep with one eye open, and leave", "uk": "Порадити спати одним оком і піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The pedlar wants the thief caught in the act, and he also wants to sleep, and he cannot have both. The strongbox stands in the stable between a drowsy mule and a heap of straw. Over the door hangs a lantern that the grooms say is never lit.",
+        "uk": "Крамар хоче впіймати злодія на гарячому й хоче виспатися, а разом так не буває. Скриня стоїть у стайні, між сонним мулом і купою соломи. Над дверима висить ліхтар, який, за словами конюхів, ніколи не запалюють."
+      },
+      "options": [
+        {
+          "label": { "en": "Burrow into the straw by the strongbox and wait", "uk": "Заритися в солому біля скрині й чекати" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "You wait long enough to learn every snore of the mule. Then a shadow slips in, kneels by the box and lays out little tools in a neat row.", "uk": "Ви чекаєте так довго, що вивчаєте кожне хропіння мула. А тоді прослизає тінь, стає навколішки біля скрині й розкладає дрібні інструменти охайним рядочком." },
+          "bad": { "en": "The straw tickles, the mule sneezes, and you sneeze back. Whoever was coming has heard the whole conversation.", "uk": "Солома лоскоче, мул чхає, і ви чхаєте у відповідь. Хто б не йшов сюди, цю розмову він чув від початку до кінця." }
+        },
+        {
+          "label": { "en": "Tie a bell under the lid", "uk": "Прив'язати під кришкою дзвоник" },
+          "approach": "tactics", "stake": "standing", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The bell rings once, very late, and stops at once, as if a hand closed on it. When you get there, a lad stands with the bell in his fist and an apology ready.", "uk": "Дзвоник дзенькає один раз, дуже пізно, і враз змовкає, ніби його стиснула рука. Коли ви прибігаєте, там стоїть хлопець із дзвоником у кулаці й готовими вибаченнями." },
+          "bad": { "en": "The mule finds the bell before anyone else does and rings it until morning. The inn is not grateful.", "uk": "Дзвоник першим знаходить мул і дзеленчить ним до самого ранку. Заїзд вам за це не вдячний." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "One way or another, the grooms have caught the thief: a skinny lad with burnt fingers and a roll of picks, who is very sorry. He took nothing, he only wanted to see if he could. The pedlar, in his nightshirt, is shouting for the reeve. The lad keeps glancing at the maker's mark on the lock.",
+        "uk": "Так чи інак, конюхи впіймали злодія: худого хлопця з попеченими пальцями й скруткою відмичок, якому дуже соромно. Він нічого не взяв, хотів тільки перевірити, чи вийде. Крамар у нічній сорочці кличе старосту. Хлопець раз у раз зиркає на клеймо на замку."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him whose mark that is", "uk": "Спитати, чиє це клеймо" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "His master's. The test is soon: open the master's best lock or go back to sweeping the forge. So he practises on every lock the master ever sold.", "uk": "Його майстра. Скоро іспит: відімкни найкращий майстрів замок або вертайся мести кузню. Тож він тренується на всіх замках, які майстер будь-коли продав." },
+          "bad": { "en": "He hears an accusation in it and shuts up like a lock himself. The pedlar takes the silence for a confession.", "uk": "Він чує в запитанні звинувачення й замикається, наче сам став замком. Крамар сприймає мовчанку за зізнання." }
+        },
+        {
+          "label": { "en": "Try his picks on the lock yourselves", "uk": "Самим спробувати його відмички на замку" },
+          "approach": "thievery", "stake": "wound", "gives": "won",
+          "good": { "en": "Nothing gives for you. The lad cannot bear it, shows you how, and the lock opens like a mouth. Even the pedlar is impressed despite himself.", "uk": "У вас нічого не піддається. Хлопець не витримує, показує, як треба, і замок розкривається, мов рот. Навіть крамар мимоволі вражений." },
+          "bad": { "en": "A pick snaps and its tip goes into your thumb. The lad winces, more for the pick than for you.", "uk": "Відмичка ламається, і її кінчик впивається вам у великий палець. Хлопець кривиться, більше через відмичку, ніж через вас." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The reeve is coming, yawning, with a stick. The pedlar wants the lad flogged for insolence. The lad stands with his picks and his scraps of paper and says he would rather be flogged than miss the test. The strongbox, for the record, is full.",
+      "uk": "Іде староста, позіхаючи, з ціпком. Крамар хоче, щоб хлопця відшмагали за зухвалість. Хлопець стоїть зі своїми відмичками й папірцями й каже, що хай краще шмагають, аби лиш не пропустити іспиту. Скриня, до речі, повна."
+    },
+    "options": [
+      { "label": { "en": "Bargain: he mends the pedlar's locks for nothing", "uk": "Сторгуватися: хлопець задарма полагодить крамареві замки" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Ask the reeve to let him off with a warning", "uk": "Попросити старосту обмежитися докором" }, "kind": "safe" },
+      { "label": { "en": "Hand the lad over and claim the pedlar's thanks", "uk": "Віддати хлопця й попросити в крамаря подяки" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The lad oils the hinge, fits a third lock of his own and swears the box is now the hardest in the yard. The pedlar, flattered, pays you and orders a lock from the lad's master, to be fitted by the lad. The reeve goes back to bed.", "uk": "Хлопець змащує завісу, ставить третій замок власної роботи й божиться, що тепер ця скриня найміцніша в усьому заїзді. Улещений крамар платить вам і замовляє замок у хлопцевого майстра, а ставити його доручає хлопцеві. Староста йде досипати." },
+    "part": { "en": "The reeve wags a finger, the lad promises to practise on gates and barns from now on, and the pedlar grumbles that nobody takes theft seriously any more. He pays you a little, as if it hurt.", "uk": "Староста сварить пальцем, хлопець обіцяє відтепер тренуватися на воротах і клунях, а крамар бурчить, що ніхто вже не сприймає крадіжок серйозно. Платить він вам небагато й ніби з болем." },
+    "fail": { "en": "The reeve has had no sleep either and is in no mood. The lad is led away by the ear, his picks in the reeve's pocket, and the pedlar says he can manage the rest himself.", "uk": "Староста теж не виспався й не в гуморі. Хлопця ведуть за вухо, відмички в старости в кишені, а крамар каже, що далі впорається сам." },
+    "dark": { "en": "The lad is taken, and the pedlar, delighted, rewards your vigilance. On the way out you pass the locksmith's forge, and the master watches you from his anvil for a long time.", "uk": "Хлопця забирають, а захоплений крамар винагороджує вашу пильність. Виїжджаючи, ви минаєте кузню, і майстер довго дивиться на вас від ковадла." },
+    "refused": { "en": "The pedlar shouts after you that nobody cares for honest trade. In the morning he will find another note.", "uk": "Крамар кричить услід, що чесна торгівля нікого не обходить. А зранку знайде ще одну записку." }
+  }
+}

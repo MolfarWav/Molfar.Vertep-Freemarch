@@ -5,7 +5,7 @@
 import { expect, test } from "bun:test";
 import * as B from "../plugins/battle/plugin.js";
 import * as L from "../plugins/land/plugin.js";
-import { skillsShown } from "../src/game/field-book";
+import { creatureSkillsKnown, skillsShown } from "../src/game/field-book";
 
 // A pack on an open field, every figure off it but those placed; `who` moves first.
 function pack(family: string, place: Record<string, [number, number]>, who: string, strength = 7) {
@@ -143,4 +143,16 @@ test("the book shows the skills seen, and every one of them once the creature is
   expect(skillsShown(["venom", "web"], [], 0)).toEqual({ shown: [], hidden: 2 });
   expect(skillsShown(["venom", "web"], ["web"], 1)).toEqual({ shown: ["web"], hidden: 1 });
   expect(skillsShown(["venom", "web"], [], 2)).toEqual({ shown: ["venom", "web"], hidden: 0 });
+});
+
+test("the battle card counts what a creature did in this fight before the book has it", () => {
+  const id = L.creaturesOf("wolves").big.id;
+  const all: string[] = (L.CREATURES as any)[id].skills;
+  const st: any = { field: { creatures: {} }, party: { sheet: L.newSheet("hunter", {}) } };
+  expect(creatureSkillsKnown(st, id)).toEqual({ shown: [], hidden: all.length });
+  expect(creatureSkillsKnown(st, id, [all[0]])).toEqual({ shown: [all[0]], hidden: all.length - 1 });
+  st.field.creatures[id] = { met: 1, wins: 99, skills: [] };
+  expect(creatureSkillsKnown(st, id)).toEqual({ shown: all, hidden: 0 });
+  // a kind without skills, or none at all, says nothing
+  expect(creatureSkillsKnown(st, "nobody")).toEqual({ shown: [], hidden: 0 });
 });

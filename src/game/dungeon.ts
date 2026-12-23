@@ -55,7 +55,7 @@ const modsOf = () => {
   const sheet = game().st.party.sheet;
   return { scouting: L.checkMod(sheet, "scouting"), thievery: L.checkMod(sheet, "thievery") };
 };
-const ENTER_ERRORS = ["far", "cleared", "dead", "paused", "hurt"];
+const ENTER_ERRORS = ["far", "cleared", "dead", "paused", "hurt", "escorting"];
 const STEP_ERRORS = ["fight", "outside", "far", "wall", "locked", "trap", "empty", "unknown", "guarded", "cleared", "inside", "used", "no stairs", "no door", "no trap", "no box", "no feature", "no fight"];
 const key = (e: string) => e.replace(/ /g, "_");
 

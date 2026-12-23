@@ -1,0 +1,250 @@
+{
+  "id": "the-house-beyond-the-stream",
+  "size": "matter",
+  "doors": ["board", "road"],
+  "title": { "en": "The house beyond the stream", "uk": "Хата за потоком" },
+  "asker": { "en": "A sister with a covered basket", "uk": "Сестра з накритим кошиком" },
+  "trouble": {
+    "en": "I carry bread to the sick ones over the water. Nobody leaves loaves on the stone now, and tonight the village means to set their roof alight. I have a basket and two sore feet. Come with me.",
+    "uk": "Я ношу хліб недужим за водою. На камінь більше ніхто не кладе ані скоринки, а вночі село збирається пустити їм під стріху вогонь. У мене тільки кошик і натруджені ноги. Ходімо зі мною."
+  },
+  "truth": {
+    "en": "The thatcher who shouts loudest for fire has found a pale patch on his own arm. He believes that once the house is ash, there will be no place waiting for him.",
+    "uk": "Покрівельник, що найгучніше кричить про вогонь, знайшов у себе на руці білу пляму. Йому здається: згорить та хата, і не буде куди його самого відвести."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The sister lifts the cloth: yesterday's loaves, hard as tiles. Beyond the stream smoke rises from a low house for those with the wasting sickness. On this side men dip rags in tar, and a thatcher explains loudly how straw catches. He would know.",
+        "uk": "Сестра підіймає рушник: учорашні буханці тверді, як черепиця. За потоком димить низька хата, де доживають ті, кого сушить недуга. По цей бік чоловіки мочать ганчір'я в смолі, а покрівельник голосно пояснює, як займається солома. Йому видніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Cross the stepping stones with her basket", "uk": "Перейти з її кошиком по каменях" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "An old woman takes the bread through a cloth and asks, politely, whether the fire will come before supper or after.", "uk": "Стара бере хліб крізь хустину й чемно питає, коли чекати вогню: до вечері чи вже після." }
+        },
+        {
+          "label": { "en": "Loiter by the tar barrel and listen", "uk": "Постовбичити біля смоляної бочки" },
+          "approach": "stealth", "stake": "standing", "gives": "heard", "risks": "noticed",
+          "good": { "en": "The thatcher was the last to leave bread there, not a month ago. Now he calls the others soft for ever having done it.", "uk": "Покрівельник сам носив туди хліб ще місяць тому. Тепер обзиває інших м'якотілими за те, що носили." },
+          "bad": { "en": "A man wipes a tarry rag on your boots and wants to know where you stand.", "uk": "Якийсь дядько витирає смоляну шмату об ваш чобіт і питає, за кого ви." }
+        },
+        { "label": { "en": "Leave the village to settle its own fear", "uk": "Лишити село наодинці з його страхом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the well the women fill pails and keep their children inside their skirts. One tells how her grandmother's hamlet emptied house by house. Nobody here is wicked. They have counted their little ones and got frightened.",
+        "uk": "Біля криниці жінки набирають воду й тримають малих коло спідниць. Одна розповідає, як бабине село пустіло двір за двором. Злих тут немає. Вони перерахували своїх дітей і злякалися."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell them truly how such sickness passes", "uk": "Чесно пояснити, як чіпляється ця хвороба" },
+          "approach": "healing", "stake": "time", "gives": "honest", "risks": "sour",
+          "good": { "en": "Not by a glance, not by bread laid on a stone. They ask again about the bread, and then a third time, and believe you a little.", "uk": "Не через погляд і не через хліб на камені. Про хліб перепитують двічі, потім утретє, і трохи таки вірять." },
+          "bad": { "en": "You use the words healers use. The mothers hear only the long ones and gather up their pails.", "uk": "Ви сиплете лікарськими словами. Матері чують самі довгі й підхоплюють відра." }
+        },
+        {
+          "label": { "en": "Ask who first spoke of burning", "uk": "Дізнатися, хто перший заговорив про вогонь" },
+          "approach": "lore", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The thatcher, one morning, out of nowhere. His wife stands by the well and, hearing this, spills half a pail on her own shoes.", "uk": "Покрівельник, одного ранку, ні з того ні з сього. Його жінка стоїть тут же й, почувши це, хлюпає піввідра собі на черевики." },
+          "bad": { "en": "Each woman points at her neighbour, and the neighbour points at you.", "uk": "Кожна киває на сусідку, а сусідка вже на вас." }
+        },
+        {
+          "label": { "en": "Buy flour so the sister can bake afresh", "uk": "Купити борошна, щоб сестра напекла свіжого" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The miller's girl weighs it out and slips in an extra handful when her mother looks away.", "uk": "Мірошникова дівчина відважує мішечок і, поки мати не бачить, підсипає ще жменю." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "The thatcher's wife draws you behind a woodpile. Lately he washes after dark, she says, and ties the right sleeve at the wrist. In bed, too. She has asked nothing. She is afraid he would answer.",
+        "uk": "Покрівельникова жінка відводить вас за стос дров. Віднедавна, каже, чоловік миється тільки поночі, а правий рукав зав'язує на зап'ясті. І спить так. Вона не питала. Боїться, що відповість."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her to bring you the washing cloth", "uk": "Попросити в неї рушник, яким він витирається" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "It smells of lye and of scraping. Someone has been trying to scrub a thing off.", "uk": "Рушник тхне лугом і протертий мало не до дірок. Хтось щосили щось із себе здирав." }
+        },
+        {
+          "label": { "en": "Promise her nothing will be shouted aloud", "uk": "Пообіцяти, що кричати про це не станете" },
+          "approach": "healing", "stake": "standing", "gives": "ally", "risks": "shaken",
+          "good": { "en": "She wipes her face with her apron and says that when the time comes, she will stand on your side of him.", "uk": "Вона втирається фартухом і каже: як дійде до діла, стане коло нього з вашого боку." },
+          "bad": { "en": "Your careful voice frightens her worse. She thinks you already know it is the worst.", "uk": "Ваш обережний голос лякає її ще дужче: вона вирішує, що все вже найгірше." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The thatcher hands out torches like a host with spoons. He is sweating by the tar fire, yet his right sleeve stays tied at the wrist. He takes everything with the left, clumsily, and drops the bundle twice.",
+        "uk": "Покрівельник роздає смолоскипи, мов господар ложки на толоці. Біля вогню з нього ллє, а правий рукав туго зав'язаний на зап'ясті. Усе бере лівою, незграбно, і двічі губить оберемок."
+      },
+      "options": [
+        {
+          "label": { "en": "Toss him a heavy sheaf on his right side", "uk": "Кинути йому важкий сніп з правого боку" },
+          "approach": "evasion", "stake": "wound", "gives": "lead", "risks": "suspected",
+          "good": { "en": "He catches it by habit, the sleeve rides up, and something pale shows before he claps his other hand over it.", "uk": "Він за звичкою ловить, рукав задирається, і щось біліє, доки він не накриває це долонею." },
+          "bad": { "en": "The sheaf takes you along with it into the thorn hedge.", "uk": "Сніп тягне вас за собою просто в терновий тин." }
+        },
+        {
+          "label": { "en": "Help him tar the torches and chat", "uk": "Мочити з ним смолоскипи й гомоніти" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He talks of roofs he has laid, and says a man ought to finish his work before he is carried anywhere.", "uk": "Він балакає про перекриті стріхи й каже, що чоловік мусить докінчити роботу, поки його кудись не повели." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You cross the water. The sick sit in a row and carve spoons to earn their salt. On the handle of each is a small notched leaf. You saw that leaf today on the village tables: a pedlar sells them and never says whose they are.",
+        "uk": "Ви переходите потік. Хворі сидять рядком і стружуть ложки, щоб заробити на сіль. На кожному держачку вирізаний зубчастий листочок. Такий самий ви нині бачили на сільських столах: їх продає крамар-ходак і не каже, чиї вони."
+      },
+      "options": [
+        {
+          "label": { "en": "Match a village spoon to the carver's knife", "uk": "Звірити сільську ложку з ножем різьбярки" },
+          "approach": "scouting", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "A nick in the blade leaves the same scratch on every leaf. The village has eaten porridge from these hands for years.", "uk": "Щербина на лезі лишає ту саму риску на кожному листку. Село роками їсть кашу з цих рук." },
+          "bad": { "en": "The leaves all look alike until your eyes ache. The carver offers you a spoon to take away and study.", "uk": "Листочки всі на одне лице, аж очі ріже. Різьбярка пропонує взяти ложку з собою й роздивлятися досхочу." }
+        },
+        {
+          "label": { "en": "Dress the old carver's cracked hands", "uk": "Перев'язати різьбярці потріскані руки" },
+          "approach": "healing", "stake": "standing", "gives": "won", "risks": "shaken",
+          "good": { "en": "Nobody has held her fingers in years. She says nothing and carves you a leaf as big as a palm.", "uk": "Її пальців давно ніхто не брав у долоні. Вона мовчить і вирізує вам листок завбільшки з долоню." },
+          "bad": { "en": "The linen sticks, she cries out, and every head across the water turns to see what you are doing to her.", "uk": "Полотно прилипає, вона скрикує, і на тому березі всі обертаються: що це ви з нею робите." }
+        },
+        {
+          "label": { "en": "Buy every spoon they have finished", "uk": "Скупити всі готові ложки" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "A sackful clatters into your arms. The carver counts the silver twice and hides it in a boot.", "uk": "Вам у руки з гуркотом сиплеться цілий мішок. Різьбярка двічі перелічує срібло й ховає в чобіт." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Dusk. The barrel is rolled down to the bank, and the first rags hiss. In the house two cannot walk. The sister ties on a clean kerchief, sits in the doorway and says they may burn her with the rest.",
+        "uk": "Сутеніє. Бочку викочують на берег, перші ганчірки вже шиплять. У хаті двоє не можуть ходити. Сестра пов'язує чисту хустку, сідає на порозі й каже: хай палять і її разом з усіма."
+      },
+      "options": [
+        {
+          "label": { "en": "Carry the bedridden to the lime kiln", "uk": "Перенести лежачих у стару вапнярку" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "The kiln is dry and deep. One of them, carried on your back, asks you to go back for his half-finished spoon.", "uk": "У вапнярці сухо й глибоко. Один, їдучи у вас на спині, просить вернутися по недоструганий ополоник." },
+          "bad": { "en": "The path crumbles in the dark, and you arrive scratched, with the patient cursing your knees.", "uk": "Стежка сиплеться з-під ніг, ви добираєтесь подряпані, а хворий кляне ваші коліна." }
+        },
+        {
+          "label": { "en": "Tip the tar barrel into the stream", "uk": "Перекинути смоляну бочку в потік" },
+          "approach": "evasion", "stake": "standing", "gives": "wary", "risks": "suspected",
+          "good": { "en": "The tar sinks in one black lump. There is more in the shed, but the shed key has to be found first.", "uk": "Смола йде на дно чорною грудкою. У повітці є ще, тільки спершу треба знайти від неї ключ." },
+          "bad": { "en": "The barrel rolls the wrong way, through the crowd's legs, and everyone sees who pushed it.", "uk": "Бочка котиться не туди, людям під ноги, і всі бачать, хто її штовхнув." }
+        },
+        {
+          "label": { "en": "Lay their own spoons out on the bank", "uk": "Розкласти на березі їхні ж ложки" },
+          "needs": "truth", "stake": "standing", "gives": "won",
+          "good": { "en": "A man picks up the one his daughter learned to eat with. He holds it and does not light his rag.", "uk": "Один дядько піднімає ту, з якої вчилася їсти його донька. Тримає й ганчірку не підпалює." }
+        }
+      ]
+    },
+    {
+      "only_if": "suspected",
+      "scene": {
+        "en": "The thatcher steps out of the shadow behind the barn and takes you by the collar with his left hand. Why, he asks, are strangers so fond of that house? His right arm he holds behind his back.",
+        "uk": "Покрівельник виступає з-за клуні й лівою згрібає вас за барки. Чого це, питає, чужим так припала до серця та хата? Правицю тримає за спиною."
+      },
+      "options": [
+        {
+          "label": { "en": "Twist free and catch hold of his sleeve", "uk": "Вивернутися й ухопити його за рукав" },
+          "approach": "evasion", "stake": "wound", "gives": "lead", "risks": "rift",
+          "good": { "en": "The knot gives. A white round, the breadth of a plum. He does not strike you; he starts doing up the sleeve.", "uk": "Вузол піддається. Біла латка завбільшки зі сливу. Замість ударити, він квапливо затягує рукав." },
+          "bad": { "en": "The collar holds better than you do. He shakes you until your teeth knock, and something white peeps out of the sleeve.", "uk": "Комір виявляється міцнішим за вас. Він трусить вас, аж зуби торохтять, і з-під рукава визирає біле." }
+        },
+        {
+          "label": { "en": "Say you have seen many a man hide an arm", "uk": "Сказати, що захованих рук ви бачили чимало" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "His fingers open one by one. He turns up the sleeve on a white patch and asks, in a boy's voice: “How did it end for them?”", "uk": "Пальці розтуляються по одному. Він сам задирає рукав над білою латкою й тоненько, як хлопчак, питає: «І чим у них кінчалося?»" }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Before the torches move, the thatcher slips off alone to the stream. You find him on his knees, scouring his right forearm with sand until it bleeds around a white place that will not come off.",
+        "uk": "Поки натовп не рушив, покрівельник нишком іде сам до потоку. Стоїть навколішки й тре праве передпліччя піском до крові довкола білого місця, яке не відмивається."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down on the bank beside him", "uk": "Присісти на березі поруч із ним" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "For a long while there is only water. Then he asks whether over there they get enough to eat.", "uk": "Довго чути саму воду. Потім він питає, чи там, за потоком, хоч годують." }
+        },
+        {
+          "label": { "en": "Seize his wrist and look closely", "uk": "Перехопити зап'ясток і придивитися зблизька" },
+          "approach": "healing", "stake": "wound", "gives": "lead", "risks": "sour",
+          "good": { "en": "The edge is ragged, not smooth, and fine hairs still grow in it. You know enough to doubt his verdict.", "uk": "Край нерівний, і на плямі росте пушок. Вашого знання вистачає, щоб засумніватися в його вироку." },
+          "bad": { "en": "He wrenches loose and throws a fistful of sand in your eyes.", "uk": "Він виривається й сипле вам піском в очі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Full dark. The crowd stands at the stepping stones and waits for its loudest man to go first. He holds the torch awkwardly and keeps looking across at the lit window. His wife looks only at the sleeve.",
+        "uk": "Зовсім смеркло. Люди з'юрмилися біля переправи й чекають, щоб перший пішов найгучніший. Він незграбно тримає смолоскип і все зиркає на освітлене вікно за водою. Його жінка дивиться тільки на рукав."
+      },
+      "options": [
+        {
+          "label": { "en": "Call the women from the well to stand with you", "uk": "Покликати жінок від криниці стати поряд" },
+          "needs": "honest", "stake": "time", "gives": "ally",
+          "good": { "en": "They come with aprons still on and plant themselves before their husbands, who suddenly find the ground interesting.", "uk": "Вони приходять просто в фартухах і стають перед своїми чоловіками, а ті раптом роздивляються землю." }
+        },
+        {
+          "label": { "en": "Murmur to him that a patch can be tried", "uk": "Шепнути йому, що пляму можна перевірити" },
+          "approach": "healing", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "Not every white mark is that one, you tell him. He swallows and lowers the flame a hand's breadth.", "uk": "Не кожна біла латка та сама, кажете ви. Він ковтає слину й опускає вогонь на долоню нижче." },
+          "bad": { "en": "He hears “tried” as a court and roars that he has done nothing to be tried for.", "uk": "Йому вчувається допит, і він реве, що ні в чому не винен." }
+        },
+        {
+          "label": { "en": "Stand on the middle stone with a pail", "uk": "Стати з відром на середньому камені" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Only one can cross at a time, and nobody cares to be the one who gets the pail.", "uk": "Пройти тут можна лише по одному, а дістати відро на голову першим не хоче ніхто." },
+          "bad": { "en": "The stone is slick. You sit down in the stream to general laughter, which is at least not a fire.", "uk": "Камінь слизький. Ви гепаєтеся в потік під загальний регіт, який усе ж не пожежа." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The thatcher has the torch and every eye. One word from him and it all goes over the water; one word and it goes home to bed. He is waiting for somebody to take the choice off him.",
+      "uk": "У покрівельника смолоскип, і всі очі на ньому. Скаже слово, і юрба піде за воду; скаже інше, і розійдеться спати. Він ніби чекає, щоб хтось забрав у нього цей вибір."
+    },
+    "options": [
+      { "label": { "en": "Try the patch with a needle before them all", "uk": "При всіх перевірити пляму голкою" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Get the burning put off until a healer comes", "uk": "Умовити зачекати з вогнем до лікаря" }, "kind": "safe" },
+      { "label": { "en": "Sell him your silence and let the torches go", "uk": "Продати йому мовчанку й пустити вогонь" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The needle goes in and he yells so that the dogs answer. He felt it: this is not the wasting sickness, only an old burn of lime. He sits on the bank and weeps into the tied sleeve. Next morning there is bread on the stone, a great deal of it, and his.",
+      "uk": "Голка входить, і він репетує так, що озиваються собаки. Болить, отже це не та хвороба, а давній опік вапном. Він сідає на березі й плаче в зав'язаний рукав. Вранці на камені лежить хліб, багато хліба, і то від нього."
+    },
+    "part": {
+      "en": "The torches are stuck in the mud to wait for a healer from the next valley. Nobody promises anything further. The sister goes back over the stones with what bread there is, and the thatcher follows a little way with a loaf under his left arm.",
+      "uk": "Смолоскипи стромляють у болото чекати на лікаря із сусідньої долини. Далі ніхто нічого не обіцяє. Сестра бреде назад за потік із тим хлібом, який є, а покрівельник трохи йде слідом із паляницею під лівою пахвою."
+    },
+    "fail": {
+      "en": "He shouts over you and throws first. The sick are left with their knives and blankets and sleep in the reeds, and the sister will not look at you. By morning the thatcher is washing his arm at the stream again.",
+      "uk": "Він перекрикує вас і жбурляє вогонь першим. Хворим лишаються тільки ножі та ряднина, ночують вони в очереті, а сестра й не дивиться у ваш бік. Удосвіта покрівельник знову миє руку в потоці."
+    },
+    "dark": {
+      "en": "He pays behind the barn without haggling and throws the first torch himself. The roof burns beautifully; he would know. Your purse is heavier, and the women from the well stop talking when you pass. The patch is still on his arm.",
+      "uk": "Він платить за клунею, не торгуючись, і сам жбурляє перший смолоскип. Стріха палає на славу, йому видніше. Гаманець у вас поважчав, а жінки біля криниці замовкають, коли ви минаєте. Пляма на руці нікуди не ділася."
+    },
+    "refused": {
+      "en": "The sister picks up her basket and goes over the stones by herself. From the road you smell tar for a long while, and later something that is not tar.",
+      "uk": "Сестра бере кошик і йде через потік без вас. Ще довго на дорозі чути смолу, а згодом уже не тільки смолу."
+    }
+  }
+}

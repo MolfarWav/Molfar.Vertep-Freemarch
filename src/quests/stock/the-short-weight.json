@@ -1,0 +1,123 @@
+{
+  "id": "the-short-weight",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "Short loaves", "uk": "Недоважені паляниці" },
+  "asker": { "en": "The baker's wife", "uk": "Пекарева жінка" },
+  "trouble": {
+    "en": "They have tied my husband to the ducking stool over the pond! They say his loaves are short. He has baked the same loaf for twenty years and never cheated a crumb. The market scales say otherwise. Please, before they let go of the rope.",
+    "uk": "Мого чоловіка прив'язали до стільця над ставком! Кажуть, паляниці недоважені. Він двадцять років пече ту саму паляницю й крихти не вкрав. А базарні терези кажуть інакше. Благаю, поки не відпустили мотузку."
+  },
+  "truth": {
+    "en": "The market warden stuck a lump of wax under the pan of his scales, and the rival baker pays him for it. The loaves are honest; the scales are not.",
+    "uk": "Базарний наглядач приліпив під шальку терезів грудку воску, а конкурент-пекар йому за це платить. Паляниці чесні, терези ні."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On a long pole over the pond hangs a chair, and in the chair sits the baker, white with flour and very still. Around the pond stands a crowd, each holding a loaf as evidence. Somebody keeps a hand on the rope. The baker's wife pulls at your sleeve: let them weigh again, just once, properly.",
+        "uk": "Над ставком на довгій жердині висить стілець, а в ньому сидить пекар, білий від борошна й дуже тихий. Довкола юрба, і кожен тримає паляницю як доказ. Хтось не випускає з рук мотузку. Пекарева жінка смикає вас за рукав: хай переважать, хоч раз, як годиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the crowd back with a few firm words", "uk": "Спинити юрбу кількома твердими словами" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "The rope goes slack. Nobody lets the baker down yet, but nobody cares to drop him first with strangers watching.", "uk": "Мотузка провисає. Пекаря ще не спускають, але й кидати його першим при чужих ніхто не хоче." },
+          "bad": { "en": "“And who are these?” The crowd splits in two, and both halves start to argue about whether to dunk you as well.", "uk": "«А це ще хто?» Юрба ділиться надвоє, і обидві половини сперечаються, чи не вмочити заодно й вас." }
+        },
+        {
+          "label": { "en": "Weigh a loaf in the hand against a known weight", "uk": "Зважити паляницю в руці проти відомої ваги" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Against your own measure the loaf is as it should be, even a little over. Either your hand lies or the market does.", "uk": "Проти вашої мірки паляниця така, як треба, ще й трохи з гаком. Або бреше ваша рука, або базар." },
+          "bad": { "en": "You hold the loaf so long that someone asks if you mean to buy it. You lose the count and the crowd's patience.", "uk": "Ви так довго тримаєте паляницю, що хтось питає, чи ви її купуєте. Ви збиваєтеся з ліку, а юрба з терпцю." }
+        },
+        { "label": { "en": "Let the pond decide", "uk": "Хай ставок вирішує" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The market scales stand on the warden's table, and the warden stands beside them with his chain of office and his chin up. Nobody touches his scales. Across the square another baker is selling fresh rolls to the waiting crowd, very cheap today, and doing well.",
+        "uk": "Базарні терези стоять на столі наглядача, а наглядач поруч, із ланцюгом на грудях і задертим підборіддям. Його терезів ніхто не торкається. Через майдан інший пекар продає юрбі свіжі булки, сьогодні дуже дешево, і торгівля йде жваво."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask to weigh your own coins on them", "uk": "Попросити зважити на них ваші монети" },
+          "approach": "haggling", "stake": "standing", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Your purse weighs light by a good pinch. The warden coughs and says purses are not bread.", "uk": "Ваш гаманець виходить легшим на добру дрібку. Наглядач кахикає й каже, що гаманець не хліб." },
+          "bad": { "en": "“The market's scales are not for strangers' jokes,” the warden booms, and the whole crowd turns to stare at the jokers.", "uk": "«Базарні терези не для жартів заброд», гримить наглядач, і вся юрба обертається подивитися на жартівників." }
+        },
+        {
+          "label": { "en": "Look under the pan while he talks", "uk": "Зазирнути під шальку, поки він балакає" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Under the pan, stuck fast, is a lump of yellow wax with a copper pressed into it. Your fingers come away with it.", "uk": "Під шалькою щільно приліплена грудка жовтого воску, а в ній утиснутий мідяк. Ваші пальці відходять уже з нею." },
+          "bad": { "en": "The warden brings his staff down across your knuckles. “Hands off the market's honour,” he says, loudly enough for all.", "uk": "Наглядач б'є вас ціпком по пальцях. «Руки геть від базарної честі», каже він, так, щоб усі чули." }
+        },
+        {
+          "label": { "en": "Buy a roll from the other baker and chat", "uk": "Купити булку в іншого пекаря й погомоніти" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "The roll is small. The other baker is cheerful and says that some people should have retired long ago, and gives the warden a friendly wave.", "uk": "Булка маленька. Інший пекар веселий, каже, що декому давно пора на спочинок, і по-дружньому махає наглядачеві." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The wax is warm in your fist. The warden has seen. He comes round the table, smiling with all his teeth, and says quietly that strangers often find things at markets, and that a share of a find is only fair.",
+        "uk": "Віск теплий у вашому кулаці. Наглядач бачив. Він обходить стіл, усміхається всіма зубами й тихо каже, що чужі люди часто щось знаходять на базарі, і що частка від знахідки то тільки справедливо."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the wax up for the crowd at once", "uk": "Негайно підняти віск над головою для юрби" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "A murmur runs round the pond. The man on the rope looks at the wax, then at the warden, and ties the rope to a post.", "uk": "Довкола ставка проходить гомін. Чоловік із мотузкою дивиться на віск, тоді на наглядача й прив'язує мотузку до стовпа." },
+          "bad": { "en": "From a distance it looks like a lump of something. Half the crowd thinks you are selling it.", "uk": "Здалеку це схоже на грудку чогось. Пів юрби думає, що ви це продаєте." }
+        },
+        {
+          "label": { "en": "Pocket it and watch who comes to pay him", "uk": "Сховати й простежити, хто прийде йому платити" },
+          "approach": "stealth", "stake": "time", "gives": "inside",
+          "good": { "en": "Within the hour the other baker strolls past and leaves a basket of rolls on the table. Under the cloth, it clinks.", "uk": "За годину повз неквапом іде інший пекар і лишає на столі кошик булок. Під рушником щось дзенькає." },
+          "bad": { "en": "You watch so hard that the warden notices you watching, and nobody comes near his table at all.", "uk": "Ви стежите так пильно, що наглядач помічає стеження, і до його столу ніхто й не підходить." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The warden decides the scales have had enough attention. He carries them into his house and sits on the porch with them on his knees, like a cat with a fish. Before long the other baker comes by with a basket covered by a cloth and leaves it on the step.",
+        "uk": "Наглядач вирішує, що з терезів досить уваги. Заносить їх до хати й сідає на ґанку, тримаючи на колінах, як кіт рибину. Невдовзі повз іде інший пекар із кошиком під рушником і лишає його на сходах."
+      },
+      "options": [
+        {
+          "label": { "en": "Get a look under that cloth", "uk": "Глянути, що під тим рушником" },
+          "approach": "stealth", "stake": "wound", "gives": "truth",
+          "good": { "en": "Rolls on top, and under them a purse that clinks. The warden is too busy guarding the scales to guard his own step.", "uk": "Згори булки, а під ними гаманець, що дзенькає. Наглядач так пильнує терези, що власних сходів не пильнує." },
+          "bad": { "en": "The warden's dog has its own view of baskets. You leave with the cloth and a bitten ankle.", "uk": "Наглядачів пес має власну думку щодо кошиків. Ви тікаєте з рушником і покусаною кісточкою." }
+        },
+        {
+          "label": { "en": "Tell the other baker his rolls are short too", "uk": "Сказати іншому пекареві, що його булки теж легкі" },
+          "approach": "deceit", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "He goes pale and glances at the warden's porch. A man with honest rolls would just laugh.", "uk": "Він блідне й зиркає на наглядачів ґанок. Людина з чесними булками просто засміялася б." },
+          "bad": { "en": "He laughs and offers to weigh them for you, on the warden's scales of course. You have nothing to say to that.", "uk": "Він сміється й пропонує зважити, звісно ж, на наглядачевих терезах. На це вам нічого сказати." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The crowd's patience is running out faster than the baker's. The pole creaks. The baker's wife stands by the water with her eyes shut, and the warden has found himself a seat in the front row.",
+      "uk": "Терпець у юрби уривається швидше, ніж у пекаря. Жердина рипить. Пекарева жінка стоїть над водою, заплющивши очі, а наглядач уже вмостився в першому ряду."
+    },
+    "options": [
+      { "label": { "en": "Weigh the loaves on the miller's steelyard before all", "uk": "Переважити паляниці на мірошниковому безміні при всіх" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Seat the warden on his own stool till he talks", "uk": "Посадити наглядача на той стілець, поки не заговорить" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Take the other baker's coin and keep quiet", "uk": "Взяти гроші в іншого пекаря й мовчати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The loaves are full and the scales were light, and now everybody knows it. The crowd, which came to dunk someone, dunks the warden. The baker climbs down, takes a bow, and his wife pays you in coins and in bread.", "uk": "Паляниці повні, а терези були легкі, і тепер це знають усі. Юрба, що прийшла когось умочити, умочує наглядача. Пекар злазить, кланяється, а жінка платить вам грошима й хлібом." },
+    "part": { "en": "The baker comes down, only a little wet at the heels. The warden swears blind he knew nothing, and the crowd lets him go, grumbling. The baker's wife gives you a few coins and a loaf weighed twice.", "uk": "Пекаря спускають, лише п'яти трохи мокрі. Наглядач божиться, що нічого не знав, і юрба, бурчачи, його відпускає. Пекарева жінка дає вам трохи грошей і двічі зважену паляницю." },
+    "fail": { "en": "The rope slips while you are still explaining. The baker goes in, comes up and goes in again, and when he is fished out the crowd has decided it is all your fault. Nobody pays a slow rescuer.", "uk": "Мотузка вислизає, поки ви ще пояснюєте. Пекар іде під воду, виринає, знов іде, а коли його витягають, юрба вирішує, що винні ви. Повільним рятівникам не платять." },
+    "dark": { "en": "The other baker pays well for silence. The old baker goes into the pond and comes out with no trade left. His wife watches you leave, and so, for a long time, does the whole market.", "uk": "Інший пекар щедро платить за мовчанку. Старого пекаря вмочують, і з води він виходить уже без ремесла. Його жінка дивиться вам услід, а з нею довго й увесь базар." },
+    "refused": { "en": "A splash sounds behind you, and a cheer. The rolls across the square sell out in no time.", "uk": "Позаду чути плюскіт і радісний крик. Булки через майдан розкуповують за мить." }
+  }
+}

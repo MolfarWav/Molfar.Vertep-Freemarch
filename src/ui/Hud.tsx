@@ -11,7 +11,7 @@ import { useMateFaces } from "@/ui/faces";
 import { Icon, type IconName } from "@/ui/icons";
 import { CampIcon } from "@/ui/camp/CampIcon";
 import { isBook, type BookTab } from "@/ui/journal/tabs";
-import { bookEntries, bookUnseen, seenLevels } from "@/game/field-book";
+import { bookEntries, bookUnseen, seedSeen, seenLevels } from "@/game/field-book";
 import { seenKey } from "@/ui/book/FieldBook";
 
 export type Section = "place" | "hero" | "party" | "field" | BookTab;
@@ -200,7 +200,10 @@ export function Dock({ section, unseen, moreOpen, onMore }: { section: Section; 
   const resting = !!g.st.party.rest;
   const blocked = !!g.encounter || g.saveState === "error";
   const jobs = g.st.guild?.board.filter((c: any) => c.taken && !c.done).length ?? 0; // the Journal's count: jobs on hand
-  const fresh = section !== "field" && bookUnseen(bookEntries(g.st), seenLevels(seenKey(g.st))); // the field book's dot: a new entry or level in any section
+  const bookKey = seenKey(g.st);
+  const written = bookEntries(g.st);
+  seedSeen(bookKey, written); // before the first dot: what an old save already has is not news
+  const fresh = section !== "field" && bookUnseen(written, seenLevels(bookKey)); // the field book's dot: a new entry or level in any section
   const item = (key: string, icon: IconName, label: string, on: boolean, onClick: () => void, extra: { dot?: boolean; count?: number; disabled?: boolean; title?: string } = {}) => (
     <button key={key} title={extra.title} data-h={icon === "wake" ? "camp" : icon} className={on ? "on" : ""} aria-current={on ? "page" : undefined} disabled={extra.disabled} onClick={onClick}>
       <span className="km-ico">

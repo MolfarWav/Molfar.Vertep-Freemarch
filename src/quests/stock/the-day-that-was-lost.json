@@ -1,0 +1,309 @@
+{
+  "id": "the-day-that-was-lost",
+  "size": "adventure",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "One day too many",
+    "uk": "Зайва доба"
+  },
+  "asker": {
+    "en": "A cloth merchant with a contract",
+    "uk": "Сукнар із угодою за пазухою"
+  },
+  "trouble": {
+    "en": "I brought the bales on the very day. This village says that day was yesterday, and by the contract I lose the lot: cloth, cart and deposit. I can count, and so can they. Which of us is mad?",
+    "uk": "Я привіз сувої день у день. А тутешні кажуть, що той день був учора, і за угодою я втрачаю все: сукно, воза й завдаток. Лічити вмію я, вміють і вони. То хто з нас здурів?"
+  },
+  "truth": {
+    "en": "The sexton dozed off on a poppy draught, woke at dusk, took it for dawn and rang in the morning. The village counted a day too many, and he has been afraid to say so since.",
+    "uk": "Паламар випив макового відвару, задрімав, прокинувся ввечері, вирішив, що вже ранок, і задзвонив. Село полічило зайву добу, а він відтоді боїться признатися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The merchant spreads the contract on a bale. The buyer, a placid woman who runs the dye house, points at the date and then at the bell tower. Her two witnesses swear the term ran out yesterday. His two carters swear it is today. All four look like people who go to bed early and remember it.",
+        "uk": "Сукнар розправляє угоду на сувої. Покупниця, спокійна жінка, що держить фарбарню, тицяє пальцем у дату, а тоді в дзвіницю. Двоє її свідків присягають, що строк вийшов учора, двоє його візників, що тільки нині. Всі четверо скидаються на людей, які рано лягають і це пам'ятають."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Count the milkings in the dairy",
+            "uk": "Перелічити надої на молочарні"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "The dairy woman sets out a pail per milking. She has one day's pails fewer than the bell has rung, yet no cow missed a milking.",
+            "uk": "Молочарка ставить по відру на кожен удій. Відер на один день менше, ніж відзвонив дзвін, а корови доїлися справно."
+          },
+          "bad": {
+            "en": "A cat has been into the row. You count, lose your place at the whiskers, and count again.",
+            "uk": "У рядок утрутився кіт. Ви лічите, збиваєтеся на вусах і починаєте спочатку."
+          }
+        },
+        {
+          "label": {
+            "en": "Haggle with the dyer for a day of grace",
+            "uk": "Виторгувати в фарбарки день пільги"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "sour",
+          "good": {
+            "en": "She gives him until the evening bell, not a moment more, in return for one bale at a shameful price.",
+            "uk": "Вона дає строку до вечірнього дзвону й ані миттю довше, а за це забирає один сувій за сороміцьку ціну."
+          },
+          "bad": {
+            "en": "A contract, she says, is not a turnip to be squeezed. She lets the matter stand until evening only to enjoy it.",
+            "uk": "Угода, каже вона, не ріпа, щоб її тиснути. До вечора чекає хіба задля втіхи."
+          }
+        },
+        {
+          "label": {
+            "en": "Say that contracts are beyond you",
+            "uk": "Сказати, що в угодах ви не тямите"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "An old man by the church wall cuts a notch in a stick for every rising of the sun, and has done since his knees gave out. The hen wife chalks each egg with a stroke. Both offer their tallies with pride. Neither tally agrees with the bell, and the village agrees with nothing else.",
+        "uk": "Дідуган під церковною стіною карбує на патику кожен схід сонця, відколи коліна відмовили. Курниця позначає крейдою кожне яйце. Обоє гордо виносять свої лічби. Жодна не сходиться з дзвоном, а село ні на що інше не зважає."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Lay the notches beside the chalk strokes",
+            "uk": "Звірити зарубки з крейдяними рисками"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "lead",
+          "good": {
+            "en": "They part at one place. The church has a day that neither the old man nor the hens have.",
+            "uk": "Розбіжність в одному місці. Церква має добу, якої не знають ні дід, ні кури."
+          },
+          "bad": {
+            "en": "The old man takes offence at a finger on his stick and counts it all over again from the very first notch.",
+            "uk": "Дід ображається, що мацають патик, і лічить усе наново від найпершої зарубки."
+          }
+        },
+        {
+          "label": {
+            "en": "Hear out the hen wife about her layers",
+            "uk": "Вислухати курницю про її несучок"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "Her speckled one, she says, lays daily without fail. Yet that week the bell gave her two mornings and the hen gave one egg.",
+            "uk": "Її ряба, каже вона, несеться щодня без прогалин. А того тижня дзвін відбив два ранки на одне яйце."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "If the church's count has a day too many, then the one man who counts for the church is the sexton. You find him polishing a candlestick that shines already. At the word “yesterday” he drops it on his own foot and says he is perfectly well now.",
+        "uk": "Коли в церковній лічбі є зайва доба, то питати треба того, хто за церкву лічить. Паламар натирає свічник, який і так сяє. На слові «вчора» випускає його собі на ногу й заявляє, що тепер цілком здоровий."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Feel his forehead and ask when he was ill",
+            "uk": "Помацати чоло й спитати, коли хворів"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "He took a poppy draught for a fever, nodded off after dinner, woke in the half light and rang in the morning at once.",
+            "uk": "Від гарячки випив макового відвару, задрімав по обіді, прокинувся в сутінках і мерщій задзвонив на ранок."
+          },
+          "bad": {
+            "en": "He swears by the bell rope that he never ails, and sneezes at you until you give up.",
+            "uk": "Божиться мотузкою від дзвона, що зроду не слабував, і чхає на вас, доки не відступитеся."
+          }
+        },
+        {
+          "label": {
+            "en": "Let him see you have noticed the candlestick",
+            "uk": "Натякнути, що свічник ви помітили"
+          },
+          "stake": "time",
+          "gives": "wary",
+          "good": {
+            "en": "He follows you to the door and asks, lightly, what the law does to a man who has mislaid some property of the parish.",
+            "uk": "Він дріботить за вами до дверей і ніби ненароком питає, що буває тому, хто загубив щось із церковного майна."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask if he had his cream that morning",
+            "uk": "Спитати, чи пив він того ранку вершки"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "The sexton fetches his cup of cream from the dairy every morning. That day, he recalls, there was none, and he turns pale.",
+            "uk": "Паламар ласий до вершків і щоранку бере на молочарні горнятко. Того ранку, пригадує, горнятка не було, і блідне."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A young couple comes to see what the noise is. They were married yesterday, they say, and hold up the ring to prove it. The priest was there, the fiddler too. If the merchant is right, yesterday is still today, and by rights their feast is not over.",
+        "uk": "Подивитися на гамір приходить молоде подружжя. Вони, кажуть, повінчалися вчора й показують обручку на доказ. Був і піп, був і скрипаль. Якщо правда за сукнарем, то «вчора» ще триває і їхнє весілля досі не скінчилося."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Calm them and have the fiddler retrace the feast",
+            "uk": "Заспокоїти їх і пройти свято зі скрипалем"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "He played till his strings broke, slept under a table, and was woken by no bell at all, only by a pig.",
+            "uk": "Грав, доки не порвалися струни, заснув під столом, а збудив його не дзвін, а порося."
+          },
+          "bad": {
+            "en": "The bride hears that she may be unmarried and sits down on the road to howl.",
+            "uk": "Молода чує, що, може, вона й не заміжня, сідає серед дороги й голосить."
+          }
+        },
+        {
+          "label": {
+            "en": "Slip off before the bride asks you to judge it",
+            "uk": "Шмигнути геть, доки молода не взяла в судді"
+          },
+          "approach": "evasion",
+          "stake": "standing",
+          "gives": "inside",
+          "good": {
+            "en": "You duck through the vestry, where a mug of cold poppy draught stands forgotten with a skin on top.",
+            "uk": "Ви пірнаєте крізь паламарку, а там стоїть забутий кухоль макового відвару, вже з кожушком."
+          },
+          "bad": {
+            "en": "The groom catches your belt. You spend an hour assuring him that he is as married as anyone.",
+            "uk": "Молодий ловить вас за пояс. Годину ви запевняєте його, що одружений він не гірше за інших."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The dyer draws you behind the drying racks, where blue cloth drips. She would rather not know, she says. If the count is wrong, she has no claim on the man's cloth, and half the village has called in its debts a day early. Couldn't the matter simply stay as the bell left it?",
+        "uk": "Фарбарка відводить вас за жердини, де скапує синє сукно. Краще б їй, каже, цього не знати. Коли лічба хибна, то на чуже сукно вона права не має, а пів села стягло борги на добу раніше. Чи не можна, щоб лишилося, як видзвонив дзвін?"
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Find her a way to back down with a good face",
+            "uk": "Підказати, як відступити й не осоромитися"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "deal",
+          "good": {
+            "en": "If the whole parish gained a day, nobody was cheating anybody. She lights up and begins adding with her blue fingers.",
+            "uk": "Коли зайву добу нажила вся парафія, то ніхто нікого не дурив. Вона світлішає й лічить на синіх пальцях."
+          },
+          "bad": {
+            "en": "She hears only the words “back down” and hangs a wet bolt between you.",
+            "uk": "Вона чує саме лиш «відступити» й запинається від вас мокрим полотнищем."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell her the sexton cannot sleep for it",
+            "uk": "Сказати, що паламар через це не спить"
+          },
+          "needs": "truth",
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "Poor soul, she says, he taught her letters. She will stand beside him when he has to open his mouth.",
+            "uk": "Бідаха, каже вона, це ж він її грамоти вчив. Коли йому доведеться озватися, вона стане поруч."
+          }
+        },
+        {
+          "label": {
+            "en": "Say nothing yet and help hang the cloth",
+            "uk": "Поки не казати нічого й помогти з сукном"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "You come away blue to the elbows. She admits that the yearly fair also seemed slow in coming.",
+            "uk": "Ви відходите сині по лікті. Вона визнає, що й ярмарок, як на неї, щось задовго не наставав."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The evening bell is due. The whole village stands in the square, the merchant holds his contract and the sexton holds the rope. He looks as if he would give a year of his life to be somewhere else. What the village agrees the date to be, it will be.",
+      "uk": "Надходить час вечірнього дзвону. Село стоїть на майдані, сукнар тримає угоду, паламар тримає мотузку. Видно, що він віддав би рік життя, аби опинитися деінде. Яке число громада визнає, таке й буде."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Coax the sexton to tell them himself",
+          "uk": "Підвести паламаря, щоб сказав сам"
+        },
+        "kind": "risk",
+        "approach": "oratory"
+      },
+      {
+        "label": {
+          "en": "Get both sides to split the loss",
+          "uk": "Умовити обох поділити збиток навпіл"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Sell the sexton your silence, week by week",
+          "uk": "Продавати паламареві мовчанку щотижня"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He says it in a small voice and then, since the bell rope is in his hand, rings it by accident. People laugh till they cry. The calendar is set back a day, the merchant keeps his cart, the couple's wedding is declared to have lasted two, and you are paid before anyone can recount.",
+      "uk": "Він тоненьким голосом усе викладає, а тоді ненароком бамкає в дзвін, бо мотузка досі в руці. Регочуть до сліз. Лічбу відсувають на добу, сукнарів віз лишається при сукнареві, весіллю зараховують два дні, а вам платять, доки ніхто не перелічив."
+    },
+    "part": {
+      "en": "The loss is cut down the middle, like a loaf. The merchant leaves with half his money and a low opinion of bells. The sexton rings on, a day adrift. Each side hands you a little for your pains, grudgingly.",
+      "uk": "Збиток ріжуть навпіл, як паляницю. Сукнар їде з половиною грошей і кепською думкою про дзвони. Паламар дзвонить далі, на добу попереду. Кожна сторона нехотя щось дає вам за труди."
+    },
+    "fail": {
+      "en": "The sexton insists he has never missed a bell in his life. The village cheers him, the dyer keeps the cloth, and the merchant walks home beside a cart that is no longer his. Nobody thinks of paying you.",
+      "uk": "Паламар заявляє, що зроду не проґавив жодного дзвону. Село йому плеще, фарбарка забирає сукно, а сукнар пішки йде поруч із чужим уже возом. Про вашу платню ніхто не згадує."
+    },
+    "refused": {
+      "en": "You leave them counting. From the last house you hear the bell, and then somebody shouting that it is early.",
+      "uk": "Ви лишаєте їх за лічбою. Від крайньої хати чути дзвін, а слідом чиєсь обурене «зарано!»."
+    },
+    "dark": {
+      "en": "The sexton pays out of the candle money. The merchant loses everything, and the village keeps its wrong date. It is some time before the priest counts the candles, and by then people have remembered who sat whispering in the vestry.",
+      "uk": "Паламар платить зі свічкових грошей. Сукнар утрачає все, село живе з хибним числом. Згодом піп перелічує свічки, і тоді люди пригадують, хто шепотівся в паламарці."
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "id": "the-purse-in-the-pie",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "A purse baked in a pie", "uk": "Гаманець, запечений у пирозі" },
+  "asker": { "en": "A merchant with a chipped tooth", "uk": "Купець із надщербленим зубом" },
+  "trouble": {
+    "en": "At my daughter's name-day I bit into a pie and broke a tooth on my own purse, the one cut from my belt at the market days ago. The money is all there. I want to know how it got into the pie, and who.",
+    "uk": "На доньчиних іменинах я вкусив пиріг і зламав зуба об власний гаманець, той, що його кілька днів тому зрізали в мене на торгу. Гроші всі цілі. Хочу знати, як він потрапив у пиріг, і хто."
+  },
+  "truth": {
+    "en": "A cutpurse, chased at the market, hid the purse in the dough at the bakery, meaning to buy that pie later. The batch went to the feast, so he hired on as the feast's fiddler to find it.",
+    "uk": "Кишеньковий злодій, за яким гналися на торгу, сховав гаманець у тісто в пекарні й хотів потім купити той пиріг. Уся випічка пішла на свято, тож він найнявся туди скрипалем, щоб його знайти."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The feast goes on, only quieter. Among the crumbs on the table lies a leather purse still in a jacket of baked dough, and beside it the merchant's tooth. The guests whisper that the cook must be a witch. In the corner the fiddler plays something sad and chews.",
+        "uk": "Свято триває, тільки тихіше. Серед крихт на столі лежить шкіряний гаманець, досі в кожушку з печеного тіста, а поруч купецький зуб. Гості шепочуться, що куховарка, мабуть, відьма. У кутку скрипаль грає щось сумне й жує."
+      },
+      "options": [
+        {
+          "label": { "en": "Examine the purse and the crust round it", "uk": "Оглянути гаманець і скоринку довкола нього" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The purse went into raw dough: the crust closed round it neatly. On the pie's bottom is the baker's mark. The strings were cut with a sharp knife, not untied.", "uk": "Гаманець потрапив у сире тісто: скоринка охайно зрослася довкола нього. На споді пирога пекарське тавро. Зав'язки перерізано гострим ножем, а не розв'язано." },
+          "bad": { "en": "You turn the purse over and crumbs go down the merchant's sleeve. He snatches it back and counts the money again, eyeing you.", "uk": "Ви перевертаєте гаманець, і крихти сиплються купцеві в рукав. Він вихоплює його й знову перелічує гроші, косуючи на вас." }
+        },
+        {
+          "label": { "en": "Keep the guests from leaving until you are done", "uk": "Не дати гостям розійтися, поки ви не скінчите" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "Nobody leaves, and the merchant's daughter brings more wine to make staying pleasant. Even the fiddler stays and strikes up something livelier.", "uk": "Ніхто не йде, а купцева донька приносить іще вина, щоб сидіти було приємніше. Навіть скрипаль лишається й заводить щось веселіше." },
+          "bad": { "en": "Half the guests take offence and go home. The other half stay to stare at you.", "uk": "Половина гостей ображається й іде додому. Друга половина лишається, щоб на вас витріщатися." }
+        },
+        { "label": { "en": "Say a tooth is a cheap price for a purse and go", "uk": "Сказати, що зуб невелика ціна за гаманець, і піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bakery is hot and smells of yeast. The baker, floury and offended, swears his pies hold cabbage and meat, not purses. His wife remembers that batch: the morning's, bought whole by the merchant's cook. An apprentice sleeps on the flour sacks with his mouth open.",
+        "uk": "У пекарні гаряче й пахне дріжджами. Пекар, у борошні й ображений, божиться, що в його пирогах капуста й м'ясо, а не гаманці. Його жінка пам'ятає ту випічку: ранкова, купецька куховарка забрала всю. На мішках із борошном спить учень із роззявленим ротом."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask who stood by the dough trough that morning", "uk": "Спитати, хто стояв коло діжі того ранку" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "rift",
+          "good": { "en": "The wife recalls a stranger who ran in panting, warmed his hands at the trough and left whistling. Next day he came back for “the pie third from the left” and was very upset.", "uk": "Жінка пригадує чужого, який забіг захеканий, попросився погріти руки коло діжі й вийшов, посвистуючи. Наступного дня він вернувся по «третій пиріг зліва» і дуже засмутився." },
+          "bad": { "en": "The baker hears that his bakery is a den of thieves and sees you out with a ladle.", "uk": "Пекар чує, що його пекарня кубло злодіїв, і випроваджує вас ополоником." }
+        },
+        {
+          "label": { "en": "Help knead the next batch and listen", "uk": "Допомогти замісити наступну діжу й послухати" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "Elbow deep in dough, you hear all the street's news. The apprentice wakes and mentions a man who asked him which pies were going to the feast.", "uk": "По лікті в тісті ви чуєте всі новини вулиці. Учень прокидається й згадує чоловіка, що питав у нього, котрі пироги підуть на свято." }
+        },
+        {
+          "label": { "en": "Buy a whole tray to sweeten the baker", "uk": "Купити цілу деку, щоб задобрити пекаря" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The baker thaws at once and tells you about every customer he has had of late, with opinions on each.", "uk": "Пекар одразу тане й розповідає про кожного покупця, що був останнім часом, і про кожного має свою думку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now that she thinks of it, the baker's wife remembers the stranger's hands: hard little pads on the fingertips of the left one, and a red groove under the jaw, as if something often rested there. He paid in coppers and hummed the whole time.",
+        "uk": "Пригадуючи, пекарева жінка згадує й руки того чужого: тверді мозолики на кінчиках пальців лівої руки, а під щелепою червоний слід, наче там часто щось лежить. Платив він мідяками й весь час мугикав."
+      },
+      "options": [
+        {
+          "label": { "en": "Work out what such calluses mean", "uk": "Збагнути, звідки такі мозолі" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "Hard tips on the left hand, a mark under the jaw: a fiddler. And the feast has a fiddler, hired that very morning, who chews in the corner.", "uk": "Тверді кінчики пальців на лівій руці, слід під щелепою: це скрипаль. А на святі є скрипаль, найнятий того самого ранку, і він жує в кутку." },
+          "bad": { "en": "You think of a cobbler, a harper and a man who weeds nettles barehanded, and argue about it until the bread burns.", "uk": "Ви думаєте на шевця, на арфіста й на чоловіка, що голіруч полов кропиву, і сперечаєтеся, аж поки не пригорає хліб." }
+        },
+        {
+          "label": { "en": "Have the apprentice show how the stranger stood", "uk": "Попросити учня показати, як стояв той чужий" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The boy hunches his left shoulder, tips his head and holds something invisible under his chin. Then he sees what he is doing and goes red to the ears.", "uk": "Хлопець горбить ліве плече, нахиляє голову й притискає підборіддям щось невидиме. Тоді бачить, що робить, і червоніє по самі вуха." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back at the feast the fiddler plays badly and eats well. Under his stool lie the remains of a dozen pies, each broken open and barely tasted. Whenever a new tray comes out of the kitchen his bow goes sour.",
+        "uk": "Повернувшись на свято, ви бачите, що скрипаль грає погано, а їсть добре. Під його стільчиком рештки цілого десятка пирогів, кожен розламаний і ледь надкушений. Щойно з кухні виносять нову деку, смичок у нього фальшивить."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip behind him and feel his coat", "uk": "Зайти ззаду й обмацати його свитку" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Among the rosin and spare strings you feel a small knife, very sharp, and a second purse that is certainly not a fiddler's.", "uk": "Між каніфоллю й запасними струнами ви намацуєте маленький ножик, дуже гострий, і ще один гаманець, явно не скрипальський." },
+          "bad": { "en": "He turns at the wrong moment, and the end of his bow finds your eye. “Sorry,” he says, and watches you from then on.", "uk": "Він обертається не вчасно, і кінчик смичка влучає вам в око. «Перепрошую», каже він і відтоді вже не спускає з вас очей." }
+        },
+        {
+          "label": { "en": "Ask him loudly which pie he is looking for", "uk": "Голосно спитати, який пиріг він шукає" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The bow stops. The guests turn. He laughs, too late and too high, and says he is only hungry. Nobody believes him, least of all the merchant.", "uk": "Смичок завмирає. Гості обертаються. Він сміється, запізно й затонко, і каже, що просто голодний. Ніхто не вірить, а купець найменше." },
+          "bad": { "en": "He plays on as if deaf, and the guests hiss at you for spoiling the dance.", "uk": "Він грає далі, ніби оглух, а гості сичать на вас, що зіпсували танець." }
+        },
+        {
+          "label": { "en": "Ask for a dance and watch him play it", "uk": "Замовити танець і подивитися, як він гратиме" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He plays it with his eyes on the trays. Each time somebody cuts a pie he misses a note, as if the knife went into him.", "uk": "Він грає, не зводячи очей із дек. Щоразу, як хтось розрізає пиріг, він фальшивить, ніби ніж іде в нього самого." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The fiddler has understood that you understand. He tucks the fiddle under his arm and looks at the door, then at the window, then, with real longing, at the last uncut pie on the table.",
+      "uk": "Скрипаль збагнув, що ви збагнули. Він бере скрипку під пахву й дивиться на двері, тоді на вікно, а тоді, зі щирою тугою, на останній нерозрізаний пиріг на столі."
+    },
+    "options": [
+      { "label": { "en": "Get to the door before he does", "uk": "Устигнути до дверей раніше за нього" }, "kind": "risk", "approach": "evasion" },
+      { "label": { "en": "Tell him the last pie holds another purse", "uk": "Сказати йому, що в останньому пирозі ще один гаманець" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Let the merchant judge him before the guests", "uk": "Хай купець судить його перед гостями" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He does not get away. Out of his coat come a little knife, a second purse and a great deal of rosin. The market's cutpurse goes to the watch with his fiddle, and the guests have the best name-day story in years. The merchant pays you, whistling slightly through the gap in his teeth.", "uk": "Утекти йому не вдається. Зі свитки з'являються ножик, другий гаманець і купа каніфолі. Ринкового злодюжку ведуть до варти разом зі скрипкою, а гості мають найкращу іменинну історію за багато років. Купець платить вам, трохи присвистуючи крізь щербину." },
+    "part": { "en": "The fiddler is shamed before the whole table and sent off without his fee or his fiddle, which the merchant keeps “for the tooth”. Whether he cut the purse or only hid it stays unclear. The merchant, half sure, pays you less than he meant to, but he pays.", "uk": "Скрипаля соромлять перед усім столом і виганяють без плати й без скрипки: купець лишає її собі «за зуба». Чи він зрізав гаманця, чи тільки сховав, так і лишається незрозумілим. Купець, певний лише наполовину, платить менше, ніж збирався, але платить." },
+    "fail": { "en": "He is out of the window before you reach him, fiddle and all. The merchant has his purse but not his answer, and looks at you the way he now looks at pies: with care, and from the side.", "uk": "Він вистрибує у вікно раніше, ніж ви добігаєте, разом зі скрипкою. Гаманець у купця є, а відповіді нема, і дивиться він на вас так, як тепер дивиться на пироги: обережно й скоса." },
+    "refused": { "en": "As you leave, the merchant is cutting every remaining pie into small squares, one by one. The fiddler plays very slowly, watching the knife.", "uk": "Коли ви йдете, купець ріже кожен пиріг, що лишився, на дрібні квадратики, один за одним. Скрипаль грає дуже повільно й стежить за ножем." }
+  }
+}

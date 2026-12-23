@@ -1,0 +1,162 @@
+{
+  "id": "somebody-puts-out-the-lamps",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Who drowns the lamps", "uk": "Хто заливає ліхтарі" },
+  "asker": { "en": "A lamplighter with a long pole", "uk": "Ліхтарник із довгою жердиною" },
+  "trouble": {
+    "en": "In one street somebody puts out my lamps every clear night. The council takes the oil out of my wages, and now the neighbours walk about with clubs. Somebody's going to get hit, likely me.",
+    "uk": "На одній вулиці хтось щоясної ночі гасить мої ліхтарі. Рада вираховує олію з моєї платні, а сусіди вже ходять із дрючками. Когось таки відлупцюють, і, мабуть, мене."
+  },
+  "truth": {
+    "en": "An old woman on the last roof watches the stars. For years she has been writing down one slow light, and the lamps drown it.",
+    "uk": "Стара на крайньому даху дивиться на зорі. Роками записує один повільний вогник, а ліхтарі його заливають світлом."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The lamplighter lowers a lamp on his pole to show you. The wick is not burnt down and not snuffed; it is soaked, and water stands in the glass. It has not rained. Behind you three neighbours compare the thickness of their clubs.",
+        "uk": "Ліхтарник знімає жердиною ліхтар і показує. Ґніт не догорів і не здмухнутий: він мокрий наскрізь, а на денці стоїть вода. Дощу не було. За спиною троє сусідів міряються, в кого дрючок товщий."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the wet glass for claws and feathers", "uk": "Пошукати на склі слідів пазурів і пір'я" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "No cat or owl has been here. Only a coarse hemp fibre caught on the hinge of the little door.", "uk": "Ні кіт, ні сова тут не бували. Тільки на завісі дверцят зачепилася груба конопляна волосинка." },
+          "bad": { "en": "You find a moth and build a fine theory on it. The moth flies off with the theory.", "uk": "Ви знаходите міль і будуєте на ній стрункий здогад. Міль відлітає разом із ним." }
+        },
+        {
+          "label": { "en": "Talk the club owners into putting them down", "uk": "Умовити сусідів покласти дрючки" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Leaning on the clubs, they allow that nothing has ever been stolen. It is just dark. And something creaks overhead.", "uk": "Спершись на дрючки, визнають, що нічого ж не вкрадено. Просто темно. І щось рипить угорі." },
+          "bad": { "en": "They decide you are speaking up for the culprit, and study your head with interest.", "uk": "Вони вирішують, що ви заступаєтеся за злодія, і зацікавлено поглядають на вашу голову." }
+        },
+        { "label": { "en": "Leave the council and its oil to each other", "uk": "Лишити раду з її олією самих" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lamps are lit and the sky is clear. You wait in the dark with a baker holding a rolling pin and a tanner who jumps at his own stomach. The lamplighter keeps glancing up at the roofs, then quickly down again.",
+        "uk": "Ліхтарі горять, небо чисте. Ви чекаєте в пітьмі разом із пекарем, озброєним качалкою, і чинбарем, який здригається від власного бурчання в животі. Ліхтарник усе зиркає на дахи й одразу опускає очі."
+      },
+      "options": [
+        {
+          "label": { "en": "Post the neighbours where they see each other", "uk": "Розставити людей, щоб бачили одне одного" },
+          "approach": "tactics", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "With every lamp watched from two doorways, somebody catches it: a small dark shape coming down from above.", "uk": "Кожен ліхтар видно з двох порогів, і хтось таки помічає: згори спускається щось невелике й темне." },
+          "bad": { "en": "The baker and the tanner discover each other at a corner and fight bravely until breakfast.", "uk": "Пекар із чинбарем натикаються один на одного за рогом і мужньо б'ються до сніданку." }
+        },
+        {
+          "label": { "en": "Lie still under a cart, as for game", "uk": "Залягти під возом, як на звіра" },
+          "approach": "hunting", "stake": "wound", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Long after the others begin to yawn you hear it: rope running over wood, very gently.", "uk": "Коли решта вже позіхає на повен рот, ви чуєте: по дереву тихенько тече мотузка." },
+          "bad": { "en": "A dog joins you under the cart and tells the whole street about its new friend.", "uk": "Під воза залазить пес і сповіщає всю вулицю, що в нього новий приятель." }
+        },
+        {
+          "label": { "en": "Watch the spot where the hemp would hang", "uk": "Стежити там, звідки могла звисати коноплина" },
+          "needs": "clue", "stake": "time", "gives": "lead",
+          "good": { "en": "Straight above the wettest lamp a line twitches, and you are already looking at it.", "uk": "Просто над найзалитішим ліхтарем сіпається шнурок, а ви вже дивитеся саме туди." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "A bucket on a string comes down past the eaves, pauses over the lamp, tips with great accuracy and starts back up. Not a drop is wasted. The tanner whispers a prayer against buckets.",
+        "uk": "Повз стріху спускається відерце на мотузці, спиняється над ліхтарем, перехиляється з великою влучністю й рушає назад. Ані краплі мимо. Чинбар пошепки молиться проти відер."
+      },
+      "options": [
+        {
+          "label": { "en": "Seize the bucket on its way up", "uk": "Вхопити відерце, поки не втекло" },
+          "approach": "hunting", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "You hang on. From above a thin, cross voice says, “Let go, you're blocking it.” It does not say what.", "uk": "Ви повисаєте на ньому. Згори тоненький сердитий голос каже: «Пустіть, ви мені застуєте». Що саме, не каже." },
+          "bad": { "en": "The bucket still has a mouthful in it, and you get all of it down the neck.", "uk": "У відерці ще лишалося на ковток, і весь той ковток тече вам за комір." }
+        },
+        {
+          "label": { "en": "Follow the string's line to its roof", "uk": "Простежити, до якого даху веде мотузка" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The last house, the highest. The lamplighter has known which it would be before you point. He pretends otherwise.", "uk": "Крайня хата, найвища. Ліхтарник знав це, перш ніж ви показали пальцем, але вдає здивованого." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "By the end of the watch three more lamps are dark and nobody has seen a thing. On the cobbles are three wet rings. All of them lie on the same side, under one long gutter that runs to the last house.",
+        "uk": "Під кінець варти темних ліхтарів більшає на три, а бачити ніхто нічого не бачив. На бруківці три мокрі кола, всі по один бік, під довгою ринвою, що тягнеться до крайньої хати."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the gutter to where it ends", "uk": "Пройти ринвою туди, де вона кінчається" },
+          "approach": "hunting", "stake": "wound", "gives": "inside",
+          "good": { "en": "At the end a ladder, a rain barrel half empty and a light step overhead.", "uk": "Наприкінці драбина, напівпорожня діжка з дощівкою й легкі кроки над головою." },
+          "bad": { "en": "The gutter was not built for walkers. You arrive at the barrel from above.", "uk": "Ринва не розрахована на пішоходів. До діжки ви прибуваєте згори." }
+        },
+        {
+          "label": { "en": "Ask the lamplighter why he flinches at that roof", "uk": "Спитати ліхтарника, чого він сахається того даху" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "sour",
+          "good": { "en": "She taught him his letters up there, he mumbles, and counting, on the lights. He left off coming.", "uk": "Там вона вчила його грамоти, бурмоче він, і лічби, по вогниках. А потім він перестав ходити." },
+          "bad": { "en": "He says it is a crick in the neck from his trade, and holds to that with some heat.", "uk": "Каже, що то шию звело від ремесла, і стоїть на цьому з неабияким запалом." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the flat roof sits a very old woman in two shawls beside a notched stick. Her book lies open: column after column of little signs nobody in town could read. “Sit or go,” she says, “but get out of the east.”",
+        "uk": "На пласкому даху сидить древня бабуся у двох хустках біля палички з карбами. Розгорнута книга: стовпці значків, яких у містечку ніхто не прочитає. «Сідайте або йдіть», каже, «тільки схід не заступайте»."
+      },
+      "options": [
+        {
+          "label": { "en": "Sight along her stick where she shows", "uk": "Глянути вздовж її палички, куди покаже" },
+          "approach": "tactics", "stake": "time", "gives": "truth",
+          "good": { "en": "A faint dot, not where it was in her yesterday's column. It crawls. With the street lit you could not find it at all.", "uk": "Тьмяна цятка, вже не там, де у вчорашньому стовпчику. Повзе. Коли внизу світять, її не розгледіти зовсім." },
+          "bad": { "en": "You gaze at length at what turns out to be a neighbour's window. She sighs for the whole roof.", "uk": "Ви довго вдивляєтеся в те, що виявляється сусідським віконцем. Стара зітхає на весь дах." }
+        },
+        {
+          "label": { "en": "Ask her to explain, and do not smile", "uk": "Попросити пояснити й не всміхнутися" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Nobody has asked in eighteen years. One slow light comes round, and she means to see it home.", "uk": "Уже вісімнадцять літ ніхто не питав. Є один неквапний вогник, що ходить колом, і вона хоче діждатися, як він вернеться." },
+          "bad": { "en": "Your mouth twitches at the second shawl. She shuts the book on your fingers.", "uk": "Друга хустка таки смикає вам кутик губ. Книга захлопується просто на ваших пальцях." }
+        },
+        {
+          "label": { "en": "Say the lamplighter is waiting below", "uk": "Сказати, що внизу чекає ліхтарник" },
+          "needs": "heard", "stake": "time", "gives": "ally",
+          "good": { "en": "She peers over the edge. “My old pupil. Still holds his pole wrong,” she says, and shifts along to make room.", "uk": "Вона визирає через край. «Учень мій. І досі жердину тримає криво», каже й посувається, звільняючи місце." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The whole street is up, clubs and all, shouting for whoever it was to come down. The lamplighter stands between them and the ladder, holding his pole crosswise, and looks to you.",
+      "uk": "Піднялася вся вулиця з дрючками й вимагає, щоб винуватець злазив. Ліхтарник стоїть між людьми й драбиною, тримаючи жердину впоперек, і дивиться на вас."
+    },
+    "options": [
+      { "label": { "en": "Persuade them to douse the lamps themselves", "uk": "Переконати, щоб самі гасили в ясні ночі" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Fit hoods that light the road, not the sky", "uk": "Приладити ковпаки: світло вниз, не в небо" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Invent a burglar and hire out your watch", "uk": "Вигадати злодія й найнятися його стерегти" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Now on clear nights the sky over the last house is dark enough, and people come out with cushions to be shown the slow light. The baker is first in the queue. The lamplighter keeps his wages, and the council, grumbling, settles with you.",
+      "uk": "Тепер у ясні ночі над крайньою хатою темно, як треба, і люди виходять із подушками подивитися на неквапний вогник. Першим у черзі пекар. Ліхтарник зберігає платню, а рада, буркочучи, розраховується з вами."
+    },
+    "part": {
+      "en": "A truce is struck: two lamps at the far end stay unlit on some nights, and nobody agrees which nights. The clubs go back behind the doors. The old woman complains of glare, the council pays you, and the bucket is not thrown away.",
+      "uk": "Укладають перемир'я: два крайні ліхтарі часом не світять, а в які саме ночі, ніхто не домовився. Дрючки вертаються за двері. Стара нарікає на засліплення, рада вам платить, а відерця ніхто не викидає."
+    },
+    "fail": {
+      "en": "Somebody swings at a shadow and hits the tanner. The crowd breaks the ladder, the council nails a shutter over the roof door, and the lamplighter will not meet your eye as he lights up.",
+      "uk": "Хтось замахується на тінь і влучає в чинбаря. Натовп ламає драбину, рада забиває лядку на дах дошками, а ліхтарник, запалюючи ґноти, ховає від вас очі."
+    },
+    "dark": {
+      "en": "You describe a tall man with a ladder and a grudge. The street pays by the night to be guarded from him. Above, the bucket goes on working, and you take care to look the other way.",
+      "uk": "Ви описуєте височенного чоловіка з драбиною та образою на весь рід людський. Вулиця платить за кожну ніч охорони від нього. Відерце нагорі трудиться далі, а ви старанно дивитеся вбік."
+    },
+    "refused": {
+      "en": "The lamplighter shoulders his pole and counts the oil in his can again. The clubs close ranks behind him.",
+      "uk": "Ліхтарник закидає жердину на плече й ще раз прикидає, скільки олії в бляшанці. Дрючки за його спиною шикуються тісніше."
+    }
+  }
+}

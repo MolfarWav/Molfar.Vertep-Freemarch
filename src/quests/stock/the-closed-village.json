@@ -1,0 +1,247 @@
+{
+  "id": "the-closed-village",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The closed village", "uk": "Зачинене село" },
+  "asker": { "en": "A watchman on the carts", "uk": "Дозорець на возах" },
+  "trouble": {
+    "en": "No further, stop there! Our people drop, twist with cramps and see things that aren't there. And the neighbours across the field have torches: they'll burn us, they say, plague and all. If you know anything, say it from where you are.",
+    "uk": "Далі не можна, стійте там! У нас люди падають, корчаться й бачать таке, чого нема. А за полем сусіди зі смолоскипами: спалимо, кажуть, разом із заразою. Як тямите хоч щось, кажіть звідти."
+  },
+  "truth": {
+    "en": "There is no plague. The rye in one granary is full of black ergot, and bread is baked from it. The granary keeper suspects as much, but he fears the crowd and says nothing.",
+    "uk": "Пошесті нема. Жито в одній коморі взялося чорними ріжками, а з нього печуть хліб. Комірник здогадується, але боїться юрби й мовчить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The road into the village is barred with carts. Inside, people fall down with cramps; across the field the neighbours wait with torches to burn out the plague, houses and all. The watchman keeps you at a pole's length. Behind him somebody screams to chase the birds away. There are no birds. “Some are down,” he says, “and others live across the fence from them and are right as rain.”",
+        "uk": "Дорогу в село перегороджено возами. Там люди падають у корчах, а за полем чекають сусіди зі смолоскипами, щоб випалити заразу разом із хатами. Дозорець тримає вас на відстані жердини. За його спиною хтось кричить, щоб прогнали птахів. Птахів нема. «Одні лежать», каже дозорець, «а другі живуть через тин, і нічого їм»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask from where you stand how the illness begins", "uk": "Розпитати здаля, з чого починається хвороба" },
+          "approach": "healing", "stake": "time", "gives": "clue",
+          "good": { "en": "“First the fingers go numb, like ants running. Then cramps. Then birds.” Nobody has had a fever. A strange sort of plague, without fever.", "uk": "«Спершу пальці терпнуть, наче мурахи бігають. Далі корчі. А далі птахи». Гарячки не було ні в кого. Дивна пошесть, без гарячки." },
+          "bad": { "en": "The watchman recalls every illness he has met in his life and acts out each of them. Which of them is this one you never make out.", "uk": "Дозорець пригадує всі хвороби, які бачив на віку, і кожну показує на собі. Котра з них ця, ви так і не розібрали." }
+        },
+        {
+          "label": { "en": "Tell him to roll a cart back and let you in", "uk": "Наказати йому відкотити віз і впустити вас" },
+          "approach": "leadership", "stake": "standing", "gives": "inside",
+          "good": { "en": "“I won't let you out again,” he warns. The cart rolls back by exactly the width of a pair of shoulders.", "uk": "«Назад не випущу», попереджає він. Віз відкочується рівно на ширину плечей." },
+          "bad": { "en": "“Give your orders at home!” He whistles, and the whole street runs out to look at you. It is not a kind look.", "uk": "«Порядкуйте в себе вдома!» Він свистить, і на вас вибігає дивитися вся вулиця. Дивиться недобре." }
+        },
+        { "label": { "en": "Back away: one keeps clear of a plague", "uk": "Відійти: від зарази краще триматися далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "They let you in after all: it can't get worse, they say. In the first house three are down. An old man shoos birds from his bowl that only he can see. His daughter-in-law rubs her numb fingers. The one healthy creature is the baby in the cradle. A neighbour whispers from the doorstep that there is witchcraft in it.",
+        "uk": "Вас таки впускають: гірше, мовляв, не буде. У крайній хаті лежать троє. Дід відганяє від миски птахів, яких бачить тільки він. Невістка розтирає занімілі пальці. Здорове саме лише немовля в колисці. Сусідка шепоче з порога, що тут без чарів не обійшлося."
+      },
+      "options": [
+        {
+          "label": { "en": "Find out whether there is any witchcraft here", "uk": "Перевірити, чи справді тут чари" },
+          "approach": "arcana", "stake": "standing", "gives": "won",
+          "good": { "en": "No knot under the threshold, no sign on the beam. Witchcraft leaves a trace, and here there are only crumbs. The neighbour is a little disappointed.", "uk": "Ні вузла під порогом, ні знаку на сволоку. Чари лишають по собі слід, а тут самі крихти. Сусідка трохи розчарована." },
+          "bad": { "en": "You find no witchcraft. But half the village has heard that you were looking for it, and now everyone has some neighbour in mind.", "uk": "Чарів ви не знаходите. Зате пів села вже знає, що ви їх шукали, і тепер кожен має на прикметі якусь сусідку." }
+        },
+        {
+          "label": { "en": "Sit down by the sick and pray with them", "uk": "Сісти коло хворих і помолитися з ними" },
+          "approach": "rites", "stake": "time", "gives": "ally",
+          "good": { "en": "The old man says the words after you and slowly lowers his hands. “They have settled,” he says of the birds. For the first time the house is quiet.", "uk": "Дід повторює за вами й поволі опускає руки. «Посідали», каже він про птахів. У хаті вперше стає тихо." },
+          "bad": { "en": "In the middle of the prayer the old man asks why you have beaks. It takes a long time and much water to calm him, and you wait outside.", "uk": "На середині молитви дід питає, чому у вас дзьоби. Далі його довго відпоюють водою, а ви чекаєте за порогом." }
+        },
+        {
+          "label": { "en": "Write down who fell ill and who ate what", "uk": "Записати, хто захворів і хто що їв" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Those who are down have baked with the village rye. And the old fellow over the road, without a tooth in his head, has eaten nothing but porridge for years and is well.", "uk": "Лежать ті, хто пік хліб із громадського жита. А старий через дорогу, без жодного зуба, роками їсть саму кашу і здоровий." },
+          "bad": { "en": "“We ate what we always eat,” they tell you in every house. What it is they always eat they explain at length, crossly, and each differently.", "uk": "«Їли що завжди», відповідають вам у кожній хаті. Що таке «що завжди», пояснюють довго, сердито і всюди по-різному." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "You go from house to house, and it all fits. The shepherd is well: he lives on cheese. The smith is down, he eats for two. The widow with three children is down, for the village gave her rye before anyone, out of pity. All of it came from one granary. The granary keeper sees you and crosses to the other side of the street.",
+        "uk": "Ви йдете від хати до хати, і все сходиться. Пастух здоровий: він живе на сирі. Коваль лежить, він їсть за двох. Удова з трьома дітьми лежить, бо їй громада дала жита найпершій, з жалю. Усе жито з однієї комори. Комірник, щойно вас побачивши, переходить на другий бік вулиці."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the granary keeper unseen", "uk": "Піти за комірником назирці" },
+          "approach": "stealth", "stake": "time", "gives": "lead",
+          "good": { "en": "He walks to the granary, feels the lock and goes away. After a few steps he comes back and feels it again.", "uk": "Він доходить до комори, мацає замок і йде геть. За кілька кроків вертається й мацає ще раз." },
+          "bad": { "en": "He leads you through the streets until you are back where you began. Then he bows politely and shuts his gate.", "uk": "Він водить вас вулицями, поки не приводить туди, звідки ви вийшли. Чемно вклоняється й зачиняє хвіртку." }
+        },
+        {
+          "label": { "en": "Trade with the widow for the last of her bread", "uk": "Виміняти у вдови рештки її хліба" },
+          "approach": "haggling", "stake": "standing", "gives": "opened",
+          "good": { "en": "The bread is dark, almost violet, and smells of mice. The widow does not ask what you want it for. She is already cutting yours for the children.", "uk": "Хліб темний, аж фіалковий, і тхне мишами. Удова не питає, нащо він вам. Вона вже ріже дітям ваш." },
+          "bad": { "en": "“Taking the last crust from children!” the whole street hears. “I have a trough full of it yet,” she adds more quietly, and that is the worst of it.", "uk": "«Останнє в дітей забирають!» чує вся вулиця. «У мене такого ще повна діжа», додає вона тихіше, і це найгірше з усього." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "You try the yards at random. They speak to you through a crack in the shutters, and mostly do not speak. In one yard the hens are walking in a circle, backwards. A little girl is crumbling bread for them. “They are dancing,” she says. “They've even stopped sleeping.”",
+        "uk": "Ви обходите двори навмання. З вами говорять крізь щілину у віконниці, а здебільшого не говорять. В одному дворі кури ходять по колу, задом наперед. Дівчинка кришить їм хліб. «Вони танцюють», каже вона. «Уже й спати перестали»."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch a hen and look at it closely", "uk": "Спіймати курку й роздивитися" },
+          "approach": "taming", "stake": "wound", "gives": "lead",
+          "good": { "en": "Its crop is full of bread, its comb is blue, and it looks past you at something most interesting. Just like the old man.", "uk": "Воло повне хліба, гребінь синій, а дивиться курка повз вас, на щось дуже цікаве. Достоту як той дід." },
+          "bad": { "en": "The hen pecks without looking, and that is why it never misses. You let it go and study your own hand instead.", "uk": "Курка дзьобає, не дивлячись, і саме тому влучає. Ви випускаєте її й далі розглядаєте вже свою руку." }
+        },
+        {
+          "label": { "en": "Ask the girl where the bread is from", "uk": "Спитати дівчинку, звідки цей хліб" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "“From the granary. Mum says it's bitter, and the granary man says eat what there is.” She thinks. “But he doesn't eat it.”", "uk": "«З комори. Мама каже, гіркий, а дядько комірник каже, їжте, який є». Вона думає. «А сам не їсть»." },
+          "bad": { "en": "“I don't tell strangers.” You squat beside her for a long time. “I told the hens,” she adds at last. “But not you.”", "uk": "«Чужим не скажу». Ви довго сидите поруч навпочіпки. «Курям сказала», додає вона нарешті. «А вам ні»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "From the field comes the neighbours' messenger, a towel over his face and a torch in his hand. “We have children too,” he says in a muffled voice. “When this one burns out, we set fire to the first houses. Whoever is healthy, come out.” It is a good pitch torch, but it will not last for ever.",
+        "uk": "З поля приходить посланець сусідів, із рушником на обличчі й смолоскипом у руці. «У нас теж діти», каже він глухо. «Коли цей догорить, підпалимо крайні хати. Хто здоровий, виходьте». Смолоскип добрий, смоляний, але не вічний."
+      },
+      "options": [
+        {
+          "label": { "en": "Bargain for one more torch of time", "uk": "Виторгувати ще один смолоскип часу" },
+          "approach": "haggling", "stake": "standing", "gives": "deal",
+          "good": { "en": "The bargaining is angry and goes on over three carts. At last he agrees to light one more torch from this one. The last.", "uk": "Торг іде сердито, через три вози. Нарешті він погоджується запалити від цього смолоскипа ще один. Останній." },
+          "bad": { "en": "“And what is it to you? Or are you one of them already?” He steps back, and points you out to his people as well.", "uk": "«А вам що до того? Чи ви вже теж звідти?» Він відступає, ще й показує на вас своїм." }
+        },
+        {
+          "label": { "en": "Say that this plague travels in smoke", "uk": "Сказати, що ця зараза розходиться з димом" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "He looks at the torch, then at the smoke. Then he carefully sticks it in the ground, as far from himself as he can.", "uk": "Він дивиться на смолоскип, потім на дим. Потім обережно встромляє його в землю, якнайдалі від себе." },
+          "bad": { "en": "“Our wise woman says fire cleans everything,” he replies. And he goes faster than he came: people who lie have something to hide.", "uk": "«А наша знахарка каже, вогонь усе чистить», відповідає він. І йде швидше, ніж прийшов: такі, що брешуть, щось приховують." }
+        },
+        {
+          "label": { "en": "Let him look you over: you have been with the sick", "uk": "Дати йому оглянути вас: ви були коло хворих" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He studies you across the cart for a long time, asks to see your tongues and even has you jump. Then he goes to tell his people.", "uk": "Він довго роздивляється вас через воза, просить показати язика й навіть пострибати. Тоді йде розповідати своїм." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the village granary people are queueing with their measures. The keeper says he has lost the key. The key is hanging round his neck. He himself is well, and in his bag, instead of bread, he has a baked turnip. “I don't seem to fancy bread,” he says and puts the bag behind his back.",
+        "uk": "Коло громадської комори стоїть черга з мірками. Комірник каже, що загубив ключ. Ключ висить у нього на шиї. Сам він здоровий, а в торбинці в нього, замість хліба, печена ріпа. «Щось мені хліба не хочеться», каже він і ховає торбинку за спину."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb into the granary by the back window", "uk": "Залізти в комору через заднє віконце" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "In the upper bins the rye is clean. In the lowest the grain is mixed with black horns, and it smells of mice.", "uk": "У верхніх засіках жито чисте. У нижньому зерно впереміш із чорними ріжками, і тхне від нього мишами." },
+          "bad": { "en": "The window is narrow and has a nail in it. The nail finds you before you find the nail, and the whole queue hears you yelp.", "uk": "Віконце вузьке і з цвяхом. Цвях знаходить вас раніше, ніж ви його, і на ваш зойк озивається вся черга." }
+        },
+        {
+          "label": { "en": "Pick over a handful of the rye spilt by the door", "uk": "Перебрати жменю жита, розсипаного коло порога" },
+          "approach": "herbalism", "stake": "time", "gives": "truth",
+          "good": { "en": "Among the grains there are little black horns, hard and curved. Healers give that by the crumb, and not to everyone.", "uk": "Поміж зерном трапляються чорні ріжки, тверді, загнуті. Знахарки дають таке по крихті, і то не кожному." },
+          "bad": { "en": "The queue bends over you and gives advice. You do find something black, but it was left by a mouse.", "uk": "Черга нахиляється над вами й радить. Чорне ви таки знаходите, але то залишила миша." }
+        },
+        {
+          "label": { "en": "Press the keeper: why does he not eat the bread", "uk": "Притиснути комірника: чого він не їсть хліба" },
+          "approach": "intimidation", "stake": "standing", "gives": "clue",
+          "good": { "en": "The queue falls silent. “My stomach,” he says. “My teeth,” he says next. All the time his hand is on the key.", "uk": "Черга замовкає. «Живіт», каже він. «Зуби», каже він потім. Рука в нього весь час на ключі." },
+          "bad": { "en": "“The man lives on turnips so that there's more for us!” cries the queue. The keeper goes red, but not with pride.", "uk": "«Людина на ріпі сидить, щоб нам більше лишилося!» обурюється черга. Комірник червоніє, але не від гордощів." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "They surround you by the granary wall: two with pitchforks, one with an oven fork. “People are dying, and these are stealing rye!” The keeper could put in a word, but he is silent and looks at your pockets.",
+        "uk": "Під коморою вас обступають: двоє з вилами, одна з рогачем. «Люди конають, а вони жито крадуть!» Комірник міг би сказати слово, але мовчить і дивиться на ваші кишені."
+      },
+      "options": [
+        {
+          "label": { "en": "Turn out your pockets and say what you were looking for", "uk": "Вивернути кишені й сказати, що ви шукали" },
+          "approach": "oratory", "stake": "standing", "gives": "honest",
+          "good": { "en": "The woman with the oven fork takes one grain from your palm, a black one. She smells it. She is not shouting any more.", "uk": "Жінка з рогачем бере з вашої долоні одне зернятко, чорне. Нюхає. І вже не кричить." },
+          "bad": { "en": "Rye trickles from your pockets, and after that nobody listens. They drive you to the gate until a cry for help comes from some house.", "uk": "З кишень сиплеться жито, і далі вас не слухають. Женуть до воріт, аж поки з якоїсь хати не кличуть на поміч." }
+        },
+        {
+          "label": { "en": "Push through to a cart and speak from the top", "uk": "Пробитися на воза й говорити згори" },
+          "approach": "tactics", "stake": "wound", "gives": "opened",
+          "good": { "en": "From up there you can at least be heard. The pitchforks sink: people want to know how it ends.", "uk": "Згори вас принаймні чути. Вила опускаються: людям цікаво, чим воно скінчиться." },
+          "bad": { "en": "The oven fork catches you in the ribs. You do end up on the cart, but for the moment you have no breath to speak with.", "uk": "Рогач дістає вас по ребрах. На возі ви таки опиняєтеся, але говорити поки що нема чим." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The keeper stops you behind the granary, where nobody can see. In his fist is black grain. “I saw it when we were filling the bins. I thought it would grind out. And then the first one fell.” He pours the grain from palm to palm. “I forbade that bread at home. And my little one ate some at the neighbours'. If I tell them, they'll hang me from those very cart shafts.”",
+        "uk": "Комірник перестріває вас за коморою, де ніхто не бачить. У жмені в нього чорне зерно. «Я його ще при засипці бачив. Думав, перемелеться. А тоді впав перший». Він пересипає зерно з долоні в долоню. «Своїм я заборонив той хліб. А мала поїла в сусідів. Скажу людям, то на цих-таки голоблях мене й повісять»."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to stand beside him when he tells them", "uk": "Пообіцяти, що станете поруч, коли він скаже" },
+          "approach": "leadership", "stake": "time", "gives": "ally",
+          "good": { "en": "For a long time he ties and unties the string of the key. “Beside me, then,” he says. “Not behind.”", "uk": "Він довго зав'язує й розв'язує шнурок на ключі. «Тільки поруч», каже він. «Не позаду»." },
+          "bad": { "en": "“You'll go, and I have to live here,” he says. And the longer you talk, the truer it sounds.", "uk": "«Ви підете, а мені тут жити», каже він. І що довше ви його вмовляєте, то більше це схоже на правду." }
+        },
+        {
+          "label": { "en": "Go to his little girl and tell them how to feed her", "uk": "Піти до його малої й сказати, чим її годувати" },
+          "approach": "healing", "stake": "standing", "gives": "deal",
+          "good": { "en": "Milk, porridge, and not a crumb of bread. The girl asks whether the birds may have some too. The keeper writes it all on the door in charcoal.", "uk": "Молоко, каша і ні крихти хліба. Мала питає, чи можна дати й птахам. Комірник пише все це вуглиною на дверях." },
+          "bad": { "en": "She is more afraid of you than of the birds and screams for the whole street to hear. Her mother shows you out, but she throws out the bread as well.", "uk": "Мала лякається вас дужче, ніж птахів, і кричить на всю вулицю. Мати випроваджує вас, але хліб із хати викидає." }
+        },
+        {
+          "label": { "en": "Tell him that if he won't say it, you will", "uk": "Сказати: як не він, то розкажете ви" },
+          "approach": "intimidation", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "“Then do,” he breathes, and you can see that it is a relief. The key is warm: he has not taken it off even at night.", "uk": "«То кажіть», видихає він, і видно, що йому полегшало. Ключ теплий: він не знімав його й на ніч." },
+          "bad": { "en": "He bolts, and you chase him round the granary until you and he are both out of breath. Nobody feels any the better for it.", "uk": "Він кидається навтьоки, і ви ганяєте його довкола комори, поки не захекались і ви, і він. Легше від цього нікому не стало." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "And meanwhile the village is baking. From that same rye, for the sick, to give them strength. The dough is in the troughs, the first loaves are in the ovens. Children stand on the doorsteps and sniff.",
+        "uk": "А село тим часом пече. З того самого жита, для хворих, щоб набиралися сили. Тісто вже в діжах, перші хлібини в печах. Діти стоять по порогах і нюхають."
+      },
+      "options": [
+        {
+          "label": { "en": "Run round the houses and snatch the bread from the ovens", "uk": "Оббігти хати й вихопити хліб просто з печей" },
+          "approach": "evasion", "stake": "standing", "gives": "opened",
+          "good": { "en": "You are cursed in every house. But in the middle of the street grows a hill of hot bread, and somebody has already stood guard over it.", "uk": "Вас лають у кожній хаті. Зате посеред вулиці росте гора гарячого хліба, і коло неї вже хтось став на варті." },
+          "bad": { "en": "The third housewife meets you with her bread shovel. After that a rumour runs ahead of you: strangers are taking food from the sick.", "uk": "Третя господиня зустрічає вас хлібною лопатою. Далі поперед вас біжить чутка, що чужі відбирають їжу в хворих." }
+        },
+        {
+          "label": { "en": "Give out your own food and talk them into porridge", "uk": "Роздати свої харчі й підбити село на кашу" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "Your food lasts for half a street. Then out comes a pot from the toothless old man who has lived on porridge for years. At last somebody asks him how to cook it.", "uk": "Ваших харчів стає на пів вулиці. Далі виносить казан той старий без зубів, що роками їсть саму кашу. Нарешті його питають, як варити." }
+        },
+        {
+          "label": { "en": "Put out the common oven with water", "uk": "Залити водою спільну піч" },
+          "approach": "survival", "stake": "wound", "gives": "won",
+          "good": { "en": "The oven hisses and goes black. The baker looks at you, at the dough, at you again. Then she tips the trough out over the doorstep herself.", "uk": "Піч сичить і чорніє. Пекарка дивиться на вас, на тісто, знов на вас. Тоді сама перекидає діжу за поріг." },
+          "bad": { "en": "The steam hits you in the face, and you have less eyebrow than before. One good thing: nobody will finish baking in that oven.", "uk": "Пара б'є вам в обличчя, і брів у вас тепер менше. Одне добре: хліб у тій печі вже ніхто не допече." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The torches have started across the field. By the carts two crowds are meeting, one with fire and one with pitchforks. And suddenly one of the neighbours puts down his torch and begins to shoo birds away. Their village, too, bought rye from this granary. The keeper stands by you, white, crushing his cap in his hands.",
+      "uk": "Смолоскипи рушили через поле. Коло возів сходяться дві юрби, одна з вогнем, друга з вилами. І раптом хтось із сусідів кладе смолоскип і починає відганяти птахів. Їхня громада теж брала жито з цієї комори. Комірник стоїть коло вас, білий, і мне в руках шапку."
+    },
+    "options": [
+      { "label": { "en": "Show them all the black grain and tell the whole truth", "uk": "Показати всім чорне зерно й сказати всю правду" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Say that the rye is to blame and leave the keeper out", "uk": "Сказати, що винне жито, а про комірника змовчати" }, "kind": "safe" },
+      { "label": { "en": "Take the keeper's money and blame it on a passing miller", "uk": "Узяти з комірника гроші й звинуватити заїжджого мірошника" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The keeper steps forward and shows his handful to both crowds. For a long time nobody speaks. Then a woman from across the field asks what to feed those who are already down, and in a moment everybody is talking of porridge. The rye is burnt with those same torches. The keeper is not harmed, but they take his key. Both villages chip in for you.", "uk": "Комірник виходить уперед і показує жменю обом юрбам. Довго ніхто не озивається. Тоді жінка з-за поля питає, чим годувати тих, хто вже лежить, і за мить усі говорять про кашу. Жито палять тими самими смолоскипами. Комірника не чіпають, але ключ забирають. Гроші для вас складають обидві громади." },
+    "part": { "en": "The bad rye is burnt in the middle of the field, and two villages stand round one fire. The carts stay where they are for now. The sick get up little by little, the birds grow fewer. Who is to blame they go on asking in whispers, and each time the keeper leaves the room. Your money is held out over the carts on the end of a pole, but the thanks are said aloud.", "uk": "Погане жито палять серед поля, і дві громади стоять довкола одного вогню. Вози поки що не прибирають. Хворі потроху підводяться, птахів меншає. Хто винен, іще довго з'ясовують пошепки, і комірник щоразу виходить із хати. Гроші вам подають через воза, на кінці жердини, зате дякують уголос." },
+    "fail": { "en": "Both crowds shout at once, and neither hears you. Somebody throws a torch, and the granary goes up, bad rye and good together. The neighbours fall back, for their own people are dropping now. The sickness will soon stop: there is nothing to bake with. And everybody remembers who was standing by the granary when it caught.", "uk": "Обидві юрби кричать водночас, і вас не чує жодна. Хтось кидає смолоскип, і комора займається, з поганим житом і з добрим. Сусіди відступають, бо в них уже теж падають свої. Хворіти скоро перестануть: пекти нема з чого. А хто стояв коло комори, коли вона спалахнула, запам'ятали всі." },
+    "dark": { "en": "Nobody saw any miller, but they all begin to recall what his eyes were like. The keeper pays and shakes your hand with a wet palm. He promises to clean out the lowest bin, some time later, when things have settled. And the first miller who happens along the road is met by the village with pitchforks.", "uk": "Ніякого мірошника ніхто не бачив, але всі вже пригадують, які в нього були очі. Комірник платить і тисне вам руку мокрою долонею. Нижній засік він обіцяє вичистити, колись потім, як усе вляжеться. А назустріч першому ж мірошникові, який трапиться на дорозі, село виходить із вилами." },
+    "refused": { "en": "From the road you see smoke rising over the village. Perhaps they are only baking bread.", "uk": "З дороги видно, як над селом здіймається дим. Може, то просто печуть хліб." }
+  }
+}

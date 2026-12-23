@@ -1,0 +1,130 @@
+{
+  "id": "the-rope-over-the-street",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Halfway across the street", "uk": "Посеред каната" },
+  "asker": { "en": "A town beadle with a stiff neck", "uk": "Міський десяцький із задертою головою" },
+  "trouble": {
+    "en": "There's a rope walker stopped in the middle of her rope, over the main street. Says she won't budge till she's paid. The council has paid her! She's still up there, and carts can't get under the crowd.",
+    "uk": "Канатна танцівниця стала посеред каната над головною вулицею. Каже, не зрушить, доки не заплатять. Та їй уже заплатили! А вона стоїть, і вози крізь юрбу не проб'ються."
+  },
+  "truth": {
+    "en": "Halfway across she lost her nerve, for the first time in her life, and she would rather be thought greedy than frightened.",
+    "uk": "Посеред шляху її вперше в житті взяв страх, і їй легше прослити жадібною, ніж боязкою."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Above the street a woman in a faded red bodice stands on one rope between two gables, arms out, pole level. “More!” she calls down whenever the beadle holds up the purse. He has held it up so often that his arm aches.",
+        "uk": "Над вулицею, на канаті між двома причілками, стоїть жінка у вилинялому червоному ліфі, з жердиною впоперек. «Мало!» гукає вона щоразу, коли десяцький підіймає гаман. Підіймав він його стільки, що вже рука терпне."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch her feet and hands for a while", "uk": "Придивитися до її ніг і рук" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Her toes grip and ungrip. The pole shivers. She shouts about money without once glancing at the purse.", "uk": "Пальці ніг то чіпляються, то відпускають, жердина дрібно тремтить. Кричить вона про гроші, а на гаман ані разу не глянула." }
+        },
+        {
+          "label": { "en": "Call up that the council has doubled it", "uk": "Гукнути, що рада платить удвічі" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "A real grasper would be down like a cat. She thinks, swallows and says she wants it trebled.", "uk": "Справжня скнара злетіла б униз кішкою. Ця думає, ковтає слину й править утричі." },
+          "bad": { "en": "The beadle hears his council's money promised and shouts louder than she does. The crowd loves it.", "uk": "Десяцький чує, як роздають громадську казну, і верещить гучніше за неї. Юрба в захваті." }
+        },
+        { "label": { "en": "Say a rope is no business of yours", "uk": "Сказати, що канат не ваш клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The street is full. A cobbler takes wagers on the hour she falls, a boy sells buns off a tray, and every face is turned up. Each new bet is shouted aloud, and at each shout the rope gives a little quiver.",
+        "uk": "Вулиця повна. Швець приймає заклади, о котрій вона гепнеться, хлопчак торгує з лотка булками, всі роти роззявлені догори. Кожну ставку вигукують уголос, і на кожен вигук канат здригається."
+      },
+      "options": [
+        {
+          "label": { "en": "Make off with the cobbler's betting slate", "uk": "Поцупити в шевця дошку із закладами" },
+          "approach": "thievery", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "No slate, no bets. The cobbler accuses a neighbour, and the shouting moves down the street with them.", "uk": "Нема дошки, нема й закладів. Швець напосідається на сусіда, і галас переїжджає разом із ними далі вулицею." },
+          "bad": { "en": "He has had slates lifted before. An awl is pointed out to you, closely.", "uk": "Дошки в нього вже крали. Вам дуже близько показують шило." }
+        },
+        {
+          "label": { "en": "Start a rumour of free beer round the corner", "uk": "Пустити чутку про дармове пиво за рогом" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "The news travels mouth to ear, and the crowd drains away, trying not to run. Only the bun boy stays.", "uk": "Новина йде з вуха у вухо, і юрба стікає за ріг, старанно не переходячи на біг. Лишається хлопчак із булками." },
+          "bad": { "en": "They go, find a dry trough and come back twice as many to tell you about it.", "uk": "Люди йдуть, знаходять порожнє корито й вертаються вдвічі більшим гуртом вам про це повідати." }
+        },
+        {
+          "label": { "en": "Buy the whole tray and hand out buns", "uk": "Викупити весь лоток і роздати булки" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Full mouths call no odds. In the quiet the boy says she bought one this morning and could not eat it.", "uk": "З повним ротом не погорлаєш. У тиші хлопчак каже, що зранку вона купила в нього булку й не змогла з'їсти." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "From a garret window almost level with her you see what the street cannot: her lips are white, and she is staring at one spot on the far gable. “Pay me,” she says, very small, without moving her head.",
+        "uk": "З горішнього віконця, майже врівень із нею, видно те, чого не бачить вулиця: губи в неї білі, а дивиться вона в одну точку на тому причілку. «Платіть», каже вона тихесенько, не повертаючи голови."
+      },
+      "options": [
+        {
+          "label": { "en": "Breathe with her, slowly, and say nothing else", "uk": "Дихати разом з нею, поволі й мовчки" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "Her ribs begin to follow yours. “I looked down,” she whispers. “I never look down. Don't tell them.”", "uk": "Її груди починають ходити в лад із вашими. «Я глянула вниз», шепоче. «Ніколи не гляджу. Не кажіть їм»." },
+          "bad": { "en": "You breathe so loudly that a pigeon comes to look, and lands on her pole.", "uk": "Ви сопете так гучно, що прилітає подивитися голуб і сідає їй на жердину." }
+        },
+        {
+          "label": { "en": "Trace a sign and tell her it holds any walker", "uk": "Накреслити знак, що тримає канатників" },
+          "approach": "arcana", "stake": "standing", "gives": "inside", "risks": "shaken",
+          "good": { "en": "It is mostly chalk and confidence. She studies it from the corner of her eye, and her knees loosen a little.", "uk": "Тут переважно крейда й певний голос. Вона косує на знак, і коліна в неї трохи відпускає." },
+          "bad": { "en": "“Is it that bad,” she says, “that I need charms?” The pole dips, and your stomach with it.", "uk": "«То мені вже так зле, що треба замовляння?» Жердина хилиться, а з нею все у вас усередині." }
+        },
+        {
+          "label": { "en": "Say you saw her feet, and will hold your tongue", "uk": "Сказати, що ви бачили й не викажете" },
+          "needs": "clue", "stake": "time", "gives": "truth",
+          "good": { "en": "A long pause. “Then make it look like business,” she says. “Anything. Only don't let them pity me.”", "uk": "Довга мовчанка. «Тоді зробіть, щоб це скидалося на торг», каже. «Як завгодно. Аби не жаліли»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Below, the beadle has sent for a ladder. She sees it carried round the corner, and her chin goes up. A ladder would be the end of her in every town from here on. Whatever brings her in must look like part of the show.",
+        "uk": "Унизу десяцький послав по драбину. Вона бачить, як ту несуть із-за рогу, і задирає підборіддя. Після драбини її не візьмуть у жодному містечку. Зійти треба так, щоб це виглядало як частина вистави."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the ladder back the way it came", "uk": "Завернути драбину туди, звідки несли" },
+          "stake": "standing", "gives": "owed",
+          "good": { "en": "The bearers grumble and turn about. She does not thank you, but her chin comes down to where a chin belongs.", "uk": "Носії бурчать і розвертаються. Вона не дякує, але підборіддя вертається на своє місце." }
+        },
+        {
+          "label": { "en": "Proclaim a new trick, never yet attempted", "uk": "Оголосити нечуваний новий номер" },
+          "approach": "deceit", "stake": "time", "gives": "won", "risks": "suspected",
+          "good": { "en": "The Homeward Creep, you call it, performed sitting. The street hushes respectfully. Sitting is now allowed.", "uk": "«Повзунець додому», виконується сидячи, так ви це називаєте. Вулиця шанобливо стихає. Тепер сісти не сором." },
+          "bad": { "en": "A man says he saw that one done far better elsewhere, and others believe him.", "uk": "Якийсь дядько каже, що деінде це роблять куди краще, і йому вірять." }
+        },
+        {
+          "label": { "en": "Pass a second line across at hand height", "uk": "Перекинути їй мотузку під руку" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "A washing line, borrowed with its pegs, now runs beside her. From below it looks like bunting.", "uk": "Позичена разом із прищіпками білизняна шворка тягнеться поруч із нею. Знизу скидається на святкову прикрасу." },
+          "bad": { "en": "The owner of the washing wants her line. The tug of war happens largely across your knuckles.", "uk": "Господиня шворки хоче її назад. Перетягування відбувається переважно по ваших пальцях." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Half the rope lies behind her and half ahead. The pole is steady for the moment. The beadle still holds the purse aloft. She says nothing and waits to hear what you have in mind.",
+      "uk": "Пів каната позаду, пів попереду. Жердина на хвильку вирівнялася. Десяцький досі тримає гаман над головою. Вона мовчить і чекає, що ви надумали."
+    },
+    "options": [
+      { "label": { "en": "Talk her across step by step, as patter", "uk": "Провести її крок за кроком під приказки" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Let down a ladder and say she was insulted", "uk": "Дати драбину й сказати, що її образили" }, "kind": "safe" },
+      { "label": { "en": "Bet on a fall, then lean on the rope", "uk": "Поставити на падіння й хитнути канат" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Step, joke, step, joke, and her foot finds the gable. She bows as if she had planned the whole delay, and the street throws coins. The beadle pays you from the council chest, and she sends down a wink and half a bun.", "uk": "Крок, жарт, крок, жарт, і нога торкається причілка. Вона кланяється так, ніби всю затримку замислила наперед, і з вулиці летять мідяки. Десяцький платить вам з громадської скрині, а вона підморгує згори й кидає пів булки." },
+    "part": { "en": "Down she comes in the end, very straight, telling all who listen that no artist works for such stingy folk. They boo happily. Carts roll again, and the beadle gives you a modest share of what was saved.", "uk": "Зрештою вона таки опиняється внизу, пряма як жердина, й повідомляє всім охочим, що за такі крихти мисткиня не працює. Її радо освистують. Вози рушають, а десяцький відраховує вам скромну пайку." },
+    "fail": { "en": "A cart bumps the gable, the rope jumps, and she lands in a stall of cabbages, unhurt and in tears before the whole town. The beadle blames you for the cabbages and keeps the purse shut.", "uk": "Віз гупає в причілок, канат підскакує, і вона летить у ятку з капустою, ціла, але в сльозах на очах усього містечка. Десяцький капусту списує на вас і гаман не розв'язує." },
+    "dark": { "en": "She falls into the straw of a passing cart, bruised and staring straight at your hand on the rope. You collect your winnings from the cobbler. The town remembers who shook it.", "uk": "Вона падає в солому на чиємусь возі, побита, і дивиться просто на вашу руку біля каната. Ви забираєте в шевця виграш. Містечко пам'ятатиме, хто хитав." },
+    "refused": { "en": "As you leave, the beadle's arm sinks at last. “More!” comes from above, a little higher in pitch than before.", "uk": "Коли ви йдете, десяцький нарешті опускає руку. «Мало!» долинає згори, трохи тонше, ніж досі." }
+  }
+}

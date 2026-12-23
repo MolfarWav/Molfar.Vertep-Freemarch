@@ -1,0 +1,225 @@
+{
+  "id": "the-band-that-wants-out",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The bandit with the white rag", "uk": "Розбійник із білою ганчіркою" },
+  "asker": { "en": "A bandit holding a white rag", "uk": "Розбійник із білим клаптем на палиці" },
+  "trouble": {
+    "en": "Easy, I'm unarmed, look. I want out of my band, and I'll show you where they camp. They mean to do something foul, and soon. I have one condition, and I'll tell it to you on the way.",
+    "uk": "Тихо, я без зброї, бачите. Хочу піти з ватаги, і покажу вам, де вона стоїть табором. Вони скоро втнуть щось погане. Маю одну умову, скажу дорогою."
+  },
+  "truth": {
+    "en": "The chief is his younger brother. He wants the band broken without his brother hanged. The band means to rob pilgrims at the ford, and the brother is too proud to call it off.",
+    "uk": "Ватажок його молодший брат. Він хоче розбити ватагу, але так, щоб брата не повісили. Ватага збирається пограбувати прочан коло броду, а брат надто гордий, щоб відступити."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A grey-stubbled man steps out of the bushes with a white rag tied to a stick and tosses his knife at your feet, handle first. He has the look of someone who has thought about this for a long time and is still not sure. He keeps glancing back at the scrub he came from.",
+        "uk": "Із кущів виходить чоловік із сивою щетиною, з білою ганчіркою на палиці, і кидає вам під ноги ніж, руків'ям уперед. Вигляд у нього такий, наче він довго це обмірковував і досі не певен. Він раз у раз озирається на чагарі, звідки вийшов."
+      },
+      "options": [
+        {
+          "label": { "en": "Search him for a second blade", "uk": "Обшукати його, чи нема другого ножа" },
+          "approach": "thievery", "stake": "wound", "gives": "honest", "risks": "suspected",
+          "good": { "en": "There is a second blade, in his boot. He hands it over without a word, and then, sheepishly, a third from his sleeve.", "uk": "Другий ніж таки є, у халяві. Він мовчки віддає його, а тоді, зніяковівши, ще й третій, із рукава." },
+          "bad": { "en": "He takes the search as an insult and nearly goes back into the bushes. The second blade stays where it was.", "uk": "Він сприймає обшук як образу й мало не повертається в кущі. Другий ніж лишається, де був." }
+        },
+        {
+          "label": { "en": "Ask why he wants out now", "uk": "Спитати, чому він хоче піти саме тепер" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "“Because now it's pilgrims,” he says. “Robbing merchants is a trade. Robbing old women with bundles is something else.”", "uk": "«Бо тепер прочани», каже він. «Купців грабувати це ремесло. А бабусь із клунками то вже щось інше»." },
+          "bad": { "en": "He says he is tired. He says it several times, more tired each time, and it explains nothing.", "uk": "Він каже, що втомився. Каже кілька разів, щоразу втомленіше, і нічого цим не пояснює." }
+        },
+        { "label": { "en": "Tell him to find someone else to sell his friends to", "uk": "Сказати, хай шукає когось іншого, щоб продати друзів" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "He leads you off the road into the scrub. He walks with odd care, stepping over nothing, ducking under nothing, and once he stops you with a hand: a snare across the path, one of his own. He knows every trap here, because he set most of them.",
+        "uk": "Він веде вас із дороги в чагарі. Іде дивно обережно, переступає через порожнє місце, пригинається під нічим, а раз спиняє вас рукою: через стежку сильце, його ж власне. Він знає тут кожну пастку, бо більшість сам і ставив."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk exactly in his footsteps", "uk": "Іти точно слід у слід за ним" },
+          "approach": "survival", "stake": "wound", "gives": "inside",
+          "good": { "en": "You move as he moves, and the scrub lets you through. By the time the camp's smoke shows, you know the band's paths better than its lookout does.", "uk": "Ви рухаєтеся, як він, і чагарі вас пропускають. Коли показується дим табору, ви знаєте ватажні стежки краще за їхнього вартового." },
+          "bad": { "en": "You miss one step. The snare misses nothing, and your ankle will remember it.", "uk": "Ви пропускаєте один крок. Сильце не пропускає нічого, і кісточка вам це запам'ятає." }
+        },
+        {
+          "label": { "en": "Make him go first over every doubtful stretch", "uk": "Змусити його першим іти по кожному сумнівному місцю" },
+          "approach": "intimidation", "stake": "time", "gives": "wary", "risks": "rift",
+          "good": { "en": "He goes first without complaint, and twice he stops to take a snare apart. Whatever he is, he is not leading you into one.", "uk": "Він іде першим без нарікань і двічі спиняється розібрати сильце. Хай хто він є, а в пастку він вас не веде." },
+          "bad": { "en": "He goes first, stiff-backed, and stops talking to you. What little trust there was goes back into the bushes.", "uk": "Він іде першим, задерев'янівши, і перестає з вами говорити. Та дещиця довіри, що була, повертається в кущі." }
+        },
+        {
+          "label": { "en": "Mark the path for the way back", "uk": "Позначати стежку, щоб знайти дорогу назад" },
+          "approach": "scouting", "stake": "time", "gives": "opened",
+          "good": { "en": "A notch here, a broken twig there. If you have to come back fast, and with help, you will find the way.", "uk": "Тут зарубка, там зламана гілка. Якщо доведеться вертатися швидко й з підмогою, ви не заблукаєте." },
+          "bad": { "en": "You mark the path so diligently that you mark a second path by mistake, and he has to untangle them.", "uk": "Ви так старанно позначаєте стежку, що ненароком позначаєте й другу, і йому доводиться все розплутувати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "From a rise you look down on the camp: a dozen men, a pot, a lookout dozing in a tree. A young man in a fine stolen coat is giving orders, badly, and they all obey him anyway. The bandit beside you watches the young man with a face you cannot read: not fear, and not hate.",
+        "uk": "З пагорба видно табір: з десяток чоловіків, казан, вартовий дрімає на дереві. Молодик у гарному краденому каптані віддає накази, погано, а всі однаково слухаються. Розбійник поруч дивиться на молодика з виразом, який годі прочитати: ні страху, ні ненависті."
+      },
+      "options": [
+        {
+          "label": { "en": "Count the band and its weapons", "uk": "Перелічити ватагу і її зброю" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Twelve, counting the lookout. Clubs, a few blades, one bow with no string. Enough for pilgrims. Not enough for anyone who fights back.", "uk": "Дванадцятеро, якщо лічити вартового. Палиці, кілька ножів, один лук без тятиви. На прочан вистачить. На тих, хто дасть відсіч, ні." },
+          "bad": { "en": "The lookout wakes at the wrong moment, and you spend a long while pressed into the dirt while he stares your way.", "uk": "Вартовий прокидається в невдалу мить, і ви довго лежите, втиснувшись у землю, поки він дивиться у ваш бік." }
+        },
+        {
+          "label": { "en": "Watch whom the bandit keeps looking at", "uk": "Простежити, на кого весь час дивиться розбійник" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Always the young man in the coat. When the young man trips over the pot, the bandit's hand moves, as if to catch him from a hundred paces.", "uk": "Завжди на молодика в каптані. Коли той перечіпається через казан, розбійникова рука смикається, наче хоче підхопити його за сотню кроків." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "You ask him outright. He takes a long time. “He's my little brother,” he says at last. “I taught him to whistle. Then to steal. I'd rather not teach him to hang.” He looks at you as if it were now your turn to decide what kind of people you are.",
+        "uk": "Ви питаєте його прямо. Він довго мовчить. «Це мій молодший брат», каже він нарешті. «Я навчив його свистіти. Тоді красти. А вішатися вчити не хочу». Він дивиться на вас так, наче тепер ваша черга вирішувати, які ви люди."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what he wants for his brother", "uk": "Спитати, чого він хоче для брата" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "That the band breaks up and his brother walks away alive, beaten if need be. He has thought it through, and the beating, he says, he will give himself.", "uk": "Щоб ватага розбіглася, а брат пішов живим, хай навіть битим. Він усе обміркував, і бити, каже, буде сам." }
+        },
+        {
+          "label": { "en": "Remind him what his brother has done", "uk": "Нагадати йому, що накоїв брат" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "He does not argue. He lists it himself, quietly: carts, purses, one broken arm. And ends: “And still.”", "uk": "Він не сперечається. Сам перелічує, тихо: вози, гаманці, одна зламана рука. І закінчує: «І все одно»." },
+          "bad": { "en": "He goes silent and stays silent for a long stretch of path, and his shoulders say more than he would.", "uk": "Він замовкає й мовчить довгий шмат стежки, а плечі його кажуть більше, ніж сказав би він." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Back in the scrub he finally names his condition: whatever happens, nobody hangs the chief. He will not say why. He only says it again, more stubbornly, and goes back to watching the camp.",
+        "uk": "Уже в чагарях він нарешті називає свою умову: хоч що станеться, ватажка не вішають. Чому, не каже. Тільки повторює, ще впертіше, і знову дивиться на табір."
+      },
+      "options": [
+        {
+          "label": { "en": "Press him for the reason", "uk": "Вимагати пояснень" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He gives way all at once: the chief is his little brother, and it was he who taught him the trade.", "uk": "Він здається одразу: ватажок його молодший брат, і ремесла його навчив саме він." },
+          "bad": { "en": "“Then don't come,” he says, and it takes a lot of talking to get him walking again.", "uk": "«Тоді не йдіть», каже він, і ви довго вмовляєте, поки він знову рушає." }
+        },
+        {
+          "label": { "en": "Agree without asking", "uk": "Погодитися без питань" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He gives you a hard look, then nods. From here on he walks beside you, not ahead.", "uk": "Він пильно дивиться на вас, тоді киває. Далі він іде поруч, а не попереду." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Close to the camp you can hear them talking. The plan is simple and stupid: the pilgrims cross the ford with an alms cart, the band waits in the reeds, the chief whistles, everyone runs out shouting. One of the older men says they are only old women. The chief says that is the point.",
+        "uk": "Біля табору вже чути розмову. План простий і дурний: прочани переходять брід із возом пожертв, ватага чекає в очереті, ватажок свистить, усі вибігають із криком. Один зі старших каже, що там самі бабусі. Ватажок каже, що в тому й річ."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep closer and hear when", "uk": "Підкрастися ближче й почути, коли" },
+          "approach": "stealth", "stake": "wound", "gives": "clue", "risks": "noticed",
+          "good": { "en": "At the next crossing, while the pilgrims sing. The chief wants the singing: he says it will cover the noise. He seems very pleased with himself.", "uk": "На найближчій переправі, коли прочани співатимуть. Ватажкові потрібен спів: каже, він заглушить шум. Він, здається, дуже задоволений собою." },
+          "bad": { "en": "A dry branch gives you away, and a club comes after you through the brush. It finds your shoulder.", "uk": "Суха гілка видає вас, і крізь хащі летить палиця. Вона знаходить ваше плече." }
+        },
+        {
+          "label": { "en": "Send the bandit back in as if nothing were up", "uk": "Відправити розбійника назад, наче нічого й не було" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He comes back with the plan and a stolen sausage, and reports that the bowstring is in the cooking pot, of all places.", "uk": "Він повертається з планом і краденою ковбасою й каже, що тятива від лука лежить, хто б подумав, у казані." },
+          "bad": { "en": "He comes back late and pale: his brother asked where he had been, and did not believe the answer.", "uk": "Він вертається пізно й блідий: брат спитав, де він був, і відповіді не повірив." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Down on the road you meet the pilgrims: old women with bundles, a boy with a banner, an alms cart pulled by a donkey older than the women. Their leader, a sharp-tongued old woman with a staff, hears you out and says they have walked too far to go round anything.",
+        "uk": "Унизу на дорозі ви зустрічаєте прочан: бабусі з клунками, хлопчик із корогвою, віз пожертв, який тягне віслюк, старший за самих бабусь. Їхня проводирка, гостра на язик стара з костуром, вислуховує вас і каже, що вони зайшли надто далеко, щоб щось обходити."
+      },
+      "options": [
+        {
+          "label": { "en": "Persuade them to take the long way", "uk": "Умовити їх піти в обхід" },
+          "approach": "oratory", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "She agrees to wait beyond the bend until you call, but only because the donkey needs a rest. She says so loudly, so the donkey hears.", "uk": "Вона погоджується почекати за поворотом, доки ви не покличете, але тільки тому, що віслюкові треба перепочити. Каже це голосно, щоб віслюк чув." },
+          "bad": { "en": "She hears you out and walks on towards the ford at the same pace, singing a little louder.", "uk": "Вона вислуховує вас і йде далі до броду тим самим кроком, тільки співає трохи голосніше." }
+        },
+        {
+          "label": { "en": "Show the old women how to hold their staffs", "uk": "Показати бабусям, як тримати костури" },
+          "approach": "tactics", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "They learn fast and enjoy it far too much. The leader taps your knuckles lightly to show she has understood.", "uk": "Вони вчаться швидко й захоплюються аж занадто. Проводирка легенько стукає вас по пальцях, щоб показати, що все зрозуміла." },
+          "bad": { "en": "One old woman swings too early and the boy with the banner goes down. So do you, helping him up.", "uk": "Одна бабуся замахується зарано, і хлопчик із корогвою падає. Ви теж, коли піднімаєте його." }
+        },
+        {
+          "label": { "en": "Pay a carter to take the alms another way", "uk": "Заплатити візникові, щоб повіз пожертви іншою дорогою" },
+          "stake": "coins", "gives": "opened",
+          "good": { "en": "The alms go round by the long road under a pile of turnips. Whatever happens at the ford, the band will find nothing there worth whistling for.", "uk": "Пожертви їдуть довгою дорогою під купою ріпи. Хоч що станеться коло броду, ватага не знайде там нічого, вартого свисту." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The band starts down to the reeds. Before it goes, the bandit asks you for a word with his brother, just one, at the edge of the camp where the others cannot hear. He swears he will come back. He swears it twice, which is once too often.",
+        "uk": "Ватага спускається до очерету. Перед тим розбійник просить дати йому сказати братові слово, одне, на краю табору, де інші не почують. Присягається, що вернеться. Присягається двічі, а це на один раз більше, ніж треба."
+      },
+      "options": [
+        {
+          "label": { "en": "Let him go and talk to his brother", "uk": "Відпустити його поговорити з братом" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "He comes back, as he swore. His lip is split and his eyes are wet. “He says I'm old and soft,” he reports. “He's right about the first.”", "uk": "Він вертається, як і присягався. Губа розбита, очі мокрі. «Каже, я старий і м'який», переказує він. «Щодо першого має рацію»." }
+        },
+        {
+          "label": { "en": "Go with him, keeping out of sight", "uk": "Піти з ним, не потрапляючи на очі" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "From behind a stump you hear the young one say he will whistle when he likes, and the elder say that then he will not hear it. Something in the young voice wobbles.", "uk": "З-за пня ви чуєте, як молодший каже, що свисне, коли схоче, а старший відповідає, що тоді цього свисту не почує. У голосі молодшого щось хитається." },
+          "bad": { "en": "A lookout sees something move and throws a stone. It finds you, and the brothers' talk is over before it began.", "uk": "Вартовий помічає рух і жбурляє камінь. Камінь знаходить вас, а розмова братів кінчається, не почавшись." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "From the reeds by the ford come small sounds: a cough, a hush, a club knocking against a club. Somewhere up the road somebody is singing, and the young chief, crouched at the front, raises two fingers to his lips. His elder brother is beside you and has gone very quiet.",
+        "uk": "З очерету коло броду долинають тихі звуки: кашель, шикання, стукіт палиці об палицю. Десь на дорозі хтось співає, і молодий ватажок, присівши попереду, підносить два пальці до губ. Старший брат поруч із вами й зовсім притих."
+      },
+      "options": [
+        {
+          "label": { "en": "Scatter the band's horses tied behind the reeds", "uk": "Сполохати коней ватаги, прив'язаних за очеретом" },
+          "approach": "taming", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The horses thunder off along the bank, and half the band runs after them, shouting, which is not how an ambush is meant to sound.", "uk": "Коні з тупотом мчать берегом, а половина ватаги з криком біжить за ними, і засідка так звучати не повинна." },
+          "bad": { "en": "One horse bolts. The other kicks first, and you are the nearest thing to kick.", "uk": "Один кінь таки біжить. Другий спершу хвицає, а найближче до нього ви." }
+        },
+        {
+          "label": { "en": "Call out to the band that they have been found", "uk": "Гукнути ватазі, що її викрито" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "Your voice carries over the water. Heads come up out of the reeds, and several of them start looking for the way home.", "uk": "Ваш голос котиться над водою. З очерету визирають голови, і кілька з них уже шукають дорогу додому." },
+          "bad": { "en": "They take you for one more fool on the road. The chief laughs, and the band laughs with him, louder than before.", "uk": "Вас мають за ще одного дурня на дорозі. Ватажок сміється, і ватага сміється з ним, голосніше, ніж до того." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The young chief stands up in the reeds with his whistle unblown and sees his elder brother standing beside you. For a moment the whole band looks from one brother to the other. Nobody moves. The singing up the road has stopped, as if it were listening too.",
+      "uk": "Молодий ватажок підводиться в очереті, так і не свиснувши, і бачить старшого брата поруч із вами. На мить уся ватага переводить погляд з одного брата на другого. Ніхто не рухається. Спів на дорозі вщух, наче теж прислухається."
+    },
+    "options": [
+      { "label": { "en": "Let the elder brother talk him down before them all", "uk": "Хай старший брат умовить його при всіх" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Break the ambush and take the chief alive", "uk": "Розбити засідку й узяти ватажка живим" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Hand both brothers to the patrol for the bounty", "uk": "Здати обох братів патрулю за нагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The band breaks and scatters into the scrub, and the young chief ends up sitting in the mud with his elder brother's hand on his collar. Nobody hangs. The pilgrims cross the ford singing. The elder brother pays you from the band's stash and leads his little brother away, still holding on.", "uk": "Ватага розсипається по чагарях, а молодий ватажок сидить у багні, і старший брат тримає його за комір. Ніхто не висить. Прочани переходять брід зі співом. Старший брат платить вам із ватажної схованки й веде молодшого геть, так і не відпускаючи коміра." },
+    "part": { "en": "The band scatters before anything happens, and so does the chief, without a look at his brother. The pilgrims cross safely, if a little frightened. The elder brother gives you something and goes after the younger, who has a long head start.", "uk": "Ватага розбігається, перш ніж щось стається, і ватажок теж, на брата навіть не глянувши. Прочани переходять безпечно, хоч і з переляком. Старший брат дає вам дещо й іде слідом за молодшим, який уже далеко попереду." },
+    "fail": { "en": "The whistle sounds. The band pours out of the reeds, the pilgrims scatter with their bundles, and in the rush the elder brother is knocked down by his own side. By the time you have the old women safe, the band is gone with whatever it could grab, and nobody pays you.", "uk": "Лунає свист. Ватага висипає з очерету, прочани розбігаються з клунками, а в метушні старшого брата збивають з ніг свої ж. Поки ви ховаєте бабусь у безпечне місце, ватага вже зникла з усім, що встигла вхопити, і ніхто вам не платить." },
+    "dark": { "en": "The patrol pays well for two brothers at once. The elder looks at you over the rope all the way to the road and says nothing. The pilgrims cross safely. Nobody here will speak to you now.", "uk": "Патруль добре платить за двох братів одразу. Старший усю дорогу дивиться на вас понад мотузкою й мовчить. Прочани переходять безпечно. Тут із вами тепер ніхто не говоритиме." },
+    "refused": { "en": "He picks up his knife, ties the rag tighter to the stick, and goes back into the scrub to try someone else.", "uk": "Він підбирає ніж, міцніше прив'язує ганчірку до палиці й вертається в чагарі шукати когось іншого." }
+  }
+}

@@ -25,14 +25,16 @@ export interface Words {
   people: Record<string, { name?: string; line?: string; card?: { look: string; manner: string; wants: string; secret?: string; speech?: string; fears?: string; backstory?: string } }>;
   band: { name: string; line: string } | null;
   party?: Record<string, { name: string; type: string; card: { look: string; manner: string; wants: string; secret?: string; speech?: string } }>;
+  field?: Record<string, { level: number; text: string }>; // the field book's entries as a model worded them
 }
 export interface Toast { id: number; text: string; place?: string }
 // `tone`: how it ended, for the colour of the outcome screen (win: a clean win, hard: won at a cost, loss, flee, calm: paid or hid)
-export interface Outcome { title: string; lines: string[]; tone?: "win" | "hard" | "loss" | "flee" | "calm" }
+export interface Outcome { title: string; lines: string[]; tone?: "win" | "hard" | "loss" | "flee" | "calm"; leave?: boolean }
 // `wait` and `quest` are a text quest's (src/game/quest.ts): waiting for its words, then playing it; `receipt`: what the last choice did
 export interface Encounter { kind: string; t: number; phase: "choose" | "talk" | "battle" | "outcome" | "wait" | "quest"; text: string; line: string; outcome?: Outcome; talkWith?: string; toEnd: boolean; receipt?: string[]; site?: string }
 export interface TalkLine { who: "me" | "them" | "note"; text: string; by?: string; } // `by`: the companion in the party chat
-export interface Talk { person: string; lines: TalkLine[]; busy: boolean; exchanges: number; options?: string[]; mood?: Mood; say?: string; deals?: number; id?: string; persuade?: boolean; flirt?: boolean; gift?: { base: string; taste: string }; job?: any; offered?: boolean; vibe?: number; said?: Record<string, number>; rich?: boolean; ended?: boolean; seek?: boolean } // `vibe`: this talk's mood, -5..5 in fractions (land's `talkVibe`), `said`: the tones and topics already heard in it, `rich`: the job on offer came from a fond or charmed giver, `ended`: the person ended the talk, `seek`: "Any trouble?" is on (the player is looking for work; without it the talk is just a talk); `job`: an errand the giver asked for in this talk, `offered`: one was already made here; `options`: the model's choices for the next line; `mood`: the person's look (src/lib/portrait.ts)
+export type TalkIntent = "persuade" | "intimidate" | "deceive"; // land's TALK_INTENTS
+export interface Talk { person: string; lines: TalkLine[]; busy: boolean; exchanges: number; options?: string[]; mood?: Mood; say?: string; deals?: number; id?: string; intent?: TalkIntent; ask?: string; flirt?: boolean; gift?: { base: string; taste: string }; job?: any; offered?: boolean; vibe?: number; said?: Record<string, number>; rich?: boolean; ended?: boolean; seek?: boolean } // `vibe`: this talk's mood, -5..5 in fractions (land's `talkVibe`), `said`: the tones and topics already heard in it, `rich`: the job on offer came from a fond or charmed giver, `ended`: the person ended the talk, `seek`: "Any trouble?" is on (the player is looking for work; without it the talk is just a talk); `job`: an errand the giver asked for in this talk, `offered`: one was already made here; `options`: the model's choices for the next line; `mood`: the person's look (src/lib/portrait.ts)
 export interface Preview { x: number; y: number; minutes: number; path: number[][] }
 export type Phase = "boot" | "none" | "making" | "ready" | "error";
 export type SaveState = "saved" | "saving" | "error";
@@ -125,7 +127,8 @@ export const personCard = (id: string) => {
   // a card that Fill empty has only begun keeps the plain words under the fields it lacks
   return plain ? { ...plain, ...Object.fromEntries(Object.entries(card).filter(([, v]) => typeof v === "string" && v.trim())) } : card;
 };
-export const bandName = (): string => g.words.band?.name || g.st.band.name;
+// the model's band words name the start province's band; another province's goes by its own
+export const bandName = (): string => (L.bookKey(g.st, "band") === "band" && g.words.band?.name) || g.st.band.name;
 // the model's province words name the world's start province; a province crossed into goes by its
 // world record, which the DM's batches may have renamed since it was drawn
 const awayFromStart = (): boolean => !!(g.world && g.st?.province?.id && g.st.province.id !== g.world.start);
@@ -292,6 +295,30 @@ export async function editMemory(body: Record<string, unknown>): Promise<void> {
   g.memory = memory;
   emit();
 }
+/** The player's own note on an entry of the field book: kept in the save, read by nothing but the book. */
+export function noteEntry(key: string, text: string): void {
+  if (!g.st) return;
+  if (L.setNote(g.st, key, text)) markDirty();
+  emit();
+}
+/** An entry of the field book worded by a model, once for each level it reaches. `facts` are the plain lines the
+ *  book already shows; they stay on the page whatever comes back. Asked at most once a session for a level that failed. */
+const asked = new Set<string>();
+export async function wordEntry(key: string, level: number, name: string, kind: string, facts: string[]): Promise<void> {
+  const have = g.words?.field?.[key];
+  const mark = `${epoch}|${key}|${level}`;
+  if ((have && have.level >= level) || asked.has(mark)) return;
+  asked.add(mark);
+  const mine = epoch;
+  try {
+    const r = await call<{ text?: string }>("POST", `/voice/${SAVE_ID}/entry`, { key, level, name, kind, facts });
+    if (!r.text || mine !== epoch) return;
+    g.words = { ...g.words, field: { ...(g.words.field || {}), [key]: { level, text: r.text } } };
+    emit();
+  } catch {
+    // the plain lines stay
+  }
+}
 /** Save at once (a step of a text quest, src/game/quest.ts). */
 export const saveSoon = (): void => markDirty(true);
 
@@ -309,7 +336,7 @@ let panelOpen = false;
 export function setPanelOpen(open: boolean): void {
   panelOpen = open;
 }
-const LOUD =new Set(["stuck", "done", "downed", "expired", "raid", "woke", "rank", "mateleft", "mateowed", "matewarn", "matewants", "refused", "debtpaid", "debtdefault", "tired", "spent", "overmarch", "collapsed", "hungry", "watchsaw", "sitefound", "tended", "waylaid", "rescued", "marchend", "campunseen"]); // said aloud when they happen
+const LOUD =new Set(["stuck", "done", "downed", "expired", "raid", "woke", "rank", "mateleft", "mateowed", "matewarn", "matewants", "refused", "debtpaid", "debtdefault", "tired", "spent", "overmarch", "collapsed", "hungry", "watchsaw", "sitefound", "tended", "waylaid", "rescued", "marchend", "campunseen", "guestask", "guestjoin", "guesthome", "guesthurt", "guestlost", "guestlate", "guestleft", "escortgo", "escortnight", "escortheld", "escorthome", "escortlost", "escortleft"]); // said aloud when they happen
 function onEvents(events: any[]): void {
   for (const e of events) {
     if (e.k === "watchsaw" && g.night) g.night.saw = true;
@@ -320,6 +347,7 @@ function onEvents(events: any[]): void {
     }
     if (e.k === "found") toast(eventLine(e), e.a);
     else if (LOUD.has(e.k)) toast(eventLine(e));
+    if (e.k === "guestask" && g.st.guestAsk) askGuest(g.st.guestAsk.id);
   }
   if (events.length) markDirty();
   partyEvents(events);
@@ -459,8 +487,17 @@ function catchUp(): void {
 }
 
 // ---------- travel ----------
+/** While the party guards a caravan it goes where the wagon goes: true, and a notice says so. */
+function withCaravan(): boolean {
+  if (!g.st?.escort) return false;
+  const said = t("escort.err.escorting");
+  if (!g.toasts.some((x) => x.text === said)) toast(said); // every tap on the map comes here
+  emit();
+  return true;
+}
 export function previewTo(x: number, y: number): boolean {
   if (!g.st || g.st.pause || g.encounter) return false;
+  if (withCaravan()) return false;
   const f = L.planPath(g.st, g.grid, [x, y]);
   if (!f || !f.path.length) {
     g.preview = null;
@@ -485,7 +522,7 @@ export function goPreview(): void {
   goTo(p.x, p.y);
 }
 export function goTo(x: number, y: number): void {
-  if (!g.st || g.st.pause || g.encounter) return;
+  if (!g.st || g.st.pause || g.encounter || withCaravan()) return;
   const r = L.travelTo(g.st, g.grid, x, y);
   if (!r.ok) {
     toast(r.error === "unreachable" ? t("travel.cant") : r.error === "collapsed" ? t("travel.collapsed") : t("travel.busy"));
@@ -500,6 +537,7 @@ export function goToPlace(id: string): void {
   if (p) goTo(p.x, p.y);
 }
 export function stopParty(): void {
+  if (withCaravan()) return;
   L.stopParty(g.st);
   markDirty();
   emit();
@@ -730,7 +768,7 @@ function rested(r: { ok: boolean; error?: string; events?: any[] }): void {
 }
 /** The camp scene: the clock stands still while the party lays out its camp. */
 export function camp(): void {
-  if (!g.st || g.st.pause || g.encounter || g.st.dead || g.st.party.rest) return;
+  if (!g.st || g.st.pause || g.encounter || g.st.dead || g.st.party.rest || withCaravan()) return;
   g.campOpen = true;
   emit();
 }
@@ -855,7 +893,8 @@ export function takeContract(id: string): void {
   emit();
 }
 export function dropContract(id: string): void {
-  L.dropContract(g.st, id);
+  const r = L.dropContract(g.st, id);
+  if (r.error === "escorting") toast(t("escort.err.escorting"));
   markDirty();
   emit();
 }
@@ -950,6 +989,55 @@ function askTrouble(personId: string): void {
   });
   troubleAsks.set(personId, run);
 }
+// ---------- a guest seen to a place ----------
+// The model gives the name and the story of the one who asks, once; land checks them and keeps the table's otherwise.
+const guestAsks = new Set<string>();
+function askGuest(id: string): void {
+  if (guestAsks.has(id)) return;
+  guestAsks.add(id);
+  const mine = epoch;
+  void (async () => {
+    try {
+      await saveNow(); // the plugin reads the stored world
+      const r = await withTimeout(call<{ guest?: any }>("POST", `/voice/${SAVE_ID}/guest`, { guest: id }), 25_000);
+      if (mine !== epoch || !r.guest || !L.tellGuest(g.st, id, r.guest)) return;
+      if (g.encounter?.kind === "guest" && g.st.pause?.guest?.id === id) g.encounter.text = L.guestStory(g.st.pause.guest, lang());
+      markDirty();
+      emit();
+    } catch {
+      /* the table's name and story stay */
+    }
+  })();
+}
+/** Take along the one who asks for company in this settlement. */
+export function takeGuestAlong(): void {
+  applyStep(L.takeGuest(g.st) as any, "guest.err");
+}
+/** Part with the guest before the end of the way. */
+export function partWithGuest(): void {
+  applyStep(L.dropGuest(g.st) as any, "guest.err");
+}
+// ---------- a caravan guarded for pay ----------
+/** Set out with a caravan: `id` is the guild's contract, or the caravan met on the road. The party leaves the town and
+ *  the map shows it on its way, with the clock running, as after any "Go". */
+export function setOutEscort(id: string): void {
+  if (!g.st || !g.grid || g.encounter) return;
+  if (!applyStep(L.startEscort(g.st, g.grid, id) as any, "escort.err")) return;
+  g.preview = null;
+  g.night = null; // a camp broken up to go with the wagon has no morning card
+  g.fastRest = false;
+  g.guildOpen = false;
+  g.selected = null;
+  g.tab = "place";
+  if (town()) leaveTown();
+  if (g.st.speed === 0) g.st.speed = g.lastSpeed;
+  emit();
+}
+/** Leave the caravan on its way: the job is lost. */
+export function leaveEscort(): void {
+  if (!g.st || g.encounter) return;
+  applyStep(L.leaveEscort(g.st) as any, "escort.err");
+}
 /** Show the pause a button of the page has just opened (a townsman's help quest). */
 export function openPause(): void {
   if (g.st.pause && !g.encounter) openEncounter();
@@ -968,6 +1056,11 @@ export function openTalk(personId: string, inEncounter = false): void {
   const mate = mateByPerson(personId);
   const hello = mate ? t("talk.mateHello") : L.plainTalk(g.st, p, "hello", lang());
   g.talk = { person: personId, id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, lines: [{ who: "them", text: hello }], busy: false, exchanges: 0, vibe: L.vibeStart(g.st, personId), said: {}, mood: moodNow(p), ...(!mate && L.hasShop(p) ? { say: t(`trade.say.open.${p.folk.kind}`) } : {}) };
+  if (!inEncounter) {
+    const met: any = L.meetVow(g.st, personId); // "I will be back": they are
+    onEvents(met.events);
+    vowNotes(personId, met);
+  }
   markDirty();
   emit();
   // a companion keeps one card for the party chat, the Profile and this talk
@@ -1024,8 +1117,18 @@ export function startTalkJob(): void {
 }
 export function closeTalk(): void {
   // the person keeps a line or two about it; a failed call leaves the plain one for their next talk
-  const tk = g.talk;
-  if (tk?.id && tk.exchanges > 0) void call("POST", `/voice/${SAVE_ID}/recap`, { person: tk.person, talk: tk.id }).catch(() => undefined);
+  const tk = g.talk, st = g.st;
+  if (tk?.id && tk.exchanges > 0) void call<{ found?: any }>("POST", `/voice/${SAVE_ID}/recap`, { person: tk.person, talk: tk.id })
+    .then((r) => {
+      // a promise or a saying the person keeps, found in the hero's own words (passes A4 and B25)
+      if (!r?.found || g.st !== st) return;
+      const kept: any = L.noteWords(st, tk.person, r.found);
+      onEvents(kept.events);
+      for (const e of kept.events) toast(eventLine(e));
+      markDirty(true);
+      emit();
+    })
+    .catch(() => undefined);
   g.talk = null;
   emit();
 }
@@ -1177,13 +1280,47 @@ export async function sendParty(text: string): Promise<void> {
   emit();
 }
 // ---------- social checks in talk ----------
-/** The persuade toggle's state for the person in the talk: whether it may be armed now, why not, and the odds. */
-export function persuadeInfo(): { block: string | null; tenths: number } {
+/** An intent's state for the person in the talk: whether it may be armed now, why not, the odds and what weighs in them. */
+export interface TalkWant { k: string; n?: number; base?: string }
+/** What the armed intent may ask of this person for real; nothing armed, nothing to ask. */
+export function asksNow(): TalkWant[] {
   const tk = g.talk;
-  if (!tk || tk.person === PARTY_TALK) return { block: "no_one", tenths: 0 };
-  const block = tk.ended ? "ended" : L.talkCheckBlock(g.st, tk.person, "persuade");
-  const { odds } = L.talkOdds(g.st, tk.person, "persuade", tk.vibe || 0);
-  return { block, tenths: Math.round((odds.yesbut + odds.full) * 10) };
+  return tk?.intent && tk.person !== PARTY_TALK ? (L.talkAsks(g.st, tk.person, tk.intent) as TalkWant[]) : [];
+}
+export function setAsk(k: string | undefined): void {
+  const tk = g.talk;
+  if (!tk) return;
+  tk.ask = k && asksNow().some((x) => x.k === k) ? k : undefined;
+  emit();
+}
+/** A promised thing or sum of this talk's person: what it is, why it cannot be given now, or null when none is owed. */
+export function vowInfo(id: string): { v: any; block: string | null } | null {
+  const v: any = L.vowOf(g.st, id);
+  return v ? { v, block: L.vowBlock(g.st, id) } : null;
+}
+export function vowText(v: any): string {
+  return v.k === "pay" ? t("vow.pay", { n: v.n }) : v.k === "bring" ? t("vow.bring", { what: L.itemName(v.base, lang()).toLowerCase() }) : t("vow.back");
+}
+export function payVow(id: string): void {
+  const r: any = L.payVow(g.st, id);
+  if (!r.ok) return void toast(t(`vow.err.${r.error}` as "vow.err.no_item"));
+  onEvents(r.events || []);
+  vowNotes(id, r);
+  markDirty(true);
+  emit();
+}
+function vowNotes(id: string, r: any): void {
+  const tk = g.talk;
+  if (!tk || tk.person !== id || !r.events.length) return;
+  for (const e of r.events) tk.lines.push({ who: "note", text: eventLine(e) });
+  tk.lines.push({ who: "note", text: stakeLine(id, r.steps || null) });
+}
+export function intentInfo(intent: TalkIntent): { block: string | null; tenths: number; parts: { k: string; n: number }[] } {
+  const tk = g.talk;
+  if (!tk || tk.person === PARTY_TALK) return { block: "no_one", tenths: 0, parts: [] };
+  const block = tk.ended ? "ended" : L.talkCheckBlock(g.st, tk.person, intent);
+  const { odds } = L.talkOdds(g.st, tk.person, intent, tk.vibe || 0, tk.intent === intent ? tk.ask : undefined);
+  return { block, tenths: Math.round((odds.yesbut + odds.full) * 10), parts: L.talkParts(g.st, tk.person, intent, tk.vibe || 0, tk.ask) };
 }
 /** Lines a person still has for the hero (today, or for a companion until their half day is up), or null when this
  *  talk is counted by its own length instead (an encounter). */
@@ -1204,11 +1341,13 @@ export function setSeek(on: boolean): void {
   tk.seek = on;
   emit();
 }
-export function setPersuade(on: boolean): void {
+/** Arm one intent for the next line, or none. */
+export function setIntent(intent: TalkIntent | undefined): void {
   const tk = g.talk;
   if (!tk) return;
-  tk.persuade = on && !persuadeInfo().block;
-  if (tk.persuade) tk.flirt = false;
+  tk.intent = intent && !intentInfo(intent).block ? intent : undefined;
+  if (!asksNow().some((x) => x.k === tk.ask)) tk.ask = undefined;
+  if (tk.intent) tk.flirt = false;
   emit();
 }
 // ---------- the heart ----------
@@ -1225,7 +1364,7 @@ export function setFlirt(on: boolean): void {
   const tk = g.talk;
   if (!tk) return;
   tk.flirt = on && !flirtInfo().block;
-  if (tk.flirt) tk.persuade = false;
+  if (tk.flirt) tk.intent = undefined;
   emit();
 }
 /** Asking to be together: the reason it cannot be asked now, the chance in tenths, and whether they are lovers. */
@@ -1291,6 +1430,17 @@ function stakeLine(personId: string, steps: Record<string, number> | null): stri
   if (!moved.length) return t("talk.stakeNone", { who });
   return t("talk.stake", { who, what: moved.map(([k, n]) => `${n > 0 ? "+" : "−"}${t(`soul.stat.${k}` as "soul.stat.trust")}`).join(", ") });
 }
+const CHECK_WORDS: Record<string, string> = { flirt: "talk.flirtCheck", intimidate: "talk.threatCheck", deceive: "talk.lieCheck" };
+const TWIST_EVENTS = ["talkshut", "talkgossip", "talkfine", "talkheard"];
+const GIVEN_EVENTS = ["found", "askprice", "askbed", "askloan", "itemgot", "vowmade"];
+// What the voice hears of an ask: the thing, the sum and the promise asked in return, all decided by land.
+function askSaid(check: any): Record<string, unknown> {
+  const a = check.ask, v = check.vow;
+  if (!a) return {};
+  const named = (base: string) => L.itemName(base, lang()).toLowerCase();
+  const found = check.given && a.k === "news" ? (check.events || []).find((e: any) => e.k === "found") : null;
+  return { ask: a.k, ...(a.base ? { what: named(a.base) } : found ? { what: placeName(found.a) } : {}), ...(a.n ? { n: a.n } : {}), ...(v ? { vow: { k: v.k, n: v.n, days: Math.round((v.due - v.made) / 1440), ...(v.base ? { what: named(v.base) } : {}) } } : {}) };
+}
 export async function sendTalk(text: string, topic: string): Promise<void> {
   const tk = g.talk;
   if (!tk || tk.busy || talkDone(tk)) return;
@@ -1299,11 +1449,14 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
   if (!said || !p) return;
   // an armed check is rolled before the line goes out: code decides, the voice only words the band
   let check: any = null;
-  if (tk.persuade || tk.flirt) {
+  if (tk.intent || tk.flirt) {
     const flirt = !!tk.flirt;
-    tk.persuade = false;
+    const intent = tk.intent || "persuade";
+    const wanted = flirt ? undefined : tk.ask;
+    tk.ask = undefined;
+    tk.intent = undefined;
     tk.flirt = false;
-    check = flirt ? L.flirtCheck(g.st, tk.person, tk.vibe || 0) : L.talkCheck(g.st, tk.person, "persuade", tk.vibe || 0);
+    check = flirt ? L.flirtCheck(g.st, tk.person, tk.vibe || 0) : L.talkCheck(g.st, tk.person, intent, tk.vibe || 0, wanted);
     if (!check.ok) {
       toast(t(`talk.persuade.err.${check.error}` as "talk.persuade.err.today"));
       check = null;
@@ -1350,7 +1503,7 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
   let heard: string | undefined; // the tone the model heard in the line, for the vibe even after a check
   let landed: string | undefined; // how the line landed on this person, the model's closed word
   try {
-    const r = await withTimeout(call<{ reply?: string; options?: string[]; plain?: boolean; tone?: string; land?: string; job?: any; reward?: string; pet?: string; bye?: boolean }>("POST", `/voice/${SAVE_ID}/talk`, { person: tk.person, text: said, topic, history, talk: tk.id, vibe: L.vibeWord(tk.vibe || 0), ...(check ? { check: { intent: check.intent || "persuade", band: check.band } } : {}), spice: spice(), ...(giftNow ? { gift: giftNow } : {}), ...(peek ? { hint: { band: peek.band } } : {}), ...(jobAsk ? { job: jobAsk } : {}), ...(handAsk ? { handin: handAsk } : {}), ...(tk.seek ? { seek: true } : {}), ...(patience ? { patience } : {}) }), 30_000);
+    const r = await withTimeout(call<{ reply?: string; options?: string[]; plain?: boolean; tone?: string; land?: string; job?: any; reward?: string; pet?: string; bye?: boolean }>("POST", `/voice/${SAVE_ID}/talk`, { person: tk.person, text: said, topic, history, talk: tk.id, vibe: L.vibeWord(tk.vibe || 0), ...(check ? { check: { intent: check.intent || "persuade", band: check.band, ...(check.twist ? { twist: check.twist } : {}), ...askSaid(check) } } : {}), spice: spice(), ...(giftNow ? { gift: giftNow } : {}), ...(peek ? { hint: { band: peek.band } } : {}), ...(jobAsk ? { job: jobAsk } : {}), ...(handAsk ? { handin: handAsk } : {}), ...(tk.seek ? { seek: true } : {}), ...(patience ? { patience } : {}) }), 30_000);
     reply = r.reply || "";
     reward = r.reward || "";
     bye = r.bye === true;
@@ -1386,7 +1539,7 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
   if (g.talk !== tk) return;
   if (counted) L.refundPatience(g.st, tk.person, landed);
   const mate = mateByPerson(tk.person);
-  const plain = check ? t(`${check.intent === "flirt" ? "talk.flirtCheck" : "talk.check"}.${check.band}` as "talk.check.full") : mate ? V.plainParty(mate.who, mates(), lang(), tk.exchanges)[0].text : L.plainTalk(g.st, p, topic || "hello", lang());
+  const plain = check ? t(`${CHECK_WORDS[check.intent] || "talk.check"}.${check.band}` as "talk.check.full") : mate ? V.plainParty(mate.who, mates(), lang(), tk.exchanges)[0].text : L.plainTalk(g.st, p, topic || "hello", lang());
   tk.lines.push({ who: "them", text: reply || plain });
   // the last line of a talk is a goodbye: when the model was late or failed, or did not take its leave, code does, in
   // the person's own words by role. Never a question.
@@ -1403,17 +1556,24 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
       tk.lines.push({ who: "note", text: t("talk.ownTrouble", { who: personName(tk.person), what: trouble.trouble }) });
     }
   }
-  if (check) tk.lines.push({ who: "note", text: stakeLine(p.id, check.steps || null) });
+  if (check) {
+    tk.lines.push({ who: "note", text: stakeLine(p.id, check.steps || null) });
+    // what a miss brought on top (pass B49): the person ends the talk, tells the place, calls the watch, warns somebody
+    if (check.twist || check.given) for (const e of (check.events || []).filter((x: any) => TWIST_EVENTS.includes(x.k) || (check.given && GIVEN_EVENTS.includes(x.k)))) tk.lines.push({ who: "note", text: eventLine(e) });
+  }
+  const threat = check?.intent === "intimidate";
+  if (threat) heard = "threat"; // whatever the model heard, a threat is a threat, and no band of it warms the talk
+  if (check?.intent === "deceive" && heard === "honest") heard = undefined; // a lie that sounds honest earns no name for honesty
   if (hinted) {
     for (const e of hinted.events || []) tk.lines.push({ who: "note", text: eventLine(e) });
     tk.lines.push({ who: "note", text: stakeLine(p.id, hinted.steps || null) });
   }
   // the hand-in happens with this reply; without the model's pick the whole pay in coins (land's first offer)
   if (handAsk) handIn(tk, reward);
-  tk.mood = moodNow(p, check ? (check.band === "miss" ? "rude" : check.band === "nobut" ? undefined : "warm") : tone, topic);
+  tk.mood = moodNow(p, threat ? "threat" : check ? (check.band === "miss" ? "rude" : check.band === "nobut" ? undefined : "warm") : tone, topic);
   // the talk's vibe moves by closed words only, weighed by this person's temperament; at its bottom the person ends
   // the talk and the offence is a deed
-  const moved = L.talkVibe(g.st, tk.person, tk.vibe || 0, tk.said, { tone: heard, land: landed, topic, band: check?.band });
+  const moved = L.talkVibe(g.st, tk.person, tk.vibe || 0, tk.said, { tone: heard, land: landed, topic, band: threat ? undefined : check?.band });
   tk.vibe = moved.vibe;
   tk.said = moved.said;
   if (L.vibeEnds(tk.vibe)) {
@@ -1424,7 +1584,7 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
       tk.lines.push({ who: "note", text: stakeLine(p.id, off.steps || null) });
     }
     tk.ended = true;
-    tk.persuade = false;
+    tk.intent = undefined;
     tk.flirt = false;
     tk.options = [];
     tk.mood = "angry";
@@ -1437,7 +1597,7 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
   tk.busy = false;
   if (talkDone(tk)) {
     tk.options = [];
-    tk.persuade = false;
+    tk.intent = undefined;
     tk.flirt = false;
   }
   markDirty();
@@ -1458,6 +1618,7 @@ function openEncounter(): void {
     return void emit();
   }
   emit();
+  if (ps.kind === "guest") return askGuest(ps.guest.id);
   if (ps.kind === "robbers" || ps.kind === "site" || ps.rescue) return; // plain words: not the named band, and nothing voice is told of
   void call<{ scene?: string; line?: string; plain?: boolean }>("POST", `/voice/${SAVE_ID}/encounter`, {})
     .then((r) => {
@@ -1492,13 +1653,21 @@ export function encounterOdds(): { word: string; win: number; lose: number; perk
   return { win, lose: o.miss, perks: L.perkFightMod(st), foes: L.foeFightMod(st), word: win > 0.65 ? t("enc.odds.good") : win > 0.35 ? t("enc.odds.even") : t("enc.odds.poor") };
 }
 /** What a settled choice or fight says on the outcome screen. */
-function outcomeText(r: any): Outcome {
+function outcomeText(r: any, townFight = false): Outcome {
   const st = g.st;
   const lines: string[] = [];
+  let leave = false; // the party is out of the settlement it stood in: its view closes with the encounter
   let title = "";
   let tone: Outcome["tone"] = "calm";
   if (r.kind === "pay") {
     title = t("enc.paid", { n: r.toll });
+  } else if (r.kind === "fine") {
+    title = t(r.bounty ? "enc.bountyPaid" : "enc.finePaid", { n: r.n });
+  } else if (r.kind === "threaten" && r.ok) {
+    // a threat that worked: no blow struck
+    title = t("enc.threatened");
+    tone = "win";
+    if (r.coins) lines.push(t("enc.robbedLine", { n: r.coins }));
   } else if (r.kind === "hide") {
     title = t("enc.hid");
     lines.push(t("enc.hidLost"));
@@ -1511,19 +1680,35 @@ function outcomeText(r: any): Outcome {
     } else {
       tone = f?.died || f?.band === "miss" ? "loss" : f?.band === "nobut" ? "flee" : f?.band === "yesbut" ? "hard" : "win";
       if (r.kind === "flee") lines.push(t("enc.fledFail"));
+      if (r.kind === "threaten") lines.push(t("enc.threatFail"));
       title = eventLine({ k: "fight", b: f.band });
     }
+    // what came of the caravan the party guards: its events are not said again as notices
+    const wagon = r.escort || f?.escort;
+    if (wagon) lines.push(t(wagon === "held" ? "enc.escortHeld" : "enc.escortLost"));
     if (f) {
       if (f.loot) lines.push(t("enc.loot", { n: f.loot }));
       if (f.thanks) lines.push(t("enc.thanks", { n: f.thanks }));
-      if (f.dPurse) lines.push(t("enc.lostCoins", { n: -f.dPurse }));
+      if (f.fined) lines.push(t("enc.fined", { n: f.fined }));
+      else if (f.dPurse) lines.push(t("enc.lostCoins", { n: -f.dPurse }));
       if (f.dHp < 0) lines.push(t("enc.lostHp", { n: -f.dHp }));
       if (f.downed) lines.push(t("enc.downed", { place: placeName(st.guild.place) }));
+      // capture: the jail, and how the party got out of it
+      if (f.jailed) lines.push(t(f.jailed.escaped ? "enc.escaped" : "enc.jailed", { place: placeName(f.jailed.place), n: f.jailed.days }));
+      if (f.jailed || f.downed) leave = true;
+      if (townFight && !r.fled && !f.jailed && !f.downed && !f.died && (f.band === "yesbut" || f.band === "full")) {
+        lines.push(t("enc.brokeOut"));
+        leave = true;
+      }
       if (f.died) lines.push(t("enc.died"));
     }
   }
-  return { title, lines, tone };
+  return { title, lines, tone, ...(leave ? { leave } : {}) };
 }
+
+/** The name of an attack on the caravan the party guards: men, or what the beasts are. */
+export const escortTitle = (ps: any): string =>
+  ps.kind === "robbers" ? t("enc.escort.men") : t("enc.escort.beasts", { who: t(`enc.beasts.name${ps.family && ps.family !== "wolves" ? `.${ps.family}` : ""}`) });
 
 // ---------- the grid battle (plugins/battle) ----------
 function startFieldBattle(enc: Encounter): void {
@@ -1534,7 +1719,7 @@ function startFieldBattle(enc: Encounter): void {
     if (setup.foe.leaderName) setup.foe.leaderName = personName(st.band.leader);
     if (setup.foe.named) setup.foe.leaderName = L.monsterName(setup.foe.named, lang()); // a named monster
     const named = setup.foe.named ? setup.foe.leaderName : null;
-    const title0 = enc.kind === "robbers" ? t("enc.robbers") : enc.kind === "beasts" ? t(st.pause.family && st.pause.family !== "wolves" ? `enc.beasts.${st.pause.family}` : "battle.title.beasts") : enc.kind === "raid" ? t("battle.title.raid", { place: placeName(st.pause.place) }) : t("battle.title.band", { name: bandName() });
+    const title0 = st.pause.escort ? escortTitle(st.pause) : st.pause.town ? t(`enc.town.${L.placeById(st, st.pause.town)?.kind === "village" ? "militia" : "guards"}`, { place: placeName(st.pause.town) }) : st.pause.rob ? t(`enc.rob.${st.pause.victim}`) : st.pause.kind === "robbers" && st.pause.bounty ? t("enc.hunters") : st.pause.kind === "robbers" && st.pause.guards !== undefined ? t("enc.guards") : enc.kind === "robbers" ? t("enc.robbers") : enc.kind === "beasts" ? t(st.pause.family && st.pause.family !== "wolves" ? `enc.beasts.${st.pause.family}` : "battle.title.beasts") : enc.kind === "raid" ? t("battle.title.raid", { place: placeName(st.pause.place) }) : t("battle.title.band", { name: bandName() });
     openBattle(setup, SAVE_ID, named ? `${named}: ${title0}` : title0);
   } catch (e) {
     console.error("freemarch: the battle did not start", e);
@@ -1550,6 +1735,7 @@ export function finishBattle(): void {
   const st = g.st;
   const outcome = battleOutcome();
   if (!enc || !st || !outcome) return;
+  const townFight = !!st.pause?.town; // a settlement's watch: a won fight breaks out of it
   const res: any = L.resolveBattle(st, g.grid, outcome, { toEnd: enc.toEnd });
   closeBattle();
   if (!res.ok) {
@@ -1557,7 +1743,8 @@ export function finishBattle(): void {
     return void closeEncounter();
   }
   enc.phase = "outcome";
-  enc.outcome = outcomeText(res.result);
+  enc.outcome = outcomeText(res.result, townFight);
+  showDice(res.result.fight?.jailed?.roll);
   markDirty(true);
   emit();
 }
@@ -1586,12 +1773,18 @@ export function chooseEncounter(choice: string): void {
     return;
   }
   if (choice === "battle") return startFieldBattle(enc);
+  const townFight = !!st.pause?.town;
   const res: any = L.resolve(st, g.grid, choice, { toEnd: enc.toEnd });
   if (!res.ok) {
     toast(t(`enc.err.${res.error}`));
     return void emit();
   }
   const r = res.result;
+  if (enc.kind === "guest") {
+    onEvents(res.events);
+    markDirty(true);
+    return closeEncounter();
+  }
   if (enc.kind === "site" || (choice === "pass" && enc.kind !== "traveller")) {
     for (const e of res.events) if (e.k === "waylaid") toast(eventLine(e));
     markDirty(true);
@@ -1616,11 +1809,10 @@ export function chooseEncounter(choice: string): void {
     markDirty(true);
     return;
   }
-  const { title, lines, tone } = outcomeText(r);
-  // a flight that failed is two rolls: the run, then the fight it led to
-  showDice(r.roll, r.fight?.roll);
+  // a flight that failed is two rolls: the run, then the fight it led to (and a capture, the escape)
+  showDice(r.roll, r.fight?.roll, r.fight?.jailed?.roll);
   enc.phase = "outcome";
-  enc.outcome = { title, lines, tone };
+  enc.outcome = outcomeText(r, townFight);
   markDirty(true);
   emit();
 }
@@ -1685,6 +1877,7 @@ export async function draftHero(hero: HeroSpec, lang: string, direction = ""): P
 }
 export function closeEncounter(): void {
   const after = g.encounter?.phase === "outcome";
+  if (after && g.encounter?.outcome?.leave && town()) leaveTown(); // broke out of the settlement, or taken from it
   g.encounter = null;
   g.talk = null;
   emit();
@@ -1741,6 +1934,7 @@ export async function listWorlds(): Promise<WorldEntry[]> {
 function clearWorld(): void {
   epoch++;
   troubleAsks.clear();
+  guestAsks.clear();
   if (saveTimer) clearTimeout(saveTimer);
   saveTimer = null;
   dirty = false;
@@ -1792,6 +1986,8 @@ export async function leaveWorld(page: G["start"] = "list"): Promise<boolean> {
  *  server keeps the province left and loads (or draws) the next, and the page opens the world again. */
 export async function crossBorder(to: string): Promise<void> {
   if (!g.st || g.phase !== "ready" || g.st.pause || g.encounter) return;
+  if (g.st.guest) return void toast(t("cross.guest", { name: g.st.guest.name, place: placeName(g.st.guest.to) }));
+  if (g.st.escort) return void toast(t("cross.escort", { place: placeName(g.st.escort.to) }));
   if (town()) leaveTown();
   if (dungeon()) closeDungeon();
   g.st.speed = 0;

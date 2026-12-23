@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import atlas from "@/ui/art/dock-icons.json";
 import atlasUrl from "@/ui/art/dock-icons.webp";
 
-export type IconName = "wake" | "gate" | "leave" | "hero" | "party" | "profile" | "bonds" | "bag" | "sheet" | "map" | "guild" | "people" | "quests" | "journal" | "more" | "newworld" | "settings" | "play" | "pause" | "stop" | "coin" | "heart" | "camp" | "sun" | "moon" | "close" | "aim" | "talk" | "about" | "help" | "join" | "send" | "smile" | "wary" | "worry" | "anger" | "run" | "fight" | "quick" | "pay" | "hide" | "defend" | "quill" | "win" | "loss" | "foe" | "clock" | "dice" | "lock" | "next" | "book";
+export type IconName = "wake" | "gate" | "leave" | "hero" | "party" | "profile" | "bonds" | "bag" | "sheet" | "map" | "guild" | "people" | "quests" | "journal" | "more" | "newworld" | "export" | "settings" | "play" | "pause" | "stop" | "coin" | "heart" | "camp" | "sun" | "moon" | "close" | "aim" | "talk" | "about" | "help" | "join" | "send" | "smile" | "wary" | "worry" | "anger" | "run" | "fight" | "quick" | "pay" | "hide" | "defend" | "quill" | "win" | "loss" | "foe" | "clock" | "dice" | "lock" | "next" | "book";
 
 // Painted emblems (src/ui/art/dock-icons.webp, cut by scripts/dock-art.py from the sheets, prompts in
 // the art notes). A painted emblem needs room: below PAINTED_MIN px, or with `line`, the line icon is drawn.
@@ -34,6 +34,8 @@ export function Icon({ name, size = 22, line: asLine = false }: { name: IconName
   if (name === "quests") return <svg {...p}><path d="M7 3.5h11a1 1 0 0 1 1 1V17a3.5 3.5 0 0 1-3.5 3.5H7.500A3.500 3.500 0 0 1 4 17v-2h3z" {...line} /><path d="M7 3.5A3.500 3.500 0 0 0 4 7v8M12.500 8v4.500M12.500 15.500v.1" {...line} /></svg>;
   if (name === "journal") return <svg {...p}><path d="M6 4h11a1 1 0 0 1 1 1v15H7a1 1 0 0 1-1-1z" {...line} /><path d="M9.5 9h5M9.5 13h5" {...line} /></svg>;
   if (name === "settings") return <svg {...p}><circle cx="12" cy="12" r="3" {...line} /><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" {...line} /></svg>;
+  // a tray with an arrow leaving it: the world goes out as a file
+  if (name === "export") return <svg {...p}><path d="M12 15V4M8 8l4-4 4 4" {...line} /><path d="M5 13v6h14v-6" {...line} /></svg>;
   if (name === "newworld") return <svg {...p}><circle cx="12" cy="12" r="8" {...line} /><path d="M12 8v8M8 12h8" {...line} /></svg>;
   if (name === "play") return <svg {...p}><path d="M8 5l11 7-11 7z" fill="currentColor" /></svg>;
   if (name === "pause") return <svg {...p}><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /></svg>;

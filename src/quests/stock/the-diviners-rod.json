@@ -1,0 +1,365 @@
+{
+  "id": "the-diviners-rod",
+  "size": "adventure",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "The diviner who said no",
+    "uk": "Лозошукач, що сказав «нема»"
+  },
+  "asker": {
+    "en": "A diviner with a hazel fork",
+    "uk": "Лозошукач із ліщиновою рогачкою"
+  },
+  "trouble": {
+    "en": "I walked this whole village for water, and I found it, and I told them there was none. Now they are digging where I pointed, down in the dry. They bring me dumplings. I have not slept since.",
+    "uk": "Я обходив усе село, шукав воду. Знайшов і сказав їм, що нема. Тепер вони копають там, куди я ткнув, у самій сушині, й носять мені вареники. Відтоді я очей не зімкнув."
+  },
+  "truth": {
+    "en": "The owner of the only good well, who sells water by the bucket, paid the diviner to say so. The rod is for show: he reads the grass and the ground.",
+    "uk": "Господар єдиної доброї криниці, який торгує водою з відра, заплатив лозошукачеві за брехню. Рогачка лише для годиться: насправді той читає траву й землю."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Men stand up to their necks in a dry clay pit, singing as they dig where the diviner told them to. He hovers at the edge, grey from no sleep, twisting his hazel fork. There is water, he whispers, only not here.",
+        "uk": "Чоловіки по шию в сухій глинистій ямі копають, де звелів лозошукач, ще й співають. Сам він тупцює на краю, сірий з недосипу, й крутить у руках рогачку. Вода є, шепоче, тільки не тут."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Climb down and feel the clay",
+            "uk": "Злізти в яму й помацати глину"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "Hard as a brick all the way down, not a cool finger's width. A man who knows ground could not have missed it.",
+            "uk": "Тверда, як цегла, до самого дна, ніде ані крихти прохолоди. Хто тямить у землі, такого проґавити не міг."
+          },
+          "bad": {
+            "en": "The ladder is one rung short. The diggers haul you out like a sack and offer dumplings.",
+            "uk": "Драбині бракує щабля. Копачі витягують вас, як мішок, і пригощають варениками."
+          }
+        },
+        {
+          "label": {
+            "en": "Make him say where the water really is",
+            "uk": "Притиснути його: де ж вода насправді"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "Near enough to spit, he says, and then claps a hand over his mouth.",
+            "uk": "Та рукою подати, каже він і затуляє собі рота."
+          },
+          "bad": {
+            "en": "He clutches the fork to his chest and says the rod has gone quiet.",
+            "uk": "Він тулить рогачку до грудей і каже, що лоза замовкла."
+          }
+        },
+        {
+          "label": {
+            "en": "Let him sort out his own lie",
+            "uk": "Хай сам розхльобує свою брехню"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "He cannot stay still and walks the common, slapping midges. The rod hangs forgotten in his fist. His eyes keep going to the ground, to a strip of dark sedge, to a yellow dog asleep as if it had paid for that spot.",
+        "uk": "Йому не стоїться, і він чимчикує вигоном, ляскаючи мошву. Про рогачку в кулаці забув. Очима раз у раз нишпорить по землі: смуга темної осоки, рудий пес, що спить так, наче це місце викупив."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Study the sedge, the midges and the dog",
+            "uk": "Придивитися до осоки, мошви й собаки"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "won",
+          "risks": "tired",
+          "good": {
+            "en": "Sedge stays green, midges dance in a column, the dog's belly is damp. You could have found it without any hazel.",
+            "uk": "Осока зелена, мошва товчеться стовпом, у пса вологе черево. Таке знайдеш і без жодної ліщини."
+          },
+          "bad": {
+            "en": "The dog wakes and objects to your interest in its bed.",
+            "uk": "Пес прокидається й заперечує проти вашої цікавості до його лежанки."
+          }
+        },
+        {
+          "label": {
+            "en": "Trail him after dark",
+            "uk": "Простежити за ним поночі"
+          },
+          "approach": "stealth",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "He goes to the one rich gate in the village with a purse in his hand, and stands there unable to knock.",
+            "uk": "Він іде з капшуком у руці до єдиних багатих воріт у селі й стоїть під ними, не годен постукати."
+          },
+          "bad": {
+            "en": "He hears a twig, takes you for his conscience and runs home.",
+            "uk": "Під ногою хруснула гілка, він вирішує, що то сумління, і чкурає додому."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The gate belongs to the man with the only sweet well. The diviner knocks at last. The owner comes out in his nightshirt, the two of them talk under the eave, and the purse travels back and forth between them like a hot potato.",
+        "uk": "Ворота належать тому, в кого єдина криниця з доброю водою. Лозошукач таки стукає. Господар виходить у споднім, вони шепочуться під стріхою, а капшук літає між ними, як гаряча картоплина."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Slip along the fence to hear them",
+            "uk": "Підкрастися попід тином і підслухати"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "truth",
+          "risks": "noticed",
+          "good": {
+            "en": "“I paid you to say none,” hisses the owner, “and none you said. Keep it and keep quiet.”",
+            "uk": "«Я платив, щоб води не знайшлося, вона й не знайшлася», сичить господар. «Бери гроші та мовчи»."
+          },
+          "bad": {
+            "en": "The yard holds a chained dog with a long chain. You learn the length of it.",
+            "uk": "У дворі пес на ланцюгу, і ланцюг довгий. Наскільки довгий, ви тепер знаєте."
+          }
+        },
+        {
+          "label": {
+            "en": "Step out and ask what the money is for",
+            "uk": "Вийти на світло й спитати, за що гроші"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "rift",
+          "good": {
+            "en": "The diviner answers first and all at once, like a cork out of a bottle: it was the price of one word.",
+            "uk": "Лозошукач відповідає першим і одним духом, наче корок вистрелив: то ціна одного слова."
+          },
+          "bad": {
+            "en": "The door slams, and the diviner tells you sadly that you have spoiled his only chance.",
+            "uk": "Двері гримають, а лозошукач сумно каже, що ви занапастили єдину нагоду."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The owner of the only sweet well drives up to the pit with barrels, selling to the diggers by the bucket. He is uncommonly cheerful. He claps the diviner on the back and calls him the most honest man he knows.",
+        "uk": "До ями під'їжджає з бочками господар єдиної доброї криниці й продає копачам воду відрами. Веселий незвично. Ляскає лозошукача по спині й величає найчеснішою людиною, яку знає."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Buy a bucket and chat by the cart",
+            "uk": "Купити відро й побалакати біля воза"
+          },
+          "stake": "coins",
+          "gives": "heard",
+          "good": {
+            "en": "“As long as they dig there,” he says happily, “I needn't raise the price.”",
+            "uk": "«Поки вони копають отам», радіє він, «мені й ціну піднімати не треба»."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the neighbours who visited whom",
+            "uk": "Розпитати сусідів, хто до кого ходив"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "suspected",
+          "good": {
+            "en": "A sleepless granny saw it: the night before the verdict, the water seller at the diviner's door with a jingling bag.",
+            "uk": "Одна безсонна бабця бачила: увечері перед вироком водовоз стояв у лозошукача на порозі з дзвінкою торбинкою."
+          },
+          "bad": {
+            "en": "The neighbours tell you about a stolen rooster until the sun moves.",
+            "uk": "Сусіди оповідають про крадених півнів, доки тінь не переповзе на другий бік."
+          }
+        },
+        {
+          "label": {
+            "en": "Lend the diggers a hand and listen",
+            "uk": "Узяти лопати й слухати, що кажуть копачі"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "The diggers say the seller has never before brought water to their door. He waited for them to get thirsty enough.",
+            "uk": "Копачі кажуть, що досі водовоз по людях не їздив. Діждався, поки їх добряче припече."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the water seller's house a thin woman lies by the window with a wet cloth on her brow. Bills are pinned under a spoon on the table. If water comes free, he says quietly, so does the end of her medicine.",
+        "uk": "У водовозовій хаті під вікном лежить змарніла жінка з мокрою шматкою на лобі. На столі під ложкою стос боргових папірців. Стане вода дармовою, каже він тихо, то й ліки їй скінчаться."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Look after the sick woman",
+            "uk": "Заопікуватися хворою"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "ally",
+          "risks": "tired",
+          "good": {
+            "en": "The fever eases with a cheap bitter root that grows by his own fence. He sits down hard.",
+            "uk": "Жар спадає від дешевого гіркого кореня, що росте під його ж тином. Він так і сідає."
+          },
+          "bad": {
+            "en": "Your brew tastes so foul that she revives only to complain of it.",
+            "uk": "Відвар такий гидкий, що вона оживає лиш для того, щоб на нього поскаржитися."
+          }
+        },
+        {
+          "label": {
+            "en": "Offer him the job of tending the new well",
+            "uk": "Запропонувати йому доглядати нову криницю за плату"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "A crust from each house for ropes and lids comes to nearly what he earns now, without the barrels.",
+            "uk": "По окрайцю з хати за мотузки й покришки виходить майже те, що він має нині, і без бочок."
+          },
+          "bad": {
+            "en": "He has not fallen so low as to mend buckets for crusts.",
+            "uk": "Він ще не так низько впав, щоб латати відра за окрайці."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him you know what he bought",
+            "uk": "Сказати, що знаєте, за що він платив"
+          },
+          "needs": "truth",
+          "stake": "standing",
+          "gives": "owed",
+          "good": {
+            "en": "He looks at his wife, she looks at the wall. After that he stops bargaining.",
+            "uk": "Він глипає на жінку, жінка дивиться в стіну. Після цього він уже не торгується."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back by the pit the diviner sits on a mound of clay. If he says he was wrong, nobody will ever hire him again. A rod that changes its mind, he tells you, is a stick.",
+        "uk": "Коло ями лозошукач сидить на купі глини. Признатися в помилці, то більше ніхто й ніколи не покличе. Лоза, яка передумує, пояснює він, уже просто палиця."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Teach him to say the vein has moved",
+            "uk": "Навчити його казати, що жила перейшла"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "opened",
+          "risks": "suspected",
+          "good": {
+            "en": "He tries it out on the dog with a solemn face. The dog appears convinced.",
+            "uk": "Він з поважною міною пробує це на собаці. Собака, здається, вірить."
+          },
+          "bad": {
+            "en": "He cannot get to the end without blushing to the ears.",
+            "uk": "Він не доходить до кінця й паленіє по самі вуха."
+          }
+        },
+        {
+          "label": {
+            "en": "Get him to teach the diggers the signs",
+            "uk": "Умовити його навчити копачів прикмет"
+          },
+          "needs": "won",
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "He likes the notion: a master with pupils may be mistaken once and be called wise.",
+            "uk": "Думка йому до вподоби: майстер з учнями може раз схибити й уславитися мудрим."
+          }
+        },
+        {
+          "label": {
+            "en": "Feed him and put him to sleep",
+            "uk": "Нагодувати його й вкласти спати"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "He wakes saner and admits the fork has never once moved by itself.",
+            "uk": "Прокидається з яснішою головою і визнає, що рогачка жодного разу не ворухнулася сама."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The diggers climb out and ask their diviner how much deeper. The whole village has come with baskets to hear him. He looks at the sedge, then at you.",
+      "uk": "Копачі вилазять і питають свого лозошукача, чи довго ще копати. Послухати зійшлося все село з кошиками. Він дивиться на осоку, тоді на вас."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Stage a second search in front of them all",
+          "uk": "Влаштувати при всіх нові пошуки води"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Quietly move the diggers to the dog's spot",
+          "uk": "Тихо перевести копачів на собаче місце"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The hazel dips over the sedge so hard that he nearly falls. By night there is water to the ankle. They carry him round the green, the water seller holds the first rope, and your pay is counted out on the new well's lid.",
+      "uk": "Ліщина над осокою киває так, що він мало не летить сторч. До ночі води вже по кісточки. Його носять вигоном на руках, водовоз тримає першу мотузку, а вам відлічують плату на новій покришці."
+    },
+    "part": {
+      "en": "They dig by the sedge, grumbling at the change, and strike a thin trickle. It will serve the kitchens. Nobody calls the diviner a wonder any more, or a liar, and you get something for your trouble.",
+      "uk": "Біля осоки копають, бурчачи, що яму знов перенесли, і добуваються до тоненької цівки. На кухні вистачить. Лозошукача більше не звуть ні чудотворцем, ні брехуном, а вам дещо перепадає за клопіт."
+    },
+    "fail": {
+      "en": "His voice cracks, the rod snaps in his fingers, and someone asks who has been teaching him what to say. The diggers climb back down the dry hole out of spite, and the baskets go home with your dumplings.",
+      "uk": "Голос у нього зривається, рогачка хрускає в пальцях, і хтось питає, хто це його навчає, що казати. Копачі на злість лізуть назад у суху яму, а кошики з вашими варениками їдуть додому."
+    },
+    "refused": {
+      "en": "You leave him at the edge of the pit. From below a cheerful voice asks for a longer ladder, and he goes to fetch it.",
+      "uk": "Ви лишаєте його край ями. Знизу бадьорий голос просить довшу драбину, і він покірно йде по неї."
+    }
+  }
+}

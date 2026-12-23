@@ -1,0 +1,186 @@
+{
+  "id": "too-many-wolf-ears",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Too many wolf ears", "uk": "Забагато вовчих вух" },
+  "asker": { "en": "A clerk who pays the wolf bounty", "uk": "Писар, що платить за вовків" },
+  "trouble": {
+    "en": "I pay for every pair of wolf ears. This month I've paid for more wolves than the forest has trees, and what's left in the box wouldn't buy me boots. Either we are overrun, or I am being had.",
+    "uk": "Я плачу за кожну пару вовчих вух. Цього місяця заплатив за стільки вовків, що в лісі й дерев менше, а з решти в скрині мені не купити й чобіт. Або нас облягли вовки, або мене дурять."
+  },
+  "truth": {
+    "en": "The whole village sews the ears from old hats and rabbit skins. The bounty is the only money that ever comes back from their taxes.",
+    "uk": "Усе село шиє ті вуха зі старих шапок і заячих шкурок. Премія за вовків єдині гроші, які вертаються їм з податків."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The clerk's table is heaped with ears, grey, brown and one nearly striped. He has paid for every pair and written each down in a fine hand. Since he began, not one sheep in the district has gone missing.",
+        "uk": "Стіл у писаря завалений вухами: сірими, бурими, а одне мало не смугасте. За кожну пару заплачено й гарним почерком записано. А вівці в окрузі тим часом усі до одної на місці."
+      },
+      "options": [
+        {
+          "label": { "en": "Turn the ears over one at a time", "uk": "Перебрати вуха по одному" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "Neat small stitches along the back of one. Inside another, a scrap of striped lining such as hats have.", "uk": "На споді одного рівненький дрібний шов. Усередині другого клаптик смугастої підкладки, як у шапках." },
+          "bad": { "en": "They are all furry and all smell of smoke. The clerk watches you sniff and loses some hope.", "uk": "Усі пухнасті й усі тхнуть димом. Писар дивиться, як ви їх нюхаєте, і занепадає духом." }
+        },
+        {
+          "label": { "en": "Look for wolf tracks along the forest edge", "uk": "Пошукати вовчі сліди на узліссі" },
+          "approach": "hunting", "stake": "time", "gives": "clue",
+          "good": { "en": "Hares, a fox, one lost slipper. A pack of the size in the ledger would have trampled the place bare.", "uk": "Зайці, лис і чийсь загублений капець. Зграя, записана в книзі, витоптала б тут усе до землі." },
+          "bad": { "en": "You follow a fine big print for a long while. It belongs to the miller's dog, who is glad of the company.", "uk": "Довго йдете за чудовим великим слідом. Він веде до мірошникового пса, який страшенно радий товариству." }
+        },
+        { "label": { "en": "Say that counting ears is not your trade", "uk": "Сказати, що лічити вуха не ваше ремесло" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Out in the village everybody has a wolf story. The cooper fought three with a lid. A girl of six has seen one as big as a cart. They all tell it readily, and all use the same words about its terrible eyes.",
+        "uk": "У селі кожен має свою вовчу пригоду. Бондар відбився від трьох кришкою від діжки. Дівчинка бачила звіра завбільшки з воза. Розповідають охоче, і в усіх ті самі слова про страшні очі."
+      },
+      "options": [
+        {
+          "label": { "en": "Loom over the loudest wolf slayer", "uk": "Насісти на найгаласливішого вовкобоя" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "His lid-swinging arm droops. “Ask at the tax man's,” he whispers, “where our money goes, and where it comes back from.”", "uk": "Рука, що махала кришкою, опускається. «Спитайте в збирача податків», шепче він, «куди йдуть наші гроші й звідки вертаються»." },
+          "bad": { "en": "He begins to cry, loudly, and three aunts come out to see who is bullying a hero.", "uk": "Він починає голосно ридати, і три тітки виходять глянути, хто це кривдить героя." }
+        },
+        {
+          "label": { "en": "Note who carries ears, when and from where", "uk": "Простежити, хто, коли й звідки несе вуха" },
+          "approach": "tactics", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "They go in turns, a household a day, as if somebody drew up a roster. Each basket starts from the weaver's barn.", "uk": "Ходять по черзі, щодня інша хата, наче хтось склав розклад. Кожен кошик вирушає з ткачевої клуні." },
+          "bad": { "en": "A goose takes your hiding place personally. The whole lane learns where you are lying.", "uk": "Гуска сприймає вашу засідку як особисту образу. Тепер уся вулиця знає, де ви лежите." }
+        },
+        {
+          "label": { "en": "Stand a round and let them boast", "uk": "Поставити всім по чарці й дати похвалитися" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "By the third cup the cooper is complaining that rabbits have grown dear lately. Somebody kicks him.", "uk": "Після третьої чарки бондар бідкається, що кролі щось подорожчали. Хтось копає його під столом." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Behind the weaver's barn there is lamplight and a low murmur of women and grandfathers. You push the door. The murmur stops. Twenty needles halt in the air, and a great many laps are suddenly covered with aprons.",
+        "uk": "За ткачевою клунею світиться й гуде тихий гомін жінок та дідів. Ви штовхаєте двері. Гомін уривається. Два десятки голок завмирають у повітрі, і на всіх колінах раптом опиняються фартухи."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down and ask to be taught the stitch", "uk": "Підсісти й попросити навчити вас того шва" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "A grandmother weighs you up for a long moment and passes a needle. Your ear comes out lopsided, and they are delighted.", "uk": "Бабуся довго міряє вас поглядом і простягає голку. Вухо у вас виходить кривобоке, і всі в захваті." }
+        },
+        {
+          "label": { "en": "Demand to see under the aprons", "uk": "Зажадати показати, що під фартухами" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "Up go the aprons. “We pay for the road, the bridge and the watch,” says the weaver. “Show us any of the three.”", "uk": "Фартухи злітають. «Платимо на дорогу, на міст і на варту», каже ткаля. «Покажіть хоч щось із трьох»." },
+          "bad": { "en": "The aprons stay down and the broom comes up. You discuss the matter through the closed door.", "uk": "Фартухи лишаються, а от мітла піднімається. Далі розмовляєте вже крізь зачинені двері." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Night comes, and every chimney smells of singed fur. On the fences hang hats with no earflaps, row upon row. A child runs past in half a cap, sees you and runs back the other way.",
+        "uk": "Уночі з кожного димаря тхне смаленим хутром. На тинах висять рядами шапки без навушників. Повз вас біжить малий у половині шапки, бачить чужих і біжить назад."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the smell of glue and singed fur", "uk": "Піти на дух клею та смаленини" },
+          "approach": "hunting", "stake": "time", "gives": "clue",
+          "good": { "en": "A pot of rabbit glue cools on a sill beside a pair of shears. No wolf was ever skinned here.", "uk": "На підвіконні поряд із ножицями холоне горщик заячого клею. Вовків тут зроду не білували." },
+          "bad": { "en": "The trail ends at the smithy, where a man is scorching a pig and asks you to hold a leg.", "uk": "Слід виводить до кузні, де чоловік смалить кабана й просить вас потримати ногу." }
+        },
+        {
+          "label": { "en": "Ask the child what became of his cap", "uk": "Спитати малого, де поділася його шапка" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“It went to the clerk,” he says, pleased with it. “It's a wolf now. Mum says we'll get it back as flour.”", "uk": "«Пішла до писаря», каже він гордо. «Вона тепер вовк. Мама каже, вернеться борошном»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On a stump outside the clerk's door sits an old hunter with a real pair of ears, still smelling of real wolf. The clerk will not buy them. Nobody has ears that ragged, he says, unless he made them badly.",
+        "uk": "На пеньку під писаревими дверима сидить старий мисливець зі справжньою парою вух, ще й зі справжнім вовчим духом. Писар не бере. Такі обшарпані, каже, бувають тільки від кривих рук."
+      },
+      "options": [
+        {
+          "label": { "en": "Judge the old man's ears for all to hear", "uk": "Прилюдно оцінити дідові вуха" },
+          "approach": "bestiary", "stake": "time", "gives": "ally", "risks": "sour",
+          "good": { "en": "Torn by a rival, burrs in the fur, a tick. No needle could manage that. The old man wipes his eyes with one.", "uk": "Роздерте в бійці, реп'яхи в шерсті, ще й кліщ. Такого голкою не зробиш. Старий утирає очі тим самим вухом." },
+          "bad": { "en": "You praise them as a superb forgery. The old man takes back his ears and his goodwill.", "uk": "Ви хвалите їх як чудову підробку. Дід забирає і вуха, і свою прихильність." }
+        },
+        {
+          "label": { "en": "Go out with him after a real wolf", "uk": "Піти з ним на справжнього вовка" },
+          "approach": "hunting", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "One lean wolf in the whole forest, and very old. “He and I,” says the hunter, lowering his spear, and they part.", "uk": "На цілий ліс один худий вовчисько, та й той старезний. «Ми з ним ровесники», каже дід, опускає спис, і вони розходяться." },
+          "bad": { "en": "Something howls just behind you. It is the hunter, showing you how it is done.", "uk": "Щось виє у вас просто за спиною. То дід показує, як це робиться." }
+        },
+        {
+          "label": { "en": "Show him a sewn ear and watch his face", "uk": "Показати йому шите вухо й стежити за лицем" },
+          "needs": "clue", "stake": "time", "gives": "truth",
+          "good": { "en": "He sighs. His own wife sews them. “It's how we get our own coin home,” he says. “Don't think too badly of her hem.”", "uk": "Він зітхає. Їх шиє його власна стара. «Так ми вертаємо додому свої гроші», каже. «А підрублює вона гарно, скажіть?»" }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk opens the tax roll beside the bounty book to show how poor the month has been. The two lie side by side. The village pays in every quarter, and there is no line anywhere for money going back.",
+        "uk": "Писар розгортає податковий сувій поруч із книгою премій, щоб показати, який видався місяць. Лежать вони рядком. Село платить справно, раз у раз, а рядка про те, щоб щось верталося, нема ніде."
+      },
+      "options": [
+        {
+          "label": { "en": "Add up what the village paid and got", "uk": "Підбити, скільки село віддало й отримало" },
+          "approach": "tactics", "stake": "time", "gives": "truth",
+          "good": { "en": "The ears come to a shade less than the taxes. They have been careful never to take back more than they gave.", "uk": "Вуха тягнуть трохи менше, ніж податки. Селяни пильнували, щоб не взяти назад більше, ніж віддали." },
+          "bad": { "en": "You and the clerk get different totals three times running and then fall out over a smudge.", "uk": "Тричі поспіль у вас із писарем виходить різне, а тоді ви сваритеся через кляксу." }
+        },
+        {
+          "label": { "en": "Call in the eldest seamstress to talk terms", "uk": "Покликати найстаршу швачку на перемовини" },
+          "needs": "inside", "stake": "time", "gives": "deal",
+          "good": { "en": "Since you have sewn with them, she comes. She brings thimble, spectacles and a list of potholes.", "uk": "Раз ви шили разом, вона приходить. Приносить наперсток, окуляри й перелік вибоїн." }
+        },
+        {
+          "label": { "en": "Say a guild expert in wolves is on his way", "uk": "Пустити чутку, що їде гільдійський вовкознавець" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal", "risks": "suspected",
+          "good": { "en": "Ears stop arriving within the hour, and a delegation arrives instead, with pies.", "uk": "За годину вуха перестають надходити, натомість надходить посольство з пирогами." },
+          "bad": { "en": "They sew faster, to sell off every last ear before he comes.", "uk": "Шиють іще швидше, щоб спродати все до його приїзду." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The village stands in the yard with its hands behind its back. The clerk holds the empty box upside down. He must report something to his masters, and they know only the words “wolves” and “no wolves”.",
+      "uk": "Село стоїть на подвір'ї, сховавши руки за спину. Писар тримає порожню скриню догори дном. Начальству треба щось доповісти, а там знають тільки два слова: «вовки» й «нема вовків»."
+    },
+    "options": [
+      { "label": { "en": "Turn the bounty into pay for real village works", "uk": "Перекинути премію на справжні сільські роботи" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Have him buy only whole pelts from now on", "uk": "Хай віднині приймає тільки цілі шкури" }, "kind": "safe" },
+      { "label": { "en": "Join the ear trade and take a cut", "uk": "Увійти в долю й узяти свій відсоток з вух" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The report says the wolves are beaten and the bridge needs mending before they return. Money for the bridge comes down, the village mends it, and the clerk gets boots. You are paid out of the first sack.",
+      "uk": "У донесенні сказано, що вовків подолано, а міст треба полагодити, поки не вернулися. На міст присилають гроші, село його латає, писар узуває нові чоботи. Вам платять із першого мішка."
+    },
+    "part": {
+      "en": "Only whole skins are bought now, and no skins arrive. The box stays shut, the hats get their earflaps back, and the village grumbles all the way home. The clerk, saved, pays what he promised.",
+      "uk": "Тепер беруть тільки цілі шкури, і шкур ніхто не несе. Скриню замкнено, шапкам вертають навушники, село бурчить усю дорогу додому. Порятований писар платить, що обіцяв."
+    },
+    "fail": {
+      "en": "Your report is read with great alarm. An inspector is promised, the village hides its needles in the well, and the clerk says you have cost him his post. Your fee goes the same way as his post.",
+      "uk": "Ваше донесення читають зі страшною тривогою. Обіцяють ревізора, село ховає голки в криницю, а писар каже, що ви коштували йому посади. Платити вам нема чим."
+    },
+    "dark": {
+      "en": "You show the weaver how to roughen an ear with burrs so that no clerk will doubt it. Your share is handsome. The clerk walks to work in his old shoes and wonders where the wolves keep coming from.",
+      "uk": "Ви вчите ткалю куйовдити вухо реп'яхами, щоб жоден писар не засумнівався. Ваша частка чимала. А писар чалапає на службу в старих черевиках і дивується, звідки беруться ті вовки."
+    },
+    "refused": {
+      "en": "A woman with another basket holds the door for you on your way out, very politely, and goes in.",
+      "uk": "Дорогою до виходу жінка з черговим кошиком чемно притримує вам двері й заходить сама."
+    }
+  }
+}

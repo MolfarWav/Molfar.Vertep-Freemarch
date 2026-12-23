@@ -4,13 +4,15 @@
 // assembled from blocks, so the quest starts once its first scene is told — and runs the quest one choice
 // at a time with the quest plugin's runner. The graph and the run live in the pause (`st.pause.quest`, `.run`), so a
 // reload resumes; land settles the result. The model never decides anything: a failed, late or unusable answer gives
-// the plain quest.
+// the plain quest. A stranger whose trouble no model told gets a quest written in advance instead, and so does a share of
+// the strangers while the models work (`takeStock`, `mixRoll`).
 import { showDice } from "@/game/dice";
 import * as L from "@/shared/land.js";
 import * as Q from "@/shared/quest.js";
 import { call } from "@/lib/api";
 import { nextSceneBatch } from "@/lib/scene-batch";
 import { translate as t } from "@/lib/i18n";
+import { loadPick, pickStock, stockById, stockDesign, stockPremise, type Lang } from "@/quests/pack";
 import { SAVE_ID, eventLine, game, notify, personName, placeName, saveSoon, stillIn, toast, withTimeout, worldNow, type Outcome } from "@/game/store";
 
 // how long the page waits for the words of one scene before it starts with the plain ones; "go on without" is there
@@ -43,6 +45,7 @@ function fresh(): void {
   wordsWorld = now;
   words.clear();
   designs.clear();
+  stockLoads.clear();
   built = null;
   layeredBuilt = null;
 }
@@ -52,6 +55,8 @@ const waiting = (w: Words, node: string): boolean => !w.done && w.pending.has(no
 /** The frame and size of an invitation: the accepted ones, or the quest plugin's seeded pick for it. */
 export function questPick(ps: any): { frame: string; size: string } {
   const e = ps.entry;
+  const stock = ps.frame === "gen" && ps.stock ? stockById(ps.stock) : null;
+  if (stock) return { frame: "gen", size: ps.size || stock.size };
   if (ps.frame === "gen") {
     const allowed: string[] = (L.RULES as any).questGenSizes;
     // a job from a talk has its size from the task (`want`); the road's quest is picked by the seed, a matter
@@ -115,6 +120,12 @@ function nearestPlace(st: any): string | undefined {
 export function prefetchWords(ps: any): void {
   fresh();
   if (words.has(ps.id)) return;
+  if (ps.stock && stockWords(ps)) return deliver(ps, words.get(ps.id)!);
+  void readyStock(ps);
+  if (mixRoll(ps)) return startMix(ps);
+  tellWithModel(ps);
+}
+function tellWithModel(ps: any): void {
   if (layeredJob(ps) || layeredStranger(ps)) return startLayered(ps);
   tellAssembled(ps);
 }
@@ -184,7 +195,12 @@ async function tellGen(ps: any, w: Words, m: any, skeleton: any): Promise<void> 
   // a stranger met on the road or who posted a board contract: the model invents the asker and the
   // trouble first; the pause keeps them, so a reload tells the same story and the invitation shows who asks
   if (!askerId) premise = ps.premise?.id === "road" ? ps.premise : await roadPremise(ps, m, brief, mates);
-  if (!open()) return;
+  if (!open() || words.get(ps.id) !== w) return;
+  if (!askerId && !premise) {
+    await readyStock(ps);
+    if (!open() || words.get(ps.id) !== w) return;
+    if (stockInstead()) return;
+  }
   const base = { manifest: m, brief, premise, giver: askerId, place: ps.entry.place, mates };
   const told = () => merge(ps, w, m, skeleton, { scenes: w.scenes, endings: w.endings });
   const beats: Record<string, string> = {};
@@ -241,6 +257,7 @@ async function roadPremise(ps: any, m: any, brief: any, mates: any[]): Promise<a
   const r = await tell({ manifest: m, brief, step: "premise", place: nearestPlace(game().st), mates, avoid: recentAskers(), ...(ps.board ? { board: true } : {}) });
   const premise = r?.premise ? { id: "road", ...r.premise } : null;
   const open = game().st?.pause;
+  if (open?.id === ps.id && open.stock) return null; // too late: the player went on with a quest written in advance
   if (!premise || !open || open.id !== ps.id) return premise;
   open.premise = premise;
   rememberAsker(premise);
@@ -322,7 +339,7 @@ function designStranger(ps: any): Promise<void> {
     const premise = ps.premise?.id === "road" ? ps.premise : await roadPremise(ps, m, assembled(ps).brief, mates);
     const open = () => {
       const now = game().st?.pause;
-      return now && now.id === ps.id && !now.run ? now : null;
+      return now && now.id === ps.id && !now.run && !now.stock ? now : null;
     };
     if (!premise || !open()) return;
     const { size } = questPick(ps);
@@ -336,13 +353,88 @@ function designStranger(ps: any): Promise<void> {
   designs.set(ps.id, run);
   return run;
 }
-/** Which way the open quest was made, for the mark in the quest view: "layered" when a model's design runs it,
+// ---------- quests written in advance ----------
+const STOCK_USED_MAX = 400;
+const STOCK_LOAD_MS = 8_000;
+// The quest this invitation would get is loaded as soon as the invitation shows, whether or not it will be needed: the
+// page carries only the stock's index. One load per invitation; `done` also when nothing came.
+const stockLoads = new Map<string, { done: boolean; run: Promise<void> }>();
+const stockOpts = (ps: any) => {
+  const used: string[] = Array.isArray(game().st.stockUsed) ? game().st.stockUsed : [];
+  return { key: ps.id, door: ps.board ? "board" as const : "road" as const, size: questPick(ps).size, used };
+};
+function readyStock(ps: any): Promise<void> {
+  if (ps.frame !== "gen" || ps.run || ps.stock) return Promise.resolve();
+  const had = stockLoads.get(ps.id);
+  if (had) return had.run;
+  const opts = stockOpts(ps);
+  // the pick before the invitation is accepted, and the one of its size after
+  const load = (async () => {
+    await loadPick(ps.entry, { ...opts, fixed: true });
+    await loadPick(ps.entry, opts);
+  })();
+  const at = { done: false, run: withTimeout(load, STOCK_LOAD_MS).catch(() => undefined).then(() => void (at.done = true)) };
+  stockLoads.set(ps.id, at);
+  return at.run;
+}
+const stockTried = (ps: any): boolean => ps.frame !== "gen" || !!ps.stock || !!stockLoads.get(ps.id)?.done;
+// the words of a stock quest are all in its design: nothing is asked of a model
+function stockWords(ps: any): boolean {
+  const made = layered(ps);
+  if (!made) return false;
+  words.set(ps.id, { done: true, quest: JSON.parse(JSON.stringify(made.quest)), start: made.quest.start, scenes: {}, endings: {}, pending: new Set(), skipped: new Set(), failed: "" });
+  return true;
+}
+/** Give the invitation a quest written in advance: of its size when it is accepted already, one this world has not had
+ *  yet while there is one; `fresh` takes only such a one, of the size the invitation has. A person of the world keeps
+ *  their own trouble on the invitation. False when none fits. */
+function takeStock(ps: any, fresh = false): boolean {
+  if (ps.frame !== "gen" || ps.run || ps.stock) return false;
+  const st = game().st;
+  const opts = stockOpts(ps);
+  const q = pickStock(ps.entry, { ...opts, fixed: fresh || !!ps.size, fresh });
+  if (!q) return false;
+  const lang: Lang = ps.entry.lang === "uk" ? "uk" : "en";
+  ps.stock = q.id;
+  ps.design = stockDesign(q, lang);
+  if (isStranger(ps)) ps.premise = stockPremise(q, lang);
+  st.stockUsed = [...opts.used.filter((x) => x !== q.id), q.id].slice(-STOCK_USED_MAX);
+  if (!stockWords(ps)) return false;
+  saveSoon();
+  return true;
+}
+/** A share of the strangers brings a quest written in advance although the models work: one this
+ *  world has not had, of the size the invitation has. No such quest left: the model tells this one too. The roll is the
+ *  invitation's own, so a reload never changes it. */
+function mixRoll(ps: any): boolean {
+  if (!isStranger(ps) || ps.premise || ps.design) return false;
+  return Q.rng(ps.entry.seed, "stockmix", ps.id)() < L.RULES.questStockShare;
+}
+function startMix(ps: any): void {
+  const w: Words = { done: false, quest: null, start: "n0", scenes: {}, endings: {}, pending: new Set(["n0"]), skipped: new Set(), failed: "", layered: true };
+  words.set(ps.id, w);
+  void readyStock(ps).then(() => {
+    const now = game().st?.pause;
+    if (words.get(ps.id) !== w || !now || now.id !== ps.id || now.run) return;
+    words.delete(ps.id);
+    if (takeStock(now, true)) deliver(now, words.get(now.id)!);
+    else tellWithModel(now);
+  });
+}
+/** No model told the stranger's trouble: the open invitation becomes a quest written in advance. */
+function stockInstead(): boolean {
+  const now = game().st?.pause;
+  if (!now || !isStranger(now) || now.premise?.id === "road" || !takeStock(now)) return false;
+  deliver(now, words.get(now.id)!);
+  return true;
+}
+/** Which way the open quest was made, for the mark in the quest view: "stock" when it was written in advance, "layered" when a model's design runs it,
  *  "fallback" when the job asked for a design but none came that makes a quest (so the blocks stand in),
  *  "assembled" for a quest from blocks as before. Read once the quest runs: before that a design may still be coming. */
-export type QuestKind = "layered" | "fallback" | "assembled";
+export type QuestKind = "stock" | "layered" | "fallback" | "assembled";
 export function questKind(ps: any): QuestKind {
   fresh();
-  if (layered(ps)) return "layered";
+  if (layered(ps)) return ps.stock ? "stock" : "layered";
   return layeredJob(ps) || layeredStranger(ps) ? "fallback" : "assembled";
 }
 // The quest waits for its design (a job's, asked for when the job was taken, or now; a stranger's, asked for now); without
@@ -360,12 +452,21 @@ function startLayered(ps: any): void {
     return !!made;
   };
   if (ready()) return deliver(ps, w);
-  void (ps.job ? designJob() : designStranger(ps)).then(() => {
+  const open = (): any => {
     const now = game().st?.pause;
-    if (words.get(ps.id) !== w || !now || now.id !== ps.id || now.run) return;
+    return words.get(ps.id) === w && now && now.id === ps.id && !now.run ? now : null;
+  };
+  void (ps.job ? designJob() : designStranger(ps)).then(async () => {
+    let now = open();
+    if (!now) return;
     if (ready(now)) return deliver(now, w);
-    // no design, or one that makes no quest for this party: the assembled quest
+    await readyStock(now);
+    now = open();
+    if (!now) return;
+    // nobody told the stranger's trouble: a quest written in advance; no design, or one that makes no quest for this
+    // party: the assembled quest
     words.delete(ps.id);
+    if (stockInstead()) return;
     tellAssembled(now);
   });
 }
@@ -477,6 +578,16 @@ export function skipWords(): void {
   if (!ps.run) return begin(w?.quest ?? null);
   notify();
 }
+/** The stock quest is still on its way (the player was faster than the pack): begin when it is in, or known not to come. */
+function beginLater(ps: any): void {
+  const mine = worldNow();
+  game().encounter!.phase = "wait";
+  void readyStock(ps).then(() => {
+    const g = game();
+    if (stillIn(mine) && g.st?.pause?.id === ps.id && !g.st.pause.run && g.encounter?.phase === "wait") begin(words.get(ps.id)?.quest ?? null);
+  });
+  notify();
+}
 function begin(quest: any | null): void {
   const g = game();
   const ps = g.st?.pause;
@@ -486,11 +597,30 @@ function begin(quest: any | null): void {
     clearTimeout(waitTimer);
     waitTimer = null;
   }
-  const m = manifestOf(ps);
-  ps.quest = quest || Q.checkQuest(plainOf(ps, m), m, ps.entry).quest;
+  // the player went on before any stranger was told of, or the blocks made no quest that passes: one written in advance
+  let told = quest;
+  const untold = !told && isStranger(ps) && ps.premise?.id !== "road";
+  if (untold && !stockTried(ps)) return beginLater(ps);
+  if (untold && takeStock(ps)) told = words.get(ps.id)!.quest;
+  let m = manifestOf(ps);
+  let plain: any = told ? null : Q.checkQuest(plainOf(ps, m), m, ps.entry);
+  if (plain && !plain.ok && !stockTried(ps)) return beginLater(ps);
+  if (plain && !plain.ok && takeStock(ps)) {
+    told = words.get(ps.id)!.quest;
+    m = manifestOf(ps);
+    plain = null;
+  }
+  // no stock quest came either: the blocks as they are, rather than an invitation that cannot begin
+  ps.quest = told || plain.quest || plainOf(ps, m);
   ps.run = Q.newRun(ps.quest, m, ps.entry);
   enc.phase = "quest";
   enc.receipt = [];
+  // the player went on while a layered quest still waited for its design: the assembled quest that stands in
+  // gets the model's words for its later scenes; the one on screen keeps the words it was read with
+  if (!told && words.get(ps.id)?.layered) {
+    tellAssembled(ps);
+    words.get(ps.id)!.skipped.add(ps.run.node);
+  }
   saveSoon();
   notify();
 }
@@ -523,6 +653,10 @@ export function chooseQuest(action: string): void {
     toast(t("quest.err"));
     return notify();
   }
+  // a quest written in advance says itself what came of the choice, ahead of the next scene
+  const after = ps.stock ? Q.afterLine(m.actions[action], r.receipt.outcome) : "";
+  const next = after && !r.run.done ? ps.quest.scenes.find((x: any) => x.id === r.run.node) : null;
+  if (next) next.text = Q.cleanText(`${after} ${next.text}`, Q.QUEST_RULES.textMax) || next.text;
   ps.run = r.run;
   enc.receipt = receiptLines(r.receipt);
   const rc = r.receipt;

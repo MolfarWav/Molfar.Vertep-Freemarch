@@ -1,0 +1,99 @@
+{
+  "id": "the-runaway-dowry-cow",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The cow in ribbons", "uk": "Корова в стрічках" },
+  "asker": { "en": "A girl with a switch", "uk": "Дівчина з лозиною" },
+  "trouble": {
+    "en": "My cow has run off. That one, with the ribbons. She is my dowry, and tomorrow I am to lead her into the miller's yard. Will you help me catch her? Only there's no great hurry. She likes it here.",
+    "uk": "Від мене втекла корова. Он та, у стрічках. Вона мій посаг, і завтра я маю завести її на мірошників двір. Допоможете впіймати? Тільки поспішати не треба. Їй тут подобається."
+  },
+  "truth": {
+    "en": "The girl untied the cow herself so the dowry would fail and she need not marry the old miller. The old miller does not want the match either: his sons arranged it for the cow.",
+    "uk": "Дівчина сама відв'язала корову, щоб посаг пропав і не довелося йти за старого мірошника. Старий мірошник теж цього шлюбу не хоче: його сватали сини, заради корови."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A brown cow in red ribbons and a little bell is grazing along the ditch, moving on one tuft at a time. Some way behind her a girl walks with a switch, very slowly, and stops now and then to pick a flower. When the cow looks round, the girl looks the other way.",
+        "uk": "Уздовж рову пасеться бура корова в червоних стрічках і з дзвіночком, переходить від кущика до кущика. Трохи позаду йде дівчина з лозиною, дуже поволі, і раз у раз нахиляється зірвати квітку. Коли корова озирається, дівчина дивиться в інший бік."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch the cow by the horns", "uk": "Схопити корову за роги" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "The cow lets herself be caught with the air of someone doing you a favour. The girl says “oh” in a voice with no joy in it.", "uk": "Корова дається впіймати з таким виглядом, ніби робить вам ласку. Дівчина каже «ой» голосом, у якому нема ані крихти радості." },
+          "bad": { "en": "The cow steps aside at the last moment, and you meet the ditch. The bell rings as if it were laughing.", "uk": "Корова в останню мить ступає вбік, і ви зустрічаєтеся з ровом. Дзвіночок дзеленчить, наче сміється." }
+        },
+        {
+          "label": { "en": "Ask the girl why she is walking so slowly", "uk": "Спитати дівчину, чого вона йде так поволі" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“My feet hurt,” she says, and walks on barefoot. Her shoes are tied to her belt, quite dry. She did not mean to run anywhere today.", "uk": "«Ноги болять», каже вона й іде далі босоніж. Черевики прив'язані до пояса, зовсім сухі. Бігати сьогодні вона явно не збиралася." }
+        },
+        { "label": { "en": "Wish her luck with the cow", "uk": "Побажати їй щастя з коровою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cow stops at a stream to drink, long and with pleasure. The girl sits down on the bank and makes a wreath from her flowers. Tomorrow, she says, the cow goes to the miller's yard and she with it, and the miller is a good man, and old, and has a pipe that whistles.",
+        "uk": "Корова спиняється біля струмка й п'є довго та смачно. Дівчина сідає на березі й плете вінок із квітів. Завтра, каже вона, корова піде на мірошників двір, а вона разом із нею, а мірошник добрий чоловік, і старий, і має люльку, що свистить."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the end of the cow's tether", "uk": "Роздивитися кінець коров'ячої припони" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Not torn and not chewed. Untied, by someone who knows knots, and the knot was tied in a bow first. The girl's own plait is tied the same way.", "uk": "Не порвана й не перегризена. Розв'язана, і хтось знався на вузлах, бо спершу вузол був бантиком. Дівоча коса зав'язана так само." },
+          "bad": { "en": "The cow decides the tether is hers and pulls it into the stream. You fish it out and learn nothing but how cold the water is.", "uk": "Корова вирішує, що припона належить їй, і тягне її в струмок. Ви вилавлюєте мотузку й дізнаєтеся тільки, яка холодна вода." }
+        },
+        {
+          "label": { "en": "Ask her straight if she wants this wedding", "uk": "Спитати прямо, чи хоче вона цього весілля" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "She puts the wreath on the cow, not on herself. “No cow, no dowry,” she says. “No dowry, no miller. I am not a thief. I only untied a knot.”", "uk": "Вінок вона надіває на корову, а не на себе. «Нема корови, нема посагу», каже. «Нема посагу, нема мірошника. Я не злодійка. Я тільки вузол розв'язала»." },
+          "bad": { "en": "“A good girl does what she is told,” she says, too fast, and throws the wreath into the stream. After that she talks only to the cow.", "uk": "«Добра дівка робить, що кажуть», відповідає вона надто швидко й кидає вінок у струмок. Далі розмовляє тільки з коровою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A cart comes rattling along the road. On it, in his best coat, sits the old miller himself, out looking for the cow. He drives as slowly as the girl walks. When he sees the cow, his face falls a little, and then he lights his pipe. It whistles.",
+        "uk": "Дорогою деренчить віз. На ньому, у святковій свиті, сидить сам старий мірошник, теж шукає корову. Їде він так само поволі, як дівчина йде. Побачивши корову, він трохи похмурнішає, а тоді запалює люльку. Люлька свистить."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the miller what he wants out of all this", "uk": "Спитати мірошника, чого він сам хоче" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He wants his pipe, his porch and his quiet. His sons want the cow. “At my age a wife is a lot of talking,” he says, and looks at the girl almost with fear.", "uk": "Він хоче люльку, ґанок і спокій. А корову хочуть сини. «У мої роки жінка то багато балачок», каже він і дивиться на дівчину мало не з острахом." }
+        },
+        {
+          "label": { "en": "Stand the cow between them and see who takes her", "uk": "Поставити корову між ними й глянути, хто візьме" },
+          "approach": "taming", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "Neither reaches for the halter. They stand there, both with their hands behind their backs, and for the first time they look at each other with something like hope.", "uk": "Ніхто не тягнеться до налигача. Стоять обоє, руки за спиною, і вперше дивляться одне на одного з чимось схожим на надію." },
+          "bad": { "en": "The cow, bored, butts the nearest person. That is you. Both of them hurry to help you up, and the moment is gone.", "uk": "Корові нудно, і вона буцає найближчого. Це ви. Обоє кидаються вас підводити, і мить минає." }
+        },
+        {
+          "label": { "en": "Tell the miller who untied the knot", "uk": "Сказати мірошникові, хто розв'язав вузол" },
+          "stake": "standing", "needs": "truth", "gives": "honest",
+          "good": { "en": "The miller takes the pipe out of his mouth and laughs till he coughs. “Clever girl,” he says. “Cleverer than my sons.”", "uk": "Мірошник виймає люльку з рота й сміється, аж поки не закашлюється. «Розумна дівка», каже. «Розумніша за моїх синів»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cow chews her wreath. The girl and the old miller stand on either side of her and each waits for the other to say it first. Somewhere back in the village, someone is already setting the tables.",
+      "uk": "Корова жує вінок. Дівчина й старий мірошник стоять по обидва боки від неї, і кожне чекає, щоб друге сказало першим. Десь у селі вже хтось накриває столи."
+    },
+    "options": [
+      { "label": { "en": "Get them to say aloud what each one wants", "uk": "Домогтися, щоб обоє сказали вголос, чого хочуть" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Hand the cow over and keep out of it", "uk": "Віддати корову й не встрявати" }, "kind": "safe" },
+      { "label": { "en": "Lead the cow off to market yourselves", "uk": "Самим погнати корову на торг" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "They say it at once, both of them, and both laugh. The match is off; the miller tells his sons the cow ran away, which is true. The girl keeps her dowry for someone younger, and they split your fee between them.", "uk": "Вони кажуть це одночасно, обоє, і обоє сміються. Сватання розірвано; синам мірошник скаже, що корова втекла, і це правда. Дівчина прибереже посаг для когось молодшого, а платять вам удвох." },
+    "part": { "en": "The cow goes home in her ribbons. The wedding is put off all the same: the miller suddenly remembers a millstone that needs him badly. The girl slips you some coins and a long look of thanks.", "uk": "Корова йде додому в стрічках. Весілля однаково відкладають: мірошник раптом згадує про жорно, якому він дуже потрібен. Дівчина дає вам трохи грошей і довгий вдячний погляд." },
+    "fail": { "en": "Neither will be first, and the cow, tired of waiting, wanders off on her own. By the time she is found, the tables are set and the wedding goes ahead. Nobody thanks you.", "uk": "Ніхто не хоче бути першим, і корова, втомившись чекати, сама кудись бреде. Поки її знаходять, столи вже накрито, і весілля таки грають. Ніхто вам не дякує." },
+    "dark": { "en": "You sell the cow, ribbons and all, to a drover at the next crossroads. There is no dowry now and no wedding. The girl never says whether she is glad, and the whole village says what it thinks of you.", "uk": "Ви продаєте корову разом зі стрічками гуртовикові на найближчому роздоріжжі. Тепер нема ні посагу, ні весілля. Дівчина так і не каже, чи рада, зате все село каже, що думає про вас." },
+    "refused": { "en": "When you look back, the girl is sitting in the grass and the cow is lying beside her. Neither is going anywhere.", "uk": "Коли ви озираєтеся, дівчина сидить у траві, а корова лежить поруч. Нікуди вони не поспішають." }
+  }
+}

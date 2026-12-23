@@ -1,0 +1,98 @@
+{
+  "id": "the-groom-and-the-riddles",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "Riddles at the gate", "uk": "Загадки біля воріт" },
+  "asker": { "en": "A bridegroom in a borrowed coat", "uk": "Молодий у позиченому каптані" },
+  "trouble": {
+    "en": "Her grandmother has barred the gate and says I come in when I answer her riddles. I have answered none. Meanwhile the guests are inside, eating my wedding.",
+    "uk": "Її бабця зачинила ворота й каже, що впустить, коли відгадаю її загадки. Я не відгадав жодної. А гості тим часом сидять у дворі й наїдаються на моєму весіллі."
+  },
+  "truth": {
+    "en": "The grandmother does not care about the answers. She wants to see the groom miss a little and laugh at himself, because her own late husband never could.",
+    "uk": "Бабці байдуже до відгадок. Вона хоче побачити, як молодий трохи схибить і сам із себе посміється, бо її покійний чоловік так і не навчився."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Before a gate hung with ribbons stands the groom, red to the collar. Beyond it, on a stool, sits a tiny grandmother with a stick. She has asked three riddles, and he has missed all three, each time more gravely. Music and the smell of roast drift from the yard. “Fourth,” says the grandmother. “And listen this time.”",
+        "uk": "Перед воротами, обвішаними стрічками, стоїть молодий, червоний аж до коміра. За ворітьми на ослінчику сидить маленька бабця з палицею. Три загадки вона вже загадала, і всі три він не відгадав, щоразу з дедалі поважнішим виглядом. Із двору чути музики й пахне печенею. «Четверта», каже бабця. «І цього разу слухай»."
+      },
+      "options": [
+        {
+          "label": { "en": "Whisper answers to him over his shoulder", "uk": "Підказувати йому з-за плеча" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "The answer is right, and the grandmother unties one ribbon from the gate. But she looks past his shoulder at you for a long while.", "uk": "Відгадка правильна, і бабця відв'язує від воріт одну стрічку. Але довго дивиться повз його плече, просто на вас." },
+          "bad": { "en": "She hears every whisper. “Helpers can wait outside as well,” she says, and pokes her stick through the gate at your boots.", "uk": "Вона чує кожне слово. «Підказувачі теж почекають надворі», каже вона й тицяє палицею крізь ворота вам у чоботи." }
+        },
+        {
+          "label": { "en": "Ask the guests on the fence about her riddles", "uk": "Розпитати гостей на паркані про її загадки" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "A neighbour grins: she asked the last groom about a goose on a ladder. He laughed so hard he fell over, and she let him in there and then.", "uk": "Сусід шкірить зуби: минулого молодого вона питала про гуску на драбині. Той так реготав, що аж упав, і вона одразу його впустила." }
+        },
+        { "label": { "en": "Wish the couple luck from afar and go", "uk": "Побажати молодим щастя здалеку й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "“What has teeth and never bites?” The groom thinks with his whole face and says: “A wolf, asleep.” The guests on the fence groan. The grandmother lays down her stick, and one corner of her mouth twitches. “Wrong,” she says. “Again.” The groom looks ready to weep.",
+        "uk": "«Що має зуби, а не кусає?» Молодий думає всім обличчям і каже: «Вовк, коли спить». Гості на паркані стогнуть. Бабця кладе палицю, і кутик рота в неї смикається. «Не те», каже вона. «Ще раз». Молодий от-от заплаче."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him to hear his own answer and laugh", "uk": "Звеліти йому послухати власну відгадку й засміятися" },
+          "approach": "leadership", "stake": "time", "gives": "lead", "risks": "shaken",
+          "good": { "en": "He snorts, then laughs aloud: a sleeping wolf! On the far side of the gate the grandmother's mouth twitches again, and this time it stays.", "uk": "Він пирхає, а тоді регоче вголос: вовк, коли спить! По той бік воріт у бабці знову смикається кутик рота, і цього разу вже так і лишається." },
+          "bad": { "en": "He takes it for mockery and stiffens like a fence post. Now he will not even guess.", "uk": "Він бере це за насмішку й дерев'яніє, як стовп. Тепер він навіть не пробує відгадувати." }
+        },
+        {
+          "label": { "en": "Slip round the fence and find the bride", "uk": "Прослизнути вздовж паркану до молодої" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "suspected",
+          "good": { "en": "The bride beckons from the porch and whispers: “Granny wants him to laugh. He never does. Grandad never did either.”", "uk": "Молода махає вам із ґанку й шепоче: «Бабця хоче, щоб він засміявся. А він ніколи не сміється. І дідусь ніколи не сміявся»." },
+          "bad": { "en": "You drop off the fence onto the wedding goose. The goose has opinions, and they hurt.", "uk": "Ви зістрибуєте з паркану просто на весільну гуску. У гуски є своя думка, і вона болюча." }
+        }
+      ]
+    },
+    {
+      "only_if": "shaken",
+      "scene": {
+        "en": "The groom has turned to wood. He will not guess or speak, and he glares at the gate as at an enemy. The grandmother sighs, settles on her stool and folds her hands. She is plainly ready to wait until he is as old as she is.",
+        "uk": "Молодий задерев'янів. Не відгадує, не говорить і дивиться на ворота, як на ворога. Бабця зітхає, вмощується на ослінчику й складає руки. Видно, що вона готова чекати, поки він не постаріє, як вона."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him about your own worst blunder", "uk": "Розповісти йому про свій найгірший сором" },
+          "approach": "oratory", "stake": "time", "gives": "ally",
+          "good": { "en": "Halfway through, he snorts. By the end he is wiping his eyes, and the grandmother, on her side of the gate, is listening with her head on one side.", "uk": "На середині він пирхає. Під кінець витирає очі, а бабця по той бік воріт слухає, схиливши голову набік." },
+          "bad": { "en": "Your blunder turns out sadder than you remembered. Now the whole gate is gloomy, the grandmother included.", "uk": "Ваш сором виявляється сумнішим, ніж вам пам'ятався. Тепер біля воріт похмурі всі, і бабця теж." }
+        },
+        {
+          "label": { "en": "Buy him a cup from the guests' jug", "uk": "Купити йому кухлик із гостьового глека" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "One cup thaws him. He is no wiser for it, but he is softer, and remembers that he has a mouth.", "uk": "Один кухлик його розморожує. Розумнішим він не стає, зате м'якшим, і згадує, що має рота." }
+        },
+        {
+          "label": { "en": "Stand by him and say nothing", "uk": "Стати поруч і помовчати" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "A whole row of people staring at a shut gate. It looks so foolish that somebody on the fence starts to giggle, and the groom almost does too.", "uk": "Стоять і дивляться на ворота вже кілька людей. Це так безглуздо, що хтось на паркані пирскає, і молодий теж мало не пирскає." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "“Last one,” says the grandmother, and climbs onto her stool to be taller than the groom. “What does a husband lose first in a marriage, and is glad to?” The yard goes quiet. Even the fiddler lowers his bow. The groom opens his mouth.",
+      "uk": "«Остання», каже бабця й вилазить на ослінчик, щоб бути вищою за молодого. «Що чоловік у шлюбі губить найперше, та ще й радіє?» Двір замовкає. Навіть скрипаль опускає смичок. Молодий розтуляє рота."
+    },
+    "options": [
+      { "label": { "en": "Get him to blurt something silly and laugh at it", "uk": "Підбити його ляпнути дурницю й посміятися з неї" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Pass the grandmother a gift for the bride", "uk": "Передати бабці гостинець для молодої" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "“His hat!” cries the groom, flings it over the gate and laughs so hard he has to hold the post. The grandmother laughs with him, opens the gate and says that will do nicely. The bride's father pays you as one pays people who have saved a wedding, and somebody hands you a plate.", "uk": "«Шапку!» вигукує молодий, жбурляє її через ворота й регоче так, що мусить триматися за стовп. Бабця сміється разом із ним, відчиняє ворота й каже, що цього якраз досить. Батько молодої платить вам, як платять тим, хто врятував весілля, а хтось уже несе вам тарілку." },
+    "part": { "en": "The grandmother lets him in at last, with a sniff and the remark that she has seen livelier gateposts. The wedding goes on, a bit late. The groom shakes your hand and gives you a few coins, and keeps glancing at the old woman as if she might bring the gate back.", "uk": "Зрештою бабця його впускає, шморгнувши носом і зауваживши, що бачила й жвавіші стовпи. Весілля триває, хоч і з запізненням. Молодий тисне вам руку, дає кілька монет і раз у раз зиркає на бабцю, наче вона може повернути ворота назад." },
+    "fail": { "en": "The groom gives a clever answer, very seriously, and the grandmother sits back down. By the time the bride's father climbs over his own fence, the roast is gone, the fiddler is drunk and everyone has agreed it was your fault.", "uk": "Молодий дає розумну відповідь, дуже серйозно, і бабця сідає назад. Поки батько молодої перелазить через власний паркан, печені вже нема, скрипаль п'яний, а всі погодилися, що винні ви." },
+    "refused": { "en": "Behind you the grandmother asks her next riddle. The groom answers “a wolf” again, just in case.", "uk": "Позаду бабця загадує наступну загадку. Молодий про всяк випадок знову відповідає: «Вовк»." }
+  }
+}

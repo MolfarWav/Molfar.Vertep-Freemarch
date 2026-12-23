@@ -1,0 +1,335 @@
+{
+  "id": "the-lent-bell",
+  "size": "adventure",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "The bell that was lent",
+    "uk": "Позичений дзвін"
+  },
+  "asker": {
+    "en": "An elder with an empty belfry",
+    "uk": "Староста з порожньою дзвіницею"
+  },
+  "trouble": {
+    "en": "When the war came we lent the neighbours our bell, to keep it safe. Now they say it was a present! They won't even let us up their tower to have a look at it. Get us our bell back.",
+    "uk": "Як почалася війна, ми віддали сусідам дзвін на схованку. А тепер вони кажуть, що то був гостинець! Навіть нагору не пускають, щоб хоч оком глянути. Верніть нам наш дзвін."
+  },
+  "truth": {
+    "en": "The neighbours dropped the bell the first day and it cracked. What rings in their tower is a row of hung ploughshares, and they are dying of shame.",
+    "uk": "Сусіди першого ж дня впустили дзвін, і він тріснув. У вежі в них калатає рядок підвішених лемешів, і вони згоряють від сорому."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The elder walks you to the next village, grumbling about the loan all the way. Just then their tower starts to ring, and he takes off his cap out of habit, puts it back out of spite, and points. “There. Hear that? Ours.”",
+        "uk": "Староста веде вас у сусіднє село й усю дорогу бурчить про ту позику. Аж тут на їхній вежі задзвонило, і він за звичкою знімає шапку, зі злості насуває назад і тицяє пальцем: «Чуєте? Наш!»"
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Stop and listen to the whole peal",
+            "uk": "Зупинитися й дослухати передзвін"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "A bell hums on after it is struck. This one says clank and stops, in five sorts of clank, like a smithy ringing in a wedding.",
+            "uk": "Дзвін після удару ще довго гуде. Цей каже «брязь» і замовкає, причому п'ятьма голосами, наче ціла кузня гуляє на весіллі."
+          },
+          "bad": {
+            "en": "The elder talks over every stroke, telling you how it used to sound. You hear chiefly the elder.",
+            "uk": "Староста перекрикує кожен удар, розказуючи, як воно колись гуло. Чуєте ви переважно старосту."
+          }
+        },
+        {
+          "label": {
+            "en": "Put the claim to their headman, formally",
+            "uk": "Урочисто виставити вимогу їхньому війтові"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "The headman hears you out on his porch, goes pink to the ears and says that a present is a present. He does not meet the elder's eye.",
+            "uk": "Війт вислуховує вас на ґанку, шаріється по самі вуха й каже, що подароване не відбирають. Старості в очі не дивиться."
+          },
+          "bad": {
+            "en": "He shuts the door halfway through your second sentence and opens it only to take in his boots.",
+            "uk": "Він зачиняє двері посеред другого вашого речення й відчиняє тільки на те, щоб забрати з порога чоботи."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell the elder to buy another bell",
+            "uk": "Порадити старості купити новий дзвін"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Ask anyone here about the bell and you get something else. The headman inquires after your health. A woman praises her pumpkins. A man by the tower door remembers, urgently, a goose. The headman coughs all the while, a tired cough.",
+        "uk": "Кого тут не спитай про дзвін, а чуєш про інше. Війт питає, чи ви здорові. Молодиця хвалить свої гарбузи. Дядько під дверима вежі раптом згадує, що в нього гуска. А війт увесь час кахикає, стомлено так."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Offer the headman a brew for that cough",
+            "uk": "Зварити війтові зілля від кашлю"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "suspected",
+          "good": {
+            "en": "Thyme and honey soften him. It isn't the chest, he says. He has slept badly since the first week of the war, and hates to hear noon.",
+            "uk": "Від чебрецю з медом він добрішає. То не груди, каже. Він погано спить із першого тижня війни й терпіти не може, коли дзвонять на обід."
+          },
+          "bad": {
+            "en": "He sniffs the cup, asks who sent you and pours it on the pumpkins.",
+            "uk": "Він нюхає горнятко, питає, хто вас підіслав, і виливає все під гарбузи."
+          }
+        },
+        {
+          "label": {
+            "en": "Refuse to discuss geese and call the elders out",
+            "uk": "Урвати балачки про гусей і скликати дідів"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "honest",
+          "risks": "rift",
+          "good": {
+            "en": "Old men gather, shuffling. None of them will swear it was a gift. None will swear to anything with the tower in view.",
+            "uk": "Сходяться діди, човгають. Ніхто не береться присягнути, що то був дарунок. Під тією вежею вони взагалі не хочуть присягати."
+          },
+          "bad": {
+            "en": "They gather, all right, and stand shoulder to shoulder across the tower door.",
+            "uk": "Діди сходяться, ще й як, і стають плече в плече перед дверима дзвіниці."
+          }
+        },
+        {
+          "label": {
+            "en": "Buy a round and admire their tower",
+            "uk": "Поставити могорич і похвалити вежу"
+          },
+          "stake": "coins",
+          "gives": "ally",
+          "good": {
+            "en": "The man with the goose warms to you. Lovely tower, he agrees. Pity about the stairs, he adds, and the rest, and then stops himself.",
+            "uk": "Власник гуски до вас теплішає. Вежа гарна, погоджується він. Шкода тільки сходів, і взагалі, і тут сам себе спиняє."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "With the cup warm in his hands, the headman says he dreams of rope. Four men, one rope, the first morning. He wakes up shouting “hold!” His wife says he has shouted it every night since, and that it has not helped yet.",
+        "uk": "Гріючи долоні об горнятко, війт каже, що йому сниться мотузка. Чотири чоловіки, одна мотузка, перший ранок. Він прокидається з криком «тримай!». Жінка каже, що кричить він так щоночі, та поки не помогло."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Tell him you heard what really hangs there",
+            "uk": "Сказати, що ви чули, чим у них дзвонять"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "He puts the cup down. “Ploughshares,” he says. “Five. The best we had.” And the bell lies in the hay, split from lip to shoulder.",
+            "uk": "Він ставить горнятко. «Лемеші», каже. «П'ять штук, найкращі». А дзвін лежить у сіні, репнутий від краю мало не до вушок."
+          }
+        },
+        {
+          "label": {
+            "en": "Say no shame is worse than the one you guard",
+            "uk": "Переконати, що таїтися гірше, ніж признатися"
+          },
+          "approach": "healing",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "shaken",
+          "good": {
+            "en": "It comes out all at once: the rope, the drop, the crack, and the ploughshares hung up before the echo had died.",
+            "uk": "Усе виривається разом: мотузка, падіння, тріщина й лемеші, підвішені ще того самого дня."
+          },
+          "bad": {
+            "en": "He weeps a little into the cup, says you are very kind and tells you nothing whatever.",
+            "uk": "Він трохи схлипує над горнятком, каже, що ви добрі люди, і не виказує анічогісінько."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit up with him and top up the kettle",
+            "uk": "Посидіти з ним і долити окропу"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "Deep into the third cup he says he would give a cow to have that morning back. The wife says which cow, and he names her.",
+            "uk": "Після третього горнятка він каже, що віддав би корову, аби той ранок вернувся. Жінка питає, котру, і він називає."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Behind a shed their children are playing at church. A small boy hangs a hoe blade from a branch and beats it with a ladle. His mother flies out, snatches the ladle and looks round to see whether you saw.",
+        "uk": "За повіткою тутешня малеча грається в церкву. Хлопчик почепив на гілку сапу й гатить по ній ополоником. Мати вилітає з хати, видирає ополоник і озирається, чи ви часом не бачили."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Join the game and ask who showed him how",
+            "uk": "Пристати до гри й спитати, хто навчив"
+          },
+          "approach": "deceit",
+          "stake": "time",
+          "gives": "inside",
+          "risks": "suspected",
+          "good": {
+            "en": "“Grandad,” says the boy proudly. “He does it up high, with the big ones, when it's time to pray.”",
+            "uk": "«Дід», гордо каже малий. «Він так робить нагорі, тільки в нього сапи більші, коли пора молитися»."
+          },
+          "bad": {
+            "en": "The boy gives you the hoe to hold and goes indoors. The mother finds you holding it.",
+            "uk": "Малий дає вам потримати сапу й тікає в хату. Так із сапою вас і застає мати."
+          }
+        },
+        {
+          "label": {
+            "en": "Walk round the smithy and count what's missing",
+            "uk": "Обійти кузню й прикинути, чого бракує"
+          },
+          "approach": "scouting",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "Pegs for ploughshares, all bare, and the fields half turned. They are digging with spades and pretending to like it.",
+            "uk": "Кілочки під лемеші всі порожні, а поля зорані наполовину. Люди копають заступами й удають, що так навіть краще."
+          },
+          "bad": {
+            "en": "The smith's dog has views on visitors and holds them firmly by the calf.",
+            "uk": "Ковалів пес має свою думку про гостей і міцно тримає її за вашу литку."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the inn sits a bell founder with his moulds on a barrow. Some weeks ago, he says, folk from this very village asked what a recasting would cost. “I named it. They thanked me very much and left by the back way.”",
+        "uk": "У заїзді сидить мандрівний людвисар, поруч тачка з формами. Кілька тижнів тому, каже, тутешні питали, почім перелити дзвін. «Я назвав. Вони красно подякували й вийшли задніми дверима»."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Slip up the tower while they watch him",
+            "uk": "Прошмигнути на вежу, поки всі при ливарникові"
+          },
+          "approach": "stealth",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "noticed",
+          "good": {
+            "en": "Five ploughshares hang in a row, scrubbed bright, each with a ribbon. A wooden mallet lies on a cushion.",
+            "uk": "Під стріхою рядком висять п'ять лемешів, начищені до блиску, кожен зі стрічкою. Поруч на подушечці лежить дерев'яний молот."
+          },
+          "bad": {
+            "en": "The third stair is missing. You learn this with your shin and come down the quick way.",
+            "uk": "Третьої сходинки нема. Ви дізнаєтеся про це гомілкою й спускаєтеся коротшою дорогою."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the founder what he'd take besides silver",
+            "uk": "Спитати, що людвисар узяв би замість срібла"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "Charcoal, clay, some months' board and two villages' worth of old copper pots. Put like that, it is not beyond them.",
+            "uk": "Вугілля, глину, харчі на кілька місяців й старі мідні казани з обох сіл. Якщо так, воно вже по кишені."
+          },
+          "bad": {
+            "en": "He takes silver. He has been paid in turnips before and still speaks of it with feeling.",
+            "uk": "Він бере срібло. Йому вже платили ріпою, і він досі згадує це з серцем."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell the founder how their peal sounds",
+            "uk": "Описати майстрові, як у них дзвонять"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "He laughs until the moulds rattle. No bell born says clank, he tells you, and nobody asks a price for recasting a whole one.",
+            "uk": "Він регоче, аж форми деренчать. Жоден дзвін зроду не каже «брязь», пояснює він, а цілих переливати ніхто й не просить."
+          },
+          "needs": "clue"
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Both villages have drifted to the foot of the tower. The elder has rolled up his sleeves. The headman stands in the doorway with his arms spread, and above him, stirred by nothing in particular, something goes clink.",
+      "uk": "Обидва села потроху зійшлися під вежею. Староста засукав рукави. Війт стоїть у дверях, розкинувши руки, а в нього над головою щось тихенько дзенькає."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Get both villages to pay for one bell together",
+          "uk": "Умовити обидва села скинутися на дзвін"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Name the metal from its voice, before them all",
+          "uk": "При всіх визначити з голосу, що там за метал"
+        },
+        "kind": "risk",
+        "approach": "lore"
+      },
+      {
+        "label": {
+          "en": "Settle that they keep the “gift” and pay in grain",
+          "uk": "Лишити їм «гостинець», а з них узяти зерном"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The headman says the word “dropped” aloud and lives. The old bell goes to the founder on two carts, one from each village, and they quarrel only about whose oxen walk in front. The elder pays you from his own stocking.",
+      "uk": "Війт уголос вимовляє слово «впустили» й лишається живий. Старий дзвін їде до ливарні на двох возах, по одному від села, і сваряться тільки, чиї воли попереду. Староста платить вам із власної панчохи."
+    },
+    "part": {
+      "en": "Grain changes hands, and a promise about the bell, to be talked over some other day. The elder is half content. The ploughshares go on ringing, though now the neighbours wince a little less. You are paid something for your pains.",
+      "uk": "Зерно переходить з комори в комору, а про дзвін обіцяють поговорити згодом. Староста задоволений наполовину. Лемеші дзенькають далі, тільки сусіди вже не так кривляться. Вам дещо перепадає за труди."
+    },
+    "fail": {
+      "en": "Everyone shouts, the headman bars the door from inside and rings the alarm with all five at once. The elder marches home without speaking to you, and no coin follows.",
+      "uk": "Здіймається гвалт, війт замикається зсередини й б'є на сполох усіма п'ятьма одразу. Староста крокує додому, не озиваючись до вас, і про плату мова не заходить."
+    },
+    "refused": {
+      "en": "The elder says a new bell would not know their names. You leave him under the neighbours' tower, listening with his mouth turned down.",
+      "uk": "Староста каже, що новий дзвін не знатиме їхніх голосів. Ви лишаєте його під чужою вежею: слухає, скрививши губи."
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "id": "the-shepherds-will-not-go-up",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The shepherds will not go up", "uk": "Вівчарі не йдуть нагору" },
+  "asker": { "en": "The head shepherd", "uk": "Ватаг" },
+  "trouble": {
+    "en": "Down here the flocks have grazed the grass to the dirt, and on the high pasture it's up to the knee. But my lads won't take them up. Somebody up there throws stones and swears he'll cut throats. Go up and see who.",
+    "uk": "Тут, унизу, отари вже вигризли траву до землі, а на верхньому пасовиську вона по коліна. Та мої хлопці туди не женуть. Хтось нагорі кидається камінням і клянеться, що поріже горлянки. Підніміться й гляньте, хто."
+  },
+  "truth": {
+    "en": "A deserter hides up there in an old shepherds' hut. He is half starved, more afraid of being found than anyone is of him, and the threats are all he has left.",
+    "uk": "Нагорі в старій вівчарській колибі ховається дезертир. Він напівголодний, боїться, що його знайдуть, більше, ніж бояться його, і погрози то все, що в нього лишилося."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The flocks mill about on a bare, bitten slope, and the shepherds sit on a fence with their backs to the path that leads up. One has a lump on his forehead the size of an egg. The head shepherd points at it: that came from up there, and with it a voice promising to slit the throat of the next one who comes.",
+        "uk": "Отари тупцяють на голому, вигризеному схилі, а вівчарі сидять на тину спинами до стежки, що веде нагору. В одного на лобі ґуля завбільшки з яйце. Ватаг показує на неї: оце прилетіло звідти, а з ним і голос, що обіцяв перерізати горло наступному, хто прийде."
+      },
+      "options": [
+        {
+          "label": { "en": "Tend the lump and hear how it happened", "uk": "Підлікувати ґулю й розпитати, як було" },
+          "approach": "healing", "stake": "time", "gives": "heard",
+          "good": { "en": "The stone came from far above and without much force: a strong man would have killed him. And the voice gave out halfway through the threat and had to start again.", "uk": "Камінь летів здалеку, і не надто сильно: дужий чоловік би вбив. А голос на середині погрози захрип, і довелося починати спочатку." },
+          "bad": { "en": "The lad flinches from your hands and tells it so that the stone grows, in his telling, to the size of a millstone.", "uk": "Хлопець сахається від ваших рук і розповідає так, що камінь у нього виростає до жорна." }
+        },
+        {
+          "label": { "en": "Ask what anyone could live on up there", "uk": "Спитати, чим там нагорі можна жити" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Not much, says the head shepherd: an old hut with half a roof, a spring and sorrel. Whoever is up there has been living on sorrel a good while. No wonder he is in a temper.", "uk": "Небагато, каже ватаг: стара колиба з пів дахом, джерело та щавель. Хто там є, той уже давно сидить на щавлі. Не дивно, що такий сердитий." },
+          "bad": { "en": "He lists every herb on the high pasture and what each does for sheep. Nothing on the list is any good to people.", "uk": "Він перелічує всі трави на верхньому пасовиську й чим кожна корисна вівцям. Для людей у тому переліку нічого." }
+        },
+        { "label": { "en": "Advise them to sell the sheep", "uk": "Порадити продати овець" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The path up is steep and stony and goes on longer than it looks from below. Halfway, by a lone pine, lies a shepherd's bag the lads dropped when they ran. Someone has been through it. The bread is gone, the cheese is gone, and the knife has been left behind, neatly, on top.",
+        "uk": "Стежка нагору крута й кам'яниста і тягнеться довше, ніж здається знизу. На півдорозі, біля самотньої сосни, лежить торба, яку хлопці кинули, коли тікали. Хтось у ній порпався. Хліба нема, сиру нема, а ніж лишили, акуратно, згори."
+      },
+      "options": [
+        {
+          "label": { "en": "Track whoever took the bread", "uk": "Піти слідом за тим, хто забрав хліб" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Crumbs, then a crust, then the prints of bare feet bound in rags. They lead up towards a hut with half a roof, and now and then they stagger.", "uk": "Крихти, далі шкуринка, далі сліди босих ніг, обмотаних ганчір'ям. Ведуть угору, до колиби з пів дахом, і де-не-де заточуються." },
+          "bad": { "en": "You follow a trail with great care for a long way and find a badger finishing the last of the cheese.", "uk": "Ви довго й старанно йдете слідом і знаходите борсука, що доїдає останній сир." }
+        },
+        {
+          "label": { "en": "Leave food by the pine and call out", "uk": "Залишити біля сосни їжу й гукнути" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "You leave bread and a lump of bacon and shout that it is for whoever needs it. Nobody answers. When you look back from the next bend, the bacon is gone.", "uk": "Ви кладете хліб і шмат сала й гукаєте, що це для того, кому треба. Ніхто не відповідає. Коли ви озираєтеся з наступного повороту, сала вже нема." }
+        },
+        {
+          "label": { "en": "Climb quietly, keeping off the path", "uk": "Лізти тихо, оминаючи стежку" },
+          "approach": "stealth", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "You come up the scree unseen and look down on the hut: half a roof, a heap of stones by the door, and on the heap a man wrapped in a soldier's coat, asleep.", "uk": "Ви вибираєтеся осипом непомітно й бачите колибу згори: пів даху, купа каміння біля дверей, а на купі спить чоловік, загорнутий у військову шинель." },
+          "bad": { "en": "The scree has opinions about you and voices them loudly. Above, someone wakes up.", "uk": "Осип має про вас свою думку й висловлює її гучно. Нагорі хтось прокидається." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A stone whistles past and cracks on the rock beside you. Then a voice from behind the hut, hoarse and big: one more step and he will cut your throats, every one, he has done it before. The voice cracks on “before”, and there is coughing.",
+        "uk": "Повз вас зі свистом пролітає камінь і тріскає об скелю. Тоді з-за колиби голос, хрипкий і грізний: ще крок, і він поріже вам горлянки, всім, йому не вперше. На «не вперше» голос зривається, і чути кашель."
+      },
+      "options": [
+        {
+          "label": { "en": "Dash from cover to cover and get close", "uk": "Перебіжками від укриття до укриття підібратися ближче" },
+          "approach": "evasion", "stake": "wound", "gives": "inside", "risks": "tired",
+          "good": { "en": "Three stones, three misses, and you are behind the woodpile. From here you can see him: a thin man with a spear he leans on more than holds. He has run out of stones.", "uk": "Три камені, три промахи, і ви вже за дровітнею. Звідси його видно: худий чоловік зі списом, на який він більше спирається, ніж тримає. Каміння в нього скінчилося." },
+          "bad": { "en": "The third stone does not miss. You reach the woodpile all the same, with a lump to match the shepherd lad's.", "uk": "Третій камінь таки влучає. До дровітні ви все одно добігаєте, з ґулею, як у того вівчаря." }
+        },
+        {
+          "label": { "en": "Answer him in an old sergeant's bark", "uk": "Гаркнути на нього голосом старого вахмістра" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "closed",
+          "good": { "en": "“On your feet, soldier!” Behind the hut something clatters, a spear dropped by habit. A long silence, and then, small: “Which company?” A deserter, and frightened half to death.", "uk": "«Струнко, вояко!» За колибою щось брязкає, наче спис випав сам собою. Довга тиша, а тоді тихенько: «Котра сотня?» Дезертир, і наляканий до смерті." },
+          "bad": { "en": "Your sergeant comes out too high and much too polite. From behind the hut comes a laugh, a weak one, and a smaller stone.", "uk": "Вахмістр у вас виходить зависокий і зачемний. З-за колиби чути сміх, слабенький, і летить камінчик менший." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "He thinks the army has come for him. He calls from behind the hut that he will not be taken back, that he would rather go over the edge, and his voice shakes. You hear him shuffling towards the drop behind the hut, slowly, as if his legs will not carry him.",
+        "uk": "Він думає, що по нього прийшло військо. Гукає з-за колиби, що назад не піде, що краще вже з кручі, і голос у нього тремтить. Чути, як він повільно посувається до урвища за колибою, наче ноги не несуть."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him straight that you are no soldiers", "uk": "Сказати прямо, що ви не військо" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "It takes a while. In the end he sits down where he is, on the very edge, laughing and crying at once, and asks whether you have any bread.", "uk": "Це забирає час. Зрештою він сідає просто там, де стоїть, на самому краю, сміється й плаче водночас і питає, чи нема у вас хліба." },
+          "bad": { "en": "He won't believe you, yet he stops at the edge and stays there, watching you. That is something.", "uk": "Він вам не вірить, але на краю спиняється й стоїть, пильнуючи. І то добре." }
+        },
+        {
+          "label": { "en": "Run round the hut and get between him and the drop", "uk": "Оббігти колибу й стати між ним і урвищем" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You come round the corner just as he reaches the edge, and take him by the coat. There is nothing to him: he weighs about as much as the coat.", "uk": "Ви вискакуєте з-за рогу саме тоді, як він дійшов до краю, і хапаєте його за шинель. Там нічого нема: важить він десь як та шинель." },
+          "bad": { "en": "You slip on the scree and nearly go over yourselves. He grabs you by the collar out of habit, then lets go and backs away, appalled at himself.", "uk": "Ви послизаєтеся на осипі й мало самі не зриваєтеся. Він хапає вас за комір, за звичкою, а тоді відпускає й задкує, сам собі жахнувшись." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "He stays behind the hut and shouts that he has a sword, and friends, and all sorts. All you can see is the tip of a spear wobbling above the roof. From inside the hut comes the smell of something boiling that ought never to be boiled: a boot, perhaps.",
+        "uk": "Він лишається за колибою й кричить, що має шаблю, товаришів і ще всяке. Видно тільки кінчик списа, що хитається над дахом. Із колиби тягне чимось вареним, чого варити не годиться: може, халявою."
+      },
+      "options": [
+        {
+          "label": { "en": "Toss your bread over the roof", "uk": "Перекинути через дах свій хліб" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The loaf sails over the roof. Silence, and then a sound you would not expect from a man with a sword and friends: chewing, fast and desperate.", "uk": "Хлібина перелітає через дах. Тиша, а тоді звук, якого не чекаєш від чоловіка з шаблею й товаришами: жування, швидке й відчайдушне." }
+        },
+        {
+          "label": { "en": "Ask his friends to step out one by one", "uk": "Попросити його товаришів виходити по одному" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Nobody steps out. After a while the spear sinks below the roof, and a tired voice says there are no friends. There is just him.", "uk": "Ніхто не виходить. Згодом спис ховається за дах, і втомлений голос каже: нема товаришів. Тільки він." },
+          "bad": { "en": "The spear comes over the roof after all, thrown, and sticks in the ground between your feet. Now he has no spear, and you have no patience.", "uk": "Спис таки перелітає через дах і встромляється в землю між вашими ногами. Тепер у нього нема списа, а у вас терпцю." }
+        },
+        {
+          "label": { "en": "Peer into his pot through a gap in the wall", "uk": "Зазирнути в його казанок крізь щілину" },
+          "approach": "herbalism", "stake": "wound", "gives": "clue", "risks": "noticed",
+          "good": { "en": "In the pot: sorrel, a belt and a strip of boot leather. Nobody with friends and a sword eats a belt. Whoever this is, he is starving.", "uk": "У казанку щавель, пасок і шматок халяви. Хто має товаришів і шаблю, той паска не їсть. Хоч хто це, він помирає з голоду." },
+          "bad": { "en": "You lean to the gap, and the pot is shoved into your face. It is hot, and it smells worse up close.", "uk": "Ви нахиляєтеся до щілини, а вам у лице штовхають казанок. Гарячий, і зблизька пахне ще гірше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end he comes out, or is brought out, and sits down on his heap of stones: a thin young man in a soldier's coat with the buttons cut off. He ran, he says, from a war that was not his and a captain who hanged boys for less. He is ashamed of the stones. He knew nothing else that would keep people away.",
+        "uk": "Зрештою він виходить, чи його виводять, і сідає на свою купу каміння: худий молодик у шинелі зі зрізаними ґудзиками. Він утік, каже, з чужої війни й від сотника, що вішав хлопців і за менше. За каміння йому соромно. Він не знав, чим іще відлякати людей."
+      },
+      "options": [
+        {
+          "label": { "en": "Feed him slowly, a little at a time", "uk": "Нагодувати його поволі, потроху" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "You stop him wolfing it, and he does not hold it against you. By the end he can stand without the spear and has stopped shaking.", "uk": "Ви не даєте йому ковтати все враз, і він на вас не ображається. Наприкінці він уже стоїть без списа й не тремтить." },
+          "bad": { "en": "He bolts it all the moment you look away and then suffers for a long while behind the hut. Still, it was food.", "uk": "Щойно ви відвертаєтеся, він ковтає все враз, а потім довго мучиться за колибою. Але то була їжа." }
+        },
+        {
+          "label": { "en": "Ask what he can do besides throwing stones", "uk": "Спитати, що він уміє, крім кидатися камінням" },
+          "approach": "leadership", "stake": "standing", "gives": "heard", "risks": "shaken",
+          "good": { "en": "He was a herdsman's son before he was a soldier. He knows sheep, he knows wolves, and from up here he has watched for weeks where the wolves come up, and when.", "uk": "До війська він був пастушим сином. Знає овець, знає вовків і вже кілька тижнів звідси пильнує, звідки приходять вовки і коли." },
+          "bad": { "en": "He shrugs. Marching, he says, and running away. Both badly.", "uk": "Він знизує плечима. Ходити строєм, каже, і тікати. І те, й те погано." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Down below, at the foot of the path, the shepherds have gathered with their crooks to see what comes down: you alone, or you with him. The deserter sees them and goes pale. The head shepherd stands in front. Every village knows what the lord's men pay for a deserter, and so does he.",
+      "uk": "Унизу, біля підніжжя стежки, зібралися вівчарі з ґирлигами: подивитися, хто спуститься, ви самі чи ви з ним. Дезертир бачить їх і блідне. Попереду стоїть ватаг. Скільки панські люди платять за дезертира, знає кожне село, знає й він."
+    },
+    "options": [
+      { "label": { "en": "Offer him to the shepherds as a wolf-watch", "uk": "Запропонувати його вівчарям за вовчого сторожа" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Give him food for the road and another way down", "uk": "Дати йому харчів на дорогу й показати інший спуск" }, "kind": "safe" },
+      { "label": { "en": "Bring him down bound and claim the reward", "uk": "Звести його зв'язаним і взяти винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The head shepherd looks him over for a long time, then hands him a crook. The flocks go up that same day, and the deserter walks at the back with the dogs, as if he had always been there. Nobody asks where his buttons went. The shepherds pay you, and the head shepherd shakes your hand twice.", "uk": "Ватаг довго його роздивляється, а тоді подає йому ґирлигу. Того ж дня отари йдуть нагору, а дезертир іде позаду з собаками, наче завжди там ходив. Куди поділися ґудзики, ніхто не питає. Вівчарі вам платять, а ватаг двічі тисне руку." },
+    "part": { "en": "He goes by another path, with bread in his coat and no buttons, and the shepherds never see him close. The flocks go up the next morning, the lads talking loudly for courage. The head shepherd pays you, a little less than he promised, because the stones are still up there.", "uk": "Він іде іншою стежкою, з хлібом за пазухою і без ґудзиків, і вівчарі так його зблизька й не бачать. Наступного ранку отари йдуть нагору, а хлопці гучно розмовляють для хоробрості. Ватаг вам платить, трохи менше, ніж обіцяв, бо каміння нагорі лишилося." },
+    "fail": { "en": "The shepherds see the spear and not the man. Crooks go up, the deserter runs, and by evening there is nobody on the high pasture. The flocks are driven up with a great deal of shouting, and a lad finds the hut burnt. Nobody pays you for a story nobody believes.", "uk": "Вівчарі бачать спис, а не людину. Здіймаються ґирлиги, дезертир тікає, і надвечір нагорі вже нікого. Отари женуть угору з криком, і хтось із хлопців знаходить колибу спаленою. За історію, якій ніхто не вірить, вам ніхто не платить." },
+    "dark": { "en": "You bring him down with his hands tied, and the lord's men pay what they always pay. The flocks go up the next day. The lads are grateful, but the head shepherd does not take your hand, and does not tell you why.", "uk": "Ви зводите його зі зв'язаними руками, і панські люди платять те, що платять завжди. Наступного дня отари йдуть нагору. Хлопці вдячні, але ватаг вам руки не подає й не каже чому." },
+    "refused": { "en": "As you go, a stone comes rolling down the path after you, bouncing, and stops at your heels. It is a small one. Whoever threw it had little strength left in his arm.", "uk": "Коли ви йдете, стежкою за вами скочується камінь, підстрибуючи, і спиняється біля п'ят. Невеликий. Хто його кинув, у тому сили лишилося небагато." }
+  }
+}

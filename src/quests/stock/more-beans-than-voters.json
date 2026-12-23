@@ -1,0 +1,492 @@
+{
+  "id": "more-beans-than-voters",
+  "size": "matter",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "More beans than voters",
+    "uk": "Квасолі більше, ніж виборців"
+  },
+  "asker": {
+    "en": "A clerk with a pot of beans",
+    "uk": "Писар із горщиком квасолі"
+  },
+  "trouble": {
+    "en": "We chose an elder, a bean from each grown soul. There are eighty souls here and a hundred and forty beans in my pot. Two families are rolling up their sleeves, and I am the one holding it.",
+    "uk": "Ми обирали старосту: кожна доросла душа кидає по квасолині. Душ у селі вісімдесят, а квасолин у горщику сто сорок. Дві родини вже закасують рукави, а горщик тримаю я."
+  },
+  "truth": {
+    "en": "Both families stuffed the pot, and each candidate's mother threw beans for the rival to spite her own son. By honest beans the swineherd wins, though he never stood.",
+    "uk": "Обидві родини досипали квасолі, а матір кожного кандидата кидала за суперника, на злість рідному синові. За чесними квасолинами переміг свинар, який і не висувався."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A clerk hugs a clay pot to his belly: eighty voters, a hundred and forty beans. White stands for the cooper, black for the tanner. Their kin face each other across the green, already spitting on their palms.",
+        "uk": "Писар притискає до живота глиняний горщик: виборців вісімдесят, квасолин сто сорок. Біла квасолина за бондаря, чорна за чинбаря. Їхня рідня стоїть на вигоні стінка на стінку й уже поплювує на долоні."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Count the beans again, slowly and aloud",
+            "uk": "Перелічити квасолю наново, поволі й уголос"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "The sum does not shrink. But some black ones are long and crooked, the sort that grows in the cooper's own garden.",
+            "uk": "Менше їх не стало. Зате серед чорних трапляються довгі й криві, а такі родять лише на бондаревому городі."
+          }
+        },
+        {
+          "label": {
+            "en": "Make the two families step back",
+            "uk": "Змусити обидві родини відступити"
+          },
+          "approach": "intimidation",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "sour",
+          "good": {
+            "en": "One look and the sleeves creep down again. The cooper's aunt mutters that you have no beans in this pot.",
+            "uk": "Досить одного погляду, і рукави сповзають назад. Бондарева тітка бурмоче, що вашої квасолі в тому горщику нема."
+          },
+          "bad": {
+            "en": "A clog thrown at somebody else finds you. Both families agree, for the first time, that it was your fault.",
+            "uk": "Дерев'яний черевик, кинутий у когось іншого, знаходить вас. Обидві родини вперше сходяться на тому, що винні ви."
+          }
+        },
+        {
+          "label": {
+            "en": "Say that beans are a village matter",
+            "uk": "Сказати, що квасоля справа сільська"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk spreads the beans on a tablecloth. Three heaps grow: white, black and a fat speckled one. He sweeps the speckled aside with his sleeve. Spoiled votes, he says, some people will throw anything.",
+        "uk": "Писар висипає квасолю на скатертину. Виростають три купки: біла, чорна й чимала ряба. Рябу він відгортає рукавом убік. Зіпсовані голоси, каже, дехто кине що завгодно."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sort the beans by the gardens they grew in",
+            "uk": "Розібрати квасолю за городами, де виросла"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "tired",
+          "good": {
+            "en": "Cooper beans are long, tanner beans smell of oak bark. There are plenty of each in the wrong colour.",
+            "uk": "Бондарева квасоля довга, чинбарева тхне дубовою корою. І тієї, і тієї повно не в своєму кольорі."
+          },
+          "bad": {
+            "en": "After the first handful every bean looks like its cousin. Your eyes water and the clerk yawns.",
+            "uk": "Після першої жмені всі квасолини схожі, як двоюрідні. В очах рябіє, писар позіхає."
+          }
+        },
+        {
+          "label": {
+            "en": "Read what is scratched on the lid of the pot",
+            "uk": "Прочитати, що видряпано на покришці горщика"
+          },
+          "approach": "lore",
+          "stake": "clue",
+          "gives": "heard",
+          "risks": "tired",
+          "good": {
+            "en": "Old letters under the soot speak of speckled beans and pigs. The clerk says the lid is older than sense.",
+            "uk": "Під кіптявою старі літери: щось про рябу квасолину й свиней. Писар каже, що покришка старша за здоровий глузд."
+          },
+          "bad": {
+            "en": "Soot, grease, and one word that may be “pork”. You hand back the lid with black fingers.",
+            "uk": "Сажа, жир і одне слово, схоже на «сало». Покришку ви віддаєте вже чорними пальцями."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Each candidate takes you aside by the elbow. The cooper has promised the village mill to the baker. The tanner has promised the very same mill to the brewer. Both ask you not to mention it to anyone with flour or hops on him.",
+        "uk": "Кожен кандидат по черзі бере вас під лікоть і відводить убік. Бондар пообіцяв сільський млин пекареві. Чинбар пообіцяв той самий млин броварникові. Обидва просять не казати про це нікому в борошні чи в хмелі."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Slip into the shed where the cooper stores beans",
+            "uk": "Прослизнути в комору, де бондар тримає квасолю"
+          },
+          "approach": "stealth",
+          "stake": "time",
+          "gives": "inside",
+          "risks": "suspected",
+          "good": {
+            "en": "The door gives without a creak. Between the barrels somebody is breathing and rattling something dry.",
+            "uk": "Двері піддаються без скрипу. Між бочками хтось сопе й торохтить чимось сухим."
+          },
+          "bad": {
+            "en": "The bottom hoop of a barrel stack was not meant to be stepped on. The whole green hears.",
+            "uk": "На нижній обруч у штабелі ставати не варто було. Гуркіт чує весь вигін."
+          }
+        },
+        {
+          "label": {
+            "en": "Introduce the baker to the brewer",
+            "uk": "Звести пекаря з броварником"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "ally",
+          "risks": "rift",
+          "good": {
+            "en": "They compare promises, then spit, then shake hands. Whoever wins will have to deal with both.",
+            "uk": "Вони порівнюють обіцянки, тоді плюються, тоді тиснуть руки. Хто б не переміг, матиме справу з обома."
+          },
+          "bad": {
+            "en": "They start on each other with a loaf and a ladle. You are asked whose side brought you.",
+            "uk": "Вони йдуть одне на одного з хлібиною та ополоником. Вас питають, від кого ви прийшли."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Among the barrels stands a small old woman with an apron full of black beans. She is the cooper's own mother. She does not look caught. She looks like somebody interrupted in the middle of useful work.",
+        "uk": "Поміж бочками стоїть сухенька бабуся з повним фартухом чорної квасолі. Це рідна матір бондаря. Спійманою вона не виглядає, радше людиною, яку відірвали від корисної роботи."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask why she carries the rival's colour",
+            "uk": "Спитати, чому в неї квасоля суперника"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "sour",
+          "good": {
+            "en": "“My boy promised to mend my roof,” she says. “Let him be elder of the puddle under it.”",
+            "uk": "«Синок обіцяв полагодити мені дах», каже вона. «То хай старостує в калюжі, яка з нього натекла»."
+          },
+          "bad": {
+            "en": "She says a mother may carry what she pleases, and tips the apron out over your boots.",
+            "uk": "Вона каже, що мати носить у фартусі, що схоче, і висипає все вам на чоботи."
+          }
+        },
+        {
+          "label": {
+            "en": "Get a handful of her beans for proof",
+            "uk": "Добути жменю її квасолі на доказ"
+          },
+          "approach": "thievery",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "Black, long and crooked. She counts her apron by weight and notices nothing.",
+            "uk": "Чорні, довгі, криві. Вона зважує фартух у руці й нестачі не помічає."
+          },
+          "bad": {
+            "en": "She raps your knuckles with a bean scoop she seems to carry for the purpose.",
+            "uk": "Вона б'є вас по пальцях мірним совком, який, схоже, носить саме для цього."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "On a bench by the well the tanner's old mother is shelling beans into her lap, white ones only. White is her son's rival. Seeing you, she covers them with a kerchief and begins to praise a neighbour's cabbages.",
+        "uk": "На лавці біля криниці стара чинбарева мати лущить у поділ квасолю, саму білу. Біла ж означає суперника її сина. Угледівши вас, вона накриває поділ хусткою й заходиться хвалити чужу капусту."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sit down and shell beans with her",
+            "uk": "Сісти поруч і лущити разом із нею"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "tired",
+          "good": {
+            "en": "By the second bowl she tells you of a roof her son keeps promising to mend. White beans are her answer.",
+            "uk": "Над другою мискою вона розповідає про дах, який син усе обіцяє полагодити. Біла квасоля то її відповідь."
+          },
+          "bad": {
+            "en": "You shell until your thumbs ache. She speaks of nothing but weevils.",
+            "uk": "Ви лущите, доки не заболять пальці. Вона говорить лише про довгоносика."
+          }
+        },
+        {
+          "label": {
+            "en": "Peep into the bean sacks of both houses",
+            "uk": "Заглянути в мішки з квасолею в обох хатах"
+          },
+          "approach": "scouting",
+          "stake": "standing",
+          "gives": "clue",
+          "risks": "noticed",
+          "good": {
+            "en": "Every sack is half empty, and both households swear it was mice.",
+            "uk": "Кожен мішок спорожнів наполовину, а в обох хатах божаться, що то миші."
+          },
+          "bad": {
+            "en": "A dog of one house follows you to the other and barks at both doors.",
+            "uk": "Пес з однієї хати йде за вами до другої й гавкає під обома дверима."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The oldest man wakes on his bench and recites the custom: a speckled bean goes to whoever keeps the pigs. It means a plague on both of you. The green turns, all heads at once, towards the sty, where the swineherd is scratching a sow.",
+        "uk": "Найстарший дід прокидається на призьбі й нагадує звичай: ряба квасолина йде тому, хто пасе свиней. Тобто бодай вам обом пусто було. Увесь вигін разом повертає голови до саджа, де свинар чухає льоху."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Reach the swineherd first and tell him gently",
+            "uk": "Дістатися свинаря першими й обережно все сказати"
+          },
+          "approach": "taming",
+          "stake": "wound",
+          "gives": "honest",
+          "risks": "shaken",
+          "good": {
+            "en": "You say it to the sow as much as to him. He hears you out to the end and does not drop the brush.",
+            "uk": "Ви кажете це не так йому, як льосі. Він дослухає до кінця й навіть щітки не впускає."
+          },
+          "bad": {
+            "en": "The sow takes you for rivals at the trough. By the time you get up, the man has heard it shouted.",
+            "uk": "Льоха має вас за суперників біля корита. Доки ви підводитеся, новину свинареві вже прокричали."
+          }
+        },
+        {
+          "label": {
+            "en": "Take the beans from home out of the count",
+            "uk": "Вилучити з лічби принесену з дому квасолю"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "The black heap slumps like dough. The speckled one now looks very tall indeed.",
+            "uk": "Чорна купка осідає, наче тісто. Ряба поруч із нею тепер здається справжньою горою."
+          }
+        },
+        {
+          "label": {
+            "en": "Keep the crowd on the green with a long speech",
+            "uk": "Притримати людей на вигоні довгою промовою"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "opened",
+          "risks": "sour",
+          "good": {
+            "en": "You praise the pot, the cloth and the ancestors. Somebody sits down, then everybody does.",
+            "uk": "Ви славите горщик, скатертину й прадідів. Хтось один сідає, а за ним і решта."
+          },
+          "bad": {
+            "en": "They listen to the first sentence and walk past you to the sty.",
+            "uk": "Вони дослухають перше речення й ідуть повз вас до саджа."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "The swineherd does not shout. He wipes his hands, ties bread and an onion into a cloth and whistles for his favourite pig. Elder, he says, is a man who gets woken at night about other people's geese. He is leaving.",
+        "uk": "Свинар не кричить. Витирає руки, зав'язує в ганчірку хліб із цибулиною й свистить улюбленому кабанчикові. Староста, каже, то людина, яку вночі будять через чужих гусей. Він іде геть."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Promise him the clerk will take the night calls",
+            "uk": "Пообіцяти, що нічні скарги візьме на себе писар"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "ally",
+          "risks": "sour",
+          "good": {
+            "en": "He unties the onion. For that, and for one new trough, he could stay until you have spoken.",
+            "uk": "Він розв'язує вузлик і дістає цибулину. За таке та ще за нове корито він посидить, доки ви все скажете."
+          },
+          "bad": {
+            "en": "He asks who will take the complaints about the clerk. Nobody has an answer, and the knot stays tied.",
+            "uk": "Він питає, хто тоді прийматиме скарги на писаря. Відповіді нема, і вузлик лишається зав'язаний."
+          }
+        },
+        {
+          "label": {
+            "en": "Walk with him a little and hear him out",
+            "uk": "Пройтися з ним трохи й дати виговоритися"
+          },
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "At the last fence the pig lies down and refuses to emigrate. The man sighs and sits beside it.",
+            "uk": "Біля крайнього тину кабанчик лягає й відмовляється переселятися. Чоловік зітхає й сідає коло нього."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The swineherd has seen eighty faces coming at him and drawn his own conclusion. He is over the fence with a piglet under his arm, making for the willows. His sows follow in single file, and the crowd follows the sows.",
+        "uk": "Свинар побачив, що на нього суне вісімдесят душ, і зробив власний висновок. Він уже за тином, з поросям під пахвою, і чимчикує до верболозу. За ним вервечкою трюхикають свині, за свинями люди."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Track him through the willows",
+            "uk": "Вистежити його у верболозі"
+          },
+          "approach": "hunting",
+          "stake": "wound",
+          "gives": "ally",
+          "risks": "tired",
+          "good": {
+            "en": "The piglet squeals its master's hiding place. He agrees to come back if the crowd stays a stone's throw off.",
+            "uk": "Порося вереском виказує, де сховався хазяїн. Він згоден вернутися, якщо люди триматимуться подалі."
+          },
+          "bad": {
+            "en": "Willow twigs, mud to the knee, and then he finds you and shows the way out.",
+            "uk": "Лозина по очах, болото по коліна, а потім він сам вас знаходить і виводить назад."
+          }
+        },
+        {
+          "label": {
+            "en": "Call the sows home with the feeding call",
+            "uk": "Покликати свиней додому, як на годівлю"
+          },
+          "approach": "bestiary",
+          "stake": "time",
+          "gives": "won",
+          "risks": "shaken",
+          "good": {
+            "en": "The column wheels about. Without his pigs the man has no wish to emigrate and trails after them.",
+            "uk": "Вервечка розвертається. Без свиней чоловікові переселятися нецікаво, і він плентається слідом."
+          },
+          "bad": {
+            "en": "They come, all of them, to you, and are bitterly disappointed. He returns only to rescue you.",
+            "uk": "Вони біжать, усі до вас, і гірко розчаровуються. Свинар вертається тільки для того, щоб вас урятувати."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the well the two candidates' mothers fall out over a bean scoop and, in the heat of it, learn that each threw for the other's boy. Both roofs leak. Both sons stand by, suddenly very interested in their own feet.",
+        "uk": "Біля криниці матері обох кандидатів зчіпляються за совок і зопалу дізнаються, що кожна кидала квасолю за чужого сина. В обох тече стріха. Обидва сини стоять поруч і раптом дуже зацікавилися власними ногами."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Have the mothers own up before everyone",
+            "uk": "Умовити матерів зізнатися перед громадою"
+          },
+          "needs": "truth",
+          "stake": "standing",
+          "gives": "inside",
+          "good": {
+            "en": "They own up together, each louder than the other, and throw in the matter of firewood.",
+            "uk": "Вони каються разом, одна голосніше за другу, і принагідно згадують ще й про дрова."
+          }
+        },
+        {
+          "label": {
+            "en": "Set both sons to mending the roofs at once",
+            "uk": "Негайно загнати обох синів латати стріхи"
+          },
+          "approach": "leadership",
+          "stake": "time",
+          "gives": "deal",
+          "risks": "tired",
+          "good": {
+            "en": "Up they go with armfuls of straw. The mothers watch from below and take back half of what they said.",
+            "uk": "Обидва лізуть нагору з оберемками соломи. Матері дивляться знизу й забирають назад половину сказаного."
+          },
+          "bad": {
+            "en": "They quarrel over one ladder. You end up holding it for both until your arms give out.",
+            "uk": "Вони не поділять драбину. Зрештою її тримаєте ви для обох, доки руки не відваляться."
+          }
+        },
+        {
+          "label": {
+            "en": "Roll out the clerk's barrel of kvass",
+            "uk": "Викотити писареву бочку з квасом"
+          },
+          "stake": "time",
+          "gives": "owed",
+          "good": {
+            "en": "Eighty mugs go round. It is hard to punch a cousin with your mouth full, and the clerk mourns his barrel.",
+            "uk": "Кухлі йдуть по колу. Важко лупцювати родича, коли повен рот, а писар тим часом оплакує свою бочку."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The pot stands on a stool in the middle of the green. Everyone waits for one voice to say what the beans have said. The cooper's side still has its sleeves up, and the tanner's side has found some stakes.",
+      "uk": "Горщик стоїть на ослінчику посеред вигону. Усі чекають, щоб хтось один сказав, що ж нарахувала квасоля. Бондарева рідня так і стоїть із закасаними рукавами, а чинбарева вже пригледіла кілки з тину."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Announce the honest count and make it stick",
+          "uk": "Оголосити чесний підрахунок і відстояти його"
+        },
+        "kind": "risk",
+        "approach": "intimidation"
+      },
+      {
+        "label": {
+          "en": "Tip the beans into the soup and vote by hands",
+          "uk": "Зсипати квасолю в юшку й голосувати руками"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Sell the count to whichever family pays more",
+          "uk": "Продати підрахунок тій родині, що дасть більше"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“Speckled,” you say, and nobody dares to argue. The swineherd accepts on condition that the pigs attend meetings. The baker and the brewer are told to share the mill, the pot gets a new lid, and the village pays you in coin, not beans.",
+      "uk": "«Ряба», кажете ви, і сперечатися ніхто не зважується. Свинар згоджується, якщо свиням можна ходити на сходини. Пекареві з броварником велено ділити млин, горщик дістає нову покришку, а вам платять грошима, не квасолею."
+    },
+    "part": {
+      "en": "They put the matter off until the beans are eaten and everyone has calmed down. The clerk stays elder in the meantime and looks ill about it. You are paid something for keeping the stakes in the fence.",
+      "uk": "Справу відкладають, доки квасолю не з'їдять і всі не охолонуть. Тим часом за старосту лишається писар, і вигляд у нього хворобливий. Вам дещо платять за те, що кілки лишилися в тину."
+    },
+    "fail": {
+      "en": "The pot goes up in the air and comes down on the clerk. Both families wade in among the rolling beans, slip, and blame you from the ground. The swineherd watches from a safe distance, chewing bread.",
+      "uk": "Горщик злітає вгору й приземляється на писаря. Обидві родини кидаються в бій, ковзаються на квасолі й уже з землі клянуть вас. Свинар спостерігає здалеку й жує хліб."
+    },
+    "dark": {
+      "en": "You name the richer family the winner and pocket its silver. The speckled heap goes to the pigs. People will remember who counted, and the next time you pass, the shutters close a little early.",
+      "uk": "Ви оголошуєте переможцями багатших і ховаєте їхнє срібло. Ряба купка йде свиням. Хто лічив, тут запам'ятають, і наступного разу віконниці перед вами зачиняться трохи раніше."
+    },
+    "refused": {
+      "en": "You leave the clerk with his arms round the pot. From the road you hear him begin to count again, and somebody helpfully shouting other numbers.",
+      "uk": "Ви лишаєте писаря в обіймах із горщиком. Уже з дороги чути, як він починає лічити спочатку, а хтось послужливо підказує йому інші числа."
+    }
+  }
+}

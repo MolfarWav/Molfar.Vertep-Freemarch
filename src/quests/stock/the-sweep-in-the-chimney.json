@@ -1,0 +1,94 @@
+{
+  "id": "the-sweep-in-the-chimney",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The boy in the chimney", "uk": "Хлопчак у димарі" },
+  "asker": { "en": "A master sweep", "uk": "Майстер-сажотрус" },
+  "trouble": {
+    "en": "My boy has been stuck in the tailor's chimney since morning. A little smoke and they always come down, but the tailor's wife swears she will fetch the guild on me if I light it. So I fetched the guild first.",
+    "uk": "Мій малий із самого ранку застряг у кравцевому димарі. Трохи диму, і вони завжди злазять, але кравчиня божиться, що покличе на мене гільдію, якщо я розпалю. Тож я покликав гільдію першим."
+  },
+  "truth": {
+    "en": "The boy is not stuck. He found a purse hidden in the flue, the old mother's burial money, and will not come down until he knows whose it is, for fear of being called a thief.",
+    "uk": "Малий не застряг. Він знайшов у димоході схований гаманець, бабині гроші на похорон, і не злазить, поки не знатиме, чий він, бо боїться, що його назвуть злодієм."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the tailor's kitchen a soot-black master sweep holds a bundle of kindling, and the tailor's wife stands between him and the stove with a rolling pin. A thin voice comes out of the cold stove: “I'm all right! I'm not coming down!” The master says that is just what stuck boys always say.",
+        "uk": "На кравцевій кухні стоїть чорний від сажі майстер із в'язкою тріски, а між ним і піччю кравчиня з качалкою. З холодної печі долинає тоненький голос: «Мені добре! Я не злізу!» Майстер каже, що саме так і кажуть усі, хто застряг."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb onto the roof and call down the flue", "uk": "Вилізти на дах і гукнути в димар" },
+          "approach": "evasion", "stake": "wound", "gives": "inside",
+          "good": { "en": "From the top you see a sooty face looking up, not stuck in the least. “Are you the guild?” it whispers. “Can the guild keep a secret?”", "uk": "Згори видно замурзане личко, яке дивиться вгору й аніскільки не застрягло. «Ви гільдія?» шепоче воно. «А гільдія вміє берегти таємниці?»" },
+          "bad": { "en": "A loose tile slides, and you with it, as far as the gutter. From below, the boy asks politely whether you are stuck.", "uk": "Хитка черепиця їде вниз, а з нею й ви, аж до ринви. Знизу малий чемно питає, чи ви, бува, не застрягли." }
+        },
+        {
+          "label": { "en": "Take the kindling off the master", "uk": "Відібрати в майстра тріску" },
+          "approach": "intimidation", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "He hands it over, grumbling about soft folk and spoiled boys. Whatever else happens, nobody gets smoked today.", "uk": "Він віддає тріску й бурчить про м'якотілих людей і розбещених хлопчаків. Хай там що, а сьогодні нікого не коптитимуть." },
+          "bad": { "en": "He holds on, the tailor's wife joins in with her rolling pin, and soon there is kindling all over the floor and nobody is speaking to you.", "uk": "Він не пускає, кравчиня кидається вам на поміч із качалкою, і скоро тріска валяється по всій підлозі, а з вами ніхто не розмовляє." }
+        },
+        { "label": { "en": "Leave the sweeps to their own trade", "uk": "Хай сажотруси самі дають раду своєму ремеслу" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boy will talk, but only through the stove door, and only to you. On a ledge behind a loose brick he found a purse: heavy, tied with a faded ribbon, a lock of grey hair inside. Hand it down, and the master takes it. Keep it, and he is a thief. So he sits in the dark and thinks.",
+        "uk": "Малий готовий говорити, але тільки крізь пічні дверцята й тільки з вами. На виступі за хиткою цеглиною він знайшов гаманець: важкий, зав'язаний вилинялою стрічкою, а всередині пасмо сивого волосся. Подасть униз, то майстер забере. Залишить собі, то він злодій. От він і сидить у темряві й думає."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise him nobody will call him a thief", "uk": "Пообіцяти, що злодієм його ніхто не назве" },
+          "approach": "oratory", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "A long silence, then a sniff. “Say it in front of the master,” he says. You do. The master scowls, but he nods.", "uk": "Довга тиша, тоді шморгання. «Скажіть це при майстрові», каже він. Ви кажете. Майстер супиться, але киває." },
+          "bad": { "en": "“That's what they said the last time,” he says, and climbs higher up the flue, out of reach of promises.", "uk": "«Минулого разу теж так казали», відповідає він і лізе вище по димоходу, куди обіцянки вже не дістають." }
+        },
+        {
+          "label": { "en": "Ask the household who hid something up there", "uk": "Спитати домашніх, хто там щось ховав" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The tailor swears he hid nothing. His wife swears the same, and blushes. Only the tailor's old mother, by the window, goes on knitting, very fast.", "uk": "Кравець божиться, що нічого не ховав. Кравчиня божиться так само й червоніє. Тільки кравцева мати біля вікна плете собі далі, дуже швидко." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The tailor's old mother sits in the corner and drops a stitch every time someone says “purse”. Her son is already working out what a purse found in his own chimney might buy: a new cutting table, a painted sign. Her needles go faster still.",
+        "uk": "Кравцева мати сидить у куточку й губить петлю щоразу, як хтось каже «гаманець». А син уже підраховує, що можна купити за гаманець, знайдений у власному димарі: новий кроїльний стіл, мальовану вивіску. Спиці в старої літають іще швидше."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit by the old woman and admire her knitting", "uk": "Підсісти до старої й похвалити її плетіння" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "Under her breath she tells it: her burial money, saved a coin at a time and hidden from a son who would spend it on a sign. The hair was her husband's.", "uk": "Вона розповідає впівголоса: це гроші на похорон, складені по монетці й сховані від сина, який розтринькав би їх на вивіску. А волосся чоловікове." }
+        },
+        {
+          "label": { "en": "Send the tailor off to borrow a long ladder", "uk": "Відіслати кравця позичити довгу драбину" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "He hurries off to the far end of the village for a ladder nobody needs. With him gone, the whole kitchen breathes easier.", "uk": "Він біжить на інший край села по драбину, яка нікому не потрібна. Коли він іде, вся кухня видихає." },
+          "bad": { "en": "He sees through it and plants himself by the stove, the better to catch whatever comes down.", "uk": "Він розкусює вас і всідається біля печі, щоб першим ухопити, що впаде згори." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The boy says he will come down now, purse and all, if you tell him whose hands to put it in. The master waits by the stove door. The old woman has laid down her knitting. Whatever drops into those ashes, the whole kitchen will see it.",
+      "uk": "Малий каже, що вже злізе, разом із гаманцем, якщо ви скажете, кому його віддати. Майстер чекає біля пічних дверцят. Стара відклала плетиво. Хай що впаде в той попіл, побачить уся кухня."
+    },
+    "options": [
+      { "label": { "en": "Get the purse to the old woman unseen", "uk": "Непомітно передати гаманець старій" }, "kind": "risk", "approach": "stealth" },
+      { "label": { "en": "Tell the kitchen, gently, whose purse it is", "uk": "Лагідно сказати всім, чий це гаманець" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Have the purse handed to you, and keep it", "uk": "Узяти гаманець собі й не віддати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The purse goes back to the old woman, and her son, for once, has the sense not to mention signs. The boy comes down black as a crow and very proud, and the master allows that he may not have been stuck. The tailor's wife pays you for the morning, and the old woman slips the boy a coin.", "uk": "Гаманець вертається до старої, і син цього разу має розуму змовчати про вивіску. Малий злазить чорний, як ґава, і дуже гордий, а майстер визнає, що той, може, й не застряг. Кравчиня платить вам за клопіт, а стара тишком дає малому монетку." },
+    "part": { "en": "The boy comes down and the purse is handed over, and the tailor locks it in his own chest, to keep it safe, he says. His mother watches it go. The master pays you something for getting his boy back, and grumbles while he does it.", "uk": "Малий злазить, гаманець віддають, і кравець замикає його у своїй скрині, щоб не пропав, каже він. Мати дивиться йому вслід. Майстер платить вам дещицю за те, що малий повернувся, і бурчить, поки платить." },
+    "fail": { "en": "The purse slips from the boy's fingers and bursts in the ashes, and the coins roll under every bench. When they are gathered, everyone has counted a different sum, the boy is being called a thief after all, and nobody thanks you.", "uk": "Гаманець вислизає з рук малого, розривається в попелі, і монети розкочуються під усі лави. Коли їх визбирують, кожен налічує іншу суму, малого таки називають злодієм, а вам ніхто не дякує." },
+    "dark": { "en": "The purse comes down the flue into your hands, and you walk out with it. Behind you the old woman starts to cry, and the boy, black from head to foot, stares after you. Nobody on this street will open a door to you again.", "uk": "Гаманець спускається димарем просто вам у руки, і ви виходите з ним за поріг. Позаду плаче стара, а малий, чорний з голови до ніг, дивиться вам услід. На цій вулиці вам більше ніхто не відчинить." },
+    "refused": { "en": "As you go you hear the master striking his flint, the tailor's wife shouting, and a small voice in the chimney shouting louder than both.", "uk": "Ідучи, ви чуєте, як майстер креше кресалом, як кричить кравчиня і як тоненький голос у димарі кричить голосніше за обох." }
+  }
+}

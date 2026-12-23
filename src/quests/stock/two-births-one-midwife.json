@@ -1,0 +1,99 @@
+{
+  "id": "two-births-one-midwife",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Two births, one midwife", "uk": "Двоє пологів, одна повитуха" },
+  "asker": { "en": "A midwife", "uk": "Повитуха" },
+  "trouble": { "en": "The axle has cracked, there is one of me, and I am called two ways. This one says a woman is dying there. That one says a woman is dying there too. Either somebody lies or I shall be late for somebody. Help me before they tear me in half.", "uk": "Вісь тріснула, я одна, а кличуть мене у два боки. Цей каже, там помирає. Той каже, там теж помирає. Або хтось бреше, або до когось я не встигну. Поможіть, бо вони мене розірвуть." },
+  "truth": { "en": "One of the calls is false. A jealous husband wants to get out of the midwife, before the birth, whether the child is his. At the other end of the road a woman really is in labour.", "uk": "Один виклик брехливий. Ревнивий чоловік хоче ще до пологів випитати в повитухи, чи дитина його. А на другому кінці дороги жінка справді родить." },
+  "layers": [
+    {
+      "scene": {
+        "en": "By the roadside stands a cart with a cracked axle. On it a midwife hugs her bag, and two messengers are pulling at the bag: a lad on horseback from the farm beyond the ford, and a grey-haired servant from the potter's. Each shouts that a child is coming at his house this minute. The midwife asks for your help.",
+        "uk": "На узбіччі віз із тріснутою віссю. На возі повитуха, обіймає свою торбу, а за торбу тягнуть двоє посланців: хлопець верхи, з хутора за бродом, і сивий наймит від гончаря. Кожен кричить, що в них родять, просто зараз. Повитуха просить вас помогти."
+      },
+      "options": [
+        {
+          "label": { "en": "Bind up the axle while they quarrel", "uk": "Скріпити вісь, доки вони сваряться" },
+          "approach": "survival", "stake": "wound", "gives": "opened",
+          "good": { "en": "An oak wedge, two loops of rope, a little cursing, and the axle holds. The midwife says she has seen legs set worse.", "uk": "Дубовий клин, дві петлі, трохи лайки, і вісь тримає. Повитуха каже, що бачила й ноги, складені гірше." },
+          "bad": { "en": "The axle does hold, but first it came down on your fingers. The midwife hands you some ointment without leaving the cart.", "uk": "Вісь таки тримає, але спершу вона сіла вам на пальці. Повитуха подає мазь, не злазячи з воза." }
+        },
+        {
+          "label": { "en": "Ask them both how the women are", "uk": "Розпитати обох, як там породіллі" },
+          "approach": "healing", "stake": "time", "gives": "clue",
+          "good": { "en": "The servant knows everything: when the pains began, how often they come, and in what words she curses the potter. The lad says “very bad” and turns red.", "uk": "Наймит знає все: відколи хапає, як часто і якими словами вона кляне гончаря. Хлопець каже: «Дуже погано», і червоніє." },
+          "bad": { "en": "Both say “dying”, and then they argue whose is dying harder. You have learned little, and time is passing.", "uk": "Обидва кажуть «помирає», а далі сперечаються, в кого помирає дужче. Дізналися ви небагато, а час іде." }
+        },
+        { "label": { "en": "Go your own way", "uk": "Іти своєю дорогою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The midwife takes you behind the cart. It is the potter's wife's first, and there is no waiting there. But she was at the farm not long ago, and by her count there were some three weeks to go. “Only babies don't ask me for my count,” she says. “If I am wrong, it is not I who will pay for it.”",
+        "uk": "Повитуха відводить вас за воза. Гончариха родить уперше, туди треба бігти. А на хуторі вона була недавно, і за її лічбою там лишалося ще тижнів зо три. «Але діти моєї лічби не питають», каже вона. «Помилюся, то не я за це заплачу»."
+      },
+      "options": [
+        {
+          "label": { "en": "Feel if the lad's horse is in a sweat", "uk": "Помацати, чи змокрів хлопців кінь" },
+          "approach": "taming", "stake": "wound", "gives": "truth",
+          "good": { "en": "The horse is dry, even rested. Nobody rides like that when somebody is dying at home. That is how you ride for salt. The lad sees that you have understood.", "uk": "Кінь сухий, навіть спочилий. Коли вдома хтось помирає, так не їздять. Так їздять по сіль. Хлопець бачить, що ви це зрозуміли." },
+          "bad": { "en": "The horse does not like strange hands and explains this with a hoof. Still, even on the way down to the grass you notice that it is not out of breath at all.", "uk": "Кінь чужих рук не любить і пояснює це копитом. Втім, навіть лягаючи в траву, ви помічаєте, що він зовсім не захеканий." }
+        },
+        {
+          "label": { "en": "Tell the lad that the farm's baby is born", "uk": "Збрехати хлопцеві, що на хуторі вже народили" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "“How can it be? The master said three more weeks!” Then the lad hears what he has said, and slowly gets down from the horse.", "uk": "«Як народили? Господар казав, ще три тижні!» Тоді хлопець чує, що сказав, і повільно злазить із коня." },
+          "bad": { "en": "The lad only blinks, and the servant is offended: that is no joking matter. The midwife is not delighted with you either.", "uk": "Хлопець тільки кліпає, а наймит ображається: з таким не жартують. Повитуха теж дивиться на вас без захвату." }
+        },
+        {
+          "label": { "en": "Give the lad a coin for the truth", "uk": "Дати хлопцеві монету за правду" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The lad looks at the coin, then at the midwife. “She brought me into the world too,” he says quietly. And he begins to talk. He takes the coin, all the same.", "uk": "Хлопець дивиться на монету, потім на повитуху. «Вона й мене приймала», каже тихо. І починає розповідати. Монету, втім, бере." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lad owns up at last: nobody is giving birth at the farm. The master told him to fetch the midwife and to keep her there until she said whose the child was. He has hardly finished when the master is here himself: he could not sit still and ran after him. “How many months is it?” he asks, out of breath. “You keep count. Count it for me.”",
+        "uk": "Хлопець таки признається: ніхто на хуторі не родить. Господар звелів привезти повитуху й не пускати, доки не скаже, чия то дитина. Не встиг він договорити, а господар уже тут: не всидів, біг слідом. «Скільки там місяців?» питає він, захеканий. «Ти ж лічиш. Полічи мені»."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand between him and the midwife", "uk": "Стати між ним і повитухою" },
+          "approach": "intimidation", "stake": "wound", "gives": "won",
+          "good": { "en": "He walks straight at you and stops a step away. Up close it is plain that he has not slept for days and does not know how to fight.", "uk": "Він іде просто на вас і зупиняється за крок. Зблизька видно, що він не спав уже кілька ночей і що битися не вміє." },
+          "bad": { "en": "He tries to get round you, you will not let him, and everybody goes into the burdock. There are skinned elbows. He is the first to hold out a hand.", "uk": "Він хоче вас обійти, ви не пускаєте, і всі летять у реп'яхи. Лікті обдерті. Він перший подає руку." }
+        },
+        {
+          "label": { "en": "Ask who put this into his head", "uk": "Спитати, хто йому таке наговорив" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "Nobody. At the market a friend of his counted on his fingers and laughed. That is all. Since then he has been counting on his own.", "uk": "Ніхто. На торзі кум позагинав пальці й засміявся. Оце й усе. Відтоді він і сам загинає пальці." },
+          "bad": { "en": "“Everybody says so!” he shouts. Everybody turns out to be one friend at the market, but now he is angry with you as well.", "uk": "«Усі кажуть!» кричить він. Усі виявляються одним кумом на торзі, але тепер він сердитий ще й на вас." }
+        },
+        {
+          "label": { "en": "Tell him what the potter's wife is going through", "uk": "Переказати йому, як зараз гончарисі" },
+          "stake": "time", "gives": "inside", "needs": "clue",
+          "good": { "en": "You tell him all that you heard from the servant, without haste, though haste is needed. The man asks no more about months.", "uk": "Ви переказуєте все, що чули від наймита, не поспішаючи, хоч поспішати й треба. Про місяці чоловік більше не питає." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The axle will do for now, but the midwife's nag has lain down between the shafts and has no thought of getting up. There is one good horse here, the farm's, and its master holds the bridle tight. It is a fair way to the potter's. The grey-haired servant no longer shouts, he only looks at the road.",
+      "uk": "Вісь сяк-так тримається, зате повитушина шкапа лягла просто в голоблях і вставати не думає. Добрий кінь тут один, той, що з хутора, і господар міцно тримає його за повід. До гончаря неблизько. Сивий наймит уже не кричить, тільки дивиться на дорогу."
+    },
+    "options": [
+      { "label": { "en": "Talk the farmer into driving her there himself", "uk": "Умовити господаря запрягти й везти самому" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Snatch the bridle, harness up and drive", "uk": "Вихопити повід, запрягти й гнати" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Lead the midwife on foot, across the fields", "uk": "Вести повитуху пішки, навпростець" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The midwife curses every hole in the road, but she is in time. The farmer is here too: he came for his horse, and stayed outside the door. He sits and listens. When a small voice cries out in the house, he asks the midwife one thing only: what is best to put behind a woman's back. The potter, in his joy, gives silver to everyone he finds on the doorstep.", "uk": "Повитуха лає кожну яму, але встигає. Господар із хутора теж тут: прийшов за своїм конем та й лишився під дверима. Сидить і слухає. Коли в хаті закричало мале, він питає повитуху тільки одне: що краще класти жінці під спину. Гончар на радощах обдаровує срібром кожного, хто трапився на порозі." },
+    "part": { "en": "By the time you get there the child has come: a neighbour did what she could, and both are alive, though worn out. The midwife rolls up her sleeves and sees to the rest. The potter gives you some silver for your help on the road. She means to call at the farm beyond the ford as well, on her own, and asks the potter for a stick, one of the heavier ones.", "uk": "Коли ви добираєтеся, дитина вже є: сусідка впоралася, як уміла, і обоє живі, хоч і намучені. Повитуха закочує рукави й береться до решти. Гончар дає вам срібла за поміч у дорозі. На хутір за бродом повитуха теж збирається, вже сама, і просить у гончаря палицю, яка важча." },
+    "fail": { "en": "The horse breaks loose and runs home by itself with an empty saddle. The farmer runs after it. The midwife takes her bag without a word and sets off on foot, the servant in front. You do not try to catch up with them. How it ended, there is nobody to tell you.", "uk": "Кінь виривається і біжить додому сам, із порожнім сідлом. Господар біжить за ним. Повитуха мовчки забирає торбу й іде пішки, наймит попереду. Наздогнати їх ви не пробуєте. Чим там скінчилося, вам уже ніхто не розкаже." },
+    "refused": { "en": "Behind you they pull at the bag again, and something in it clinks. “Go on, tear it,” says the midwife wearily. “The scissors are in there.”", "uk": "Позаду знову тягнуть торбу, і щось у ній дзвенить. «Рвіть, рвіть», каже повитуха втомлено. «Там ножиці»." }
+  }
+}

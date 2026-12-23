@@ -1,0 +1,101 @@
+{
+  "id": "the-walking-scarecrow",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The scarecrow that walks", "uk": "Опудало, що ходить" },
+  "asker": { "en": "An old ploughman", "uk": "Старий орач" },
+  "trouble": {
+    "en": "My scarecrow walks. I put it in my field, and next day it is in somebody else's, holding its arms another way. My neighbour says to dig it in deeper. But yesterday it straightened its hat, I saw it. You go and talk to it.",
+    "uk": "Моє опудало ходить. Поставлю на своєму полі, а назавтра воно на чужому, і руки тримає інакше. Сусід каже, щоб я глибше вкопував. А воно вчора капелюха на собі поправило, я бачив. Сходіть до нього ви."
+  },
+  "truth": {
+    "en": "By day a young deserter hides in the scarecrow's clothes. By night he goes over the fields and picks up spilled grain.",
+    "uk": "В одязі опудала вдень ховається хлопець, який утік із війська. Ночами він підбирає по полях розсипане зерно."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The ploughman shows you the hole where the pole stood, in the middle of his field. The scarecrow itself is in the next one, across the boundary ditch, with its arms spread. “Yesterday it was there, and the day before over there,” he points, and hides the hand behind his back, to be safe. He goes no farther. You are to find out why it walks.",
+        "uk": "Орач показує діру від жердини посеред свого поля. Саме опудало стоїть на сусідньому, за межовим ровом, розкинувши руки. «Учора було отам, а позавчора отам», показує він пальцем і про всяк випадок ховає руку за спину. Далі він не піде. Вам треба з'ясувати, чому опудало ходить."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch how the crows behave", "uk": "Придивитися, як поводяться ворони" },
+          "approach": "bestiary", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "On a real scarecrow crows sit as on a bench. Round this one they leave a wide empty ring. A crow knows whom to be afraid of.", "uk": "На справжніх опудалах ворони сидять, як на лавці. А довкола цього порожньо, на добрий кидок каменя. Ворона знає, кого боятися." },
+          "bad": { "en": "The crows watch you too. One walks about near you for a long time, then steals a strap off your bag, and they all laugh.", "uk": "Ворони теж придивляються до вас. Одна довго походжає поруч, тоді цупить ремінець із торби, і всі регочуть." }
+        },
+        {
+          "label": { "en": "Promise loudly to burn the scarecrow", "uk": "Голосно пообіцяти спалити опудало" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The scarecrow stands as before. Only the straw in its sleeves trembles, and the grass around it does not.", "uk": "Опудало стоїть, як стояло. Тільки солома в рукавах дрібно тремтить, а трава навколо не ворушиться." },
+          "bad": { "en": "The scarecrow says nothing. The neighbour, though, comes running and shouts that any burning in his field he will do himself, and that he will remember you.", "uk": "Опудало мовчить. Зате прибігає сусід і кричить, що на його полі палити буде тільки він, а вас він запам'ятає." }
+        },
+        { "label": { "en": "Recommend a longer pole and go your way", "uk": "Порадити довшу жердину й піти своєю дорогою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Close up everything is in order: a sack with a painted face, a ragged coat, straw in the sleeves. Only there are boots under the coat, good ones, with iron on the heels, and the ploughman gave it no boots. And the pole is not inside it but behind its back, just for show.",
+        "uk": "Зблизька все як годиться: мішок із намальованим лицем, драна свита, солома з рукавів. От тільки з-під свити стирчать чоботи, добрі, підковані, а чобіт орач йому не давав. І жердина не всередині, а за спиною, просто так, для вигляду."
+      },
+      "options": [
+        {
+          "label": { "en": "Get behind it along the ditch", "uk": "Зайти йому за спину ровом" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "At the back the straw covers a soldier's belt. An extra hole has been made in it with a nail: somebody has grown very thin.", "uk": "Ззаду солома прикриває солдатський пасок. У ньому цвяхом пробито зайву дірку: хтось дуже схуд." },
+          "bad": { "en": "The ditch is full of nettles, with a scythe that somebody lost there long ago. You do come out behind the scarecrow, but limping and scratching.", "uk": "У рові кропива й чиясь давно загублена коса. За спину опудалу ви таки виходите, але кульгаючи й чухаючись." }
+        },
+        {
+          "label": { "en": "Put bread in front of it and turn your backs", "uk": "Покласти перед ним хліб і відвернутися" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You count to a hundred and look round. The bread is gone. The scarecrow does not stir, only one painted cheek goes up and down.", "uk": "Ви рахуєте до ста й озираєтеся. Хліба нема. Опудало стоїть нерухомо, тільки намальована щока ходить угору-вниз." }
+        },
+        {
+          "label": { "en": "Say a charm against the walking dead over it", "uk": "Проказати над ним закляття від ходячої нежиті" },
+          "approach": "arcana", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "At the third word the scarecrow says quietly: “Don't, please. I can go by myself.”", "uk": "На третьому слові опудало тихо каже: «Не треба. Я й сам можу піти»." },
+          "bad": { "en": "The charm goes off smoothly, word for word, and nothing happens. From across the ditch the ploughman asks if this will take long, as he has a cow waiting.", "uk": "Закляття лягає рівно, слово до слова, і нічого не стається. З-за рову орач питає, чи це надовго, бо в нього корова." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "“Don't burn me,” says the scarecrow, and pulls off the sack. Under it is a lad, unshaven, with straw behind his ear. He ran from the army after his very first battle. By day he stands here, since nobody asks a scarecrow whose it is; by night he picks up spilled grain. “And I move about because my legs go numb,” he says, as if it were rude of him.",
+        "uk": "«Тільки не паліть», каже опудало й стягує мішок. Під мішком хлопець, неголений, із соломою за вухом. Він утік із війська після першого ж бою. Вдень стоїть отут, бо в опудала ніхто не питає, чиє воно, а ночами підбирає розсипане зерно. «А переходжу, бо ноги терпнуть», вибачається він."
+      },
+      "options": [
+        {
+          "label": { "en": "Pull off his boots and see to his feet", "uk": "Стягти з нього чоботи й оглянути ноги" },
+          "approach": "healing", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "The feet are swollen but whole. He watches you wrap them and says that in the regiment feet were only ever shouted at.", "uk": "Ноги набрякли, але цілі. Хлопець дивиться, як ви їх обмотуєте, і каже, що в полку на ноги тільки кричали." },
+          "bad": { "en": "The boot will not come off. You pull harder, and into the ditch it all goes together: the boot, the lad and you.", "uk": "Чобіт не злазить. Ви смикаєте сильніше, і в рів летить усе разом: чобіт, хлопець і ви." }
+        },
+        {
+          "label": { "en": "Find out what he can do besides stand", "uk": "Вивідати, що він уміє, крім як стояти" },
+          "approach": "haggling", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "Plough, thresh, shoe a horse. He walked behind a plough before the army took him, and he looks at the old man's furrow with pity: it is crooked.", "uk": "Орати, молотити, коня підкувати. До війська він ходив за плугом і тепер дивиться на орачеву борозну з жалем: крива." },
+          "bad": { "en": "The lad thinks you are working out what he would fetch. He shuts his mouth and pulls the sack back on.", "uk": "Хлопець думає, що ви прицінюєтеся, за скільки його здати. Він замовкає й знову натягує мішок на голову." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The ploughman can bear it no longer and climbs over the ditch with a flail. “Well, does it bite?” From the other side comes the neighbour with two farm hands. Out of habit the lad spreads his arms and freezes, but the sack lies in the grass and there is straw behind his ear.",
+      "uk": "Орач не витерпів і лізе через рів із ціпом. «Ну що, кусається?» З другого боку поспішає сусід із двома наймитами. Хлопець за звичкою розкидає руки й завмирає, але мішок лежить у траві, а з-за вуха стирчить солома."
+    },
+    "options": [
+      { "label": { "en": "Present him as a watchman hired against crows", "uk": "Сказати, що це сторож, якого найняли від ворон" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "See the lad along the ditch to the road", "uk": "Провести хлопця межею до дороги" }, "kind": "safe" },
+      { "label": { "en": "Hand the deserter to the army for the reward", "uk": "Здати втікача війську за винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The ploughman walks round the lad, feels his shoulder and asks if he eats much. Less than the crows, it turns out. The lad stays on as a hired hand, and a new scarecrow goes up in the field, straw down to its heels. The old man is glad to pay you: now he can sleep, and there is somebody to plough.", "uk": "Орач обходить хлопця довкола, мацає плече й питає, чи багато він їсть. Виходить, що менше, ніж ворони. Хлопець лишається в наймах, а на поле ставлять нове опудало, солом'яне до самих п'ят. Вам орач платить радо: і спати можна, і орати є кому." },
+    "part": { "en": "The lad goes off down the road in the scarecrow's coat, with a crust in his shirt. When he meets somebody, he freezes, out of habit. The ploughman takes his pole home and pays you half: after all, he did not get his scarecrow back.", "uk": "Хлопець іде дорогою у свиті з опудала, з окрайцем за пазухою. Коли хтось трапляється назустріч, він за звичкою завмирає. Орач забирає свою жердину й платить вам половину: опудало ж до нього не повернулося." },
+    "fail": { "en": "The neighbour knows a soldier's belt when he sees one, and bawls loud enough for three fields. The lad jumps the ditch and is gone in a trail of straw, the farm hands after him. The two old men quarrel about trampled ground. They get round to you last, and only to ask why you just stood there.", "uk": "Сусід упізнає солдатський пасок і горлає на три поля. Хлопець перестрибує рів і зникає, гублячи солому, наймити за ним. Орач свариться з сусідом через потоптану ріллю. До вас доходить черга аж наприкінці, і то лише спитати, чого ви стояли." },
+    "dark": { "en": "Two riders come for the lad and pay you without getting down from their horses. He walks between them across the field and looks round at every crow. The ploughman watches them go, then looks at you, and asks you nothing more. The field stands empty.", "uk": "По хлопця приїздять двоє верхових і розплачуються з вами, не злазячи з коней. Він іде між ними полем, озирається на кожну ворону. Орач дивиться їм услід, тоді на вас і більше нічого не питає. Поле стоїть порожнє." },
+    "refused": { "en": "When you look back, the ploughman is still standing by the ditch, and the scarecrow is where it was. Only one of its arms is higher now, as if it were waving you off.", "uk": "Коли ви озираєтеся, орач ще стоїть на межі, а опудало там, де було. Тільки одна рука в нього піднята вище, ніби воно махає вам услід." }
+  }
+}

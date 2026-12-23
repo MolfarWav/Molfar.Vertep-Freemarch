@@ -1,0 +1,167 @@
+{
+  "id": "the-moneylenders-ledger",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The book of everybody's debts", "uk": "Книга чужих боргів" },
+  "asker": { "en": "A moneylender", "uk": "Лихвар" },
+  "trouble": {
+    "en": "My ledger has been stolen. Every debt in the village is in it, to the last copper. Half the village has been singing since morning, and the other half is learning the words. Find it, and I will pay, though it pains me.",
+    "uk": "У мене вкрали книгу. У ній кожен борг на все село, до останнього шеляга. Пів села з ранку співає, а друга половина саме вчить слова. Знайдіть її, і я заплачу, хоч мені це й болить."
+  },
+  "truth": {
+    "en": "His own wife took the ledger and burned the pages of her poor kin. One page she kept: the one showing that he himself borrowed from the village chest years ago and never paid it back.",
+    "uk": "Книгу взяла його власна дружина й спалила сторінки своєї бідної рідні. Одну сторінку вона залишила: ту, де видно, що він сам колись позичив із громадської скрині й так і не повернув."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The moneylender is a thin man with ink on every finger, and he counts on them even while he talks. His counting room is neat as a coffin. On the shelf, between two candlesticks, is the empty place where the ledger stood. Through the window drifts singing from the tavern, not very tuneful but very sincere.",
+        "uk": "Лихвар худий, з чорнилом на кожному пальці, і навіть розмовляючи, щось на них лічить. Його лічильня охайна, як труна. На полиці між двома свічниками порожнє місце, де стояла книга. У вікно долинає спів із шинку, не дуже стрункий, зате дуже щирий."
+      },
+      "options": [
+        {
+          "label": { "en": "Go over the counting room inch by inch", "uk": "Обдивитися лічильню до останньої щілини" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Nothing is forced, and the key is back on its hook. Whoever came in knew where the key lives and put it back afterwards. A thief does not tidy up.", "uk": "Замок цілий, ключ висить на гачку. Хто заходив, той знав, де живе ключ, і потім повісив його на місце. Злодій по собі не прибирає." },
+          "bad": { "en": "You knock over a candlestick, and the moneylender writes it down. You are fairly sure he means to charge you for the scratch.", "uk": "Ви перекидаєте свічник, і лихвар це записує. Ви майже певні, що за подряпину він виставить вам рахунок." }
+        },
+        {
+          "label": { "en": "Ask him whom he suspects", "uk": "Спитати, кого він підозрює" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He names everyone in the order of their debts, largest first. His wife's brother comes near the top. His wife, sewing in the corner, does not look up once.", "uk": "Він називає всіх у порядку боргів, від найбільшого. Брат його дружини майже на самому верху. Дружина шиє в кутку й ні разу не підводить очей." },
+          "bad": { "en": "He names everyone, and adds you, since you came so quickly. The conversation does not recover.", "uk": "Він називає всіх, а заразом і вас, бо надто швидко ви з'явилися. Розмова від цього вже не оговтується." }
+        },
+        { "label": { "en": "Say the village may keep its song", "uk": "Сказати, що хай село собі співає" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the tavern the debtors are drinking to the thief, whoever it is. The smith offers to pay you to search very slowly. The miller proposes that the ledger be declared lost for good, by vote. Only one man sits apart with his mug untouched: the poorest of them, the wife's brother, who looks as if he has already been forgiven something and cannot get used to it.",
+        "uk": "У шинку боржники п'ють за злодія, хай хто він є. Коваль пропонує заплатити вам, щоб ви шукали дуже повільно. Мірошник пропонує проголосувати, що книга пропала навіки. Тільки один сидить осторонь над недоторканим кухлем: найбідніший із них, брат лихваревої дружини, і вигляд у нього такий, ніби йому щось уже простили, а він не може звикнути."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand a round and listen", "uk": "Почастувати всіх і послухати" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "Over the second mug the miller lets slip that the moneylender started out poor, and borrowed his first silver from the village chest. Nobody remembers him paying it back.", "uk": "На другому кухлі мірошник пробовкується, що лихвар починав бідняком і перше срібло позичив із громадської скрині. Щоб він його повертав, ніхто не пригадує." }
+        },
+        {
+          "label": { "en": "Lean on the loudest singer", "uk": "Натиснути на найгучнішого співака" },
+          "approach": "intimidation", "stake": "standing", "gives": "lead", "risks": "closed",
+          "good": { "en": "The smith goes quiet and mutters that he heard the moneylender's wife was up in the night. Smoke from her chimney, he says, long after supper.", "uk": "Коваль затихає й бурмоче, що чув, ніби лихварева дружина вночі не спала. Дим із її комина, каже, ішов довго після вечері." },
+          "bad": { "en": "The whole tavern stands up behind the smith. You leave with your dignity and very little else, and the door shuts after you.", "uk": "Увесь шинок підводиться за ковалем. Ви виходите з гідністю, але більше ні з чим, і двері зачиняються за вами." }
+        },
+        {
+          "label": { "en": "Sit down by the brother who does not drink", "uk": "Підсісти до брата, який не п'є" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "He has soot on his cuffs, though he has no stove worth the name. When you mention his sister he gets up and leaves without a word.", "uk": "На манжетах у нього сажа, хоча путньої печі в нього нема. Коли ви згадуєте сестру, він підводиться й мовчки виходить." },
+          "bad": { "en": "He talks about his goat for an hour, very sadly. You learn a great deal about the goat.", "uk": "Він годину розповідає про свою козу, дуже сумно. Про козу ви тепер знаєте багато." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The moneylender's wife gives you supper, since her husband thinks feeding hired help is a waste. She is small and quiet and her hands smell faintly of smoke. The big stove is cold today, the moneylender boasts, to save wood. Yet the ash in it is fresh and fine, and there is a lot of it.",
+        "uk": "Лихварева дружина годує вас вечерею, бо чоловік уважає, що годувати найманців марнотратство. Вона маленька й тиха, а руки в неї ледь чутно пахнуть димом. Велика піч сьогодні холодна, хвалиться лихвар, задля економії дров. А попіл у ній свіжий, дрібний, і його багато."
+      },
+      "options": [
+        {
+          "label": { "en": "Rake the ashes while she is out", "uk": "Поворушити попіл, поки її нема" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Under the top layer are the curled corners of pages, ruled in red. On one of them, half a name. You know it from the tavern: her brother's.", "uk": "Під верхнім шаром скручені краєчки сторінок із червоними лініями. На одному пів імені. Ви його впізнаєте з шинку: це її брат." },
+          "bad": { "en": "The ash is not as cold as it looks, and you burn your fingers. She comes back and sees you sucking them by the stove.", "uk": "Попіл не такий холодний, як здається, і ви обпікаєте пальці. Вона повертається й бачить, як ви їх смокчете біля печі." }
+        },
+        {
+          "label": { "en": "Talk with her over the soup", "uk": "Порозмовляти з нею за юшкою" },
+          "approach": "oratory", "stake": "time", "gives": "inside",
+          "good": { "en": "She speaks of her family: big, poor, and owing her husband for everything down to their spoons. She says it calmly, as if it were already over.", "uk": "Вона розповідає про свою рідню: велику, бідну, що винна її чоловікові за все, аж до ложок. Каже це спокійно, наче воно вже минулося." },
+          "bad": { "en": "She answers every question with more soup. You leave very full and knowing nothing.", "uk": "На кожне запитання вона відповідає ще одним черпаком. Ви виходите дуже ситі й нічого не знаючи." }
+        },
+        {
+          "label": { "en": "Tell her what the tavern says about the chest", "uk": "Переказати їй, що в шинку кажуть про скриню" },
+          "stake": "time", "gives": "honest", "needs": "heard",
+          "good": { "en": "Her ladle stops halfway to the bowl. “They remember that?” she asks, and something in her face loosens.", "uk": "Черпак завмирає на півдорозі до миски. «Вони ще пам'ятають?» питає вона, і щось у її обличчі відпускає." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "She finds you by the stove and does not pretend. Yes, she took it. Yes, she burned her family's pages, every one, and she would do it again. But one page she kept back. She takes it from inside her bodice, folded small: in her husband's own neat hand, a sum owed to the village chest, never crossed out.",
+        "uk": "Вона застає вас біля печі й не вдає. Так, узяла. Так, спалила сторінки своєї рідні, всі до одної, і спалила б знову. Але одну сторінку залишила. Вона виймає її з-за пазухи, складену вчетверо: чоловіковою охайною рукою записано борг громадській скрині, і його так ніхто й не закреслив."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to say nothing until morning", "uk": "Пообіцяти мовчати до ранку" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She nods once, like someone closing a deal at market. Then she pours you more soup, which you take as a seal.", "uk": "Вона киває раз, як на ярмарку, коли б'ють по руках. А тоді доливає вам юшки, і ви сприймаєте це як печатку." }
+        },
+        {
+          "label": { "en": "Ask her what she means to do with the page", "uk": "Спитати, що вона збирається робити з тією сторінкою" },
+          "approach": "oratory", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "Nothing, she says, unless he goes after her family. Then everyone will see it. She has thought it all through, sewing in her corner.", "uk": "Нічого, каже вона, якщо він не зачепить її рідні. А зачепить, то побачать усі. Вона все обміркувала, шиючи у своєму кутку." },
+          "bad": { "en": "She takes the question for a threat and hides the page again. From now on she watches you as closely as her husband does.", "uk": "Вона сприймає це як погрозу й знову ховає сторінку. Відтепер вона стежить за вами так само пильно, як її чоловік." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Late at night the moneylender's wife slips out with a shaded lantern. She crosses the village to the poorest house of all, her brother's, and goes in without knocking. The window is dark, but voices come from behind it, low, and somebody there is crying the way people cry when it is good news.",
+        "uk": "Пізно вночі лихварева дружина вислизає з прикритим ліхтарем. Вона перетинає село до найубогішої хати, братової, і заходить без стуку. Вікно темне, але з-за нього чути голоси, тихі, і хтось там плаче так, як плачуть від доброї звістки."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep to the window and listen", "uk": "Підкрастися до вікна й послухати" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "“All of it, burned,” she is saying, “and the one page that matters, I kept.” The brother asks which. “His own,” she says.", "uk": "«Усе згоріло», каже вона, «а одну сторінку, ту, що важить, я залишила». Брат питає, яку. «Його власну», відповідає вона." },
+          "bad": { "en": "The brother's goat is tethered under the window and thinks you are supper. Inside, everybody goes very quiet.", "uk": "Під вікном прив'язана братова коза, і вона вирішує, що ви вечеря. У хаті всі враз замовкають." }
+        },
+        {
+          "label": { "en": "Bargain with the brother at his door at dawn", "uk": "Поторгуватися з братом на порозі вдосвіта" },
+          "approach": "haggling", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "He will not name his sister, but he says this much: the moneylender should look in his own book before he looks in other people's.", "uk": "Сестри він не називає, але одне каже: лихвареві варто глянути у власну книгу, перш ніж заглядати в чужі." },
+          "bad": { "en": "He has nothing to bargain with and knows it, so he shuts the door. The goat, through the fence, seems to agree with him.", "uk": "Торгуватися йому нема чим, і він це знає, тож просто зачиняє двері. Коза з-за тину, схоже, з ним згодна." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the moneylender has lost patience. Without the ledger, he says, he will call the bailiff and collect from everyone what he remembers, and he remembers generously. He is already writing the list on a clean sheet, from memory, and the numbers somehow come out larger than before.",
+        "uk": "Уранці лихвар утрачає терпець. Без книги, каже він, він покличе пристава й стягне з усіх те, що пам'ятає, а пам'ять у нього щедра. Він уже пише перелік на чистому аркуші, з голови, і суми чомусь виходять більші, ніж були."
+      },
+      "options": [
+        {
+          "label": { "en": "Rebuild the ledger from the debtors' receipts", "uk": "Відновити книгу з боржникових розписок" },
+          "approach": "lore", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "The receipts are kept in chests, jugs and boots, but they are kept. Laid side by side, they prove his memory wrong in almost every line.", "uk": "Розписки лежать у скринях, глечиках і чоботях, але лежать. Розкладені поруч, вони майже в кожному рядку заперечують його пам'ять." },
+          "bad": { "en": "Half the receipts are lost and the other half are illegible. By noon you know less than the moneylender, which he points out.", "uk": "Половину розписок загублено, а другої не прочитати. До обіду ви знаєте менше за лихваря, і він вам на це вказує." }
+        },
+        {
+          "label": { "en": "Tell him you are on the thief's heels", "uk": "Сказати йому, що ви вже наступаєте злодієві на п'яти" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "He puts down the pen and gives you till evening. He even offers you a chair, which, judging by his face, has never happened before.", "uk": "Він відкладає перо й дає вам час до вечора. Навіть пропонує стілець, чого, судячи з його обличчя, ще не бувало." },
+          "bad": { "en": "He asks whose heels, exactly. You name nobody, and he goes back to his list, adding a line for your fee as a debt.", "uk": "Він питає, чиї саме п'яти. Ви нікого не називаєте, і він повертається до переліку, дописавши вашу плату як борг." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Before the bailiff can be sent for, the moneylender's wife comes in, sets a single folded page on the table between you all, and sits down to her sewing. Her husband unfolds it. He reads it twice, in his own handwriting. For the first time since you met him, his fingers stop counting.",
+      "uk": "Перш ніж устигають послати по пристава, заходить лихварева дружина, кладе на стіл між усіма одну складену сторінку й сідає до свого шиття. Чоловік її розгортає. Читає двічі, власним почерком написане. Уперше відтоді, як ви його знаєте, його пальці перестають лічити."
+    },
+    "options": [
+      { "label": { "en": "Strike a bargain: his old debt against theirs", "uk": "Домовитися: його старий борг проти їхніх" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Hand the page back and leave them to it", "uk": "Віддати сторінку й лишити їх самих" }, "kind": "safe" },
+      { "label": { "en": "Sell him the page, and your silence with it", "uk": "Продати йому сторінку, а з нею й своє мовчання" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "It takes all morning and another pot of her soup. In the end the moneylender writes, in his own hand, that what he owes the chest is paid by the debts that burned. The village stops singing and starts counting. He pays you exactly, to the last copper, and his wife walks you to the gate.", "uk": "Це забирає цілий ранок і ще один горщик її юшки. Зрештою лихвар власноруч пише, що його борг скрині сплачено тими боргами, які згоріли. Село перестає співати й береться рахувати. Вам він платить точнісінько, до останнього шеляга, а дружина проводжає вас до воріт." },
+    "part": { "en": "The page goes back to the wife, and the bailiff is not sent for. Nothing is settled, but the moneylender writes his list much more modestly now, and checks it twice. He pays you a little, and you can see it hurts.", "uk": "Сторінка повертається до дружини, і по пристава не посилають. Нічого не вирішено, але свій перелік лихвар тепер пише значно скромніше й перевіряє двічі. Він платить вам трохи, і видно, як йому це болить." },
+    "fail": { "en": "The moneylender snatches the page and throws it into the stove, then sends for the bailiff after all. His wife sews on without looking up. The village stops singing, and on your way out nobody meets your eye, as if you had brought the bailiff yourselves.", "uk": "Лихвар вихоплює сторінку, кидає її в піч і таки посилає по пристава. Дружина шиє, не підводячи очей. Село перестає співати, і коли ви виходите, ніхто не дивиться вам у вічі, ніби пристава привели ви." },
+    "dark": { "en": "He pays well for the page and burns it with his own hands. His wife watches the fire and says nothing. By evening the bailiff has the list, and the village knows who sold what, the way villages always know.", "uk": "Він добре платить за сторінку й спалює її власноруч. Дружина дивиться на вогонь і мовчить. Надвечір пристав уже має перелік, а село знає, хто що продав, як села завжди все знають." },
+    "refused": { "en": "As you leave, the singing in the tavern starts up again, a little louder. You doubt anyone in it will ever pay back a copper, and you doubt the moneylender will ever stop counting.", "uk": "Коли ви йдете, у шинку знову заводять пісню, трохи гучніше. Навряд чи хтось там віддасть хоч шеляга, і навряд чи лихвар колись перестане лічити." }
+  }
+}

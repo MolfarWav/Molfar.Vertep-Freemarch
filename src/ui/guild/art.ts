@@ -64,7 +64,7 @@ const SCENES: Record<string, string[]> = {
   broke: [brokeScene1, brokeScene2, brokeScene3],
   dispute: [disputeScene1, disputeScene2, disputeScene3],
 };
-const SCROLLS: Record<string, string> = { carry: scrollCarry, scout: scrollScout, clear: scrollClear, remove: scrollClear, quest: scrollCarry, hunt: scrollClear, survey: scrollScout, delve: scrollClear, haul: scrollCarry, tax: scrollCarry };
+const SCROLLS: Record<string, string> = { carry: scrollCarry, scout: scrollScout, clear: scrollClear, remove: scrollClear, quest: scrollCarry, hunt: scrollClear, survey: scrollScout, delve: scrollClear, haul: scrollCarry, tax: scrollCarry, escort: scrollCarry };
 /** By contract rank (`RULES.ranks`). A rank without a seal shows its letter. */
 export const SEALS: Record<string, string> = { F: sealF, E: sealE, D: sealD, C: sealC, B: sealB };
 

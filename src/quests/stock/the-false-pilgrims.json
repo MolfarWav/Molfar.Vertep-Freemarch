@@ -1,0 +1,156 @@
+{
+  "id": "the-false-pilgrims",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "Pilgrims in curtain cloaks", "uk": "Прочани в запонах" },
+  "asker": { "en": "A pilgrim with a brand new staff", "uk": "Прочанка з новеньким посохом" },
+  "trouble": {
+    "en": "We are pilgrims, going to pray at the shrine, and there is a guard post ahead where they are rough with poor folk. Would you walk with us past it? We have a pass, all proper. We can pay a little. Very little.",
+    "uk": "Ми прочани, йдемо помолитися до святині, а попереду застава, де з бідним людом поводяться грубо. Чи не провели б ви нас повз неї? Перепустка в нас є, усе як годиться. Трохи заплатимо. Зовсім трохи."
+  },
+  "truth": {
+    "en": "They are runaway serfs with a forged pass. One of them, who kept the manor's books, forged it himself and is not at all sure it will hold.",
+    "uk": "Це втікачі-кріпаки з підробленою перепусткою. Один із них колись вів у маєтку книги, сам її й підробив і зовсім не певен, що вона витримає."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "There are five of them: a woman too young for her staff, a broad man with a ploughman's hands, two children who keep forgetting to look holy, and a thin man who reads their pass again and again, moving his lips. Their pilgrim cloaks are new, and cut from the same cloth as somebody's curtains.",
+        "uk": "Їх п'ятеро: жінка, надто молода для свого посоха, кремезний чоловік із руками орача, двоє дітей, які раз у раз забувають мати побожний вигляд, і худий чоловік, що знову й знову перечитує перепустку, ворушачи губами. Прочанські плащі на них нові й пошиті з тієї самої тканини, що й чиїсь запони."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask which prayers they mean to say there", "uk": "Спитати, які молитви вони казатимуть у святині" },
+          "approach": "rites", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "Between the five of them they know one prayer, the one for a good harvest, and they say it with great feeling.", "uk": "На п'ятьох вони знають одну молитву, ту, що за добрий урожай, і кажуть її дуже щиро." },
+          "bad": { "en": "The thin man answers for everybody with a long prayer that you strongly suspect he has just made up. It is rather good.", "uk": "Худий відповідає за всіх довгою молитвою, яку він, підозрюєте ви, щойно склав. Та ще й непогано." }
+        },
+        {
+          "label": { "en": "Watch how they walk and what their hands are like", "uk": "Придивитися, як вони йдуть і які в них руки" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Calluses from a plough handle, feet used to furrows. Not one of them has ever walked a road this far from home.", "uk": "Мозолі від чепіг, ноги, звиклі до борозни. Ніхто з них іще ніколи не ходив дорогою так далеко від дому." },
+          "bad": { "en": "You stare too long. The woman pulls the children behind her and watches you back, and nobody says much after that.", "uk": "Ви дивитеся задовго. Жінка ховає дітей за спину й сама стежить за вами, і після цього всі здебільшого мовчать." }
+        },
+        { "label": { "en": "Tell them the shrine will keep without you", "uk": "Сказати, що святиня постоїть і без вас" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "While the others rest, the thin man sits down beside you and unfolds the pass. He would like your opinion. As travellers. Purely. The seal is a lord's seal, beautifully done, and the wax is the wrong colour, which he knows. That is why his hands shake.",
+        "uk": "Поки решта відпочиває, худий сідає біля вас і розгортає перепустку. Йому цікава ваша думка. Як бувалих подорожніх. Суто так. Печатка панська, зроблена чудово, а віск не того кольору, і він це знає. Тому в нього й тремтять руки."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him who wrote the pass", "uk": "Спитати, хто писав перепустку" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He did. He kept the manor's books until the books said the village owed more than it had. Then he wrote one more page, for himself and these four.", "uk": "Він сам. Вів панські книги, поки в книгах не вийшло, що село винне більше, ніж має. Тоді дописав ще одну сторінку, для себе й цих чотирьох." },
+          "bad": { "en": "He folds the pass at once and says it was given to them by a very kind priest. He does not sit near you again.", "uk": "Він одразу згортає перепустку й каже, що її дав дуже добрий священник. Більше він біля вас не сідає." }
+        },
+        {
+          "label": { "en": "Darken the wax with soot and a warm knife", "uk": "Притемнити віск сажею й теплим ножем" },
+          "approach": "thievery", "stake": "time", "gives": "opened", "risks": "suspected",
+          "good": { "en": "A little soot, a little warmth, and the wax goes the deep red of a proper seal. He stares at you as at a fellow craftsman.", "uk": "Трохи сажі, трохи тепла, і віск стає темно-червоним, як у справжньої печатки. Він дивиться на вас, як на колегу з цеху." },
+          "bad": { "en": "The wax softens too far and the lord's nose slides off his face. The thin man goes very quiet and starts again with his own knife.", "uk": "Віск розм'якає надміру, і панові з печатки з'їжджає ніс. Худий зовсім замовкає й береться переробляти своїм ножем." }
+        },
+        {
+          "label": { "en": "Buy proper red wax at the next farm", "uk": "Купити справжнього червоного воску на найближчому хуторі" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The farmwife sells it without a question and gives the children an apple each. The thin man reseals the pass with tears in his eyes and blames the smoke.", "uk": "Хазяйка продає без зайвих питань і дає дітям по яблуку. Худий перепечатує перепустку зі сльозами на очах і каже, що це від диму." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A real pilgrim joins you on the road: an old man with a hat sewn all over with tokens and a great many opinions. He asks your companions where they slept last, what they ate at the last holy well, and why the little girl is wearing her cloak inside out. Each question lands like a stone in a bucket.",
+        "uk": "До вас пристає справжній прочанин: старий у капелюсі, обшитому образками, і з безліччю думок про все. Він питає ваших супутників, де вони ночували востаннє, що їли біля останньої святої криниці і чого мала носить плащ навиворіт. Кожне запитання падає, як камінь у відро."
+      },
+      "options": [
+        {
+          "label": { "en": "Answer his questions for them, knowingly", "uk": "Відповідати на його запитання замість них, зі знанням" },
+          "approach": "lore", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "You know enough of shrines to argue with him about the best one. Delighted, he forgets everybody else for the rest of the road.", "uk": "Про святині ви знаєте досить, щоб посперечатися з ним, котра найкраща. Утішений, він на всю решту дороги забуває про інших." },
+          "bad": { "en": "You praise a holy well that, he tells you, dried up before you were born. He walks a little apart after that, thinking.", "uk": "Ви хвалите святу криницю, яка, за його словами, висохла ще до вашого народження. Після цього він іде трохи осторонь і думає." }
+        },
+        {
+          "label": { "en": "Take the children ahead, out of his questions", "uk": "Повести дітей уперед, подалі від його запитань" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "shaken",
+          "good": { "en": "You turn it into a game of who sees the next milestone first. The children win every time and forget to be afraid.", "uk": "Ви перетворюєте це на гру, хто перший побачить наступний придорожній стовп. Діти щоразу виграють і забувають боятися." },
+          "bad": { "en": "The little one bursts into tears and wants her mother, and her mother wants to know where you were taking her.", "uk": "Мала заходиться плачем і хоче до мами, а мама хоче знати, куди ви її вели." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The guard post is a hut, a barrier pole and a sergeant who reads slowly with his finger. Ahead of you a merchant is being made to unload his cart. Today they look at everything, a soldier tells him, because some families ran from a manor not far off. The ploughman goes grey under his tan.",
+        "uk": "Уся застава: хижка, шлагбаум і сержант, що читає повільно, водячи пальцем. Попереду вас купця змушують розвантажувати віз. Сьогодні дивляться все, каже йому вояк, бо з якогось маєтку неподалік утекло кілька родин. Орач сіріє під засмагою."
+      },
+      "options": [
+        {
+          "label": { "en": "Look for a way round the post through the fields", "uk": "Пошукати обхід застави полями" },
+          "approach": "survival", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "A drainage ditch runs behind the hut, deep enough to hide a stooping man. Children would not even need to stoop.", "uk": "За хижкою тягнеться осушувальна канава, досить глибока, щоб сховати пригнутого чоловіка. Дітям і пригинатися не треба." },
+          "bad": { "en": "Every field round the post is fenced, ploughed or full of geese, and the geese are on the soldiers' side.", "uk": "Усі поля довкола застави обгороджені, зорані або повні гусей, а гуси на боці вояків." }
+        },
+        {
+          "label": { "en": "Edge close and hear what the soldiers look for", "uk": "Підійти ближче й почути, що шукають вояки" },
+          "approach": "stealth", "stake": "wound", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Not seals: the sergeant cannot tell one from another. They count heads, five or so, a scribe among them, and they look at hands.", "uk": "Не печатки: сержант однієї від іншої не відрізнить. Вони лічать голови, душ п'ять, серед них писар, і дивляться на руки." },
+          "bad": { "en": "You back into the barrier pole, which swings up for nobody. A soldier lowers it again and looks at you for some time.", "uk": "Ви задкуєте й зачіпаєте шлагбаум, який піднімається невідомо для кого. Вояк опускає його назад і довго на вас дивиться." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "Five heads, a scribe, rough hands. Your little band is all three. The thin man's fingers are blue with ink to the second knuckle, and the ploughman's could crack walnuts. The queue moves up by one cart.",
+        "uk": "П'ять голів, писар, грубі руки. Ваш гурт підходить під усе. Пальці в худого сині від чорнила до другого суглоба, а орач своїми міг би лускати горіхи. Черга посувається на один віз."
+      },
+      "options": [
+        {
+          "label": { "en": "Split the band so it is never five at once", "uk": "Розбити гурт, щоб ніколи не було п'ятеро разом" },
+          "approach": "tactics", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "The woman and the children go with you, the two men with the old pilgrim, who is pleased to have listeners. Two small groups, neither of them five.", "uk": "Жінка з дітьми йдуть із вами, двоє чоловіків зі старим прочанином, який радий слухачам. Дві невеличкі купки, і в жодній не п'ятеро." },
+          "bad": { "en": "The woman will not let the children out of her reach, and the band huddles together tighter than before.", "uk": "Жінка не відпускає дітей від себе, і гурт збивається докупи ще тісніше, ніж був." }
+        },
+        {
+          "label": { "en": "Have the ploughman carry your packs as a porter", "uk": "Дати орачеві ваші торби, хай буде за носія" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "Under three packs his hands are only a porter's hands. He even grumbles about the weight, quite convincingly.", "uk": "Під трьома торбами його руки стають просто руками носія. Він навіть бурчить на вагу, і цілком переконливо." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Your turn at the barrier. The sergeant holds out his hand for the pass, finger ready to read. The thin man hands it over without breathing. The children stand very straight in their curtain cloaks, and the woman grips her staff as if it might walk off.",
+      "uk": "Ваша черга біля шлагбаума. Сержант простягає руку по перепустку, палець напоготові. Худий віддає її, затамувавши подих. Діти стоять дуже рівно у своїх плащах із запон, а жінка стискає посох, ніби той може втекти."
+    },
+    "options": [
+      { "label": { "en": "Talk the sergeant through the pass yourselves", "uk": "Самим пояснити сержантові перепустку" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Draw the soldiers off while the band slips round", "uk": "Відволікти вояків, поки гурт прослизне в обхід" }, "kind": "risk", "approach": "evasion" },
+      { "label": { "en": "Hand them over for the runaway bounty", "uk": "Видати їх за винагороду за втікачів" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The barrier rises. A little way on, out of sight, the thin man sits down in the grass and laughs until he cries, and the ploughman lifts the children onto his shoulders. They pay you what they promised, very little, and the woman adds the brand new staff, then takes it back, because she needs it.",
+      "uk": "Шлагбаум піднімається. Трохи далі, вже з очей, худий сідає в траву й сміється до сліз, а орач садовить дітей собі на плечі. Вони платять, як і обіцяли, зовсім трохи, а жінка простягає ще й новенький посох, тоді забирає назад, бо він їй потрібен."
+    },
+    "part": {
+      "en": "They get through, though the sergeant keeps the pass to show his captain, and the thin man watches it go like a lost child. Beyond the post they thank you and pay a little. Without a pass the next post will be harder, and they all know it.",
+      "uk": "Вони проходять, хоча сержант лишає перепустку, щоб показати старшому, і худий проводжає її поглядом, як загублену дитину. За заставою вони дякують і трохи платять. Без перепустки наступна застава буде важча, і всі це знають."
+    },
+    "fail": {
+      "en": "The sergeant's finger stops on the seal, and then on the thin man's inky hands. The band runs back the way it came, the children first, and the soldiers do not chase very hard. Nobody pays for a road you did not get them along.",
+      "uk": "Палець сержанта спиняється на печатці, а тоді на чорнильних руках худого. Гурт тікає туди, звідки прийшов, діти попереду, і вояки женуться не надто завзято. За дорогу, якою ви їх не провели, ніхто не платить."
+    },
+    "dark": {
+      "en": "The sergeant counts out the bounty with his finger, slowly. The five are led into the hut. The old pilgrim walks on without a word, and takes off his hat with all its tokens when he passes you, as one does at a grave.",
+      "uk": "Сержант повільно, водячи пальцем, відлічує винагороду. П'ятьох ведуть до хижки. Старий прочанин мовчки йде далі й, минаючи вас, знімає свій капелюх з образками, як знімають біля могили."
+    },
+    "refused": {
+      "en": "You leave them by the road. The thin man is reading the pass again as you go, moving his lips, as if one more reading might fix the wax.",
+      "uk": "Ви лишаєте їх край дороги. Відходячи, ви бачите, що худий знову перечитує перепустку, ворушачи губами, ніби ще одне читання виправить віск."
+    }
+  }
+}

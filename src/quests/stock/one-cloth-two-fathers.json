@@ -1,0 +1,124 @@
+{
+  "id": "one-cloth-two-fathers",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "One cloth, two fathers", "uk": "Одне сукно, два свати" },
+  "asker": { "en": "A tailor with pins in his mouth", "uk": "Кравець зі шпильками в роті" },
+  "trouble": {
+    "en": "I promised the same bolt of fine plum cloth to the bride's father and to the groom's. The wedding is nearly here, both are coming for their coats today, and there is cloth enough for perhaps one coat. Save my shears and my neck.",
+    "uk": "Я пообіцяв одне й те саме сливове сукно і батькові молодої, і батькові молодого. Весілля на носі, обидва нині прийдуть по жупани, а краму стане хіба на один. Рятуйте мої ножиці й мою шию."
+  },
+  "truth": {
+    "en": "Neither father likes the colour. Each ordered it only because he heard the other had, and would not look the poorer at the feast.",
+    "uk": "Жодному зі сватів цей колір не до душі. Кожен замовив тільки тому, що почув про другого й не схотів на весіллі виглядати біднішим."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The tailor spreads the plum cloth and measures it again, hoping it has grown. It has not. Through the window you see one father crossing the square with a walking stick, practising a dignified cough.",
+        "uk": "Кравець розстеляє сукно й міряє вкотре: раптом підросло. Не підросло. У вікно видно, як через площу суне один зі сватів із ціпком і тренує поважне покахикування."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay out the paper patterns yourselves", "uk": "Самим розкласти викрійки по сукну" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "No coat comes out twice, however you turn it. Two waistcoats do, with a strip over for buttons.", "uk": "Два жупани не виходять, як не крути. Зате виходять дві камізельки, ще й клаптик на ґудзики." }
+        },
+        {
+          "label": { "en": "Delay him with talk of wedding customs", "uk": "Заговорити свата про весільні звичаї" },
+          "approach": "rites", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "He wants to know who bows first, and goes home to practise it.", "uk": "Його так зачепило, хто кому перший кланяється, що він пішов додому вправлятися." },
+          "bad": { "en": "His own village does it the other way round, and he stays on the doorstep to say so at length.", "uk": "У їхньому селі все навпаки, і він стовбичить на порозі, доки не викладе це до кінця." }
+        },
+        { "label": { "en": "Leave the tailor to his own promises", "uk": "Хай кравець сам відповідає за язик" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A boy brings word: the two mothers are at the baker's, comparing what their husbands grumble about at night. The tailor spits out a pin. What does either man really want on his back?",
+        "uk": "Хлопчак приносить новину: обидві свахи в пекарні звіряють, на що їхні чоловіки бурчать уночі. Кравець випльовує шпильку. То що ж кожному з них насправді кортить удягти?"
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the groom's father plum is unlucky", "uk": "Шепнути батькові молодого, що слива до сліз" },
+          "approach": "deceit", "stake": "time", "gives": "heard", "risks": "suspected",
+          "good": { "en": "He brightens at once, then remembers that the other man will be wearing it, and dims again.", "uk": "Він одразу веселішає, тоді згадує, що другий сват буде в сливовому, і знову хмурніє." },
+          "bad": { "en": "He asks who says so, and you name the sexton, who is his brother.", "uk": "Він питає, хто таке каже, ви киваєте на паламаря, а паламар йому рідний брат." }
+        },
+        {
+          "label": { "en": "Ask the mothers what colour each man hates", "uk": "Спитати свах, котрого кольору хто не терпить" },
+          "stake": "standing", "gives": "truth",
+          "good": { "en": "Plum, says one. Plum, says the other. They look at each other and order more buns.", "uk": "Сливового, каже одна. Сливового, каже друга. Переглядаються й беруть іще по бублику." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The groom's father is in the back room in his shirt, confiding to the dummy. In plum, he tells it, he looks like a boiled beetroot. But if that miller wears plum, what is a man to do?",
+        "uk": "Батько молодого стоїть у комірчині в самій сорочці й звіряється манекенові. У сливовому, каже, він як варений буряк. Але коли той мірошник у сливовому, то куди подітися?"
+      },
+      "options": [
+        {
+          "label": { "en": "Let him finish before touching the shears", "uk": "Дати йому виговоритися, не чіпаючи ножиць" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He ends on a confession that he has always fancied dove grey.", "uk": "Під кінець зізнається, що все життя мріяв про сизе." }
+        },
+        {
+          "label": { "en": "Sneak a look at the other man's order", "uk": "Зазирнути в книгу замовлень" },
+          "approach": "stealth", "stake": "wound", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Beside the bride's father's measure the tailor has noted: asked twice what the other ordered.", "uk": "Біля мірок батька молодої дописано: двічі перепитав, що замовив сват." },
+          "bad": { "en": "The order book lives under the pincushion, and you find the cushion first.", "uk": "Книга лежить під подушечкою для голок, і подушечку ви знаходите першою." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The bride's father arrives early and alone. He holds a scrap of the plum to his cheek before the glass, pulls a face, and asks in a low voice whether the other fellow has been in yet.",
+        "uk": "Батько молодої приходить завчасу й сам. Прикладає клаптик сливового до щоки, кривиться перед дзеркалом і тихенько питає, чи той уже був."
+      },
+      "options": [
+        {
+          "label": { "en": "Praise the colour on him until he winces", "uk": "Розхвалювати, як йому личить, доки не скривиться" },
+          "approach": "deceit", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "At the third compliment he begs to know whether a man may change his mind quietly.", "uk": "Після третьої похвали він питається, чи не можна тихенько передумати." },
+          "bad": { "en": "He believes every word and orders trousers to match.", "uk": "Він вірить кожному слову й замовляє до жупана ще й штани." }
+        },
+        {
+          "label": { "en": "Drape it on him by the dim window", "uk": "Накинути сукно на нього в темному кутку" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "Even there it makes him look unwell. He asks, hopefully, if the cloth is by any chance damaged.", "uk": "Навіть у сутінку вигляд у нього хворий. Він із надією питає, чи крам, бува, не з ґанджем." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Both fathers meet in the doorway and get stuck there, shoulder to shoulder, each eyeing the plum cloth over the other's head. The tailor has put every pin he owns back in his mouth.",
+      "uk": "Свати здибуються в дверях і там-таки застрягають плечем до плеча. Кожен поверх чужої голови зиркає на сукно. Кравець запхав у рот усі шпильки, які мав."
+    },
+    "options": [
+      { "label": { "en": "Rule that by custom both wear waistcoats", "uk": "Оголосити, що за звичаєм сватам личать камізельки" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Give the bride the cloth and bill both", "uk": "Віддати сукно молодій, а плату взяти з обох" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "An old custom is an old custom. The fathers shake hands on two narrow waistcoats, each relieved that there is so little plum in them. At the feast they sit side by side with their coats firmly shut.",
+      "uk": "Як звичай, то звичай. Свати б'ють по руках за дві вузенькі камізельки, обидва потішені, що сливового там на долоню. За столом сидять поруч і каптанів не розстібають."
+    },
+    "part": {
+      "en": "The bride gets a shawl, each father pays half and grumbles the other half. The tailor finds two old coats to brush up, and slips something into your hand before anyone can think of asking him for more.",
+      "uk": "Молода дістає шаль, свати платять навпіл і навпіл бурчать. Кравець освіжає щіткою їхні торішні каптани й тицяє вам дещо в жменю, поки ніхто не схотів іще чогось."
+    },
+    "fail": {
+      "en": "Neither believes in your custom. Each takes an end of the bolt and pulls, and the plum cloth parts down the middle with a long clean sound. The tailor swallows a pin.",
+      "uk": "У ваш звичай не вірить жоден. Кожен хапає сувій за свій кінець і тягне, і сливове сукно з довгим чистим тріском розходиться навпіл. Кравець ковтає шпильку."
+    },
+    "refused": {
+      "en": "As you leave, the second father holds the door for you on his way in. Behind you the tailor says, very brightly, how nice it is to see them both.",
+      "uk": "Виходячи, ви розминаєтеся на порозі з другим сватом. За спиною кравець напрочуд бадьоро каже, як то гарно бачити їх обох разом."
+    }
+  }
+}

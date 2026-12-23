@@ -7,10 +7,10 @@
 // The model is never inside the clock: the page asks for these during a pause or ahead of time.
 //
 // Prompt budgets (characters, a hard cut; the tests check the largest prompt of each call):
-// world 3500, card 2000, talk 3500 (of it at most 600 of memory, RECALL), encounter 1500 (300 of memory), mate 1500,
+// world 3500, card 2000, talk 3500 (of it at most 600 of memory, RECALL), encounter 1500 (300 of memory), guest 1200, mate 1500,
 // party 2500 (600 of memory), banter 1800 (300 of memory), quest 6000; an assembled quest's steps: premise 3500, scene
 // 4500, endings 4800 (measured on the longest inputs in test/quest-tell.test.ts); fill 2000 (Fill empty, a draft the
-// player takes or drops; it uses the `card` kind's model). Output limits leave room for models that think
+// player takes or drops; it uses the `card` kind's model); a field book entry 1500 (the `rumours` kind's model). Output limits leave room for models that think
 // first. The `chronicle` kind is the dm plugin's call and `memory` the memory plugin's; they are listed here because
 // voice keeps every kind's model in `models.json`. A talk and the party chat may take one more pass first: the scan's
 // vector for the recall (`scanVector`), only when the memory has vectors.
@@ -20,8 +20,8 @@
 // Copied from this repository, `plugins/build/plugin.js` (commit a4d08d7, the parent of this slice): `looseJson`,
 // `parseAnswer`, the text cleaner and the route pattern.
 
-export const BUDGET = { world: 3500, realm: 6000, card: 2000, trouble: 1800, talk: 3500, encounter: 1500, mate: 1500, party: 2500, banter: 1800, quest: 6000, questWords: 7000, questPremise: 3600, questScene: 5000, questEnd: 4800, questDesign: 6000, questLayer: 4500, rumours: 1200, recap: 2200, fill: 2000, hero: 1500 };
-export const OUT = { world: 4000, realm: 4000, card: 2500, trouble: 1200, talk: 2000, encounter: 2000, mate: 2500, party: 3000, banter: 2500, quest: 8000, questWords: 6000, questPremise: 2000, questScene: 2400, questEnd: 3000, questDesign: 6000, questLayer: 1200, rumours: 1200, recap: 2000, fill: 2500, hero: 1600 };
+export const BUDGET = { world: 3500, realm: 6000, card: 2000, trouble: 1800, talk: 3500, encounter: 1500, guest: 1200, mate: 1500, party: 2500, banter: 1800, quest: 6000, questWords: 7000, questPremise: 3600, questScene: 5000, questEnd: 4800, questDesign: 6000, questLayer: 4500, rumours: 1200, entry: 1500, recap: 2900, fill: 2000, hero: 1500 };
+export const OUT = { world: 4000, realm: 4000, card: 2500, trouble: 1200, talk: 2000, encounter: 2000, guest: 1000, mate: 2500, party: 3000, banter: 2500, quest: 8000, questWords: 6000, questPremise: 2000, questScene: 2400, questEnd: 3000, questDesign: 6000, questLayer: 1200, rumours: 1200, entry: 800, recap: 2000, fill: 2500, hero: 1600 };
 const ID = /^[a-z][a-z0-9]{0,15}$/;
 // how the player's line may land (land turns it into a deed)
 const TONES = ["warm", "honest", "interest", "rude", "threat", "flirt"];
@@ -29,12 +29,32 @@ const TONES = ["warm", "honest", "interest", "rude", "threat", "flirt"];
 const LANDS = ["well", "flat", "badly"];
 // A social check the page rolled before the line was sent: the intent and the band come from closed lists,
 // and the model is told the outcome so it only words it. Anything else in `check` is ignored.
-export const CHECK_INTENTS = { persuade: "persuade you", flirt: "flirt with you" };
+export const CHECK_INTENTS = { persuade: "persuade you", intimidate: "frighten you into it", deceive: "deceive you", flirt: "flirt with you" };
 const CHECK_BANDS = {
   full: "it works fully: you agree, and gladly",
   yesbut: "it works only in part: you agree, but with a condition or only to part of it",
   nobut: "it does not work, but no harm done: you refuse politely and are not offended",
   miss: "it backfires: you refuse and feel pushed or played; it costs the player your trust",
+};
+// A threat and a lie have words of their own: you give way out of fear, or you never learn it was a lie.
+const THREAT_BANDS = {
+  full: "it works fully: you are frightened and give way, though you hate it",
+  yesbut: "it works only in part: you give way in something small, grudgingly, and will remember it",
+  nobut: "it does not work: you are not frightened and refuse",
+  miss: "it backfires: you refuse in anger and act against the player",
+};
+const LIE_BANDS = {
+  full: "it works fully: you believe the player's words; never hint that they are false",
+  yesbut: "it works only in part: you half believe it, and ask for proof or agree only to a part",
+  nobut: "it does not work: you doubt it and let it pass, without calling it a lie",
+  miss: "it backfires: you see that it is a lie and say so",
+};
+// What a miss brings on top (pass B49), picked and applied by land; the reply only shows it coming.
+const CHECK_TWISTS = {
+  shut: "You end the talk here and want no more words with the player today.",
+  gossip: "You mean to tell everyone around about this: let it show.",
+  fine: "You call the watch, and the player has to pay a small fine: name no sum.",
+  heard: "You mean to warn somebody you both know about the player: name nobody.",
 };
 // A flirt's bands: the same dice, other words. A refusal is allowed and kept.
 const FLIRT_BANDS = {
@@ -43,11 +63,32 @@ const FLIRT_BANDS = {
   nobut: "it does not land, no harm done: you let it pass or turn it aside lightly",
   miss: "it falls flat: you are put off or embarrassed and say so; it cools you toward the player",
 };
+// The game moves no thing by a talk: a yes that hands over an axe would leave the bag empty.
+const NO_GOODS = " Even so, this talk moves no goods and no coins. If the player asks for a thing or for money, you keep it: never say take it. You give way by offering something else in its place: news you know, silence, a good word to others, a promise for later.";
+// What the player asked for before the dice: land gives it on a yes, and the reply says so. `what` and `n` are land's.
+const ASK_GIVES = {
+  news: (c) => `you tell the player of one hidden place they did not know${c.what ? `: ${c.what}` : ""}; the game marks it on their map, so name no other place, no direction and no distance`,
+  price: () => "you agree to better prices for the player for a few days; hand nothing over now",
+  item: (c) => `you give the player one thing for nothing: ${c.what || "a small thing from your shelf"}. Nothing else`,
+  bed: () => "you let the player sleep at the inn here tonight for nothing",
+  loan: (c) => `you lend the player ${c.n} coins now`,
+};
+const ASK_WANTS = { news: "news of a hidden place", price: "better prices", item: "a small thing for nothing", bed: "a free night at the inn", loan: "a loan" };
+const vowWords = (v) => (v.k === "pay" ? `pay you ${v.n} coins` : v.k === "bring" ? `bring you ${v.what || v.base}` : "come back to you");
+function askLine(c) {
+  if (c.band !== "full" && c.band !== "yesbut") return ` They wanted ${ASK_WANTS[c.ask]}: you do not give it.`;
+  return ` What you give: ${ASK_GIVES[c.ask](c)}.${c.vow ? ` In return the player has to ${vowWords(c.vow)} within ${c.vow.days} days: say this condition plainly, and no other.` : ""}`;
+}
+const cleanVow = (v) => (v && typeof v === "object" && ["back", "pay", "bring"].includes(v.k) ? { k: v.k, n: Math.max(0, Math.round(Number(v.n) || 0)), days: Math.max(1, Math.min(14, Math.round(Number(v.days) || 1))), what: text(v.what, 40) } : null);
 export function cleanCheck(raw) {
   if (!raw || typeof raw !== "object") return null;
   const intent = typeof raw.intent === "string" && Object.prototype.hasOwnProperty.call(CHECK_INTENTS, raw.intent) ? raw.intent : null;
   const band = typeof raw.band === "string" && Object.prototype.hasOwnProperty.call(CHECK_BANDS, raw.band) ? raw.band : null;
-  return intent && band ? { intent, band } : null;
+  const twist = band === "miss" && intent !== "flirt" && typeof raw.twist === "string" && Object.prototype.hasOwnProperty.call(CHECK_TWISTS, raw.twist) ? raw.twist : null;
+  if (!intent || !band) return null;
+  const ask = intent !== "flirt" && typeof raw.ask === "string" && Object.prototype.hasOwnProperty.call(ASK_GIVES, raw.ask) ? raw.ask : null;
+  const vow = ask ? cleanVow(raw.vow) : null;
+  return { intent, band, ...(twist ? { twist } : {}), ...(ask ? { ask, what: text(raw.what, 40), n: Math.max(0, Math.round(Number(raw.n) || 0)), ...(vow ? { vow } : {}) } : {}) };
 }
 /** A flirt the player may be hinting at: the dice are already cast, the voice decides only whether the line
  *  is a flirt at all. Only a band, never anything else from the page. */
@@ -63,7 +104,7 @@ const VIBE_LINES = {
   charmed: "The player has charmed you in this talk: you may share something you would not tell a stranger.",
 };
 export const vibeLine = (v) => (typeof v === "string" && Object.prototype.hasOwnProperty.call(VIBE_LINES, v) ? VIBE_LINES[v] : "");
-export const checkLine = (check) => `The player tries to ${CHECK_INTENTS[check.intent]}. The outcome is already decided by dice: ${(check.intent === "flirt" ? FLIRT_BANDS : CHECK_BANDS)[check.band]}. Word that outcome in character; do not change it.`;
+export const checkLine = (check) => `The player tries to ${CHECK_INTENTS[check.intent]}. The outcome is already decided by dice: ${({ flirt: FLIRT_BANDS, intimidate: THREAT_BANDS, deceive: LIE_BANDS }[check.intent] || CHECK_BANDS)[check.band]}.${check.twist ? ` ${CHECK_TWISTS[check.twist]}` : ""} Word that outcome in character; do not change it.${check.ask ? askLine(check) : check.intent !== "flirt" && (check.band === "full" || check.band === "yesbut") ? NO_GOODS : ""}`;
 const SAVE_ID = /^[a-z][a-z0-9]{0,19}$/;
 const TERRAIN = { ".": "open fields", f: "forest", h: "hills", s: "marsh", m: "mountains", "^": "bare rock", w: "water" };
 
@@ -243,7 +284,9 @@ const troubleFact = (p, seek = true) => {
 };
 const personName = (words, p) => text((words.people && words.people[p.id] && words.people[p.id].name) || p.name, 60);
 const placeName = (words, p) => text((words.places && words.places[p.id] && words.places[p.id].name) || p.name, 50);
-const bandName = (words, band) => text((words.band && words.band.name) || band.name, 60);
+// the model's band words name the start province's band; another province's goes by its own (as the page's)
+const startBand = (st) => { const pv = st.province || {}; return !(pv.id && pv.world && pv.id !== pv.world.start); };
+const bandName = (words, st) => text((startBand(st) && words.band && words.band.name) || st.band.name, 60);
 // another adventuring company: a copy of the DM plugin's companyName
 const companyName = (words, c) => text((words.companies && words.companies[c.id] && words.companies[c.id].name) || c.name, 60);
 
@@ -549,7 +592,7 @@ export function knownNames(st, words) {
   for (const p of st.places || []) names.push(placeName(w, p), p.name);
   if (w.province && w.province.name) names.push(w.province.name);
   if (st.province && st.province.name) names.push(st.province.name);
-  if (st.band) names.push(bandName(w, st.band));
+  if (st.band) names.push(bandName(w, st));
   if (st.party && st.party.name) names.push(st.party.name);
   const set = new Set();
   for (const n of names) for (const t of String(n || "").match(WORD) || []) if (t.length > 1) set.add(t.toLowerCase());
@@ -793,7 +836,7 @@ function worldNameStems(st, words) {
   };
   for (const p of st.people || []) add(personName(words, p));
   for (const p of st.places || []) if (p.name) add(placeName(words, p));
-  if (st.band) add(bandName(words, st.band));
+  if (st.band) add(bandName(words, st));
   return out;
 }
 const DEED_LOUD_SETTLED = ["town", "village", "castle", "fortress"];
@@ -958,15 +1001,46 @@ function pastFact(past, known, room, story = "", arcs = []) {
 }
 function recapAsk(name, lines, known, waiting) {
   const talk = lines.map((h) => `${h.who === "me" ? "PLAYER" : "YOU"}: ${brief(h.text, 120)}`);
-  while (talk.length > 2 && talk.join("\n").length > bud("recap") - 1100) talk.shift();
+  // over the budget the oldest line goes, and a line that may hold a promise last
+  while (talk.length > 2 && talk.join("\n").length > bud("recap") - 1800) {
+    const i = talk.findIndex((x) => !(x.startsWith("PLAYER") && PROMISING.test(x)));
+    talk.splice(Math.max(0, i), 1);
+  }
   return [
     `You are ${name}. Keep your own memory of the player. "recap": this talk in at most two short sentences: what was asked, promised or learned. "known": everything you know of the player, at most 50 words: your note so far, updated; keep names, promises, debts and what they did; drop small talk. Say who said what. Add nothing that was not said.`,
     `Your note so far: ${known || "-"}`,
     waiting.length ? `Earlier talks not yet in the note:\n${waiting.map((x) => x.text).join("\n")}` : "",
     `This talk:\n${talk.join("\n")}`,
-    `JSON shape: {"recap": "", "known": ""}`,
+    `"promise": only if the PLAYER plainly promised you one of these, else null: {"k": "back" (to return to you), "pay" (a sum of coins they named) or "bring" (one of: ${VOW_GOODS.join(", ")}), "n": coins, "thing": "", "days": how many they gave, or 3, "quote": their exact words}. A wish, a maybe or your own request is no promise. "words": the one line of the PLAYER you will not forget, or null: {"k": "promise", "insult", "threat" or "kindness", "quote": their exact words}. Most talks have none.`,
+    `JSON shape: {"recap": "", "known": "", "promise": null, "words": null}`,
   ].filter(Boolean).join("\n");
 }
+// A copy of land's list (plugins cannot import).
+export const VOW_GOODS = ["provisions", "drink", "herbs", "bandage", "honey", "salve", "wool", "hide", "fur", "cloth"];
+const plainWords = (s) => String(s || "").toLowerCase().replace(/[^a-zа-яёіїєґ0-9]+/g, " ").trim();
+/** What the recap found in the player's words, for land (`noteWords`). A quote counts only when the player said it: it is
+ *  looked up in their lines; a promised sum must stand in the quote. */
+export function cleanFound(j, lines) {
+  const mine = lines.filter((h) => h.who === "me").map((h) => ` ${plainWords(h.text)} `);
+  const quote = (x) => {
+    const q = x && typeof x === "object" ? text(x.quote, 120).replace(/^["'«“]+|["'»”]+$/g, "") : "";
+    const w = plainWords(q);
+    return w.length >= 6 && mine.some((m) => m.includes(` ${w} `)) ? q : "";
+  };
+  const out = {};
+  const pr = j && j.promise, wo = j && j.words;
+  const pq = quote(pr);
+  if (pq && ["back", "pay", "bring"].includes(pr.k)) {
+    const n = Math.round(Number(pr.n) || 0);
+    const days = Math.max(1, Math.min(14, Math.round(Number(pr.days) || 3)));
+    if (pr.k === "back" || (pr.k === "pay" && n > 0 && pq.match(/\d+/g)?.includes(String(n))) || (pr.k === "bring" && VOW_GOODS.includes(pr.thing))) out.vow = { k: pr.k, days, q: pq, ...(pr.k === "pay" ? { n } : {}), ...(pr.k === "bring" ? { base: pr.thing } : {}) };
+  }
+  const wq = quote(wo);
+  if (wq && ["promise", "insult", "threat", "kindness"].includes(wo.k)) out.words = { k: wo.k, q: wq };
+  return out.vow || out.words ? out : null;
+}
+// Words that may be a promise: a talk of one line is worth the call then.
+const PROMISING = /обіця|клян|присяг|даю слово|поверн|принес|заплачу|віддам|promise|swear|my word|i(?:'| wi)ll (?:be back|return|come back|bring|pay)/i;
 
 // ---------- a job asked for in a talk ----------
 // The page sends the villages land lets this giver name (`body.job.places`), only when land allows a job now. The model may
@@ -1119,6 +1193,25 @@ export function mateFact(p) {
   return `You are the player's companion: you travel in their small party, share the camp and the fights, and speak to them informally, as a comrade. The two of you talk apart from the others now. How you stand with them: ${TIER_EN[tierOf(bond) + 5]}${mix === "strangers" || mix === "unsettled" ? "" : `; what you feel: ${MIX_EN[mix]}`}.`;
 }
 /** Today's talk prompt as one user message ("Classic"). The parts it was built from, after every cut, are in `talkPlan`. */
+// What the player promised this person and the words of theirs that stay with them (passes A4 and B25), from land's
+// `st.vows` and `st.words`; a broken word or an insult to somebody of the same place is heard of for two weeks.
+const WORDS_SAID = { promise: "The player once promised you", insult: "The player once insulted you", threat: "The player once threatened you", kindness: "The player once told you kindly", broken: "The player broke their promise to you", kept: "The player kept their promise to you" };
+export function wordsFact(st, p, words) {
+  const out = [];
+  const v = (st.vows || []).find((x) => x.who === p.id);
+  const mine = st.words && st.words[p.id];
+  const quoted = (q) => (q ? `: "${brief(q, 90)}"` : "");
+  if (v) {
+    const left = Math.max(1, Math.ceil((v.due - st.clock.t) / 1440));
+    out.push(`The player still owes you a promise: to ${vowWords({ ...v, what: v.base })}, ${left} ${left === 1 ? "day" : "days"} left${v.q ? `. Their words${quoted(v.q)}` : ""}.`);
+  }
+  if (mine && WORDS_SAID[mine.k] && !(v && mine.k === "promise")) out.push(`${WORDS_SAID[mine.k]}${quoted(mine.q)}. Throw it back at them if it fits.`);
+  if (!out.length) {
+    const hit = Object.entries(st.words || {}).find(([id, w]) => id !== p.id && (w.k === "broken" || w.k === "insult") && st.clock.t - w.t < 14 * 1440 && (personOf(st, id) || {}).place === p.place && p.place);
+    if (hit) out.push(`You have heard that the player ${hit[1].k === "broken" ? "broke a promise to" : "insulted"} ${personName(words, personOf(st, hit[0]))}${quoted(hit[1].q)}.`);
+  }
+  return out.join(" ");
+}
 function talkAsk(...args) {
   return talkPlan(...args).text;
 }
@@ -1155,7 +1248,8 @@ function talkPlan(st, grid, p, words, card, history, said, topic, lore, past, kn
   const talkRules = [plainTalk ? PLAIN_LINE : "", waits ? SEEK_WAIT : "", PATIENCE_LINES[patience] || ""].filter(Boolean);
   // the pieces both layouts use (Classic joins them in this order; a talk preset lays them out its own way)
   const who = { name: personName(words, p), role: text((mate && MATE_TYPE[p.fighter?.type]) || roleOf(p, st), 30), sex: selfSex(p).trim(), look: field(c.look || "-", 100), manner: field(c.manner || p.traits.join(", "), 100), wants: field(c.wants || "-", 100), speech: field(c.speech || "plain", 80), fears: c.fears ? field(c.fears, 80) : "", background: c.backstory ? field(c.backstory, 160) : "" };
-  const relation = mate ? mateFact(p) : relationFact(st, p);
+  let relation = mate ? mateFact(p) : relationFact(st, p);
+  const wordsSaid = mate ? "" : wordsFact(st, p, words);
   const heart = heartLine(st, p, spice);
   const giftSaid = gift ? giftLine(gift) : "";
   const hintSaid = hint && !check && !minorOf(p) ? hintLine(hint) : "";
@@ -1184,6 +1278,8 @@ function talkPlan(st, grid, p, words, card, history, said, topic, lore, past, kn
     ...talkRules,
     `Reply in character, no game terms. ${TALK_PROSE_LINE}${offer && seek ? "" : ` ${NO_ASK_LINE}`} ${genderTalk(st)} ${plainTalk ? PLAIN_OPTIONS : OPTIONS_ASK} "tone" is how the player's line treats you, one of: warm, honest, interest, flirt, rude, threat, none. "land" is how it lands on you, by who you are and what you remember: well, flat or badly. JSON shape: {"reply": "", "options": ["", "", ""], "tone": "none", "land": "flat"${patience === "last" ? ', "bye": false' : ""}${offer && seek ? ', "job": null' : ""}${handIn ? ', "reward": ""' : ""}${petWanted(p) ? ', "pet": ""' : ""}}${petWanted(p) ? ' If it comes naturally, you may give the player a pet name of your own: one or two words in the language of the talk in "pet", else leave it empty.' : ""}`,
   ].filter(Boolean);
+  // promises and remembered words stand with the relation, when the reply rules still fit after them
+  if (wordsSaid && lines.join("\n").length + wordsSaid.length + 1 <= bud("talk") - 60) lines[lines.indexOf(relation)] = relation = `${relation} ${wordsSaid}`;
   // A decided check and the reply rules must fit: the guild master's job list gives way, from its end, then the rumours.
   if (p.role === "guildmaster") {
     let n = jobs.length, news = 3;
@@ -1661,24 +1757,60 @@ export function fameFact(st, p) {
   const ill = f.bad ? " The talk about them is ill: people distrust them." : "";
   return `The player is ${FAME_EN[Math.max(0, Math.min(4, f.tier))]}.${call}${ill}${seek} Let it shape how you meet them.`;
 }
+// ---------- a guest: somebody the party sees to a place ----------
+// Land picks who they are, how they are met and where they are bound; the model gives a name and their own words. The
+// keys are land's GUEST_KINDS (test/guest.test.ts compares them).
+export const GUEST_WORDS = {
+  pilgrim: "a pilgrim with a hurt ankle", peddler: "a peddler who was robbed of the goods", herder: "a shepherd who followed a stray sheep and got lost",
+  woodcutter: "a woodcutter with an axe wound in the leg", copyist: "a copyist who came for old inscriptions and lost the way back", cook: "a cook whom a caravan left behind",
+  midwife: "a midwife called to a birth", elder: "an old person on the way to a daughter", apprentice: "a grown apprentice on the way to a new master",
+  fiddler: "a fiddler hired for a wedding", heir: "an heir on the way to an inherited house", courier: "a messenger with a letter for one pair of hands",
+};
+const guestKind = (g) => (g && Object.prototype.hasOwnProperty.call(GUEST_WORDS, g.kind) ? GUEST_WORDS[g.kind] : null);
+const guestOnRoad = (st, words) => {
+  const g = st.guest, to = g && guestKind(g) ? placeOf(st, g.to) : null;
+  return (to ? ` With them walks ${text(g.name, 40)}, ${guestKind(g)}, whom they are seeing to ${placeName(words, to)}.` : "") + caravanOnRoad(st, words);
+};
+// The caravan the party guards for pay: it is there in every meeting on the way.
+const caravanOnRoad = (st, words) => {
+  const to = st.escort ? placeOf(st, st.escort.to) : null;
+  return to ? ` They are guarding a merchant's caravan bound for ${placeName(words, to)}; its wagon is with them.` : "";
+};
+export function guestAsk(st, g, words) {
+  const to = placeOf(st, g.to), from = placeOf(st, g.from);
+  const site = (st.sites || []).find((x) => x.id === g.site);
+  const W = (p) => (words.places && words.places[p.id] && words.places[p.id].words) || "";
+  return clip([
+    `A stranger asks a party of travellers to see them safely to ${to ? `${placeName(words, to)}, ${aKindWord(to, st)}` : "the nearest town"}. ${to ? field(W(to), 160) : ""}`,
+    `The stranger: ${guestKind(g)}, ${g.sex === "f" ? "a woman" : "a man"}. ${site ? `The party found them, alone, at this spot: ${text(site.name, 40)}.` : from ? `They are asking in ${placeName(words, from)}, ${aKindWord(from, st)}.` : ""} They pay little, they do not fight, and they are nobody important.`,
+    `"name": a first name and a surname or byname that fit this land and this person. "story": what they say to the party, first person, two or three short sentences, at most 220 characters: how they came to be in this trouble and why they do not go alone, with one odd, concrete detail and some dry humour. No promise of treasure, no prophecy, no crime of theirs, no coins or days named. When the language shows the speaker's gender in the past tense, use the right one.`,
+    `JSON shape: {"name": "", "story": ""}`,
+  ].join("\n"), bud("guest"));
+}
+export const cleanGuestWords = (j) => {
+  const name = j ? text(j.name, 40) : "", story = j ? sentenceCut(j.story, 240) : "";
+  return story ? { ...(name && !/[\d<>{}[\]]/.test(name) ? { name } : {}), story } : null;
+};
+
 function encounterAsk(st, grid, words, remember) {
   const past = remember && remember.length ? `\nWhat the band remembers of this party:\n${remember.join("\n")}` : "";
   const ps = st.pause;
   const at = st.party.at;
   const when = timeOfDay(st.clock.t);
   const ground = TERRAIN[grid.rows[at[1]][at[0]]] || "open ground";
-  const band = bandName(words, st.band);
+  const band = bandName(words, st);
+  const guest = guestOnRoad(st, words);
   if (ps.kind === "band") {
     const l = personOf(st, st.band.leader);
-    return clip(`On the road, a band of raiders meets the party: ${partyWords(st)}. Ground: ${ground}, time: ${when}.\nThe band: ${band}, about ${st.band.size} people. Their leader: ${l ? `${personName(words, l)}, ${text(l.traits.join(", "), 100)}` : "unknown"}.${past}\n${meetFact(st)} ${stanceFact(st, "band", "The band's")}\nWrite the moment of meeting. ${genderLine(st)} ${NO_DATES} JSON shape: {"scene": "two or three sentences: what the traveller sees", "line": "the leader's first words, one sentence"}`, bud("encounter") - 50);
+    return clip(`On the road, a band of raiders meets the party: ${partyWords(st)}.${guest} Ground: ${ground}, time: ${when}.\nThe band: ${band}, about ${st.band.size} people. Their leader: ${l ? `${personName(words, l)}, ${text(l.traits.join(", "), 100)}` : "unknown"}.${past}\n${meetFact(st)} ${stanceFact(st, "band", "The band's")}\nWrite the moment of meeting. ${genderLine(st)} ${NO_DATES} JSON shape: {"scene": "two or three sentences: what the traveller sees", "line": "the leader's first words, one sentence"}`, bud("encounter") - 50);
   }
   if (ps.kind === "raid") {
     const v = placeOf(st, ps.place);
     return clip(`Raiders storm a village at night. At its inn sleeps the party: ${partyWords(st)}. Time: ${when}. The village: ${v ? placeName(words, v) : "a village"}. The band: ${band}, about ${st.band.size} people.${past}\nWrite the moment the traveller wakes. ${genderLine(st)} ${NO_DATES} JSON shape: {"scene": "two or three sentences: what the traveller hears and sees"}`, bud("encounter") - 50);
   }
-  if (ps.kind === "beasts") return clip(`${{ boars: "Wild boars notice", vermin: "A swarm of vermin notices", dead: "The walking dead notice", monsters: "A monster of old tales notices" }[ps.family] || "Wild beasts notice"} the party: ${partyWords(st)}. Ground: ${ground}, time: ${when}.\nWrite the moment. ${genderLine(st)} ${NO_DATES} JSON shape: {"scene": "two or three sentences: what the traveller sees and hears"}`, bud("encounter") - 50);
+  if (ps.kind === "beasts") return clip(`${{ boars: "Wild boars notice", vermin: "A swarm of vermin notices", dead: "The walking dead notice", monsters: "A monster of old tales notices" }[ps.family] || "Wild beasts notice"} the party: ${partyWords(st)}.${caravanOnRoad(st, words)}${ps.escort ? " The beasts go for the caravan." : ""} Ground: ${ground}, time: ${when}.\nWrite the moment. ${genderLine(st)} ${NO_DATES} JSON shape: {"scene": "two or three sentences: what the traveller sees and hears"}`, bud("encounter") - 50);
   const p = personOf(st, ps.person);
-  return clip(`On the road the party meets another person. The party: ${partyWords(st)}. Ground: ${ground}, time: ${when}.\nThe other person: ${p ? `${personName(words, p)}, ${text(p.traits.join(", "), 100)}` : "a wanderer"}.\nWrite the moment. ${genderLine(st)} ${NO_DATES} JSON shape: {"scene": "two sentences: what the traveller sees", "line": "their first words, one sentence"}`, bud("encounter") - 50);
+  return clip(`On the road the party meets another person. The party: ${partyWords(st)}.${guest} Ground: ${ground}, time: ${when}.\nThe other person: ${p ? `${personName(words, p)}, ${text(p.traits.join(", "), 100)}` : "a wanderer"}.\nWrite the moment. ${genderLine(st)} ${NO_DATES} JSON shape: {"scene": "two sentences: what the traveller sees", "line": "their first words, one sentence"}`, bud("encounter") - 50);
 }
 
 // ---------- the party: companions' cards, the party chat and short barks ----------
@@ -2458,7 +2590,7 @@ function dmNews(st, words, placeId, known) {
     const whoName = who ? personName(words, who) : "";
     const at = known.get(f.k === "clue" ? f.clue : r.w || f.where);
     const co = f.co ? (st.companies || []).find((c) => c.id === f.co) : null;
-    const fact = { k: f.k, id: f.id, who: whoName, place: at ? placeName(words, at) : "", band: bandName(words, st.band), ...(f.good ? { good: f.good } : {}), ...(co ? { co: companyName(words, co) } : {}) };
+    const fact = { k: f.k, id: f.id, who: whoName, place: at ? placeName(words, at) : "", band: bandName(words, st), ...(f.good ? { good: f.good } : {}), ...(co ? { co: companyName(words, co) } : {}) };
     if ((f.k === "raid" || f.k === "burn" || f.k === "clue" || f.k === "delve" || f.k === "lairtaken" || ECON_RUMOURS.includes(f.k)) && !at) continue;
     if ((f.k === "burn" || f.k === "muster" || f.k === "hunt") && !whoName) continue;
     out.push(fact);
@@ -2552,10 +2684,41 @@ export function rumoursAsk(st, words, facts, placeId) {
   );
 }
 // a line that names a place the party has not found would give it away
+const hiddenNames = (st, words) => st.places.filter((p) => !p.found).flatMap((p) => [placeName(words, p), p.name]).filter(Boolean).map((n) => n.toLowerCase());
 export function cleanRumours(j, st, words) {
-  const hidden = st.places.filter((p) => !p.found).flatMap((p) => [placeName(words, p), p.name]).filter(Boolean).map((n) => n.toLowerCase());
+  const hidden = hiddenNames(st, words);
   const lines = (j && Array.isArray(j.lines) ? j.lines : []).map((l) => text(l, 160)).filter(Boolean).slice(0, 3);
   return lines.length >= 2 && !lines.some((l) => hidden.some((n) => l.toLowerCase().includes(n))) ? lines : null;
+}
+
+// ---------- the field book ----------
+// An entry's text (a person, a group or a place), worded once per level of knowledge and kept in `words.field`; the page
+// shows its own plain sentences until then, and for good when the model fails. The page sends the facts the
+// player may already see, and the prompt carries those and nothing else of the world: what a prompt never held cannot
+// leak. `st.field` is never read in this plugin, here or anywhere: the player's private notes live there
+// (`st.field.notes`) and must never reach a prompt.
+const ENTRY_KEY = /^(?:person|group|place):[a-z][a-z0-9._-]{0,60}$/;
+const ENTRY_LEVELS = 3;
+export const cleanFacts = (raw) => (Array.isArray(raw) ? raw : []).filter((f) => typeof f === "string").map((f) => text(f, 200)).filter(Boolean).slice(0, 12);
+export function entryAsk({ name, kind, facts }) {
+  const head = [`An entry in the party's own field book: ${text(name, 60)}${text(kind, 60) ? `, ${text(kind, 60)}` : ""}.`, "This is all the party knows:"];
+  const tail = [
+    'Write the entry as one paragraph of 2 to 3 sentences, at most 320 characters, in the hand of the traveller who keeps the book: plain, concrete, "we" for the party.',
+    'Use only the facts above. Add no names, places, events, numbers, secrets or causes that are not listed. What is hearsay there ("they say", "heard") stays hearsay. No advice to the reader.',
+    'JSON: {"text": ""}',
+  ];
+  // Twelve long facts pass the budget: whole facts go, from the last (the page lists the most telling first). A fact cut
+  // in half could lose its "they say", and the rules after the list must stay.
+  const lines = facts.map((f) => `- ${f}`);
+  while (lines.length > 1 && [...head, ...lines, ...tail].join("\n").length > bud("entry")) lines.pop();
+  return clip([...head, ...lines, ...tail].join("\n"), bud("entry"));
+}
+// A place the party has not found may be named only when the facts name it already (a road sign, a rumour).
+export function cleanEntry(j, facts, st, words) {
+  const said = j && typeof j.text === "string" ? sentenceCut(j.text, 400) : "";
+  if (said.length < 20) return null;
+  const low = said.toLowerCase(), told = facts.join("\n").toLowerCase();
+  return hiddenNames(st, words).some((n) => low.includes(n) && !told.includes(n)) ? null : said;
 }
 
 // ---------- what voice adds to the memory ----------
@@ -2896,6 +3059,14 @@ function route(req, host) {
     if (!trouble) return plain(failed());
     return { status: 200, json: { trouble } };
   }
+  if (act === "guest") {
+    const g = [st.pause && st.pause.kind === "guest" ? st.pause.guest : null, st.guestAsk, st.guest].find((x) => x && x.id === body.guest);
+    if (!g || !guestKind(g)) return bad(404, "no such guest");
+    if (body.plain) return plain();
+    if (!r) return ask(guestAsk(st, g, words), OUT.guest, "card");
+    const guest = cleanGuestWords(parseAnswer(r));
+    return guest ? { status: 200, json: { guest } } : plain(failed());
+  }
   // Fill empty: ask for a draft of the blank fields (step "ask"), then take it (`accept`, all or some fields) or drop it
   // (`discard`). Only an accept writes the card, and only into fields that are still blank.
   if (act === "fill") {
@@ -2985,7 +3156,7 @@ function route(req, host) {
     const reward = handIn && handIn.rewards.some((x) => x.id === j.reward) ? j.reward : null;
     // the whole of this window's talk, not only the lines the prompt was given
     const kept = !talk ? hist : fresh ? [] : stored;
-    writeJson(host, file, kept.concat([{ who: "me", text: said }, { who: "them", text: reply }]).slice(-12));
+    writeJson(host, file, kept.concat([{ who: "me", text: said }, { who: "them", text: reply }]).slice(-40)); // the whole talk: a promise may stand at its start
     if (talk) {
       writeJson(host, recapFile, { ...recaps, [p.id]: { open: talk, past } });
       if (rec.known && knownOf(mem, { known: "" }, p.id) === "") writeKnown(host, id, p.id, rec.known); // an older save's note moves
@@ -3023,18 +3194,19 @@ function route(req, host) {
     const code = plainRecap(lines, st.lang);
     if (!code) return { status: 200, json: { recap: null } };
     const waiting = rec.past.filter((x) => !x.kept);
-    const keep = (line, note) => {
+    const keep = (line, note, found = null) => {
       const past = addRecap(rec.past, st.clock.t, line, talk).map((x) => (note ? { ...x, kept: true } : x));
       writeJson(host, recapFile, { ...recaps, [p.id]: { open: rec.open, past } });
       const was = knownOf(mem, rec, p.id);
       if (note || (was && knownOf(mem, { known: "" }, p.id) === "")) writeKnown(host, id, p.id, note || was);
-      return { status: 200, json: { recap: brief(line, 220) } };
+      return { status: 200, json: { recap: brief(line, 220), ...(found ? { found } : {}) } };
     };
     // one exchange is short enough to keep as it was said, with no call, until one would drop out unnoted
-    if (body.plain || (lines.filter((h) => h.who === "me").length < 2 && waiting.length < RECAPS - 1)) return keep(code);
+    const own = lines.filter((h) => h.who === "me");
+    if (body.plain || (own.length < 2 && waiting.length < RECAPS - 1 && !own.some((h) => PROMISING.test(h.text)))) return keep(code);
     if (!r) return ask(recapAsk(personName(words, p), lines, knownOf(mem, rec, p.id), waiting), OUT.recap, "memory");
     const j = parseAnswer(r);
-    return keep((j && text(j.recap, 300)) || code, j ? brief(text(j.known, 600), KNOWN_MAX) : "");
+    return keep((j && text(j.recap, 300)) || code, j ? brief(text(j.known, 600), KNOWN_MAX) : "", cleanFound(j, lines));
   }
   if (act === "encounter") {
     if (!st.pause) return bad(409, "nothing is happening");
@@ -3191,6 +3363,25 @@ function route(req, host) {
     words.rumours = { ...(words.rumours || {}), [here.id]: { day, lines } };
     writeJson(host, wordsFile, words);
     return { status: 200, json: { lines } };
+  }
+  // the field book's entry: a higher level of knowledge is worded anew, a lower one reads what is stored
+  if (act === "entry") {
+    const key = typeof body.key === "string" ? body.key : "";
+    if (!ENTRY_KEY.test(key)) return bad(400, "bad key");
+    const name = text(body.name, 60), facts = cleanFacts(body.facts);
+    if (!name || !facts.length) return bad(400, "name and facts required");
+    const level = Math.max(0, Math.min(ENTRY_LEVELS, Math.trunc(Number(body.level)) || 0));
+    const have = words.field && words.field[key];
+    if (have && have.level >= level) return { status: 200, json: { text: have.text } };
+    if (body.plain) return plain();
+    // the `rumours` kind's model: the same small retelling of given lines, so it needs no line of its own in the settings
+    if (!r) return ask(entryAsk({ name, kind: text(body.kind, 60), facts }), OUT.entry, "rumours");
+    // the entry's own name was sent by the page too, so it may stand in the text even when it is a place only heard of
+    const told = cleanEntry(parseAnswer(r), [name, ...facts], st, words);
+    if (!told) return plain(failed());
+    words.field = { ...(words.field || {}), [key]: { level, text: told } };
+    writeJson(host, wordsFile, words);
+    return { status: 200, json: { text: told } };
   }
   return bad(404, "no such route");
 }

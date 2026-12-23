@@ -1,0 +1,94 @@
+{
+  "id": "the-fortune-tellers-stranger",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The fortune teller's stranger", "uk": "Чужинець, якого наворожили" },
+  "asker": { "en": "A girl with a packed bundle", "uk": "Дівчина з напакованим клунком" },
+  "trouble": {
+    "en": "The fortune teller said I'd marry the first stranger to come by. That's you. Don't argue, it's fate. My bundle is packed. Who exactly I'm marrying, I'll decide on the road.",
+    "uk": "Ворожка сказала, що я вийду за першого ж чужинця, який тут з'явиться. Це ви. Не сперечайтеся, це доля. Клунок у мене зібраний. За кого саме виходжу, вирішу дорогою."
+  },
+  "truth": {
+    "en": "She paid the fortune teller her grandmother's earrings to say it, to have a reason her parents would swallow for leaving. She wants to learn weaving in town, and they would never let a girl go alone.",
+    "uk": "Вона віддала ворожці бабусині сережки, щоб та це сказала: так батьки хоч якось погодяться її відпустити. Вона хоче вчитися ткацтва в місті, а самій дівчині піти ніхто б не дозволив."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The girl stands square in the road, a bundle on her shoulder, and looks you over like a buyer at a fair. Behind her the whole village leans over its fences. From a smoky hut where the street runs out the fortune teller watches too, and when she sees you looking, she tucks something into her apron.",
+        "uk": "Дівчина стоїть посеред дороги з клунком на плечі й оглядає вас, як покупець на ярмарку. За нею через тини перехилилося все село. Від задимленої хати в кінці вулиці дивиться й ворожка, а помітивши ваш погляд, ховає щось у фартух."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the fortune teller for your own fortune", "uk": "Попросити ворожку поворожити й вам" },
+          "approach": "deceit", "stake": "coins", "gives": "clue", "risks": "suspected",
+          "good": { "en": "She reads your palm in a hurry and promises you a long road. In her apron pocket glint a pair of old silver earrings, far too fine for her.", "uk": "Вона поспіхом дивиться на вашу долоню й обіцяє далеку дорогу. У кишені її фартуха поблискують старі срібні сережки, аж надто гарні як на неї." },
+          "bad": { "en": "She takes your coin, studies your palm and announces that you will meet a girl with a bundle. Then she shuts the door.", "uk": "Вона бере монету, роздивляється долоню й оголошує, що ви зустрінете дівчину з клунком. Тоді зачиняє двері." }
+        },
+        {
+          "label": { "en": "Ask the girl what she'd do in the wide world", "uk": "Спитати дівчину, що вона робитиме в широкому світі" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She lights up and forgets she is meant to be getting married: looms, she says, big ones, and patterns nobody here has seen. Then she remembers and adds, “And a husband.”", "uk": "Вона аж сяє й забуває, що збирається заміж: верстати, каже, великі, і візерунки, яких тут ніхто не бачив. Тоді згадує й додає: «І чоловік»." }
+        },
+        { "label": { "en": "Tell her you are spoken for, all of you", "uk": "Сказати, що ви вже засватані, всі до одного" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Her mother arrives at a run with a wet cloth in her hand, her father behind her, slowly, with a face like a shut gate. The mother wants your oath that you will go away. The father wants to know what you do for bread. The girl says fate does not need anybody's oath.",
+        "uk": "Прибігає мати з мокрою ганчіркою в руці, а за нею поволі батько, з обличчям, як зачинена брама. Мати вимагає, щоб ви присяглися, що підете геть. Батько хоче знати, чим ви заробляєте на хліб. Дівчина каже, що долі нічиї присяги не потрібні."
+      },
+      "options": [
+        {
+          "label": { "en": "Calm the mother down", "uk": "Заспокоїти матір" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "The mother sits on the bench and cries into the cloth, and says she always knew this girl would not stay. Then she asks whether you eat properly on the road.", "uk": "Мати сідає на лаву, плаче в ганчірку й каже, що завжди знала: ця дівка не всидить. Тоді питає, чи ви хоч у дорозі нормально їсте." },
+          "bad": { "en": "Every word of yours sounds to her like a matchmaker's. Now mother and daughter are shouting at each other, and the father at you.", "uk": "Кожне ваше слово звучить для неї, як сватання. Тепер мати з донькою кричать одна на одну, а батько на вас." }
+        },
+        {
+          "label": { "en": "Peek into the bundle while they argue", "uk": "Зазирнути в клунок, поки вони сперечаються" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "There is no dowry linen in it: a weaver's shuttle, a spindle, bread for the road and one clean shirt. Nobody packs like that for a wedding.", "uk": "Жодного посагу там нема: човник, веретено, хліб на дорогу й одна чиста сорочка. На весілля так не збираються." },
+          "bad": { "en": "The girl slaps your hand without even looking round. “The bride's things are not for the groom,” she says, and the fences laugh.", "uk": "Дівчина, навіть не обертаючись, б'є вас по руці. «Речі молодої не для молодого», каже вона, і всі тини сміються." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The girl leads you behind the well. Yes, she paid the fortune teller, with her grandmother's earrings. In town there is a weaver who takes girls to learn, but who here would let a girl go alone? With a husband, though, nobody argues: fate is fate.",
+        "uk": "Дівчина відводить вас за криницю. Так, вона заплатила ворожці, бабусиними сережками. У місті є ткаля, що бере дівчат на науку, але хто тут відпустить дівчину саму? А з чоловіком ніхто й слова не скаже: доля є доля."
+      },
+      "options": [
+        {
+          "label": { "en": "Make the fortune teller give back the earrings", "uk": "Змусити ворожку віддати сережки" },
+          "approach": "intimidation", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The fortune teller hands them over with a sigh. “The fortune was true enough,” she grumbles. “Leave she will.”", "uk": "Ворожка віддає їх, зітхнувши. «А наворожила я правду», бурчить вона. «Піти вона таки піде»." },
+          "bad": { "en": "She sets her cat on you, and the cat has views. You leave with scratches and without the earrings.", "uk": "Вона нацьковує на вас кота, а кіт має свою думку. Ви йдете подряпані й без сережок." }
+        },
+        {
+          "label": { "en": "Promise to keep her secret", "uk": "Пообіцяти зберегти її таємницю" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She spits on her palm and holds it out, the way the boys do. Then she remembers she is a bride, blushes, and offers it again more daintily.", "uk": "Вона плює на долоню й простягає її, як роблять хлопці. Тоді згадує, що вона ж наречена, червоніє й простягає ще раз, уже чемніше." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The village gathers at the gate to see the bride off, or to stop her; it is not yet clear which. The girl stands with her bundle, her parents on either side, the fortune teller on her doorstep. Everyone waits to hear when the wedding is.",
+      "uk": "Село збирається біля воріт: чи то проводжати молоду, чи то не пускати, ще не ясно. Дівчина стоїть із клунком, батьки обабіч, ворожка на своєму порозі. Усі чекають, коли ж ви скажете про весілля."
+    },
+    "options": [
+      { "label": { "en": "Have the fortune teller read again, before everyone", "uk": "Хай ворожка поворожить ще раз, при всіх" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Tell the parents the truth and ask them to let her go", "uk": "Сказати батькам правду й попросити її відпустити" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Walk her to the crossroads and no farther", "uk": "Провести її до роздоріжжя, і не далі" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "In the end the father says he would rather lose her to a loom than to strangers. The mother packs a second shirt into the bundle. They see her off properly at the gate, and the girl pays you out of her savings to walk her as far as the town road.", "uk": "Зрештою батько каже, що краще віддасть її ткацькому верстатові, ніж чужинцям. Мати докладає в клунок ще одну сорочку. Її як слід проводжають від воріт, а дівчина платить вам зі своїх заощаджень, щоб ви довели її до міської дороги." },
+    "part": { "en": "You walk her to the crossroads as agreed, and there she turns towards the town without looking back. Her parents will be told whatever the fortune teller likes. The girl presses a few coins on you and says you made a fine groom, for a morning.", "uk": "Ви проводжаєте її до роздоріжжя, як домовлялися, і там вона, не озираючись, звертає до міста. Батькам розкажуть те, що схоче ворожка. Дівчина тицяє вам кілька монет і каже, що жених із вас був добрий, хоч і на один ранок." },
+    "fail": { "en": "Nobody believes a word. The father takes the bundle off his daughter's shoulder, the mother takes the daughter, and the fortune teller shuts her door. Every dog in the village sees you out.", "uk": "Ніхто не вірить жодному слову. Батько знімає клунок із доньчиного плеча, мати забирає доньку, а ворожка зачиняє двері. З села вас проводжають усі тутешні собаки." },
+    "refused": { "en": "You say you are spoken for and walk on. Behind you the girl sits down on her bundle in the road to wait for the next stranger, and the village settles at its fences to watch.", "uk": "Ви кажете, що вже засватані, і йдете далі. Позаду дівчина сідає на клунок посеред дороги чекати наступного чужинця, а село зручніше вмощується біля тинів дивитися." }
+  }
+}

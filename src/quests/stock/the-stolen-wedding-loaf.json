@@ -1,0 +1,112 @@
+{
+  "id": "the-stolen-wedding-loaf",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "No loaf, no wedding", "uk": "Без короваю нема весілля" },
+  "asker": { "en": "The bride's mother", "uk": "Мати нареченої" },
+  "trouble": {
+    "en": "The wedding loaf is gone from the oven! I baked it myself, braids and little birds and all, and now the paddle is bare. No loaf, no wedding, the old women say. Find it, I beg you, before the groom's family arrives.",
+    "uk": "Коровай зник із печі! Я сама його пекла, з косами й пташечками, а тепер на лопаті порожньо. Без короваю нема весілля, так старі кажуть. Знайдіть його, благаю, поки не приїхала родина молодого."
+  },
+  "truth": {
+    "en": "The bride's little brother hid the loaf. No loaf, no wedding, and then his sister would stay at home with him.",
+    "uk": "Коровай сховав менший брат нареченої. Нема короваю, нема весілля, і тоді сестра лишиться вдома, з ним."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The kitchen is full of women and blame. They blame the groom's aunt, who was seen sniffing about earlier and is not here to defend herself, which surely proves it. The oven is still warm, the paddle bare. On the oven ledge, in the soot, someone has left a handprint, a very small one.",
+        "uk": "Кухня повна жінок і звинувачень. Винуватять тітку молодого, яку бачили, як вона тут принюхувалася, а тепер її нема, щоб виправдатися, отже, точно вона. Піч іще тепла, лопата порожня. На припічку, в сажі, хтось лишив відбиток долоні, зовсім маленької."
+      },
+      "options": [
+        {
+          "label": { "en": "Look closer at the soot on the ledge", "uk": "Роздивитися сажу на припічку" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "A child's hand, a smear of honey glaze, and a trail of crumbs heading for the yard. The groom's aunt, whatever her faults, has big hands.", "uk": "Дитяча долоня, мазок медової глазурі й стежка крихт у двір. А тітка молодого, хай яка вона, має руки чималі." },
+          "bad": { "en": "You lean in and get soot up to the elbow. The women decide you are no help and go back to the aunt.", "uk": "Ви нахиляєтеся й набираєте сажі по лікоть. Жінки вирішують, що з вас користі нема, і знову беруться за тітку." }
+        },
+        {
+          "label": { "en": "Hush the women and set them to search", "uk": "Вгамувати жінок і розіслати шукати" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Given a corner each, they search instead of shouting. Nobody finds the loaf, but somebody notices the little brother is the only one not looking.", "uk": "Кожна дістає свій куток і шукає замість кричати. Короваю не знаходить ніхто, зате хтось помічає, що не шукає тільки менший брат." },
+          "bad": { "en": "Half of them take your side and half the aunt's. The quarrel is now about you, which at least is new.", "uk": "Половина стає за вас, половина за тітку. Тепер сваряться через вас, що принаймні щось нове." }
+        },
+        { "label": { "en": "Advise them to bake another and be quick", "uk": "Порадити спекти новий, та швиденько" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bride's little brother offers to help you search. He is extremely helpful. He leads you to the well, the cellar and the neighbour's goat, and each time he looks a little sad that you have not given up yet. There are crumbs on his shirt. He says they were already there.",
+        "uk": "Менший брат нареченої зголошується допомогти вам шукати. Допомагає він щосили. Веде до криниці, до льоху, до сусідської кози, і щоразу трохи сумнішає, що ви ще не здалися. На сорочці в нього крихти. Каже, що вони там були й раніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Let him slip off and follow quietly", "uk": "Дати йому відстати й тихенько піти слідом" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "He checks twice that nobody is watching and climbs into the hayloft. He comes down a moment later, satisfied, with hay in his hair.", "uk": "Він двічі перевіряє, чи ніхто не бачить, і лізе на сінник. За хвильку злазить, задоволений, із сіном у волоссі." },
+          "bad": { "en": "He turns round at once and asks, very politely, why you are following him. Then he takes you to see the goat again.", "uk": "Він одразу обертається й дуже чемно питає, чого ви за ним ходите. А тоді знову веде вас до кози." }
+        },
+        {
+          "label": { "en": "Ask him what he thinks of the groom", "uk": "Спитати, що він думає про молодого" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "The groom is all right, he admits. Only he lives in another village, and she will go there, and then who will tell stories at night?", "uk": "Молодий нічого, визнає він. Тільки живе в іншому селі, і вона туди поїде, і хто тоді розповідатиме казки на ніч?" },
+          "bad": { "en": "“He has a horse,” he says, and nothing else, and goes to stand by his mother where you cannot ask more.", "uk": "«У нього є кінь», каже він, і більше нічого, і йде стати біля матері, де вже не розпитаєш." }
+        },
+        {
+          "label": { "en": "Promise him a sugar cockerel for the truth", "uk": "Пообіцяти йому цукрового півника за правду" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He thinks it over with great seriousness and asks for two. Then he says he will show you, but only you, and only later.", "uk": "Він дуже серйозно це обмірковує й просить двох. Тоді каже, що покаже, але тільки вам і тільки згодом." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "In the hayloft, in a nest of hay, lies the loaf, wrapped in the boy's own jacket so it will not get cold. Nothing is missing except one little bird's head. The family dog lies beside it on guard and thumps its tail at you without getting up.",
+        "uk": "На сіннику, у гнізді з сіна, лежить коровай, загорнутий у хлопцеву свитку, щоб не вистиг. Усе ціле, бракує тільки голівки однієї пташки. Поруч на варті лежить хатній пес і стукає хвостом, дивлячись на вас, але не встає."
+      },
+      "options": [
+        {
+          "label": { "en": "Coax the dog away from the loaf", "uk": "Відманити пса від короваю" },
+          "approach": "taming", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The dog considers its duty, then your crust, and climbs down with dignity. The loaf is yours to carry.", "uk": "Пес зважує свій обов'язок і вашу скоринку, тоді поважно злазить униз. Коровай можна нести." },
+          "bad": { "en": "It takes its duty seriously and your sleeve too. The loaf stays where it is, and so, for now, do the teeth marks.", "uk": "Пес ставиться до обов'язку серйозно, і до вашого рукава теж. Коровай лишається на місці, а сліди зубів поки що теж." }
+        },
+        {
+          "label": { "en": "Leave the loaf and fetch the bride", "uk": "Не чіпати коровай і покликати наречену" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The bride climbs up, sees the jacket round the loaf, and sits down in the hay for a while before she comes back down.", "uk": "Наречена вилазить нагору, бачить свитку на короваї й якийсь час сидить у сіні, перш ніж злізти." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The groom's family is at the gate with fiddles. The little brother stands in the middle of the yard with his arms folded and will not say a thing to anybody. Wherever the loaf is, he knows. His sister looks at him as if she understands rather more than the rest.",
+      "uk": "Біля воріт уже родина молодого зі скрипками. Менший брат стоїть посеред двору, склавши руки, і нікому нічого не каже. Хоч де той коровай, малий знає. Сестра дивиться на нього так, ніби розуміє трохи більше за решту."
+    },
+    "options": [
+      { "label": { "en": "Make the boy the one who carries the loaf in", "uk": "Доручити хлопцеві внести коровай" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Have him cut the first slice, as a brother may", "uk": "Дати йому відкраяти першу скибку, як братові годиться" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Get the loaf back quietly and blame a mouse", "uk": "Тихцем повернути коровай і звалити на мишу" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The boy carries the loaf in on both arms, red to the ears and very straight. The groom solemnly asks his leave to marry his sister, and he gives it, after some thought. The bride's mother pays you and weeps, and the boy is put on the groom's horse for the whole procession.",
+      "uk": "Хлопець вносить коровай на обох руках, червоний до вух і дуже рівний. Молодий урочисто просить у нього дозволу взяти сестру, і той, подумавши, дозволяє. Мати нареченої платить вам і плаче, а хлопця садять на коня молодого на всю дорогу до вінця."
+    },
+    "part": {
+      "en": "The loaf is set on the table, and only the bride notices the missing bird's head. The wedding goes on. The little brother sits under the table and refuses all food, then eats a great deal of it. You are paid, a little hurriedly, between the fiddles.",
+      "uk": "Коровай ставлять на стіл, і тільки наречена помічає, що бракує голівки пташки. Весілля триває. Менший брат сидить під столом і відмовляється від усього, а потім таки з'їдає чимало. Вам платять похапцем, поміж скрипками."
+    },
+    "fail": {
+      "en": "The groom's family arrives to a bare paddle and a yard full of shouting. A loaf is bought from a neighbour, flat and birdless, and the wedding starts late and sour. The little brother cries in the hayloft. Nobody pays the people who did not find anything.",
+      "uk": "Родина молодого заїжджає до порожньої лопати й двору, повного крику. У сусідки купують коровай, пласкуватий і без пташок, і весілля починається пізно й кисло. Менший брат плаче на сіннику. Тим, хто нічого не знайшов, ніхто не платить."
+    },
+    "refused": {
+      "en": "You leave them to the oven and the flour. At the gate a small boy waves goodbye to you, very cheerfully, from the top of the hayloft ladder.",
+      "uk": "Ви лишаєте їх із піччю й борошном. Біля воріт вам дуже весело махає на прощання малий хлопчик, з самого верху драбини на сінник."
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "the-roadside-trial",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "Witnesses for a roadside court", "uk": "Свідки для придорожнього суду" },
+  "asker": { "en": "A judge's clerk with ink on his nose", "uk": "Суддівський писар із чорнилом на носі" },
+  "trouble": {
+    "en": "The travelling court sits here, by the milestone, and we need two honest witnesses to sign. You look honest. At least you look as if you can write. It won't take long, and the court pays its witnesses.",
+    "uk": "Виїзний суд засідає тут, біля верстового стовпа, і нам потрібні двоє чесних свідків, щоб підписали. Ви схожі на чесних. Принаймні схожі на тих, хто вміє писати. Це недовго, а свідкам суд платить."
+  },
+  "truth": {
+    "en": "The judge lies drunk asleep in the cart. The clerk, who has done the judge's thinking for years, wants to decide the case fairly himself and needs witnesses so the verdict will hold when the judge wakes.",
+    "uk": "Суддя лежить у возі п'яний і спить. Писар, який роками думав за суддю, хоче сам розсудити справу чесно, і йому потрібні свідки, щоб присуд устояв, коли суддя прокинеться."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "By the milestone stands a cart with a cloth over its back and a judge's hat stuck on a pole. Before it a stout farmer and a young drover glare at each other over a calf, which ignores them both. The clerk, thin and quick, has set out a folding table, ink and a ledger. The judge, he says, is reviewing the papers in the cart.",
+        "uk": "Біля верстового стовпа стоїть віз, накритий полотном, а на жердині стирчить суддівський капелюх. Перед возом гладкий хазяїн і молодий погонич зизом дивляться один на одного через теля, якому байдуже до обох. Писар, худий і швидкий, уже розклав складаний столик, чорнило й книгу. Суддя, каже він, у возі вивчає папери."
+      },
+      "options": [
+        {
+          "label": { "en": "Agree, but peek under the cloth first", "uk": "Погодитися, але спершу зазирнути під полотно" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Under the cloth the judge lies on his back hugging a wine jug, snoring with great authority. The papers are under his head.", "uk": "Під полотном суддя лежить горілиць, обійнявши глек вина, і хропе дуже поважно. Папери в нього під головою." },
+          "bad": { "en": "The clerk is at your elbow before you can lift the cloth. “The judge is not to be disturbed while reviewing.” From under it, a snore agrees.", "uk": "Писар опиняється біля вашого ліктя, перш ніж ви встигаєте підняти полотно. «Суддю не можна турбувати, коли він вивчає». З-під полотна хропіння погоджується." }
+        },
+        {
+          "label": { "en": "Ask the farmer and the drover what this is about", "uk": "Спитати хазяїна й погонича, про що суд" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The farmer sold the drover a cow. The calf came too, on its own feet, and will not leave the cow. The farmer calls that theft; the drover calls it love.", "uk": "Хазяїн продав погоничеві корову. Теля пішло й собі, на власних ногах, і від корови не відходить. Хазяїн називає це крадіжкою, погонич любов'ю." },
+          "bad": { "en": "Both start at once, the calf starts bawling, and all you take away is that somebody is a thief and somebody's mother was a goat.", "uk": "Обидва починають разом, теля заводить мукати, і все, що ви з цього виносите, це що хтось злодій, а чиясь мати була козою." }
+        },
+        { "label": { "en": "Find yourselves other honest faces", "uk": "Пошукайте інших чесних облич" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk opens the court himself, in the judge's name, reading fast from a paper so that nobody has time to object. The farmer objects anyway: where is the judge? The clerk says the judge hears everything. From the cart comes a long, contented snore.",
+        "uk": "Писар сам відкриває засідання іменем судді, читає з папірця скоромовкою, щоб ніхто не встиг заперечити. Хазяїн однаково заперечує: а де суддя? Писар каже, що суддя все чує. З воза долинає довге вдоволене хропіння."
+      },
+      "options": [
+        {
+          "label": { "en": "Back the clerk: say the judge sent for you", "uk": "Підтримати писаря: мовляв, вас прислав суддя" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "You say it gravely, as if you had a letter. The farmer is impressed and takes off his hat to the cart.", "uk": "Ви кажете це поважно, ніби маєте лист. Хазяїна це вражає, і він знімає шапку перед возом." },
+          "bad": { "en": "The farmer asks what the judge looks like, and you describe him lying down. He does not believe you, but he stays.", "uk": "Хазяїн питає, який суддя на вигляд, і ви описуєте його лежачи. Він вам не вірить, але не йде." }
+        },
+        {
+          "label": { "en": "Ask the clerk quietly what he is up to", "uk": "Тихо спитати писаря, що він замислив" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He goes red. “He's been like this since the last inn. If I wait for him, the farmer will simply take the calf. I've written his verdicts for years. Let me write one fair one.”", "uk": "Він червоніє. «Він такий від останньої корчми. Якщо чекати на нього, хазяїн просто забере теля. Я роками пишу його присуди. Дайте написати один чесний»." }
+        },
+        {
+          "label": { "en": "Shake the judge until he wakes", "uk": "Трусити суддю, поки не прокинеться" },
+          "approach": "intimidation", "stake": "wound", "gives": "opened", "risks": "rift",
+          "good": { "en": "The judge opens one eye, says “Guilty,” and shuts it again. Everyone agrees this did not help, but at least now everyone knows.", "uk": "Суддя розплющує одне око, каже «винен» і заплющує знову. Усі погоджуються, що користі з цього нема, зате тепер усі все знають." },
+          "bad": { "en": "The judge, half awake, swings the jug at you. Then he goes back to sleep, and the clerk will not meet your eyes.", "uk": "Напівсонний суддя замахується на вас глеком. Тоді знову засинає, а писар уникає вашого погляду." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "Now you are in it with the clerk. He whispers you the law, which is simple: a calf at foot goes with the cow unless the bill of sale says otherwise. The bill is under the judge's head. Without it, it is the farmer's word against the drover's.",
+        "uk": "Тепер ви з писарем в одному човні. Він пошепки викладає вам закон, а той простий: теля під коровою йде з коровою, якщо в купчій не сказано інакше. Купча в судді під головою. Без неї буде слово хазяїна проти слова погонича."
+      },
+      "options": [
+        {
+          "label": { "en": "Slide the bill of sale out from under the judge", "uk": "Витягти купчу з-під судді" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "It comes out with a crumb of cheese stuck to it. “One cow, brown, white face, and what follows her.” The clerk reads it twice and nearly laughs.", "uk": "Вона виповзає з прилиплою крихтою сиру. «Корова, руда, лиса, і що за нею йде». Писар читає двічі й ледь не сміється." },
+          "bad": { "en": "The judge rolls over onto the bill and, still asleep, clutches your sleeve lovingly. Getting free takes a while, and a button.", "uk": "Суддя перевертається просто на купчу й уві сні ніжно хапає вас за рукав. Вивільнятися доводиться довго, і ціною ґудзика." }
+        },
+        {
+          "label": { "en": "Help the clerk set out the case in proper order", "uk": "Допомогти писареві викласти справу як годиться" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Between you it fills half a page with the right words in the right places. The clerk takes your corrections gratefully, like a spare pair of hands.", "uk": "Удвох ви заповнюєте пів сторінки правильними словами на правильних місцях. Писар приймає ваші поправки з вдячністю, як пару зайвих рук." },
+          "bad": { "en": "You argue about a comma until the farmer asks whether the court has fallen asleep too.", "uk": "Ви так довго сперечаєтеся про кому, що хазяїн питає, чи суд теж часом не заснув." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The farmer has guessed that something is wrong. He walks round the cart, lifts the cloth, sees the judge and smiles a slow smile. Then he takes out his purse and weighs it in his palm, looking first at the clerk and then at you.",
+        "uk": "Хазяїн здогадався, що тут щось не так. Обходить воза, піднімає полотно, бачить суддю й повільно всміхається. Тоді виймає гаманець і зважує його на долоні, дивлячись спершу на писаря, а тоді на вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand between the farmer and the clerk", "uk": "Стати між хазяїном і писарем" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "shaken",
+          "good": { "en": "The farmer weighs you instead of his purse, decides you are heavier and puts it away. He sits down on the milestone to be fair from now on.", "uk": "Хазяїн зважує поглядом вас замість гаманця, вирішує, що ви важчі, і ховає його. Сідає на верстовий стовп, щоб відтепер бути чесним." },
+          "bad": { "en": "He laughs at you and jingles the purse in the clerk's direction. The clerk's hand, you notice, trembles a little.", "uk": "Він сміється з вас і дзеленчить гаманцем у бік писаря. Писареві руки, як ви помічаєте, трохи тремтять." }
+        },
+        {
+          "label": { "en": "Call passing travellers over to watch the court", "uk": "Покликати перехожих подивитися на суд" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Soon there are a carter, two pilgrims and a woman with a basket of eggs, all most interested. A bribe in front of an audience is a speech, and the farmer is no speaker.", "uk": "Невдовзі тут уже візник, двоє прочан і жінка з кошиком яєць, і всім дуже цікаво. Хабар при глядачах стає промовою, а промовляти хазяїн не вміє." },
+          "bad": { "en": "The travellers stop, see the sleeping judge and the calf, decide it is a puppet show and walk on, tossing you a crust.", "uk": "Перехожі спиняються, бачать сплячого суддю й теля, вирішують, що це вертеп, і йдуть далі, кинувши вам окраєць." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk has written the verdict; it needs only signatures. The ink is drying, the calf has fallen asleep against the cow, and the drover sits holding the rope as if someone might take it from him. In the cart the judge snores on.",
+        "uk": "Писар написав присуд, бракує тільки підписів. Чорнило сохне, теля заснуло, притулившись до корови, а погонич сидить, тримаючи мотузку, ніби її в нього можуть відібрати. У возі й далі хропе суддя."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the cow and calf over, to be sure", "uk": "Оглянути корову й теля, щоб знати напевно" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue",
+          "good": { "en": "The calf is a few weeks old, the cow's own, with the same white face. Nobody could part them with a clear conscience.", "uk": "Телятко кількох тижнів, коровине власне, з такою самою лисиною. Розлучити їх із чистим сумлінням не зміг би ніхто." },
+          "bad": { "en": "The cow dislikes you looking at her calf and says so with her horns.", "uk": "Корові не до вподоби, що ви розглядаєте її теля, і вона каже це рогами." }
+        },
+        {
+          "label": { "en": "Bargain a fair price for the calf", "uk": "Виторгувати за теля чесну ціну" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "The drover can pay a little at the next market, and the farmer, with everyone watching, accepts. It goes into the verdict as a kindness of the court.", "uk": "Погонич може трохи доплатити на найближчому торгу, і хазяїн, коли всі дивляться, погоджується. Це вписують у присуд як ласку суду." },
+          "bad": { "en": "The farmer names a price for the calf that would buy the cow twice. The drover goes white, and the clerk crosses out a whole line.", "uk": "Хазяїн називає за теля таку ціну, що на неї можна купити дві корови. Погонич біліє, а писар закреслює цілий рядок." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The pen is in your hand. The clerk's eyes are on you, the farmer's on his purse, and the judge still snores. A verdict signed by two strangers and a clerk will hold if nobody fights it, and the farmer is the sort who fights.",
+      "uk": "Перо у вас у руці. Писар дивиться на вас, хазяїн на свій гаманець, а суддя й далі хропе. Присуд, підписаний двома чужинцями й писарем, устоїть, якщо ніхто його не оскаржить, а хазяїн із тих, хто оскаржує."
+    },
+    "options": [
+      { "label": { "en": "Sign, and talk the farmer into signing that he heard it", "uk": "Підписати й умовити хазяїна теж підписати, що чув" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Sign and leave before the judge wakes", "uk": "Підписати й піти, поки суддя не прокинувся" }, "kind": "safe" },
+      { "label": { "en": "Sell your signatures to the farmer instead", "uk": "Натомість продати свої підписи хазяїнові" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The farmer reads it, grumbles and signs that he heard it, because everybody is watching. The drover leads away cow and calf, and the clerk pays you from the court's box with a hand that still shakes. When the judge wakes, he reads the verdict, praises his own wisdom and goes back to sleep.", "uk": "Хазяїн читає, бурчить і підписує, що чув, бо всі на нього дивляться. Погонич веде геть і корову, і теля, а писар платить вам із судової скриньки рукою, яка ще тремтить. Прокинувшись, суддя читає присуд, хвалить власну мудрість і засинає знову." },
+    "part": { "en": "You sign and go. Behind you the verdict will hold or it won't; the clerk pays you anyway and thanks you as if you had pulled him out of a river. The drover leads the calf away quickly, without looking back.", "uk": "Ви підписуєте й ідете. Устоїть присуд чи ні, а писар однаково платить вам і дякує так, наче ви витягли його з річки. Погонич швиденько веде теля геть і не озирається." },
+    "fail": { "en": "The farmer tears the verdict in two and wakes the judge, who says “Guilty” to whoever stands nearest, which is the clerk. In the fuss the calf goes back to the farmer, and you go back to the road with nothing for your trouble.", "uk": "Хазяїн рве присуд навпіл і будить суддю, а той каже «винен» тому, хто стоїть найближче, тобто писареві. У метушні теля вертається до хазяїна, а ви на дорогу, і нічого за клопіт." },
+    "dark": { "en": "The farmer's purse is heavy, and the second verdict is shorter: the calf is his, the drover a thief. You sign it with a flourish. The clerk folds his table without a word, and the judge sleeps through his own court.", "uk": "Гаманець у хазяїна важкий, а другий присуд коротший: теля його, погонич злодій. Ви підписуєте з розчерком. Писар мовчки складає столик, а суддя проспав власний суд." },
+    "refused": { "en": "Behind you the clerk asks a passing goatherd whether he can write. By the sound of it, the goatherd cannot, but would like to try.", "uk": "Позаду писар питає перехожого козопаса, чи той уміє писати. Судячи з голосу, козопас не вміє, але охоче спробує." }
+  }
+}

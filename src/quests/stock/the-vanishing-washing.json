@@ -1,0 +1,100 @@
+{
+  "id": "the-vanishing-washing",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The vanishing washing", "uk": "Куди зникає прання" },
+  "asker": { "en": "A washerwoman with a basket", "uk": "Праля з кошиком" },
+  "trouble": {
+    "en": "Our washing goes off the lines. Shirts, aprons, my man's best trousers. The pegs stay, the washing goes. Somebody is thieving from poor folk, and I want their ears.",
+    "uk": "У нас білизна зникає з мотузок. Сорочки, фартухи, чоловікові святкові штани. Прищепки лишаються, а прання нема. Хтось краде в бідних людей, і я хочу його вуха."
+  },
+  "truth": {
+    "en": "A poor widow's goat eats the washing. Her children hide the goat in an old cold oven behind the hut, because if anyone finds out, the goat will be taken for the damage, and it is all the milk they have.",
+    "uk": "Білизну їсть коза бідної вдови. Діти ховають її в старій холодній печі за хатою, бо як дізнаються, козу заберуть за шкоду, а це все їхнє молоко."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Along the stream, ropes run from willow to willow, and the washerwomen stand under them with their hands on their hips. On the empty rope the pegs still hang in a neat row. One of them holds a scrap of sleeve, chewed at the edge. The women are already naming suspects, starting with each other.",
+        "uk": "Уздовж струмка від верби до верби натягнуто мотузки, а під ними стоять пралі, взявшись у боки. На порожній мотузці рівним рядком висять прищепки. В одній затиснуто клапоть рукава, пожмаканий і обжований по краю. Жінки вже називають підозрюваних, починаючи одна з одної."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the chewed edge of the sleeve", "uk": "Роздивитися обжований край рукава" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "That is no thief's scissors but teeth, flat ones, grinding from side to side. Something with a beard and no shame has dined here.", "uk": "Це не злодійські ножиці, а зуби, пласкі, що перетирають збоку набік. Тут ласувало щось бородате й безсоромне." },
+          "bad": { "en": "You study the scrap so gravely that a washerwoman takes it back and asks whether you mean to eat it too.", "uk": "Ви так поважно роздивляєтеся клапоть, що одна праля забирає його й питає, чи ви, бува, теж не збираєтеся його з'їсти." }
+        },
+        {
+          "label": { "en": "Hide by the lines and keep watch", "uk": "Засісти біля мотузок і чатувати" },
+          "approach": "stealth", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "Before long a little girl comes down to the stream with a switch, looks round, and drives something white and bleating off into the bushes. She does not see you.", "uk": "Невдовзі до струмка спускається мала дівчинка з лозиною, озирається й заганяє в кущі щось біле, що мекає. Вас вона не помічає." },
+          "bad": { "en": "The nettles grow thickest where hiding is best. Nobody comes but the mosquitoes, and they come in force.", "uk": "Кропива росте найгустіше саме там, де найкраще ховатися. Ніхто не приходить, крім комарів, зате ті приходять гуртом." }
+        },
+        { "label": { "en": "Wish them luck and hold on to your own shirts", "uk": "Побажати їм щастя й міцніше тримати свої сорочки" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A trail of buttons, one here, one there, leads from the stream to the poorest hut at the edge, with a patched roof and a fallen fence. Three children sit on the doorstep in a row, very clean and very quiet. “We haven't seen anything,” says the eldest before anyone has asked.",
+        "uk": "Доріжка ґудзиків, тут один, там другий, веде від струмка до найбіднішої хати на краю, з латаною стріхою й поваленим тином. На порозі рядком сидять троє дітей, дуже чистих і дуже тихих. «Ми нічого не бачили», каже найстарша, перш ніж хтось устиг запитати."
+      },
+      "options": [
+        {
+          "label": { "en": "Pretend you've come to buy a goat", "uk": "Удати, що прийшли купити козу" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "The youngest brightens: “We have a goat! Only she's in the oven.” The eldest pinches him, too late.", "uk": "Найменший пожвавлюється: «А в нас є коза! Тільки вона в печі». Найстарша щипає його, але пізно." },
+          "bad": { "en": "“We have no goat,” says the eldest, “and no money for one.” From the bushes, as if on cue, comes a long bleat. Nobody admits to hearing it.", "uk": "«Нема в нас кози», каже найстарша, «і грошей на неї нема». З кущів, наче на замовлення, долинає довге мекання. Ніхто не признається, що чув." }
+        },
+        {
+          "label": { "en": "Follow the buttons on past the hut", "uk": "Іти за ґудзиками далі, повз хату" },
+          "approach": "hunting", "stake": "time", "gives": "lead",
+          "good": { "en": "The buttons go round the hut to an old clay oven in the garden, cold for years. Its mouth is stopped with a board, and the board is breathing.", "uk": "Ґудзики огинають хату й ведуть до старої глиняної печі в городі, яку не топили роками. Челюсті затулено дошкою, і дошка дихає." },
+          "bad": { "en": "The last buttons are in the hens' trough, and the hens defend them. You come back pecked, with one button to show for it.", "uk": "Останні ґудзики лежать у курячому кориті, і кури їх боронять. Ви вертаєтеся подзьобані й з одним ґудзиком." }
+        },
+        {
+          "label": { "en": "Give the children a coin for honey cakes", "uk": "Дати дітям монетку на медяники" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "The coin is taken gravely and hidden away. “She doesn't eat honey cakes,” the youngest tells you. “She only eats shirts.”", "uk": "Монетку беруть поважно й ховають. «Вона медяників не їсть», повідомляє найменший. «Вона їсть тільки сорочки»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the old oven sits a white goat with a beard like a judge's, half an apron hanging from her mouth. The three children stand in front of her with sticks, the smallest with a spoon. “She's ours,” says the eldest. “Mother is out working for other people. If they take the goat, there's no milk.”",
+        "uk": "У старій печі сидить біла коза з бородою, як у судді, а з рота в неї звисає пів фартуха. Перед нею з палицями стоять троє дітей, найменший із ложкою. «Вона наша», каже найстарша. «Мама на поденщині. Як заберуть козу, не буде молока»."
+      },
+      "options": [
+        {
+          "label": { "en": "Win the goat over with a lick of salt", "uk": "Підкупити козу дрібкою солі" },
+          "approach": "taming", "stake": "wound", "gives": "ally",
+          "good": { "en": "The goat drops the apron for the salt, and then for your palm. The children lower their sticks: anyone she likes can't be all bad.", "uk": "Коза кидає фартух заради солі, а тоді й заради вашої долоні. Діти опускають палиці: кого вона любить, той не зовсім поганий." },
+          "bad": { "en": "The goat takes the salt, the palm, and a good mouthful of your cuff. The children are delighted.", "uk": "Коза бере сіль, долоню й добрий шмат вашого рукава. Діти в захваті." }
+        },
+        {
+          "label": { "en": "Promise the children nobody takes their goat", "uk": "Пообіцяти дітям, що козу ніхто не забере" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The eldest looks at you for a long time, then nods and lets you come closer. The smallest hands you the spoon to hold, as a sign of trust.", "uk": "Найстарша довго на вас дивиться, тоді киває й підпускає ближче. Найменший дає вам потримати ложку, на знак довіри." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The washerwomen have followed the buttons too and now stand at the fallen fence with their sleeves rolled up. They see the apron, the goat and the children with sticks. The owner of the best trousers pushes to the front.",
+      "uk": "Пралі теж прийшли за ґудзиками й тепер стоять біля поваленого тину, закачавши рукави. Вони бачать фартух, козу й дітей із палицями. Наперед проштовхується власниця тих самих святкових штанів."
+    },
+    "options": [
+      { "label": { "en": "Strike a deal: goat's milk for the eaten washing", "uk": "Домовитися: козяче молоко за з'їдене прання" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Tether the goat and let the women grumble", "uk": "Прив'язати козу, і хай жінки бурчать" }, "kind": "safe" },
+      { "label": { "en": "Hand the goat to the women for a reward", "uk": "Віддати козу пралям за винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The bargain is struck over the fence: a jug of milk each week to every woman who lost washing, until it is paid off. The goat is tethered with a double knot. The washerwomen pay you between them, and the smallest child asks for the spoon back.", "uk": "Домовляються просто через тин: щотижня глечик молока кожній, у кого пропало прання, аж поки не розрахуються. Козу прив'язують на подвійний вузол. Пралі скидаються вам на плату, а найменший просить назад свою ложку." },
+    "part": { "en": "The goat is tethered, the trousers are not coming back, and nobody is pleased. The women give you a few coins anyway, for finding at least whom to shout at.", "uk": "Козу прив'язано, штанів не вернеш, і ніхто не задоволений. Жінки все одно дають вам кілька монет: принаймні тепер ясно, на кого кричати." },
+    "fail": { "en": "Haggling with angry washerwomen is like haggling with the stream. In the shouting the goat slips her rope, eats the second leg of the trousers in front of everyone, and is off into the willows. Nobody pays.", "uk": "Торгуватися з розлюченими пралями однаково що зі струмком. Поки всі кричать, коза вислизає з мотузки, при всіх доїдає другу холошу штанів і зникає у вербах. Ніхто не платить." },
+    "dark": { "en": "The women lead the goat away, and you take your reward. The children stand at the fence until you are out of sight. Later, on the road, a washerwoman tells you, very pleased, that the goat gives excellent milk.", "uk": "Жінки ведуть козу, а ви берете винагороду. Діти стоять біля тину, доки ви не зникаєте з очей. Уже на дорозі одна праля дуже вдоволено розповідає вам, що коза дає чудове молоко." },
+    "refused": { "en": "You walk on along the stream. Behind you a fresh shirt goes up on the line, and from the willows something white and bearded watches it go up with great interest.", "uk": "Ви йдете далі вздовж струмка. Позаду на мотузку вішають свіжу сорочку, а з верб щось біле й бородате дуже уважно за цим стежить." }
+  }
+}

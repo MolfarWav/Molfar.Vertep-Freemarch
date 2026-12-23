@@ -1,0 +1,471 @@
+{
+  "id": "the-wrong-bride-was-stolen",
+  "size": "matter",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "The wrong bride in the sack",
+    "uk": "Не та наречена в мішку"
+  },
+  "asker": {
+    "en": "A young man with a scratched face",
+    "uk": "Парубок із подряпаним обличчям"
+  },
+  "trouble": {
+    "en": "I stole my bride the old way, with her blessing and a rope ladder. It was dark, the sack was heavy, and it wasn't her. Now that one runs my camp and won't go home. Help me, she's making us scrub the pots!",
+    "uk": "Я крав наречену по-старому: з її згоди, по мотузяній драбині. Темно, мішок важкий, а всередині не вона. Тепер ота командує в нашому таборі й додому не збирається. Рятуйте, вона змушує нас шкребти казани!"
+  },
+  "truth": {
+    "en": "She is the elder sister, whom nobody has ever asked for. She climbed into the sack herself, to find out once what it is like to be carried off.",
+    "uk": "Це старша сестра, яку ніхто ніколи не сватав. Вона сама залізла в мішок, щоб хоч раз дізнатися, як воно, коли тебе викрадають."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "By the roadside a tall young woman sits on an upturned tub with a ladle, and two groomsmen peel potatoes at her feet. She was stolen, she announces, and intends to be treated accordingly. The bridegroom, striped with scratches from the bush under a window, hides behind the cart.",
+        "uk": "Край дороги на перекинутих ночвах сидить висока молодиця з ополоником, а двоє дружбів чистять біля її ніг картоплю. Вона заявляє, що її вкрали, тож і поводитися з нею слід як належить. Молодий, весь посмугований колючками з-під чужого вікна, ховається за возом."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Watch who jumps when she speaks",
+            "uk": "Придивитися, хто як її слухається"
+          },
+          "approach": "leadership",
+          "stake": "time",
+          "gives": "lead",
+          "good": {
+            "en": "One peeler hops up before she finishes the sentence, and cuts her potato in the shape of a heart.",
+            "uk": "Один із дружбів схоплюється, ще вона й речення не скінчила, а свою картоплину вистругує серцем."
+          },
+          "bad": {
+            "en": "You stare so long that she hands you a knife and a bucket, and there is no refusing that voice.",
+            "uk": "Ви витріщаєтеся так довго, що вона вручає вам ножа й цеберко, а такому голосові не відмовиш."
+          }
+        },
+        {
+          "label": {
+            "en": "Dress the bridegroom's scratches",
+            "uk": "Залікувати молодому подряпини"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "Under the plantain leaves he mumbles that the window was right: second from the porch, shutter ajar, somebody waiting.",
+            "uk": "З-під листків подорожника він бурмоче, що вікно було те: друге від ґанку, віконниця прочинена, хтось чекає."
+          },
+          "bad": {
+            "en": "The leaf you pick turns out to be a cousin of the nettle. He says nothing useful for some while.",
+            "uk": "Листок виявляється кревним родичем кропиви. Молодий іще довго не каже нічого путнього."
+          }
+        },
+        {
+          "label": {
+            "en": "Wish them joy and walk on by",
+            "uk": "Побажати щастя й пройти повз"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "“Under the window I whistled twice,” says the bridegroom. “The sack was waiting on the sill already, I only had to tie it.” The tall one tastes the soup, finds it thin and sends a groomsman for more dill. The rope ladder and the empty sack lie heaped beside the wheel.",
+        "uk": "«Я двічі свиснув під вікном, а мішок уже чекав на підвіконні, лишалося тільки зав'язати», каже молодий. Висока куштує юшку, каже, що ріденька, і жене дружбу по кріп. Мотузяна драбина й порожній мішок лежать купою біля колеса."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Turn the sack inside out",
+            "uk": "Вивернути мішок навиворіт"
+          },
+          "approach": "survival",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "A drawstring has been stitched round the inner side, very evenly, and at the bottom sits a small cushion.",
+            "uk": "Зсередини по краю рівненько пришита шворка, щоб затягувати, а на дні лежить подушечка."
+          },
+          "bad": {
+            "en": "Flour. Only flour, all over you, and the tall one asks whether you plan to be baked.",
+            "uk": "Борошно. Саме борошно, і все на вас, а висока цікавиться, чи не в піч ви зібралися."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit down to peel beside the groomsmen",
+            "uk": "Підсісти до дружбів чистити картоплю"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "They agree she weighed more than a bride should, and that she never once screamed. She sneezed politely and said “left here”.",
+            "uk": "Обидва сходяться на тому, що важила вона забагато для нареченої й жодного разу не скрикнула. Тільки чемно чхнула й сказала: «Тут ліворуч»."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "She sees the drawstring in your hand and the ladle stops over the pot. The groomsmen are sent for water, both of them, with one bucket. “Well,” she says, not looking at you, “a person may like to be comfortable while being stolen.”",
+        "uk": "Вона бачить у ваших руках ту шворку, і ополоник завмирає над казаном. Дружбів посилають по воду, обох, з одним відром. «Ну, людині ж хочеться з вигодами, навіть коли її крадуть», каже вона, дивлячись кудись убік."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Promise the sack stays between you",
+            "uk": "Пообіцяти, що про мішок ніхто не дізнається"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "She nods, fills your bowl to the brim and gives you the only spoon without a crack.",
+            "uk": "Вона киває, наливає вам миску по самі вінця й дає єдину ложку без тріщини."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask her outright whom she was waiting for",
+            "uk": "Спитати навпростець, кого вона ждала"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "“Nobody,” she says. “That's the whole trouble.” Then she bargains: she will go home once somebody comes to fetch her properly.",
+            "uk": "«Нікого, в тім і біда», відказує вона. І ставить умову: піде додому, коли по неї прийдуть, як годиться."
+          },
+          "bad": {
+            "en": "The ladle comes down on the tub like a judge's mallet. Questions, she says, are for people who have washed the spoons.",
+            "uk": "Ополоник гримає по ночвах. Розпитувати, каже вона, мають право тільки ті, хто перемив ложки."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Custom, she informs you, owes a carried-off girl a soft bed, a clean towel and a gift before sunset or after it, whichever comes first. She has made all this up on the spot, or perhaps not. The bridegroom looks at you as though you were the only educated people for a mile.",
+        "uk": "За звичаєм, повідомляє вона, викраденій належаться м'яка постіль, чистий рушник і подарунок, причому негайно. Чи вона це щойно вигадала, чи ні, молодий не знає і дивиться на вас як на єдиних письменних на всю околицю."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Cut bracken and make her a bed",
+            "uk": "Нарізати папороті й вимостити їй ложе"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "ally",
+          "good": {
+            "en": "She stretches out, closes her eyes and says nobody has ever made a bed for her before. Then she orders more bracken.",
+            "uk": "Вона простягається, заплющує очі й каже, що їй ще ніхто не стелив. А тоді велить підкинути папороті."
+          },
+          "bad": {
+            "en": "The bracken was housing ants. You are scratched, she is bitten, and everybody blames the bed maker.",
+            "uk": "У папороті квартирували мурахи. Ви подряпані, вона покусана, і винен, звісно, той, хто стелив."
+          }
+        },
+        {
+          "label": {
+            "en": "Recite what the custom really demands",
+            "uk": "Нагадати, як звичай велить насправді"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "A stolen girl may stay until kin come to bargain, and must meanwhile do no work. She puts the ladle down with regret.",
+            "uk": "Викрадена сидить, доки рідня не прийде торгуватися, і ні за яку роботу не береться. Вона з жалем відкладає ополоник."
+          },
+          "bad": {
+            "en": "You mix it up with the custom for a stolen heifer. She hears this in silence and salts your bowl.",
+            "uk": "Ви сплутуєте його зі звичаєм про крадену телицю. Вона мовчки вислуховує й пересолює вам юшку."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Torches appear on the road from both ends. One lot, the girls' father in front, is calling for his eldest, who is missing from her bed. The other, led by the bridegroom's aunt, wants to know where the younger one has got to. The groomsman with the soup spoon moves closer to the tub.",
+        "uk": "З обох кінців дороги суне світло смолоскипів. Одні, з батьком дівчат попереду, гукають старшу, бо її постіль порожня. Другі, на чолі з тіткою молодого, хочуть знати, де поділася менша. Дружба з ложкою бочком присувається ближче до ночов."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Step out and make both crowds sit",
+            "uk": "Вийти назустріч і всадовити обидва гурти"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "suspected",
+          "good": {
+            "en": "Fathers and aunts sit down on the grass before they know why, and accept a bowl apiece.",
+            "uk": "Батьки й тітки опиняються на траві раніше, ніж устигають спитати навіщо, і беруть по мисці."
+          },
+          "bad": {
+            "en": "The aunt takes you for the ringleader and describes your face to the whole company, so that they can find it again.",
+            "uk": "Тітка вирішує, що ви і є заводії, й докладно описує гуртові ваші лиця, щоб не переплутати потім."
+          }
+        },
+        {
+          "label": {
+            "en": "Lead the torches round by the bog path",
+            "uk": "Пустити смолоскипи в обхід понад болотом"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "opened",
+          "good": {
+            "en": "Off they troop, arguing about which of them knows the path. That buys you the road to the girls' house and back.",
+            "uk": "Гурти чимчикують, сперечаючись, хто краще знає стежку. Дорога до дівочої хати й назад тепер ваша."
+          },
+          "bad": {
+            "en": "You show the way so well that you walk into the bog yourselves. The torches stop to watch you get out.",
+            "uk": "Ви так ревно показуєте дорогу, що самі вгрузаєте. Смолоскипи зупиняються подивитися, як ви вилазите."
+          }
+        },
+        {
+          "label": {
+            "en": "Let the lovesick groomsman do the talking",
+            "uk": "Хай говорить закоханий дружба"
+          },
+          "needs": "lead",
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "He blurts that the eldest is safe, fed and magnificent. Her father asks him to repeat the last word.",
+            "uk": "Той випалює, що старша жива, сита й розкішна. Батько просить повторити останнє слово."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the girls' house the younger sister sits at the open window in her travelling kerchief, on a trunk tied round with a clothes line. She has sat like this ever since the whistle. “He took the wrong one,” she says, “and did he even look?” The boot in her hand is meant for the bridegroom.",
+        "uk": "Біля дівочої хати менша сестра сидить край відчиненого вікна в дорожній хустці, на скрині, перев'язаній білизняною мотузкою. Отак вона сидить від самого свисту. «Забрав не ту! Хоч би глянув!» Чобіт у її руці припасений для молодого."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Offer her something for the nerves",
+            "uk": "Запарити їй чогось для спокою"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "inside",
+          "risks": "sour",
+          "good": {
+            "en": "Lemon balm and a spoon of honey. She puts down the boot and unbars the door.",
+            "uk": "Меліса й ложка меду. Вона відставляє чобіт і відсуває засув на дверях."
+          },
+          "bad": {
+            "en": "She has drunk three potions from her mother already. The fourth goes out of the window, cup and all.",
+            "uk": "Мати вже напоїла її трьома відварами. Четвертий летить надвір разом із горнятком."
+          }
+        },
+        {
+          "label": {
+            "en": "Climb in by the ladder, the proper way",
+            "uk": "Залізти по драбині, як годиться"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "inside",
+          "good": {
+            "en": "You duck the boot on the top rung. Anyone who gets past that, she says, may come in and explain.",
+            "uk": "На горішньому щаблі ви пригинаєтеся від чобота. Хто таке зумів, каже вона, хай заходить і пояснює."
+          },
+          "bad": {
+            "en": "The boot finds you halfway up. The rest of the conversation is held from the flower bed.",
+            "uk": "Чобіт дістає вас на півдорозі. Решту розмови доводиться вести з грядки."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Among the bundles she tells you what she had not meant to. Her sister sewed both wedding shirts and has never once been asked to dance twice. Last evening the elder suddenly washed her hair and offered to sleep by the window.",
+        "uk": "Серед клунків вона розповідає те, чого не збиралася. Старша пошила обидві весільні сорочки, а її ж саму жоден двічі поспіль до танцю не брав. Учора ввечері вона раптом вимила коси й зголосилася спати під вікном."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask what would make her forgive them both",
+            "uk": "Спитати, на яких умовах вона пробачить обом"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "To be stolen second is no shame, you find in the old songs, if the first theft is sung as her sister's. She likes that.",
+            "uk": "У старих піснях знаходиться: бути вкраденою другою не ганьба, якщо перший раз піде на сестрин рахунок. Їй це до душі."
+          },
+          "bad": {
+            "en": "The song you recall ends with both sisters in the river. She shows you the door with the boot.",
+            "uk": "Пригадана вами пісня закінчується тим, що обидві сестри топляться. Чобіт показує вам на двері."
+          }
+        },
+        {
+          "label": {
+            "en": "Take up the other end of the trunk",
+            "uk": "Взятися за другий кінець скрині"
+          },
+          "stake": "standing",
+          "gives": "deal",
+          "good": {
+            "en": "She will walk to the camp on her own legs and be stolen on arrival, trunk and all.",
+            "uk": "Вона дійде до табору своїми ногами, а там уже хай крадуть, зі скринею вкупі."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The shutter bangs. Their mother comes round the corner in her nightcap with a lantern, and she is not surprised in the least. “The big one tied that sack herself,” she says, “I watched. And which of you has come to tell my younger girl?”",
+        "uk": "Віконниця гримає. З-за рогу виходить мати в очіпку й з ліхтарем, анітрохи не здивована. «Старша сама той мішок затягла, я бачила. А меншій хто з вас піде пояснювати?»"
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sit with the mother and hear her out",
+            "uk": "Присісти з матір'ю й дослухати"
+          },
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "Twice she has stopped a matchmaker for the younger till the elder was settled, and both times it did no good.",
+            "uk": "Вона двічі завертала сватів від меншої, доки не прилаштує старшу, і обидва рази дарма."
+          }
+        },
+        {
+          "label": {
+            "en": "Shout the facts through the shutter",
+            "uk": "Прокричати все крізь віконницю"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "rift",
+          "good": {
+            "en": "Silence, then the bar slides back. She comes out dragging the trunk and demanding to see this camp.",
+            "uk": "Тиша, тоді брязкає засув. Вона виволікає скриню й вимагає показати їй той табір."
+          },
+          "bad": {
+            "en": "The neighbours hear every word first. By the time she comes out, she has two insults to answer for.",
+            "uk": "Спершу все чують сусіди. Коли вона нарешті виходить, кривд у неї вже дві."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back at the camp, the groomsman with the spoon catches your sleeve. He would not mind a wife who shouts, he says; he has been minding the lack of one for years. Only he cannot manage two words in front of her without the second coming out as a hiccup.",
+        "uk": "У таборі дружба з ложкою затягає вас за віз. Жінка, яка гримає, йому, каже, якраз до душі, без такої він нудиться вже не перший рік. Біда тільки, що перед нею він двох слів не зліпить: друге виходить гикавкою."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Teach him the old words of asking",
+            "uk": "Навчити його давніх сватальних слів"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "Something about a marten, a hunter and an open gate. He repeats it to a potato until the potato gives in.",
+            "uk": "Щось там про куницю, ловця й відчинені ворота. Він товкмачить це картоплині, доки та не здасться."
+          },
+          "bad": {
+            "en": "He gets the marten and the father mixed up and now proposes to hunt the old man.",
+            "uk": "Куницю з батьком він переплутав і тепер збирається полювати на старого."
+          }
+        },
+        {
+          "label": {
+            "en": "Send him to her with a bunch of dill",
+            "uk": "Послати його до неї з оберемком кропу"
+          },
+          "stake": "standing",
+          "gives": "won",
+          "good": {
+            "en": "She takes the dill, smells it and does not send him for anything else. From her, that is a long speech.",
+            "uk": "Вона бере кріп, нюхає й більше нікуди дружбу не жене. Як на неї, то це ціла промова."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him why she climbed in the sack",
+            "uk": "Пояснити йому, чого вона полізла в мішок"
+          },
+          "needs": "truth",
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "He stops hiccuping. A woman who had to steal herself, he says slowly, ought to be asked at the top of somebody's voice.",
+            "uk": "Гикавка минає. Коли жінці довелося красти себе самій, поволі мовить він, то просити її треба на весь голос."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Round the campfire stand both families, the bridegroom and the eldest with her ladle. The younger one has just arrived, trunk and temper. Her father says he has two daughters and one sack, and would someone explain how this is to end.",
+      "uk": "Довкола багаття стоять обидві родини, молодий і старша з ополоником. Щойно прибула й менша, зі скринею та норовом. Батько каже, що дочок у нього дві, а мішок один, і хай хтось пояснить, чим це має скінчитися."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Get the groomsman to ask for the elder",
+          "uk": "Підбити дружбу посватати старшу при всіх"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "Swap the sisters quietly and go home",
+          "uk": "Тихо поміняти сестер і розійтися"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Charge each family for finding its girl",
+          "uk": "Взяти з кожної родини за знайдену доньку"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He rises with potato peel on his knee and asks for her, loudly, and then again because she makes him. She agrees on condition of a ladder, a moonless night and a bigger sack. The younger one gets carried once round the fire to make it lawful. The father stands you drinks and counts coins into your palm.",
+      "uk": "Дружба підводиться з лушпинням на коліні й просить її руки, гучно, а потім ще раз, бо вона не розчула. Згода є, але з умовою: драбина, темна ніч і просторіший мішок. Меншу для законності обносять довкола багаття. Батько наливає вам і відлічує в долоню монети."
+    },
+    "part": {
+      "en": "The younger sister takes the tub, the elder takes her father's arm. She walks home without a word, stopping once to look back at the pot. The bridegroom's aunt thanks you with something for the road, chiefly to see you go.",
+      "uk": "Менша вмощується на ночвах, старша бере батька під руку. Додому йде мовчки, тільки раз озирається на казан. Тітка молодого дякує вам дечим на дорогу, аби лиш ви скоріше на ту дорогу стали."
+    },
+    "fail": {
+      "en": "The groomsman opens his mouth, shuts it and resumes peeling. The families start on each other with words and go on with loaves. You leave between a flying pot lid and the younger sister's boot.",
+      "uk": "Дружба розтуляє рота, стуляє його й вертається до картоплі. Родини починають зі слів, а переходять на паляниці. Ви забираєтеся геть поміж летючою покришкою та чоботом меншої."
+    },
+    "refused": {
+      "en": "The tall one's voice follows you a long way, demanding who salted this. A man's voice answers meekly that it was him, and that he can do it again.",
+      "uk": "Ще далеко по дорозі чути, як висока допитується, хто це солив. Чоловічий голос покірно зізнається, що він, і обіцяє виправитись."
+    },
+    "dark": {
+      "en": "Each father pays, for each thinks the other has paid more. When they compare, you are at the next bend. The elder sister watches you go, and the word she shouts after you is not one for a bride.",
+      "uk": "Кожна родина платить, бо думає, що інша дала більше. Коли вони звіряються, ви вже за поворотом. Старша проводжає вас очима, і слово, яке летить услід, молодій не личить."
+    }
+  }
+}

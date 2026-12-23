@@ -1,0 +1,252 @@
+{
+  "id": "the-brickworks-gate",
+  "size": "matter",
+  "doors": ["road", "board"],
+  "title": { "en": "The brickworks gate", "uk": "Ворота цегельні" },
+  "asker": { "en": "The forewoman of the brickmakers", "uk": "Старша над цегельниками" },
+  "trouble": { "en": "A season without wages! We locked the clerk in the drying shed, and now the owner's hired men are coming with cudgels. We have children in here. Stand in the middle, while there is still room. They may listen to strangers.", "uk": "Сезон без платні! Ми замкнули прикажчика в сушарні, і тепер сюди йдуть хазяйські наймані люди з кийками. А в нас тут діти. Станьте посередині, доки там ще є місце. Чужих вони, може, послухають." },
+  "truth": { "en": "The owner did send the wages. The clerk lent them out at interest and was waiting for the money to come back. Half of the brickmakers have been borrowing their own wages from him.", "uk": "Хазяїн платню прислав. Прикажчик роздав її в позику під відсотки й чекав, доки гроші вернуться. Половина цегельників позичала в нього власну платню." },
+  "layers": [
+    {
+      "scene": {
+        "en": "The gate of the brickworks has been walled up with bricks, level and properly bonded: they do not know how to do it badly here. Behind it are people who have not been paid for a whole season, and in the drying shed, under lock, is the owner's clerk. The forewoman asks you to stand between her people and the hired men, who are on their way here with cudgels.",
+        "uk": "Ворота цегельні заклали цеглою, рівно, з перев'язкою: абияк тут не вміють. За ними люди, яким не платили цілий сезон, а в сушарні під замком хазяйський прикажчик. Старша просить вас стати між її людьми й найманцями, що вже йдуть сюди з кийками."
+      },
+      "options": [
+        {
+          "label": { "en": "Hear everyone and write down what each is owed", "uk": "Вислухати кожного й записати, кому скільки" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The list is long. Each names his sum, looks away and adds: “And then there's the debt.” What debt, nobody will say.", "uk": "Список довгий. Кожен називає суму, дивиться вбік і додає: «Та ще борг». Який борг, ніхто не уточнює." }
+        },
+        {
+          "label": { "en": "Talk them into putting their picks away", "uk": "Умовити їх скласти кайла за піч" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "The picks are laid in a row behind the kiln. “Now if somebody starts it, it won't be us,” says the forewoman.", "uk": "Кайла складають рядком за піччю. «Тепер, якщо хтось почне, то не ми», каже старша." },
+          "bad": { "en": "Somebody asks if the owner has paid you already. The picks stay in their hands, only now they are being waved as well.", "uk": "Хтось питає, чи хазяїн вам уже заплатив. Кайла лишаються в руках, тільки тепер ними ще й вимахують." }
+        },
+        { "label": { "en": "Say that it is no gate of yours", "uk": "Сказати, що це не ваші ворота" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk sits in the drying shed between rows of raw brick, wrapped in a tablecloth, and complains of the draught. The owner, he says, has not sent a penny; he himself lives on rusks. There are rusks indeed. There are also boots, new ones, with a creak to them.",
+        "uk": "Прикажчик сидить у сушарні поміж рядами сирої цегли, закутаний у скатертину, і скаржиться на протяг. Хазяїн, каже він, не прислав ні гроша, він і сам живе на сухарях. Сухарі справді є. Чоботи теж є, нові, з рипом."
+      },
+      "options": [
+        {
+          "label": { "en": "Give him a fright", "uk": "Налякати його" },
+          "approach": "intimidation", "stake": "standing", "gives": "clue",
+          "good": { "en": "He turns pale and says too much: “They asked me themselves! I never forced anybody!” Who asked, and for what, you cannot get out of him any more.", "uk": "Він блідне й каже зайве: «Вони самі просили! Я нікого не силував!» Хто просив і чого, з нього вже не витягнеш." },
+          "bad": { "en": "He squeals so loud that people come running. “We can frighten him ourselves,” says somebody. “That's not what we called you for.”", "uk": "Він верещить так, що збігаються люди. «Лякати його ми й самі вміємо», каже хтось. «Ми вас по інше кликали»." }
+        },
+        {
+          "label": { "en": "See to his cough", "uk": "Послухати його кашель" },
+          "approach": "healing", "stake": "time", "gives": "lead",
+          "good": { "en": "The cough is real, it comes of clay dust. You give him something warm to drink, and he is moved: the book is safe, it is in the office. What book?", "uk": "Кашель від глиняного пилу, справжній. Ви напуваєте його теплим, і він розчулюється: книга ціла, вона в конторці. Яка книга?" },
+          "bad": { "en": "He is coughing for show, but he puts so much into it that he chokes on a rusk. He has to be thumped on the back until he gets his breath.", "uk": "Кашляє він про людське око, але від старання вдавився сухарем. Доводиться гупати його по спині, доки не віддихається." }
+        },
+        {
+          "label": { "en": "Go through his pockets", "uk": "Перетрусити його кишені" },
+          "approach": "thievery", "stake": "wound", "gives": "lead",
+          "good": { "en": "In the lining there is a key, small and warm. “That's for the office,” says the clerk. “There's nothing in there.” Nobody had asked him.", "uk": "У підкладці ключик, маленький і теплий. «Це від конторки», каже прикажчик. «Там нічого немає». Його ніхто не питав." },
+          "bad": { "en": "The first thing you find in the pocket is a folding knife, unfolded. The clerk begs your pardon and wraps himself tighter in the tablecloth.", "uk": "Першим у кишені ви знаходите складаний ножик, розкладений. Прикажчик перепрошує і щільніше загортається у скатертину." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The office is close by the kiln and as tidy as if for a feast day. On the wall, in a fine hand: “Penny to penny”. On the table there are pens arranged by size, under it a locked chest, and on the chest three empty bags with the owner's seal, neatly folded.",
+        "uk": "Конторка коло самої печі, прибрана, як до свята. На стіні гарним почерком: «Копійка до копійки». На столі пера за розміром, під столом замкнена скриня, а на ній три порожні торби з хазяйською печаткою, складені рівненько."
+      },
+      "options": [
+        {
+          "label": { "en": "Open the chest", "uk": "Відімкнути скриню" },
+          "approach": "thievery", "stake": "wound", "gives": "truth",
+          "good": { "en": "There is a handful of money in it. But there is a book as well. On the left it says three times: “Received from the owner.” On the right there is nothing but names.", "uk": "Грошей там жменя. Зате є книга. Ліворуч тричі записано: «Одержано від хазяїна». Праворуч самі імена." },
+          "bad": { "en": "The lid springs up and catches your fingers. The book is there, but it is written so that nobody except him should make head or tail of it.", "uk": "Кришка відскакує і б'є вас по пальцях. Книга на місці, тільки писана так, щоб ніхто, крім нього, нічого не втямив." }
+        },
+        {
+          "label": { "en": "Leaf through the papers on the table", "uk": "Погортати папери на столі" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Notes of hand, one just like another. An innkeeper, some carters, a widow. And after them come names that you have already heard today behind the gate.", "uk": "Розписки, одна в одну. Шинкар, візники, якась удова. А далі йдуть імена, які ви сьогодні вже чули за ворітьми." },
+          "bad": { "en": "Ruled, underlined, and all of it about interest. However you read it, it comes out that it is you who owe him.", "uk": "Накреслено, підкреслено, і все про відсотки. Скільки ви не читаєте, виходить, що винні ви." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The clerk will not say another word, and you go to the cook who brings him his rusks. She is peeling onions. The owner's messenger, she says, came three times, and each time with a heavy bag. And he rode back without it. “Why did you never say so?” “And who ever asked me?”",
+        "uk": "Прикажчик затявся, і ви йдете до куховарки, яка носить йому сухарі. Вона чистить цибулю. Хазяйський посланець, каже вона, приїздив тричі й щоразу з важкою торбою. А назад їхав без торби. «То чого ж ви мовчали?» «А мене хто питав?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Ask where the money from the bag went", "uk": "Спитати, куди ділися гроші з торби" },
+          "approach": "oratory", "stake": "standing", "gives": "truth",
+          "good": { "en": "“Why, here and there. To the innkeeper, the carters, to our own people too. He is a kind man, he lends.” And there she stops peeling.", "uk": "«Та розійшлися. Шинкареві, візникам, та й нашим. Він же добрий, він позичає». І тут вона перестає чистити." },
+          "bad": { "en": "She weeps. It is the onions, she says. There is half a sack still to go, and the brickmakers want to know why you have made the cook cry.", "uk": "Вона плаче. Каже, що від цибулі. Цибулі ще пів мішка, і цегельники питають, нащо ви довели куховарку до сліз." }
+        },
+        {
+          "label": { "en": "Sit down and peel onions with her", "uk": "Сісти й чистити цибулю разом із нею" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Somewhere in the second bowl she takes a letter of the owner's from under her apron: “Are the people content with their wages?” She had been told to light the stove with it.", "uk": "Десь на другій мисці вона виймає з-під фартуха лист від хазяїна: «Чи люди вдоволені платнею?» Їй звеліли ним розпалити." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Round the corner a moulder is waiting for you with a child on her arm. “I borrowed from him. At interest. Don't tell the others.” Behind her, it turns out, there is a queue, and each of them thought that nobody else had. You look at them and begin to understand: all season these people have been paying the clerk interest on their own wages.",
+        "uk": "За рогом вас чекає формувальниця з дитиною на руках. «Я в нього позичала. Під відсотки. Нашим не кажіть». За нею, виявляється, стоїть черга, і кожен думав, що позичав тільки він. Ви дивитеся на них і вже розумієте: весь сезон ці люди платили прикажчикові відсотки за власну платню."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell them all that they all borrowed", "uk": "Сказати всім, що позичали всі" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "At first it is quiet. Then somebody snorts, and then the rest, though not very merrily. The forewoman is the last to own up.", "uk": "Спершу тихо. Тоді хтось пирхає, за ним решта, хоч і не дуже весело. Старша признається останньою." },
+          "bad": { "en": "Some can forgive a debt, but not that it was spoken of aloud. The crowd splits in two, and there is an empty space in the middle.", "uk": "Дехто може пробачити борг, але не те, що про нього сказано вголос. Гурт ділиться надвоє, і посередині порожньо." }
+        },
+        {
+          "label": { "en": "Add up all their debts", "uk": "Звести докупи всі їхні борги" },
+          "approach": "lore", "stake": "time", "gives": "truth",
+          "good": { "en": "The debts add up to almost exactly half of their wages. So the other half must have been lent to people who have never touched a brick.", "uk": "Борги складаються майже рівно в половину їхньої платні. Другу половину, виходить, позичили ті, хто цегли й не бачив." },
+          "bad": { "en": "Interest upon interest, and all of it in fractions. You add it up three times, and every time somebody turns out to be in debt to himself.", "uk": "Відсотки на відсотки, і всі з дробами. Ви зводите тричі, і щоразу хтось виходить винен сам собі." }
+        },
+        {
+          "label": { "en": "Promise each of them to say nothing", "uk": "Пообіцяти кожному мовчати" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "They come up one by one, and each one thanks you in a whisper. Now you are keeping a great many secrets, and they are all the same.", "uk": "Вони підходять по одному, і кожен дякує пошепки. Тепер у вас ціла купа таємниць, і всі однакові." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The truth got about without you. There is a crowd before the drying shed, and somebody is already stoking the kiln: let him warm himself, if he feels a draught. The forewoman has placed herself in the doorway with her arms spread. The arms are trembling. Behind her back the clerk, for the first time, is complaining of nothing.",
+        "uk": "Правда розійшлася й без вас. Перед сушарнею натовп, і хтось уже підкидає дров у піч: хай погріється, коли йому протяг. Старша стала в дверях і розкинула руки. Руки тремтять. Прикажчик у неї за спиною вперше ні на що не скаржиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand in the doorway beside her", "uk": "Стати в дверях поруч зі старшою" },
+          "approach": "evasion", "stake": "wound", "gives": "ally",
+          "good": { "en": "A lump of clay goes past your ear. There is no second one. The man who threw it comes up and asks the forewoman if it touched her.", "uk": "Грудка глини пролітає над вухом. Другої немає. Той, хто кидав, підходить і питає старшу, чи не зачепило." },
+          "bad": { "en": "The very first lump hits you, and unluckily it has been fired. At the sight of blood the crowd falls silent and begins to look for a clean rag.", "uk": "Перша ж грудка влучає у вас, і вона, на жаль, випалена. Побачивши кров, натовп замовкає і починає шукати чисту ганчірку." }
+        },
+        {
+          "label": { "en": "Ask who will get their money back then", "uk": "Спитати, хто тоді верне їм гроші" },
+          "approach": "oratory", "stake": "standing", "gives": "deal",
+          "good": { "en": "“True enough,” says somebody. “He is the only one who knows who owes what.” They pull the wood out of the kiln, burning their fingers and swearing.", "uk": "«А й правда», каже хтось. «Хто кому винен, знає тільки він». Дрова витягають із печі, обпікаючи пальці й лаючись." },
+          "bad": { "en": "“Money! That's all you people talk about!” The wood goes out by itself, for it is damp. But now they look at you as if you were kin to the clerk.", "uk": "«Гроші! Усі ви про гроші!» Дрова гаснуть самі, бо сирі. Але дивляться на вас тепер, як на прикажчикову рідню." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the foot of the wall stand the hired men, a dozen of them, with cudgels and without zeal. Their leader, a broad man in a patched sheepskin, runs his palm along a joint and asks who lays such a level course. His orders are simple: let out the clerk, drive off the rest. They have been promised their pay later.",
+        "uk": "Під загатою стоять найманці, дюжина, з кийками й без охоти. Їхній ватаг, широкий чоловік у латаному кожусі, гладить долонею шов і питає, хто це так рівно клав. Наказ у нього простий: випустити прикажчика, решту розігнати. Заплатити їм обіцяли потім."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask who exactly promised to pay them", "uk": "Спитати, хто саме обіцяв їм заплатити" },
+          "approach": "haggling", "stake": "time", "gives": "deal",
+          "good": { "en": "“The clerk, in the owner's name. Here's the letter.” The leader reads it over, moving his lips, and sits down on a pile of bricks. Behind the wall somebody begins to laugh.", "uk": "«Прикажчик, від хазяйського імені. Ось лист». Ватаг перечитує його, ворушить губами й сідає на купу цегли. За загатою хтось починає сміятися." },
+          "bad": { "en": "“What is that to you?” He has clearly been wondering about it himself, and your question only makes him gloomier.", "uk": "«А вам що до того?» Він, видно, і сам уже про це думав, і від вашого запитання тільки похмурнішає." }
+        },
+        {
+          "label": { "en": "Line all the brickmakers up on the wall", "uk": "Поставити всіх цегельників на загату" },
+          "approach": "tactics", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "There are three times as many heads above the bricks as there are cudgels below. The leader counts, counts again and tells his men to take a step back.", "uk": "Голів над цеглою втричі більше, ніж кийків під нею. Ватаг лічить, перелічує і велить своїм відступити на крок." },
+          "bad": { "en": "One of the hired men takes it for an invitation. Then there is a brick, a cudgel, and you in the middle, just as agreed.", "uk": "Хтось із найманців бачить у цьому запрошення. Далі цеглина, кийок і ви посередині, як і домовлялися." }
+        },
+        {
+          "label": { "en": "Tell him whose money it really is", "uk": "Розказати, чиї то насправді гроші" },
+          "stake": "time", "gives": "ally", "needs": "truth",
+          "good": { "en": "“So we were hired to beat people with their own money?” The leader lays his cudgel on the ground, the better to think. The rest do the same, and they all think.", "uk": "«То нас найняли бити людей за їхні ж гроші?» Ватаг кладе кийка на землю, щоб краще думалося. За ним кладуть решта, і думають усі." }
+        }
+      ]
+    },
+    {
+      "only_if": "deal",
+      "scene": {
+        "en": "The leader sits on the wall from that side, the forewoman from this, with a bowl of rusks between them. He too has a dozen men to feed. “We don't like driving people off,” he says. “But we do know how to collect a debt.” The forewoman looks at you: is he joking or not?",
+        "uk": "Ватаг сидить на загаті з того боку, старша з цього, між ними миска сухарів. Йому теж треба чимось годувати дюжину людей. «Розганяти ми не любимо», каже він. «А от борги вибивати вміємо». Старша дивиться на вас: жартує він чи ні?"
+      },
+      "options": [
+        {
+          "label": { "en": "Hire his men to collect the debts", "uk": "Найняти його людей збирати борги" },
+          "approach": "haggling", "stake": "standing", "gives": "opened",
+          "good": { "en": "They shake hands across the wall. The biggest of the hired men goes to pass the time of day with the innkeeper and comes back with money.", "uk": "Б'ють по руках через загату. Найбільший із найманців іде привітатися до шинкаря і вертається вже з грішми." },
+          "bad": { "en": "They agree, but the leader wants a quarter of everything. When they hear about the quarter, the brickmakers do not look at him, they look at you.", "uk": "Згода є, але ватаг править чверть від усього. Почувши про чверть, цегельники дивляться не на нього, а на вас." }
+        },
+        {
+          "label": { "en": "Let the forewoman do the bargaining", "uk": "Хай старша торгується сама" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "It is long bargaining, with proverbs, and twice they part for good. The forewoman beats his share down to a dinner for all and new mittens.", "uk": "Торгуються довго, з приповідками й двічі розходячись. Старша збиває його частку до обіду на всіх і нових рукавиць." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "There is pushing and shoving at the gate. It is not a fight yet, but the cudgels are knocking on the bricks, and somebody's little boy has climbed to the very top for a better view. The leader shouts to his men: stand still! The forewoman shouts to hers: stand still! Nobody stands still.",
+        "uk": "Коло воріт починають штовхатися. Це ще не бійка, але кийки вже стукають по цеглі, і чийсь малий заліз на самий верх, щоб краще бачити. Ватаг кричить своїм: стояти! Старша кричить своїм: стояти! Не стоїть ніхто."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the boy down from the wall", "uk": "Зняти малого із загати" },
+          "approach": "evasion", "stake": "wound", "gives": "won",
+          "good": { "en": "You pull him down by the breeches, and the top course falls just where he was sitting. After that nobody feels like shoving.", "uk": "Ви стягуєте його за штани, і верхній ряд сиплеться там, де він щойно сидів. Після цього штовхатися нікому не хочеться." },
+          "bad": { "en": "You got the boy. You got a brick as well, with your shoulder. It grows so quiet that everybody can hear him ask if he may do it again.", "uk": "Малого ви дістали. Цеглину теж, плечем. Стає так тихо, що всі чують, як він питає, чи можна ще раз." }
+        },
+        {
+          "label": { "en": "Shout that the clerk is getting away", "uk": "Гукнути, що прикажчик тікає" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Both sides rush to the drying shed and get stuck in the doorway together. By the time they have struggled out they are very nearly acquainted.", "uk": "Обидва боки кидаються до сушарні й разом застрягають у дверях. Виборсуються звідти вже майже знайомими." },
+          "bad": { "en": "The clerk is where he was, gnawing a rusk. Both sides turn round to look at you, and it is the first thing they have agreed on.", "uk": "Прикажчик на місці, гризе сухар. Обидва боки обертаються до вас, і це перше, в чому вони згодні." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk has been put at a table in the middle of the yard, and he reads out who owes what. After each name he sighs as if for a relative. The innkeeper. The carters. The widow. And then an entry half a page long, the biggest, and there is no name to it. It only says: “He knows.”",
+        "uk": "Прикажчика посадили за стіл посеред двору, і він диктує, хто скільки винен. Після кожного імені зітхає, як за рідним. Шинкар. Візники. Удова. А тоді запис на пів сторінки, найбільший, і без імені. Там стоїть тільки: «Він знає»."
+      },
+      "options": [
+        {
+          "label": { "en": "Press him: who is “he”?", "uk": "Дотиснути його: хто це «він»?" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“The owner's son,” whispers the clerk. “He lost it at dice. How could I refuse?” The forewoman slowly sits down on a trestle.", "uk": "«Хазяйський син», шепоче прикажчик. «У кості програв. Як я міг відмовити?» Старша повільно сідає на козли." },
+          "bad": { "en": "He shuts his eyes: that name would cost him his place. He is reminded where he is sitting. He weeps, and people begin to feel awkward.", "uk": "Він заплющує очі: за це ім'я його виженуть. Йому нагадують, де він сидить. Він плаче, і людям робиться ніяково." }
+        },
+        {
+          "label": { "en": "Take the notes round to the debtors", "uk": "Обійти з розписками боржників" },
+          "approach": "oratory", "stake": "time", "gives": "deal",
+          "good": { "en": "The innkeeper pays with a barrel, the carters with salt. The widow you decide not to find at home. When you return, they are all eating together in the yard.", "uk": "Шинкар платить бочкою, візники сіллю. Удову ви вирішуєте не застати вдома. Коли вертаєтеся, у дворі вже їдять разом." },
+          "bad": { "en": "Everybody was just about to pay. Tomorrow. You come back tired, with one rooster, and it turns out to be somebody else's.", "uk": "Усі якраз збиралися віддати. Завтра. Вертаєтеся ви стомлені, з одним півнем, і той чужий." }
+        },
+        {
+          "label": { "en": "Give the brickmakers back their own notes", "uk": "Віддати цегельникам їхні розписки" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "They burn them in the kiln, one at a time, and each one is watched to the end. The clerk counts the losses aloud until somebody hands him a rusk.", "uk": "Розписки палять у печі, по одній, і кожну проводжають очима. Прикажчик уголос рахує збитки, доки йому не подають сухаря." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The owner has come, alone, in his gig. He was told everything on the way. He looks at the wall, at the clerk, at his hired men, who are sitting mixed in with the brickmakers. “I did send the wages,” he says. “I haven't got as much again.” And he waits. Everybody looks at you.",
+      "uk": "Приїхав хазяїн, сам, бричкою. Дорогою йому вже все розказали. Він дивиться на загату, на прикажчика, на своїх найманців, які сидять упереміш із цегельниками. «Платню я посилав», каже він. «Удруге стільки не маю». І чекає. Усі дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Bargain for the full wages, free of interest", "uk": "Виторгувати всю платню, без відсотків" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Have the forewoman speak and stand behind her", "uk": "Поставити старшу говорити і стати за нею" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Take the other notes and collect for yourselves", "uk": "Забрати чужі розписки й стягти борги собі" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "They come to terms right there on the wall. The owner pays what he has now and gives the rest in bricks, and the forewoman knows how to sell bricks better than he does. From today the clerk treads clay, and asks when the wages are due. Everybody chips in for you, a coin each, and half of the coins have clay on them. The gate is taken down. The bricks are stacked aside, for they are good ones.", "uk": "Домовляються просто на загаті. Скільки має, хазяїн платить зараз, решту віддає цеглою, а продавати цеглу старша вміє краще за нього. Прикажчик відсьогодні місить глину й питає, коли платня. Вам скидаються всі, по монеті, і на половині монет глина. Ворота розбирають. Цеглу складають окремо, бо добра." },
+    "part": { "en": "Half of the wages is paid out at once, and the other half the owner promises, aloud and before them all. The clerk is put in the gig, and the brickmakers watch him go in silence. The hired men leave, taking a rusk each. A little something has been collected for you in a hat. They took the wall down only to the waist and left it so, until the other half comes.", "uk": "Половину платні видають зразу, половину хазяїн обіцяє, при всіх і вголос. Прикажчика саджають у бричку, і цегельники дивляться йому вслід мовчки. Найманці йдуть, узявши по сухарю. Вам назбирали дещо в шапку. Загату розібрали тільки до пояса й так лишили, доки не буде другої половини." },
+    "fail": { "en": "They all shouted at once, and the owner got back into his gig. In the uproar nobody kept hold of the clerk, and the list of debtors vanished with him. The hired men go away with nothing, the brickmakers stay with nothing. The forewoman silently takes up a trowel and lays one more course on the wall. A level one.", "uk": "Закричали всі разом, і хазяїн сів назад у бричку. Прикажчика в тій колотнечі ніхто не втримав, а з ним пропав і список боржників. Найманці йдуть ні з чим, цегельники лишаються ні з чим. Старша мовчки бере кельму й кладе на загату ще один ряд. Рівний." },
+    "dark": { "en": "You collect from the innkeeper, from the carters and from the widow, and the interest too, for so it is written. At the brickworks they are the last to hear of it. There they are still waiting for their wages. And the wall has stayed up, and it has a little door in it, and that door is not opened to you.", "uk": "Ви збираєте борги зі шинкаря, з візників і з удови, і відсотки теж, бо так написано. На цегельні про це дізнаються останніми. Платні там чекають і далі. А загата відтоді стоїть, і в неї є хвірточка, і вам її не відчиняють." },
+    "refused": { "en": "“Nobody said it was,” answers the forewoman. Behind you a trowel scrapes: they are making the wall higher. Along the road towards you come a dozen men with cudgels. One of them greets you politely and asks if it is far yet to the brickworks.", "uk": "«Ніхто й не казав, що ваші», відповідає старша. За спиною шкребе кельма: загату роблять вищою. Назустріч вам дорогою йде дюжина чоловіків із кийками. Один чемно вітається і питає, чи далеко ще до цегельні." }
+  }
+}

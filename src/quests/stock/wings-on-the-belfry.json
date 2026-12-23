@@ -1,0 +1,166 @@
+{
+  "id": "wings-on-the-belfry",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Wings on the belfry", "uk": "Крила на дзвіниці" },
+  "asker": { "en": "An inventor's worried sister", "uk": "Перелякана сестра винахідника" },
+  "trouble": {
+    "en": "My brother has built himself wings and he's jumping off the belfry today. He has sold tickets! Even the healer bought one, and you'd think he, of all people, would know better.",
+    "uk": "Мій брат зробив собі крила й сьогодні стрибає з дзвіниці. Квитки попродав! Навіть цілитель узяв один, а вже кому, як не йому, мати клепку в голові."
+  },
+  "truth": {
+    "en": "He knows the wings do not work. He sold tickets to pay off the lease his sister lost, and cannot see how to stop without handing the money back.",
+    "uk": "Він знає, що крила не літають. Квитки продав, щоб викупити оренду, яку втратила сестра, і не бачить, як спинитися, не вертаючи грошей."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The wings lean against the belfry wall, wider than a cart, willow and waxed linen, every knot bound twice. People stroke them in awe. Their maker sells tickets from a hatbox and does not look at them once.",
+        "uk": "Крила прихилені до стіни дзвіниці, ширші за воза: верболіз, вощене полотно, кожен вузол зав'язаний двічі. Люди шанобливо їх гладять. Майстер продає квитки з коробки від капелюха й у той бік навіть не гляне."
+      },
+      "options": [
+        {
+          "label": { "en": "Carry a wing off behind the wall and try it", "uk": "Нишком віднести одне крило за мур і спробувати" },
+          "approach": "stealth", "stake": "time", "gives": "clue",
+          "good": { "en": "Beautiful work, and it pushes you straight down. One strut has been left loose, as if by somebody who did not care.", "uk": "Робота прегарна, а тягне просто донизу. Одна розпірка лишена хиткою, наче комусь було байдуже." },
+          "bad": { "en": "A wing is not a thing to be carried on the sly. It catches the breeze and walks you into the crowd.", "uk": "Крило не та річ, яку носять крадькома. Воно ловить вітерець і виводить вас просто в натовп." }
+        },
+        {
+          "label": { "en": "Pose as buyers and ask the healer why he came", "uk": "Удати покупців і спитати цілителя, чого прийшов" },
+          "approach": "deceit", "stake": "time", "gives": "heard",
+          "good": { "en": "The lad asked him yesterday, very quietly, how far one can fall and still walk. He bought a ticket to be near.", "uk": "Хлопець учора тихенько питав його, з якої висоти ще встають на ноги. Квиток цілитель узяв, щоб бути поруч." },
+          "bad": { "en": "He came for the fun, he says loudly, and sells you a salve for bruises in advance.", "uk": "Прийшов, каже на весь майдан, розважитися, і наперед продає вам мазь від забоїв." }
+        },
+        { "label": { "en": "Say a grown man may jump from what he likes", "uk": "Сказати, що дорослий стрибає, звідки хоче" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The belfry stair is packed with advisers. A fowler says to flap, a cobbler says never to flap. A goose stands on the top step, for reasons of its own, and lets nobody past. Behind the last door somebody is buckling straps.",
+        "uk": "Сходи на дзвіницю забиті порадниками. Птахолов радить махати, швець каже нізащо не махати. На горішній сходинці зі своїх міркувань стоїть гуска й нікого не пускає. За дверима хтось застібає паски."
+      },
+      "options": [
+        {
+          "label": { "en": "Declare the wings unblessed and clear the stair", "uk": "Оголосити крила неосвяченими й звільнити сходи" },
+          "approach": "rites", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "You hum something solemn and sprinkle from a mug. The advisers back down bareheaded, and you go up.", "uk": "Ви тягнете щось урочисте й кропите з кухля. Порадники, скинувши шапки, задкують униз, а ви йдете вгору." },
+          "bad": { "en": "The cobbler has sung in the choir for thirty years, and yours is no rite he knows.", "uk": "Швець тридцять літ співав на криласі й такої відправи зроду не чув." }
+        },
+        {
+          "label": { "en": "Coax the goose off the top step", "uk": "Звабити гуску з горішньої сходинки" },
+          "approach": "taming", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "A crust, a low voice, and she waddles aside with great dignity. The door is yours.", "uk": "Шкоринка, тихий голос, і вона поважно перевальцем відступає. Двері ваші." },
+          "bad": { "en": "She takes the crust, then a piece of your calf, and holds the step.", "uk": "Вона бере шкоринку, тоді шматочок вашої литки, а сходинку лишає за собою." }
+        },
+        {
+          "label": { "en": "Wait below and take stock of the crowd", "uk": "Зостатися внизу й придивитися до людей" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "They have brought stools, pies and a drum. Nobody has brought a ladder or a blanket.", "uk": "Принесли ослінчики, пиріжки, барабан. Ні драбини, ні ковдри не захопив ніхто." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "At the top the inventor is strapped in and not moving at all. “Is the wind right?” he asks you with great hope, as though a wrong wind would be the best news of his life. His knees knock softly against the willow.",
+        "uk": "Нагорі винахідник, припнутий до крил, стоїть і не ворушиться. «А вітер годящий?» питає з такою надією, наче негодящий був би найкращою новиною в його житті. Коліна тихо стукають об верболіз."
+      },
+      "options": [
+        {
+          "label": { "en": "Say you can see he does not want to", "uk": "Сказати, що видно: стрибати він не хоче" },
+          "approach": "deceit", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "You claim to have seen it in a dozen flyers before him. He believes you. The money is spent already, he says, or promised.", "uk": "Кажете, що бачили таке в десятка літунів. Він вірить. Гроші, зізнається, вже обіцяні." },
+          "bad": { "en": "Not want to! He flaps at you indignantly and nearly goes over by accident.", "uk": "Не хоче! Він обурено змахує на вас крильми й мало не летить униз ненароком." }
+        },
+        {
+          "label": { "en": "Repeat to him what he asked the healer", "uk": "Нагадати йому, про що питав цілителя" },
+          "needs": "heard", "stake": "time", "gives": "honest",
+          "good": { "en": "The knees stop. He sits down, wings and all. “It's for her lease,” he says. “Don't tell her.”", "uk": "Коліна вмовкають. Він сідає просто з крилами. «То на її оренду», каже. «Тільки їй не кажіть»." }
+        },
+        {
+          "label": { "en": "Offer to hold the straps while he thinks", "uk": "Притримати паски, поки він думає" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "He thanks you three times. He would like to think for a very long time, if the drum would let him.", "uk": "Він тричі дякує. Думав би довго-довго, якби не той барабан." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Down on the square the drum starts. The sister counts and recounts a few coins from her apron, then folds a paper with a broken seal and puts it away. The hatbox of ticket money sits by the belfry door.",
+        "uk": "На майдані б'є барабан. Сестра перелічує й знову перелічує кілька монет із фартуха, тоді складає папірець із надламаною печаттю й ховає. Коробка з виторгом стоїть біля дверей дзвіниці."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her what that paper is", "uk": "Спитати, що то в неї за папірець" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The lease on her stall. She let it slip and has not told a soul but him. “He's been very cheerful since,” she says.", "uk": "Оренда її ятки. Вона її прогавила й нікому не казала, крім нього. «Відтоді він такий веселий», дивується вона." }
+        },
+        {
+          "label": { "en": "Peep into the hatbox when nobody looks", "uk": "Зазирнути в коробку, поки не дивляться" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Inside the lid he has chalked a sum, a landlord's sum, and a line under it each time the takings crept closer.", "uk": "Зсередини на віку крейдою сума, яку править орендодавець, і риска щоразу, як виторг підповзав ближче." },
+          "bad": { "en": "The lid slams on your fingers and the healer asks if you want that looked at.", "uk": "Віко прищикує вам пальці, і цілитель цікавиться, чи не глянути." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The crowd begins to chant. In the vestry you find old sacks, a coil of bell rope and straw by the armful, and under the tower stands a half-eaten haystack. There is just time to prepare something.",
+        "uk": "Натовп починає скандувати. У паламарні лежать старі мішки, моток дзвонарської мотузки й соломи хоч греблю гати, а під вежею стоїть недоїдений стіжок. Ще можна встигнути щось приготувати."
+      },
+      "options": [
+        {
+          "label": { "en": "Stuff a double and dress it in his coat", "uk": "Напхати опудало й убрати в його свитку" },
+          "approach": "stealth", "stake": "time", "gives": "won",
+          "good": { "en": "From thirty paces it is him to the life, only calmer.", "uk": "Із тридцяти кроків викапаний він, хіба що спокійніший." },
+          "bad": { "en": "The head falls off twice and a small boy sees. His silence costs a promise of pie.", "uk": "Голова двічі відпадає, і це бачить малий. Його мовчання коштує обіцяного пирога." }
+        },
+        {
+          "label": { "en": "Lead the carter's ox to pull the hay closer", "uk": "Підвести візникового вола й підсунути сіно" },
+          "approach": "taming", "stake": "time", "gives": "ally",
+          "good": { "en": "The ox sets the haystack exactly under the ledge and stays to supervise.", "uk": "Віл присуває стіжок точнісінько під виступом і лишається наглядати." },
+          "bad": { "en": "The ox eats a fair part of the landing place before he agrees to move it.", "uk": "Перш ніж зрушити посадкове місце, віл з'їдає добрячу його частину." }
+        },
+        {
+          "label": { "en": "Lash down the loose strut you found", "uk": "Примотати хитку розпірку, яку знайшли" },
+          "needs": "clue", "stake": "time", "gives": "opened",
+          "good": { "en": "With the strut tight the wings will at least glide as far as the hay, the way a dropped shutter does.", "uk": "Із затягнутою розпіркою крила бодай доплануть до сіна, як зірвана віконниця." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bell strikes. Every face tips upward, pie in hand. They have paid for a flight, or at the very least a good fall. The inventor looks down at you over the ledge, and so does his sister, up from below.",
+      "uk": "Б'є дзвін. Усі обличчя задерті вгору, в кожній руці пиріжок. Заплачено за політ або хоча б за добряче падіння. Винахідник дивиться на вас із виступу, а сестра з майдану на нього."
+    },
+    "options": [
+      { "label": { "en": "Give them a flight that is mostly a trick", "uk": "Влаштувати політ на самих хитрощах" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Cry that the wind forbids it and refund half", "uk": "Оголосити, що вітер не той, і повернути половину" }, "kind": "safe" },
+      { "label": { "en": "Make off with the hatbox while all look up", "uk": "Утекти з коробкою, поки всі дивляться вгору" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Something in a familiar coat sails over the square, and soon the man himself crawls out of the hay waving. The crowd carries him to the tavern. The sister pays off her stall and your fee, and the healer asks for no refund.",
+      "uk": "Щось у знайомій свитці пропливає над майданом, а невдовзі з сіна, махаючи рукою, вилазить сам господар. Його на руках несуть до шинку. Сестра викуповує ятку й платить вам, а цілитель грошей назад не просить."
+    },
+    "part": {
+      "en": "There is no great flight today. Some boo, some take their coins and some forget to. The brother climbs down by the stair on his own legs, and what stays in the hatbox covers part of the lease and something for you.",
+      "uk": "Великого польоту сьогодні не буде. Хто свище, хто забирає монети, а хто забуває забрати. Брат спускається сходами на власних ногах, а з того, що лишилося в коробці, вистачає на частку оренди й дещицю вам."
+    },
+    "fail": {
+      "en": "The trick comes apart in mid-air. The crowd sees straw, roars for its money and pelts the belfry with crusts. The brother is unhurt and penniless, the sister is weeping with relief and anger, and nobody pays you.",
+      "uk": "Витівка розсипається просто в повітрі. Народ бачить солому, реве, щоб вертали гроші, й закидає дзвіницю шкоринками. Брат цілий і без гроша, сестра плаче з полегші та злості, а вам не платить ніхто."
+    },
+    "dark": {
+      "en": "You are over the stile with the box before the last stroke dies. Behind you a great gasp goes up, then a long angry shout for somebody who had the takings. Two people will be asked about it, and neither is you.",
+      "uk": "Ви перескакуєте перелаз із коробкою, ще не стих останній удар. Позаду дружне «ах», а тоді довгий лютий крик: де виторг? Питатимуть за нього з двох людей, і жодна з них не ви."
+    },
+    "refused": {
+      "en": "The sister does not argue. She goes off to ask the neighbours for a blanket, and the drum drowns her out.",
+      "uk": "Сестра не сперечається. Іде просити в сусідів ковдру, а барабан її заглушує."
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "the-wrong-tooth-twice",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The wrong tooth, twice", "uk": "Не той зуб, і двічі" },
+  "asker": { "en": "A barber with a black eye", "uk": "Цирульник із підбитим оком" },
+  "trouble": {
+    "en": "A caravan guard the size of a barn door has a toothache. He won't let me near him, and he won't let me leave either. I've been three hours under my own table. Help me, for pity's sake.",
+    "uk": "В охоронця каравану, здорованя з ворота завбільшки, болить зуб. До себе не підпускає, а мене не відпускає. Я вже три години сиджу під власним столом. Рятуйте, люди добрі."
+  },
+  "truth": {
+    "en": "Last time the barber pulled the wrong tooth, and then another wrong one. He needs spectacles and will not admit it.",
+    "uk": "Минулого разу цирульник вирвав не той зуб, а тоді ще один не той. Йому потрібні окуляри, але він нізащо не признається."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The guard fills the doorway, one cheek like a risen loaf, and roars. From under the table the barber waves a pair of pliers to show he is willing. The roaring doubles.",
+        "uk": "Охоронець заступає собою всі двері: щока, мов паляниця в печі, а сам реве. Цирульник з-під столу помахує щипцями, показуючи, що він готовий. Ревіння стає вдвічі гучніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Pass him clove oil on the end of a spoon", "uk": "Піднести гвоздичну олію на кінчику ложки" },
+          "approach": "healing", "stake": "time", "gives": "heard",
+          "good": { "en": "The roar sinks to a moan. “That one,” he says thickly, pointing into his mouth. “Same as last time. Still there.”", "uk": "Рев осідає до стогону. «Отой», мимрить він, тицяючи в рота. «Той самий, що й тоді. Досі на місці»." },
+          "bad": { "en": "He swallows the oil, the spoon nearly follows, and not one bit of him grows numb.", "uk": "Олію він ковтає, ложка мало не вирушає слідом, а легше йому анітрохи не стає." }
+        },
+        {
+          "label": { "en": "Whisk the brandy jug out of his fist", "uk": "Висмикнути в нього з кулака глек горілки" },
+          "approach": "thievery", "stake": "wound", "gives": "won",
+          "good": { "en": "He is so surprised that he sits down. Without the jug he is only a large man with a sore face.", "uk": "Він так дивується, що сідає. Без глека це просто великий чоловік із болячою щокою." },
+          "bad": { "en": "He keeps the jug and you go round with it, twice, a foot above the floor.", "uk": "Глек лишається в нього, а ви разом із глеком двічі описуєте коло, не торкаючись підлоги." }
+        },
+        { "label": { "en": "Wish the barber luck and close the door", "uk": "Побажати цирульникові щасти й причинити двері" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The guard agrees to open his mouth. It has two fresh gaps and between them one black tooth, big as a bean. The barber comes out, squints at the door hinge and asks it to open a little wider.",
+        "uk": "Охоронець згоден роззявити рота. Там дві свіжі дірки, а між ними чорний зуб завбільшки з квасолину. Цирульник вилазить, мружиться на дверну завісу й чемно просить її роззявитися ширше."
+      },
+      "options": [
+        {
+          "label": { "en": "Chalk a map of the teeth on the table", "uk": "Накреслити крейдою на столі карту зубів" },
+          "approach": "arcana", "stake": "time", "gives": "clue",
+          "good": { "en": "Laid out like the signs of a star chart, each tooth gets a mark. The black one gets a cross and a ring round it.", "uk": "Кожен зуб дістає свій значок, як у зоряних таблицях. Чорному ставлять хрестик і обводять кружальцем." },
+          "bad": { "en": "The guard sees a circle round a cross and takes it for a curse upon him.", "uk": "Охоронець бачить хрест у колі й вирішує, що на нього наводять пристріт." }
+        },
+        {
+          "label": { "en": "Ask the barber to read the sign over the way", "uk": "Попросити цирульника прочитати вивіску навпроти" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“Baths,” he says with confidence. It says “Bread”. His ears turn the colour of his eye.", "uk": "«Лазня», каже він не вагаючись. А там написано «Хліб». Вуха в нього стають під колір ока." }
+        },
+        {
+          "label": { "en": "Offer the guard a free shave for one more try", "uk": "Пообіцяти за ще одну спробу безплатне гоління" },
+          "approach": "haggling", "stake": "standing", "gives": "deal",
+          "good": { "en": "He holds out for two shaves and a haircut for his mule, then sits in the chair of his own accord.", "uk": "Охоронець виторговує два гоління та стрижку для мула, а тоді сам сідає в крісло." },
+          "bad": { "en": "He has a beard he is proud of and hears a threat.", "uk": "Бородою своєю він пишається, і в пропозиції йому чується погроза." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "A string runs from the sore side of the jaw to the latch. The guard grips the arms of the chair. The barber hovers, pliers snapping at the air, a good hand's breadth to the left of everything.",
+      "uk": "Від хворого боку щелепи до клямки натягнуто нитку. Охоронець учепився в бильця. Цирульник кружляє поруч і клацає щипцями в повітрі, на добру долоню лівіше від усього."
+    },
+    "options": [
+      { "label": { "en": "Guide the barber's hand to the black one", "uk": "Навести цирульникову руку на чорний зуб" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Numb it and send him to the next town", "uk": "Приглушити біль і спровадити його в сусіднє місто" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Out it comes, with a crack like a dry stick, and it is the right one. The guard weeps and hugs everybody within reach. The barber pays you, holding each coin very close to his nose, and asks where one buys spectacles.",
+      "uk": "Зуб вилітає з хрускотом сухої гілки, і це саме той. Охоронець плаче й обіймає всіх, до кого дотягнеться. Цирульник платить вам, підносячи кожну монету до самого носа, і питає, де купують окуляри."
+    },
+    "part": {
+      "en": "With a rag of clove in his cheek the guard rejoins his caravan, muttering. The black tooth goes with him to trouble some other barber. This one crawls fully out at last and pays you for his freedom.",
+      "uk": "З ганчіркою гвоздики за щокою охоронець вертається до каравану, бурчачи. Чорний зуб їде з ним мучити іншого цирульника. Тутешній нарешті вилазить повністю й платить вам за свою волю."
+    },
+    "fail": {
+      "en": "The door slams, the string twangs, and out flies a perfectly sound tooth. That makes three. The barber vanishes through the back window, the guard looks about for somebody, and you do not wait to be chosen.",
+      "uk": "Двері грюкають, нитка дзенькає, і вилітає цілісінький здоровий зуб. Уже третій. Цирульник зникає в задньому віконці, охоронець шукає очима винуватого, і ви не чекаєте, доки вибере."
+    },
+    "refused": {
+      "en": "The door muffles some of it. Somewhere a table scrapes across the floor, with a small voice travelling under it.",
+      "uk": "Двері глушать не все. Чути, як по підлозі совається стіл, а разом із ним і тоненький голосок з-під стільниці."
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "id": "the-archery-for-a-bride",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Three arrows for a bride", "uk": "Три стріли за наречену" },
+  "asker": { "en": "A rich beekeeper", "uk": "Заможний пасічник" },
+  "trouble": {
+    "en": "I have set an archery match for my daughter's hand, honest and open. Last night somebody cut the best suitor's bowstring. Find the cheat before the last round, or the whole village will say my match is crooked.",
+    "uk": "Я влаштував змагання лучників за руку доньки, чесне й відкрите. Учора ввечері хтось перерізав тятиву найкращому женихові. Знайдіть шахрая до останнього кола, бо все село скаже, що мої змагання нечисті."
+  },
+  "truth": {
+    "en": "The best suitor is the cheat: the boy at the target nudges his arrows in. The daughter cut his string to stop him, and she wants the potter, who shoots honestly and very badly.",
+    "uk": "Шахрує якраз найкращий жених: хлопчик біля мішені підсуває його стріли ближче до центру. Донька перерізала йому тятиву, щоб спинити, а хоче вона гончаря, що стріляє чесно й дуже погано."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Behind the beekeeper's orchard stands a straw target, much shot at. Three suitors wait in the shade: a horse dealer's son in a shirt too fine for archery, a quiet huntsman, and a potter who apologises to his own bow. The dealer's son shows his cut string to anyone who passes, like a wound.",
+        "uk": "За пасічниковим садком стоїть солом'яна мішень, добряче постріляна. Троє женихів чекають у затінку: син баришника в сорочці, задорогій для стрільби, мовчазний мисливець і гончар, що перепрошує у власного лука. Баришників син показує перерізану тятиву кожному, хто йде повз, наче рану."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the cut string", "uk": "Роздивитися перерізану тятиву" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Cut clean with something small and very sharp, no bread knife. And at one end, caught in the twist, a single long hair, too fine for any of the suitors.", "uk": "Перерізано чисто, чимось маленьким і дуже гострим, не хлібним ножем. А на кінці, заплутана у скрутці, одна довга волосина, надто тонка для будь-кого з женихів." },
+          "bad": { "en": "The dealer's son will not let go of it. You study it in his fist while he explains how much it cost.", "uk": "Баришників син не випускає її з рук. Ви роздивляєтеся тятиву в його кулаці, поки він пояснює, скільки вона коштувала." }
+        },
+        {
+          "label": { "en": "Sit with the suitors and get them talking", "uk": "Підсісти до женихів і розговорити їх" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The huntsman says only that the dealer's son hits the middle more often than the wind allows. The potter says he came only because she asked him to.", "uk": "Мисливець каже лише, що баришників син влучає в центр частіше, ніж дозволяє вітер. Гончар каже, що прийшов тільки тому, що вона попросила." },
+          "bad": { "en": "The dealer's son talks for all three, mostly about himself. The other two leave the shade one by one.", "uk": "Баришників син говорить за всіх трьох, здебільшого про себе. Інші двоє по одному виходять із затінку." }
+        },
+        { "label": { "en": "Say a match is a father's own business", "uk": "Сказати, що змагання це батькова справа" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The second round begins while you are still looking about. After each volley a small boy runs to the target to pull the arrows and call the hits. He is quick and cheerful, and somehow the dealer's son's arrows are always a finger nearer the middle when the boy calls them.",
+        "uk": "Друге коло починається, поки ви ще роззираєтеся. Після кожного пострілу до мішені біжить малий хлопчик, висмикує стріли й оголошує влучання. Він швидкий і веселий, і чомусь стріли баришникового сина щоразу на палець ближчі до центру, коли він їх називає."
+      },
+      "options": [
+        {
+          "label": { "en": "Shoot a few yourselves, and watch the boy", "uk": "Самим пустити кілька стріл і стежити за хлопчиком" },
+          "approach": "hunting", "stake": "standing", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Your arrow lands a palm from the middle and the boy calls a palm. The dealer's next lands just there, and he calls a finger, his thumb on the shaft.", "uk": "Ваша стріла лягає за долоню від центру, і хлопчик так і каже: долоня. Баришникова лягає там само, а він каже: палець, і тримає великого пальця на древку." },
+          "bad": { "en": "Your arrows go everywhere, the beehives included. The bees take it personally, and everyone watches the bees instead of the boy.", "uk": "Ваші стріли летять куди завгодно, зокрема у вулики. Бджоли сприймають це особисто, і всі дивляться на бджіл, а не на хлопчика." }
+        },
+        {
+          "label": { "en": "Outbid whoever pays the boy at the target", "uk": "Перекупити хлопчика біля мішені" },
+          "approach": "haggling", "stake": "coins", "gives": "truth", "risks": "closed",
+          "good": { "en": "For more than the dealer's son pays, the boy owns up: he moves the arrows, only the dealer's, only a little, and he wants it known he is honest otherwise.", "uk": "За більшу ціну, ніж дає баришників син, хлопчик зізнається: посуває стріли, тільки баришникові й трішки, і хоче, щоб знали, що в усьому іншому він чесний." },
+          "bad": { "en": "The boy takes your coin and the dealer's son's too, and now he moves nobody's arrows and calls everyone a liar.", "uk": "Хлопчик бере і вашу монету, і баришникову, а тепер не посуває нічиїх стріл і всіх обзиває брехунами." }
+        },
+        {
+          "label": { "en": "Count the arrows in each quiver", "uk": "Перелічити стріли в кожному сагайдаку" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "The dealer's son's arrows each carry a small nick by the nock, easy for a boy's fingers to find in the straw.", "uk": "Кожна стріла баришникового сина має маленьку насічку біля хвостовика, таку, що її легко намацати в соломі хлоп'ячими пальцями." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The beekeeper's daughter is at the well, drawing water she does not need. Her hair is long, her hands are quick, and there is a small fresh cut across one finger. She watches the potter miss the target entirely and smiles, which nobody else does.",
+        "uk": "Пасічникова донька стоїть біля криниці й набирає воду, якої їй не треба. Коси в неї довгі, руки спритні, а на одному пальці свіжий тоненький поріз. Вона дивиться, як гончар зовсім не влучає в мішень, і всміхається, хоч більше ніхто не всміхається."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer to bind her cut finger", "uk": "Запропонувати перев'язати їй палець" },
+          "approach": "healing", "stake": "time", "gives": "truth",
+          "good": { "en": "While you bind it she says, without looking up, that a bowstring is harder to cut than you would think, and that somebody had to.", "uk": "Поки ви перев'язуєте, вона, не підводячи очей, каже, що тятиву перерізати важче, ніж здається, і що хтось мусив це зробити." },
+          "bad": { "en": "She snatches the hand away and says she cut it on a beehive. Beehives, as far as you know, have no edges.", "uk": "Вона відсмикує руку й каже, що порізалася об вулик. Наскільки вам відомо, у вуликів немає лез." }
+        },
+        {
+          "label": { "en": "Watch whom she watches", "uk": "Простежити, на кого вона дивиться" },
+          "approach": "stealth", "stake": "standing", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Never the dealer's son. Always the potter, and the boy at the target, at whom she frowns like an aunt. When the potter misses, she breathes out.", "uk": "Ніколи на баришникового сина. Завжди на гончаря, а ще на хлопчика біля мішені, на якого вона супиться, мов тітка. Коли гончар не влучає, вона видихає." },
+          "bad": { "en": "She sees you watching and goes indoors. Her father sees you watching his daughter, and that is worse.", "uk": "Вона помічає, що ви за нею стежите, і йде до хати. А батько помічає, що ви стежите за його донькою, і це гірше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the barn the potter is practising alone, and the barn is losing. He is honest about it: he counts every miss aloud. The huntsman leans on the fence nearby, chewing a grass stem, and says nothing, but he has not left either.",
+        "uk": "За клунею гончар тренується сам, і програє клуня. Він чесно все рахує: кожен промах уголос. Неподалік на тин спирається мисливець, жує травинку й мовчить, але й не йде."
+      },
+      "options": [
+        {
+          "label": { "en": "Show the potter how to breathe before he looses", "uk": "Показати гончареві, як дихати перед пострілом" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "He breathes, looses, and for the first time today hits the edge of the target. He looks at it as if it had spoken to him.", "uk": "Він дихає, стріляє й уперше за день влучає в край мішені. Дивиться на неї так, наче вона до нього заговорила." },
+          "bad": { "en": "He breathes so hard he forgets to shoot. The barn survives; his nerve does not.", "uk": "Він так старанно дихає, що забуває стріляти. Клуня вціліла, чого не скажеш про його відвагу." }
+        },
+        {
+          "label": { "en": "Ask the huntsman why he hangs about", "uk": "Спитати мисливця, чого він тут вистоює" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He came for the bride, he says, saw how she looks at the potter and lost interest. He stayed to see the dealer beaten. He will say what he saw at the target, if asked.", "uk": "Прийшов по наречену, каже він, але побачив, як вона дивиться на гончаря, і передумав. Лишився подивитися, як баришника поб'ють. Скаже, що бачив біля мішені, якщо спитають." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Before the last round the dealer's son takes you aside. He has guessed more than he lets on. He offers you his spare bow, a beauty, if you name before everyone the one who cut his string. It was the girl, he says, he knows it, and a wife who cuts strings should learn her place early.",
+        "uk": "Перед останнім колом баришників син відводить вас убік. Він здогадався більше, ніж показує. Пропонує свій запасний лук, справжню красу, якщо ви при всіх назвете того, хто перерізав тятиву. Це дівчина, каже він, він знає, а дружина, яка ріже тятиви, має змалку знати своє місце."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the bow and promise nothing", "uk": "Взяти лук і нічого не пообіцяти" },
+          "approach": "deceit", "stake": "item_gained", "gives": "won", "risks": "suspected",
+          "good": { "en": "You admire the bow, take it to test the draw, and somehow never hand it back. He cannot complain without saying what he gave it for.", "uk": "Ви милуєтеся луком, берете перевірити натяг і якось так і не віддаєте. Поскаржитися він не може, не пояснивши, за що його дарував." },
+          "bad": { "en": "He sees through you and snatches the bow back so hard that the string slaps your wrist. Now he is watching you closely.", "uk": "Він бачить вас наскрізь і так різко висмикує лук, що тятива ляскає вас по зап'ястку. Тепер він пильно за вами стежить." }
+        },
+        {
+          "label": { "en": "Tell him plainly you know about the boy", "uk": "Прямо сказати, що знаєте про хлопчика" },
+          "approach": "intimidation", "stake": "wound", "gives": "opened", "needs": "lead",
+          "good": { "en": "His face turns the colour of his fine shirt. He mutters that everybody does it, and goes to sit down a long way from the target.", "uk": "Обличчя в нього стає кольору його гарної сорочки. Він бурмоче, що всі так роблять, і йде сісти подалі від мішені." },
+          "bad": { "en": "He swings at you before he thinks. He mostly misses, then shouts loudly that you are the ones spoiling the match.", "uk": "Він замахується раніше, ніж подумав. Здебільшого мимо, а тоді голосно кричить, що це ви псуєте змагання." }
+        },
+        {
+          "label": { "en": "Walk away without a word", "uk": "Мовчки піти геть" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "He calls something after you about a guild that cannot count. The huntsman, by the fence, gives you the smallest of nods.", "uk": "Він гукає вам услід щось про гільдію, яка не вміє рахувати. Мисливець біля тину ледь помітно вам киває." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The last round is called. The beekeeper looks at you, then at his daughter, then at the target. Three suitors string their bows. Whatever is said now will be said before the whole village, and the beekeeper will have to live with it.",
+      "uk": "Оголошують останнє коло. Пасічник дивиться на вас, тоді на доньку, тоді на мішень. Троє женихів натягають тятиви. Що б не прозвучало тепер, прозвучить при всьому селі, і пасічникові з цим жити."
+    },
+    "options": [
+      { "label": { "en": "Change the rules: let the huntsman call the hits", "uk": "Змінити правила: хай влучання оголошує мисливець" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Tell the beekeeper all of it, daughter and all", "uk": "Розповісти пасічникові все, разом із донькою" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Name the daughter and take the dealer's silver", "uk": "Назвати доньку й узяти баришникове срібло" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The cheating comes out before everyone, and the dealer's son leaves before the round is over. The potter hits the target once, with his eyes shut, and the daughter cheers as if he had split an arrow. The beekeeper looks at her a long while, then laughs. He pays you and calls it the most honest match he ever held.", "uk": "Шахрування виходить на люди, і баришників син іде, не дочекавшись кінця кола. Гончар раз влучає в мішень, заплющивши очі, а донька радіє так, ніби він розщепив стрілу. Пасічник довго на неї дивиться, а тоді сміється. Він платить вам і каже, що чесніших змагань у нього ще не було." },
+    "part": { "en": "The match ends with no winner: the beekeeper declares that he will think about it. The dealer's son sulks, the potter has hit nothing, and nobody has named the daughter. You are paid less than promised, and thanked rather stiffly.", "uk": "Змагання кінчаються без переможця: пасічник оголошує, що подумає. Баришників син дметься, гончар нікуди не влучив, а доньку так ніхто й не назвав. Вам платять менше, ніж обіцяли, і дякують сухувато." },
+    "fail": { "en": "The dealer's son wins by a finger, as he always does, and the boy at the target calls it very loudly. The beekeeper shakes his hand. The daughter goes indoors and does not come out, and the beekeeper decides you were no help at all.", "uk": "Баришників син виграє на палець, як завжди, а хлопчик біля мішені оголошує це дуже голосно. Пасічник тисне йому руку. Донька йде до хати й не виходить, а пасічник вирішує, що толку з вас не було жодного." },
+    "dark": { "en": "The girl is named before the whole village and sent indoors in tears. The dealer's son wins without trouble and pays you, as he promised. The potter does not shoot again.", "uk": "Дівчину називають при всьому селі й у сльозах відсилають до хати. Баришників син легко виграє й розплачується з вами, як обіцяв. Гончар більше не стріляє." },
+    "refused": { "en": "Behind you an arrow thumps into the very middle of the target, and the boy calls it while it is still quivering.", "uk": "Позаду стріла влучає в самий центр мішені, і хлопчик оголошує це, ще поки вона тремтить." }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "id": "the-flag-on-the-cart",
+  "size": "adventure",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "The flag that worked too well",
+    "uk": "Жовтий прапор, аж надто вдалий"
+  },
+  "asker": {
+    "en": "A trader under a yellow flag",
+    "uk": "Крамар під жовтим прапором"
+  },
+  "trouble": {
+    "en": "Stay where you are, or come close, I no longer care. We hoisted the plague rag to frighten robbers. It frightened them, the inns, the wells and our own stomachs. Get us something to eat.",
+    "uk": "Стійте, де стоїте, або підходьте, мені вже однаково. Ми вивісили чумну ганчірку, щоб відлякати грабіжників. Відлякали і їх, і заїзди, і криниці, і власні шлунки. Добудьте нам чогось поїсти."
+  },
+  "truth": {
+    "en": "The traders are healthy, but one of them has started coughing from flour dust, and the others have begun to believe their own lie.",
+    "uk": "Крамарі здорові, та один із них закашлявся від борошняного пилу, і решта вже повірила у власну вигадку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Three carts stand in the road under a yellow rag on a pole. The traders sit well apart from one another, chewing nothing. Now and then somebody coughs under a tarpaulin, and all the heads turn that way and then quickly away.",
+        "uk": "Посеред шляху три вози під жовтою ганчіркою на жердині. Крамарі розсілися кожен осібно й жують порожнім ротом. Час від часу хтось бухикає під рядном, і всі голови повертаються туди, а тоді хутко відвертаються."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Walk up and look into their faces",
+            "uk": "Підійти й роздивитися їхні обличчя"
+          },
+          "approach": "lore",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "No spots, no fever, clear eyes. The only sickness here is an empty belly, and a rash from scratching at nothing.",
+            "uk": "Ні плям, ні жару, очі ясні. Уся хвороба тут порожній живіт та ще подряпини, що самі собі начухали."
+          },
+          "bad": {
+            "en": "A man shows you a blotch with great ceremony. It is jam. By then you have leapt back over the ditch and into the thorns.",
+            "uk": "Один урочисто показує вам пляму. То повидло. Та ви вже перестрибнули рівчак і сидите в терні."
+          }
+        },
+        {
+          "label": {
+            "en": "Toss them a loaf from your own bag",
+            "uk": "Кинути їм окраєць із власної торби"
+          },
+          "stake": "coins",
+          "gives": "owed",
+          "good": {
+            "en": "They cut it with a thread into equal shares. The eldest trader calls you the first living soul to throw anything but a clod.",
+            "uk": "Хліб ріжуть ниткою на рівні пайки. Найстарший каже, що ви перші, хто кинув їм щось, крім грудки."
+          }
+        },
+        {
+          "label": {
+            "en": "Give the yellow rag a wide berth",
+            "uk": "Обійти жовту ганчірку десятою дорогою"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The next village has drawn a line of ash across the road, and behind it stand men with pitchforks and a headman on a barrel. The well is in sight. So is a woman taking pies out of an oven.",
+        "uk": "Найближче село провело через шлях смугу попелу, а за нею стоять дядьки з вилами й війт на бочці. Криницю звідси видно. Видно й молодицю, що виймає пироги з печі."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Argue with the headman over the ash",
+            "uk": "Посперечатися з війтом через смугу"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "He will let a bucket go on a long rope. If the cough is gone and the flag down, the carts may follow it.",
+            "uk": "Він згоден подавати відро на довгій мотузці. Зникне кашель і прапор, то й возам буде дорога."
+          },
+          "bad": {
+            "en": "Every word you say he counts as breath blown at him, and he has the line redrawn a cart's length farther.",
+            "uk": "Кожне ваше слово він вважає подихом у свій бік і велить провести смугу на віз далі."
+          }
+        },
+        {
+          "label": {
+            "en": "Draw water by night below the mill",
+            "uk": "Набрати вночі води нижче млина"
+          },
+          "approach": "survival",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "Two full skins and a sack of windfalls. From the reeds you also hear the headman's wife: flour is what the village lacks.",
+            "uk": "Два повні бурдюки й мішок паданиці. А з очерету чути жінку війта: борошна в селі катма."
+          },
+          "bad": {
+            "en": "The geese do not care about plague. They care about their ford, and they say so to everybody.",
+            "uk": "Гусям чума байдужа. Небайдужий їм брід, і про це вони сповіщають усю округу."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cough is worse. It belongs to the young carter who sleeps on the load. The others have pushed his bowl over to him with a long stick, and the cook is measuring him for a shroud with her eyes.",
+        "uk": "Кашель дужчає. Кашляє молодий погонич, що спить на поклажі. Миску йому вже підсовують довгою ломакою, а куховарка очима міряє його на саван."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Examine him and the bed he sleeps on",
+            "uk": "Оглянути хворого і його лігво"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "shaken",
+          "good": {
+            "en": "A torn flour sack under his head, white in his ears and nose. Shake it out and he sneezes like a healthy horse.",
+            "uk": "Під головою в нього порваний лантух, у вухах і носі біло. Витрусили, і він чхає, як здоровий кінь."
+          },
+          "bad": {
+            "en": "He coughs full in your face. You wait to feel unwell, and from sheer waiting you do.",
+            "uk": "Він кахикає вам просто в обличчя. Ви прислухаєтеся, чи не занедужали, і від самого прислухання вам стає млосно."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the others what they truly fear",
+            "uk": "Розпитати решту, чого бояться насправді"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "That heaven has taken them at their word, says the cook. She sewed the flag herself, out of her holiday skirt.",
+            "uk": "Що небо впіймало їх на слові, каже куховарка. Прапор вона шила власноруч, зі своєї святкової спідниці."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "It is flour and nothing but flour. The eldest trader is not pleased. Robbers have been seen ahead, he says, and the rag stays up, cough or no cough. The young carter is too frightened to believe you.",
+        "uk": "Борошно, і нічого більше. Та найстарший не радіє. Попереду, каже, бачили лихих людей, тож ганчірка висітиме, хоч з кашлем, хоч без. А молодий погонич з переляку вам не вірить."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Plan a way past robbers without it",
+            "uk": "Придумати, як минути лихих без прапора"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "won",
+          "risks": "sour",
+          "good": {
+            "en": "Carts close, lanterns many, pots on sticks like helmets. From afar it looks like a company of guards with bad posture.",
+            "uk": "Вози впритул, ліхтарів побільше, казани на кілках замість шоломів. Здалеку чисто тобі сторожа, тільки згорблена."
+          },
+          "bad": {
+            "en": "Your plan needs a dozen men. They count themselves three times and get four and a cook.",
+            "uk": "Ваш задум потребує з дюжину чоловіків. Крамарі тричі перелічуються й щоразу дістають чотирьох і куховарку."
+          }
+        },
+        {
+          "label": {
+            "en": "Show the cook the sack and ask her help",
+            "uk": "Показати куховарці лантух і взяти в спільниці"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "She takes one look, boxes the carter's ear for worrying her and swears she will have her skirt off that pole herself when the time comes.",
+            "uk": "Вона зиркає раз, дає погоничеві запотиличника за пережиті страхи й заявляє, що спідницю з жердини зніме власноруч, хай тільки час дійде."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Nobody knows what ails the carter, so the company decides it for him. They are dividing his boots. He watches from the load, coughing, and asks in a small voice who gets the belt.",
+        "uk": "Яка в погонича хворість, ніхто не відає, тож гурт вирішив за нього. Уже ділять його чоботи. Він дивиться з воза, кахикає й тоненько питає, кому дістанеться пояс."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Move him off the load into fresh air",
+            "uk": "Зняти його з поклажі на вільне повітря"
+          },
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "Away from the sacks the cough stops within the hour. He demands his boots back and supper on top.",
+            "uk": "Подалі від лантухів кашель минає ще до вечері. Він вимагає назад чоботи, а на додачу й кулешу."
+          }
+        },
+        {
+          "label": {
+            "en": "Shame them into leaving his boots alone",
+            "uk": "Присоромити, щоб лишили чоботи в спокої"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "ally",
+          "risks": "rift",
+          "good": {
+            "en": "The boots go back. The cook, very red, brings him water in her own mug and stays beside him.",
+            "uk": "Чоботи вертаються на місце. Куховарка, зашарівшись, подає йому воду у власному кухлі й сідає поруч."
+          },
+          "bad": {
+            "en": "They say a dying man needs no boots and a passer-by needs no opinion.",
+            "uk": "Відказують, що вмирущому чоботи ні до чого, а перехожому нема чого пхати носа."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Back at the ash line the headman climbs onto his barrel again, and the whole village stands behind him. The yellow rag still shows from the carts. These people will believe nearly anything except good news.",
+      "uk": "Біля попелястої смуги війт знову спинається на бочку, а за ним усе село. Жовте шмаття й досі стримить над возами. Ці люди повірять чому завгодно, тільки не добрій новині."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Confess the trick and prove them healthy",
+          "uk": "Признатися в хитрощах і довести, що здорові"
+        },
+        "kind": "risk",
+        "approach": "oratory"
+      },
+      {
+        "label": {
+          "en": "Trade goods across the ash on a pole",
+          "uk": "Міняти крам на харч через смугу, жердиною"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Threaten to drive in unless they pay",
+          "uk": "Пригрозити заїхати в село, як не відкупляться"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The young carter walks over the ash and eats a whole pie in front of the headman without one cough. The village laughs, buys up their goods and lets the carts through to the well. The cook gets her skirt back, and you get your share.",
+      "uk": "Молодий погонич переступає попіл і на очах у війта вминає цілий пиріг, ні разу не кахикнувши. Село регоче, скуповує крам і пускає вози до криниці. Куховарка вертає собі спідницю, а вам відсипають належне."
+    },
+    "part": {
+      "en": "Bread goes one way on a pole and ribbons the other. Nobody is let in, but nobody starves, and the flag may come down a day's journey off. The eldest trader counts you out a careful little sum.",
+      "uk": "Туди жердиною пливуть стрічки, назад паляниці. Усередину нікого не пускають, зате ніхто не пухне з голоду, а прапор знімуть за день дороги звідси. Найстарший ощадливо відлічує вам дрібку."
+    },
+    "fail": {
+      "en": "At the word “healthy” the carter sneezes. Pitchforks come forward, and the carts are chased back past the mill with clods flying. There is no pie and no fee, and the flag flies bravely over all of it.",
+      "uk": "На слові «здорові» погонич чхає. Вила сунуть уперед, вози женуть назад за млин під градом грудок. Ні пирогів, ні платні, а прапор над усім тим має собі бадьоро."
+    },
+    "dark": {
+      "en": "The village throws bread, sausage and a purse over the ash and begs you to go round. You go round. Behind you they burn the fence you leaned on, and your faces are remembered well.",
+      "uk": "Село перекидає через попіл хліб, ковбасу й гаман і благає об'їхати. Ви об'їжджаєте. Услід вам палять тин, об який ви спиралися, а ваші обличчя там запам'ятали надовго."
+    },
+    "refused": {
+      "en": "You skirt the carts through the burdock. A cough follows you, and after it several voices asking one another who that was.",
+      "uk": "Ви обминаєте вози лопухами. Услід летить кахикання, а за ним кілька голосів, що питають одне одного, хто б це міг кашляти."
+    }
+  }
+}

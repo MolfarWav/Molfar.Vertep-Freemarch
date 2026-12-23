@@ -1,0 +1,254 @@
+{
+  "id": "half-a-bridge-each",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "Half a bridge each", "uk": "Кожному по пів мосту" },
+  "asker": { "en": "The elder of one bank", "uk": "Староста одного берега" },
+  "trouble": {
+    "en": "We're building a bridge from our bank and they from theirs, since nobody would do it together. And now the halves miss by a good arm's length! Let them take theirs down. They say we should. Judge between us before it comes to axes.",
+    "uk": "Ми ставимо міст від свого берега, вони від свого, бо разом ніхто не схотів. І от половини розминулися на добрий лікоть! Хай вони свою розбирають. А вони кажуть, щоб ми. Розсудіть нас, поки не дійшло до сокир."
+  },
+  "truth": {
+    "en": "The master builders of the two banks are in love and were forbidden to marry. They spoil the bridge on purpose, so as to go on working across from each other.",
+    "uk": "Майстриня одного берега й майстер другого кохаються, та побратися їм не дали. Вони псують міст навмисне, щоб довше працювати одне навпроти одного."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two half-bridges have reached the middle of the river and missed each other by a good arm's length. Each village built its own and demands that the other be taken down. The elder tells you it is the far bank that builds crooked. The elder on the far bank shouts the same about this one. The river runs straight and stays out of it.",
+        "uk": "Два півмости дійшли до середини річки й розминулися на добрий лікоть. Кожне село будувало своє і вимагає, щоб розібрали чуже. Староста каже вам, що криво будували на тому березі. Староста з того берега кричить те саме про цей. Річка тече рівно й у суперечку не встряє."
+      },
+      "options": [
+        {
+          "label": { "en": "Measure both halves with a rope", "uk": "Виміряти мотузкою обидві половини" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "As far as the last piles both run dead straight, and then they swerve, by the same amount to a finger's breadth. Nobody misses like that by accident.", "uk": "До останніх паль обидві йдуть рівнісінько, а далі відхиляються, і то однаково, палець у палець. Випадково так не схибиш." },
+          "bad": { "en": "The rope gets wet and longer, and so the bridge gets shorter every time. By your measurements there is no river here at all.", "uk": "Мотузка мокне й довшає, а міст від цього щоразу коротшає. За вашими мірками річки тут узагалі нема." }
+        },
+        {
+          "label": { "en": "Get the elders to shout in turns", "uk": "Умовити старост кричати по черзі" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "Taken in turns, they can at last be understood. Both of them need the bridge, and each is terrified that the other might find out.", "uk": "По черзі їх нарешті можна зрозуміти. Міст потрібен обом, і кожен дуже боїться, щоб другий про це не дізнався." },
+          "bad": { "en": "For the first time since the building began they shout as one. At you.", "uk": "Уперше за всю будову вони кричать дружно, в один голос. На вас." }
+        },
+        { "label": { "en": "Advise both banks to learn to swim", "uk": "Порадити обом берегам учитися плавати" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The master builder of this bank, a woman with a chisel in her belt, unrolls a drawing and explains why the arm's length was bound to happen: the current, the knots, the character of oak. She explains it at length and beautifully, and keeps glancing across the river. Somebody over there is standing with a drawing too, doing nothing.",
+        "uk": "Майстриня цього берега, з долотом за поясом, розгортає креслення й пояснює, чому лікоть був неминучий: течія, сучки, характер дуба. Пояснює довго й гарно, а сама поглядає через річку. Там теж хтось стоїть із кресленням і нічого не робить."
+      },
+      "options": [
+        {
+          "label": { "en": "Go over the drawing", "uk": "Перевірити креслення" },
+          "approach": "lore", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "On paper the bridge meets perfectly. And in the margin, where there ought to be sums, somebody has drawn a little house with two doors.", "uk": "На папері міст сходиться ідеально. А скраю, де мали б бути числа, намальовано хатку з двома дверима." },
+          "bad": { "en": "The current, the knots, the oak. By the third time you find it odd yourselves that bridges ever meet anywhere.", "uk": "Течія, сучки, дуб. За третім разом вам самим дивно, що мости взагалі десь сходяться." }
+        },
+        {
+          "label": { "en": "Tell her to her face that she is lying", "uk": "Сказати їй просто в очі, що вона бреше" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "She rolls up the drawing neatly. “I am lying,” she says. “But not about the oak.” And she goes off to tell them to keep hammering.", "uk": "Вона акуратно згортає креслення. «Брешу», каже. «Але не про дуб». І йде командувати, щоб забивали далі." },
+          "bad": { "en": "The carpenters stop knocking and take a better grip on their hammers. You have to apologise loudly.", "uk": "Теслярі перестають стукати й перехоплюють молотки зручніше. Вибачатися доводиться голосно." }
+        },
+        {
+          "label": { "en": "Stand the carpenters a drink and listen", "uk": "Почастувати теслярів і послухати" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "The carpenters can't praise her enough. Only twice, they say, she had them take down a straight piece. “Said it was too straight,” shrugs the oldest.", "uk": "Теслярі нею не нахваляться. Тільки двічі, кажуть, веліла розібрати рівне. «Сказала, занадто рівне», знизує плечима найстарший." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You ought to hear the other bank as well. A goat could hop the gap, but there are guards on both edges: whoever steps over admits the other half is a bridge. That leaves the ferryman. He charges a lot, being the only man on the river who doesn't want the bridge finished. Or so he thinks.",
+        "uk": "Треба почути й той берег. Перескочити лікоть могла б і коза, але на обох краях стоять вартові: хто переступить, той визнає чужу половину. Лишається поромник. Він бере дорого, бо єдиний на всю річку не хоче, щоб міст добудували. Так принаймні він думає."
+      },
+      "options": [
+        {
+          "label": { "en": "Jump across while the guards are looking away", "uk": "Перескочити, поки вартові відвернулися" },
+          "approach": "evasion", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "You are already on the other side, and the guards are still arguing whose trespasser you are and who should have caught you.", "uk": "Ви вже на тому боці, а вартові все сперечаються, чий ви порушник і хто мав вас ловити." },
+          "bad": { "en": "You jump, and so does the plank, only downwards. While you hang there by your elbows, the guards settle which bank is to pull you out.", "uk": "Ви стрибаєте, і дошка теж, тільки вниз. Поки ви висите на ліктях, вартові з'ясовують, чий берег має вас витягати." }
+        },
+        {
+          "label": { "en": "Take the oars from the ferryman and row yourselves", "uk": "Сісти на весла замість поромника" },
+          "approach": "survival", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "You row, he rests, and rest makes him talkative.", "uk": "Ви гребете, він відпочиває, а з відпочинку робиться балакучий." },
+          "bad": { "en": "The current has plans of its own for you. You do reach the bank, only much further down, and the ferryman is silent all the way: it pains him to watch.", "uk": "Течія має на вас власні плани. До берега ви дістаєтеся, але значно нижче, і поромник усю дорогу мовчить, бо йому гірко на це дивитися." }
+        },
+        {
+          "label": { "en": "Pay the ferryman what he asks", "uk": "Заплатити поромникові, скільки просить" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "For that kind of money he also makes conversation. But not by the bank, he says, where people can hear.", "uk": "За такі гроші він ще й розмовляє. Тільки не коло берега, каже він, бо тут чути." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "In midstream the ferryman lowers his voice. Every evening, he says, he carries a toolbox from the woman builder to the man who builds on the far side, and every morning he takes it back. “It'd be heavy if there were tools in it. But it's light, and it smells of pie.” They both pay him to keep quiet. And so he does, he has only told you.",
+        "uk": "Посеред річки поромник стишує голос. Щовечора, каже, він возить від майстрині до майстра на той берег скриньку з інструментом, а зранку назад. «Важка була б, якби там був інструмент. А вона легенька й пахне пирогом». За мовчання йому платять обоє. Він і мовчить, тільки вам оце сказав."
+      },
+      "options": [
+        {
+          "label": { "en": "Look into the box, since it is in the boat", "uk": "Зазирнути в скриньку, вона саме в човні" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "suspected",
+          "good": { "en": "Inside are half a pie, a clean towel and a note: “The pile came out crooked, as you asked. Tomorrow I'll spoil another.”", "uk": "Там пів пирога, чистий рушник і записка: «Паля вийшла крива, як ти просив. Завтра зіпсую другу»." },
+          "bad": { "en": "The boat rocks, the box slides, and you after it. The ferryman rescues the pie first.", "uk": "Човен хитнувся, скринька поїхала, ви за нею. Пиріг поромник рятує першим." }
+        },
+        {
+          "label": { "en": "Ask what becomes of those two when the bridge is done", "uk": "Спитати, що з ними буде, як міст добудують" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "“Nothing becomes of them,” says the ferryman. “They'll go home, each to their own bank. Even now they've nowhere to see each other but at work.”", "uk": "«Та нічого не буде», каже поромник. «Розійдуться, кожне на свій берег. Їм і зараз більше ніде бачитися, тільки на роботі»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "On the far bank you are met by their master builder, a broad, calm man in sawdust up to the eyebrows. He unrolls a drawing and explains: the current, the knots, the character of oak. It is word for word what the woman told you. At the word “oak” he glances across the river and smiles, and not at you.",
+        "uk": "На тому березі вас зустрічає майстер, широкий, спокійний, у тирсі по самі брови. Він розгортає креслення й пояснює: течія, сучки, характер дуба. Слово в слово те саме, що казала майстриня. На слові «дуб» він поглядає через річку й усміхається, і то не вам."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him that the woman over there fell off the scaffold", "uk": "Сказати, що майстриня на тому боці впала з помосту" },
+          "approach": "deceit", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The drawing flies into the water, and he is already waist-deep in the river. Then he sees her on the scaffold, alive and well, and comes back very slowly.", "uk": "Креслення летить у воду, а майстер уже по пояс у річці. Тоді бачить її на помості, живу й здорову, і дуже повільно вертається." },
+          "bad": { "en": "“She never falls,” he says at once. Then he wonders how he would know that, and spends a long time shaking sawdust out of his beard.", "uk": "«Вона ніколи не падає», каже він зразу. Тоді думає, звідки б йому це знати, і довго витрушує тирсу з бороди." }
+        },
+        {
+          "label": { "en": "Finish the explanation for him", "uk": "Договорити пояснення за нього" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "“The character of oak,” you put in. He rolls up the drawing. “Did I learn it badly?” he asks. “Too well,” you say, and he sighs.", "uk": "«Характер дуба», підхоплюєте ви. Він мовчки згортає креслення. «Погано вивчив?» питає. «Навпаки», кажете ви, і він зітхає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Work dies down and the carpenters go home. Two people with small lanterns stay on the bridge, the woman on her edge, the man on his. Each is inspecting their own half, you see. They do it sitting down, legs dangling over the water, and pass a pie across the gap.",
+        "uk": "Робота стихає, теслярі розходяться. На мосту лишаються двоє з ліхтариками: майстриня на своєму краю, майстер на своєму. Кожне, бачте, перевіряє свою половину. Перевіряють вони сидячи, звісивши ноги над водою, і передають через лікоть порожнечі пиріг."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl under the planking and listen", "uk": "Підповзти під настил і послухати" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "“We can drag it out another month if I spoil a pile,” she says. “Spoil two,” he says. They laugh for a long time, and then for a long time they don't.", "uk": "«Ще місяць протягнемо, якщо зіпсую палю», каже вона. «Зіпсуй дві», каже він. І обоє довго сміються, а тоді довго мовчать." },
+          "bad": { "en": "Under the planking it is wet and slippery, and an otter lives there. She was not expecting guests, and says so.", "uk": "Під настилом мокро й слизько, і там живе видра. На гостей вона не чекала й так і каже." }
+        },
+        {
+          "label": { "en": "Walk up and sit down beside them", "uk": "Підійти й сісти поруч із ними" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "Both freeze. Then she breaks the pie and gives you half. “If you tell the elders, they'll send us packing,” he says.", "uk": "Обоє завмирають. Тоді вона ламає пиріг і дає вам половину. «Якщо скажете старостам, нас розженуть», каже він." }
+        },
+        {
+          "label": { "en": "Fetch the elders and let them see for themselves", "uk": "Привести старост, хай побачать самі" },
+          "stake": "standing", "gives": "wary",
+          "good": { "en": "The elders see what they want to see: two people sitting, and a bridge not getting built. The builders get a scolding, and you get a look from the builders.", "uk": "Старости бачать те, що хочуть: двоє сидять, а міст стоїть. Дістається майстрам, а від майстрів уже вам, поглядом." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The rest they tell you themselves, finishing each other's sentences. Her bank said: let him move over to us. His bank said the same, only the other way about. Neither gave in, and there was no wedding. And then both villages took it into their heads to have a bridge, and the two of them hired on that same day.",
+        "uk": "Далі вони розповідають самі, договорюючи одне за одного. Її берег сказав: хай він перебирається до нас. Його берег сказав те саме, тільки навпаки. Ніхто не поступився, і весілля не було. А тоді обидва села затіяли міст, і обоє найнялися того ж дня."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to keep quiet until you think of something", "uk": "Пообіцяти мовчати, доки щось не придумаєте" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She nods, he nods, and each watches out of the corner of an eye to see that the other is nodding. You finish the pie together.", "uk": "Вона киває, він киває, і кожне краєм ока стежить, чи киває друге. Пиріг ви доїдаєте разом." }
+        },
+        {
+          "label": { "en": "Ask whether the halves can still be joined", "uk": "Спитати, чи можна ще звести ці половини" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "“In a day,” he says. “In half a day,” she says. Where the gap is there would be a platform, wider than the bridge itself. They drew it long ago.", "uk": "«За день», каже він. «За пів», каже вона. На місці ліктя вийде майданчик, ширший за сам міст. Вони його давно накреслили." },
+          "bad": { "en": "They can, but he is for one joint and she for another. They argue tenderly and at great length, and forget that you are there.", "uk": "Можна, але він за шип, а вона за паз. Сперечаються вони ніжно й дуже довго, і про вас забувають." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Both banks run out of patience at once. Two crowds with axes march out to take down the other half, get to the middle and stop face to face. Between them is an arm's length of nothing. Everybody is working out who will begin, and so far nobody cares to be first.",
+        "uk": "Терпець уривається в обох берегів одразу. Дві громади йдуть із сокирами розбирати чужу половину, доходять до середини й стають одна навпроти одної. Між ними лікоть порожнечі. Усі рахують, хто почне, і поки що ніхто не хоче бути перший."
+      },
+      "options": [
+        {
+          "label": { "en": "Give everybody a job before they come to their senses", "uk": "Роздати всім роботу, поки не отямилися" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "“You hold, you pass!” Their hands are busy, and for a while men from both banks are hewing the same log. They hew it rather well.", "uk": "«Ти тримай, ти подавай!» Руки зайняті, і якийсь час люди з обох берегів тешуть одну колоду. Непогано тешуть." },
+          "bad": { "en": "Eight more people turn out to be good at giving orders, all with axes. You are asked to give yours from the bank, and in a whisper.", "uk": "Охочих командувати знаходиться ще восьмеро, усі з сокирами. Вас просять командувати з берега, і то пошепки." }
+        },
+        {
+          "label": { "en": "Stand right in the gap between the axes", "uk": "Стати просто в проміжку між сокирами" },
+          "approach": "evasion", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "It is easy to chop at somebody's bridge, but awkward to do it through somebody's head. The axes come down, the far ones first, then the near ones.", "uk": "Рубати чужий міст легко, а через чужу голову якось незручно. Сокири опускаються, спершу дальні, тоді ближні." },
+          "bad": { "en": "The axes come down, but not all together. Your sleeve will need sewing up, and the elbow in it some care.", "uk": "Сокири опускаються, але не всі зразу. Рукав доведеться зашивати, і лікоть під ним теж берегти." }
+        },
+        {
+          "label": { "en": "Show both crowds that they missed by exactly as much", "uk": "Показати громадам, що схибили всі однаково" },
+          "stake": "time", "gives": "deal", "needs": "clue",
+          "good": { "en": "They measure, and measure again, and have to admit it: those others are just as big a pack of bunglers as they are. It makes peace, a little.", "uk": "Вони міряють, переміряють і мусять визнати: ті другі такі самі роззяви, як і вони. Це всіх трохи мирить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now a goat walks out on the bridge. She gets to the edge, jumps, and doesn't quite make it: her front legs are on one half and her hind legs on the other. She stands there and yells for two elders. Nobody will say whose she is, for whoever owns the goat admits that the bridge is in use.",
+        "uk": "Тут на міст виходить коза. Доходить до краю, стрибає й не дострибує: передні ноги на одній половині, задні на другій. Стоїть і кричить за двох старост. Чия вона, ніхто не признається, бо хто визнає козу, той визнає, що мостом уже ходять."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk the goat into taking one more step", "uk": "Умовити козу зробити ще один крок" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The goat takes the step, and somebody claps. She is the first to have crossed this river by bridge. The elders pretend it wasn't them clapping.", "uk": "Коза робить крок, і хтось плескає. Вона перша, хто перейшов цю річку мостом. Старости вдають, що плескали не вони." },
+          "bad": { "en": "The goat looks round for something to use as a plank, and picks you. She crosses with confidence, hoof by hoof.", "uk": "Коза роздивляється, чим би скористатися замість дошки, і вибирає вас. Переходить вона впевнено, копитце за копитцем." }
+        },
+        {
+          "label": { "en": "Slide a plank under the goat", "uk": "Підсунути під козу дошку" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The goat gets off, the plank stays. Everybody looks at the plank. “So is that all it takes?” says one of the carpenters quietly.", "uk": "Коза сходить, дошка лишається. Усі дивляться на дошку. «То оце й усе?» тихо каже хтось із теслярів." },
+          "bad": { "en": "The plank is a hand too short. “It's a custom with us by now,” sigh the carpenters. The goat has to be lifted off, by everyone on the bridge.", "uk": "Дошка коротша на долоню. «Це в нас уже звичай», зітхають теслярі. Козу знімають руками, усім мостом." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elders sit down to rest on the same log, back to back. “Your builder wanted to carry off ours,” grumbles one. “Over to your side! So the children would be yours too!” “And yours wanted ours,” grumbles the other. “The very idea.” They both breathe heavily. There is one log, and neither wants to be the first to get up.",
+        "uk": "Старости сідають перепочити на одну колоду, спинами один до одного. «Ваш майстер нашу майстриню хотів забрати», бурчить один. «На той бік! Щоб і діти були ваші!» «А ваша нашого», бурчить другий. «Ще чого». Обидва сопуть. Колода одна, і встати першим не хоче ніхто."
+      },
+      "options": [
+        {
+          "label": { "en": "Look for a custom on who moves in with whom", "uk": "Пошукати звичай, хто до кого має перебиратися" },
+          "approach": "rites", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "By custom a couple belongs to the bank where their doorstep is. Of a doorstep in the middle of a river custom says nothing. The elders turn round.", "uk": "За звичаєм молоді належать тому берегові, де їхній поріг. Про поріг посеред річки звичай мовчить. Старости обертаються." },
+          "bad": { "en": "There turn out to be two customs, one per bank, and the elders sing you both at the same time.", "uk": "Звичаїв виявляється два, по одному на берег, і старости співають вам обидва водночас." }
+        },
+        {
+          "label": { "en": "Haggle over who gets the grandchildren", "uk": "Поторгуватися, кому дістануться онуки" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "They haggle long and with relish: the elder ones here, the younger ones there, twins evenly. That there are no grandchildren yet troubles nobody.", "uk": "Торгуються довго й зі смаком: старших сюди, менших туди, близнят порівну. Що онуків іще нема, нікого не бентежить." },
+          "bad": { "en": "They nearly come to blows over the fourth grandchild. He is going to take after the other side, it seems. And for some reason that is your fault.", "uk": "За четвертого онука мало не доходить до бійки. Кажуть, він удасться в чужих. І винні в цьому чомусь ви." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Both villages stand on their own halves. The two builders have come out to the very edge, each from their own side, and no longer pretend to be measuring. “So who takes theirs down?” asks one elder. “So who takes theirs down?” asks the other. And both look at you.",
+      "uk": "Обидві громади стоять на своїх половинах. Майстриня й майстер вийшли на самий край, кожне зі свого боку, і вже не вдають, що міряють. «То хто розбирає?» питає один староста. «То хто розбирає?» питає другий. І обидва дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Hold a wedding for those two right over the gap", "uk": "Справити тим двом весілля просто над проміжком" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Set both villages to join the halves with one platform", "uk": "Звеліти обом селам звести половини одним майданчиком" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Lay planks across at a slant and leave it at that", "uk": "Покласти дошки навскоси, і хай буде так" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Over the gap rises a broad platform, and on it a little house with two doors, one to each bank. The two builders live in the middle, collect the toll, and neither of them has had to move over. Each elder tells people that his village finished the bridge. Both of them pay you: neither will have it said that only the other did.", "uk": "Над проміжком виростає широкий майданчик, а на ньому хатка з двома дверима, на той берег і на цей. Майстриня й майстер живуть посередині, беруть мито, і нікому не довелося перебиратися. Кожен староста розповідає, що міст добудувало його село. Платять вам обидва: жоден не дасть, щоб заплатив тільки другий." },
+    "part": { "en": "The planks go down at a slant and the carts get across, only in the middle every driver says “oops”. The two builders are kept on to look after the spot, since somebody has to. The elders promise to think about a wedding, each on his own. You are paid from two purses, both of them thin.", "uk": "Дошки лягають навскоси, вози проїжджають, тільки посередині кожен візник каже «ой». Майстриню й майстра лишають наглядати за цим місцем, бо комусь же треба. Про весілля старости обіцяють подумати, кожен окремо. Платять вам із двох гаманців, і обидва тоненькі." },
+    "fail": { "en": "While you are talking somebody does strike first, and the other bank is quick to follow. The halves float off downstream, side by side at last. The two builders go home, each to their own bank. And the elders are already arguing over who starts building again, and whether you will be paying for it.", "uk": "Поки ви говорите, хтось таки рубає перший, і другий берег не відстає. Половини пливуть за водою, нарешті поруч. Майстриня йде на свій берег, майстер на свій. А старости вже сперечаються, хто почне будувати наново і чи не ви за це заплатите." },
+    "refused": { "en": "You walk off along the bank, and behind you the same thing is still being shouted across the river both ways. And on the bridge somebody is very slowly hammering in one single nail.", "uk": "Ви йдете берегом, і ще довго чути, як через річку кричать те саме в обидва боки. А на мосту хтось дуже повільно забиває один-єдиний цвях." }
+  }
+}

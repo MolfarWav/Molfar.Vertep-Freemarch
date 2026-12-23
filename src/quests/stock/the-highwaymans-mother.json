@@ -1,0 +1,161 @@
+{
+  "id": "the-highwaymans-mother",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "Rolls for a robber", "uk": "Пиріжки для розбійника" },
+  "asker": { "en": "An old woman with a basket", "uk": "Стара з кошиком" },
+  "trouble": {
+    "en": "They say my son has taken to the road and robs carts now. The patrol is out after him with a rope. Find him before they do. I baked his rolls, the poppy-seed ones; he'll come out for those, he always did.",
+    "uk": "Кажуть, мій син подався на дорогу й тепер грабує вози. Патруль уже шукає його з мотузкою. Знайдіть його раніше за них. Я напекла його пиріжків, із маком, на них він вийде, він завжди виходив."
+  },
+  "truth": {
+    "en": "He has robbed nobody. He struck the bailiff who took his mother's cow for a debt already paid. Every robbery since is the bailiff's story, and some are the bailiff's own work.",
+    "uk": "Він нікого не грабував. Він ударив управителя, який забрав у матері корову за вже сплачений борг. Відтоді кожен грабунок це управителева вигадка, а деякі й управителева робота."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "An old woman stands by a milestone with a basket under a cloth. Riders passed not long ago, and a fresh notice is nailed to the post: a robber, tall, scarred, a price on his head. “He has no scar,” she says. “Well, a small one. From a gate.” Then she lifts the cloth to show you the rolls, as if that settled it.",
+        "uk": "Стара стоїть біля дорожнього стовпа з кошиком під рушником. Нещодавно тут проїхали вершники, і на стовпі свіжий папір: розбійник, високий, зі шрамом, за голову нагорода. «Нема в нього шраму», каже вона. «Ну, маленький. Від хвіртки». А тоді піднімає рушник і показує пиріжки, наче це все пояснює."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the notice on the post", "uk": "Прочитати папір на стовпі" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "It lists the robbed carts. Every one was robbed on a market day, on the bailiff's stretch of road, and the bailiff himself signed the notice.", "uk": "У ньому перелік пограбованих возів. Усі пограбовано в торгові дні, на управителевому відтинку дороги, а підписав папір сам управитель." },
+          "bad": { "en": "The clerk who wrote it had a hand like a hen's foot. You make out “robber” and “reward” and nothing in between.", "uk": "Писар, що це писав, виводив літери, як курка лапою. Ви розбираєте «розбійник» і «нагорода», а між ними нічого." }
+        },
+        {
+          "label": { "en": "Ask where he used to hide as a boy", "uk": "Спитати, де він ховався малим" },
+          "approach": "oratory", "stake": "time", "gives": "lead",
+          "good": { "en": "In the old lime kiln behind the oaks, she says at once, then is sorry she said it, and then is not.", "uk": "У старій вапнярці за дубами, каже вона одразу, тоді жалкує, що сказала, а тоді вже ні." },
+          "bad": { "en": "She tells you every hiding place of his childhood, one by one, each with its story. The patrol covers a good stretch of road meanwhile.", "uk": "Вона розповідає про всі його схованки з дитинства, по черзі й з історіями. Патруль тим часом проїжджає добрий шмат дороги." }
+        },
+        { "label": { "en": "Tell her robbers are the patrol's business", "uk": "Сказати, що розбійники це справа патруля" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Off the road a track runs into the scrub. Somebody is living rough here: a cold fire, a rabbit snare, a cow bell hung on a branch with a red ribbon tied to it. The old woman, who insisted on coming, touches the ribbon and says nothing.",
+        "uk": "Від дороги в чагарі веде стежка. Тут хтось живе просто неба: холодне вогнище, сильце на зайця, на гілці коров'ячий дзвіночок із червоною стрічкою. Стара, яка таки напросилася з вами, торкається стрічки й нічого не каже."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the freshest tracks", "uk": "Піти найсвіжішим слідом" },
+          "approach": "hunting", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "Bare heels and a stick: one man, not a band, and in no hurry. The track bends towards the oaks.", "uk": "Босі п'яти й ціпок: одна людина, не ватага, і нікуди не поспішала. Слід завертає до дубів." },
+          "bad": { "en": "The freshest tracks turn out to be a badger's. The badger does not care to be followed.", "uk": "Найсвіжіший слід виявляється борсуковим. Борсук не радий, що за ним ходять." }
+        },
+        {
+          "label": { "en": "Leave the rolls on a stump and wait", "uk": "Покласти пиріжки на пень і чекати" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "For a long while, nothing. Then a hand reaches out of the hazel and takes a roll, then two more, then the whole cloth.", "uk": "Довго нічого. Тоді з ліщини висовується рука й бере пиріжок, тоді ще два, а тоді й увесь рушник." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The voice from the hazel says through a full mouth that it will not come out, because there are strangers. Then it asks if mother is well. Then whether they took the bell as well. The old woman starts to answer and cannot.",
+        "uk": "Голос із ліщини з повним ротом каже, що не вийде, бо тут чужі. Тоді питає, чи мати здорова. Тоді чи забрали й дзвіночок. Стара починає відповідати й не може."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him you are not the patrol", "uk": "Сказати, що ви не патруль" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "“The patrol wouldn't have brought rolls,” he agrees, and the hazel rustles closer.", "uk": "«Патруль пиріжків не приніс би», погоджується він, і ліщина шелестить ближче." },
+          "bad": { "en": "The hazel goes quiet. When you look, only the crumbs and the cloth are left.", "uk": "Ліщина замовкає. Коли ви зазираєте, там тільки крихти й рушник." }
+        },
+        {
+          "label": { "en": "Ask him about the bell", "uk": "Спитати його про дзвіночок" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "The bell is the cow's. The bailiff took the cow for a debt already paid, so he hit the bailiff. Once. “He's a soft man,” he says. “He fell over.”", "uk": "Дзвіночок коров'ячий. Управитель забрав корову за борг, який уже віддали, от він і вдарив управителя. Раз. «Він м'який чоловік», каже він. «Упав»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Instead of the son you run into the patrol: four riders with a rope and a sergeant who is sick of the whole business. He asks if you have seen the robber, the tall one with the scar. The old woman holds her basket as if it might be arrested too.",
+        "uk": "Замість сина ви натрапляєте на патруль: четверо вершників із мотузкою й сержант, якому вся ця справа давно набридла. Він питає, чи не бачили ви розбійника, високого, зі шрамом. Стара тримає кошик так, наче й його можуть заарештувати."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the patrol the wrong way", "uk": "Послати патруль не в той бік" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The sergeant nods without much belief and rides off where you point. He does not seem to mind.", "uk": "Сержант киває без особливої віри й рушає, куди ви показали. Здається, він і не проти." },
+          "bad": { "en": "The sergeant looks at you, at the basket, and at the track you came from. He says he will be riding this way again.", "uk": "Сержант дивиться на вас, на кошик і на стежку, звідки ви вийшли. Каже, що ще проїздитиме тут." }
+        },
+        {
+          "label": { "en": "Ask the sergeant who reports the robberies", "uk": "Спитати сержанта, хто доносить про грабунки" },
+          "approach": "oratory", "stake": "time", "gives": "truth",
+          "good": { "en": "The bailiff, every time. Never the carters. The sergeant says it slowly, as if hearing it himself for the first time.", "uk": "Щоразу управитель. Жодного разу візники. Сержант каже це повільно, наче й сам чує вперше." },
+          "bad": { "en": "“Patrol business,” he says, and rides beside you until you are back on the highway.", "uk": "«Це справа патруля», каже він і їде поруч, поки ви не вертаєтеся на шлях." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By the old lime kiln the son comes out to you at last: tall, yes, and thin, with a red mark on his chin that a generous bailiff might call a scar. He sees his mother and sits down on the ground. He has been sleeping in the kiln, and it shows. Somewhere on the road the patrol's horses can be heard.",
+        "uk": "Біля старої вапнярки син нарешті виходить до вас: високий, так, худий, на підборідді червоний слід, який щедрий управитель міг би назвати шрамом. Побачивши матір, він сідає просто на землю. Спав він у вапнярці, і це видно. Десь на дорозі чути коней патруля."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at his hands and his feet", "uk": "Глянути на його руки й ноги" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "A ploughman's calluses, no boots at all, and in his pockets one roll and a bit of string. Nothing from any cart.", "uk": "Мозолі орача, чобіт ніяких, а в кишенях пиріжок і шматок мотузка. Нічого з жодного воза." },
+          "bad": { "en": "He snatches his hands away. He has been looked at enough by people with ropes.", "uk": "Він висмикує руки. На нього досить надивилися люди з мотузками." }
+        },
+        {
+          "label": { "en": "Promise to take him home, not to the patrol", "uk": "Пообіцяти відвести його додому, а не до патруля" },
+          "stake": "standing", "gives": "owed",
+          "good": { "en": "He looks at his mother, at you, and gets up. “Only not past the bailiff's,” he says. That is exactly where the road runs.", "uk": "Він дивиться на матір, на вас і підводиться. «Тільки не повз управителя», каже він. Саме туди й веде дорога." }
+        },
+        {
+          "label": { "en": "See to the mark on his chin", "uk": "Оглянути слід на його підборідді" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "The mark was left by a ring, and fresh. So the bailiff hit back, or hit first.", "uk": "Слід лишив перстень, і свіжий. Отже, управитель ударив у відповідь, а може, й першим." },
+          "bad": { "en": "He flinches from your hand, and his mother scolds you both.", "uk": "Він сахається вашої руки, і мати сварить обох." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The way home runs past the bailiff's yard. Over the fence you see a cow with a faded red ribbon on her horn, and in the open barn sacks and a cart wheel that look nothing like a bailiff's harvest. The bailiff himself is on the step, a soft man with a swollen jaw, and he has seen the son.",
+        "uk": "Дорога додому йде повз управителів двір. Через паркан видно корову з вицвілою червоною стрічкою на розі, а у відчиненій клуні мішки й колесо від воза, на управителів урожай аж ніяк не схожі. Сам управитель стоїть на ґанку, м'який чоловік із набряклою щелепою, і вже помітив сина."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip into the barn for proof", "uk": "Прокрастися в клуню по доказ" },
+          "approach": "thievery", "stake": "item_gained", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Under the sacks lies a carter's strongbox with a carter's brand burnt into the lid. You take it with you.", "uk": "Під мішками візницька скринька з випаленим на віку тавром. Ви забираєте її з собою." },
+          "bad": { "en": "The barn door squeals like a piglet. The bailiff is shouting “robbers!” before you are even inside.", "uk": "Двері клуні вищать, як порося. Управитель кричить «розбійники!» ще до того, як ви встигаєте зайти." }
+        },
+        {
+          "label": { "en": "Untie the cow and lead her out", "uk": "Відв'язати корову й вивести" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "The cow knows the old woman before anyone else does and walks out of the gate with a bare neck and great dignity.", "uk": "Корова впізнає стару раніше за всіх і виходить із воріт із голою шиєю й неабиякою гідністю." },
+          "bad": { "en": "The cow is willing; the gatepost is not. Your foot is between them.", "uk": "Корова не проти, а от стовп воріт проти. Ваша нога якраз між ними." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Hooves on the road: the patrol has come round after all, and the sergeant reins in between the bailiff's gate and the old woman's son. The bailiff points with a finger that shakes a little. The son stands still. His mother stands in front of him holding the empty basket like a shield.",
+      "uk": "На дорозі копита: патруль таки завернув сюди, і сержант спиняє коня між управителевими воротами й сином старої. Управитель показує пальцем, що трохи тремтить. Син стоїть нерухомо. Мати стала перед ним і тримає порожній кошик, наче щит."
+    },
+    "options": [
+      { "label": { "en": "Show the sergeant what is in the bailiff's barn", "uk": "Показати сержантові, що лежить в управителевій клуні" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Get the son away and leave the bailiff to the patrol", "uk": "Вивести сина геть, а управителя лишити патрулю" }, "kind": "safe" },
+      { "label": { "en": "Hand the son over for the reward", "uk": "Здати сина за нагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The sergeant looks round the barn for a long time and comes out with his lips pressed tight. The rope goes on the bailiff's wrists, not the son's. The cow goes home, the son goes home, and the sergeant pays you the reward from the notice, since there was a robber after all. The old woman starts baking again.", "uk": "Сержант довго роздивляється в клуні й виходить зі стиснутими губами. Мотузка опиняється на управителевих руках, а не на синових. Корова йде додому, син іде додому, а сержант платить вам нагороду з того паперу, бо розбійник, зрештою, таки знайшовся. Стара знову береться пекти." },
+    "part": { "en": "While the sergeant and the bailiff shout at each other, the son slips away across the fields. The cow stays where she is for now. The old woman presses on you a few coins knotted in the cloth, all she has, and goes home to wait for her son by the back door.", "uk": "Поки сержант з управителем кричать один на одного, син полями вислизає геть. Корова поки що лишається, де була. Стара дякує вам тим, що має, кількома монетами, зав'язаними в рушник, і йде додому чекати сина під задніми дверима." },
+    "fail": { "en": "The bailiff talks faster than you. The rope goes on the son, and the sergeant, who likes none of it, leads him away. The old woman follows the horses down the road with her empty basket and does not look back at you.", "uk": "Управитель говорить швидше за вас. Мотузка опиняється на синові, і сержант, якому все це не до душі, веде його геть. Стара йде дорогою за кіньми з порожнім кошиком і на вас не озирається." },
+    "dark": { "en": "The bailiff is generous with the reward, and the sergeant takes the son without a word. The old woman stands at the gate with her basket. On this road you will not be sold even a crust now.", "uk": "Управитель не скупиться на нагороду, а сержант мовчки забирає сина. Стара стоїть коло воріт із кошиком. Тепер на цій дорозі вам ніхто й пиріжка не продасть." },
+    "refused": { "en": "The old woman covers her rolls and stays by the post. When you look back, she is still there, watching the road in both directions.", "uk": "Стара накриває пиріжки й лишається біля стовпа. Коли ви озираєтеся, вона все стоїть і виглядає на дорогу в обидва боки." }
+  }
+}

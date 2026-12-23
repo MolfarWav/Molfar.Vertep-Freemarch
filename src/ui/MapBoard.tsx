@@ -14,20 +14,24 @@ import { translate as t } from "@/lib/i18n";
 import { currentLang } from "@/lib/i18n";
 import { drawTerrain, drawRivers, drawRoads, drawCrossings } from "@/ui/map-terrain";
 import { paintExtras, paintStanding, paintTiles } from "@/ui/map-tiles";
-import { settlementExtras, drawnKinds } from "@/ui/map-settle";
+import { AT_GATE, settlementExtras, drawnKinds } from "@/ui/map-settle";
 import { PLACE_POOL, paintIso, placeExtras } from "@/ui/map-iso-art";
-import { HH, HW, boardSize, groundMatrix, proj, unproj } from "@/ui/map-iso";
+import { countryHere } from "@/ui/map-country";
+import { HH, HW, TOP, boardSize, groundMatrix, proj, unproj } from "@/ui/map-iso";
+import { DEEP, edgeTop, paintEdge, rimKey, rimOf } from "@/ui/map-edge";
+import { coverStacks, fronts } from "@/ui/map-depth";
 import { setMapView, setProvLayer, useMapView, useProvLayer } from "@/game/map-view";
 import { ProvinceLines, provPinClass, ProvinceKey } from "@/ui/econ/ProvinceLayer";
 import { FOE, LevelTag, MiniStack, RaidMini, useBandMinis, usePartyMinis } from "@/ui/MapMinis";
+import { FoeToken, GLYPHS, MapToken } from "@/ui/MapToken";
+import { EscortStrip } from "@/ui/Escort";
 import { MapLife, MoverChip } from "@/ui/MapLife";
 import { Ambient, MapSites } from "@/ui/MapSites";
 import { CrossChip, MapBorders } from "@/ui/MapBorders";
 
 const CELL = 16; // board units per grid cell
-// The sign of a lair on the map until it has a picture: by the foe that lives in it.
-const LAIR_SIGN: Record<string, string> = { robbers: "☠️", wolves: "🐺", boars: "🐗", vermin: "🐀", dead: "💀", monsters: "👹", goblins: "👺", spiders: "🕷️", orcs: "🪓", golems: "🗿", folk: "🧚", mythic: "🐉" };
 const PX = 8; // canvas pixels per grid cell (the canvas is shown stretched and smooth: a soft, painted look)
+const RIM = 5; // cells the fog reaches past the board: over the tops of the trees at the far rim and the slab at the near one
 const TAP_SLOP = 8;
 const MIN_K = 0.3;
 const MAX_K = 3;
@@ -51,17 +55,18 @@ const canvasOf = (w: number, h: number) => {
 // Unexplored land lies under cloud (UI plan 003). One round puff per unseen cell gives the edge its shape; a trip
 // through a quarter-size copy softens it; the cloud is then kept only where the puffs are.
 function drawFog(cv: HTMLCanvasElement, grid: any, seen: string[]): void {
-  const w = grid.w * PX;
-  const h = grid.h * PX;
+  const w = (grid.w + RIM * 2) * PX;
+  const h = (grid.h + RIM * 2) * PX;
   cv.width = w;
   cv.height = h;
   const puffs = canvasOf(w, h);
   const pc = puffs.getContext("2d")!;
-  for (let y = 0; y < grid.h; y++) {
-    for (let x = 0; x < grid.w; x++) {
-      if (seen[y][x] === "1") continue;
+  // past the rim it is as at the nearest cell
+  for (let y = -RIM; y < grid.h + RIM; y++) {
+    for (let x = -RIM; x < grid.w + RIM; x++) {
+      if (seen[clamp(y, 0, grid.h - 1)][clamp(x, 0, grid.w - 1)] === "1") continue;
       pc.beginPath();
-      pc.arc((x + 0.5) * PX, (y + 0.5) * PX, PX * (0.72 + speck(x, y) * 0.16), 0, Math.PI * 2);
+      pc.arc((x + RIM + 0.5) * PX, (y + RIM + 0.5) * PX, PX * (0.72 + speck(x, y) * 0.16), 0, Math.PI * 2);
       pc.fill();
     }
   }
@@ -74,8 +79,8 @@ function drawFog(cv: HTMLCanvasElement, grid: any, seen: string[]): void {
   const banks = Math.round((grid.w * grid.h) / 14);
   for (let i = 0; i < banks; i++) {
     const r = PX * (2 + speck(i, 3) * 5);
-    const x = r + speck(i, 1) * (w - r * 2);
-    const y = r + speck(i, 2) * (h - r * 2);
+    const x = RIM * PX + r + speck(i, 1) * (grid.w * PX - r * 2);
+    const y = RIM * PX + r + speck(i, 2) * (grid.h * PX - r * 2);
     const bank = ctx.createRadialGradient(x, y, 0, x, y, r);
     bank.addColorStop(0, speck(i, 4) > 0.4 ? "rgba(92,108,138,0.34)" : "rgba(10,14,26,0.34)");
     bank.addColorStop(1, "rgba(30,39,60,0)");
@@ -92,6 +97,7 @@ export function MapBoard() {
   const g = useGame();
   const st = g.st;
   const grid = g.grid;
+  const country = countryHere(g); // whose pictures the province is drawn from
   const stageRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
   const terrainRef = useRef<HTMLCanvasElement>(null);
@@ -101,6 +107,7 @@ export function MapBoard() {
   const fogRef = useRef<HTMLCanvasElement>(null);
   const standRef = useRef<HTMLCanvasElement>(null);
   const townsRef = useRef<HTMLCanvasElement>(null);
+  const edgeRef = useRef<HTMLCanvasElement>(null);
   const iso = useMapView() === "iso";
   const prov = useProvLayer();
   const isoRef = useRef(iso);
@@ -126,7 +133,7 @@ export function MapBoard() {
     let live = true;
     const places = (getGame().st?.places || []).filter((p: any) => !p.cleared).map((p: any) => ({ x: p.x, y: p.y, kind: p.kind }));
     // on the isometric board the ground is laid flat and the trees, hills and peaks stand up on a canvas of their own
-    paintTiles(grid, places, !iso).then((art) => {
+    paintTiles(grid, places, !iso, country).then((art) => {
       const cv = terrainRef.current, roads = roadsRef.current;
       if (!live || !art || !cv) return;
       cv.width = art.width;
@@ -135,7 +142,7 @@ export function MapBoard() {
       if (roads) roads.getContext("2d")!.clearRect(0, 0, roads.width, roads.height);
     });
     return () => { live = false; };
-  }, [grid, iso]);
+  }, [grid, iso, country]);
   // what stands up on the isometric board: trees, hills and peaks under the fog, and the buildings of the settlements found
   // so far over it (a place that was found shows through the fog, as its icon does on the flat map)
   const drawnHere = (kind: string) => drawnKinds.includes(kind) || kind in PLACE_POOL;
@@ -145,31 +152,47 @@ export function MapBoard() {
     const up = standRef.current;
     if (!iso || !grid || !up) return;
     const places = (getGame().st?.places || []).filter((p: any) => !p.cleared).map((p: any) => ({ x: p.x, y: p.y, kind: p.kind }));
+    let live = true;
+    fronts.set("land", []);
     const size = boardSize(grid);
     up.width = Math.round(size.width * SPRITE_RES);
     up.height = Math.round(size.height * SPRITE_RES);
     // the isometric pictures; the flat view's own sprites stand in if the atlas cannot load
-    void paintIso(up, grid, places, (x, y) => proj(grid, x, y), SPRITE_RES, 1).then((ok) => ok || paintStanding(up, grid, places, (x, y) => proj(grid, x, y), SPRITE_RES, HW * 2, 1));
-  }, [grid, iso]);
+    void paintIso(up, grid, places, (x, y) => proj(grid, x, y), SPRITE_RES, 1, country, () => live, (list) => fronts.set("land", list)).then((ok) => ok || paintStanding(up, grid, places, (x, y) => proj(grid, x, y), SPRITE_RES, HW * 2, 1));
+    return () => { live = false; };
+  }, [grid, iso, country]);
   useEffect(() => {
     const cv = townsRef.current;
     if (!iso || !grid || !cv) { setBuilt(new Set()); return; }
     let live = true;
     const found = (getGame().st?.places || []).filter((p: any) => !p.cleared && p.found && drawnHere(p.kind));
     const size = boardSize(grid), at = (x: number, y: number) => proj(grid, x, y);
-    Promise.all([settlementExtras(found, at), placeExtras(found, at)]).then(([towns, others]) => {
+    Promise.all([settlementExtras(found, at), placeExtras(found, at, country)]).then(([towns, others]) => {
       if (!live) return;
       cv.width = Math.round(size.width * SPRITE_RES);
       cv.height = Math.round(size.height * SPRITE_RES);
       paintExtras(cv, [...towns.extras, ...others.extras], SPRITE_RES);
+      // a figure among the houses stands behind the ones before it; a building is at most as tall as it is wide and a half
+      fronts.set("places", [...towns.extras, ...others.extras].flatMap((e) => {
+        if (!e.box) return [];
+        const [x, y] = at(e.box[0], e.box[1]), wide = e.box[2];
+        return [{ depth: e.depth, x0: x - wide, y0: y - wide * 2, x1: x + wide, y1: y + wide, draw: (c: CanvasRenderingContext2D) => e.draw(c, 1) }];
+      }));
       setBuilt(new Set([...towns.drawn, ...others.drawn]));
     });
     return () => { live = false; };
-  }, [grid, iso, foundSettlements]);
+  }, [grid, iso, foundSettlements, country]);
   useEffect(() => {
-    if (riverRef.current && grid && st) drawRivers(riverRef.current, grid, st.seen);
+    if (riverRef.current && grid && st) drawRivers(riverRef.current, grid, st.seen, country.river);
     if (crossingsRef.current && grid && st) drawCrossings(crossingsRef.current, grid, st.seen);
-  }, [grid, seenN]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [grid, seenN, country]); // eslint-disable-line react-hooks/exhaustive-deps
+  const rim = iso && grid && st ? rimKey(rimOf(grid, st.seen)) : "";
+  useEffect(() => {
+    if (!iso || !edgeRef.current || !grid || !st) return;
+    let live = true;
+    void paintEdge(edgeRef.current, grid, st.seen, country, SPRITE_RES, () => live);
+    return () => { live = false; };
+  }, [grid, iso, rim, country]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (fogRef.current && grid && st) drawFog(fogRef.current, grid, st.seen);
   }, [grid, seenN]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -235,24 +258,28 @@ export function MapBoard() {
       const cur = getGame().st;
       const grid2 = getGame().grid;
       if (!cur || !grid2) return;
+      const atGate = (c: number[]) => cur.places.some((p: any) => p.x === c[0] && p.y === c[1] && p.found && !p.cleared && drawnKinds.includes(p.kind));
       const put = (el: HTMLDivElement | null, o: { at: number[]; path: number[][]; leg: number }, show: boolean, stepOf: (from: number[], to: number[]) => number) => {
         if (!el) return;
         el.style.display = show ? "" : "none";
         if (!show) return;
         let fx = o.at[0];
         let fy = o.at[1];
+        let gate = el === partyRef.current && atGate(o.at) ? 1 : 0; // how much of the way from the middle of a town to its gate
         if (o.path.length) {
           const cost = stepOf(o.at, o.path[0]);
           const f = Math.min(1, o.leg / cost);
           fx += (o.path[0][0] - o.at[0]) * f;
           fy += (o.path[0][1] - o.at[1]) * f;
+          gate = gate * (1 - f) + (el === partyRef.current && atGate(o.path[0]) ? f : 0);
         }
-        const [px, py] = isoRef.current ? proj(grid2, fx + 0.5, fy + 0.5) : [(fx + 0.5) * CELL, (fy + 0.5) * CELL];
+        const [px, py] = isoRef.current ? proj(grid2, fx + 0.5 + gate * AT_GATE[0], fy + 0.5 + gate * AT_GATE[1]) : [(fx + 0.5) * CELL, (fy + 0.5) * CELL];
         el.style.left = `${px}px`;
         el.style.top = `${py}px`;
       };
       put(partyRef.current, cur.party, true, (a, b) => L.partyStepCost(cur, grid2, a, b));
       put(bandRef.current, cur.band, L.bandVisible(cur, grid2), (a, b) => L.stepCost(grid2, a, b));
+      if (isoRef.current) coverStacks(Math.pow(1 / viewRef.current.k, 0.6));
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
@@ -358,9 +385,10 @@ export function MapBoard() {
           <canvas ref={roadsRef} className="km-rivers" style={layer} />
           <canvas ref={crossingsRef} className="km-rivers" style={layer} />
         </div>
+        {iso && <canvas ref={edgeRef} className="km-stand" style={{ top: edgeTop(grid), width: board.width, height: (grid.w + grid.h) * HH + TOP + DEEP - edgeTop(grid) }} />}
         {iso && <canvas ref={standRef} className="km-stand" style={{ width: board.width, height: board.height }} />}
         <div className="km-flat" style={flat}>
-          <canvas ref={fogRef} className="km-fog" style={layer} />
+          <canvas ref={fogRef} className="km-fog" style={{ left: -RIM * CELL, top: -RIM * CELL, width: (grid.w + RIM * 2) * CELL, height: (grid.h + RIM * 2) * CELL }} />
         </div>
         {iso && <canvas ref={townsRef} className="km-stand" style={{ width: board.width, height: board.height }} />}
         <svg className="km-paths" width={board.width} height={board.height} aria-hidden="true">
@@ -393,17 +421,17 @@ export function MapBoard() {
             </button>
           );
         })}
-        {/* the lairs the party has seen: robbers' hideouts and the dens of packs; art for them comes later, the sign is a stand-in */}
+        {/* the lairs the party has seen: robbers' hideouts and the dens of packs */}
         {(st.lairs || []).filter((l: any) => l.found).map((l: any) => {
           const [lx, ly] = pt(l.x, l.y);
           const name = t(l.foe?.kind === "robbers" ? "map.lairRobbers" : "map.lairBeasts");
           const family = l.foe?.kind === "robbers" ? "robbers" : l.foe?.family || "wolves";
           const pic = lairPic(iso ? "lair" : "lairIcon", family, l.id);
           const title = `${name} · ${L.RULES.ranks[l.ri] || "F"}`;
-          // a painted lair stands on the board and grows with the zoom, as the sprites of the ground do; the sign is the fallback
+          // a painted lair stands on the board and grows with the zoom, as the sprites of the ground do; the token is the fallback
           return pic
             ? <div key={l.id} className={`km-lairpic km-lair-${family}`} role="img" aria-label={name} title={title} style={{ left: lx, top: ly, ...lairStyle(pic, iso ? 64 : 30) }} />
-            : <div key={l.id} className={`km-lair km-lair-${family}`} role="img" aria-label={name} title={title} style={{ left: lx, top: ly }}>{LAIR_SIGN[family] || "🐾"}</div>;
+            : <FoeToken key={l.id} foe={l.foe} colour={FOE} label={title} style={{ left: lx, top: ly }} />;
         })}
         {/* a raiding party out of a lair, while the party can see it */}
         {/* on the isometric board it stands as figures, like the party and the band (the emoji was an old sign) */}
@@ -412,28 +440,27 @@ export function MapBoard() {
           const lvl = L.roamLevel(st, r);
           const label = `${t("map.sortie")} · ${t("map.level", { n: lvl })}`;
           if (iso) return <RaidMini key={r.id} raid={r} label={label} style={{ left: rx, top: ry }} level={lvl} />;
-          const family = r.foe?.kind === "robbers" ? "robbers" : r.foe?.family || "wolves";
-          return <div key={r.id} className="km-lair km-sortie" role="img" aria-label={label} title={label} style={{ left: rx, top: ry }}>⚔️{LAIR_SIGN[family] || "🐾"}<LevelTag n={lvl} /></div>;
+          return <FoeToken key={r.id} foe={r.foe} colour={FOE} label={label} style={{ left: rx, top: ry }}><LevelTag n={lvl} /></FoeToken>;
         })}
         {/* a contract of an old save that names a cell but no lair of the map */}
         {jobs.filter((c: any) => c.kind === "remove" && c.at && !c.lairId).map((c: any) => {
           const [lx, ly] = pt(c.at[0], c.at[1]);
-          return <div key={c.id} className="km-lair" role="img" aria-label={t(c.foe?.kind === "robbers" ? "map.lairRobbers" : "map.lairBeasts")} style={{ left: lx, top: ly }}>{c.foe?.kind === "robbers" ? "☠️" : "🐾"}</div>;
+          return <FoeToken key={c.id} foe={c.foe} colour={FOE} label={t(c.foe?.kind === "robbers" ? "map.lairRobbers" : "map.lairBeasts")} style={{ left: lx, top: ly }} />;
         })}
         <Ambient places={st.places} pt={pt} width={board.width} height={board.height} />
-        <MapSites sites={st.sites || []} iso={iso} pt={pt} picked={picked} />
+        <MapSites sites={st.sites || []} country={country} iso={iso} pt={pt} picked={picked} />
         <MapBorders pt={pt} />
         <MapLife iso={iso} pt={pt} picked={picked} />
         {iso ? (
           <>
             <MiniStack ref={bandRef} minis={bandMinis} label={`${t("map.band")} · ${t("map.level", { n: bandLvl })}`} style={{ display: "none" }}><LevelTag n={bandLvl} /></MiniStack>
             {lastSeen && <MiniStack minis={bandMinis} label={t("map.bandSeen")} className="km-ghosted" style={{ left: seenAt[0], top: seenAt[1] }} />}
-            <MiniStack ref={partyRef} minis={partyMinis} label={t("map.you")} />
+            <MiniStack ref={partyRef} minis={partyMinis} label={t("map.you")} party />
           </>
         ) : (
           <>
-            <div className="km-band" ref={bandRef} aria-label={`${t("map.band")} · ${t("map.level", { n: bandLvl })}`} style={{ display: "none" }}>⚔️<LevelTag n={bandLvl} /></div>
-            {lastSeen && <div className="km-band" aria-label={t("map.bandSeen")} style={{ left: (lastSeen[0] + 0.5) * CELL, top: (lastSeen[1] + 0.5) * CELL, opacity: 0.45 }}>⚔️</div>}
+            <MapToken ref={bandRef} glyph={GLYPHS.band} colour={FOE} label={`${t("map.band")} · ${t("map.level", { n: bandLvl })}`} style={{ display: "none" }}><LevelTag n={bandLvl} /></MapToken>
+            {lastSeen && <MapToken glyph={GLYPHS.band} colour={FOE} label={t("map.bandSeen")} style={{ left: (lastSeen[0] + 0.5) * CELL, top: (lastSeen[1] + 0.5) * CELL, opacity: 0.45 }} />}
             <div className="km-party" ref={partyRef} aria-label={t("map.you")}><span /></div>
           </>
         )}
@@ -445,13 +472,15 @@ export function MapBoard() {
         </div>
       )}
       {/* stopping the walk is here, by the thumb, not in the clock */}
-      {!pv && party.path.length > 0 && (
+      {!pv && party.path.length > 0 && !st.escort && (
         <div className="km-gochip" data-map-ctl>
           <button className="btn danger km-stop" onClick={stopParty}><Icon name="stop" size={18} />{t("top.stop")}</button>
         </div>
       )}
-      {!pv && picked && !party.path.length && <MoverChip key={picked} id={picked} onClose={() => setPicked(null)} />}
-      {!pv && <CrossChip />}
+      {/* a guarded caravan leads the party: its strip stands where the stop was, and a chip of the road above it */}
+      {st.escort && <EscortStrip />}
+      {!pv && picked && (!party.path.length || !!st.escort) && <MoverChip key={picked} id={picked} onClose={() => setPicked(null)} />}
+      {!pv && !st.escort && <CrossChip />}
       {prov && <ProvinceKey />}
       <div className="km-zoom" data-map-ctl>
         <button className="ib" onClick={() => zoomAt(1.3)} aria-label={t("map.zoomIn")}>+</button>

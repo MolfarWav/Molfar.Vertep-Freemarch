@@ -1,0 +1,155 @@
+{
+  "id": "the-puppet-under-arrest",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "A puppet behind bars", "uk": "Лялька за ґратами" },
+  "asker": { "en": "A puppeteer with an empty glove", "uk": "Ляльковод із порожньою рукавичкою" },
+  "trouble": {
+    "en": "The steward has arrested my fat one! The sausage thief, my best puppet, the only one they throw coins for. He sits in the lock-up on a stool, and we play tonight. What am I to put on my hand, a turnip?",
+    "uk": "Управитель заарештував мого пузаня! Ковбасного злодія, найкращу ляльку, єдину, за яку кидають мідяки. Сидить у холодній на ослінчику, а ввечері вистава. Що мені на руку надіти, ріпу?"
+  },
+  "truth": {
+    "en": "The steward's own son carved the puppet after his father and sold it to the puppeteer, because at home nobody ever listens to him.",
+    "uk": "Управителів син вирізав ляльку з рідного батька й продав ляльководові, бо вдома його ніколи не слухають."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "By the road stands a lock-up no bigger than a woodshed. Through the bars you see a puppet with a round red nose on a stool, and a guard at the door who has turned his back on the prisoner so as not to be seen guarding him.",
+        "uk": "Край дороги стоїть холодна завбільшки з дровітню. Крізь ґрати видно ляльку з круглим червоним носом на ослінчику, а вартовий став до в'язня спиною, щоб ніхто не подумав, ніби він його стереже."
+      },
+      "options": [
+        {
+          "label": { "en": "Share a bite with the guard and talk", "uk": "Пригостити вартового й побалакати" },
+          "approach": "haggling", "stake": "time", "gives": "heard",
+          "good": { "en": "The steward turned purple at the last show, says the guard, mouth full, and never once laughed.", "uk": "Управитель на минулій виставі, каже вартовий з повним ротом, буряковий сидів і жодного разу не всміхнувся." },
+          "bad": { "en": "He takes the whole loaf, and you learn nothing except that guarding wood is very hungry work.", "uk": "Він забирає всю хлібину, а ви дізнаєтеся тільки, що стерегти дерево дуже голодна робота." }
+        },
+        {
+          "label": { "en": "Squeeze a hand through the bars", "uk": "Просунути руку крізь ґрати" },
+          "approach": "thievery", "stake": "standing", "gives": "clue",
+          "good": { "en": "You pinch the puppet's collar. Under it is a tiny double chin, carved by someone who has stared at it for years.", "uk": "Ви намацуєте під коміром ляльки маленьке подвійне підборіддя, вирізане кимось, хто роками на нього дивився." },
+          "bad": { "en": "The guard turns around just as your arm is in up to the shoulder. He writes your sleeve down as evidence.", "uk": "Вартовий озирається, коли рука вже по плече всередині. Ваш рукав він заносить до речових доказів." }
+        },
+        { "label": { "en": "Say a turnip will do for one night", "uk": "Порадити обійтися ріпою один вечір" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The steward holds a hearing at the toll table, beard combed and belly against the edge. The accused is propped on an inkpot, facing him. The charge is theft of sausages in public and mockery of office.",
+        "uk": "Управитель чинить суд за митним столом, із розчесаною бородою й животом упритул до краю. Обвинуваченого підперли каламарем обличчям до нього. Звинувачення: прилюдна крадіжка ковбас і глум над посадою."
+      },
+      "options": [
+        {
+          "label": { "en": "Swear the puppet in with full ceremony", "uk": "Урочисто привести ляльку до присяги" },
+          "approach": "rites", "stake": "standing", "gives": "won",
+          "good": { "en": "The steward cannot refuse a proper oath. He stands for it, and for a moment the two red noses stand face to face.", "uk": "Від належної присяги управитель відмовитися не може. Він підводиться, і на мить два червоні носи стають один проти одного." },
+          "bad": { "en": "You mix up the words and swear the steward in instead. He sits down very slowly.", "uk": "Ви плутаєте слова й приводите до присяги самого управителя. Він дуже повільно сідає." }
+        },
+        {
+          "label": { "en": "Answer for the accused in a squeaky voice", "uk": "Відповідати за підсудного писклявим голосом" },
+          "approach": "deceit", "stake": "time", "gives": "lead", "risks": "sour",
+          "good": { "en": "“I only take the ones nobody counts!” you squeak. The steward clutches his collar and glances at his own kitchen.", "uk": "«Беру тільки ті, яких ніхто не лічить!» пищите ви. Управитель хапається за комір і зиркає на власну кухню." },
+          "bad": { "en": "Your squeak cracks halfway, and the whole crowd laughs at you instead of at anything useful.", "uk": "Писк на півдорозі ламається, і люд регоче вже з вас, а не з чогось путнього." }
+        },
+        {
+          "label": { "en": "Watch the steward's face during the charge", "uk": "Стежити за обличчям управителя під час читання" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "At the word sausages he pats his belt, then looks round for someone who is not there.", "uk": "На слові «ковбаси» він мацає пасок і озирається, наче шукає когось, кого тут нема." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "In the steward's kitchen the cook counts links on a string with her lips moving. She says they vanish only at night, and only the smoked ones, and only since the son left off his supper to sit in the woodshed with a knife.",
+        "uk": "На управителевій кухні куховарка лічить ковбасні кільця на шнурку, ворушачи губами. Зникають, каже, лише вночі й лише копчені, відколи панич покинув вечеряти й засів із ножем у дровітні."
+      },
+      "options": [
+        {
+          "label": { "en": "Leave a sausage as bait and wait", "uk": "Покласти ковбасу для принади й чекати" },
+          "approach": "taming", "stake": "wound", "gives": "truth",
+          "good": { "en": "A very large, very careful man in a nightshirt creeps in and tells the sausage that nobody must know.", "uk": "Навшпиньки заходить дуже великий і дуже обережний чоловік у нічній сорочці й шепоче ковбасі, що ніхто не має знати." },
+          "bad": { "en": "The house dog takes the bait and your ankle along with it.", "uk": "Принаду хапає хатній пес, а заразом і вашу литку." }
+        },
+        {
+          "label": { "en": "Look in the woodshed", "uk": "Зазирнути до дровітні" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Shavings ankle deep, and pinned to the wall, sketches of one man asleep, one man chewing, one man shouting.", "uk": "Стружки по кісточки, а на стіні малюнки: чоловік спить, чоловік жує, чоловік кричить." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The hearing settles nothing, so meanwhile you turn over the puppeteer's cart. There is a box of spare noses, a tangle of strings and a greasy paper with the price of one fat puppet, paid to a seller who signed with a tiny saw.",
+        "uk": "Суд нічого не вирішив, тож ви тим часом перетрушуєте ляльководів візок. Коробка запасних носів, клубок ниток і засмальцьований папірець: заплачено за одного пузатого чоловічка, продавець замість підпису намалював пилочку."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the puppeteer who sold it", "uk": "Розпитати ляльковода, хто продав" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "A thin lad with sawdust in his hair, he says, who wanted no coins until someone promised the thing would talk.", "uk": "Худий хлопчина з тирсою в чубі, каже той. Грошей не хотів, доки не пообіцяли, що чоловічок заговорить." }
+        },
+        {
+          "label": { "en": "Compare the spare noses with the steward's", "uk": "Порівняти запасні носи з управителевим" },
+          "approach": "arcana", "stake": "standing", "gives": "truth",
+          "good": { "en": "One of them was clearly a first try: it has the steward's own crooked nostril.", "uk": "Один із них, видно, пробний: та сама крива ніздря, що й у пана управителя." },
+          "bad": { "en": "The noses roll under the cart, and the puppeteer makes you pick up every last one.", "uk": "Носи розкочуються під візком, і ляльковод змушує визбирати всі до одного." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the lock-up a thin young man with sawdust on his sleeves is whispering through the bars. He is the steward's son. He made the fat one, he says, because at supper he has never yet got a word in.",
+        "uk": "За холодною худий юнак із тирсою на рукавах шепоче крізь ґрати. Це управителів син. Пузаня, каже, зробив він, бо за вечерею йому досі не вдалося вставити жодного слова."
+      },
+      "options": [
+        {
+          "label": { "en": "Teach him to work the glove", "uk": "Навчити його водити рукавичку" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He is clumsy, then suddenly not. The voice that comes out of him is loud and fat and not at all shy.", "uk": "Спершу незграбно, а потім раптом вправно. Голос із нього виходить гучний, черевастий і зовсім не боязкий." }
+        },
+        {
+          "label": { "en": "Show him the scraps you gathered", "uk": "Показати йому зібрані докази" },
+          "needs": "clue", "stake": "standing", "gives": "inside",
+          "good": { "en": "He goes red to the ears and says that nobody at home has ever looked so closely at anything he made.", "uk": "Він червоніє до вух і каже, що вдома сроду так не придивлялися ні до чого з його рук." }
+        },
+        {
+          "label": { "en": "Find out what he wants to tell his father", "uk": "Вивідати, що він хоче сказати батькові" },
+          "approach": "healing", "stake": "time", "gives": "won", "risks": "rift",
+          "good": { "en": "Nothing grand, it turns out: that he likes carving, that only father talks at supper, that he means to go on.", "uk": "Нічого великого: що любить різьбити, що за вечерею говорить лише батько і що різьбити він не покине." },
+          "bad": { "en": "He bristles and says that strangers ask more questions than the whole of his family in a lifetime.", "uk": "Він наїжачується: чужі, мовляв, питають більше, ніж уся рідня за життя." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Dusk, the little booth is up, and the crowd has brought stools. The steward stands at the back, arms folded, waiting to hear himself mocked. His son waits by the curtain, and the puppet still sits under arrest.",
+      "uk": "Смеркає, ятка стоїть, люди поприносили стільчики. Управитель зі схрещеними руками чекає позаду, щоб почути, як з нього глузують. Син мнеться біля завіси, а лялька й досі під арештом."
+    },
+    "options": [
+      { "label": { "en": "Spring the puppet and let the son play it", "uk": "Визволити ляльку й віддати її синові" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Pay the fine and take the puppet home", "uk": "Заплатити пеню й забрати ляльку додому" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The fat one pops up and, in the son's voice, asks why nobody at this supper ever asks him anything. The steward opens his mouth to shout, and then asks. The hat goes round twice, and you get a generous cut.",
+      "uk": "Пузань вистрибує й синовим голосом питає, чому за вечерею його ніхто ні про що не спитає. Управитель розкриває рота, щоб гаркнути, а натомість питає. Капелюх обходить людей двічі, і вам перепадає щедра частка."
+    },
+    "part": {
+      "en": "The show goes on, with fewer sausage jokes than usual. The steward pretends not to recognize anyone and leaves early, though he asks his son on the way what the nose is made of. The puppeteer pays you from a light hat.",
+      "uk": "Вистава йде своїм ладом, тільки жартів про ковбасу менше. Управитель удає, що нікого не впізнав, і йде раніше, хоча дорогою питає в сина, з чого той ніс. Ляльковод платить вам із полегшеного капелюха."
+    },
+    "fail": {
+      "en": "The steward catches the puppet's arm mid-squeak and carries it back to the stool. He orders the son home. The puppeteer plays the evening with a turnip, and nobody throws a coin.",
+      "uk": "Управитель ловить пузаня за руку на півслові й саджає назад на ослінчик, а синові велить іти додому. Ляльковод грає увечері з ріпою, і ніхто не кидає ані мідяка."
+    },
+    "refused": {
+      "en": "You leave the puppeteer trying his glove on a turnip. Behind the bars the fat one sits very upright, as though he expects to be heard.",
+      "uk": "Ви лишаєте ляльковода приміряти рукавичку на ріпу. За ґратами пузань сидить дуже рівно, ніби чекає, що його таки вислухають."
+    }
+  }
+}

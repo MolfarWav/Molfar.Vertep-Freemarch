@@ -1,0 +1,167 @@
+{
+  "id": "the-hole-in-the-road",
+  "size": "trifle",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "Dig it up, fill it in",
+    "uk": "Викопай і засип"
+  },
+  "asker": {
+    "en": "A digger with a spade",
+    "uk": "Копач із заступом"
+  },
+  "trouble": {
+    "en": "I dig a hole in this road and that fellow fills it in behind my back. Days of it. We are both paid, mind, but a man has his feelings, and it was a lovely hole.",
+    "uk": "Я копаю на цім шляху яму, а он той чолов'яга за моєю спиною її засипає. Котрий день так. Платять, правда, обом, але ж і гонор маю, а яма була як лялечка."
+  },
+  "truth": {
+    "en": "Two halves of a quarrelling council each hired one of them. A third man was meant to set a gatepost in between, and nobody hired him.",
+    "uk": "Дві половини пересвареної ради найняли кожна по одному. Між ними третій мав укопати стовп для брами, тільки його ніхто не найняв."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "One man stands waist deep and throws earth out. Another shovels it back with a polite air. A line of carts waits. At noon the two sit down on the heap together and swap onions.",
+        "uk": "Один чоловік стоїть по пояс у землі й викидає глину. Другий із чемним виразом згрібає її назад. Позаду черга возів. Опівдні обидва вмощуються на купі й міняються цибулею."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Peer into the bottom of the hole",
+            "uk": "Зазирнути на самісіньке дно ями"
+          },
+          "approach": "scouting",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "An old post socket lined with stones, rotten wood in it. Somebody once shut this road with a gate.",
+            "uk": "Старе гніздо з-під стовпа, обкладене камінням, а в ньому трухлявина. Колись тут дорогу замикали брамою."
+          },
+          "bad": {
+            "en": "The side gives way. You inspect the bottom very closely while the other man, out of habit, begins to fill.",
+            "uk": "Край обвалюється. Дно ви вивчаєте впритул, а другий робітник за звичкою починає засипати."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask each who it is he works for",
+            "uk": "Спитати кожного, на кого він робить"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "For the upper end of the village, says one. For the lower, says the other. Neither wants the job over: who would he eat onions with?",
+            "uk": "Один каже, що на горішній кут села, другий, що на долішній. Кінчати не квапляться обидва: з ким тоді цибулею мінятися?"
+          }
+        },
+        {
+          "label": {
+            "en": "Steer round the hole and drive on",
+            "uk": "Обминути яму й їхати далі"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk who pays them sits under a lime tree with two purses, one on each knee, and takes great care never to glance at the road. His ledger says “hole” on the left page and “no hole” on the right.",
+        "uk": "Писар, що платить обом, сидить під липою, на кожному коліні по капшуку, і пильно не дивиться в бік дороги. У нього в книзі на лівій сторінці «яма», а на правій «без ями»."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Wheedle the council minutes out of him",
+            "uk": "Умаслити його й зазирнути в ухвали ради"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "sour",
+          "good": {
+            "en": "Both ends voted for a gate, then quarrelled. One ordered digging, one a level road, and the man with the post was struck out.",
+            "uk": "Браму ухвалили обидва кути, а тоді пересварилися. Один звелів копати, другий рівняти, а чоловіка зі стовпом викреслили."
+          },
+          "bad": {
+            "en": "He says minutes are not for passers-by and shifts his purses to the far side of the trunk.",
+            "uk": "Каже, що ухвали не для перехожих, і пересідає з капшуками по той бік стовбура."
+          }
+        },
+        {
+          "label": {
+            "en": "Borrow the ledger while he naps",
+            "uk": "Позичити книгу, поки він куняє"
+          },
+          "approach": "evasion",
+          "stake": "time",
+          "gives": "opened",
+          "risks": "noticed",
+          "good": {
+            "en": "Tucked in the back is a bill for one oak post, ordered, paid for and lying behind the mill.",
+            "uk": "Наприкінці закладено розписку за дубовий стовп: замовлений, оплачений, лежить за млином."
+          },
+          "bad": {
+            "en": "He wakes holding the other end of it. A tug follows, and a page about drains is lost forever.",
+            "uk": "Він прокидається, тримаючи другий край. Після перетягування сторінка про водостоки гине навіки."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask him plainly what the hole is for",
+            "uk": "Прямо спитати, для чого та яма"
+          },
+          "stake": "time",
+          "gives": "wary",
+          "good": {
+            "en": "“That,” says the clerk with real alarm, “is a matter for both ends of the council.” He will not have it asked twice.",
+            "uk": "«Це», жахається писар, «питання до обох кутів ради». Удруге чути такого він не бажає."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The elders of both ends have heard that strangers are meddling and come puffing from opposite sides, each shouting that what he ordered was a gate. They meet at the hole. The two workmen lean on their spades to watch, sharing the last onion.",
+      "uk": "Старійшини обох кутів прочули, що чужі пхають носа, і сунуть з двох боків, кожен гукаючи, що замовляв браму. Сходяться над ямою. Обидва робітники спираються на заступи й дивляться, ділячи останню цибулину."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Get both ends to pay a post setter",
+          "uk": "Вмовити обидва кути найняти того, хто вкопає стовп"
+        },
+        "kind": "risk",
+        "approach": "haggling"
+      },
+      {
+        "label": {
+          "en": "Lay planks over it until they agree",
+          "uk": "Покласти дошки, доки не домовляться"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "A post is rolled from behind the mill, and the digger digs, the filler fills, around it, for once in the right order. They are sorry to finish, so they hang the gate too. Both purses open for you.",
+      "uk": "Від млина прикочують стовп. Копач копає, засипальник засипає, уперше в житті як треба. Кінчати шкода, тож вони ще й ворота навішують. Обидва капшуки розв'язуються на вашу честь."
+    },
+    "part": {
+      "en": "Planks go over, the carts rumble across, and the council adjourns still cross. The two workmen are retained to lift the planks and lay them again. The clerk finds a little something for you.",
+      "uk": "Кладуть настил, вози гуркочуть по ньому, рада розходиться надута. Обох лишають на платні, щоб підіймали дошки й клали назад. Писар вишкрібає вам дещицю."
+    },
+    "fail": {
+      "en": "Each end decides you were hired by the other. The elders shove, somebody sits down in the hole, and the workmen fill it up to his middle from pure habit. No purse opens.",
+      "uk": "Кожен кут вирішує, що вас найняли супротивники. Починається штовханина, хтось гепається в яму, і робітники з розгону засипають його по пояс. Капшуки лишаються зав'язані."
+    },
+    "refused": {
+      "en": "Your wheels lurch over the soft patch. Behind you the spade bites again, and the other man waits his turn with good manners.",
+      "uk": "Колеса провалюються в пухку латку й вибираються. Позаду знову вгризається заступ, а другий чоловік чемно чекає своєї черги."
+    }
+  }
+}

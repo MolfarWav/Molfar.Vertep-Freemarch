@@ -1,0 +1,76 @@
+{
+  "id": "the-mixed-flocks",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Two flocks out of one ford", "uk": "Дві отари з одного броду" },
+  "asker": { "en": "A shepherd with wet hems", "uk": "Вівчар у мокрих холошах" },
+  "trouble": {
+    "en": "His sheep and mine went into the ford together and came out as one flock. Now he says every fat one is his and every lame one mine. My mark was red, on the shoulder. Find it, if you can.",
+    "uk": "Його вівці й мої зайшли в брід разом, а вийшли однією отарою. Тепер він каже, що всі ситі його, а всі кульгаві мої. Моя мітка була червона, на плечі. Пошукайте, якщо знайдете."
+  },
+  "truth": {
+    "en": "The asker marked his sheep with cheap ochre, and the ford washed it off. The other shepherd is not lying either: he truly cannot tell. Only the two dogs know which sheep are theirs.",
+    "uk": "Той, хто просить, мітив своїх дешевою вохрою, і брід її змив. Другий вівчар теж не бреше: він справді не розрізняє. Своїх овець знають тільки двоє собак."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A grey crowd of wet sheep stands on the bank and steams. A shepherd stands at each end of it, crook raised, counting aloud and losing count whenever the other one shouts. Two dogs lie a little way off, side by side, looking bored.",
+        "uk": "На березі стоїть і парує сіра юрма мокрих овець. З кожного боку по вівчареві, ґерлиґи підняті, обидва лічать уголос і збиваються щоразу, як кричить другий. Двоє собак лежать трохи осторонь, поруч, і нудьгують."
+      },
+      "options": [
+        {
+          "label": { "en": "Part the wool and look for the red mark", "uk": "Розгортати вовну й шукати червону мітку" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "On a few shoulders there is a pinkish ghost of a mark. There is more of it on the shepherd's hands than on his sheep. Somebody bought cheap ochre.", "uk": "На кількох плечах ледь рожевіє тінь мітки. На руках у вівчаря її більше, ніж на вівцях. Хтось купив дешеву вохру." },
+          "bad": { "en": "You part the wool of forty sheep and find forty kinds of mud. The fat ones, you notice, hate being looked at.", "uk": "Ви розгортаєте вовну сорока овець і знаходите сорок різновидів багна. Ситі, як ви помічаєте, страшенно не люблять, коли їх роздивляються." }
+        },
+        {
+          "label": { "en": "Ask the other shepherd how he marks his", "uk": "Спитати другого вівчаря, як він мітить своїх" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "By the ear, he says proudly, a notch on the left. Then he looks at the flock and his face falls: half his lambs were never notched at all.", "uk": "На вусі, гордо каже він, зарубка зліва. Тоді дивиться на отару, і обличчя в нього витягується: половині ягнят він так і не зробив зарубки." },
+          "bad": { "en": "“How I mark is my business.” He bellows it so loudly that a ewe sits down in the water again.", "uk": "«Як я мічу, то моє діло». Він гаркає так, що одна вівця знову сідає у воду." }
+        },
+        { "label": { "en": "Let the pair of them sort it out", "uk": "Хай самі розбираються" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The flock starts drifting towards the grass, and both shepherds have to run to hold it. On the run each grabs a fat ewe and hauls her his way. The ewes object. One dog gets up, stretches and looks at its master as if to say it could help, if anybody asked.",
+        "uk": "Отара потроху суне до трави, і вівчарям доводиться бігати, щоб її втримати. На бігу кожен хапає ситу вівцю й тягне до себе. Вівці заперечують. Один пес підводиться, потягується й дивиться на хазяїна, ніби каже, що допоміг би, якби хтось попросив."
+      },
+      "options": [
+        {
+          "label": { "en": "Whistle the dogs up and see what they do", "uk": "Свиснути собак і подивитися, що робитимуть" },
+          "approach": "taming", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Each dog dives into the flock and comes out driving sheep, never the other's. The fat ones split almost evenly. Both shepherds stare.", "uk": "Кожен пес пірнає в отару й вигулькує, женучи овець, і жодного разу не чужих. Ситі діляться майже порівну. Обидва вівчарі витріщаються." },
+          "bad": { "en": "The dogs come, but to you, wanting to know what is in your bag. One nips your calf to hurry the answer.", "uk": "Собаки прибігають, але до вас, і хочуть знати, що у вас у торбі. Один хапає вас за литку, щоб ви швидше відповідали." }
+        },
+        {
+          "label": { "en": "Make each of them hold one ewe and talk", "uk": "Звеліти кожному тримати по вівці й говорити" },
+          "approach": "leadership", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "With a wet ewe in his arms nobody can wave a crook, and the shouting drops. It turns out they have shared this ford for years and never once spoken.", "uk": "Із мокрою вівцею на руках ґерлиґою не помахаєш, і крик стихає. Виявляється, вони роками ділять цей брід і жодного разу не говорили." },
+          "bad": { "en": "Each lets go of his ewe to point at the other, and both ewes walk back into the water.", "uk": "Кожен відпускає свою вівцю, щоб тицьнути пальцем у другого, і обидві вівці чвалають назад у воду." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The sheep have stopped dripping and started grazing, all together, as if they had never had two owners. The shepherds look at the sheep, at the dogs and at you. Before anybody moves on, one flock has to become two again.",
+      "uk": "Вівці вже не капають, а пасуться, усі разом, наче в них ніколи й не було двох хазяїв. Вівчарі дивляться на овець, на собак і на вас. Перш ніж хтось рушить далі, одна отара мусить знову стати двома."
+    },
+    "options": [
+      { "label": { "en": "Let the dogs part the flock, each to its own", "uk": "Пустити собак розділити отару, кожного до своїх" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Split them half and half, fat and lame alike", "uk": "Поділити навпіл, і ситих, і кульгавих" }, "kind": "safe" },
+      { "label": { "en": "Drive a few fat ones off in the muddle", "uk": "У метушні відігнати кілька ситих собі" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The dogs work without a word, and so, for once, do the shepherds. Two flocks stand on the bank, the fat ones shared out more fairly than any person could manage. The ochre shepherd pays you and asks where one buys a red that stays.", "uk": "Собаки працюють мовчки, і вівчарі, вперше за день, теж. На березі стоять дві отари, а ситі поділені чесніше, ніж зумів би будь-хто з людей. Вівчар із вохрою платить вам і питає, де купити червону фарбу, яка не злазить." },
+    "part": { "en": "Half and half it is. Each shepherd is sure he has been robbed a little, and each is a little right. They pay you between them, after a long argument about who pays more.", "uk": "Отже, навпіл. Кожен вівчар певен, що його трохи обібрали, і кожен трохи має рацію. Платять вам удвох, після довгої суперечки, хто дасть більше." },
+    "fail": { "en": "The dogs fall out with each other, the sheep with the dogs, and the whole flock goes back into the ford. The last you see is two shepherds waist deep in the water, still shouting.", "uk": "Собаки сваряться між собою, вівці із собаками, і вся отара вертається в брід. Останнє, що ви бачите, це двоє вівчарів по пояс у воді, які все ще кричать." },
+    "dark": { "en": "In the muddle nobody counts the three fat ewes going up the far bank with you. A butcher in the next village asks no questions. The shepherds will spend a long time blaming each other.", "uk": "У метушні ніхто не рахує трьох ситих овечок, що йдуть із вами на той берег. Різник у сусідньому селі нічого не питає. А вівчарі ще довго звинувачуватимуть один одного." },
+    "refused": { "en": "As you leave, both dogs get up and look after you, as if you had been the only ones likely to ask them.", "uk": "Коли ви йдете, обидва пси підводяться й дивляться вам услід, ніби тільки ви й могли їх про щось попросити." }
+  }
+}

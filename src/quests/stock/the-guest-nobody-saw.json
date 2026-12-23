@@ -1,0 +1,173 @@
+{
+  "id": "the-guest-nobody-saw",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The guest nobody saw", "uk": "Гість, якого ніхто не бачив" },
+  "asker": { "en": "An innkeeper", "uk": "Корчмар" },
+  "trouble": {
+    "en": "I have a guest in my book. He has paid for a week, he eats, he sleeps, the bed is rumpled. And nobody has seen his face, not I, not the stable boy. The money is good, but I am getting afraid of my own passage. Find out whom I am feeding.",
+    "uk": "У мене в книзі гість. За тиждень заплачено, їсть, спить, постіль зім'ята. А в лице його не бачив ніхто: ні я, ні конюх. Гроші добрі, та я вже боюся власного коридору. Дізнайтеся, кого я годую."
+  },
+  "truth": {
+    "en": "The maid invented the guest. She is hiding her sister, who ran away from her own wedding, and pays for her out of her wages.",
+    "uk": "Гостя вигадала служниця. Вона ховає в корчмі сестру, яка втекла з-перед вінця, і платить за неї зі своєї платні."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The innkeeper opens his book. Between some carters and a merchant there is a line: “Guest, quiet, for a week.” No name. “I don't write myself, my eyes are not what they were,” he explains. “The maid does it. And this one came so that nobody heard him.” The room is at the end of the passage, and the guest has the key. You are to find out who he is.",
+        "uk": "Корчмар розгортає книгу. Між візниками й купцем стоїть рядок: «Гість, тихий, на тиждень». Імені нема. «Я сам не пишу, очі вже не ті», пояснює він. «Пише служниця. А цей приїхав так, що ніхто й не чув». Кімната в кінці коридору, ключ у гостя. Вам треба дізнатися, хто він."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the whole page, not just the one line", "uk": "Прочитати всю сторінку, а не один рядок" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Everybody else is scribbled down in haste, with mistakes. Only the quiet guest is written neatly, letter by letter, as if somebody had thought him over.", "uk": "Усіх записано похапцем, із помилками. І тільки тихого гостя виведено рівно, старанно, буква до букви, ніби над ним довго думали." },
+          "bad": { "en": "The page has had beer on it, and something that was once soup. All you learn is how much the merchant owes.", "uk": "Сторінку залито пивом і ще чимось, що колись було юшкою. Ви дізнаєтеся тільки, скільки винен купець." }
+        },
+        {
+          "label": { "en": "Ask to see what he paid with", "uk": "Попросити показати, чим він платив" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "A handful of coppers, small and worn. Travellers here pay in silver. Coins like these are saved up, a few at a time.", "uk": "Жменя мідяків, дрібних і стертих. Подорожні тут платять сріблом. А так платить той, хто відкладав потроху." }
+        },
+        { "label": { "en": "He pays, so let him be quiet", "uk": "Платить же, то хай собі буде тихий" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A tray stands outside the last door. The bowl is licked clean, not a crumb of bread is left. From round the corner the stable boy whispers that the guest drinks blood, for why else would he hide? In the room a floorboard creaks. Then one creaks under you, and in there it goes quiet at once.",
+        "uk": "Під останніми дверима стоїть таця. Миска вилизана, хліба ні крихти. Конюх шепоче з-за рогу, що гість п'є кров, бо чого б іще він ховався. У кімнаті рипить підлога. Під вами теж рипить, і там одразу стихає."
+      },
+      "options": [
+        {
+          "label": { "en": "Examine the tray", "uk": "Роздивитися тацю" },
+          "approach": "scouting", "stake": "standing", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The spoon is wrapped in a clean cloth, and beside it are crumbs of apple pie. The guests had no pie today. It was eaten in the kitchen, by the household.", "uk": "Ложку загорнуто в чисту ганчірку, а поруч крихти яблучного пирога. Пирога гостям сьогодні не подавали. Його їли на кухні, свої." },
+          "bad": { "en": "You bend over the tray just as the stable boy does. The whole inn hears your heads meet, and the neighbours hear the bowl.", "uk": "Ви нахиляєтеся до таці саме тоді, коли нахиляється й конюх. Удар лобами чує вся корчма, а гуркіт миски ще й сусіди." }
+        },
+        {
+          "label": { "en": "Open the door without a key", "uk": "Відімкнути двері без ключа" },
+          "approach": "thievery", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "The lock is old and not stubborn. It clicks softly, the door moves by a hand's breadth, and the rest of the way it goes by itself.", "uk": "Замок старий і не впертий. Клацає тихо, двері відходять на долоню, а далі вже самі." },
+          "bad": { "en": "The lock holds out, but the door opposite opens. The merchant, in his nightshirt, asks if you will be calling on him too.", "uk": "Замок упирається, зате відчиняються двері навпроти. Купець у нічній сорочці питає, чи до нього ви теж зайдете." }
+        },
+        {
+          "label": { "en": "Sit down by the door and listen", "uk": "Сісти під дверима й слухати" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Not a sound for a long time. Then somebody hums a lullaby, very softly, out of tune, and in a woman's voice.", "uk": "Довго ні звуку. Потім хтось мугикає колискову, ледь чутно, фальшиво й жіночим голосом." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "The room is empty, but the bed is still warm. There is a long fair hair on the pillow and a comb with missing teeth on the sill. The wardrobe has been moved from the wall, and behind it is a door to the back stairs. The quiet guest went out by one door as you came in by the other.",
+        "uk": "У кімнаті порожньо, але постіль ще тепла. На подушці довга русява волосина, на підвіконні щербатий гребінь. Шафу відсунуто від стіни, а за нею двері на чорні сходи. Тихий гість пішов туди саме тоді, коли ви зайшли сюди."
+      },
+      "options": [
+        {
+          "label": { "en": "Run down the back stairs after the guest", "uk": "Збігти чорними сходами навздогін" },
+          "approach": "evasion", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "Below are the kitchen and the pantry. The pantry door is just closing, and on a nail beside it hangs a scrap of blue skirt.", "uk": "Унизу кухня й комора. Двері комори саме зачиняються, а на цвяху біля них гойдається клаптик синьої спідниці." },
+          "bad": { "en": "The stairs are steep and slippery: the slops go down this way every day. You are at the bottom sooner than you thought, and not on your feet.", "uk": "Сходи круті й слизькі, тут щодня носять помиї. Ви опиняєтеся внизу швидше, ніж думали, і не на ногах." }
+        },
+        {
+          "label": { "en": "Go through the bed and the things", "uk": "Перетрусити постіль і речі" },
+          "approach": "scouting", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Under the mattress is a bundle, and in it a bride's ribbon cut in two. It was done with scissors, calmly and straight.", "uk": "Під матрацом вузлик, а в ньому весільна стрічка, розрізана навпіл. Різали ножицями, спокійно й рівно." },
+          "bad": { "en": "Nothing but straw. You cannot make the bed as it was, and from the passage the merchant watches you wrestle with the blanket.", "uk": "Нічого, крім соломи. Застелити, як було, вам не вдається, і купець бачить з коридору, як ви б'єтеся з ковдрою." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The maid comes up the back stairs with a clean towel. She sees you at the door and hides the towel behind her as if she had stolen it. “The guest is ill,” she says. “And shy. And he doesn't speak our language.” The last she adds when you have already raised a hand to knock.",
+        "uk": "З чорних сходів виходить служниця з чистим рушником. Побачивши вас під дверима, вона ховає рушник за спину, наче вкрала. «Гість хворий», каже вона. «І соромливий. І нашої мови не знає». Останнє вона додає, коли ви вже підносите руку постукати."
+      },
+      "options": [
+        {
+          "label": { "en": "Speak to the door in an invented language", "uk": "Заговорити до дверей вигаданою мовою" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Behind the door somebody bursts out laughing, and it is a girl's laugh. The maid shuts her eyes like a person who has dropped a full tray.", "uk": "За дверима пирскають від сміху, і сміх дівочий. Служниця заплющує очі, як людина, що впустила цілу тацю." },
+          "bad": { "en": "It comes out so well that the merchant opposite bolts his door, and the stable boy runs to tell everybody that you are one of them too.", "uk": "Виходить таке, що купець навпроти замикається на засув, а конюх біжить розповідати всім, що ви теж із тих." }
+        },
+        {
+          "label": { "en": "Ask what ails the guest and how it is treated", "uk": "Спитати, на що хворіє гість, і чим його лікують" },
+          "approach": "healing", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "The maid counts them off: a cold, the gout, childbed fever. At the third she frightens even herself.", "uk": "Служниця перелічує: нежить, подагра, пологова гарячка. Почувши третє, вона лякається й сама." },
+          "bad": { "en": "“It's catching,” says the maid, and begins to scrub your hands with lye. They sting, and somehow the moment for questions has passed.", "uk": "«То заразне», каже служниця й заходиться терти вам руки рушником зі щолоком. Руки печуть, а питати вже якось не випадає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Downstairs there is a new guest, and this one everybody can see and hear. A stout man puts silver on the table and asks about his niece. She ran off on the way to her own wedding, and the tanner she was promised to had already killed a calf for it. By the barrel the maid drops a jug.",
+        "uk": "Унизу новий гість, і цього видно й чути всім. Огрядний чоловік кладе на стіл срібло й питає про небогу. Утекла просто з-перед вінця, а чинбар, за якого її просватали, вже зарізав на весілля теля. Служниця біля бочки впускає глек."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the uncle that you saw her on another road", "uk": "Сказати дядькові, що бачили її на іншій дорозі" },
+          "approach": "deceit", "stake": "standing", "gives": "deal", "risks": "suspected",
+          "good": { "en": "He asks what skirt she had on. A blue one, you say, and you guess right. The uncle orders his horse saddled, only he would like to finish his dinner first.", "uk": "Він питає, яка на ній була спідниця. Синя, кажете ви й угадуєте. Дядько велить сідлати коня, тільки спершу хоче доїсти." },
+          "bad": { "en": "The uncle listens and nods, and then says that he has just come by that road himself. There is laughter at the tables.", "uk": "Дядько слухає, киває, а тоді каже, що сам щойно приїхав тією дорогою. За столами регочуть." }
+        },
+        {
+          "label": { "en": "Buy him beer and seat him with his back to the stairs", "uk": "Поставити йому пива й посадити спиною до сходів" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "After the third mug the uncle is no longer sorry for the calf but for himself. He has a broad back; you could march a regiment past behind it.", "uk": "Після третього кухля дядько жаліє вже не теля, а себе. Спина в нього широка, за нею можна провести цілий полк." }
+        },
+        {
+          "label": { "en": "Watch where the maid is looking", "uk": "Простежити, куди дивиться служниця" },
+          "approach": "scouting", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Not at the uncle and not at the jug. At the pantry door, and as though she were holding it shut with her eyes.", "uk": "Не на дядька й не на глек. На двері комори, і то так, ніби тримає їх очима зачиненими." },
+          "bad": { "en": "She notices your look and starts to wipe a dry table. The uncle notices it too, and moves to a nearer seat.", "uk": "Вона помічає ваш погляд і починає витирати сухий стіл. Дядько теж його помічає й пересідає ближче." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The maid pulls you by the sleeve into the pantry. Among the barrels sits a girl in a blue skirt, with the same turned-up nose. “This is my guest,” says the maid. “My sister. A bed has to be paid for, so I pay. And there has to be somebody in the book. I have money for two more days.”",
+        "uk": "Служниця тягне вас за рукав у комору. Між діжками сидить дівчина в синій спідниці, з таким самим кирпатим носом. «Оце мій гість», каже служниця. «Сестра. За ліжко треба платити, то я плачу. А в книзі мусить хтось бути записаний. Грошей у мене ще на два дні»."
+      },
+      "options": [
+        {
+          "label": { "en": "Recall if the uncle has any right to take her", "uk": "Пригадати, чи має дядько право її забрати" },
+          "approach": "lore", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "She was promised without being asked: she gave neither word nor ring. So all the uncle can do is shout. That, to be fair, he does well.", "uk": "Просватали її без неї: ні слова, ні персня вона не давала. Отже, дядько може хіба кричати. Щоправда, кричати він уміє." },
+          "bad": { "en": "You recall two customs, and they say opposite things. The sisters listen and hold on to each other tighter and tighter.", "uk": "Ви пригадуєте два звичаї, і вони кажуть протилежне. Сестри слухають і туляться одна до одної дедалі міцніше." }
+        },
+        {
+          "label": { "en": "Persuade the maid to own up to the innkeeper", "uk": "Умовити служницю самій признатися корчмареві" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "noticed",
+          "good": { "en": "She twists her apron for a long time, then says he had better hear it from her than from the stable boy. Her sister takes her arm.", "uk": "Вона довго мне фартух, а тоді каже, що хай краще він почує від неї, ніж від конюха. Сестра бере її під руку." },
+          "bad": { "en": "“But he'll turn me out!” says the maid, much too loudly. In the taproom they go quiet and ask each other who is to be turned out.", "uk": "«Та він мене вижене!» каже служниця занадто голосно. У залі стихають і перепитують, кого це виженуть." }
+        },
+        {
+          "label": { "en": "Invent a name and a departure for the quiet guest", "uk": "Вигадати тихому гостеві ім'я й від'їзд" },
+          "approach": "deceit", "stake": "time", "gives": "deal", "needs": "clue",
+          "good": { "en": "The maid takes her pen: she has made this guest up once already, and her hand is steady. The name comes out so long that her sister laughs.", "uk": "Служниця бере перо: цього гостя вона вигадує вже вдруге, і рука не тремтить. Ім'я виходить таке довге, що сестра сміється." },
+          "bad": { "en": "In her fright the maid drops a blot just where the name should be. Now the guest is not only quiet but black.", "uk": "З переляку служниця ставить ляпку саме там, де мало бути ім'я. Тепер гість не лише тихий, а й чорний." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Heavy steps outside. The innkeeper comes first with a candle, the uncle behind him, and behind the uncle the stable boy with a pitchfork. “Either I am shown my guest this minute,” the innkeeper says through the door, “or I break this door down. It's my door.” An old travelling cloak with a hood hangs on a hook.",
+      "uk": "За дверима важкі кроки. Попереду корчмар зі свічкою, за ним дядько, а за дядьком конюх із вилами. «Або мені зараз покажуть мого гостя», каже корчмар крізь двері, «або я виламаю двері, вони однаково мої». На гачку висить старий дорожній плащ із каптуром."
+    },
+    "options": [
+      { "label": { "en": "Lead the sister out in the cloak, as the guest", "uk": "Вивести сестру в плащі, ніби це і є гість" }, "kind": "risk", "approach": "stealth" },
+      { "label": { "en": "Open the door and plead for both sisters", "uk": "Відчинити й попросити корчмаря за обох сестер" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Point the uncle to the barrels and take his silver", "uk": "Показати дядькові на діжки й узяти срібло" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The uncle rides off with nothing, and by now it is only the calf that he mourns aloud. The sister finds work with a laundress two doors away, under her own name. The innkeeper crosses out the quietest guest he ever had and pays you honestly: he can sleep again.", "uk": "Дядько їде ні з чим і голосно жаліє вже тільки теля. Сестра наймається до пралі через два двори, під власним іменем. Корчмар викреслює з книги найтихішого гостя, якого мав, і чесно вам платить: тепер він знову спить." },
+    "part": { "en": "The uncle leaves, but promises to come back with the tanner. The sister does not wait for that and sets off the other way with her bundle and a whole apple pie. The maid stays. The innkeeper pays you for his peace of mind, and charges her for the soup, to the last bowl.", "uk": "Дядько їде, але обіцяє вернутися з чинбарем. Сестра не чекає й вирушає в інший бік, з вузликом і цілим яблучним пирогом. Служниця лишається. Корчмар платить вам за спокій, а їй рахує з'їдену юшку до останньої миски." },
+    "fail": { "en": "The uncle knows his niece the moment he sees her nose. Everybody shouts, the stable boy with the pitchfork gets between all of them at once, and in the crush both sisters run out of the house. The innkeeper is left without a guest, a maid or anyone who can write. He sees nothing to pay you for.", "uk": "Дядько впізнає небогу, щойно побачив її ніс. Усі кричать, конюх із вилами стає між усіма одразу, і в тій колотнечі обидві сестри вибігають надвір. Корчмар лишається без гостя, без служниці й без людини, яка вміє писати. Платити вам він не бачить за що." },
+    "dark": { "en": "The uncle counts out his silver on the lid of a barrel. The girl is put on a cart. She does not cry out, only looks at her sister. The maid goes to the book and crosses out one line, very neatly. Nobody in this inn will pour you soup again.", "uk": "Дядько відраховує срібло просто на кришку діжки. Дівчину садять на воза. Вона не кричить, тільки дивиться на сестру. Служниця йде до книги й рівненько закреслює рядок. Юшки вам у цій корчмі більше не наллють." },
+    "refused": { "en": "The innkeeper sighs and takes the tray up himself. You can still hear him put it down, step back three paces and say politely to the closed door: “Enjoy your meal.”", "uk": "Корчмар зітхає й сам несе тацю нагору. Ви ще чуєте, як він ставить її, відступає на три кроки й чемно каже зачиненим дверям: «Смачного»." }
+  }
+}

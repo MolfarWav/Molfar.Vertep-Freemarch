@@ -1,0 +1,130 @@
+{
+  "id": "the-feather-bed",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The feather bed and the rakes", "uk": "Перина і граблі" },
+  "asker": { "en": "A down buyer with feathers in his hair", "uk": "Скупник пір'я, весь у пуху" },
+  "trouble": {
+    "en": "I bought that feather bed fair and square from a lad at his own gate, and paid cash! Now the entire household is after me with rakes. Stand in the way, I beg you, I've short legs and a heavy bundle.",
+    "uk": "Я ту перину чесно купив у парубка під його ж таки ворітьми й заплатив живою копійкою! А тепер за мною жене з граблями вся родина. Заступіть дорогу, благаю, бо ноги в мене короткі, а клунок важкий."
+  },
+  "truth": {
+    "en": "The grandmother sewed her savings into the feather bed so that her grandson would never find them. It was the grandson who sold it, for next to nothing.",
+    "uk": "Бабуся зашила свої заощадження в перину, щоб онук до них не добрався. Онук і продав її, за безцінь."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Along the road comes a small man under an enormous striped bundle that snows feathers at every step. Behind him run a father with a rake, a mother with a rake, two aunts with one rake between them and, at the rear, a grandmother with nothing at all, who is the fastest.",
+        "uk": "Дорогою дріботить чоловічок під величезним смугастим клунком, з якого на кожному кроці сипле пухом. Слідом женуть батько з граблями, мати з граблями, дві тітки з одними граблями на двох і позаду бабуся з порожніми руками, найпрудкіша з усіх."
+      },
+      "options": [
+        {
+          "label": { "en": "Plant yourselves in the road and call a halt", "uk": "Стати впоперек дороги й скомандувати «тпру»" },
+          "approach": "leadership", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The rakes come to rest. The grandmother does not even slow until she has both hands on the striped ticking.", "uk": "Граблі опускаються. Бабуся ж не спиняється, доки не вчепиться обома руками в смугастий напірник." },
+          "bad": { "en": "The aunts cannot agree on stopping and the rake swings round between them into your ribs.", "uk": "Тітки не доходять згоди щодо зупинки, і спільні граблі з розмаху заїжджають вам під ребра." }
+        },
+        {
+          "label": { "en": "Whisk the buyer off behind the hay", "uk": "Шмигнути зі скупником за копицю" },
+          "approach": "evasion", "stake": "time", "gives": "opened",
+          "good": { "en": "The family thunders past. Lying on the bundle, the little man says it is remarkably hard at one corner.", "uk": "Родина проноситься повз. Чоловічок, лежачи на клунку, повідомляє, що в одному розі щось дуже муляє." },
+          "bad": { "en": "The feathers give you away like a signpost. You crawl out of the hay into a ring of tines.", "uk": "Пух показує на вас краще за дороговказ. Ви вилазите з сіна просто в коло зубців." }
+        },
+        { "label": { "en": "Step aside and let the trade take its course", "uk": "Відступитися: купив, хай сам і тікає" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Everyone sits down on the verge to breathe. The father demands the bedding back, the buyer demands his coins, and the grandson who received them has spent them on a jew's harp. The grandmother says nothing. She strokes one corner of the striped cloth and looks at no one.",
+        "uk": "Усі сідають на узбіччі відсапатися. Батько вимагає постіль назад, скупник вимагає гроші, а онук, який їх узяв, уже проміняв усе на дримбу. Бабуся мовчить. Гладить один ріг смугастого напірника й ні на кого не дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the grandmother aside to pick burrs", "uk": "Відвести бабусю вбік оббирати реп'яхи" },
+          "approach": "herbalism", "stake": "time", "gives": "ally",
+          "good": { "en": "You know which burr clings and which slides off. She approves of that and lets you sit beside her on the far stone.", "uk": "Ви знаєте, котрий реп'ях чіпкий, а котрий сам відпаде. Їй це до вподоби, і вона кличе вас на дальній камінь." },
+          "bad": { "en": "You pull out a lock of her hair with the burr. She manages to scold you in a whisper.", "uk": "Разом із реп'яхом ви видираєте пасмо. Вона примудряється вилаяти вас пошепки." }
+        },
+        {
+          "label": { "en": "Order the rakes stacked and names left uncalled", "uk": "Звеліти скласти граблі й не лаятися" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "A heap of rakes grows. It is agreed that nothing will be ripped or carried off until somebody has spoken sense.", "uk": "Виростає купа граблів. Умовляються: нічого не пороти й не виносити, доки хтось не скаже путнього слова." }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "Far from the others she tells you, lips barely moving. Twenty years of egg money, in a linen purse, in that corner. If the boy hears of it he will have it on strings and whistles by the week's end. If her daughter hears, there will be a new roof she does not want.",
+        "uk": "Подалі від гурту вона каже, ледь ворушачи губами: двадцять років яєчних грошей, у полотняному вузлику, отам у розі. Почує малий, то за тиждень усе піде на свищики. Почує дочка, буде нова стріха, якої бабі не треба."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to get the purse out unseen", "uk": "Пообіцяти витягти вузлик, щоб ніхто не вздрів" },
+          "approach": "scouting", "stake": "standing", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Under cover of a great sneeze you find the seam. Big white stitches, unmistakably hers: it opens with one thread.", "uk": "Під прикриттям гучного чхання ви намацуєте шов. Великі білі стібки, явно бабині: розпускається за одну нитку." },
+          "bad": { "en": "The mother turns at the wrong moment and asks what your arm is doing in her family's bedding.", "uk": "Мати обертається не вчасно й питає, що ваша рука забула в їхній постелі." }
+        },
+        {
+          "label": { "en": "Say the boy might surprise her if trusted", "uk": "Натякнути, що хлопцеві варто раз довіритися" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She watches him tune his jew's harp with his tongue out. “Not with money,” she says, but her voice has softened.", "uk": "Вона дивиться, як той, висолопивши язика, налагоджує дримбу. «Тільки не грошима», каже, та голос уже теплішає." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The father loses patience and seizes one end, the buyer the other, and between them the old ticking starts to creak along the seam. The grandmother rises from the grass with a face such as none of the family has seen since the goat got into the pantry.",
+        "uk": "Батькові уривається терпець: він хапає за один кінець, скупник за другий, і старий напірник починає тріщати по шву. Бабуся підводиться з трави з таким лицем, якого родина не бачила, відколи коза залізла в комору."
+      },
+      "options": [
+        {
+          "label": { "en": "Haul the two men apart before it bursts", "uk": "Розтягти обох, доки не луснуло" },
+          "approach": "leadership", "stake": "wound", "gives": "opened",
+          "good": { "en": "Both let go. In the handling you feel it yourselves, a lump as big as a fist sewn in at the corner.", "uk": "Обидва відпускають. Поки перехоплювали, ви самі намацали в розі зашиту ґулю завбільшки з кулак." },
+          "bad": { "en": "They let go together, and you sit down in the ditch with the whole weight on top.", "uk": "Обидва відпускають разом, і ви сідаєте в рів, а вся вага сідає на вас." }
+        },
+        {
+          "label": { "en": "Sit on the feather bed and refuse to rise", "uk": "Усістися на перину й не вставати" },
+          "stake": "standing", "gives": "owed",
+          "good": { "en": "Nobody dares tip a stranger into the road. The grandmother pats your knee as if you had always been her favourite.", "uk": "Перекинути чужу людину в куряву ніхто не зважується. Бабуся плескає вас по коліну, ніби ви завжди були її улюбленцями." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The striped bundle sprawls between the two ruts. The buyer wants his money or his feathers, the family wants its bedding, and the grandmother wants something she will not name aloud.",
+      "uk": "Смугастий клунок розлігся між двома коліями. Скупникові треба грошей або пір'я, родині треба постіль, а бабусі треба дещо, чого вона вголос не назве."
+    },
+    "options": [
+      { "label": { "en": "Talk the buyer into an exchange for two pillows", "uk": "Умовити скупника взяти натомість дві подушки" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Return his coins from your own and send all home", "uk": "Повернути йому гроші зі своїх, і всі по домах" }, "kind": "safe" },
+      { "label": { "en": "Buy the whole bundle from him yourselves", "uk": "Самим перекупити в нього весь клунок" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The aunts run for pillows. The buyer goes off with more down than he came with, the bundle goes home on the father's back, and the grandmother walks beside it with her hand on the corner. At the gate she slips you a silver piece that smells of hens.",
+      "uk": "Тітки біжать по подушки. Скупник іде з більшим оберемком, ніж мав, перина пливе додому на батьковій спині, а бабуся дріботить поруч і тримає долоню на ріжку. Біля воріт вона тицяє вам срібняк, що пахне курником."
+    },
+    "part": {
+      "en": "The bedding goes back where it came from. The buyer counts the coins twice and leaves a trail of down to the horizon. The grandmother nods to you and sews something tighter before supper, and the family pays a little for the peace.",
+      "uk": "Постіль вертається, звідки взяли. Скупник двічі перелічує мідяки й стелить пуховий слід аж за обрій. Бабуся киває вам і ще до вечері щось перешиває міцніше, а родина трохи платить за спокій."
+    },
+    "fail": {
+      "en": "The seam gives. Feathers rise like a blizzard, something heavy drops into the ditch, the grandson finds it first and sets off for the nearest fair. Nobody is in a mood to thank you.",
+      "uk": "Шов не витримує. Пух здіймається завірюхою, щось важке гупає в рів, онук знаходить це першим і чимчикує на найближчий ярмарок. Дякувати вам ні в кого немає настрою."
+    },
+    "refused": {
+      "en": "The chase goes on over the rise. For some time you can follow it by the white drift on the bushes.",
+      "uk": "Гонитва перевалює за пагорб. Її ще довго видно по білих клаптях на кущах."
+    },
+    "dark": {
+      "en": "He sells gladly, at a profit. You rip the corner behind the next hedge. The grandmother has followed, and she does not shout. She only looks, and then goes home on slow legs to sit on a bare bed frame.",
+      "uk": "Він охоче збуває клунок із зиском. За найближчим тином ви порете ріг. Бабуся, яка пішла слідом, не кричить. Тільки дивиться, а тоді чвалає додому сидіти на голих дошках."
+    }
+  }
+}

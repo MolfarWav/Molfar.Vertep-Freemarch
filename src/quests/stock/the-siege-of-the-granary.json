@@ -1,0 +1,231 @@
+{
+  "id": "the-siege-of-the-granary",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "Siege of a granary", "uk": "Облога комори" },
+  "asker": { "en": "A boy sent over a wall", "uk": "Хлопчак, якого спустили з муру" },
+  "trouble": {
+    "en": "The steward sent me. The whole village is at the manor granary with flails and a cart shaft, and they mean to break the door. He says to fetch help, any help. He said “anyone with boots”. You have boots.",
+    "uk": "Мене прислав управитель. Усе село зібралося під панською коморою з ціпами й голоблею, хочуть виважити двері. Він каже кликати допомогу, будь-яку. Сказав: «Будь-кого, хто взутий». Ви взуті."
+  },
+  "truth": {
+    "en": "The grain is promised to the army and has rotted under a leaking roof the lord would not mend. The steward fears the lord's rope and the crowd's flails alike, and dreads most that the hungry will eat it.",
+    "uk": "Зерно обіцяне війську, і воно згнило під протічним дахом, якого пан не схотів лагодити. Управитель боїться і панської мотузки, і сільських ціпів, а найбільше того, що голодні це зерно з'їдять."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A boy with skinned knees blocks your way, a folded note in his fist. Up the hill behind him is the manor, a stone granary beside it, and round the granary a dark crowd. Even from here you can hear the thud of something heavy against a door, and a voice counting.",
+        "uk": "Посеред дороги стоїть хлопчак зі збитими колінами й зібганою запискою в кулаці. За ним на пагорбі садиба, поруч кам'яна комора, а довкола комори темний натовп. Навіть звідси чути, як у двері гупає щось важке, і чийсь голос лічить удари."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the steward's note", "uk": "Прочитати управителеву записку" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The hand shakes. It does not say “save my grain”. It says “they must not have it, for their own sake”, and the last words are underlined twice.", "uk": "Почерк тремтить. Там не написано «рятуйте моє зерно». Там написано «вони не повинні його взяти, заради них самих», і останні слова двічі підкреслено." },
+          "bad": { "en": "The note has been in a sweaty fist all the way down the hill. You make out “help” and “boots”, and the rest is a smudge.", "uk": "Записка всю дорогу з пагорба пролежала в спітнілому кулаці. Ви розбираєте «допоможіть» і «взутий», а решта розмазана." }
+        },
+        {
+          "label": { "en": "Clean the boy's knees and get the story", "uk": "Промити хлопцеві коліна й розпитати" },
+          "approach": "healing", "stake": "standing", "gives": "heard", "risks": "shaken",
+          "good": { "en": "Between winces he tells you: his mother is in the crowd, his uncle too, and the steward fed him supper every evening for a year. He does not know whose side he is on.", "uk": "Між сичанням від болю він розповідає: мама в натовпі, дядько теж, а управитель цілий рік годував його вечерею. Він сам не знає, на чиєму він боці." },
+          "bad": { "en": "He yelps at the water and runs ten steps up the road, then waits there, keeping his distance and his story.", "uk": "Від води він верещить і відбігає дорогою кроків на десять, а тоді чекає там, тримаючи і відстань, і свою історію." }
+        },
+        { "label": { "en": "Tell the boy to find other boots", "uk": "Сказати малому шукати інших взутих" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Round the granary stand women with sacks, men with flails, old people with nothing but their anger. A cart shaft has been made into a ram, and six men swing it in turns. At the front a broad woman in a man's cap gives the count. High in the wall, behind a barred slit, a pale face appears and disappears.",
+        "uk": "Довкола комори жінки з мішками, чоловіки з ціпами, старі люди, в яких нічого нема, крім злості. З голоблі зробили таран, і шестеро чоловіків по черзі його розгойдують. Попереду широка жінка в чоловічому картузі лічить удари. Високо в стіні, за ґратчастою щілиною, з'являється й зникає бліде обличчя."
+      },
+      "options": [
+        {
+          "label": { "en": "Push through to the door", "uk": "Протиснутися до дверей" },
+          "approach": "evasion", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "You slip between the ram's swings and stand with your back to the door. The men lower the shaft, mostly from surprise.", "uk": "Ви прослизаєте між розгойдуваннями тарана й стаєте спиною до дверей. Чоловіки опускають голоблю, здебільшого від здивування." },
+          "bad": { "en": "You arrive at the door at the same time as the ram. The door holds. Your ribs are less sure of themselves.", "uk": "Ви дістаєтеся до дверей одночасно з тараном. Двері витримують. Ваші ребра не такі певні в собі." }
+        },
+        {
+          "label": { "en": "Speak to the woman in the cap", "uk": "Заговорити з жінкою в картузі" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "She does not stop counting, but she listens between the numbers. “Talk,” she says. “The door will wait. The children won't.”", "uk": "Лічити вона не перестає, але між числами слухає. «Кажіть», каже вона. «Двері почекають. Діти ні»." },
+          "bad": { "en": "“The steward's hired hands!” she shouts, and the crowd turns its back on the door to look at you. That is not better.", "uk": "«Управителеві наймити!» гукає вона, і натовп повертається від дверей до вас. Це не краще." }
+        },
+        {
+          "label": { "en": "Hand out what food you carry", "uk": "Роздати харчі, що маєте з собою" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "It is not much among so many, but the smallest children get a crust each, and a few of the mothers look at you differently.", "uk": "На стільки людей це небагато, але найменші дістають по скоринці, і кілька матерів дивляться на вас уже інакше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The woman in the cap says it plainly. Two thin years. The lord's granary full, the village bins empty. They asked, they begged, they waited. The steward says the grain is not his to give. “Then whose is it?” she asks you. “We grew it.” Behind her the ram starts to swing again.",
+        "uk": "Жінка в картузі каже прямо. Два худі роки. Панська комора повна, сільські засіки порожні. Просили, благали, чекали. Управитель каже, що зерно не його, щоб роздавати. «А чиє тоді?» питає вона вас. «Ми ж його виростили». За її спиною таран знову починає гойдатися."
+      },
+      "options": [
+        {
+          "label": { "en": "Bargain for time before the next blow", "uk": "Виторгувати час до наступного удару" },
+          "approach": "haggling", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "She agrees to stop the ram while you go in and look. “But if you come out his friends,” she says, “you'll come out through the door.”", "uk": "Вона погоджується спинити таран, поки ви зайдете й подивитеся. «Але якщо вийдете його друзями», каже вона, «то вийдете крізь двері»." },
+          "bad": { "en": "She hears “wait” one time too many. “Swing,” she says, and they do.", "uk": "Слово «почекайте» вона чує на раз більше, ніж треба. «Бий», каже вона, і б'ють." }
+        },
+        {
+          "label": { "en": "Loosen the rope lashing the ram together", "uk": "Послабити мотузку, якою скручено таран" },
+          "approach": "thievery", "stake": "wound", "gives": "wary", "risks": "suspected",
+          "good": { "en": "At the next swing the head of the ram comes off and rolls into the crowd's feet. Fixing it will take a while, and nobody saw your hands.", "uk": "На наступному розмаху голова тарана відлітає й котиться людям під ноги. Лагодити доведеться довго, а ваших рук ніхто не бачив." },
+          "bad": { "en": "The rope bites back as the ram swings, and a man with a flail sees exactly what you were doing.", "uk": "Мотузка шмагає вас при розмаху, а чоловік із ціпом бачить, що саме ви робили." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boy tugs your sleeve and leads you round the back, through nettles, to a low drain under the granary wall. That is how he got out. It is narrow, wet and smells of everything. From inside comes the steward's voice, asking very quietly whether that is help or more trouble.",
+        "uk": "Хлопчак смикає вас за рукав і веде на тили, крізь кропиву, до низького стоку під стіною комори. Отак він і вибрався. Стік вузький, мокрий і пахне всім одразу. Зсередини долинає управителів голос: дуже тихо питає, чи то допомога, чи нова біда."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl in through the drain", "uk": "Пролізти крізь стік" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "It is tight, but you come out inside on a floor of spilled grain, unseen from the front, and smelling of everything too.", "uk": "Тісно, але ви вибираєтеся всередину, на підлогу з розсипаним зерном, і з фасаду вас ніхто не бачив. Пахнете ви тепер теж усім одразу." },
+          "bad": { "en": "Halfway through, you stick. The boy pulls, someone inside pushes, and the crowd round the front hears an awful lot of swearing.", "uk": "На півдорозі ви застрягаєте. Малий тягне, хтось усередині штовхає, а натовп на фасаді чує дуже багато лайки." }
+        },
+        {
+          "label": { "en": "Call softly to the steward to drop a rope", "uk": "Тихо гукнути управителю, щоб спустив мотузку" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "A rope comes down from a hatch, knotted for climbing. The steward hauls with all his small strength and does not ask who you are.", "uk": "З люка спускається мотузка з вузлами, щоб лізти. Управитель тягне з усієї своєї невеликої сили й не питає, хто ви." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside it is dim and close. The steward is a small grey man in a good coat that has seen better days, and he cannot keep his hands still. The heaps of grain rise to the beams. The smell is wrong: sweet and sour at once, like a cellar after a flood. A lord's seal hangs on a cord across the heaps.",
+        "uk": "Усередині тьмяно й задушливо. Управитель маленький сивий чоловік у доброму, хоч і заношеному кунтуші, і руки в нього ніяк не можуть устояти на місці. Купи зерна сягають сволоків. Запах неправильний: солодкуватий і кислий водночас, як у льоху після повені. Поперек куп на шнурі висить панська печатка."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig a hand deep into a heap and look", "uk": "Запустити руку глибоко в купу й подивитися" },
+          "approach": "herbalism", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "A handspan down the grain is black and furred, and warm as a living thing. Bread from this would sicken a village, the children first.", "uk": "На долоню вглиб зерно чорне, пухнасте й тепле, як живе. Хліб із такого звалив би з ніг усе село, і першими дітей." },
+          "bad": { "en": "Something in the heap bites, and something else runs up your sleeve. You pull your arm out and learn only that you are not alone in here.", "uk": "Щось у купі кусає, а щось інше збігає вам по рукаву. Ви висмикуєте руку й дізнаєтеся тільки, що ви тут не самі." }
+        },
+        {
+          "label": { "en": "Search the dark corners of the granary", "uk": "Обшукати темні кути комори" },
+          "approach": "scouting", "stake": "item_gained", "gives": "clue",
+          "good": { "en": "Up on a high shelf, under oilcloth, stand a few sacks, dry and sound. Beside them lies a good knife someone forgot. The sacks are marked with the village's own sign.", "uk": "На високій полиці, під цератою, стоїть кілька мішків, сухих і цілих. Поруч лежить добрий ніж, хтось забув. На мішках сільська мітка." },
+          "bad": { "en": "A rotten board gives under you, and you sit down in a heap of something you would rather not name.", "uk": "Під вами провалюється гнила дошка, і ви сідаєте в купу чогось, чого краще не називати." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The steward sees the black grain on your palm and sits down on a sack. The roof leaked, he says. He wrote to the lord for slates, three times. The grain is promised to the army, sealed, and the quartermaster's man is due any day. “If they take it, they die. If I open it, I hang. And the lord will say I let it rot.”",
+        "uk": "Управитель бачить чорне зерно на вашій долоні й сідає на мішок. Дах протікав, каже він. Він тричі писав панові про ґонту. Зерно обіцяне війську, опечатане, а люди інтенданта от-от приїдуть. «Візьмуть вони, то помруть. Відкрию я, то повісять мене. А пан скаже, що це я його згноїв»."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to speak for him outside", "uk": "Пообіцяти заступитися за нього надворі" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He wipes his eyes with the cuff of his good coat. Then he shows you where the letters are, all three, with the lord's single line of answer.", "uk": "Він витирає очі рукавом доброго кунтуша. А тоді показує, де лежать листи, усі три, і панову відповідь в один рядок." }
+        },
+        {
+          "label": { "en": "Make him write it all down, plainly", "uk": "Звеліти йому написати все, просто й чесно" },
+          "approach": "lore", "stake": "standing", "gives": "lead", "risks": "tired",
+          "good": { "en": "His pen shakes but the words do not. When he signs it, he looks lighter, as if he had been carrying the roof himself.", "uk": "Перо тремтить, а слова ні. Коли він підписує, то ніби легшає, наче досі сам тримав той дах на плечах." },
+          "bad": { "en": "He starts three times and tears it up three times. Each version is more about the lord and less about the grain.", "uk": "Він тричі починає й тричі рве. Щоразу виходить більше про пана й менше про зерно." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The steward will not let you near the heaps. He stands in front of the lord's seal with his arms out and says the same thing over and over: the seal is the lord's, the grain is the army's, and nobody, nobody, touches it. His voice is high and frightened, and he will not meet your eyes.",
+        "uk": "Управитель не підпускає вас до куп. Він стоїть перед панською печаткою, розкинувши руки, і повторює те саме: печатка панська, зерно військове, і ніхто, ніхто не торкається. Голос у нього високий і наляканий, і в очі вам він не дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip under the cord and break a sack open", "uk": "Пірнути під шнур і розпороти мішок" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Black grain spills onto the floor, warm and stinking. The steward stops shouting and covers his face with his hands.", "uk": "На підлогу сиплеться чорне зерно, тепле й смердюче. Управитель замовкає й затуляє обличчя руками." },
+          "bad": { "en": "He throws himself at you with surprising force for a small man. You end up on the floor together, and the sack stays shut.", "uk": "Він кидається на вас із силою, неймовірною для такого маленького чоловіка. Ви опиняєтеся на підлозі вдвох, а мішок лишається цілим." }
+        },
+        {
+          "label": { "en": "Talk him down gently, like a frightened horse", "uk": "Лагідно заспокоїти його, як наляканого коня" },
+          "approach": "taming", "stake": "standing", "gives": "lead",
+          "good": { "en": "Slowly his arms come down. “It is rotten,” he whispers at last. “All of it. And they are hungry, and I cannot let them eat it.”", "uk": "Поволі його руки опускаються. «Воно гниле», нарешті шепоче він. «Усе. А вони голодні, і я не можу дати їм це їсти»." },
+          "bad": { "en": "He hears the tone and is insulted. “I am not a horse,” he says, and turns his back on you.", "uk": "Він чує тон і ображається. «Я не кінь», каже він і обертається до вас спиною." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Outside the ram is swinging again, and this time the door groans. Plaster falls from the frame. The boy, who climbed in after you, stands between the heaps with his hands over his ears. Through the slit you can see his mother, in the front row, holding a sack.",
+        "uk": "Надворі таран знову гойдається, і цього разу двері стогнуть. З одвірка сиплеться тиньк. Хлопчак, що заліз слідом за вами, стоїть між купами, затуливши вуха. Крізь щілину видно його маму в першому ряду, з мішком у руках."
+      },
+      "options": [
+        {
+          "label": { "en": "Brace the door with planks from the bins", "uk": "Підперти двері дошками із засіків" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Three planks and a bin lid, wedged at the right angle, and the next blows only shake dust from the beams. You have bought a little more time.", "uk": "Три дошки й віко від засіку, підперті під правильним кутом, і наступні удари тільки струшують пил зі сволоків. Ще трохи часу ви виграли." },
+          "bad": { "en": "A plank springs loose at the second blow and takes you across the knuckles. The door holds, for now, on its own.", "uk": "На другому ударі дошка вискакує й б'є вас по пальцях. Двері поки що тримаються самі." }
+        },
+        {
+          "label": { "en": "Climb to the slit and shout to the crowd", "uk": "Вилізти до щілини й гукнути до натовпу" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Your voice through the bars stops the swing halfway. The woman in the cap holds up a hand. “Say it, then,” she calls. “We're listening. Not for long.”", "uk": "Ваш голос крізь ґрати спиняє таран на півзамаху. Жінка в картузі підносить руку. «То кажіть», гукає вона. «Ми слухаємо. Але недовго»." },
+          "bad": { "en": "Nobody can hear a word through the bars. Somebody throws a clod at the slit, and it comes through.", "uk": "Крізь ґрати не чути ані слова. Хтось кидає в щілину грудку, і вона пролітає досередини." }
+        },
+        {
+          "label": { "en": "Send the boy out to fetch his mother alone", "uk": "Послати малого покликати саму маму" },
+          "stake": "time", "needs": "heard", "gives": "deal",
+          "good": { "en": "The boy slips out by the drain. A little later the woman with the sack is at the hatch, furious and listening, and her son holds her hand the whole time.", "uk": "Малий вислизає крізь стік. Трохи згодом жінка з мішком уже біля люка, люта, але слухає, а син увесь час тримає її за руку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the road below a rider appears, in the army's colours, with two empty wagons behind him: the quartermaster's man, come to collect. He reins in at the sight of the crowd and does not like it at all. The crowd sees him too, and a new sound goes through it.",
+        "uk": "Унизу на дорозі з'являється вершник у військових барвах, а за ним дві порожні фури: інтендантів чоловік, приїхав забирати. Побачивши натовп, він натягає повід, і йому це геть не подобається. Натовп теж його бачить, і крізь нього прокочується новий гомін."
+      },
+      "options": [
+        {
+          "label": { "en": "Get to the rider before the crowd does", "uk": "Дістатися до вершника раніше за натовп" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "You tell him the granary is under quarantine. Strictly, it is under something. He keeps his wagons well back and asks how bad it is.", "uk": "Ви кажете йому, що комора на карантині. Власне, вона таки під чимсь. Він тримає фури подалі й питає, наскільки все погано." },
+          "bad": { "en": "He has heard every story there is from every granary he has ever emptied. He rides on up the hill, hand on his sword.", "uk": "Він чув усі історії від усіх комор, які будь-коли спорожняв. І їде нагору, тримаючи руку на шаблі." }
+        },
+        {
+          "label": { "en": "Show him a handful of what he came for", "uk": "Показати йому жменю того, по що він приїхав" },
+          "stake": "time", "needs": "truth", "gives": "honest",
+          "good": { "en": "He looks at the black grain a long time, then at the crowd. “The army does not eat this,” he says. “Nobody should.” He does not draw his sword.", "uk": "Він довго дивиться на чорне зерно, тоді на натовп. «Військо такого не їсть», каже він. «І ніхто не повинен». Шаблі він не виймає." }
+        },
+        {
+          "label": { "en": "Keep the crowd off the road and the wagons", "uk": "Не підпустити натовп до дороги й фур" },
+          "approach": "intimidation", "stake": "time", "gives": "wary",
+          "good": { "en": "You stand in the road with your arms folded, and the first few who start down the hill think better of it.", "uk": "Ви стаєте на дорозі, схрестивши руки, і перші, хто рушив униз, передумують." },
+          "bad": { "en": "The crowd parts round you like water round a stone and reaches the wagons anyway. The rider's horse is not pleased.", "uk": "Натовп обтікає вас, як вода камінь, і таки добирається до фур. Вершників кінь цим не втішений." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The door is cracked from top to bottom. The crowd is at it, the rider waits by his wagons, the steward stands with his back to the black heaps. In a moment someone will open this granary. It may as well be you.",
+      "uk": "Двері тріснули згори донизу. Натовп біля них, вершник чекає біля фур, а управитель стоїть спиною до чорних куп. Ще мить, і хтось цю комору відчинить. То чом би не ви."
+    },
+    "options": [
+      { "label": { "en": "Throw the door open and show them what they would eat", "uk": "Розчахнути двері й показати, що вони їли б" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Get the steward out by the drain and let the door fall", "uk": "Вивести управителя стоком, а двері хай падають" }, "kind": "safe" },
+      { "label": { "en": "Sell the steward to the rider as the one who let it rot", "uk": "Продати вершникові управителя як того, хто згноїв зерно" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The crowd sees the black heaps and goes quiet. Then the woman in the cap lifts down the dry sacks with the village mark, and there is seed for next year after all. The rider writes the loss down to the roof, and the steward and the village, each from a thin purse, pay you.", "uk": "Натовп бачить чорні купи й замовкає. Тоді жінка в картузі знімає з полиці сухі мішки з сільською міткою, і насіння на наступний рік таки є. Вершник записує збитки на дах, а управитель і село, кожне з тонкого гаманця, вам платять." },
+    "part": { "en": "In the end the crowd sees the rot with its own eyes and goes home with empty sacks and a grudge. Nobody eats it, and nobody hangs today. Before he goes into hiding, the steward finds a few coins for you in his own thin purse.", "uk": "Зрештою натовп бачить гниль на власні очі й іде додому з порожніми мішками й образою. Ніхто її не їсть, і ніхто сьогодні не висить. Перш ніж сховатися, управитель тицяє вам кілька монет із власного гаманця." },
+    "fail": { "en": "The door falls before you reach it. The crowd pours in, fills its sacks in the dark and runs before anyone can stop it. The rider rides off for soldiers. Nobody pays, and nobody here will want to remember you were inside.", "uk": "Двері падають раніше, ніж ви до них дістаєтеся. Натовп сунеться всередину, напихає мішки в темряві й тікає, перш ніж хтось устигає спинити. Вершник мчить по солдатів. Ніхто не платить, і ніхто тут не захоче згадувати, що ви були всередині." },
+    "dark": { "en": "The rider pays for a culprit, and you give him one. The steward goes down the hill between the wagons. The crowd breaks in and finds only rot, and the boy, standing at the drain, watches you leave and says nothing at all.", "uk": "Вершник платить за винуватця, і ви його даєте. Управителя ведуть із пагорба поміж фурами. Натовп вривається, знаходить тільки гниль, а хлопчак біля стоку дивиться вам услід і не каже ані слова." },
+    "refused": { "en": "You walk on. For a long while behind you the thud of the ram keeps time, like a slow heart, and the boy's voice calls after you once, and then not again.", "uk": "Ви йдете далі. Ще довго позаду гупає таран, рівно, як повільне серце, а хлопчачий голос раз гукає вам навздогін, а тоді більше ні." }
+  }
+}

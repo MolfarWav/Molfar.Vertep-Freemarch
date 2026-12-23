@@ -1,0 +1,128 @@
+{
+  "id": "the-worst-pie",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The worst pie in the village", "uk": "Найгірший пиріг у селі" },
+  "asker": { "en": "The judge of a pie contest", "uk": "Суддя пирогового змагання" },
+  "trouble": {
+    "en": "Every pie on my table is an outrage. One is salt, one is soap, one has a boot nail in it, and I must name a winner by noon. I have lost a tooth and my faith in mankind. Taste them with me.",
+    "uk": "Кожен пиріг на моєму столі чисте знущання. Один суцільна сіль, другий мило, у третьому цвях від чобота, а до полудня треба назвати переможця. Я втратив зуб і віру в людей. Куштуйте зі мною."
+  },
+  "truth": {
+    "en": "Whoever wins must cook for the steward's visit, unpaid, for as long as he stays. Every baker in the village is trying hard to lose.",
+    "uk": "Переможець мусить задарма куховарити управителеві, доки той гостюватиме. Тому кожна господиня в селі з усіх сил намагається програти."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A long table of pies steams in the square. The judge holds his jaw and pokes the next one with a long stick. Behind the table a row of bakers watches him with shining, hopeful eyes.",
+        "uk": "На майдані парує довгий стіл пирогів. Суддя тримається за щелепу й тицяє черговий довгою паличкою. За столом шеренга господинь дивиться на нього світлими, повними надії очима."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the next bite and spit before it takes hold", "uk": "Куснути замість судді й виплюнути вчасно" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Out it goes, straight over the fence. The judge applauds: that was the pickled one, and you escaped with both lips.", "uk": "Шматок летить просто за тин. Суддя плескає: то був квашений, а обидві губи у вас цілі." },
+          "bad": { "en": "It is the soap one. You foam gently for some time while the baker beams as though she has done well.", "uk": "Трапляється мильний. Ви ще довго тихенько пінитеся, а господиня сяє, наче все вдалося." }
+        },
+        {
+          "label": { "en": "Ask the bakers what went into these", "uk": "Спитати господинь, що вони поклали в тісто" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Grandmother's recipe, says one, without blinking. Her grandmother, adds the neighbour, never salted anything in her life.", "uk": "«Бабусин рецепт», не кліпнувши каже одна. Сусідка додає, що та бабуся зроду нічого не солила." }
+        },
+        { "label": { "en": "Wish the judge a strong stomach and leave", "uk": "Побажати судді міцного шлунка й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The next three pies wait in a row. One smells of lye, one glitters on top, and one is so heavy that the trestle sags under it. A dog arrives, sniffs, and goes to sleep a long way off.",
+        "uk": "Наступні три пироги стоять рядком. Один тхне лугом, другий зверху блищить, а під третім прогинаються козли. Приходить пес, нюхає й укладається спати якнайдалі."
+      },
+      "options": [
+        {
+          "label": { "en": "Pick apart the herbs in the lye pie", "uk": "Розібрати по травинці начинку лужного пирога" },
+          "approach": "herbalism", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Wormwood, rue and a great deal of soapwort. Nobody cooks with soapwort by accident: it is for washing sheets.", "uk": "Полин, рута й щедра жменя мильнянки. Мильнянку не кладуть помилково, нею перуть простирадла." },
+          "bad": { "en": "You sniff too closely and sneeze the flour off three pies at once. All the bakers thank you warmly.", "uk": "Ви принюхуєтеся надто близько й чхаєте так, що з трьох пирогів злітає борошно. Усі господині щиро вам дякують." }
+        },
+        {
+          "label": { "en": "Haggle with the salt woman for the truth", "uk": "Виторгувати правду в тієї, що пересолила" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "For a promise that her name will not come up, she admits she used a whole year's salt, and weeps for it.", "uk": "За обіцянку не згадувати її імені вона признається, що всипала весь річний запас солі, і плаче за нею." },
+          "bad": { "en": "She raises her price for her silence each time you open your mouth, and then sells you the salt pie.", "uk": "Щоразу, як ви розтуляєте рота, ціна її мовчання росте, а тоді вона ще й всучує вам свій пиріг." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Then one pie is good. Golden, juicy, so good that the judge closes his eyes. A young baker in a clean apron goes white to the lips and backs away towards the pump.",
+        "uk": "І раптом добрий пиріг. Золотий, соковитий, такий, що суддя заплющує очі. А молода господиня в чистому фартуху блідне до губ і задкує до криничного журавля."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow where she goes behind the pump", "uk": "Простежити, куди вона шмигне" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Behind the pump lies her real entry, black as a hoof. She swapped the baskets and took her mother's by mistake.", "uk": "За криницею лежить її справжній пиріг, чорний, як копито. Вона переплутала кошики й узяла мамин." },
+          "bad": { "en": "You lose her among the barrels and come face to face with her mother, who holds a rolling pin.", "uk": "Ви губите її між бочками й нос у носа стикаєтеся з її матір'ю, а в тієї качалка." }
+        },
+        {
+          "label": { "en": "Ask her why a good pie frightens her", "uk": "Спитати, чим її лякає вдалий пиріг" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“Because it's good!” she wails, and points at the manor. Her cousin cooked there once and went home a year later, thin.", "uk": "«Бо він добрий!» голосить вона й показує на панський двір. Двоюрідна сестра там колись куховарила й вернулася через рік, худа." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The judge's clerk nails up the rule he has been reading under his breath: the winner cooks for the steward's visit, without pay, until he leaves. The bakers try hard to look surprised.",
+        "uk": "Писар прибиває правило, яке досі бурмотів собі під ніс: переможниця задарма куховарить управителеві, доки той не поїде. Господині старанно вдають, ніби вперше таке чують."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk the clerk into paying the cook", "uk": "Вициганити в писаря платню для куховарки" },
+          "approach": "haggling", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "He scratches a new line: a copper a day and leftovers. Three bakers at once remember that they can cook.", "uk": "Він дописує рядок: мідяк на день і недоїдки. Три господині одразу згадують, що вміють готувати." },
+          "bad": { "en": "He reads you the whole rule again, slowly, and adds that whoever interferes may peel the onions.", "uk": "Він поволі читає все правило спочатку й додає, що хто втручається, той чистить цибулю." }
+        },
+        {
+          "label": { "en": "Gather the bakers and put the thing to them", "uk": "Зібрати господинь і все обговорити" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "They huddle by the well. It turns out each of them thought that only she had been clever enough to spoil it.", "uk": "Вони збиваються коло колодязя. З'ясовується, що кожна вважала, ніби лише в неї стало розуму зіпсувати тісто." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The noon bell. The judge stands with his spoon raised like a sceptre, the judge's clerk dips his pen, and the whole row of bakers prays not to hear her own name.",
+      "uk": "Б'є полудень. Суддя здіймає ложку, як булаву, писар умочає перо, а вся шеренга господинь молиться не почути свого імені."
+    },
+    "options": [
+      { "label": { "en": "Talk the judge into crowning them all, by turns", "uk": "Умовити суддю увінчати всіх: хай варять по черзі" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Give the prize to the boot nail and go", "uk": "Віддати перемогу пирогові з цвяхом" }, "kind": "safe" },
+      { "label": { "en": "Name the frightened girl for a fee from the rest", "uk": "За мзду з решти назвати перелякану дівчину" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Each cooks one day in turn, and the steward gets a different dinner every evening with a different amount of salt. He leaves early. The bakers pay you in pie, the good kind, and in silver too.",
+      "uk": "Кожна варить по дню, і управитель щовечора дістає іншу вечерю з іншою мірою солі. Їде він раніше, ніж збирався. Господині платять вам пирогами, цього разу смачними, та сріблом."
+    },
+    "part": {
+      "en": "The boot nail wins. Its baker takes the news as a sentence, then brightens: nobody said she must cook well. The judge pays what he owes and goes to find a tooth-drawer.",
+      "uk": "Перемагає пиріг із цвяхом. Господиня сприймає це як вирок, а тоді веселішає: ніхто ж не казав, що варити треба добре. Суддя платить належне й іде шукати зубодера."
+    },
+    "fail": {
+      "en": "The judge loses his temper and awards the prize to you, together with the steward's kitchen. You leave by the back lane before anyone finds an apron your size, and without pay.",
+      "uk": "Суддя лютує й присуджує перемогу вам, разом з управителевою кухнею. Ви тікаєте задвірками, поки не знайшли фартуха вашого розміру, і без жодної платні."
+    },
+    "dark": {
+      "en": "The bakers hand you their coins behind the woodpile. The girl goes to the manor with her apron over her face. On the way out, every window on the street is shut in turn as you pass.",
+      "uk": "Господині тицяють вам монети за дровітнею. Дівчина йде на панський двір, затуливши обличчя фартухом. Дорогою з села віконниці одна за одною зачиняються, коли ви порівнюєтеся з ними."
+    },
+    "refused": {
+      "en": "Behind you there is a crunch, a long pause, and the judge asking in a small voice whether anyone has seen where his other tooth went.",
+      "uk": "Позаду щось хрупає, западає довга тиша, і суддя тоненьким голоском питає, чи ніхто не бачив, куди подівся другий зуб."
+    }
+  }
+}

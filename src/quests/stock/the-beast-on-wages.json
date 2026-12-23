@@ -1,0 +1,254 @@
+{
+  "id": "the-beast-on-wages",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "The beast on wages", "uk": "Звір на платні" },
+  "asker": { "en": "A shepherdess with a torn hood", "uk": "Вівчарка в подертій відлозі" },
+  "trouble": {
+    "en": "Week after week we've paid hunters to keep a beast off. It howls, they chase it, we pay. Now it's taking sheep, and our brave men are tying up their bundles. I collected that money door to door myself!",
+    "uk": "Ми з тижня в тиждень платимо мисливцям, щоб відганяли звіра. Той виє, ці женуть, ми платимо. А тепер пропадають вівці, і наші сміливці в'яжуть клунки. Я ж ті гроші сама по хатах збирала!"
+  },
+  "truth": {
+    "en": "The beast was two of the hunters under a hide. Then a real one came to the smell, an old half-blind wolf, and now they are more frightened than anyone and cannot say why without giving themselves away.",
+    "uk": "Звіром були двоє мисливців під шкурою. Потім на запах прийшов справжній, старий напівсліпий вовк, і тепер вони бояться дужче за всіх, а пояснити чому не можуть, щоб не викрити себе."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The shepherdess pokes her finger through the hole in her hood. Across the yard three hunters are loading a handcart with great speed: kettle, traps, a ham the village gave them last week. The sheep that went missing is not on the cart, but the shepherdess checks under the sacking all the same.",
+        "uk": "Вівчарка просовує палець крізь дірку у відлозі. Через подвір'я троє мисливців нашвидку вантажать ручний візок: казанок, пастки, окіст, подарований селом минулого тижня. Зниклої вівці на возі нема, але вівчарка все одно зазирає під рядно."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the ground around the sheepfold", "uk": "Розібрати сліди довкола кошари" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "One paw has worn claws and drags a little. Whatever walks there is heavy, slow and in no mood to show off.", "uk": "Одна лапа зі стертими кігтями й трохи волочиться. Той, хто тут ходить, важкий, повільний і нікого лякати напоказ не збирається." },
+          "bad": { "en": "The flock has trampled the yard into porridge. You learn a great deal about sheep and ruin your boots.", "uk": "Отара перемісила подвір'я на кашу. Ви багато дізнаєтеся про овець і занапащаєте чоботи." }
+        },
+        {
+          "label": { "en": "Plant yourselves in front of the handcart", "uk": "Стати перед візком і не пускати" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The eldest sets down the shafts. They will stay one more night, he says, though not for any money in the world near that wood.", "uk": "Старший опускає голоблі. Гаразд, ще одну ніч вони перебудуть, тільки під той ліс не підуть ні за які гроші." },
+          "bad": { "en": "He rolls the wheel over your toe and calls you busybodies. His bundles burst open, though, and they are still here at nightfall.", "uk": "Він переїжджає вам колесом по пальцях і називає вас пронозами. Але пакунки розсипаються, і до ранку вони таки лишаються." }
+        },
+        { "label": { "en": "Say that hired hunters are not your trouble", "uk": "Сказати, що чужі наймити вас не обходять" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the fold the mud holds two trails. One is wonderfully tidy: every print the same depth, evenly spaced, as if somebody had measured it out with a stick. The other wanders, stumbles into a fence post and goes round it. The shepherdess says the tidy one is the older.",
+        "uk": "За кошарою в багні два ланцюжки слідів. Один напрочуд охайний: кожен відбиток однакової глибини, крок у крок, ніби відміряно патичком. Другий петляє, натикається на стовп загорожі й обходить його. Вівчарка каже, що охайні з'явилися раніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Trace the tidy prints to where they end", "uk": "Пройти за охайними слідами до кінця" },
+          "approach": "survival", "stake": "time", "gives": "lead",
+          "good": { "en": "They march straight through a nettle patch, which no animal would choose, and turn toward the hunters' own lodge.", "uk": "Вони прямують просто крізь кропиву, чого жодна тварина не зробила б, і звертають до мисливської хижки." },
+          "bad": { "en": "At the stream they stop dead, as though the creature took its feet off and carried them across.", "uk": "Біля струмка вони уриваються, наче той звір зняв ноги й переніс їх у руках." }
+        },
+        {
+          "label": { "en": "Take the crooked trail into the thicket", "uk": "Піти кривим слідом у гущавину" },
+          "approach": "hunting", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "A tuft of grey fur on a thorn, more white than grey. Nearby lies a sheep bone gnawed only along one side of the jaw.", "uk": "На терні клок шерсті, більше сивої, ніж сірої. Поруч овеча кістка, обгризена тільки одним боком пащі." },
+          "bad": { "en": "Something coughs close by in the blackthorn. You retreat through the thickest of it, faster than is dignified.", "uk": "Зовсім поруч у тернику щось кашляє. Ви відступаєте крізь самі колючки, швидше, ніж личить поважним людям." }
+        },
+        {
+          "label": { "en": "Hear how the hood came to be torn", "uk": "Вислухати, як подерлася відлога" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She swung the milk pail at it in the dark. It did not snarl or leap; it bumped into the trough first, and only then caught her hood.", "uk": "Вона махнула на нього в темряві дійницею. Звір не гарчав і не стрибав: спершу вгатився в корито, а вже потім зачепив відлогу." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Under a hollow stump by the hunters' lodge you pull out a sack. In it are two wooden paws with leather straps, carved with real care, claws and all, and a cow horn with its tip sawn off. The left paw has been mended with a tiny nail.",
+        "uk": "З дуплавого пенька біля мисливської хижки ви витягаєте мішок. У ньому дві дерев'яні лапи на шкіряних ремінцях, вирізані на совість, із кігтями, та коров'ячий ріг з відпиляним кінчиком. Ліва лапа підбита манюсіньким цвяшком."
+      },
+      "options": [
+        {
+          "label": { "en": "Carry the sack off with you", "uk": "Забрати мішок із собою" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "The shepherdess weighs a paw in her hand, presses it into the mud and is silent for a very long while.", "uk": "Вівчарка зважує лапу в руці, вдавлює її в багно й дуже довго мовчить." }
+        },
+        {
+          "label": { "en": "Blow the horn and see who comes running", "uk": "Засурмити в ріг і глянути, хто вибіжить" },
+          "approach": "evasion", "stake": "standing", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Out runs the youngest hunter, hissing “not now, it's daylight!”, and then sees whose mouth is on the horn.", "uk": "Вибігає наймолодший мисливець, сичить «не зараз, ще ж видно!», а тоді бачить, хто тримає ріг біля рота." },
+          "bad": { "en": "The howl is excellent. Half the village arrives with pitchforks and you spend the afternoon explaining your lungs.", "uk": "Виття виходить на славу. Збігається півсела з вилами, і ви довго виправдовуєтеся за свої легені." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "You sit by the fold with half a dozen neighbours and a lantern. A long howl rises from the wood, ends in a sneeze and starts again. The shepherdess mutters that it always begins just after the hunters step out to look around.",
+        "uk": "Ви сидите біля кошари з кількома сусідами та ліхтарем. З лісу здіймається довге виття, уривається чханням і починається знову. Вівчарка бурчить, що воно завжди заводиться, щойно мисливці йдуть «роззирнутися»."
+      },
+      "options": [
+        {
+          "label": { "en": "Count who is missing from the fire", "uk": "Порахувати, кого нема біля вогню" },
+          "approach": "tactics", "stake": "time", "gives": "wary",
+          "good": { "en": "Two hunters are away. They come back flushed, with goat hairs on their sleeves, and ask whether you heard that.", "uk": "Двох мисливців бракує. Вертаються розпашілі, з козячою шерстю на рукавах, і питають, чи ви це чули." },
+          "bad": { "en": "Neighbours keep coming and going for soup. You count eight, then five, then somebody counts you.", "uk": "Сусіди без упину бігають по юшку. Ви налічуєте вісьмох, тоді п'ятьох, а тоді хтось рахує вас." }
+        },
+        {
+          "label": { "en": "Creep toward the howling", "uk": "Підкрастися на виття" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Between the hazels a voice says, quite clearly, “your turn, my throat hurts”. Another voice argues.", "uk": "Серед ліщини хтось цілком виразно каже: «Тепер ти, мені дере горло». Другий голос сперечається." },
+          "bad": { "en": "A branch whips your face and the howl stops. From the dark, two sets of boots hurry away.", "uk": "Гілка шмагає вас по обличчю, і виття стихає. У темряві квапливо тупотять дві пари чобіт." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside the lodge the shepherdess lays the next payment on the table, out of habit. No hand reaches for it. The eldest stares past the coins through the little window at the edge of the wood, and the other two sit with their backs to the wall, not to the door. The youngest has a scratched wrist wrapped in a dirty rag.",
+        "uk": "У хижці вівчарка за звичкою кладе на стіл чергову платню. Ніхто й руки не тягне. Старший дивиться повз монети у віконце на узлісся, двоє інших сидять спинами до стіни, а не до дверей. У наймолодшого роздряпаний зап'ясток, замотаний брудною ганчіркою."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer to double their pay and watch faces", "uk": "Запропонувати подвійну платню й стежити за лицями" },
+          "approach": "haggling", "stake": "standing", "gives": "honest",
+          "good": { "en": "Not one brightens. “Keep it,” says the eldest, and looks surprised to hear such a thing out of his own mouth.", "uk": "Жодне обличчя не світлішає. «Лишіть собі», каже старший і сам дивується, що таке вилетіло з його вуст." },
+          "bad": { "en": "The shepherdess hears you promise her neighbours' money and tells you what she thinks of generous strangers.", "uk": "Вівчарка чує, як ви роздаєте гроші її сусідів, і пояснює, якої вона думки про щедрих приблуд." }
+        },
+        {
+          "label": { "en": "Wash and bind the young one's wrist", "uk": "Промити й перев'язати хлопцеві руку" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "sour",
+          "good": { "en": "A thorn, not a fang. He lets you pull it out and whispers that he never wanted to go near any beast, real or otherwise.", "uk": "Колючка, а не ікло. Він дає її витягти й шепоче, що зроду не хотів мати справу зі звірами, ні зі справжніми, ні з несправжніми." },
+          "bad": { "en": "The rag has stuck fast. He yelps, the eldest leaps up with an axe, and it takes a while to seat everyone again.", "uk": "Ганчірка присохла. Хлопець зойкає, старший схоплюється з сокирою, і всіх довго всаджують назад." }
+        },
+        {
+          "label": { "en": "Rummage under the bunks while they argue", "uk": "Понишпорити під лежанками, поки гризуться" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "suspected",
+          "good": { "en": "A pot of rendered sheep fat, half used, and a brush. Somebody has been making something smell very tasty.", "uk": "Горщик топленого овечого лою, наполовину порожній, і квач. Хтось старанно робив щось дуже запашним." },
+          "bad": { "en": "You find a sprung trap with your fingers. The whole lodge now knows where your hand has been.", "uk": "Ви знаходите пальцями насторожену пастку. Тепер уся хижка знає, де гуляла ваша рука." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "While the kettle boils, something slides off the rafters and flops across the table: a shaggy grey hide, long enough for two, with a row of horn buttons down the belly and a buttonhole for each. The shepherdess counts the buttons aloud. The hunters find something to look at in their mugs.",
+        "uk": "Поки закипає казанок, з бантини сповзає й гепає на стіл кудлата сіра шкура завдовжки на двох, з рядком рогових ґудзиків на череві й петлею під кожен. Вівчарка вголос лічить ґудзики. Мисливці пильно вивчають свої кухлі."
+      },
+      "options": [
+        {
+          "label": { "en": "Button yourselves into it before their eyes", "uk": "Застебнутися в неї в них на очах" },
+          "approach": "deceit", "stake": "standing", "gives": "won",
+          "good": { "en": "“Hind legs first, or it rides up,” says the middle hunter before he can stop himself.", "uk": "«Спершу задні, бо закотиться», вихоплюється в середнього мисливця, перш ніж він устигає прикусити язика." },
+          "bad": { "en": "The shepherdess mistakes your head for the real thing and brings the ladle down on it.", "uk": "Вівчарка сприймає вашу голову в шкурі за справжню й щедро огріває її ополоником." }
+        },
+        {
+          "label": { "en": "Ask calmly who walked in front", "uk": "Спокійно спитати, хто ходив попереду" },
+          "approach": "leadership", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "The silence lasts as long as the kettle. Then the eldest says, “Me. He has the better knees, he did the hopping.”", "uk": "Мовчанка триває, доки не википає казанок. Тоді старший каже: «Я. У нього коліна кращі, то він і підстрибував»." },
+          "bad": { "en": "It was their late uncle's coat, says one. It is a rug, says another. They do not trouble to agree.", "uk": "Це кожух покійного дядька, каже один. Це килимок, каже другий. Домовлятися між собою вони вже не трудяться." }
+        },
+        {
+          "label": { "en": "Quietly remind them whose money that is", "uk": "Тихо нагадати, чиї це гроші" },
+          "needs": "honest", "stake": "time", "gives": "truth",
+          "good": { "en": "The eldest pushes the coins back across the table, one by one, and by the last coin he has told you about the hide.", "uk": "Старший по одній відсуває монети назад, і, поки дійде до останньої, встигає розповісти про шкуру все." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Now it all comes out at once. One night they lay in the bushes, howling, and something lay down beside them. It breathed on the youngest's ear and licked the sheep fat off the hide. “We couldn't very well say a beast had frightened us,” says the eldest. “We had been seeing it off for weeks.”",
+        "uk": "Тепер із них сипле, як із міха. Якось уночі лежали вони в кущах, вили, а поруч щось умостилося. Дихнуло найменшому у вухо й злизало зі шкури лій. «Не скажеш же, що нас налякав звір», зітхає старший. «Ми ж його стільки тижнів проганяли»."
+      },
+      "options": [
+        {
+          "label": { "en": "Get them to show where it lay down", "uk": "Хай покажуть, де саме воно лягало" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "The grass is flattened in a ring. It turned about several times before settling, like an old dog on a mat.", "uk": "Трава прим'ята кружальцем. Перед тим як лягти, воно кілька разів обернулося, мов старий пес на підстилці." },
+          "bad": { "en": "Each points at a different bush, and all the bushes are at the same safe distance from the wood.", "uk": "Кожен тицяє в інший кущ, і всі ті кущі чомусь на однаковій безпечній відстані від лісу." }
+        },
+        {
+          "label": { "en": "Make them swear to help put it right", "uk": "Взяти з них слово, що допоможуть усе владнати" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "The youngest swears at once, the middle one after him, and the eldest when he sees he is alone.", "uk": "Найменший божиться одразу, середній за ним, а старший тоді, коли бачить, що лишився сам." },
+          "bad": { "en": "Two swear and one will not, and soon they are quarrelling over whose idea the buttons were.", "uk": "Двоє клянуться, третій ні, і невдовзі вони вже сваряться, хто вигадав пришити ґудзики." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The hunters will say nothing about the hide, but not one of them will step outside in it either. After dark the sheep start to crowd against the far rail. The youngest hunter climbs on the water butt and, in a very small voice, asks you to shut the door.",
+        "uk": "Про шкуру мисливці не кажуть ані слова, але й надвір у ній жоден не потикається. Споночіло, і вівці тиснуться до дальньої жердини. Наймолодший вилазить на бочку з водою й тоненьким голосом просить зачинити двері."
+      },
+      "options": [
+        {
+          "label": { "en": "Go out with a brand and look it in the face", "uk": "Вийти з головешкою й глянути звірові в морду" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "The flame shows two eyes, one bright, one milky. It turns its whole head to find you, then ambles off.", "uk": "Полум'я вихоплює два ока, одне блискуче, друге каламутне. Звір повертає всю голову, щоб вас знайти, і чвалає геть." },
+          "bad": { "en": "The brand goes out. Something large brushes past your knees, and you finish the watch on top of the woodpile.", "uk": "Головешка гасне. Щось велике треться об ваші коліна, і решту варти ви стоїте на стосі дров." }
+        },
+        {
+          "label": { "en": "Drive the flock into the barn", "uk": "Загнати отару в клуню" },
+          "approach": "taming", "stake": "time", "gives": "deal",
+          "good": { "en": "Every ewe goes in. The shepherdess counts them twice and, for the first time today, looks at you kindly.", "uk": "Заходять усі до останньої ярки. Вівчарка перелічує двічі й уперше за день дивиться на вас прихильно." },
+          "bad": { "en": "Sheep go in at one door and out at the other. It is nearly light when the last of them agrees.", "uk": "Вівці заходять в одні ворота й виходять у другі. Остання здається, коли вже сіріє." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Under a fallen pine you find it at last: a wolf, grizzled to the tail, one eye clouded, a fang broken off. It lifts its nose toward the sound of your steps and misses by a yard. Then it sighs and lays its chin back on a scrap of sheepskin.",
+        "uk": "Нарешті під поваленою сосною ви знаходите його: вовк, посивілий аж до хвоста, з більмом на оці й обламаним іклом. Він тягнеться носом на ваші кроки й промахується на добрий крок. Тоді зітхає й кладе морду назад на шмат овчини."
+      },
+      "options": [
+        {
+          "label": { "en": "Toss it scraps and watch how it eats", "uk": "Кинути йому обрізків і поглянути, як їсть" },
+          "approach": "taming", "stake": "time", "gives": "opened",
+          "good": { "en": "It searches for each scrap by smell and mumbles it on one side. It could no more run down a deer than a cloud.", "uk": "Кожен шматок шукає нюхом і жамкає одним боком. Оленя він наздожене хіба тоді, коли той сам приляже поруч." },
+          "bad": { "en": "It takes the scrap, the bag and very nearly the hand. Old does not mean polite.", "uk": "Він забирає обрізок, торбу й мало не руку. Старість чемності не додає." }
+        },
+        {
+          "label": { "en": "Bring the neighbours to see for themselves", "uk": "Привести сусідів, щоб побачили самі" },
+          "stake": "standing", "gives": "deal",
+          "good": { "en": "They come armed to the teeth and stand there lowering their forks. Somebody's granny asks who is feeding the poor thing.", "uk": "Приходять озброєні до зубів і поволі опускають вила. Чиясь бабуся питає, хто ж це годує бідолаху." }
+        },
+        {
+          "label": { "en": "Have the hunter you befriended stand watch", "uk": "Поставити вартовим мисливця, який за вас" },
+          "needs": "ally", "stake": "time", "gives": "won",
+          "good": { "en": "He stands a whole watch with his knees knocking and returns to report that the monster snores.", "uk": "Той вистоює цілу варту, цокотячи колінами, і вертається з донесенням, що страховисько хропе." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The village gathers on the green. The hide lies in the middle with all its buttons showing, the hunters stand by their cart, and the shepherdess holds the tally of who paid what. Somebody has to say what has been howling at them, and every face turns to you.",
+      "uk": "Село сходиться на вигоні. Посередині лежить шкура ґудзиками догори, мисливці туляться до візка, а вівчарка тримає бирку, де позначено, хто скільки дав. Хтось мусить сказати, хто на них вив, і всі обличчя повертаються до вас."
+    },
+    "options": [
+      { "label": { "en": "Tell it all and let the hunters work it off", "uk": "Розповісти все й дати мисливцям відробити" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Say only that the wolf is old and feeble", "uk": "Сказати лише, що вовк старий і немічний" }, "kind": "safe" },
+      { "label": { "en": "Keep the secret for a share of the next fee", "uk": "Промовчати за пайку з наступної платні" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "There is a roar, then somebody laughs, and that saves the hunters' skins. They will mind the flock unpaid until the last copper is worked off, and leave offal under the fallen pine so the old one stays there. The shepherdess counts out your fee and asks to keep the hide as a bedspread.",
+      "uk": "Спершу ревуть, потім хтось пирскає, і це рятує мисливцям шкіру. Пастимуть отару задарма, доки не відроблять усе до мідяка, а під сосну носитимуть тельбухи, щоб дідуган не вилазив. Вівчарка відлічує вам платню й просить шкуру собі на покривало."
+    },
+    "part": {
+      "en": "The village grumbles that it paid a fortune to be saved from a toothless grandfather. The hunters nod harder than anyone. They leave at dusk with the ham, the neighbours mend the rails themselves, and a modest purse finds its way to you.",
+      "uk": "Село бурчить, що віддало купу грошей за порятунок від беззубого дідугана. Мисливці підтакують найгучніше. Надвечір вони йдуть разом з окостом, сусіди самі лагодять жердини, а вам перепадає скромний капшучок."
+    },
+    "fail": {
+      "en": "You start with the buttons and lose them at once. Somebody shouts that strangers brought the hide, the hunters agree warmly, and you are walked to the last fence without supper. Behind you a howl rises, ending in a sneeze.",
+      "uk": "Ви починаєте з ґудзиків і тут-таки губите слухачів. Хтось гукає, що шкуру принесли зайди, мисливці гаряче погоджуються, і вас без вечері проводжають за останній тин. Услід долинає виття з чханням наприкінці."
+    },
+    "refused": {
+      "en": "The handcart creaks out of the yard with the ham on top. The shepherdess pulls her torn hood over her head, takes the milk pail by the handle and goes to sit by the sheep.",
+      "uk": "Візок зі скрипом виповзає з двору, окіст погойдується зверху. Вівчарка напинає подерту відлогу, бере дійницю за вушко й іде чатувати біля овець."
+    },
+    "dark": {
+      "en": "You declare the monster slain and show a tuft of grey fur. The village pays once more, gratefully, and you split it in the dark behind the lodge. Not long after, another lamb goes missing, and the shepherdess remembers your faces very well.",
+      "uk": "Ви оголошуєте страховисько вбитим і показуєте жмут сивої шерсті. Село вдячно платить іще раз, і в темряві за хижкою ви ділите здобич. Невдовзі зникає нове ягня, а ваші обличчя вівчарка запам'ятала дуже добре."
+    }
+  }
+}

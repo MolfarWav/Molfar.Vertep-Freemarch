@@ -1,0 +1,384 @@
+{
+  "id": "one-hearth-for-the-village",
+  "size": "adventure",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "Forty souls, one hearth",
+    "uk": "Сорок душ при одній печі"
+  },
+  "asker": {
+    "en": "An elder counting chimneys",
+    "uk": "Староста, що лічить комини"
+  },
+  "trouble": {
+    "en": "The assessor is coming to tax every hearth. We took our chimneys down and moved into my house, forty of us and two cows. All I need is for somebody clever to make it look as if we always lived so.",
+    "uk": "Їде податковий писар брати податок із кожної печі. Ми розібрали комини й переселилися до мене: сорок душ і дві корови. Треба лиш, щоб хтось тямущий зробив так, ніби ми споконвіку отак жили."
+  },
+  "truth": {
+    "en": "The assessor grew up in just such a house. He sees through the trick at once, and only wishes one of them would tell him the truth.",
+    "uk": "Писар сам виріс у такій хаті. Хитрощі він бачить одразу й хоче тільки одного: щоб хтось із них сказав йому правду."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "You squeeze into the elder's house sideways. A boy sleeps in the kneading trough, somebody's grandmother sits on a cow. The elder is coaching them all to be one family, and counting chimney bricks stacked behind the barn.",
+        "uk": "До старостиної хати ви протискаєтеся боком. Хлопчик спить у ночвах, чиясь баба сидить верхи на корові. Староста вчить усіх бути однією родиною й водночас лічить цеглу з коминів, складену за клунею."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Give everyone a sleeping place and a story",
+            "uk": "Роздати кожному лежанку й вигадану рідню"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "ally",
+          "risks": "sour",
+          "good": {
+            "en": "Uncles on the floor, aunts on the shelves, strangers become cousins by marriage. It almost holds together.",
+            "uk": "Дядьки на долівку, тітки на полиці, чужі робляться сватами. Майже сходиться."
+          },
+          "bad": {
+            "en": "Two women claim the same husband for the night, and one of them means it.",
+            "uk": "Дві молодиці беруть собі на ніч того самого чоловіка, і одна з них не жартує."
+          }
+        },
+        {
+          "label": {
+            "en": "Drill the children on who is whose",
+            "uk": "Вишколити дітей, хто чий"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "tired",
+          "good": {
+            "en": "The small ones recite it like a counting rhyme. One adds a dead aunt for colour.",
+            "uk": "Малі торохтять напам'ять, мов лічилку. Котресь для краси додає покійну тітку."
+          },
+          "bad": {
+            "en": "By the tenth repeat every child calls you grandfather and will not stop.",
+            "uk": "На десятому повторі вся дітлашня кличе вас дідусями і вгаву не знає."
+          }
+        },
+        {
+          "label": {
+            "en": "Want no part in cheating the treasury",
+            "uk": "Не мати нічого спільного з обманом казни"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "One hearth cannot feed forty. So the women have dug an oven under the haystack, and the haystack is now smoking thoughtfully from the top. The elder says hay does this when it is happy.",
+        "uk": "Одна піч сорок ротів не нагодує. Тож жінки змурували під копицею пічку, і тепер копиця задумливо куриться з маківки. Староста каже, що сіно так робить, коли йому добре."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Move the stewpots indoors and cook in turns",
+            "uk": "Занести казани в хату й варити по черзі"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "The hay stops steaming. Supper will be ready somewhere towards midnight.",
+            "uk": "Копиця перестає парувати. Вечеря буде готова десь під північ."
+          }
+        },
+        {
+          "label": {
+            "en": "Make the smoke thin out above the stack",
+            "uk": "Зробити так, щоб дим над копицею розсіявся"
+          },
+          "approach": "survival",
+          "stake": "wound",
+          "gives": "opened",
+          "risks": "noticed",
+          "good": {
+            "en": "Green boughs and a side vent, and the smoke creeps off among the nettles where nobody looks.",
+            "uk": "Зелене гілляччя, віддушина збоку, і дим тихцем плазує в кропиву, куди ніхто не дивиться."
+          },
+          "bad": {
+            "en": "The vent works the wrong way. A tall white column stands up, visible from the next parish.",
+            "uk": "Віддушина тягне не туди. Угору здіймається білий стовп, видний із сусідньої волості."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A thin man with a writing case and tired boots is coming up the lane. In the house the only baby is being handed round between three mothers, and both cows have noticed that it is past milking.",
+        "uk": "Вулицею суне сухорлявий чоловік із каламарем на поясі, у стоптаних чоботях. У хаті єдине немовля переходить між трьома матерями, а обидві корови зметикували, що доїти їх давно пора."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Meet him and bring him the long way round",
+            "uk": "Перестріти його й повести кружною стежкою"
+          },
+          "approach": "deceit",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "suspected",
+          "good": {
+            "en": "He follows meekly past the pond, the plum trees and the back of the barn.",
+            "uk": "Він слухняно йде за вами повз ставок, сливник і задню стіну клуні."
+          },
+          "bad": {
+            "en": "He remarks that he has passed this goose twice, and asks your own name for the book.",
+            "uk": "Він зауважує, що цю гуску вже минав двічі, і питає ваше ім'я для книги."
+          }
+        },
+        {
+          "label": {
+            "en": "Hush the cows before he reaches the door",
+            "uk": "Вгамувати корів, доки він не дійшов"
+          },
+          "approach": "bestiary",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "shaken",
+          "good": {
+            "en": "A scratch under the jaw, a turnip each. They chew like two old clerks.",
+            "uk": "Почухати під щелепою, дати по ріпі. Ремиґають тепер, як два старі дяки."
+          },
+          "bad": {
+            "en": "The red one kicks the pail across the room and follows it.",
+            "uk": "Руда хвицає дійницю через усю хату й рушає слідом."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Behind the barn he stops beside the stacked bricks and the clay pipes laid in a row. He looks at them for a long time. He picks up one chimney pot, weighs it, sets it back exactly as it lay and asks nothing.",
+        "uk": "За клунею він спиняється коло складеної цегли й череп'яних труб, викладених рядочком. Довго дивиться. Бере одну, зважує в руці, кладе точнісінько так, як лежала, і нічого не питає."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Watch him quietly and say nothing",
+            "uk": "Мовчки стежити, що він робитиме"
+          },
+          "approach": "hunting",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "He brushes the red dust from the pot with his sleeve, as one does with a thing from home.",
+            "uk": "Він обтирає з неї руду порохню рукавом, як обтирають щось із рідного дому."
+          },
+          "bad": {
+            "en": "You watch him so hard that he starts watching you back.",
+            "uk": "Ви витріщаєтеся так пильно, що він починає витріщатися на вас."
+          }
+        },
+        {
+          "label": {
+            "en": "Say the bricks are old stock for sale",
+            "uk": "Сказати, що то давня цегла на продаж"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "opened",
+          "risks": "suspected",
+          "good": {
+            "en": "“A brisk trade,” he says, “with the soot still warm.” But he writes nothing down.",
+            "uk": "«Жвавий торг», каже він, «і сажа ще тепла». Проте в книгу не пише."
+          },
+          "bad": {
+            "en": "He asks the price, and then the name of last year's buyer.",
+            "uk": "Він питає ціну, а тоді ім'я торішнього покупця."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "He walks straight in and ducks, without looking, under the beam where the sleeping shelf juts out. He steps over the child on the floor as if she had always been there and pulls his coat over her feet.",
+        "uk": "Він заходить просто в хату й, не глянувши, пригинається під сволоком, де стирчить полиця зі сплячими. Переступає дівчинку на долівці, наче вона тут лежала завжди, і накриває їй ноги своєю киреєю."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask where he learned to walk in a crowd",
+            "uk": "Спитати, де він навчився ходити в тісноті"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "clue",
+          "risks": "sour",
+          "good": {
+            "en": "“At home,” he says, and then looks sorry to have said it.",
+            "uk": "«Удома», каже він, і по обличчю видно, що вже шкодує."
+          },
+          "bad": {
+            "en": "He has not come to be questioned. He opens his book with a snap.",
+            "uk": "Він прийшов не на допит. Книга ляскає, розгортаючись."
+          }
+        },
+        {
+          "label": {
+            "en": "Keep him busy counting heads",
+            "uk": "Заморочити його лічбою голів"
+          },
+          "approach": "tactics",
+          "stake": "time",
+          "gives": "won",
+          "risks": "tired",
+          "good": {
+            "en": "They swap places behind his back and he gets fifty, then thirty. He smiles at his paper.",
+            "uk": "За його спиною всі міняються місцями, і в нього виходить то пів сотні, то тридцять. Він усміхається в папір."
+          },
+          "bad": {
+            "en": "He simply counts boots by the door and halves the number.",
+            "uk": "Він просто рахує чоботи під дверима й ділить навпіл."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "He asks if he may stay to supper. They make room where there is none. He sits with his elbows tucked in, holds his spoon low and quietly takes the burnt crust that nobody else wants.",
+        "uk": "Він питає, чи можна лишитися повечеряти. Місце знаходиться там, де його нема. Сідає, притиснувши лікті, ложку тримає низько й тихцем бере пригорілу скоринку, якої ніхто не хоче."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Point out his table manners to the elder",
+            "uk": "Шепнути старості, як гість сидить за столом"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "The elder stares. That is no townsman's elbow, he mutters; that elbow has slept five to a bench.",
+            "uk": "Староста вирячується. Не панський це лікоть, бурмоче, цей лікоть спав уп'ятьох на одній лаві."
+          }
+        },
+        {
+          "label": {
+            "en": "Keep his cup full of plum brandy",
+            "uk": "Підливати гостеві сливовиці"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "After the third cup he hums a cradle song that only crowded houses know.",
+            "uk": "Після третьої чарки він мугикає колискову, яку знають лише в тісних хатах."
+          }
+        },
+        {
+          "label": {
+            "en": "Start a table game to loosen his tongue",
+            "uk": "Затіяти гру за столом, щоб розв'язати язика"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "He knows the rules better than the children and corrects them on the forfeits.",
+            "uk": "Правила він знає краще за малих і ще й виправляє, хто кому винен фант."
+          },
+          "bad": {
+            "en": "The game ends with an elbow in the dumplings, and he notes the number of players.",
+            "uk": "Гра кінчається ліктем у галушках, а він записує, скільки було гравців."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night. Forty people lie head to foot and the guest among them. In the dark he remarks to the ceiling that in his mother's house the middle child always got the draught. Nobody breathes. He waits.",
+        "uk": "Ніч. Сорок душ лежать покотом, валетом, і гість поміж ними. У темряві він каже стелі, що в його матері середульшому завжди діставався протяг. Ніхто не дихає. Він чекає."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Answer with something true about yourselves",
+            "uk": "Відповісти чимось щирим про себе"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "honest",
+          "risks": "shaken",
+          "good": {
+            "en": "He listens to the end. “That,” he says, “is the first thing today that nobody rehearsed.”",
+            "uk": "Він дослухає. «Оце», каже, «перше за весь день, чого ніхто не зубрив»."
+          },
+          "bad": {
+            "en": "You begin, and somewhere in the middle realise you are inventing it too.",
+            "uk": "Ви починаєте й десь посередині помічаєте, що теж вигадуєте."
+          }
+        },
+        {
+          "label": {
+            "en": "Crawl to the elder and advise him to speak",
+            "uk": "Підповзти до старости й порадити заговорити"
+          },
+          "approach": "stealth",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "noticed",
+          "good": {
+            "en": "The elder lies still for a while and then says he will think about it until porridge.",
+            "uk": "Староста якийсь час лежить нерухомо, тоді каже, що подумає до куліша."
+          },
+          "bad": {
+            "en": "You put a knee on a sleeping aunt. The whole floor wakes and swears.",
+            "uk": "Ви стаєте коліном на сонну тітку. Уся долівка прокидається з прокльонами."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Over the porridge the assessor opens his book, dips the pen and looks at the elder. “So,” he says mildly, “how many hearths has this village?” The elder looks at you.",
+      "uk": "Над кулішем писар розгортає книгу, вмочує перо й дивиться на старосту. «То скільки ж», питає лагідно, «печей у вашому селі?» Староста дивиться на вас."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Get the elder to say the real number",
+          "uk": "Підбити старосту назвати справжнє число"
+        },
+        "kind": "risk",
+        "approach": "oratory"
+      },
+      {
+        "label": {
+          "en": "Stick to the single hearth to the very end",
+          "uk": "Триматися однієї печі до останнього"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“Eleven,” says the elder, and sweats. The assessor writes four, says the rest fell down, and they can fall down again next time if somebody asks him in properly. The village pays you gladly and goes to hunt for its bricks.",
+      "uk": "«Одинадцять», каже староста й умивається потом. Писар виводить чотири: решта, мовляв, завалилися, і хай валяться й надалі, аби тільки його по-людськи запрошували. Село радо платить вам і йде розбирати свою цеглу."
+    },
+    "part": {
+      "en": "One hearth, says the elder, and his voice cracks halfway. The assessor looks at him a long while, sighs, writes three and leaves the porridge unfinished. It could have cost more. You are paid, a little short.",
+      "uk": "Одна, каже староста, і голос у нього посередині тріскає. Писар довго на нього дивиться, зітхає, записує три й лишає куліш недоїденим. Могло обійтися дорожче. Вам платять, хоч і скупенько."
+    },
+    "fail": {
+      "en": "The elder names one number, his wife another and a child the true one. The assessor closes his eyes, writes down every chimney with a fine on top, and the whole village turns to see whose idea this was.",
+      "uk": "Староста каже одне число, жінка його друге, а мала дитина справжнє. Писар заплющує очі, записує кожен комин, ще й пеню зверху, а все село обертається подивитися, чия то була вигадка."
+    },
+    "refused": {
+      "en": "You leave them to their arrangements. At the end of the lane you meet a thin man with tired boots who asks, politely, whether that smoke is a haystack.",
+      "uk": "Ви лишаєте їх із їхніми клопотами. У кінці вулиці вам стрічається сухорлявий чоловік у стоптаних чоботях і ґречно питає, чи то часом не копиця куриться."
+    }
+  }
+}

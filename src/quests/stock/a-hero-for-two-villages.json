@@ -1,0 +1,186 @@
+{
+  "id": "a-hero-for-two-villages",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "One statue, two villages", "uk": "Одна статуя на два села" },
+  "asker": { "en": "A stonecutter with a headless statue", "uk": "Каменяр із безголовою статуєю" },
+  "trouble": {
+    "en": "Two villages ordered a statue of the hero of the old battle. Each says he was theirs. I had stone for one, and now both have come with carts. It hasn't even got a head yet. Stop them before they take it in halves.",
+    "uk": "Два села замовили статую героя давньої битви, і кожне каже, що він їхній. Каменю мені стало на одну, а з возами приїхали обидва. У неї ще й голови нема. Спиніть їх, поки не повезли половинами."
+  },
+  "truth": {
+    "en": "The hero ran from the battle. He is alive and herds pigs on the common between the two villages, and all he wants is quiet.",
+    "uk": "Герой утік із битви. Він живий, пасе свиней на вигоні між обома селами й хоче тільки спокою."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the stonecutter's yard a headless warrior lies with a rope round each ankle. Two headmen haul at the ropes, their carts backed up on either side. The stonecutter sits on his chisel box, asking nobody in particular what face to carve.",
+        "uk": "На подвір'ї каменяра лежить безголовий воїн із мотузками на обох щиколотках. Двоє старост тягнуть кожен до свого воза. Каменяр сидить на скрині з долотами й питає в білого світу, яке ж обличчя йому тесати."
+      },
+      "options": [
+        {
+          "label": { "en": "Write down how each side describes him", "uk": "Записати, яким його пам'ятає кожне село" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "One village has him tall and bald, the other short and curly. Both agree that he had enormous, fast feet.", "uk": "В одному селі він високий і лисий, в іншому низький і кучерявий. Обидва сходяться на тому, що ноги мав величезні й прудкі." },
+          "bad": { "en": "They shout their heroes over one another until your page says he was a tall short man with bald curls.", "uk": "Вони перекрикують одне одного, і на папері виходить високий коротун із кучерявою лисиною." }
+        },
+        {
+          "label": { "en": "Sit on the statue until the hauling stops", "uk": "Сісти на статую, доки не вгамуються" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "Nobody cares to drag strangers through the yard. The ropes go slack and both headmen agree to hear you out.", "uk": "Тягати подвір'ям чужих людей ніхто не наважується. Мотузки провисають, і старости погоджуються вас вислухати." }
+        },
+        { "label": { "en": "Advise him to carve a second and go", "uk": "Порадити тесати другу й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A grandmother from one village swears the hero had three legs, then allows she may be counting his spear. The other side keeps his left boot, patched inside, in a chapel niche, dusted weekly, and will let you look if you wipe your hands.",
+        "uk": "Бабуся з одного села божиться, що в героя було три ноги, а тоді припускає, що рахує й списа. У другому селі бережуть у каплиці його лівий чобіт із латкою зсередини, щотижня змахують пил і дають глянути, якщо витерти руки."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the old boot about its owner", "uk": "Розпитати старого чобота про господаря" },
+          "approach": "arcana", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Your charm stirs one memory out of the leather: running, a great deal of running, and then grunting all around.", "uk": "Замовляння добуває зі шкіри один спогад: хтось біжить, дуже довго біжить, а потім довкола рохкає." },
+          "bad": { "en": "The boot kicks. It is a small kick but a sincere one, and the keeper of the niche asks you to step away.", "uk": "Чобіт хвицає. Невисоко, зате від щирого серця, і доглядач просить вас відійти." }
+        },
+        {
+          "label": { "en": "Slip the roll of the fallen off the headman", "uk": "Витягти в старости список полеглих" },
+          "approach": "thievery", "stake": "wound", "gives": "lead", "risks": "suspected",
+          "good": { "en": "The hero is not on it. Added in the margin, in an old hand: “Seen afterwards, making for the common, with no spear.”", "uk": "Героя серед полеглих нема. Збоку старим почерком дописано: «Бачений опісля, тікав на вигін без списа»." },
+          "bad": { "en": "His belt comes away with the paper. He holds his breeches with one hand and your collar with the other.", "uk": "Разом із папером знімається пасок. Однією рукою староста тримає штани, другою ваш комір." }
+        },
+        {
+          "label": { "en": "Charge both sides a fee to be judged", "uk": "Взяти з обох плату за суд" },
+          "approach": "haggling", "stake": "standing", "gives": "owed", "risks": "rift",
+          "good": { "en": "Each pays at once, to show that theirs is the richer village. Now neither can go home without a verdict.", "uk": "Кожне платить не торгуючись, щоб показати, чиє село багатше. Тепер без вироку жодне не поїде." },
+          "bad": { "en": "They agree on something at last: you are robbers. It is the friendliest moment the villages have had.", "uk": "Нарешті вони хоч у чомусь згодні: ви здирники. Такої злагоди між селами ще не бувало." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The margin note sends you to the common. Sties of wattle stand there, and beside them a bench worn into the shape of one person. An old pig woman, nursing a sore heel, says the herdsman has been here since before her teeth left.",
+        "uk": "Приписка веде на вигін. Там стоять плетені хлівці, а коло них лавка, витерта під одну людину. Стара свинарка, тримаючись за натерту п'яту, каже, що той пастух тут іще відтоді, коли в неї були зуби."
+      },
+      "options": [
+        {
+          "label": { "en": "Dress her sore heel while she talks", "uk": "Перев'язати їй п'яту й послухати" },
+          "approach": "healing", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "He came, she says, with one boot and no name, and asked whether pigs ever blow horns. On hearing they do not, he stayed.", "uk": "Прийшов, каже, в одному чоботі, без імені, і спитав, чи свині сурмлять. Почув, що ні, й лишився." },
+          "bad": { "en": "The heel needs soaking, then grease, then soaking again, and all you learn is the life of her cousin.", "uk": "П'яту треба розпарити, змастити й знову розпарити, а довідуєтеся ви тільки про життя її куми." }
+        },
+        {
+          "label": { "en": "Walk quietly round behind the sties", "uk": "Тихенько обійти хлівці з тилу" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "Under the eaves lies an old breastplate, used as a lid for the swill tub. Its village crest has been carefully scratched off.", "uk": "Усередині під стріхою лежить старий нагрудник, ним накривають цебер із помиями. Сільський знак на ньому старанно здертий." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A swineherd wanders up to the yard with a switch under his arm, studies the statue's feet and clicks his tongue. “Wrong,” he says. “The left boot had a patch, on the inside, where it rubbed.” And he wanders off to the pigs.",
+        "uk": "На подвір'я забрідає свинопас із лозиною під пахвою, оглядає статуї ноги й цмокає. «Не так», каже. «На лівому чоботі була латка, зсередини, бо муляло». І чвалає назад до свиней."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch him up and ask how he knows", "uk": "Наздогнати й спитати, звідки знає" },
+          "approach": "haggling", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "For a twist of salt he allows that a man knows where he was pinched. Then he wishes he had not said it.", "uk": "За пучку солі він визнає, що людина пам'ятає, де їй муляло. І відразу шкодує, що сказав." },
+          "bad": { "en": "He knows nothing, never did, and has a sow expecting. He puts the pigs between himself and you.", "uk": "Нічого він не знає, ніколи не знав, і льоха в нього от-от опороситься. Між вами й собою він виставляє свиней." }
+        },
+        {
+          "label": { "en": "Watch how he favours the left foot", "uk": "Придивитися, як він шкутильгає" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "An old blister turned corn, on the inner side of the left foot, from long marching and longer running.", "uk": "Давній мозоль на лівій нозі зсередини: такі наживають від довгих переходів і ще довшого бігу." },
+          "bad": { "en": "He notices the stare and walks perfectly straight all the way to the common, evidently at some cost.", "uk": "Помітивши погляд, він рівнесенько йде аж до вигону, і видно, чого це йому коштує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the common the swineherd sits, his left foot bare and sore, scratching a boar behind the ear. He asks for nothing but quiet. Still, he cannot help it: the statue's boots, he says, want to be wider at the toe and caked in mud to the knee.",
+        "uk": "На вигоні свинопас, виставивши натерту ліву ногу, чухає кабана за вухом. Він просить одного: тиші. Та все одно не стримується: чоботи в статуї, каже, мають бути ширші в носаках і в болоті по самі коліна."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him the statue has no face yet", "uk": "Сказати, що обличчя в статуї ще нема" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He is silent a long while. “Give it anybody's,” he says. “When the drums began, I ran. Heroes don't have my knees.”", "uk": "Він довго мовчить. «Дайте їй чиє завгодно», каже. «Як ударили в бубни, я побіг. У героїв не такі коліна»." }
+        },
+        {
+          "label": { "en": "Offer to tend his foot while he talks", "uk": "Запропонувати полікувати йому ногу" },
+          "approach": "healing", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "With his foot in warm water he grows mellow and admits to the whole march, the drums and the direction he took.", "uk": "З ногою в теплій воді він добрішає й признається в усьому: і в поході, і в бубнах, і в тому, куди побіг." },
+          "bad": { "en": "At the first touch he kicks the basin over, and the boar takes it as a personal affront.", "uk": "Від першого ж дотику він перекидає миску, а кабан сприймає це як особисту образу." }
+        },
+        {
+          "label": { "en": "Describe the patch inside the left boot", "uk": "Описати латку в лівому чоботі" },
+          "needs": "clue", "stake": "standing", "gives": "honest",
+          "good": { "en": "He glances at the carts in the distance and lowers his voice. “My mother sewed that,” he says. “Don't tell them.”", "uk": "Він зиркає на вози вдалині й стишує голос. «То мати латала», каже. «Тільки їм не кажіть»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The headmen have followed you with their carts and halted at the edge of the common. They are squinting. The swineherd ducks behind the boar, which is not quite large enough, and whispers that he will not be anybody's hero again.",
+        "uk": "Старости з возами пленталися слідом і стали край вигону. Вони мружаться. Свинопас присідає за кабаном, якого трохи замало, і шепоче, що героєм більше ні для кого не буде."
+      },
+      "options": [
+        {
+          "label": { "en": "Lift his old helmet off the fence", "uk": "Зняти з тину його старий шолом" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Into your pack goes something they might know him by. He watches it vanish with enormous relief.", "uk": "У вашій торбі зникає те, за чим його могли б упізнати. Він проводжає шолом очима з превеликим полегшенням." },
+          "bad": { "en": "The fence comes with it. Pigs pour out across the common, and the headmen come closer to enjoy the sight.", "uk": "Разом із ним падає тин. Свині сунуть на вигін, а старости підходять ближче помилуватися." }
+        },
+        {
+          "label": { "en": "Talk the headmen into going halves", "uk": "Вмовити старост платити навпіл" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "Half price each sounds better than whole price to either. They begin to see the beauty of one statue.", "uk": "Півціни з кожного звучить приємніше, ніж ціла. Краса однієї статуї починає їм відкриватися." },
+          "bad": { "en": "Each offers to pay double to have it whole, then accuses you of putting the idea in the other's head.", "uk": "Кожен обіцяє за цілу статую вдвічі, а тоді обидва кажуть, що це ви під'юдили сусіда." }
+        },
+        {
+          "label": { "en": "Tell him what the villages say of him", "uk": "Переказати йому, що про нього кажуть" },
+          "needs": "heard", "stake": "time", "gives": "ally",
+          "good": { "en": "Three legs! He laughs until the boar complains, and says he will help you settle it, so long as his name stays out.", "uk": "Три ноги! Він регоче, аж кабан обурюється, і згоден допомогти, аби тільки без його імені." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The stonecutter has wheeled his tools out to the common and set the statue upright. Two villages stand waiting for a face. The swineherd has pulled his hat to his chin. Somebody must say where this thing goes and whom it resembles.",
+      "uk": "Каменяр прикотив інструмент на вигін і поставив статую сторч. Два села чекають на обличчя. Свинопас насунув капелюха аж на підборіддя. Хтось мусить сказати, де цьому бовванові стояти й на кого бути схожим."
+    },
+    "options": [
+      { "label": { "en": "Sell both villages one nobody's face", "uk": "Продати обом селам нічиє обличчя" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Set it on the boundary, visor lowered", "uk": "Поставити на межі з опущеним забралом" }, "kind": "safe" },
+      { "label": { "en": "Charge a copper to see the living hero", "uk": "Показувати живого героя за мідяки" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The face comes out noble and belonging to no one. Each village finds in it a great-uncle, both pay in full, and the statue stands on the common with mud to the knees. The pigs scratch against it. Your share is handsome.",
+      "uk": "Обличчя виходить шляхетне й нічиє. Кожне село впізнає в ньому свого двоюрідного діда, обидва платять сповна, а статуя стоїть на вигоні по коліна в кам'яній грязюці. Свині чухаються об неї. Вам перепадає чимало."
+    },
+    "part": {
+      "en": "A lowered visor saves everyone from a face. The statue goes on the boundary, to be garlanded by turns, with quarrels about the turns. The swineherd goes back to his bench, and the stonecutter pays you something from the price.",
+      "uk": "Опущене забрало рятує всіх від обличчя. Статуя стає на межі, квітчають її по черзі, а за чергу лаються. Свинопас вертається на свою лавку, а каменяр ділиться з вами виторгом."
+    },
+    "fail": {
+      "en": "The ropes go back on the ankles. The statue parts at the waist, one village drives off with the boots and the other with the chest. The stonecutter is left with no sale and has nothing to give you.",
+      "uk": "Мотузки знову накинуто на ноги. Статуя тріскає в поясі, одне село їде з чобітьми, друге з грудьми. Каменяр лишається без виторгу, і заплатити вам йому нічим."
+    },
+    "dark": {
+      "en": "The coppers pour in. People point at his knees and children copy his run. In the night he drives his pigs away for good, and the villages remember who held the hat for money.",
+      "uk": "Мідяки сиплються. Люди тицяють пальцями на його коліна, а дітлахи передражнюють, як він біг. Уночі він назавжди відганяє свиней геть, а в селах пам'ятають, хто збирав гроші в шапку."
+    },
+    "refused": {
+      "en": "You leave them to it. Behind you the ropes creak, and the stonecutter cries out that somebody should mind the left boot.",
+      "uk": "Ви лишаєте їх самих. За спиною риплять мотузки, і каменяр волає, щоб хоч лівий чобіт пильнували."
+    }
+  }
+}

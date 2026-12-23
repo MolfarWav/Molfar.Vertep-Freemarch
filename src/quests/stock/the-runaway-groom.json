@@ -1,0 +1,80 @@
+{
+  "id": "the-runaway-groom",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The runaway groom", "uk": "Молодий-утікач" },
+  "asker": { "en": "A groom in a wedding shirt", "uk": "Молодий у весільній сорочці" },
+  "trouble": {
+    "en": "Stand still, please, just like that, I'm behind you. Her brothers think I ran off from my own wedding. I didn't run off, I ran for something! Only they don't listen, they're brothers. There they come, all four.",
+    "uk": "Стійте, будь ласка, отак, я за вами. Її брати думають, що я втік із власного весілля. Не втік я, я побіг по одну річ! Але вони не слухають, вони ж брати. Онде біжать, усі четверо."
+  },
+  "truth": {
+    "en": "He forgot his gift for the bride: red boots he made himself and hid at the mill, so his groomsmen would not drink them away. He ran to fetch them in the middle of the feast and is too ashamed to say so.",
+    "uk": "Він забув подарунок для молодої: червоні чоботи, які сам пошив і сховав на млині, щоб дружби не пропили. Посеред гуляння він кинувся по них, а тепер соромиться в цьому зізнатися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A young man in an embroidered wedding shirt, a ribbon on his hat, crouches behind you and holds on to your belt. Down the road four broad brothers come at a jog, in their best clothes, the eldest still carrying a pole from the wedding gate. They are out of breath and very angry.",
+        "uk": "Молодий хлопець у вишитій весільній сорочці й зі стрічкою на капелюсі присідає за вашими спинами й тримається за ваш пасок. Дорогою підтюпцем біжать четверо кремезних братів у святковому, найстарший досі зі жердиною від весільної брами. Вони захекані й дуже сердиті."
+      },
+      "options": [
+        {
+          "label": { "en": "Plant yourselves in the road and ask what the rush is", "uk": "Стати впоперек дороги й спитати, куди так поспішають" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The brothers stop a step away and look you up and down. “He ran from our sister,” says the eldest, but he says it instead of swinging the pole.", "uk": "Брати спиняються за крок і міряють вас поглядом. «Він утік від нашої сестри», каже найстарший, але саме каже, а не замахується жердиною." },
+          "bad": { "en": "The pole swings first, the questions come later. Your ribs take the first blow; the groom, oddly enough, is untouched.", "uk": "Спершу махає жердина, а питання вже потім. Перший удар дістається вашим ребрам; молодий, як не дивно, цілий." }
+        },
+        {
+          "label": { "en": "Hear the groom out, quickly", "uk": "Швиденько вислухати молодого" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "Gasping, he tells you: boots, red ones, sewn by his own hands for the bride. He hid them at the mill from his groomsmen, who drink everything, and forgot them there.", "uk": "Задихаючись, він розповідає: чоботи, червоні, сам шив для молодої. Сховав на млині від дружбів, бо ті все пропивають, та там і забув." }
+        },
+        { "label": { "en": "Step aside and let family be family", "uk": "Відступити: хай родина розбирається сама" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now the brothers hold the groom by the sleeve, the groom holds you by the belt, and nobody lets go. The groom keeps shouting “the mill!”, but only the youngest brother listens, a thin one with quick eyes. The mill, he says, is just across the field, and the wedding table is getting cold.",
+        "uk": "Тепер брати тримають молодого за рукав, молодий тримає вас за пасок, і ніхто не відпускає. Молодий раз у раз вигукує «млин!», але слухає тільки наймолодший брат, худий і бистроокий. Млин, каже він, ось через поле, а весільний стіл тим часом холоне."
+      },
+      "options": [
+        {
+          "label": { "en": "Race the youngest brother to the mill", "uk": "Наввипередки з наймолодшим побігти до млина" },
+          "approach": "evasion", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "You arrive together, all red in the face. Under the millstone's housing lie a pair of red boots wrapped in a clean shirt. The youngest whistles.", "uk": "Добігаєте разом, усі червоні. Під кожухом жорна лежать червоні чоботи, загорнуті в чисту сорочку. Наймолодший присвистує." },
+          "bad": { "en": "The youngest gets there first and comes back with the boots under his arm, looking at you with pity. You wheeze like a smith's bellows.", "uk": "Наймолодший добігає першим і вертається з чоботами під пахвою, дивлячись на вас із жалем. Ви сопете, як ковальський міх." }
+        },
+        {
+          "label": { "en": "Vouch for the groom with your own word", "uk": "Поручитися за молодого власним словом" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "The eldest lets go of the sleeve but keeps the pole. “If you're lying, you'll dance at the wedding,” he warns, and in their family that is a punishment.", "uk": "Найстарший відпускає рукав, але жердину не випускає. «Як брешете, будете танцювати на весіллі», попереджає він, а в їхній родині це кара." },
+          "bad": { "en": "“And who are you to give your word?” The brothers decide you must be the groomsmen who drink everything.", "uk": "«А ви хто такі, щоб ручатися?» Брати вирішують, що ви й є ті дружби, які все пропивають." }
+        },
+        {
+          "label": { "en": "Pay the brothers “for the bride's tears”", "uk": "Заплатити братам «за сльози молодої»" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The coins vanish into the eldest's fist. “That's for her tears,” he says. “For ours, we'll see.”", "uk": "Монети зникають у кулаці найстаршого. «Це за її сльози», каже він. «А за наші ще подивимося»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "At the bride's gate the whole wedding waits: musicians with their bows lowered, the bride's mother with a rolling pin, the bride on the bench with folded arms. The red boots have turned up from the mill and hide behind the youngest brother's back. The groom hides behind you again, out of habit.",
+      "uk": "Біля воріт молодої чекає все весілля: музики з опущеними смичками, мати з качалкою, а сама молода сидить на лаві, схрестивши руки. Червоні чоботи вже принесли з млина, і вони ховаються за спиною наймолодшого брата. Молодий знову ховається за вас, уже за звичкою."
+    },
+    "options": [
+      { "label": { "en": "Lead him in with the old song of the groom's return", "uk": "Завести його під давню пісню про повернення молодого" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Hand the groom to the brothers and be done", "uk": "Віддати молодого братам, і по всьому" }, "kind": "safe" },
+      { "label": { "en": "Take the boots as your fee, the bride has plenty", "uk": "Забрати чоботи за роботу, молодій і так вистачить" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The song is an old one and the musicians pick it up at once. The groom kneels with the boots, the bride tries them on, says they pinch, and kisses him. The brothers pay you for the escort; the youngest says he would have found the mill himself.", "uk": "Пісня давня, і музики підхоплюють її з першого слова. Молодий стає на коліно з чоботами, молода міряє їх, каже, що тиснуть, і цілує його. Брати платять вам за супровід, а наймолодший каже, що й сам знайшов би той млин." },
+    "part": { "en": "The groom goes in under an escort of four brothers, and the boots go in after him. The bride is not speaking to him yet, but she has the boots on. A few coins are pressed on you for your pains, with a hint not to stay.", "uk": "Молодий заходить під вартою чотирьох братів, а чоботи несуть слідом. Молода з ним поки не розмовляє, але чоботи вже взула. Вам дають кілька монет за клопіт і натякають, що далі можна не лишатися." },
+    "fail": { "en": "The song comes out like a funeral one. The bride's mother takes it for an omen and chases you down the road with the rolling pin, and the groom runs with you, out of habit.", "uk": "Пісня виходить якась похоронна. Мати молодої вбачає в цьому лиху прикмету й жене вас дорогою з качалкою, а молодий біжить разом із вами, за звичкою." },
+    "dark": { "en": "You leave with the red boots in your pack. Behind you the brothers call the groom a liar, and nobody believes there were ever any boots. You sell them at the next fair; they were very good boots.", "uk": "Ви йдете з червоними чоботами в торбі. Позаду брати обзивають молодого брехуном, і ніхто не вірить, що якісь чоботи взагалі були. На найближчому ярмарку ви їх продаєте; добрі були чоботи." },
+    "refused": { "en": "You step aside. The brothers lift the groom by the elbows and carry him off like a sack, his feet kicking the air. He shouts “the mill!” until the bend of the road.", "uk": "Ви відступаєте. Брати підхоплюють молодого попід лікті й несуть, як мішок, а він дриґає ногами в повітрі. «Млин!» кричить він аж до повороту дороги." }
+  }
+}

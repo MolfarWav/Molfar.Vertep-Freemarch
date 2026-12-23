@@ -1,0 +1,96 @@
+{
+  "id": "the-hound-that-ran-home",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The hound went home", "uk": "Хортиця пішла додому" },
+  "asker": { "en": "A huntsman with an empty leash", "uk": "Ловчий з порожньою сворою" },
+  "trouble": {
+    "en": "My master's best hound slipped the leash at the smell of a hare, and that was the last I saw of her. If I go back without her, they'll beat me like a rug. Help me find her. She answers to a whistle. Usually.",
+    "uk": "Найкраща хортиця мого пана вирвалася зі свори, тільки-но зачула зайця, і більше я її не бачив. Вернуся без неї, то вибатожать мене, як килим. Допоможіть знайти. На свист вона відгукується. Здебільшого."
+  },
+  "truth": {
+    "en": "The hound ran back to the farm where she was whelped. The farm girl who raised her was never asked when her father sold the pup, and now she hides her.",
+    "uk": "Хортиця втекла на хутір, де народилася. Дівчину, яка її виростила, ніхто не питав, коли батько продавав цуценя, і тепер вона хортицю ховає."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The huntsman whistles till he is purple and blows a horn that sounds like a goose with a cold. The hound's tracks lead off across the stubble, but not after any hare: straight, at an easy trot, as if she knew exactly where she was going. The huntsman swears she has never been this way in her life.",
+        "uk": "Ловчий свище, аж буряковіє, і сурмить у ріг, що звучить, як застуджена гуска. Сліди хортиці ведуть стернею, але не за жодним зайцем: навпростець, рівною риссю, ніби вона точно знає, куди йде. Ловчий божиться, що тут вона зроду не бувала."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the tracks across the stubble", "uk": "Піти слідами через стерню" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "The trail never wavers: past a hayrick, through a gap in a hedge she plainly knows, to a farm gate with a hole dug under it.", "uk": "Слід ні разу не збивається: повз копицю, крізь дірку в живоплоті, яку хортиця явно знає, аж до хутірських воріт із підкопом під ними." },
+          "bad": { "en": "The stubble gives out into a ploughed field, and the trail into nothing. You find a hare. The hare is unimpressed.", "uk": "Стерня переходить у ріллю, а слід у ніщо. Ви знаходите зайця. Заєць не вражений." }
+        },
+        {
+          "label": { "en": "Ask where the hound was bought as a pup", "uk": "Спитати, де хортицю купили цуценям" },
+          "approach": "bestiary", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "At a farm over the next rise, the huntsman says, and then stops. A hound that trots straight is not hunting. She is going home.", "uk": "На хуторі за найближчим пагорбом, каже ловчий і замовкає. Хорт, що біжить навпростець, не полює. Він іде додому." },
+          "bad": { "en": "He has no idea; the steward buys the hounds. He takes the question as doubt in his craft and whistles at you, pointedly.", "uk": "Він гадки не має, хортів купує управитель. Запитання він сприймає як сумнів у своєму ремеслі й демонстративно насвистує." }
+        },
+        { "label": { "en": "Tell him rugs survive a beating well enough", "uk": "Сказати, що килимам від биття нічого не стається" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At a small farm a girl is sweeping the yard with tremendous energy. Before anybody asks, she says there is no dog here, never was, they keep only cats. Under the bench by the door a long grey tail is thumping the dust. The huntsman opens his mouth, and the tail thumps harder.",
+        "uk": "На маленькому хуторі дівчина завзято мете подвір'я. Ще ніхто й не спитав, а вона вже каже, що собаки тут нема й не було, тримають самих котів. Під лавою біля дверей по пилюці лупить довгий сірий хвіст. Ловчий розтуляє рота, і хвіст лупить іще дужче."
+      },
+      "options": [
+        {
+          "label": { "en": "Whistle the hound out from under the bench", "uk": "Висвистати хортицю з-під лави" },
+          "approach": "taming", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "She comes out, greets the huntsman politely, then goes and lies across the girl's feet. The girl stops sweeping.", "uk": "Хортиця виходить, чемно вітається з ловчим, а тоді йде й лягає дівчині на ноги. Дівчина перестає мести." },
+          "bad": { "en": "The hound shuffles deeper under the bench, and the girl sweeps a cloud of dust straight at you.", "uk": "Хортиця відсувається глибше під лаву, а дівчина замітає хмару пилу просто на вас." }
+        },
+        {
+          "label": { "en": "Ask the girl how she knows this hound", "uk": "Спитати дівчину, звідки вона знає цю хортицю" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "rift",
+          "good": { "en": "She raised her from a pup in a basket by the stove. Her father sold her to mend the roof. Nobody asked the girl. Nobody asked the hound.", "uk": "Вона виростила її з цуценяти в кошику біля печі. Батько продав, щоб полатати дах. Дівчини ніхто не питав. Хортиці теж." },
+          "bad": { "en": "“What hound?” she says, and the huntsman shouts that he can see it, and the two of them are off and you are in between.", "uk": "«Яка хортиця?» каже вона, ловчий кричить, що він же бачить, і вони зчіпляються, а ви посередині." }
+        },
+        {
+          "label": { "en": "Buy a jug of milk and sit on the bench", "uk": "Купити глечик молока й сісти на лаву" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "You drink, the huntsman drinks, the girl stands and watches. A grey nose comes out from under the bench to ask for some too.", "uk": "Ви п'єте, ловчий п'є, дівчина стоїть і дивиться. З-під лави виглядає сірий ніс і теж просить." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hound lies by the girl and watches the huntsman with friendly interest. The huntsman holds the leash and does not move. The girl holds the broom like a spear. One of them goes home without her, and they are both looking at you.",
+      "uk": "Хортиця лежить біля дівчини й приязно стежить за ловчим. Ловчий тримає свору й не рухається. Дівчина тримає мітлу, як списа. Хтось із них піде додому без хортиці, і обоє дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Talk the huntsman into taking the girl as kennel help", "uk": "Умовити ловчого взяти дівчину до псарні" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Lead the hound back gently, the girl walking with you", "uk": "Тихо повести хортицю назад, а дівчина хай проведе" }, "kind": "safe" },
+      { "label": { "en": "Take the hound to the master yourselves, as your find", "uk": "Самим відвести хортицю панові, як свою знахідку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The huntsman admits the hound minds the girl better than him, and a kennel can always use someone who whistles properly. They walk off together, the hound between them. The huntsman pays you out of what he had saved for salve.",
+      "uk": "Ловчий визнає, що хортиця слухає дівчину краще за нього, а псарні завжди знадобиться хтось, хто вміє як слід свистіти. Вони йдуть разом, хортиця посередині. Ловчий платить вам із того, що відкладав на мазь."
+    },
+    "part": {
+      "en": "The girl walks the hound to the edge of her land, says nothing and goes back. The hound follows the huntsman, looking round at every step. He is not beaten, and he pays you, quietly.",
+      "uk": "Дівчина доводить хортицю до межі свого поля, нічого не каже й вертається. Хортиця йде за ловчим і озирається на кожному кроці. Його не б'ють, і він вам тихенько платить."
+    },
+    "fail": {
+      "en": "The hound will not leave, the girl will not let go, and the huntsman goes home with an empty leash and a long face. You do not hear what happens to him there, and he does not pay for what you did not do.",
+      "uk": "Хортиця не йде, дівчина не відпускає, і ловчий вертається з порожньою сворою й довгим обличчям. Що з ним там було, ви не чуєте, а за те, чого ви не зробили, він не платить."
+    },
+    "dark": {
+      "en": "The master pays you well for his best hound and asks why his huntsman could not do as much. Behind you, on the road, the huntsman walks slowly towards the manor, and far off a girl is sweeping a yard that is already clean.",
+      "uk": "Пан щедро платить за свою найкращу хортицю й питає, чого ловчий не впорався сам. Позаду на дорозі ловчий повільно бреде до маєтку, а десь далеко дівчина мете подвір'я, яке давно чисте."
+    },
+    "refused": {
+      "en": "You leave him whistling at the stubble. The goose with a cold answers him from the horn, again and again, fainter each time.",
+      "uk": "Ви лишаєте його свистіти на стерні. Застуджена гуска ще довго відгукується з рогу, щоразу тихіше."
+    }
+  }
+}

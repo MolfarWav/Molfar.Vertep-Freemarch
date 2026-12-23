@@ -1,0 +1,242 @@
+{
+  "id": "the-false-coins",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "Honest silver, light coins", "uk": "Чесне срібло, легкі монети" },
+  "asker": { "en": "The head of the merchants' guild", "uk": "Голова купецького цеху" },
+  "trouble": {
+    "en": "False coins in our market. They ring true and look true, but they weigh short, and every stall has taken some. Find who strikes them before the lord's men close the market and hang the first one to hand.",
+    "uk": "У нас на торгу фальшиві монети. Дзвенять як справжні, на вигляд справжні, а важать менше, і їх уже набрали в кожній ятці. Знайдіть, хто їх б'є, поки панські люди не закрили торг і не повісили першого-ліпшого."
+  },
+  "truth": {
+    "en": "The mint master pays his apprentice in floor sweepings. The boy strikes them into coins on an old cast-off die, to feed his little brothers and sisters. The silver is honest, the weight is not.",
+    "uk": "Майстер монетного двору платить учневі зметеними обрізками. Хлопець карбує з них монети старим викинутим штемпелем, щоб прогодувати менших братів і сестер. Срібло чесне, а вага ні."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the guild hall a heap of coins lies on the table with a pair of scales beside it, and the merchants stand around shouting about who took the most. The head of the guild bites each coin in turn. They all bite well. “Honest silver,” he says gloomily, “and still a cheat.”",
+        "uk": "У цеховій залі на столі лежить купа монет, поруч терези, а купці стоять довкола й кричать, хто набрав найбільше. Голова цеху надкушує монети одну за одною. На зуб усі як слід. «Срібло чесне», похмуро каже він, «а все одно обман»."
+      },
+      "options": [
+        {
+          "label": { "en": "Weigh the false coins against good ones", "uk": "Зважити фальшиві монети проти справжніх" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Same silver, same ring, each just a hair lighter. And the stamp is old and soft, as if from a die that should have been thrown away long ago.", "uk": "Срібло те саме, дзвін той самий, а кожна легша на волосинку. І карб на них старий і розмитий, наче від штемпеля, який давно мали б викинути." },
+          "bad": { "en": "The guild's scales are as honest as its merchants: one pan sits a little low. You weigh for a long time and learn only that.", "uk": "Цехові терези такі ж чесні, як і купці: одна шалька трохи нижча. Ви довго важите й дізнаєтеся лише це." }
+        },
+        {
+          "label": { "en": "Make the merchants speak in turn and list who took what", "uk": "Змусити купців говорити по черзі й записати, хто що взяв" },
+          "approach": "leadership", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Spoken one by one, it adds up: the light coins come in mostly through the baker and the ribbon seller, and always early in the day.", "uk": "Коли говорять по одному, усе складається: легкі монети приходять здебільшого через пекаря й продавчиню стрічок, і завжди зранку." },
+          "bad": { "en": "Everyone talks at once about everyone else's prices. At the end there are three new quarrels and no list.", "uk": "Усі говорять водночас про чужі ціни. Наприкінці маєте три нові сварки й жодного списку." }
+        },
+        { "label": { "en": "Leave the merchants to bite their coins", "uk": "Лишити купців гризти свої монети" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The market is busy, and nobody looks at what they are paid with. The baker pours change into his apron pocket without counting; the ribbon seller keeps hers in her cheek. Somewhere in the crowd a light coin is passing from hand to hand right now.",
+        "uk": "Торг гуде, і ніхто не дивиться, чим йому платять. Пекар сипле решту в кишеню фартуха, не рахуючи, а продавчиня стрічок тримає свою за щокою. Десь у натовпі просто зараз із рук у руки переходить легка монета."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch who pays at the baker's", "uk": "Простежити, хто розплачується в пекаря" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Among the buyers is a young man in a leather apron with burnt fingers. He buys a whole basket of bread, pays in shiny new coins and hurries off.", "uk": "Серед покупців юнак у шкіряному фартусі з обпеченими пальцями. Він купує цілий кошик хліба, платить новенькими блискучими монетами й поспішає геть." },
+          "bad": { "en": "The baker decides you are watching his scales and makes a scene about honest bread. Everyone stares at you, and whoever you were waiting for is gone.", "uk": "Пекар вирішує, що ви стежите за його терезами, і влаштовує галас про чесний хліб. Усі витріщаються на вас, а того, на кого ви чекали, уже й слід прохолов." }
+        },
+        {
+          "label": { "en": "Haggle down the row and collect the change", "uk": "Поторгуватися вздовж ряду й зібрати решту" },
+          "approach": "haggling", "stake": "time", "gives": "clue",
+          "good": { "en": "By the end of the row your purse is full of change, and the light coins have one thing in common: none is worn. They are new, but struck with something old.", "uk": "Наприкінці ряду гаманець повен решти, і в легких монет одне спільне: жодна не стерта. Вони нові, але викарбувані чимось старим." },
+          "bad": { "en": "You haggle badly and pay too much for three ribbons and a pie. Every coin of your change is honest.", "uk": "Торгуєтеся ви кепсько й переплачуєте за три стрічки та пиріжок. Уся решта, яку вам дали, чесна." }
+        },
+        {
+          "label": { "en": "Buy pies for half the row and chat", "uk": "Купити пирогів на пів ряду й побалакати" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "With their mouths full the stallholders talk freely: the light coins turned up about when the mint took on a new boy, though nobody would say so aloud.", "uk": "З повними ротами крамарі говорять вільно: легкі монети з'явилися десь тоді, коли на монетний двір узяли нового хлопця, хоча вголос цього ніхто не скаже." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "You follow the young man in the leather apron. He walks fast with the bread under his arm and never looks back. He turns into a narrow lane behind the market, where a flock of children rushes at him, and the basket is empty in a moment.",
+        "uk": "Ви йдете за юнаком у шкіряному фартусі. Він ступає швидко, з хлібом під пахвою, і жодного разу не озирається. Звертає у вузький провулок за торгом, де на нього налітає зграйка дітей, і кошик за мить порожніє."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep after him through the lanes", "uk": "Іти за ним провулками й далі" },
+          "approach": "hunting", "stake": "wound", "gives": "inside", "risks": "tired",
+          "good": { "en": "He ends up at the gate of the mint and goes in as if he lived there. The gatekeeper nods to him: “Late again, apprentice.”", "uk": "Він приходить до воріт монетного двору й заходить, наче живе там. Воротар киває йому: «Знову спізнюєшся, учню»." },
+          "bad": { "en": "In these lanes he knows every turn and you know none. You lose him and find a low beam with your forehead.", "uk": "У цих провулках він знає кожен закрут, а ви жодного. Ви його губите, зате знаходите лобом низьку балку." }
+        },
+        {
+          "label": { "en": "Ask the children who he is", "uk": "Спитати дітей, хто він такий" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“He's ours,” says the smallest, mouth full. “He works at the mint. Half of us are his brothers and sisters, and the other half are friends.”", "uk": "«Він наш», каже найменший із повним ротом. «Він на монетному дворі робить. Половина з нас його брати й сестри, а решта друзі»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The market sergeant pushes through the crowd with a paper. If the coins keep coming, he announces, the lord's men will close the market, and somebody will hang for it. The merchants go pale and start looking around for someone suitable.",
+        "uk": "Крізь натовп проштовхується ринковий наглядач із папером. Якщо монети й далі ходитимуть, оголошує він, панські люди закриють торг, а когось за це повісять. Купці бліднуть і починають роззиратися, кого б підібрати."
+      },
+      "options": [
+        {
+          "label": { "en": "Find out what the lord's men know", "uk": "Вивідати, що знають панські люди" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Over a friendly word he lets slip that the light coins bear the lord's own old stamp. The lord's mint is the first place a sensible man would look, and the last anyone dares.", "uk": "За дружньою розмовою він пробовкується, що на легких монетах старий панський карб. Панський монетний двір перше, куди глянув би тямущий, і останнє, куди хтось насмілиться." },
+          "bad": { "en": "He sees you fishing and starts asking about you instead: who you are, where from, and why so curious about coins.", "uk": "Він бачить, що ви закидаєте вудку, і сам починає розпитувати: хто ви, звідки й чого це вам так цікаві монети." }
+        },
+        {
+          "label": { "en": "Vouch for the merchants before the sergeant", "uk": "Поручитися за купців перед наглядачем" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "The sergeant agrees to wait, if the merchants stop passing the coins on. They swear to it, at least while he is looking.", "uk": "Наглядач погоджується почекати, якщо купці перестануть пускати ці монети далі. Вони присягаються, принаймні поки він дивиться." },
+          "bad": { "en": "He hears you out and writes a description of you at the top of his paper, as the most talkative.", "uk": "Він вислуховує вас і записує ваші прикмети на самому верху свого паперу, як найбалакучіших." }
+        },
+        {
+          "label": { "en": "Buy the sergeant a little time", "uk": "Купити в наглядача трохи часу" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The coin, an honest one, disappears into his glove. “A little time,” he agrees. “A very little.”", "uk": "Монета, чесна, зникає в його рукавиці. «Трохи часу», погоджується він. «Зовсім трохи»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind a high fence the mint smokes and clanks. The mint master, old and half blind and proud of every coin, meets you in the yard and says the lord's silver has never been a grain short in his hands. A pale young apprentice sweeps clippings from the floor into a bucket and does not raise his head.",
+        "uk": "За високим парканом диміє й брязкає монетний двір. Майстер, старий, напівсліпий і гордий кожною монетою, зустрічає вас на подвір'ї й каже, що в його руках панське срібло ніколи не важило менше ні на зернину. Блідий учень змітає з долівки обрізки у відро й не підводить голови."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the mint's dies and tools", "uk": "Оглянути штемпелі й інструмент" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The new dies hang on the wall, bright and sharp. On the shelf for broken ones there is a gap, with the dust around it in the shape of a die.", "uk": "Нові штемпелі висять на стіні, блискучі й гострі. На полиці для зламаних порожнє місце, а пил довкола нього має обрис штемпеля." },
+          "bad": { "en": "The master follows you everywhere with his nose almost on your elbow. You see a great deal of his apron and nothing else.", "uk": "Майстер ходить за вами всюди, мало не впираючись носом вам у лікоть. Ви добре роздивляєтеся його фартух, і більше нічого." }
+        },
+        {
+          "label": { "en": "Flatter the master into showing you round", "uk": "Підлеститися до майстра, щоб усе показав" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He shows you everything, glowing: the furnace, the press, the bucket of clippings. “Those are the boy's,” he says. “I pay him in sweepings. Good silver, very fair.”", "uk": "Він сяє й показує все: горно, прес, відро з обрізками. «То хлопцеве», каже він. «Я плачу йому змітками. Добре срібло, дуже чесно»." },
+          "bad": { "en": "He has heard flattery from lords and has no need of yours. The tour ends at the gate.", "uk": "Він чув лестощі від панів, і ваші йому ні до чого. Огляд закінчується біля воріт." }
+        },
+        {
+          "label": { "en": "Pay the gatekeeper to let you in after dark", "uk": "Заплатити воротареві, щоб пустив по смерку" },
+          "stake": "coins", "gives": "opened",
+          "good": { "en": "The gatekeeper takes the coin and shows you a loose plank in the fence. “Mind the dog,” he says. “It isn't mine.”", "uk": "Воротар бере монету й показує вам хитку дошку в паркані. «Стережіться пса», каже він. «Він не мій»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night comes down over the town. Behind the mint, in a lean-to by the fence, a small light burns, and from inside comes a quiet, careful tapping, like someone striking metal and trying not to be heard.",
+        "uk": "На місто спадає ніч. За монетним двором, у прибудові біля паркану, горить вогник, і звідти чути тихе, обережне постукування, наче хтось б'є по металу й намагається, щоб його не почули."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep up to the lean-to's window", "uk": "Підкрастися до віконця прибудови" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Inside, the apprentice lays a silver blank on an old cracked die and taps it with a small hammer. He weighs each coin on his palm, frowns, and puts it on the pile.", "uk": "Усередині учень кладе срібне кружальце на старий тріснутий штемпель і постукує маленьким молоточком. Кожну монету він зважує на долоні, супиться й кладе на купку." },
+          "bad": { "en": "The dog that is not the gatekeeper's finds you first. The light goes out at once, and you leave with its teeth marks.", "uk": "Пес, що не воротарів, знаходить вас першим. Вогник одразу гасне, а ви йдете зі слідами його зубів." }
+        },
+        {
+          "label": { "en": "Knock at the door and wait", "uk": "Постукати в двері й почекати" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The tapping stops. After a long while the door opens a crack, and the apprentice looks out with a hammer in his hand, not to strike with, simply forgotten there.", "uk": "Постукування вщухає. За довгу хвилю двері прочиняються, і учень визирає з молоточком у руці, не для удару, просто забув його покласти." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "You step into the lean-to. The apprentice does not run; he sits down on the bucket of clippings. The sweepings are his, he says, the master said so. He only gives them a face like the real ones, so the baker will take them. At home there are five mouths.",
+        "uk": "Ви заходите до прибудови. Учень не тікає, а сідає на відро з обрізками. Змітки його, каже він, так сказав майстер. Він лише дає їм обличчя, як у справжніх, щоб пекар брав. Удома п'ятеро ротів."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him what the market means to do", "uk": "Розповісти йому, що замишляє торг" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "When he hears about the sergeant and the rope, he goes white and pushes the die across to you. “Take it. I never thought anyone would hang.”", "uk": "Почувши про наглядача й шибеницю, він біліє й підсуває вам штемпель. «Заберіть. Я не думав, що когось повісять»." },
+          "bad": { "en": "He hears only that the market is hunting him and clutches the die. “Then I hang anyway,” he says, and will say no more.", "uk": "Він чує тільки те, що торг на нього полює, і стискає штемпель. «Тоді мене однаково повісять», каже він і більше нічого не говорить." }
+        },
+        {
+          "label": { "en": "Snatch the die off the bench", "uk": "Вихопити штемпель із верстака" },
+          "approach": "thievery", "stake": "wound", "gives": "won", "risks": "suspected",
+          "good": { "en": "It is in your hand before he can reach it, old and cracked and still warm. Without it he is just a boy with a bucket.", "uk": "Штемпель у вас у руці раніше, ніж він устигає сягнути, старий, тріснутий і ще теплий. Без нього це просто хлопець із відром." },
+          "bad": { "en": "He gets there first, there is a tug of war, and the die lands on your foot. He keeps it, and now he is afraid of you.", "uk": "Він устигає першим, зчиняється перетягування, і штемпель падає вам на ногу. Він лишає його собі, а тепер ще й боїться вас." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Next morning the apprentice is at the market again, buying bread with shiny coins. When he sees you he hesitates, but does not run: there are small brothers and sisters waiting, and the bread is paid for.",
+        "uk": "Наступного ранку учень знову на торгу, купує хліб блискучими монетами. Побачивши вас, він вагається, але не тікає: удома чекають менші брати й сестри, а хліб уже оплачено."
+      },
+      "options": [
+        {
+          "label": { "en": "Weigh one of his coins in front of him", "uk": "Зважити його монету в нього на очах" },
+          "stake": "time", "gives": "opened", "needs": "clue",
+          "good": { "en": "You lay one of his coins on one palm and a good one on the other. He watches, and you see him understand that you know.", "uk": "Ви кладете його монету на одну долоню, а справжню на другу. Він дивиться, і ви бачите, як до нього доходить, що ви знаєте." }
+        },
+        {
+          "label": { "en": "Ask him straight where his coins come from", "uk": "Спитати навпростець, звідки в нього монети" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "It all comes out in a rush: the sweepings, the old die, the master saying the clippings were his wages, the mouths at home.", "uk": "Усе вихоплюється одним духом: змітки, старий штемпель, майстер, що назвав обрізки його платнею, голодні роти вдома." },
+          "bad": { "en": "He shouts back that it is honest silver, which is true, and the whole row hears it. Now the market knows the coiner is being hunted.", "uk": "Він кричить у відповідь, що срібло чесне, і це правда, а чує весь ряд. Тепер торг знає, що на карбувальника полюють." }
+        },
+        {
+          "label": { "en": "Walk him home and carry the bread", "uk": "Провести його додому й понести хліб" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "On the way he talks about his brothers and sisters and the price of bread, and not once about coins. It is a long walk for so little bread.", "uk": "Дорогою він розповідає про братів і сестер та про ціну хліба, і ні разу про монети. Задовга дорога для такої дрібки хліба." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The guild hall is boiling. The head of the guild wants the coiner in chains; the mint master has arrived in a fury because someone said the word “mint” out loud; the sergeant stands at the door with his paper. The crowd has pushed the apprentice to the front, bucket and all.",
+        "uk": "У цеховій залі кипить. Голова цеху хоче закувати карбувальника в кайдани; майстер монетного двору прибіг лютий, бо хтось уголос сказав «монетний двір»; наглядач стоїть у дверях зі своїм папером. Натовп виштовхнув учня наперед, разом із відром."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep the merchants from rushing the boy", "uk": "Не дати купцям накинутися на хлопця" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "You get them to sit down, which in a guild hall is half the battle. Nobody touches the apprentice, though everybody stares at him.", "uk": "Ви змушуєте їх сісти, а в цеховій залі це вже пів справи. Учня ніхто не чіпає, хоча витріщаються всі." },
+          "bad": { "en": "Someone grabs the bucket, someone else the boy's collar, and the hall turns into a market brawl. The merchants blame you for standing in the middle of it.", "uk": "Хтось хапає відро, хтось хлопця за комір, і зала перетворюється на базарну бійку. Купці винуватять вас, бо ви стояли посередині." }
+        },
+        {
+          "label": { "en": "Get the master to weigh his own sweepings", "uk": "Попросити майстра зважити власні змітки" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "He weighs the clippings from the bucket, then a light coin, then says nothing at all. He knows his own silver.", "uk": "Він зважує обрізки з відра, потім легку монету, а тоді зовсім замовкає. Своє срібло він знає." }
+        },
+        {
+          "label": { "en": "Hide the apprentice behind your backs", "uk": "Сховати учня за своїми спинами" },
+          "approach": "evasion", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "In the crush the boy slips behind you and stays there. The merchants shout at the empty space where he stood.", "uk": "У тисняві хлопець прошмигує вам за спини й там і лишається. Купці кричать на порожнє місце, де він щойно стояв." },
+          "bad": { "en": "The boy hides, the crowd shoves, and an elbow finds your ribs. Everyone saw where he went.", "uk": "Хлопець ховається, натовп пхається, і чийсь лікоть знаходить ваші ребра. А куди він подівся, бачили всі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The heap of coins lies on the table again, the mint master's bucket beside it, the apprentice between them. The head of the guild wants a culprit, the master his good name, the sergeant something to write on his paper. Everyone has lost a little silver, and nobody yet knows how much.",
+      "uk": "Купа монет знову лежить на столі, поруч відро майстра, а між ними учень. Голова цеху хоче винного, майстер свого доброго імені, наглядач хоч щось для свого паперу. Кожен утратив трохи срібла, і ніхто ще не знає, скільки саме."
+    },
+    "options": [
+      { "label": { "en": "Settle the loss: silver back by weight, and no rope", "uk": "Розкласти збитки: срібло назад на вагу, і без шибениці" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Get the master to own that he paid in sweepings", "uk": "Умовити майстра визнати, що платив змітками" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Hand over the boy and his coins, and take the reward", "uk": "Видати хлопця разом із монетами й узяти нагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The silver is honest, so it goes back by weight: each stall gets its share of the clippings, and from now on the master pays his apprentice in coin. The old die goes into the furnace with everyone watching. The guild pays you, and the sergeant crosses a line off his paper.", "uk": "Срібло чесне, тож його повертають на вагу: кожна ятка дістає свою частку обрізків, а майстер відтепер платить учневі монетою. Старий штемпель кидають у горно на очах у всіх. Цех вам платить, а наглядач викреслює рядок зі свого паперу." },
+    "part": { "en": "The light coins are melted, the die is broken, and the market stays open. The apprentice is put out of the mint, but not in chains. The guild pays you less than promised: half the loss, it says, is still its own.", "uk": "Легкі монети переплавляють, штемпель ламають, і торг лишається відкритим. Учня виганяють із монетного двору, але не в кайданах. Цех платить менше, ніж обіцяв: половина збитків, кажуть, однаково лягла на нього." },
+    "fail": { "en": "Nobody agrees on anything. The sergeant takes the apprentice, the mint master takes offence, the guild takes back its promise to pay. The market is shut for a time, and the merchants blame you for every empty stall.", "uk": "Ніхто ні на що не погоджується. Наглядач забирає учня, майстер забирає свою образу, цех забирає обіцянку заплатити. Торг на якийсь час закривають, і купці звинувачують вас у кожній порожній ятці." },
+    "dark": { "en": "The boy goes out between the sergeant's men, and you go out with the reward. The merchants are pleased, the master is pleased his name is clean. In the lane behind the market, children wait for bread that nobody brings.", "uk": "Хлопця виводять між наглядачевими людьми, а ви виходите з нагородою. Купці вдоволені, майстер радий, що його ім'я чисте. У провулку за торгом діти чекають на хліб, якого ніхто не принесе." },
+    "refused": { "en": "You leave the merchants to their coins. On your way out of town someone gives you change, new and shiny, and when you weigh it on your palm it is just a little too light.", "uk": "Ви лишаєте купців із їхніми монетами. Дорогою з міста вам дають решту, новеньку й блискучу, і коли ви зважуєте її на долоні, вона трохи надто легка." }
+  }
+}

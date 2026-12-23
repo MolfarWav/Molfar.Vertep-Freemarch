@@ -5,9 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import * as L from "@/shared/land.js";
 import { attrRows, companionOf, derivedOf, fameView, figureOf, kindOf, kitOf, partyFigure, perkById, perkTiles, rankOf, sheetOf, skillRows, titleRows, type Kind, type Kit } from "@/game/hero";
 import { loadPictures, usePictures } from "@/game/pictures";
-import { SAVE_ID, closeSheetView, openSheet, personName, saveNow, setSheetTab, useGame, type SheetTab } from "@/game/store";
-import { call } from "@/lib/api";
-import { fileName } from "@/shared/export.js";
+import { SAVE_ID, closeSheetView, openSheet, personName, setSheetTab, useGame, type SheetTab } from "@/game/store";
 import { currentLang, useT } from "@/lib/i18n";
 import { useBackClose } from "@/lib/use-back-close";
 import { xpView } from "@/lib/xp";
@@ -17,6 +15,7 @@ import { InfoPopup } from "@/ui/InfoPopup";
 import { PlateButton } from "@/ui/PlateButton";
 import { Icon } from "@/ui/icons";
 import { SheetIcon } from "@/ui/hero/art";
+import { isSpell, spellPages } from "@/game/spellbook";
 import { Card } from "@/ui/hero/Card";
 import { Bag, Belt, Doll, type Figure3, type Sel } from "@/ui/hero/Doll";
 import { BondsTab, ProfileTab, SoulTab } from "@/ui/hero/Story";
@@ -189,41 +188,6 @@ function Fame() {
           <span>{f.ahead.map(fx).join(" · ")}</span>
         </div>
       )}
-    </section>
-  );
-}
-
-/** The campaign as one Roleplay world package (plugins/export): the world is saved first, the export plugin
- *  builds the package from the save's files, and the browser downloads it as `<world>.vertep-world.json`, the way the
- *  encyclopedia's admin screen downloads a pack. Nothing goes anywhere else; the player imports the file in Roleplay. */
-function ExportToRoleplay() {
-  const t = useT();
-  const [busy, setBusy] = useState(false);
-  const [note, setNote] = useState("");
-  const go = async () => {
-    setBusy(true);
-    setNote("");
-    try {
-      await saveNow();
-      const pkg = await call<Record<string, unknown>>("GET", `/export/${SAVE_ID}/roleplay`);
-      const blob = new Blob([JSON.stringify(pkg)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = fileName(pkg);
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    } catch (e) {
-      setNote(t("hero.export.failed", { why: String((e as Error)?.message || e) }));
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <section className="hs-blk hs-export">
-      <h3>{t("hero.export")}</h3>
-      <p className="km-note">{t("hero.export.how")}</p>
-      <button type="button" className="btn" disabled={busy} onClick={() => void go()}>{busy ? t("hero.export.busy") : t("hero.export.go")}</button>
-      {note && <p className="km-note">{note}</p>}
     </section>
   );
 }
@@ -405,7 +369,7 @@ function Perks({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
   const t = useT();
   const g = useGame();
   const lang = currentLang();
-  const tiles = perkTiles(g.st, me.who);
+  const tiles = perkTiles(g.st, me.who).filter((p) => p.kind === "pick" || !isSpell(p.id)); // the spells have a book of their own
   // the world actives that wait for their day or week are drawn dimmer
   const cooling = new Set(me.kind === "person" ? [] : (L.worldActives(g.st) as { id: string; ready: boolean }[]).filter((a) => !a.ready).map((a) => a.id));
   return (
@@ -429,6 +393,38 @@ function Perks({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
           ),
         )}
       </div>
+    </section>
+  );
+}
+
+/** The spell book: a page for every school the hero knows a spell of, what is still to learn drawn dim. */
+function Spells({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
+  const t = useT();
+  const g = useGame();
+  const lang = currentLang();
+  const learned = perkTiles(g.st, me.who).flatMap((p) => (p.kind === "active" ? [p] : []));
+  const pages = spellPages(learned.map((p) => p.id), true);
+  if (!pages.length) return null;
+  const resting = new Set(learned.filter((p) => p.resting).map((p) => p.id));
+  return (
+    <section className="hs-blk hs-book">
+      <h3>{t("battle.book")}</h3>
+      {pages.map((page) => (
+        <div key={page.school} className="hs-page" style={{ ["--c" as string]: hueOf(page.school) }}>
+          <span className="hs-school"><SheetIcon id={page.school} size={26} />{(L.SKILL_NAMES as any)[page.school][lang]}</span>
+          <div className="hs-perks">
+            {page.spells.map((s) => {
+              const name = perkById(s.id).name[lang];
+              return (
+                <button key={s.id} type="button" className={`hs-pk active${s.known ? (resting.has(s.id) ? " resting" : "") : " unlearned"}`} onClick={() => onPick({ k: "perk", id: s.id })} aria-label={s.known ? name : t("hero.spell.later", { name, n: s.rank })} title={s.known ? name : t("hero.spell.later", { name, n: s.rank })}>
+                  <span className="hs-ico"><SheetIcon id={s.id} size={40} /></span>
+                  <span className="hs-bd" aria-hidden="true">{s.rank}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
@@ -524,8 +520,8 @@ export function HeroView({ phone, onClose, person, section = "hero" }: { phone: 
       <Numbers me={me} onPick={setSel} />
       <Skills me={me} onPick={setSel} />
       <Perks me={me} onPick={setSel} />
+      <Spells me={me} onPick={setSel} />
       {me.kind === "hero" && <Fame />}
-      {me.kind === "hero" && <ExportToRoleplay />}
       {me.kind !== "person" && <Titles me={me} />}
     </>
   );

@@ -1,0 +1,204 @@
+{
+  "id": "the-wives-go-to-the-diggings",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The wives march on the diggings", "uk": "Жінки йдуть по копачів" },
+  "asker": { "en": "A woman at the head of a line of women", "uk": "Жінка на чолі жіночої валки" },
+  "trouble": {
+    "en": "Our men went to dig a canal and not one has sent so much as a knot in a string. We are going to fetch them, children and rolling pins and all, and that booby with the barrier says a crowd may not pass.",
+    "uk": "Наші чоловіки пішли копати канал, і жоден не переказав навіть півслова. Йдемо забирати, з дітьми та качалками, а отой йолоп біля колоди каже, що гуртом проходити не велено."
+  },
+  "truth": {
+    "en": "A contractor has cheated the diggers of their pay. They are ashamed to go home empty-handed and keep digging in the hope that it will come right.",
+    "uk": "Підрядник обдурив копачів із платнею. Їм соромно вертатися з порожніми руками, і вони копають далі, сподіваючись, що якось владнається."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A pole lies across the road. Behind it a guard sergeant sweats and repeats that assemblies need a permit. Facing him, third from the left, stands a stout woman with a ladle. He is careful not to look there.",
+        "uk": "Упоперек шляху лежить колода. За нею пітніє десятник варти й торочить, що на збіговиська треба грамоту. Навпроти, третя зліва, стоїть огрядна молодиця з ополоником. У той бік він старанно не дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw the women up as an orderly column", "uk": "Вишикувати жінок у смирну колону" },
+          "approach": "tactics", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "Four abreast and silent, they are no longer a crowd but a column. He has no rule about columns and raises the pole.", "uk": "По чотири в ряд і мовчки це вже не збіговисько, а стрій. Про стрій у нього нічого не сказано, і колода піднімається." },
+          "bad": { "en": "Who stands in front turns out to matter enormously. The column fights itself before it reaches the pole.", "uk": "Виявляється, страшенно важливо, хто стане спереду. Колона б'ється сама з собою, ще не дійшовши до колоди." }
+        },
+        {
+          "label": { "en": "Point out his own wife to him", "uk": "Показати десятникові його власну жінку" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "“I had noticed,” he says wretchedly. She waves the ladle. He lifts the pole and asks her whether there is any dinner at home.", "uk": "«Та бачу», каже він нещасно. Вона махає ополоником. Колода їде вгору, а він питає, чи вдома є щось на обід." }
+        },
+        { "label": { "en": "Leave the sergeant and the wives to it", "uk": "Хай десятник сам воює з молодицями" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Past the pole the road gives out into stubble and dry ditches. The smallest children ride on bundles and whine for drink. The leader says they will walk till they drop, and two of them are dropping.",
+        "uk": "За колодою шлях губиться в стерні та сухих рівчаках. Найменші їдуть на клунках і скиглять, пити хочуть. Ватажка каже, що йтимуть, доки не попадають, і двоє вже падають."
+      },
+      "options": [
+        {
+          "label": { "en": "Find water and wild roots for supper", "uk": "Знайти воду й корінці на вечерю" },
+          "approach": "survival", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "A spring under the willows and a basket of parsnips. The leader tastes one and hands you the second spoon.", "uk": "Під вербами джерело, а поряд пастернак, хоч кошиком бери. Ватажка куштує й простягає вам другу ложку." },
+          "bad": { "en": "The roots turn out bitter enough to make a grandmother swear.", "uk": "Корінці такі гіркі, що лається навіть найстарша баба." }
+        },
+        {
+          "label": { "en": "Send the boys up a mound to spot the camp", "uk": "Послати хлопчаків на курган виглядати табір" },
+          "approach": "tactics", "stake": "standing", "gives": "lead", "risks": "noticed",
+          "good": { "en": "They count the cooking fires: one for every ten men, and very small. Nobody well paid cooks on such a fire.", "uk": "Вони лічать багаття: одне на десяток, і всі миршаві. За доброї платні на такому не варять." },
+          "bad": { "en": "The boys light a signal of their own, and the whole plain learns where the wives are.", "uk": "Хлопчаки розпалюють власний сигнальний вогонь, і вся рівнина дізнається, де жіноцтво." }
+        },
+        {
+          "label": { "en": "Buy a cartload of loaves from a farmer", "uk": "Купити в хуторянина віз паляниць" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "The farmer throws in a cheese and looks over the column twice for a familiar rolling pin.", "uk": "Хуторянин докидає головку сиру й двічі озирає валку, чи нема знайомої качалки." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The camp: huts of turf, heaps of clay, and not a man to be seen. Washing hangs abandoned, a spoon still turns in a kettle. Word of the wives has run ahead of them.",
+        "uk": "Табір: дернові курені, гори глини й жодного чоловіка. Сорочки покинуті на тинах, у казані ще крутиться ополоник. Чутка про жінок прибігла раніше за жінок."
+      },
+      "options": [
+        {
+          "label": { "en": "Whistle up the camp dog and follow it", "uk": "Підсвиснути табірного пса й піти за ним" },
+          "approach": "bestiary", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "A dog knows who drops crusts. It trots to the drying shed and wags at a wall of sacks.", "uk": "Пес знає, хто кидає шкоринки. Дріботить до сушарні й крутить хвостом перед стіною з лантухів." },
+          "bad": { "en": "It was not a camp dog, or not one that cares for strangers. You climb a clay heap in haste.", "uk": "Пес виявляється не табірний або не гостинний. На купу глини ви злітаєте дуже прудко." }
+        },
+        {
+          "label": { "en": "Bang a lid and call them to porridge", "uk": "Загрюкати покришкою й гукнути на кашу" },
+          "approach": "survival", "stake": "time", "gives": "heard", "risks": "noticed",
+          "good": { "en": "Hunger wins. Three heads come out of the clay and ask, very low, whether their wives have come.", "uk": "Голод бере гору. З-за глини визирають три голови й пошепки питають, чи їхні жінки теж тут." },
+          "bad": { "en": "The diggers know their cook's knock, and this is not it.", "uk": "Копачі знають, як стукає їхній кухар, а це не той стукіт." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Behind the sacks sit a dozen men, thin as rakes. One is plaiting a straw doll. They have been paid in notches on a stick, they say, and the sticks are to be redeemed when the water runs.",
+        "uk": "За лантухами сидить з дюжину чоловіків, худих, як тички. Один плете солом'яну ляльку. Платять їм, кажуть, зарубками на паличці, а паличку викуплять, коли піде вода."
+      },
+      "options": [
+        {
+          "label": { "en": "Borrow one man's notched stick", "uk": "Взяти в одного паличку з зарубками" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Half the stick has been shaved and smeared with clay to look old. Somebody has been making notches disappear.", "uk": "Пів палички зістругано й замазано глиною, щоб не впадало в око. Зарубки хтось поволі краде." }
+        },
+        {
+          "label": { "en": "Tell them what their children ate today", "uk": "Розказати, що нині їли їхні діти" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "rift",
+          "good": { "en": "The doll maker stops plaiting. He asks whether the youngest has teeth yet, and nobody laughs.", "uk": "Той, що з лялькою, покидає плести. Питає, чи в найменшого вже є зуби, і ніхто не сміється." },
+          "bad": { "en": "He hears a reproach and turns to the wall, and the others turn with him.", "uk": "Він чує в цьому докір і відвертається до стіни, а за ним і решта." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The wives ring the camp. A man climbs backwards out of a privy window into the arms of his mother-in-law. Under her questions it comes out that they are paid in notches on a stick, to be redeemed some day.",
+        "uk": "Жінки беруть табір у кільце. Якийсь бідака задом вилазить з віконця нужника просто в обійми тещі. На допиті з'ясовується, що платять їм зарубками на паличках, а срібло колись потім."
+      },
+      "options": [
+        {
+          "label": { "en": "Pull the son-in-law out of her grip", "uk": "Відбити зятя в тещі" },
+          "approach": "tactics", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "Grateful, he hands you his stick and shows which notches were shaved away last week.", "uk": "З удячності він тицяє вам свою паличку й показує, котрі зарубки минулого тижня зістругано." },
+          "bad": { "en": "The mother-in-law does not let go of anything, and now she has a sleeve of yours as well.", "uk": "Теща зроду нічого не випускала, і тепер у неї є ще й ваш рукав." }
+        },
+        {
+          "label": { "en": "Sit on a barrow and hear him out", "uk": "Сісти на тачку й вислухати бідаку" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He would rather dig until he is old, he says, than walk into his yard with a stick.", "uk": "Він радше копатиме до старості, каже, ніж зайде у власний двір із самою паличкою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The contractor comes out in a clean coat, expecting a foreman, and finds a committee: the woman with the pin, the woman with the ladle and a grandmother. He offers them one stool.",
+        "uk": "Підрядник виходить у чистому жупані, гадаючи, що прийшов артільний старший, а там ціла комісія: молодиця з качалкою, друга з ополоником і баба. Він пропонує їм один ослінчик."
+      },
+      "options": [
+        {
+          "label": { "en": "Have him count the notches out loud", "uk": "Хай вголос перерахує зарубки" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He reaches forty and the grandmother, who was counting too, says he skipped a whole ten. He sits on the stool himself.", "uk": "Він доходить до сорока, а баба, яка лічила разом, каже, що десяток він проскочив. Ослінчик дістається йому самому." },
+          "bad": { "en": "He counts so sweetly and so fast that two of the committee begin to nod.", "uk": "Лічить так солодко й прудко, що двоє з комісії вже кивають." }
+        },
+        {
+          "label": { "en": "Unleash the whole column on his questions", "uk": "Напустити на нього всю валку із запитаннями" },
+          "needs": "ally", "stake": "time", "gives": "won",
+          "good": { "en": "The leader gives the word at your nod. Sixty voices ask him one thing each, and he answers several wrongly.", "uk": "Ватажка ловить ваш кивок і дає знак. Шістдесят голосів питають кожен своє, і він кілька разів бреше невпопад." }
+        },
+        {
+          "label": { "en": "Peek under the lid of his money chest", "uk": "Зазирнути під віко його скрині" },
+          "approach": "thievery", "stake": "wound", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The wages are there, in bags, each with a gang's mark. He has only been in no hurry.", "uk": "Платня лежить там у мішечках з мітками артілей. Він просто не квапиться." },
+          "bad": { "en": "The lid drops on your fingers and you introduce yourself to the camp at the top of your voice.", "uk": "Віко ляпає по пальцях, і ви знайомитеся з табором на все горло." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Evening. Wives on one side of the fire, husbands on the other, clay up to their ears. The women think they have been forgotten. The men think of what they have not brought home. Neither side speaks first.",
+        "uk": "Вечір. По один бік вогнища жінки, по другий чоловіки, по вуха в глині. Ті думають, що про них забули. Ці думають про те, чого не принесли. Першим не озивається ніхто."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the wives who is sitting on the wages", "uk": "Розповісти жінкам, хто притримав платню" },
+          "needs": "truth", "stake": "standing", "gives": "deal",
+          "good": { "en": "The ladle turns away from the husbands and points, slowly, at the clean coat.", "uk": "Ополоник відвертається від чоловіків і поволі націлюється на чистий жупан." }
+        },
+        {
+          "label": { "en": "Get one man to say it to his wife", "uk": "Умовити одного сказати жінці самому" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "rift",
+          "good": { "en": "“I have no money,” he says. “I have a child with a cough,” she says, “and no husband.” He crosses the fire.", "uk": "«Грошей нема», каже він. «У дитини кашель, а батька нема», каже вона. Він переступає через жар." },
+          "bad": { "en": "He begins with her mother, for courage, and the courage is wasted.", "uk": "Для хоробрості він починає з тещі, і на ній уся хоробрість і кінчається." }
+        },
+        {
+          "label": { "en": "Set one kettle between them both", "uk": "Поставити посередині спільний казан" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "Hands meet at the ladle. By the second bowl somebody is being told off about his boots, fondly.", "uk": "Руки зустрічаються біля черпака. За другою мискою когось уже лагідно лають за чоботи." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The contractor has ordered a mule saddled. The wives are looking at him, the husbands at the wives, and everyone at you, as the only people there who are not married to anybody present.",
+      "uk": "Підрядник звелів сідлати мула. Жінки дивляться на нього, чоловіки на жінок, а всі разом на вас, бо ви тут єдині, хто ні з ким із присутніх не одружений."
+    },
+    "options": [
+      { "label": { "en": "Pen him in his tent until he pays", "uk": "Замкнути його в наметі, доки не розщедриться" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Take the men home with his written promise", "uk": "Забрати чоловіків додому з його розпискою" }, "kind": "safe" },
+      { "label": { "en": "Take his silver and hold the mule for him", "uk": "Узяти його срібло й притримати йому стремено" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Barrows at the back flap, women at the front, grandmother on the roof pole. He holds out till the soup smell reaches him, then counts out every bag. The column goes home with husbands in the middle, carrying the children.",
+      "uk": "Ззаду тачки, спереду жінки, баба вмощується на жердині намету. Він тримається, доки не зачуває юшки, тоді відраховує кожен мішечок. Валка рушає додому, чоловіки посередині несуть дітей."
+    },
+    "part": {
+      "en": "He puts his mark on a paper promising payment by instalments, and pays the first at once, a small one. The men shoulder their spades and go home a little less ashamed. The leader says she will come back for the rest, with more friends.",
+      "uk": "Він ставить хрестик під обіцянкою платити частинами й першу, худеньку, віддає зразу. Чоловіки закидають заступи на плечі й ідуть додому вже не такі присоромлені. Ватажка каже, що по решту прийде з кумами."
+    },
+    "fail": {
+      "en": "The tent has two doors. He leaves by the other on a fresh mule, chest and all. The wives turn their pins on the nearest people available, and you retire along the unfinished canal at a smart pace.",
+      "uk": "Намет виявляється з двома виходами. Він тікає другим на свіжому мулі разом зі скринею. Качалки повертаються до тих, хто ближче, і ви бадьоро відступаєте вздовж недокопаного каналу."
+    },
+    "dark": {
+      "en": "The mule trots off and your purse hangs low. Behind you sixty women are still looking for him behind the sacks. The men go back to digging, since somebody, surely, will come and pay them.",
+      "uk": "Мул трюхикає геть, а ваш гаманець відтягує пояс. Позаду шістдесят жінок досі шукають його за лантухами. Чоловіки знов беруться за заступи, бо ж хтось колись прийде й розрахується."
+    },
+    "refused": {
+      "en": "You go round the pole by the ditch. For a long stretch you can hear the sergeant quoting regulations, and then one clang of a ladle.",
+      "uk": "Ви обходите колоду ровом. Ще довго чути, як десятник цитує устав, а тоді один дзвінкий удар ополоником."
+    }
+  }
+}

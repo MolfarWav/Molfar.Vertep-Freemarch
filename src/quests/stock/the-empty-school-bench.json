@@ -1,0 +1,158 @@
+{
+  "id": "the-empty-school-bench",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Nine funerals of one aunt", "uk": "Дев'ять похоронів однієї тітки" },
+  "asker": { "en": "A teacher with a slate and no pupils", "uk": "Учитель, що лишився без учнів" },
+  "trouble": {
+    "en": "By noon my pupils are gone, every day, one after another: a tooth, a belly, a dying aunt. The council will shut the school over empty benches. Find out where they go.",
+    "uk": "До полудня мої учні зникають, і так щодня: то зуб, то живіт, то тітка помирає. За порожні лави рада закриє школу. Дізнайтеся, куди вони тікають."
+  },
+  "truth": {
+    "en": "The children work half a day in a flax shed. They pay his wages themselves, since the council long ago stopped, and they did not want him to leave.",
+    "uk": "Діти пів дня працюють у лляній повітці. Вони самі платять йому жалування, бо рада давно перестала, а вони не хотіли, щоб він поїхав."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The morning lesson begins with a full room and a cheerful noise. Before the sun is high a small boy rises, clutches his jaw and leaves. A girl follows, to a dying aunt. The teacher chalks each one up and wishes the aunt better, sincerely.",
+        "uk": "Ранковий урок починається з повною кімнатою й веселим гамом. Ще сонце не припекло, а хлопчик уже хапається за щелепу й виходить. За ним дівчинка, бо тітка помирає. Учитель записує кожного й щиро зичить тітці одужання."
+      },
+      "options": [
+        {
+          "label": { "en": "Go through his list of excuses", "uk": "Перечитати його список відмовок" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The same aunt has died nine times. The excuses also take turns, neatly, as though someone had drawn up a rota.", "uk": "Та сама тітка помирала вже дев'ять разів. А відмовки чергуються так охайно, наче хтось склав розклад." },
+          "bad": { "en": "The slate has been wiped with a sleeve so often that you read one grey cloud until your eyes ache.", "uk": "Дошку стільки разів витирали рукавом, що ви до різі в очах читаєте саму сіру хмару." }
+        },
+        {
+          "label": { "en": "Follow the toothache at a distance", "uk": "Піти назирці за зубним болем" },
+          "approach": "stealth", "stake": "wound", "gives": "lead", "risks": "noticed",
+          "good": { "en": "The jaw heals at the first corner. The patient trots, whistling, toward the long sheds by the pond.", "uk": "За першим же рогом щелепа гоїться. Хворий підстрибом, насвистуючи, чеше до довгих повіток біля ставка." },
+          "bad": { "en": "He climbs a fence. You climb it too, less gracefully, and it keeps part of your knee.", "uk": "Він перелазить через тин. Ви теж, не так спритно, і тин лишає собі шкірку з вашого коліна." }
+        },
+        { "label": { "en": "Say that schoolboys are no affair of yours", "uk": "Сказати, що школярі не ваш клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By the pond the flax shed rattles with breakers. Dust hangs in the doorway. The dog on the chain knows every child in the village and nobody else. From inside comes a chant that sounds very like the times table.",
+        "uk": "Біля ставка гуркоче тіпальнями лляна повітка. У дверях стовпом стоїть кострица. Пес на ланцюзі знає в обличчя всю сільську дітлашню й більше нікого. Зсередини долинає наспів, дуже схожий на таблицю множення."
+      },
+      "options": [
+        {
+          "label": { "en": "Make friends with the dog", "uk": "Задобрити пса" },
+          "approach": "taming", "stake": "time", "gives": "inside", "risks": "shaken",
+          "good": { "en": "He accepts an ear scratch and lies across your boots. The door is now yours to walk through.", "uk": "Пес приймає чухання за вухом і лягає вам на чоботи. Двері тепер вільні." },
+          "bad": { "en": "He is a dog of principle. His barking brings the whole shed out, and your trouser leg stays with him.", "uk": "Пес попався принциповий. На гавкіт вибігає вся повітка, а холоша лишається йому." }
+        },
+        {
+          "label": { "en": "Pass yourselves off as flax buyers", "uk": "Назватися скупниками льону" },
+          "approach": "deceit", "stake": "standing", "gives": "honest", "risks": "suspected",
+          "good": { "en": "A solemn child shows you the bales and names a price firmly. She says the money is already spoken for.", "uk": "Поважне дитя показує паки й твердо править ціну. Гроші, каже, уже мають своє призначення." },
+          "bad": { "en": "They hand you a bundle and ask you to judge the fibre. You judge it to be straw.", "uk": "Вам дають жмут і просять оцінити волокно. Ви оцінюєте його як солому." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On an upturned tub sits the cashier, aged ten, with flax in her plaits and a box of coppers on her knees. Behind her the others beat stalks. She counts into small cloth bags and ties one apart from the rest, with a red thread.",
+        "uk": "На перевернутих ночвах сидить касирка років десяти, з костричинням у косах і скринькою мідяків на колінах. За спиною гупають тіпальні. Вона сиплє монети в торбинки й одну перев'язує окремо червоною ниткою."
+      },
+      "options": [
+        {
+          "label": { "en": "Borrow a look at the bag with red thread", "uk": "Зазирнути в торбинку з червоною ниткою" },
+          "approach": "thievery", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "A slip inside, in careful round letters: “Teacher's wages. From the council. Do not tell.”", "uk": "Усередині папірець, старанними круглими літерами: «Учителю жалування. Ніби від ради. Мовчати»." },
+          "bad": { "en": "She slaps your hand with the lid and announces the fact. Work stops, and twenty pairs of eyes weigh you.", "uk": "Вона б'є вас по руці віком і голосно про це сповіщає. Тіпальні стихають, двадцять пар очей вас зважують." }
+        },
+        {
+          "label": { "en": "Offer to break flax while she talks", "uk": "Стати до тіпальні, щоб розговорилася" },
+          "stake": "wound", "gives": "heard",
+          "good": { "en": "The breaker pinches. By the second sheaf she says the teacher once talked of leaving, because of money, and then he got money.", "uk": "Тіпальня прищемлює пальця. На другому снопі вона каже, що вчитель був збирався їхати через гроші, а потім гроші знайшлися." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The cashier has you sit down on a bale. “He thinks the council pays,” she says. “He is proud. If he learns it's us, he will refuse, and then he will go.” The others gather behind her, waiting to hear what you will do.",
+        "uk": "Касирка садовить вас на паку. «Він думає, платить рада», каже. «Він гордий. Дізнається, що ми, то відмовиться, а тоді поїде». Решта стовпилися за її спиною й чекають, що ви вчините."
+      },
+      "options": [
+        {
+          "label": { "en": "Swear the children's own kind of oath", "uk": "Дати клятву за дитячим чином" },
+          "approach": "rites", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "Spit, a pinch of ash and a secret word. You are now of the shed, and they show you every account.", "uk": "Плювок, щіпка попелу й таємне слово. Тепер ви свої, з повітки, і вам показують увесь рахунок." },
+          "bad": { "en": "You get the word wrong. A ruling is made that grown people cannot be trusted with anything.", "uk": "Ви перекручуєте слово. Виноситься вирок, що дорослим нічого довірити не можна." }
+        },
+        {
+          "label": { "en": "Ask where the council's money ought to be", "uk": "Спитати, де ж мають бути гроші від ради" },
+          "stake": "standing", "gives": "wary",
+          "good": { "en": "“Ask the clerk,” she says. “Mention the bridge and he goes pink.” Several children imitate him, very well.", "uk": "«Спитайте писаря», радить вона. «Згадайте йому про міст, то порожевіє». Кілька дітей показують як, і дуже схоже." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The teacher has come after you, holding his slate like a shield. He sees flax in every head of hair and concludes that someone is working his pupils for profit. He is drawing breath to thunder at the whole shed.",
+        "uk": "Учитель прибіг слідом, тримаючи дошку, як щит. Бачить костричиння в кожному чубі й вирішує, що хтось наживається на його учнях. Він уже набирає повні груди, щоб гримнути на всю повітку."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him it is a lesson in the trades", "uk": "Сказати, що це урок ремесел" },
+          "approach": "deceit", "stake": "time", "gives": "ally", "risks": "suspected",
+          "good": { "en": "He is charmed, takes a breaker himself and pinches his thumb. The children hide their bags and sigh with relief.", "uk": "Він розчулений, сам стає до тіпальні й прибиває пальця. Діти ховають торбинки й видихають." },
+          "bad": { "en": "He asks who teaches this lesson. Nobody volunteers, and his eyes stay on you until you fidget.", "uk": "Він питає, хто веде цей урок. Охочих нема, і він надовго зупиняє погляд на вас." }
+        },
+        {
+          "label": { "en": "Steer him home with a promise of answers", "uk": "Відвести додому з обіцянкою все з'ясувати" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "Over his empty soup pot he mentions that his wages lately arrive in coppers, sticky ones.", "uk": "Над порожнім горщиком він згадує, що жалування віднедавна приносять самими мідяками, ще й липкими." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The council clerk works beside the new bridge, which has carved posts and no road on the far side. He has heard of the school. He explains that funds are resting, and lays his elbow across the account book to let them rest.",
+        "uk": "Писар ради сидить біля нового мосту, де стовпчики вже різьблені, а дороги на тому боці ще нема. Про школу він чув. Кошти, пояснює, відпочивають, і кладе лікоть на книгу видатків, щоб їх не будили."
+      },
+      "options": [
+        {
+          "label": { "en": "Slide the account book from under him", "uk": "Витягти книгу з-під його ліктя" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Line after line of school money, each struck through and written again under “bridge, ornaments”.", "uk": "Рядок за рядком шкільні гроші, закреслені й переписані в статтю «міст, оздоби»." },
+          "bad": { "en": "The inkwell comes with the book. He shouts for the watch, and you leave through the reeds, scratched.", "uk": "За книгою їде й каламар. Писар гукає сторожу, і ви тікаєте очеретами, подряпані." }
+        },
+        {
+          "label": { "en": "Read him his own rule on school money", "uk": "Зачитати йому статут про шкільні гроші" },
+          "approach": "lore", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "The rule is old and very clear. He reads it twice, hoping for a comma, and begins to bargain.", "uk": "Статут давній і ясний, як день. Писар читає двічі, шукає рятівну кому й починає торгуватися." },
+          "bad": { "en": "You quote the rule on goose pasture by mistake. He agrees with it warmly.", "uk": "Ви помилково зачитуєте статтю про гусячий випас. Писар гаряче погоджується." }
+        },
+        {
+          "label": { "en": "Bring the dog along for company", "uk": "Привести з собою пса з повітки" },
+          "needs": "inside", "stake": "standing", "gives": "won",
+          "good": { "en": "The dog rests his chin on the desk and gazes. The clerk grows talkative about the bridge at once.", "uk": "Пес кладе морду на стіл і дивиться. Писар одразу стає балакучий щодо мосту." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The council meets under the walnut to close the school. The clerk sits at the end. The teacher stands with his slate, and along the fence, all at once, appear dusty little heads. The eldest councillor asks whether anyone has anything to say.",
+      "uk": "Рада збирається під горіхом закривати школу. Писар сидить скраю. Учитель стоїть із дошкою, а над тином разом виринають припорошені голівки. Найстарший радник питає, чи має хто що сказати."
+    },
+    "options": [
+      { "label": { "en": "Talk the council into paying from the bridge", "uk": "Умовити раду платити з грошей на міст" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Set lessons by morning, flax after noon", "uk": "Зранку навчання, пополудні льон" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The bridge loses its carved acorns and the school gets its wages back. The teacher learns who fed him all this time, blows his nose at length and sets them a sum about it. The council pays your fee, grudging every copper.", "uk": "Міст лишається без різьблених жолудів, а школа вертає своє жалування. Учитель дізнається, хто його годував, довго сякається й задає їм про це задачу. Рада платить вам, оплакуючи кожен мідяк." },
+    "part": { "en": "The school stays open in the mornings. The shed stays busy after noon, now openly, and the teacher takes half of what the children bring and uses the other half to teach them accounts. Your share is a small bag of coins.", "uk": "Школа працює зранку, повітка пополудні, уже не ховаючись. Учитель бере половину дитячого виторгу, а на другій половині вчить їх рахівництва. Вашу пайку зав'язують у невеликий вузлик." },
+    "fail": { "en": "The school is closed by a show of hands. The teacher hears the whole story in the worst order and goes to pack his two shirts. The cashier gives you a look and puts the red thread away in her box.", "uk": "Школу закривають, піднявши руки. Учитель чує всю історію в найгіршому порядку й іде пакувати дві свої сорочки. Касирка дивиться на вас і ховає червону нитку в скриньку." },
+    "refused": { "en": "As you pass the window, a voice inside announces a toothache. The teacher says he is very sorry to hear it, and means it.", "uk": "Коли ви минаєте вікно, усередині хтось оголошує, що болить зуб. Учитель каже, що йому дуже прикро це чути, і таки прикро." }
+  }
+}

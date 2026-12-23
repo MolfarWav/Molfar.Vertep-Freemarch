@@ -1,0 +1,163 @@
+{
+  "id": "the-beggar-who-pays",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The beggar who pays", "uk": "Жебрак, який платить" },
+  "asker": { "en": "A bun seller", "uk": "Торговка бубликами" },
+  "trouble": {
+    "en": "There's a beggar here, and he doesn't beg, he gives. He pushes money into your hand and gives you such a look. He gave me some too. Three people have thrown theirs in the ditch. Who does such a thing? Drive him off before harm comes of it.",
+    "uk": "Тут жебрак сидить, і він не просить, а дає. Тицьне людині гроші в руку й дивиться, аж моторошно. Мені теж дав. Троє вже викинули те срібло в рів, бо хто ж так робить? Проженіть його, поки не дійшло до біди."
+  },
+  "truth": {
+    "en": "He was once the judge here and took bribes. Now he pays back everyone he sentenced. One of them, a stonemason, spent two years in the quarries and hates him still.",
+    "uk": "Колись він був тут суддею й брав хабарі. Тепер повертає гроші всім, кого засудив. Один із них, каменяр, відбув два роки в каменоломні й ненавидить його досі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The beggar sits at the edge of the market, and his bowl is upside down. A ropemaker walks by. The old man jumps up, presses something into his palm and sits down again. The ropemaker turns white and drops the silver in the dust. “That's how a curse is laid,” whispers the bun seller, and asks you to drive the old man away.",
+        "uk": "Жебрак сидить край торгу, і миска в нього перевернута догори дном. Повз іде линвар. Старий схоплюється, втискає йому щось у долоню й сідає назад. Линвар біліє й кидає срібло в порох. «Отак і наврочують», шепоче торговка бубликами й просить вас прогнати старого."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down beside him and hold out a hand", "uk": "Сісти поруч і простягти йому руку" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He looks you in the face for a long time and shakes his head. “I owe you nothing,” he says, and you can hear that it is a relief to him.", "uk": "Він довго дивиться вам в обличчя, тоді хитає головою. «Вам я нічого не винен», каже він, і чути, що йому від цього легше." }
+        },
+        {
+          "label": { "en": "Ask people whom he has given money to", "uk": "Розпитати людей, кому він уже давав" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "The potter, the ropemaker, a poacher's widow, the bun seller. They are neither kin nor friends. And the smith, who held out his hand himself, got nothing.", "uk": "Гончареві, линвареві, вдові браконьєра, торговці. Між собою вони не рідня й не друзі. А коваля, який сам простягав руку, старий обминув." },
+          "bad": { "en": "People here dislike questions about other people's money. Behind your back they already say that you are in it with him.", "uk": "Про чужі гроші тут розпитувати не люблять. За вашою спиною вже кажуть, що ви зі старим у долі." }
+        },
+        { "label": { "en": "Buy a bun and walk on", "uk": "Купити бублик і йти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The potter unties a kerchief and tips silver on the stall. “This is just what they squeezed out of me in court, years ago. To the last copper. How does he know?” The bun seller stops chewing and goes to count her own. The beggar, meanwhile, has dozed off with his head on his bag.",
+        "uk": "Гончар розв'язує хустину й висипає на прилавок срібло. «Тут рівно стільки, скільки з мене здерли колись у суді. До мідяка. Звідки він знає?» Торговка перестає жувати й лізе рахувати своє. Жебрак тим часом задрімав, поклавши голову на торбу."
+      },
+      "options": [
+        {
+          "label": { "en": "Work out who tried them, and when", "uk": "З'ясувати, хто й коли їх судив" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "The years were different and so were the charges, but the judge was the same. “Fat, with rings,” says the potter. “And he always looked past you.”", "uk": "Судили в різні роки й за різне, а суддя був один. «Товстий, у перснях», каже гончар. «І дивився завжди повз тебе»." },
+          "bad": { "en": "Everyone tells his case from the very beginning, with the witnesses and the mother-in-law. Nobody ever gets as far as the judge.", "uk": "Кожен розповідає свою справу з самого початку, зі свідками й тещею. До судді ніхто так і не доходить." }
+        },
+        {
+          "label": { "en": "Slip the bag from under the old man's head", "uk": "Витягти в старого з-під голови торбу" },
+          "approach": "thievery", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "In the bag there is silver in little bundles, and a notebook of names. Nearly all are crossed out. The last is circled three times, and there is no sum beside it.", "uk": "У торбі срібло, розкладене по вузликах, і зшиток з іменами. Майже всі перекреслено. Останнє обведено тричі, і суми біля нього нема." },
+          "bad": { "en": "The bag comes away together with the head. The beggar opens his eyes, and the whole market is looking at you. He only asks you not to mix up the bundles.", "uk": "Торба виїжджає разом із головою. Жебрак розплющує очі, а на вас дивиться весь торг. Старий просить тільки не переплутати вузлики." }
+        }
+      ]
+    },
+    {
+      "only_if": "opened",
+      "scene": {
+        "en": "The bun seller can read, and runs a finger down the notebook. She knows the last name: a stonemason, who lives beyond the gully. He was tried for burning down the moneylender's barn. “He swore he never did it,” she says slowly. “Two years in the quarries. I suppose the old man didn't know what sum to put for that.”",
+        "uk": "Торговка вміє читати й водить пальцем по зшитку. Останнє ім'я вона знає: то каменяр, живе за яром. Його судили за підпал лихваревої комори. «Він божився, що не палив», каже вона повільно. «Два роки каменоломні. Мабуть, старий не знав, скільки за таке написати»."
+      },
+      "options": [
+        {
+          "label": { "en": "Send a boy for the stonemason", "uk": "Послати хлопчиська по каменяра" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "The boy comes back out of breath. The stonemason heard him out, he says, and put down his hammer. Then he thought a bit and picked it up again.", "uk": "Хлопчисько вертається захеканий. Каменяр, каже, вислухав, відклав молот. Тоді подумав і взяв його знову." }
+        },
+        {
+          "label": { "en": "Put the notebook back while the old man sleeps", "uk": "Покласти зшиток назад, поки старий спить" },
+          "approach": "stealth", "stake": "standing", "gives": "ally", "risks": "noticed",
+          "good": { "en": "The notebook goes back under the grey head. The old man does not open his eyes, but he says: “Thank you for not using the ditch.”", "uk": "Зшиток лягає під сиву голову. Старий не розплющує очей, але каже: «Дякую, що не в рів»." },
+          "bad": { "en": "The notebook falls apart, and the whole market chases the leaves. Everyone looks for himself, and everyone who finds himself looks at you.", "uk": "Зшиток розсипається, і аркуші ловить увесь торг. Кожен шукає себе, і кожен, хто знайшов, дивиться на вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You ask the old man straight out, and he makes no excuses. “I was the judge here,” he says. “I took from both sides, and whoever gave more was in the right. Then my son died, and it turned out that nobody takes bribes for that. I sold my house. I'll give back the last of it and go.” His cheeks are hollow and his hands shake. There is one bundle left in the bag.",
+        "uk": "Ви питаєте старого прямо, і він не викручується. «Я був тут суддею», каже він. «Брав з обох боків, а правим виходив той, хто дав більше. Потім у мене помер син, і виявилося, що там не беруть. Хату я продав. Віддам останнє й піду». Щоки в нього запалі, руки тремтять. Вузлик у торбі лишився один."
+      },
+      "options": [
+        {
+          "label": { "en": "Demand that he say this aloud to everybody", "uk": "Зажадати, щоб він сказав це всім уголос" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He gets up, holding on to the stall, and says it, in the voice in which he used to read sentences. The market goes quiet, even the geese.", "uk": "Він підводиться, тримаючись за прилавок, і каже. Голосом, яким колись читав вироки. Торг стихає, навіть гуси." },
+          "bad": { "en": "The old man begins and loses his way at the very first name. All that people hear is you shouting at a beggar.", "uk": "Старий починає й губиться на першому ж імені. Людям чути тільки, що ви кричите на жебрака." }
+        },
+        {
+          "label": { "en": "Buy him some buns and see that he eats them", "uk": "Купити йому бубликів і простежити, щоб з'їв" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "He eats with care, over his palm, so as not to lose the crumbs. With all that silver on his back he has not eaten for three days: it was not his, he says.", "uk": "Він їсть обережно, над долонею, щоб не губити крихт. З торбою срібла за плечима він три дні нічого не їв: срібло ж не його." }
+        },
+        {
+          "label": { "en": "Ask what he expects when it is all given back", "uk": "Спитати, чого він чекає, коли все роздасть" },
+          "approach": "rites", "stake": "time", "gives": "deal", "risks": "shaken",
+          "good": { "en": "He is silent for a long time. “Not forgiveness,” he says at last. “I'd like to be asked, just once, the way I used to ask others. Nobody has done it yet.”", "uk": "Він довго мовчить. «Прощення не чекаю», каже нарешті. «Хай хоч хтось спитає з мене так, як я питав з інших. Досі ніхто не спитав»." },
+          "bad": { "en": "He looks at you as at a judge and waits for the sentence. You have none, and it is hard to be silent under that look.", "uk": "Він дивиться на вас, як на суддю, і чекає вироку. Вироку у вас нема, і мовчати під цим поглядом важко." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "People step aside. The stonemason is coming, broad, grey before his time, with a hammer in his hand. The old man holds out the last bundle. The stonemason does not even look at it. “I never burned that barn,” he says. “And I did two years in the quarries for it. Tell me what they come to in silver. Go on, count. I can wait.”",
+        "uk": "Люди розступаються. Іде каменяр, широкий, сивий не за віком, і в руці в нього молот. Старий простягає йому останній вузлик. Каменяр на срібло й не дивиться. «Я тієї комори не палив», каже він. «А два роки в каменоломні відбув. Порахуй мені їх на гроші. Ну, рахуй. Я почекаю»."
+      },
+      "options": [
+        {
+          "label": { "en": "Step between the hammer and the old man", "uk": "Стати між молотом і старим" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The hammer comes down on the stall. Buns fly all over the market, but every head is whole.", "uk": "Молот падає на прилавок. Бублики розлітаються по всьому торгу, зате всі голови цілі." },
+          "bad": { "en": "The hammer misses, but the stonemason's elbow does not. Your ear rings, but he does not swing a second time.", "uk": "Молот іде повз, а лікоть каменяра ні. У вас дзвенить у вусі, зате вдруге він уже не замахується." }
+        },
+        {
+          "label": { "en": "Let the stonemason have his say", "uk": "Дати каменяреві виговоритися" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He talks of the irons, of his mother, who did not live to see him back, and of the neighbours, who still hide their tinder from him. At that his voice breaks.", "uk": "Він говорить про кайдани, про матір, яка не дочекалася, і про сусідів, які досі ховають від нього кресало. На цьому голос у нього зривається." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "“Drive him off, will you!” shouts the moneylender, the one whose barn it was. He has been shouting it from the start, louder than anyone. The beggar squints at him. “You I owe nothing,” he says. “For that fire it was you who paid me.” It gets so quiet that you can hear a bun rolling off the stall.",
+        "uk": "«Та женіть його вже!» кричить лихвар, той самий, чия комора згоріла. Він кричить це від самого початку, і найгучніше за всіх. Жебрак мружиться на нього. «А вам я нічого не винен», каже він. «За той підпал ви мені самі заплатили». Стає так тихо, що чути, як із прилавка котиться бублик."
+      },
+      "options": [
+        {
+          "label": { "en": "Press the moneylender with questions", "uk": "Притиснути лихваря питаннями" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "The barn was his, he says, so nobody but he had any right to burn it. Then he hears what he has said, and sits down on a basket of geese.", "uk": "Комора, каже він, була його, отже, і палити її мав право тільки він. Тоді чує, що сказав, і сідає просто на кошик із гусьми." },
+          "bad": { "en": "The moneylender recalls who here is in his debt, and begins to name names. Suddenly half the market is angry with you and not with him.", "uk": "Лихвар згадує, хто й скільки йому тут винен, і починає називати імена. Пів торгу раптом сердиться на вас, а не на нього." }
+        },
+        {
+          "label": { "en": "Cut off the moneylender's way out", "uk": "Перекрити лихвареві дорогу з торгу" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "The bun seller moves her stall across without a word, the potter his cart. The moneylender tries one way, then the other, and comes back to the middle.", "uk": "Торговка без слова підсуває прилавок, гончар воза. Лихвар тицяється туди, сюди й вертається на середину." },
+          "bad": { "en": "He dives under the stall, and you after him. Your hand gets trodden on, and he comes out just where he went in.", "uk": "Він пірнає під прилавок, ви за ним. Вам наступають на руку, а вилазить він там само, де й заліз." }
+        },
+        {
+          "label": { "en": "Find the fire in the notebook and read it out", "uk": "Знайти той підпал у зшитку й прочитати вголос" },
+          "stake": "time", "gives": "clue", "needs": "opened",
+          "good": { "en": "There is the sum, and beside it, in the moneylender's hand: “paid in full”. The potter repeats it twice, for those who stand at the back.", "uk": "Сума, а поруч рука лихваря: «сплачено сповна». Гончар повторює це двічі, для тих, хто стоїть далеко." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The stonemason stands with his hammer between the judge and the moneylender, and for the first time he has a choice. The old man bends his head meekly. The moneylender pulls his in. “So who gives me back my years?” asks the stonemason, and for some reason it is you he looks at. So does the market.",
+      "uk": "Каменяр стоїть із молотом між суддею й лихварем, і йому вперше є з кого вибирати. Старий покірно нахиляє голову. Лихвар свою втягує в плечі. «То хто мені верне мої роки?» питає каменяр, а дивиться чомусь на вас. Торг теж."
+    },
+    "options": [
+      { "label": { "en": "Have the judge undo his sentence here and now", "uk": "Просити суддю скасувати вирок тут, при людях" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Call the market together and try the case anew", "uk": "Скликати торг і розсудити ту справу наново" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Get the old man away while the hammer is down", "uk": "Вивести старого з торгу, поки молот опущено" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The sentence is undone in the middle of the market, loudly enough to be heard beyond the gully. The stonemason does not forgive. But he carries the hammer home on his shoulder, and a neighbour asks him for a light, for the first time. The moneylender pays for everything, your trouble too. And the old man turns his bowl the right way up: now he may beg.", "uk": "Вирок скасовують посеред торгу, і то так голосно, щоб чули за яром. Каменяр не прощає. Але додому він несе молот на плечі, і сусід уперше просить у нього вогню. Лихвар платить за все, і за ваш клопіт теж. А старий перевертає свою миску як слід: тепер він може просити." },
+    "part": { "en": "The old man goes off with an empty bag, and nobody runs after him. The stonemason's silver lies on the stall until the market breaks up. He is the last to come back, and he takes it. The bun seller collects a coin for you from everyone who feels easier now, and the moneylender bolts all his doors.", "uk": "Старий іде з порожньою торбою, і ніхто його не наздоганяє. Каменяреве срібло лежить на прилавку, доки торг не розходиться. Каменяр вертається по нього останнім. Торговка збирає для вас по монеті з тих, кому тепер спокійніше, а лихвар замикається на всі засуви." },
+    "fail": { "en": "The hammer falls on the bundle, and silver flies underfoot. In a moment the whole market is on its knees, and the moneylender is nowhere to be seen. The stonemason spits and goes home. The old man looks at the empty cloth: he has given it back, and to nobody. The bun seller meant to thank you, but she is busy under the stall as well.", "uk": "Молот падає на вузлик, і срібло розлітається під ноги. За мить увесь торг навколішки, а лихваря вже не видно. Каменяр плює й іде додому. Старий дивиться на порожню хустину: віддав, а нікому. Торговка хотіла вам подякувати, але теж шукає під прилавком." },
+    "refused": { "en": "It is a good bun, still warm. Behind you somebody throws silver in the ditch again, and the old man climbs down without a word to fetch it.", "uk": "Бублик добрий, ще теплий. Позаду хтось знову викидає срібло в рів, і старий мовчки лізе його діставати." }
+  }
+}

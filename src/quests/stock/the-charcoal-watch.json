@@ -1,0 +1,105 @@
+{
+  "id": "the-charcoal-watch",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Two bowls by the charcoal stack", "uk": "Дві миски коло вугільної купи" },
+  "asker": { "en": "A charcoal burner", "uk": "Вуглепал" },
+  "trouble": {
+    "en": "I must not sleep, and I am asleep on my feet. It is the fever. The stack is smouldering, and if it breaks open the fire will take the whole clearing. Sit by it while I... What was I saying?",
+    "uk": "Мені не можна спати, а я сплю навстоячки. Гарячка. Купа тліє, і як прорве дірку, полум'я піде на всю галявину. Посидьте коло неї, поки я... Що я казав?"
+  },
+  "truth": {
+    "en": "He keeps quiet about having had a helper. The lad got burnt, was told it was his own fault, and left. Now he lies in the bushes near by and watches the stack.",
+    "uk": "Він мовчить про те, що мав помічника. Той обпікся, почув від хазяїна «сам винен» і пішов. Тепер хлопець лежить у кущах неподалік і стежить за купою."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The stack of wood under its turf is taller than a man, smoulders inside and gives off white smoke. The charcoal burner holds on to his spade, teeth chattering. “Watch it with me,” he begs. “If it flares, everything burns down to the stream.” Two bowls stand by the hut. “I am alone here,” he adds, though nobody asked.",
+        "uk": "Купа дров, укрита дерном, вища за людину, тліє всередині й курить білим димом. Вуглепал тримається за лопату й цокотить зубами. «Постережіть її зі мною», просить він. «Бо як спалахне, згорить усе аж до струмка». Коло куреня стоять дві миски. «Сам я тут», додає він, хоч ніхто й не питав."
+      },
+      "options": [
+        {
+          "label": { "en": "Brew him something for the fever", "uk": "Зварити йому зілля від гарячки" },
+          "approach": "herbalism", "stake": "time", "gives": "ally",
+          "good": { "en": "He pulls a face, drinks, pulls a worse one. After a while his spade begins to land where he aims it.", "uk": "Він кривиться, п'є, кривиться ще дужче. А за якийсь час уже влучає лопатою туди, куди цілив." },
+          "bad": { "en": "The brew boils over and drowns the fire. While you light it again the sick man drinks plain water from the kettle and thanks you warmly.", "uk": "Зілля збігає й заливає вогнище. Поки ви розпалюєте знову, хворий випиває з казанка саму воду й щиро дякує." }
+        },
+        {
+          "label": { "en": "Go round the stack and patch the thin spots", "uk": "Обійти купу й залатати тонкі місця" },
+          "approach": "survival", "stake": "wound", "gives": "opened",
+          "good": { "en": "Where the smoke turns blue the turf is thin. You lay fresh sods; the stack grumbles but obeys.", "uk": "Де дим синіє, там дерн тонкий. Ви кладете свіжий, купа бурчить, але слухається." },
+          "bad": { "en": "You put your palm to it to feel if it is warm. It is warm. You do the rest with the other hand.", "uk": "Ви кладете долоню перевірити, чи тепло. Тепло. Далі латаєте другою рукою." }
+        },
+        { "label": { "en": "Decline: fire and fever are no company", "uk": "Відмовитися: з вогнем і гарячкою жарти кепські" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The burner sits down for a rest and is asleep at once, but not silent. “Lay it on the right, I tell you. The right.” Then in quite another voice: “Does it hurt much?” On a branch by the hut a strip of linen is drying, greasy with burn salve. The man himself has not a burn on him.",
+        "uk": "Вуглепал сідає перепочити й одразу засинає, але не мовчить. «Праворуч клади, кажу тобі. Праворуч». Тоді зовсім іншим голосом: «Дуже болить?» На гілці коло куреня сохне полотнина, заяложена маззю від опіків. А сам вуглепал цілий."
+      },
+      "options": [
+        {
+          "label": { "en": "Wake him and ask whose the second bowl is", "uk": "Розбудити його й спитати, чия то друга миска" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“My helper's,” he says, still half in his dream. “Only he left.” Then he wakes entirely and spends a long time looking for something in an empty pocket.", "uk": "«Помічникова», каже він іще зі сну. «Тільки він пішов». Тоді прокидається до кінця й довго шукає щось у порожній кишені." },
+          "bad": { "en": "He starts up on one elbow. “Did I call you to watch a stack or to count crockery?” And he turns his face to the hut wall.", "uk": "Він зривається на лікоть: «Вас покликали купу стерегти чи посуд рахувати?» І відвертається до стіни куреня." }
+        },
+        {
+          "label": { "en": "Do to the stack whatever he mutters in his sleep", "uk": "Робити з купою все, що він бурмоче крізь сон" },
+          "approach": "lore", "stake": "wound", "gives": "clue",
+          "good": { "en": "He may be raving, but the craft in it is sound. Where he says “right”, the turf has indeed sunk. The smoke is white again.", "uk": "Маячня маячнею, а ремесло в ній точне. Де він каже «праворуч», там справді просіло. Дим знову білий." },
+          "bad": { "en": "This time he is running a stack that burnt out last year. You climb where you are told and scorch your calf.", "uk": "Цього разу він порядкує купою, яка прогоріла торік. Ви лізете, куди сказано, і обпікаєте литку." }
+        },
+        {
+          "label": { "en": "Walk round the edge of the clearing", "uk": "Обійти галявину по краю" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "In the bushes with a view of the stack the grass is flattened, and there is half a rusk in it. Somebody has been here a long time, watching.", "uk": "У кущах, звідки видно купу, трава прим'ята й лежить недоїдений сухар. Хтось пробув тут довго й дивився." },
+          "bad": { "en": "The circle turns out wide, with a bog in the middle, and gives you nothing. While you walked, the stack has settled on one side.", "uk": "Коло виходить широке, з болітцем посередині, а користі з нього нема. Поки ви ходили, купа осіла на один бік." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The burner opens his eyes, soaked and clear in the head. “I had a helper. He stepped wrong and got burnt. And I, instead of water, gave him this: your own fault. He tied up his hand and left.” He looks at the two bowls. The stack thuds inside, and the smoke goes from white to blue.",
+        "uk": "Вуглепал розплющує очі, мокрий і при тямі. «Помічник у мене був. Ступив не туди й обпікся. А я йому замість води: сам, кажу, винен. Він зав'язав руку й пішов». Він дивиться на дві миски. Купа глухо бухає, і дим із білого стає синім."
+      },
+      "options": [
+        {
+          "label": { "en": "Call out whoever is sitting in the bushes", "uk": "Гукнути того, хто сидить у кущах" },
+          "stake": "time", "gives": "ally", "needs": "lead",
+          "good": { "en": "The bushes are silent for a long time. Then a lad with a bandaged hand comes out and, without a greeting, goes to feel the turf.", "uk": "Кущі довго мовчать. Тоді звідти виходить хлопець із перев'язаною рукою і, не вітаючись, іде мацати дерн." }
+        },
+        {
+          "label": { "en": "Take the spade from the burner and make him sit", "uk": "Відібрати у вуглепала лопату й посадити його" },
+          "approach": "leadership", "stake": "standing", "gives": "deal",
+          "good": { "en": "He holds on to the handle as long as he can, then lets go. From his log he can see the whole stack, and his advice is good.", "uk": "Він тримається за держак, скільки може, а тоді віддає. З колоди йому видно всю купу, і підказує він до ладу." },
+          "bad": { "en": "“You shan't have it!” You pull, he pulls. He wins, and the whole district will hear of strangers who take spades by force.", "uk": "«Лопати не дам!» Ви тягнете кожен до себе. Перемагає він, і про чужих, що силою відбирають лопати, ще почує вся округа." }
+        },
+        {
+          "label": { "en": "Carry water and wet turf to have in store", "uk": "Наносити води й мокрого дерну про запас" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "The stream is far, there is one bucket, and it leaks. Your arms are half out of their sockets, but everything lies ready to hand.", "uk": "Струмок далеко, відро одне, та й те тече. Ви геть відмотали руки, зате все лежить напохваті." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The top of the stack falls in, and flame leaps from the hole. A lad with a bandaged hand is already dragging wet turf: whether he has just run out of the bushes or was here before, there is no time to ask. The burner takes hold of the other end.",
+      "uk": "Верх купи провалюється, і з діри шугає полум'я. Хлопець із перев'язаною рукою вже тягне мокрий дерн: чи то щойно вибіг із кущів, чи був тут і раніше, розбиратися ніколи. Вуглепал хапається за другий край."
+    },
+    "options": [
+      { "label": { "en": "Close the hole with turf from both sides at once", "uk": "Закрити діру дерном з обох боків водночас" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Run up the ladder and throw a wet blanket over it", "uk": "Вибігти драбиною нагору й накинути мокре рядно" }, "kind": "risk", "approach": "evasion" },
+      { "label": { "en": "Pull the stack apart to save the clearing", "uk": "Розкидати купу, щоб урятувати галявину" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The stack puffs once, twice, and goes quiet. The burner and his helper stand and do not look at each other. “Did you lay it on the right?” “On the right.” “Well laid.” You all sit down to eat, both bowls are in use, and you get the kettle. They pay you from the pot that holds the money for the last stack.", "uk": "Купа пихкає раз, другий і затихає. Вуглепал із помічником стоять і не дивляться один на одного. «Праворуч клав?» «Праворуч». «Добре поклав». Їсти сідають усі разом, обидві миски при ділі, а вам дістається казанок. Платять із горщика, де лежить виторг за минулу купу." },
+    "part": { "en": "Half the wood has gone to ash, but the clearing is whole. The helper rakes out with his good hand what may still be of use, and the burner carries the basket after him. He carries it a long time in silence. “How's the hand?” he asks at last. They give you something from the last sale and would very much like to add a sack of charcoal.", "uk": "Половина дерева пішла попелом, але галявина ціла. Помічник здоровою рукою вигрібає те, що ще згодиться, а вуглепал носить за ним кошик. Довго носить мовчки. «Рука як?» питає він нарешті. Вам дають дещо з минулого виторгу й дуже хочуть дати ще й мішок вугілля." },
+    "fail": { "en": "The flames jump to the hut and then to the dry brush. You get both men out, and nothing else. The clearing burns right down to the stream. On the other bank the burner sits down by his helper and bandages the hand afresh. There is nothing left to pay you with.", "uk": "Полум'я перекидається на курінь, а тоді на сушняк. Ви встигаєте вивести обох, а більше нічого. Галявина вигорає до самого струмка. На тому березі вуглепал сідає коло помічника й наново перев'язує йому руку. Платити вам нема з чого." },
+    "refused": { "en": "You can see the smoke from far away. At first it is white, then blue. After that the road turns, and there is nothing to be seen.", "uk": "Дим видно ще здалеку. Спершу він білий, потім синій. Далі дорога повертає, і вже не видно нічого." }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "the-choir-and-the-false-note",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "One false voice", "uk": "Один фальшивий голос" },
+  "asker": { "en": "A choirmaster with a tuning fork", "uk": "Регент із камертоном" },
+  "trouble": {
+    "en": "Somebody in my choir sings false. I have thrown out four of them and it is still there. The feast is in three days and I am left with nothing but tenors. Find me the culprit.",
+    "uk": "Хтось у моєму хорі фальшивить. Чотирьох я вже вигнав, а воно фальшивить далі. До свята три дні, а в мене самі тенори лишилися. Знайдіть мені того паскудника."
+  },
+  "truth": {
+    "en": "The false voice is his own. He is going deaf, everybody knows it, and nobody will tell him.",
+    "uk": "Фальшивить він сам. Регент глухне, всі це знають, і ніхто не хоче йому сказати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The choirmaster strikes his fork on his knee, holds it to his ear a long time and gives the note. The tenors glance at one another and take it up. Somewhere in the hymn something goes sour, and he hurls his cap.",
+        "uk": "Регент б'є камертоном об коліно, довго тримає біля вуха й дає тон. Тенори перезираються й підхоплюють. Десь посеред співу щось скисає, і він жбурляє шапку об підлогу."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen from behind the closed door", "uk": "Послухати з сіней, за зачиненими дверима" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The tenors are true while they sing by themselves. It goes wrong only when one deeper voice joins to show them how.", "uk": "Доки тенори співають самі, все чисто. Фальш з'являється тільки тоді, коли долучається нижчий голос, щоб показати, як треба." },
+          "bad": { "en": "The door opens outwards, suddenly, and from then on your nose is all you can think about.", "uk": "Двері зненацька розчиняються назовні, і після цього вас цікавить тільки власний ніс." }
+        },
+        {
+          "label": { "en": "Make each tenor sing on his own", "uk": "Змусити кожного тенора співати окремо" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "Every one is clean as a bell. They sing it looking at the floor, like people with a secret.", "uk": "Кожен виводить чисто, як дзвіночок. Співають, дивлячись у долівку, ніби щось приховують." },
+          "bad": { "en": "The youngest bursts into tears, and the rest refuse to open their mouths before supper.", "uk": "Наймолодший заходиться плачем, а решта відмовляються роззявляти рота до вечері." }
+        },
+        { "label": { "en": "Say you have no ear for this", "uk": "Сказати, що ведмідь вам на вухо наступив" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In a barn at the end of the village the four banished singers have met among the sheaves. They sing so sweetly that a cow has stopped to listen. At the sound of the door they hush at once.",
+        "uk": "У стодолі край села поміж снопами зійшлися четверо вигнаних. Співають так ладно, що корова спинилася послухати. Та щойно рипають двері, вони замовкають."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask them outright what is being hidden", "uk": "Спитати напрямки, що всі приховують" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "An alto twists her apron. He taught every one of us to hold a note, she says. Which of us is to tell him?", "uk": "Жінка-альт бгає фартух. Він же кожного з нас навчив тягти ноту, каже вона. То хто з нас йому таке скаже?" }
+        },
+        {
+          "label": { "en": "Climb into the loft and hear them unobserved", "uk": "Залізти на горище й слухати потай" },
+          "approach": "evasion", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Between verses the bass wonders how much longer the old man can feel the fork at all.", "uk": "Між куплетами бас гадає вголос, чи довго ще старий узагалі чутиме той камертон." },
+          "bad": { "en": "The loft floor is mostly hay with air under it. You arrive in the middle of the second verse.", "uk": "Поміст на горищі то здебільшого сіно, а під ним порожньо. Ви прибуваєте посеред другого куплета." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The choirmaster sits by himself shaking the fork and frowning at it. This one has gone dull, he mutters, he must get another from the smith. The smith has made him two new ones already.",
+        "uk": "Регент сидить осторонь, трусить камертоном і насуплено його роздивляється. Затупився, бурмоче, треба в коваля нового замовити. Коваль уже двічі кував йому новий."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep up behind him and give a soft call", "uk": "Підійти ззаду й тихенько гукнути" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "He does not turn. At the second call, nearer, he brushes his ear as if at a fly.", "uk": "Він не обертається. На другий поклик, уже зблизька, відмахується коло вуха, як від мухи." },
+          "bad": { "en": "A board creaks, he feels it through his feet and accuses you of spying on him.", "uk": "Скрипить мостина, він чує її п'ятами й кричить, що за ним уже стежать." }
+        },
+        {
+          "label": { "en": "Gather the singers to go to him together", "uk": "Зібрати співаків, щоб піти до нього гуртом" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "All agree, provided someone else speaks first. They brush the chaff off and fall in behind you.", "uk": "Згодні всі, аби тільки перше слово сказав хтось інший. Обтрушують полову й шикуються за вашими спинами." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The whole choir stands before him, banished and tenors together. He looks along the row, counts them and lifts the fork. “Well?” he says. “Have you found the one?”",
+      "uk": "Увесь хор стоїть перед ним, вигнанці разом із тенорами. Він обводить ряд очима, перелічує й здіймає камертон. «Ну?», питає. «Знайшли того самого?»"
+    },
+    "options": [
+      { "label": { "en": "Tell him and give him the beat to lead", "uk": "Сказати правду й просити вести хор рукою" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Seat him to beat time and call it an honour", "uk": "Посадити його відбивати такт, буцім із пошани" }, "kind": "safe" },
+      { "label": { "en": "Blame a tenor and take your fee", "uk": "Звалити все на тенора й забрати плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The silence goes on and on. At last he says he had wondered why the cocks had grown so polite. He puts the fork in the hand of the eldest outcast and raises his own to conduct, and the choir has never sounded better. They pay you between them.",
+      "uk": "Він довго мовчить. Тоді каже, що все дивувався, чого це півні стали такі чемні. Вкладає камертон у долоню найстаршому з вигнанців, сам здіймає руку вести, і хор співає, як ніколи. Платять вам складчиною."
+    },
+    "part": {
+      "en": "He takes the seat of honour, taps his staff and hums a little, softly. Nobody has said the word. Perhaps he knows. The feast goes well enough, and somebody presses a few coins on you.",
+      "uk": "Він сідає на почесне місце, стукає ціпком і тихенько підтягує. Того слова так ніхто й не вимовив. Може, сам здогадується. Свято минає пристойно, і хтось тицяє вам жменьку монет."
+    },
+    "fail": {
+      "en": "He hears half of it, the wrong half. You have called him an old goat, he believes. The entire choir is dismissed, you with it, and he practises alone, very loudly, with the windows open.",
+      "uk": "Він дочуває половину, і то не ту. Йому здається, що його обізвали старим цапом. Увесь хор вигнано, вас разом із ним, а він співає сам, на все горло, ще й вікна відчинив."
+    },
+    "dark": {
+      "en": "He believes you gladly and throws out the best voice left. You are paid at once. On the feast day the whole village hears one man singing false, and remembers who helped him.",
+      "uk": "Він охоче вірить і виганяє найкращий голос із тих, що лишилися. Вам платять одразу. На свято все село чує, як один чоловік співає повз ноти, і пригадує, хто йому допоміг."
+    },
+    "refused": {
+      "en": "You leave him to it. From the window comes the note, then the hymn, then a cap hitting the floor.",
+      "uk": "Ви лишаєте його з цим лихом. З вікна долинає тон, за ним спів, а тоді ляпає об долівку шапка."
+    }
+  }
+}

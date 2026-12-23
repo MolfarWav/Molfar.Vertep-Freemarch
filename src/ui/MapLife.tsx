@@ -3,10 +3,12 @@
 // (`travellers`, `st.prowlers`); this only draws it. Figures are placed every frame, as the party's is.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
-import { game as getGame, placeName, previewTo, useGame } from "@/game/store";
-import { talkOnRoad } from "@/game/folk";
+import { game as getGame, placeName, previewTo, setOutEscort, useGame } from "@/game/store";
+import { robOnRoad, talkOnRoad } from "@/game/folk";
 import { translate as t } from "@/lib/i18n";
-import { LevelTag, MiniStack, useFoeMinis, type Mini } from "@/ui/MapMinis";
+import { FOE, LevelTag, MiniStack, useFoeMinis, type Mini } from "@/ui/MapMinis";
+import { FoeToken, GLYPHS, MapToken } from "@/ui/MapToken";
+import { escortTerms } from "@/ui/Escort";
 import { figureArt } from "@/ui/battle/art";
 import { atlasReady } from "@/ui/art/figure-atlas";
 import { image } from "@/ui/town/party";
@@ -14,10 +16,9 @@ import { PEOPLES, packOf, peopleOf } from "@/ui/town/packs";
 import propsUrl from "@/ui/art/town-props.webp";
 import townAtlas from "@/ui/art/town-atlas.json";
 
-interface Folk { id: string; kind: string; at: number[]; next: number[]; moving?: boolean; to?: string | null; home?: string | null; lord?: string; goal?: string; phase?: string; n?: number; foe?: any; count?: number; level?: number; name?: string; figs?: string[] }
+interface Folk { chase?: boolean; id: string; kind: string; at: number[]; next: number[]; moving?: boolean; to?: string | null; home?: string | null; lord?: string; goal?: string; phase?: string; n?: number; foe?: any; count?: number; level?: number; name?: string; figs?: string[]; escorted?: boolean }
 
 const COLOUR: Record<string, string> = { caravan: "#a9781f", villagers: "#5f7f34", pilgrim: "#7d6f5c", patrol: "#2f6f6a", company: "#6a4a8f", warband: "#35528f" };
-const SIGN: Record<string, string> = { caravan: "🛒", villagers: "🧺", pilgrim: "🚶", patrol: "🛡️", company: "🗡️", warband: "🚩", robbers: "☠️", beasts: "🐾" };
 // who walks in each kind, by the townsfolk trades of the town packs
 const TRADES: Record<string, string[]> = { caravan: ["merchant", "porter"], villagers: ["farmer", "woman"], pilgrim: ["traveller"], patrol: ["guard", "guard"], warband: ["soldier", "soldier", "guard"] };
 const SPOTS: [number, number][] = [[0, 0], [-15, -7], [15, -7], [-8, 8], [8, 8]];
@@ -64,6 +65,11 @@ function who(st: any, f: Folk): string {
     return (f.level || 1) > 1 ? `${name} · ${t("map.level", { n: f.level || 1 })}` : name;
   }
   const person = (id?: string) => (id ? L.personById(st, id)?.name || "" : "");
+  // after the party: a patrol or a lord's men giving chase, a company hunting a bounty
+  if (f.chase) {
+    const co = f.kind === "company" && f.name ? (st.lang === "uk" ? `«${f.name}»` : f.name.replace(/^./, (c) => c.toUpperCase())) : "";
+    return co ? t("map.who.hunters", { name: co }) : t(f.kind === "warband" ? "map.who.chaseMen" : "map.who.chasePatrol", { lord: person(f.lord) });
+  }
   // a guard on the road shows its level as a prowler does
   const lvl = (s: string) => ((f.level || 1) > 1 ? `${s} · ${t("map.level", { n: f.level || 1 })}` : s);
   if (f.kind === "company") return lvl(t("map.who.company", { name: f.name ? (st.lang === "uk" ? `«${f.name}»` : f.name.replace(/^./, (c) => c.toUpperCase())) : t(`map.company${(f.n || 0) % 3}`) }));
@@ -72,6 +78,7 @@ function who(st: any, f: Folk): string {
     return lvl(f.goal === "hunt" ? t("map.who.warbandHunt", { lord: person(f.lord), band: st.band.name }) : t("map.who.warbandFeud", { lord: person(f.lord), to: placeName(f.to!) }));
   }
   if (f.kind === "patrol") return lvl(t("map.who.patrol", { home: placeName(f.home!) }));
+  if (f.escorted) return t("map.who.caravanOurs"); // the one the party guards
   if (f.kind === "villagers") return t("map.who.villagers", { home: placeName(f.home!) });
   // a caravan or a traveller: the name of where it goes is said only once that place is known
   const to = f.to && L.placeById(st, f.to)?.found ? placeName(f.to) : "";
@@ -111,7 +118,7 @@ function Walker({ folk, iso, label, named, put }: { folk: Folk; iso: boolean; la
   const ref = useCallback((el: HTMLDivElement | null) => put(folk.id, el), [put, folk.id]);
   return iso
     ? <MiniStack ref={ref} minis={minis} label={label} className="km-mover">{inner}</MiniStack>
-    : <div ref={ref} className="km-mover km-sign" role="img" aria-label={label}>{SIGN[folk.kind]}{inner}</div>;
+    : <MapToken ref={ref} glyph={GLYPHS[folk.kind] || GLYPHS.pilgrim} colour={COLOUR[folk.kind] || COLOUR.pilgrim} label={label} className="km-mover">{inner}</MapToken>;
 }
 // who fights for others on the road and so carries a level
 const GUARDS = ["company", "patrol", "warband"];
@@ -128,7 +135,7 @@ function Prowler({ folk, iso, label, named, put }: { folk: Folk; iso: boolean; l
   const ref = useCallback((el: HTMLDivElement | null) => put(folk.id, el), [put, folk.id]);
   return iso
     ? <MiniStack ref={ref} minis={minis} label={label} className="km-mover">{inner}</MiniStack>
-    : <div ref={ref} className="km-mover km-sign" role="img" aria-label={label}>{SIGN[folk.foe.kind]}{inner}</div>;
+    : <FoeToken ref={ref} foe={folk.foe} colour={FOE} label={label} className="km-mover">{inner}</FoeToken>;
 }
 
 const onMap = (): Folk[] => {
@@ -142,9 +149,14 @@ const onMap = (): Folk[] => {
     const f = w.path[0] ? Math.min(1, w.leg / Math.max(1, L.stepCost(grid, w.at, ahead))) : 0;
     return { id: w.id, kind: "prowler", at: [w.at[0] + (ahead[0] - w.at[0]) * f, w.at[1] + (ahead[1] - w.at[1]) * f], next: ahead, foe: w.foe, count: w.count, level: L.roamLevel(st, w) };
   });
-  return [...folk, ...loose];
+  // who is after the party: seen like anyone else on the road
+  const chasing: Folk[] = (st.chasers || []).filter((c: any) => L.inSight(st, grid, c.at)).map((c: any) => {
+    const co = c.kind === "bounty" ? L.companyById(st, c.co) : null;
+    return { id: c.id, chase: true, kind: c.kind === "bounty" ? "company" : c.kind, at: c.at, next: c.path?.[0] || c.at, moving: !!c.path?.length, lord: c.lord || undefined, level: c.level, name: co?.name, figs: co?.figs };
+  });
+  return [...folk, ...loose, ...chasing];
 };
-const keyOf = (list: Folk[]) => list.map((f) => `${f.id}:${f.phase || ""}:${f.to || ""}:${f.level || ""}:${f.name || ""}`).join();
+const keyOf = (list: Folk[]) => list.map((f) => `${f.id}:${f.phase || ""}:${f.to || ""}:${f.level || ""}:${f.name || ""}:${f.escorted ? "ours" : ""}`).join();
 
 export function MapLife({ iso, pt, picked }: { iso: boolean; pt: (x: number, y: number) => [number, number]; picked: string | null }) {
   const [list, setList] = useState<Folk[]>(onMap);
@@ -214,7 +226,7 @@ export function MapLife({ iso, pt, picked }: { iso: boolean; pt: (x: number, y: 
 }
 
 /** What the party can do with the one a tap picked: talk to anyone on the road who stands next to it,
- *  catch up with them first, or go at a prowler. Shown by the thumb, like the walk's chip; gone once they are out of sight. */
+ *  catch up with them first, go at a prowler, or guard a caravan for pay. Shown by the thumb, like the walk's chip; gone once they are out of sight. */
 export function MoverChip({ id, onClose }: { id: string; onClose: () => void }) {
   useGame();
   const [, tick] = useState(0);
@@ -236,17 +248,28 @@ export function MoverChip({ id, onClose }: { id: string; onClose: () => void }) 
     return (
       <div className="km-gochip km-moverchip" data-map-ctl>
         <span className="km-moverwho">{who(st, f)}</span>
-        <button className="btn danger" onClick={() => go(f.at)}>{t("road.attack")}</button>
+        {!st.escort && <button className="btn danger" onClick={() => go(f.at)}>{t("road.attack")}</button>}
       </div>
     );
   }
+  // who is after the party has nothing to say: the chip only names them
+  if (f.chase) return <div className="km-gochip km-moverchip" data-map-ctl><span className="km-moverwho">{who(st, f)}</span></div>;
   const block = L.roadBlock(st, grid, f);
+  // a caravan, a village's outing or a pilgrim next to the party may be robbed
+  const robbable = !block && L.robBlock(st, grid, f) === null;
+  // a caravan beside the party may want guards: the terms stand in the chip before the button is pressed, and
+  // of the reasons against it only two are the caravan's own words
+  const offer: any = f.kind === "caravan" && !block && !f.escorted ? L.escortOffer(st, grid, f.id) : null;
+  const note = !offer ? "" : !offer.error ? escortTerms(offer) : ["no_need", "ill_name"].includes(offer.error) ? t(`escort.err.${offer.error}`) : "";
   return (
-    <div className="km-gochip km-moverchip" data-map-ctl>
+    <div className={`km-gochip km-moverchip${note ? " km-hire" : ""}`} data-map-ctl>
       <span className="km-moverwho">{who(st, f)}</span>
       {block === "far"
-        ? <button className="btn" onClick={() => go(f.moving === false ? f.at : f.next)} title={t("road.far")}>{t("road.catch")}</button>
-        : <button className="btn cta" disabled={!!block} onClick={() => { talkOnRoad(f.id); onClose(); }}>{t("road.talk")}</button>}
+        ? !st.escort && <button className="btn" onClick={() => go(f.moving === false ? f.at : f.next)} title={t("road.far")}>{t("road.catch")}</button>
+        : <button className={`btn${offer && !offer.error ? "" : " cta"}`} disabled={!!block} onClick={() => { talkOnRoad(f.id); onClose(); }}>{t("road.talk")}</button>}
+      {offer && !offer.error && <button className="btn cta" onClick={() => { setOutEscort(f.id); onClose(); }}>{t("escort.guard")}</button>}
+      {robbable && <button className="btn danger" title={t("road.rob.note")} onClick={() => { robOnRoad(f.id); onClose(); }}>{t("road.rob")}</button>}
+      {note && <span className="km-chipnote">{note}</span>}
     </div>
   );
 }

@@ -1,0 +1,100 @@
+{
+  "id": "the-treasure-map-seller",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The map that did not lie", "uk": "Мапа, яка не збрехала" },
+  "asker": { "en": "A pedlar of maps", "uk": "Торговець мапами" },
+  "trouble": {
+    "en": "He dug where my map said and he found something! Now he wants his money back because it isn't gold. Twenty years I've been selling treasure, and nobody has ever found any. I don't know what one does in such a case!",
+    "uk": "Він копав за моєю мапою і щось викопав! Тепер вимагає гроші назад, бо то не золото. Я двадцять років продаю скарби, і досі ніхто нічого не знаходив. Я не знаю, що роблять у таких випадках!"
+  },
+  "truth": {
+    "en": "The pedlar copied one old map without knowing that it was real. Its crosses mark the pits where a farming family hides its seed grain.",
+    "uk": "Одну стару мапу торговець перемалював, не знаючи, що вона справжня. Хрестиками на ній позначено ями, де селянська родина ховає зерно на посів."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The pedlar sits on the roof of his little cart with his arms round the tin weathercock. Below him walks a buyer with a spade, clay up to his ears. A sealed crock, as heavy as a piglet, stands on the grass. “There was supposed to be gold in it!” shouts the man below. “There was supposed to be nothing at all!” shouts the man above.",
+        "uk": "Торговець сидить на даху свого возика, обнявши бляшаного півника. Довкола ходить покупець із лопатою, у глині по самі вуха. На траві стоїть запечатаний глек, важкий, як порося. «Тут мало бути золото!» гукає знизу покупець. «Тут узагалі нічого не мало бути!» гукає згори торговець."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the spade away from the buyer", "uk": "Відібрати в покупця лопату" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "sour",
+          "good": { "en": "He gives up the spade almost gladly and sits down in the grass. His palms are all blisters. “I borrowed from my father-in-law for that map,” he says.", "uk": "Лопату він віддає майже з полегшенням і сідає на траву. Долоні в нього в пухирях. «На цю мапу я позичив у тестя», каже він." },
+          "bad": { "en": "You do get the spade, but its handle gets your ear first. The buyer is more frightened than you are and begs your pardon at length.", "uk": "Лопату ви забираєте, але спершу її держак знаходить ваше вухо. Покупець лякається дужче за вас і довго перепрошує." }
+        },
+        {
+          "label": { "en": "Ask the price of the other maps in his box", "uk": "Прицінитися до решти мап у коробі" },
+          "approach": "haggling", "stake": "time", "gives": "clue",
+          "good": { "en": "Every map is the same: an oak, a skull, a cross. Only the buyer's is different. The brook on it runs the way a brook should, and there are five crosses.", "uk": "Усі мапи як одна: дуб, череп, хрестик. Лише покупцева інша. Струмок на ній тече туди, куди й слід струмкам, а хрестиків п'ять." },
+          "bad": { "en": "By the thirtieth map you see that they all lead to your own purse. The pedlar asks from above which one he should wrap.", "uk": "На тридцятій мапі ви розумієте, що всі вони ведуть до вашого гаманця. Торговець питає згори, котру вам загорнути." }
+        },
+        { "label": { "en": "Leave them to it and go your own way", "uk": "Лишити їх біля возика й іти своєю дорогою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The pedlar climbs down and owns up: he draws the maps himself and ages them with onion skins. Only this one he copied, from an old hide at the bottom of a trunk he had bought. Meanwhile the buyer knocks the wax off the crock. No gold. It is full to the brim with grain, dry and clean, and a sprig of wormwood lies on top.",
+        "uk": "Торговець злазить і признається: мапи він малює сам, а старить цибулинням. Тільки цю перемалював зі старої шкури, що лежала на дні купленої скрині. Покупець тим часом збиває з глека віск. Золота немає. Глек по вінця повен зерна, сухого й чистого, а зверху лежить пучок полину."
+      },
+      "options": [
+        {
+          "label": { "en": "Take a good look at the grain and the wormwood", "uk": "Роздивитися зерно й полин" },
+          "approach": "herbalism", "stake": "time", "gives": "truth",
+          "good": { "en": "The grain has been picked over by hand, and the wormwood, there against weevils, still smells. This is somebody's sowing, hidden not long ago.", "uk": "Зерно перебране вручну, одне в одне, а полин від жуків іще пахне. Ніяка це не давнина. Це чийсь посів, і сховали його недавно." },
+          "bad": { "en": "You bite one grain, then another, then a handful. Grain is grain. The buyer asks if it is any good.", "uk": "Ви розкушуєте зернину, другу, цілу жменю. Зерно як зерно. Покупець питає, чи смачно." }
+        },
+        {
+          "label": { "en": "Check the map against the old hide", "uk": "Звірити мапу зі старою шкурою" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "On the hide each cross has a tiny picture beside it: an ear of rye, another ear, a pod. Whoever drew this was not hiding treasure. He was hiding stores.", "uk": "На шкурі біля кожного хрестика ще й малюночок: колос, колос, стручок. Хто це креслив, той ховав не скарби. Він ховав запаси." },
+          "bad": { "en": "The hide is old and full of holes. For quite some time you take one of them for a lake.", "uk": "Шкура стара й дірява. Одну дірку ви довго маєте за озеро." }
+        },
+        {
+          "label": { "en": "Tip the grain out and look for gold at the bottom", "uk": "Висипати зерно й пошукати золото на дні" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "The bottom is bare. The rye lies on the grass, the sparrows are happy, and people passing by shake their heads: who treats bread like that? Picking it all up again is your job.", "uk": "На дні порожньо. Жито лежить на траві, горобці щасливі, а люди, що йдуть повз, хитають головами: хто ж так із хлібом? Збираєте його потім ви." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You go to look at the hole, with the buyer and the pedlar trailing behind. It is at the edge of a field, under a bush, and an old farmer stands in it up to his waist, feeling the earth with his hands. “My rye was here,” he says without turning round. “Grandfather hid it here, and father did. From mice, from soldiers and from sons-in-law. And nobody ever found it.”",
+        "uk": "Ви йдете глянути на яму, а покупець із торговцем плентаються слідом. Яма на краю поля, під кущем, і в ній по пояс стоїть старий селянин та мацає землю руками. «Тут було моє жито», каже він, не обертаючись. «Дід тут ховав, батько ховав. Від мишей, від війська й від зятів. І ніхто ніколи не знаходив»."
+      },
+      "options": [
+        {
+          "label": { "en": "Set the crock before him and tell him everything", "uk": "Поставити перед ним глек і розповісти все" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "It is a long story, and the old man does not interrupt. Then he turns to the pedlar. “So it was you my son-in-law sold my trunk to,” he says. “And I blamed the mice.”", "uk": "Розповідь довга, старий не перебиває. Потім повертається до торговця. «То це тобі зять продав мою скриню», каже він. «А я думав, миші»." }
+        },
+        {
+          "label": { "en": "Ask him what the rye is worth to him", "uk": "Спитати, чого йому варте це жито" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "The old man scratches his neck. An unsown field would cost more. “Something can be found,” he says at last, and looks at the buyer's blisters.", "uk": "Старий чухає потилицю. Незасіяне поле обійшлося б дорожче. «Щось та знайдеться», каже він нарешті й дивиться на пухирі покупця." },
+          "bad": { "en": "“Pay for what's mine?” The old man asks it so loudly that people in the next field straighten their backs to listen.", "uk": "«Це за своє ж платити?» Старий питає так голосно, що люди на сусідньому полі випростуються й слухають." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "All three are sitting on the edge of the hole: the old man with his crock, the buyer with his spade, the pedlar with empty pockets, for he has eaten the money already. The old hide is spread out on the grass. There are four more crosses on it, and the old man looks at them without blinking.",
+      "uk": "Усі троє сидять на краю ями: старий із глеком, покупець із лопатою, торговець із порожніми кишенями, бо гроші він уже проїв. Стару шкуру розстелено на траві. На ній ще чотири хрестики, і старий дивиться на них, не кліпаючи."
+    },
+    "options": [
+      { "label": { "en": "Set all three to digging a new hiding place", "uk": "Поставити всіх трьох копати нову схованку" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Give the old man his rye and the hide, and part them", "uk": "Віддати старому жито й шкуру та розвести їх" }, "kind": "safe" },
+      { "label": { "en": "Keep the hide: there are four more crosses on it", "uk": "Забрати шкуру собі: там ще чотири хрестики" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The old man hires the buyer to dig him a new hole, since the fellow digs well, and pays him properly. The pedlar swears to draw nothing but the skull and the oak. You are paid in silver out of a knotted rag, which, it turns out, had been buried too.", "uk": "Старий наймає покупця копати нову яму, бо копає той на совість, і платить як слід. Торговець клянеться малювати тільки череп і дуб. Вам старий відлічує срібло з вузлика, який теж, виявляється, був закопаний." },
+    "part": { "en": "The rye and the hide go back to the old man. The buyer takes the tin weathercock for his debt and goes off to explain it to his father-in-law. The pedlar is short of a cock but in one piece. For the peace the old man gives you a few coins, and watches to see that you don't look back at the field.", "uk": "Жито й шкура повертаються до старого. Покупець бере за борг бляшаного півника й іде пояснювати це тестеві. Торговець лишається без півника, але цілий. За мир старий дає вам кілька монет і стежить, чи не озираєтеся ви на поле." },
+    "fail": { "en": "While you are talking, the buyer and the pedlar come to blows after all, and the crock goes into the hole. Now the old man is picking his rye out of the clay, a grain at a time. He does not shout at you. He does not even look.", "uk": "Поки ви говорите, покупець і торговець таки зчіпляються, і глек летить у яму. Тепер старий вибирає з глини по зернині. На вас він не свариться, навіть не дивиться." },
+    "dark": { "en": "Under the second cross there is barley, under the third beans, then peas, then rye again. You sell the lot at the first market, and at a good price. When it is time to sow, the old man will go round his pits, one after another.", "uk": "Під другим хрестиком ячмінь, під третім квасоля, далі горох і знову жито. Усе це ви збуваєте на першому ж торзі, і ціна добра. Коли настане час сіяти, старий обійде свої ями одну по одній." },
+    "refused": { "en": "The quarrel goes on behind you. Then the roof of the cart cracks, and a tin weathercock flies into the bushes.", "uk": "Сварка за спиною не вщухає. Потім тріщить дах возика, і бляшаний півник летить у кущі." }
+  }
+}

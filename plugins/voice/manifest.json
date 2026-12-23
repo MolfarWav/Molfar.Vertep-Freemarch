@@ -1,6 +1,6 @@
 {
   "name": "Voice",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "The model's words for the first slice: names and sentences for the world, a person's card, a small talk, an encounter. Decides nothing; every call has a plain fallback in code. Fill empty files a draft for a person's blank card fields that the player takes or drops. An assembled quest is told in steps: a premise, its scenes, its endings. Its talks recall from the memory plugin's files.",
   "origin": "local",
   "permissions": ["routes", "fs", "llm"],

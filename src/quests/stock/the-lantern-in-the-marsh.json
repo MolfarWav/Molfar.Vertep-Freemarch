@@ -1,0 +1,100 @@
+{
+  "id": "the-lantern-in-the-marsh",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The lantern in the reeds", "uk": "Ліхтар в очереті" },
+  "asker": { "en": "A carter at the causeway", "uk": "Візник біля гаті" },
+  "trouble": {
+    "en": "There is a light walking on the marsh again. It walks every night, slowly, as if looking for someone. Not one of us will drive the causeway while it is there. You have no carts to lose; go and see what it wants.",
+    "uk": "На болоті знову ходить вогник. Щоночі ходить, поволі, ніби когось шукає. Поки він там, ніхто з нас гаттю не поїде. У вас возів нема, втрачати нічого; підіть гляньте, чого йому треба."
+  },
+  "truth": {
+    "en": "An old woman searches the mud with a lantern and a sieve for the ring her husband lost the day he drowned there. She has long stopped hoping to find it; walking there is how she still visits him.",
+    "uk": "Стара жінка з ліхтарем і решетом шукає в багні обручку, яку чоловік загубив того дня, коли там утопився. Знайти вже не сподівається; ходити туди для неї наче провідувати його."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Four carts stand at the start of the causeway, the horses unharnessed, the carters sitting on the shafts with their backs to the marsh. Far out in the reeds a yellow light bobs, stops, bends low and moves on. The oldest carter spits over his shoulder every time it stops.",
+        "uk": "На початку гаті стоять чотири вози, коні розпряжені, візники сидять на голоблях спиною до болота. Далеко в очереті гойдається жовтий вогник: спиниться, схилиться низько й рушить далі. Найстарший візник щоразу, як він спиняється, спльовує через плече."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the carters what they have actually seen", "uk": "Спитати візників, що вони насправді бачили" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Each saw something else: a drowned man, a big dog, a woman in a sack. Only the youngest says quietly that the light always goes home before the first cock.", "uk": "Кожен бачив інше: утопленика, великого пса, жінку в мішку. Тільки наймолодший тихо каже, що вогник завжди йде додому перед першими півнями." }
+        },
+        {
+          "label": { "en": "Walk straight out towards the light", "uk": "Іти просто на вогник" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "You keep to the tussocks and old stakes, and the marsh lets you through. Somebody has driven those stakes in not long ago.", "uk": "Ви тримаєтеся купин і старих кілків, і болото вас пропускає. Кілки хтось позабивав не так давно." },
+          "bad": { "en": "The marsh takes one boot as payment and gives it back only after a long talk. Your shin is scraped from the bargaining.", "uk": "Болото бере один чобіт як плату й віддає тільки після довгої розмови. Гомілка після торгу подряпана." }
+        },
+        { "label": { "en": "Wait for daylight somewhere else", "uk": "Перечекати деінде" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Under the lantern stands a small old woman in a man's coat. She is shaking mud through a kitchen sieve, picking out a pebble, looking at it and dropping it. She sees you and is not frightened in the least. “Mind the left,” she says. “It is deep there. He found that out.”",
+        "uk": "Під ліхтарем стоїть маленька бабуся в чоловічому кожусі. Вона трусить багно крізь кухонне решето, вибирає камінчик, роздивляється й кидає. Вас бачить і анітрохи не лякається. «Ліворуч не ступайте», каже вона. «Там глибоко. Він перевірив»."
+      },
+      "options": [
+        {
+          "label": { "en": "Take a turn with the sieve", "uk": "Перейняти решето" },
+          "approach": "survival", "stake": "time", "gives": "clue",
+          "good": { "en": "In the sieve: pebbles, a snail, a button. The old woman takes the button, says it is his, and puts it in her pocket with a dozen others.", "uk": "У решеті камінці, слимак, ґудзик. Бабуся забирає ґудзик, каже, що то його, і кладе до кишені, де таких уже з десяток." },
+          "bad": { "en": "The sieve goes too deep and comes up full of something that wriggles. The old woman laughs for the first time in a long while.", "uk": "Решето заходить надто глибоко й виринає повне чогось, що ворушиться. Бабуся сміється, вперше за довгий час." }
+        },
+        {
+          "label": { "en": "Ask whom she is looking for", "uk": "Спитати, кого вона шукає" },
+          "approach": "healing", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Not whom, what. His ring. He went in after a calf, the calf came out, he did not. The ring slipped off when they pulled at his hand.", "uk": "Не кого, а що. Його обручку. Він поліз по теля, теля вилізло, а він ні. Обручка зісковзнула, коли тягли його за руку." },
+          "bad": { "en": "“Who sent you?” She hides the sieve behind her back. “The carters? Let them drive the long road, then.”", "uk": "«Хто вас прислав?» Вона ховає решето за спину. «Візники? То хай їздять кругом»." }
+        },
+        {
+          "label": { "en": "Give her your dry cloak", "uk": "Віддати їй сухий плащ" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "She wraps herself in it and grumbles that it smells of road. Then she lets you hold the lantern, which from her is a great deal.", "uk": "Загортається й бурчить, що плащ пахне дорогою. А тоді дає вам потримати ліхтар, а це від неї дуже багато." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lantern is low on oil. The old woman says she has searched every hand's breadth from the willow to the post, more than once. She does not say it like someone who means to stop. Back on the causeway the carters have lit a fire and are watching both lights now, hers and yours.",
+        "uk": "Олія в ліхтарі кінчається. Бабуся каже, що обшукала кожну долоню від верби до стовпчика, і не раз. Каже це не так, як кажуть ті, хто збирається кинути. На гаті візники розпалили вогонь і тепер стежать за обома вогниками: її і вашим."
+      },
+      "options": [
+        {
+          "label": { "en": "Look where a calf would climb out, not where a man went in", "uk": "Шукати там, де вилазило теля, а не де пірнув чоловік" },
+          "approach": "scouting", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "On the far bank the reeds are bent in an old track. A hand that grabbed at a calf's neck might have lost a ring right here.", "uk": "На тому березі очерет зламаний давньою стежкою. Рука, що хапала теля за шию, могла загубити обручку саме тут." },
+          "bad": { "en": "The bank gives way, and you sit in the water up to the belt. The old woman tells you he did the same, only deeper.", "uk": "Берег осідає, і ви сідаєте у воду по пояс. Бабуся каже, що він зробив так само, тільки глибше." }
+        },
+        {
+          "label": { "en": "Wave the carters over to help", "uk": "Помахати візникам, щоб ішли помагати" },
+          "approach": "leadership", "stake": "standing", "gives": "ally",
+          "good": { "en": "They come one by one, sticks in hand. When they see who it is, the oldest takes off his hat: he drank with her husband.", "uk": "Підходять по одному, з палицями. Побачивши, хто це, найстарший знімає шапку: він із її чоловіком пив." },
+          "bad": { "en": "The carters shout from the fire that they are not fools. The old woman says they never were brave, not one of them.", "uk": "Візники гукають від вогнища, що вони не дурні. Бабуся каже, що сміливими вони й не були, жоден." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The flame is guttering. The old woman stands with the sieve on her hip and looks at the dark water. “He was always losing things,” she says. “Gloves, the cow, the way home. Me he never lost.”",
+      "uk": "Полум'я блимає. Бабуся стоїть із решетом на стегні й дивиться на темну воду. «Він вічно все губив», каже вона. «Рукавиці, корову, дорогу додому. А мене не загубив ні разу»."
+    },
+    "options": [
+      { "label": { "en": "Search one last stretch, properly", "uk": "Обшукати ще один клапоть, як слід" }, "kind": "risk", "approach": "scouting" },
+      { "label": { "en": "Walk her home by the causeway", "uk": "Провести її додому гаттю" }, "kind": "safe" },
+      { "label": { "en": "Slip her a brass ring from your pack as his", "uk": "Підсунути їй латунну обручку з торби як його" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "In the last sieve, among the snails, lies a thin ring, black with mud. The old woman rubs it on her sleeve and puts it on her thumb. The carters drive the causeway after her lantern and pay you for the open road.", "uk": "В останньому решеті, серед слимаків, лежить тоненька обручка, чорна від мулу. Бабуся тре її рукавом і надягає на великий палець. Візники їдуть гаттю слідом за її ліхтарем і платять вам за відкриту дорогу." },
+    "part": { "en": "The ring stays in the marsh. You see the old woman to her gate, and the carters, now that they know whose light it is, drive on with their hats off. They give you something for that.", "uk": "Обручка лишається в болоті. Ви проводжаєте бабусю до хвіртки, а візники, знаючи тепер, чий то вогник, їдуть далі, знявши шапки. За це вам дещо дають." },
+    "fail": { "en": "The lantern goes out, and in the dark the old woman wanders off alone. The carters see her light come back the next night and stay on the shafts. Nobody pays for a light that still walks.", "uk": "Ліхтар гасне, і в темряві бабуся йде сама. Наступної ночі візники знову бачать її вогник і сидять на голоблях. За вогник, що досі ходить, ніхто не платить." },
+    "dark": { "en": "She takes the brass ring, looks at it a long time and says thank you. The carters pay you for the road. On the causeway the youngest of them asks where you found it, and you do not answer.", "uk": "Вона бере латунну обручку, довго на неї дивиться й дякує. Візники платять за дорогу. А на гаті наймолодший питає, де ви її знайшли, і ви не відповідаєте." },
+    "refused": { "en": "You take the long way round. Behind you the light stops, bends, and goes on, patient as a clock.", "uk": "Ви йдете в обхід. Позаду вогник спиняється, схиляється й іде далі, терплячий, як годинник." }
+  }
+}

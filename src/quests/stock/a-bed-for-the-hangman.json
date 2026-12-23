@@ -1,0 +1,159 @@
+{
+  "id": "a-bed-for-the-hangman",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "A bed for the hangman", "uk": "Ночівля для ката" },
+  "asker": { "en": "A hangman on duty", "uk": "Кат у службовій справі" },
+  "trouble": { "en": "I need a roof and some water. I pay like anybody else. But the moment I came to the well, they took away the bucket. Ask for me, they won't turn their backs on you. And don't tell them I am a good man. There is no need.", "uk": "Мені треба даху й води. Плачу, як усі. Але тільки я підійшов до криниці, з неї зняли відро. Попросіть за мене, від вас не відвернуться. І не кажіть їм, що я добрий чоловік. Цього не треба." },
+  "truth": { "en": "He has come early on purpose: he does not believe that the condemned man is guilty and hopes that somebody will talk. The pedlar drowned by himself, the village shared out his goods and left the empty pack at a farmhand's.", "uk": "Він приїхав раніше навмисне: не вірить, що засуджений винен, і чекає, що хтось заговорить. Крамар утопився сам, село поділило його крам, а порожній короб підкинуло наймитові." },
+  "layers": [
+    {
+      "scene": {
+        "en": "By the well stands a man with a long case on his shoulder. He is the hangman. Tomorrow he is to hang a farmhand from here who, they say, killed a travelling pedlar. The bucket has been taken from the well and the doors are shut. He asks you to find him a roof and some water, and you can tell that he has asked it many times before.",
+        "uk": "Коло криниці стоїть чоловік із довгим чохлом на плечі. Це кат. Завтра він має повісити тутешнього наймита, який, кажуть, убив мандрівного крамаря. Відро з криниці зняли, двері позачиняли. Він просить вас знайти йому дах і води, і видно, що просить так не вперше."
+      },
+      "options": [
+        {
+          "label": { "en": "Give him a drink from your own flask, in plain view", "uk": "Напоїти його зі своєї фляги, при всіх" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "He drinks in small sips and thanks you twice. Somewhere a shutter bangs. Now they have marked you as well.", "uk": "Він п'є маленькими ковтками й дякує двічі. Десь грюкає віконниця. Вас тепер теж запам'ятали." }
+        },
+        {
+          "label": { "en": "Haggle a corner out of the innkeeper", "uk": "Виторгувати в шинкаря куток" },
+          "approach": "haggling", "stake": "time", "gives": "deal",
+          "good": { "en": "The innkeeper agrees, as long as his wife does not hear of it. He asks for the money to be put on a stump: he will not take it from hand to hand.", "uk": "Шинкар погоджується, аби тільки жінка не знала. Гроші просить покласти на пеньок: із рук у руки він не візьме." },
+          "bad": { "en": "The innkeeper explains at length that he is full up. Behind his back you can see the benches, every one of them empty.", "uk": "Шинкар довго пояснює, що в нього повно людей. За його спиною видно порожні лави, всі до одної." }
+        },
+        { "label": { "en": "Advise him to sleep in the fields", "uk": "Порадити йому ночувати в полі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A roof has been found: the stable behind the inn. The hangman lays out his things where they will not catch anyone's eye, and begins to ask questions. Is the ford deep here? Did the pedlar drink? Who found his pack? “They won't tell me,” he says. “But you might ask, as if by the way.”",
+        "uk": "Дах знайшовся: стайня за шинком. Кат розкладає своє начиння так, щоб нікому не впадало в очі, і починає питати. Чи глибокий тут брід? Чи пив той крамар? Хто знайшов його короб? «Мені не скажуть», каже він. «А ви спитайте, ніби між іншим»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask at the inn if a pedlar has come by", "uk": "Спитати в шинку, чи не проходив крамар" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Everybody stops talking. The innkeeper's wife straightens a new blue ribbon in her hair. The girl by the stove has one like it, and so has the one at the window.", "uk": "Замовкають усі. Шинкарка поправляє в косі нову синю стрічку. Така сама в дівчини коло печі, і в тієї, що під вікном." },
+          "bad": { "en": "They say that the pedlar was killed, the villain was caught and the soup is getting cold. They say it all together and in the same words.", "uk": "Кажуть, що крамаря вбито, злодія спіймано, а юшка холоне. Кажуть усі разом і тими самими словами." }
+        },
+        {
+          "label": { "en": "Walk down to the ford", "uk": "Сходити до броду" },
+          "approach": "scouting", "stake": "wound", "gives": "lead",
+          "good": { "en": "The ford is deeper than it looks, and the bottom is slippery. A length of rope has been left on a willow: somebody pulled something heavy out of the water.", "uk": "Брід глибший, ніж здається, і дно слизьке. На вербі лишився шмат мотузки: хтось витягав із води щось важке." },
+          "bad": { "en": "The ford is deeper than it looks. Your knee is the first to learn it, and your elbow the second. And you are sober.", "uk": "Брід глибший, ніж здається. Першим про це дізнається коліно, другим лікоть. А ви ж тверезі." }
+        },
+        {
+          "label": { "en": "Take the farmhand something to eat", "uk": "Віднести наймитові поїсти" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He is kept in a cellar at the far end of the village. He thanks you and asks you to sit a while longer, for it is dark down there alone. You stay.", "uk": "Його тримають у льоху на другому кінці села. Він дякує і просить посидіти ще, бо самому там темно. Ви лишаєтеся." }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "The pedlar's pack stands right here, under the stairs, as proof. “I came in from the field and there it was under my bench, empty,” says the farmhand. “I thought it was a present. Nobody here had ever given me anything, so I was glad.” He shakes the crumbs into his palm. “What is he like, that hangman? Not a cruel man?”",
+        "uk": "Короб крамаря стоїть тут-таки, під сходами, як доказ. «Я прийшов з поля, а він у мене під лавою, порожній», каже наймит. «Думав, подарував хтось. Мені тут ще нічого не дарували, то я й зрадів». Він струшує крихти в жменю. «А який він, той кат? Не злий?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Examine the pack", "uk": "Роздивитися короб" },
+          "approach": "survival", "stake": "time", "gives": "truth",
+          "good": { "en": "The straps have gone stiff with water, and in a corner there is river sand and a dead crayfish. The pack has been to the bottom together with its owner.", "uk": "Ремені зашкарубли від води, у кутку річковий пісок і дохлий рачок. Короб побував на дні разом із господарем." },
+          "bad": { "en": "You climb into the pack up to the shoulders. It is dark in there and smells of wet wool. The farmhand asks if you need pulling out.", "uk": "Ви залазите в короб по самі плечі. Там темно й пахне мокрою вовною. Наймит питає, чи вас не треба витягти." }
+        },
+        {
+          "label": { "en": "Ask who in the village is kind to him", "uk": "Спитати, хто в селі до нього добрий" },
+          "approach": "oratory", "stake": "standing", "gives": "inside",
+          "good": { "en": "“Why, all of them. Since I have been in here, somebody leaves a pie at the door every day. Only nobody comes in.”", "uk": "«Та всі. Відколи я тут, мені щодня хтось ставить під двері пиріг. Тільки не заходить ніхто»." },
+          "bad": { "en": "He tries to think of somebody he could name without bringing them trouble, and names nobody. The guard is already coughing angrily.", "uk": "Він думає, кого б назвати, щоб людям через нього не було біди, і не називає нікого. Вартовий уже сердито кашляє." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A little girl slips into the stable with a jug. She puts the water down on the threshold, well away from the hangman, and does not run off. “Is it true that it's quick?” she asks. In her plait there is a blue ribbon, new and too long for her. The hangman puts down the comb with which he was grooming somebody else's mule and looks at you.",
+        "uk": "У стайню прослизає дівчинка з глеком. Воду ставить на порозі, подалі від ката, і не тікає. «А правда, що воно швидко?» питає вона. У косі в неї синя стрічка, нова й задовга. Кат відкладає гребінь, яким чистив чужого мула, і дивиться на вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask who gave her the ribbon", "uk": "Спитати, хто їй подарував стрічку" },
+          "approach": "oratory", "stake": "standing", "gives": "truth",
+          "good": { "en": "“Father did. And uncle gave it to him. And uncle got it from the river.” She claps a hand over her mouth and says through her fingers: “They gave it to us all.”", "uk": "«Тато. А йому дядько. А дядькові з річки». Вона затуляє рота долонею і каже вже крізь пальці: «Нам усім дали»." },
+          "bad": { "en": "She clutches at her plait, spills the water and runs. Behind the wall an angry voice asks her where she has been.", "uk": "Вона хапається за косу, розхлюпує воду й тікає. За стіною хтось сердито питає, де її носило." }
+        },
+        {
+          "label": { "en": "Let the hangman answer her himself", "uk": "Дати катові самому їй відповісти" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "The hangman squats down. “It's true. But it is better if there's no need for it at all.” She weighs this, in no hurry, and then pushes the jug closer to him.", "uk": "Кат сідає навпочіпки. «Правда. Але краще, щоб узагалі не треба було». Вона зважує це, не кваплячись, а тоді підсуває глек ближче до нього." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Word of your questions got about. The elder calls you in, closes the shutters. Nobody killed the pedlar: he crossed the ford drunk, and they found him cold. They buried him quietly and shared out his goods, why waste them. Then people came asking. The pack was slipped to the farmhand, for he is not from here. “We thought they'd only drive him out,” says the elder. He has new buttons on.",
+        "uk": "Про ваші розпитування вже чули. Староста кличе вас до себе й зачиняє віконниці. Ніхто крамаря не вбивав: ішов п'яний через брід, знайшли вже холодного. Поховали тихцем, а крам поділили, не пропадати ж. Аж тут приїхали питати. Короб підкинули наймитові, бо нетутешній. «Думали, його просто виженуть», каже староста. На ньому свитка з новими ґудзиками."
+      },
+      "options": [
+        {
+          "label": { "en": "Count up the ribbons in the village for him", "uk": "Полічити при ньому стрічки в селі" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "At the ninth house he asks you to stop. At the eleventh he begins to recall them himself, and he comes to more than you did.", "uk": "На дев'ятій хаті він просить перестати. На одинадцятій починає пригадувати сам, і виходить більше, ніж у вас." },
+          "bad": { "en": "The elder gets up. There was no talk, he says, and you were never here. Outside the shutters there are a good many people, and all of them have heard.", "uk": "Староста встає. Розмови не було, каже він, і вас тут не було. За віконницями стоїть повно людей, і всі це чули." }
+        },
+        {
+          "label": { "en": "Ask where they buried the pedlar", "uk": "Спитати, де поховали крамаря" },
+          "approach": "rites", "stake": "time", "gives": "opened",
+          "good": { "en": "Under a hawthorn, beyond the gardens. The grave is well kept, and there is a blue ribbon on a branch. The elder goes there alone, when nobody can see him.", "uk": "Під глодом, за городами. Могила доглянута, на гілці синя стрічка. Староста ходить туди сам, коли ніхто не бачить." },
+          "bad": { "en": "He waves a hand somewhere beyond the gardens. You walk about among the hawthorns and find nothing, and by then he has opened the shutters again.", "uk": "Він махає рукою кудись за городи. Ви ходите поміж глодом і вертаєтеся ні з чим, а він уже й віконниці відчинив." }
+        },
+        {
+          "label": { "en": "Tell him the farmhand was glad of that pack", "uk": "Розказати, що наймит зрадів тому коробу" },
+          "stake": "time", "gives": "deal", "needs": "ally",
+          "good": { "en": "The elder sits down. He twists a button until it comes off, and then he does not know where to put it. A good deal of time has gone by.", "uk": "Староста сідає. Він крутить ґудзика, доки той не відривається, а тоді не знає, куди його подіти. Часу минуло чимало." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The hangman hears you out and is not surprised. “I always come early,” he says. “People can't bear it for long when I walk up and down their street. Somebody speaks up in the end.” He wraps up in a cloth the bread he has not finished. “Once I came on time.”",
+        "uk": "Кат вислухав і не здивувався. «Я завжди приїжджаю раніше», каже він. «Люди довго не витримують, коли я ходжу вулицею. Хтось та й скаже». Він загортає в ганчірку недоїдений хліб. «Одного разу я приїхав вчасно»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him what can stay a sentence", "uk": "Розпитати, що може спинити вирок" },
+          "approach": "lore", "stake": "time", "gives": "truth",
+          "good": { "en": "It is enough if three people say their piece before the clerk. The clerk will be here tomorrow. He likes order and does not like to be rushed.", "uk": "Досить, щоб троє сказали своє при писареві. Писар буде завтра. Він любить порядок і не любить, коли його женуть." },
+          "bad": { "en": "“I only know the law from the end where it is too late,” he says. The rest you have to work out for yourselves, and it takes long.", "uk": "«Я знаю закон тільки з того кінця, де вже пізно», каже він. Решту доводиться пригадувати самим, і довго." }
+        },
+        {
+          "label": { "en": "Walk with him along the street and back", "uk": "Пройтися з ним вулицею, туди й назад" },
+          "approach": "leadership", "stake": "standing", "gives": "ally",
+          "good": { "en": "He walks slowly, with the case on his shoulder. When you come back for the third time, a little heap of new needles is lying on the bench by the elder's house.", "uk": "Він іде повільно, з чохлом на плечі. Коли ви вертаєтеся втретє, на лаві під старостиною хатою лежить купка нових голок." },
+          "bad": { "en": "The shutters close one after another, and they close before you just as they do before him. He says that you get used to it.", "uk": "Віконниці зачиняються одна по одній, і то перед вами так само, як перед ним. Він каже, що до цього звикають." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The clerk has come, sat down and opened his inkpot. The whole village stands on the common, and nobody looks at his neighbour. The farmhand is led out, and he says good day to everybody. The hangman takes the case off his shoulder and sets about undoing the knot. He does it slowly, very slowly. He is playing for time, and it is you he is doing it for.",
+      "uk": "Приїхав писар, сів і відкрив каламар. Усе село стоїть на вигоні, і ніхто не дивиться на сусіда. Виводять наймита, він з усіма вітається. Кат знімає з плеча чохол і береться розв'язувати вузол. Розв'язує повільно, дуже повільно. Це він тягне час для вас."
+    },
+    "options": [
+      { "label": { "en": "Ask them all aloud where the ribbons came from", "uk": "Спитати всіх уголос, звідки стрічки" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Tell the clerk that three have already owned up", "uk": "Сказати писареві, що троє вже признались" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Keep the clerk talking, so that the farmhand can run", "uk": "Заговорити писаря, щоб наймит утік" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The innkeeper's wife is the first to undo her ribbon. Then some little girl, and then the elder begins to pull off his buttons. The clerk writes, strikes out, writes again and asks if “drownded” has one d or two. They untie the farmhand's hands. The hangman is paid for the journey either way, and he gives half of it to you. The bucket is hanging on the well.", "uk": "Першою розплітає стрічку шинкарка. Потім якась дівчинка, а потім староста починає відривати ґудзики. Писар пише, закреслює, пише знову й питає, як правильно: «втопився» чи «утопився». Наймитові розв'язують руки. Катові платять за дорогу так чи так, і половину він віддає вам. На криниці висить відро." },
+    "part": { "en": "When they turned round for the farmhand he was gone, and nobody ran after him. The clerk writes: missing. The hangman ties up his case again, quickly this time, and shares his travelling money with you. About the pedlar nobody in the village has said a word. But there is not one blue ribbon left to be seen on the common.", "uk": "Коли по наймита обернулися, його вже не було, і ніхто не побіг навздогін. Писар записує: зник. Кат зав'язує чохол назад, цього разу швидко, і ділиться з вами дорожніми. Про крамаря в селі так ніхто нічого й не сказав. Але синіх стрічок на вигоні ви вже не бачите жодної." },
+    "fail": { "en": "Nobody said anything. The clerk puts his full stop. After that you do not look, and nor does anyone round you. Then the hangman sits down on the edge of the well and stays there with his hands on his knees. They bring him water, first from one house and then from every one. He does not drink.", "uk": "Ніхто не сказав нічого. Писар ставить крапку. Далі ви не дивитеся, і ніхто довкола теж. Потім кат сідає на край криниці й сидить, поклавши руки на коліна. Йому виносять води, спершу з однієї хати, потім із кожної. Він не п'є." },
+    "refused": { "en": "“The fields will do,” he agrees. From the end of the street you can see that he has not gone anywhere. He sits on the edge of the well with the case on his knees and looks at the doors, first at one and then at the next. He is in no hurry.", "uk": "«Можна й у полі», погоджується він. З кінця вулиці видно, що нікуди він не пішов. Сидить на краю криниці, чохол на колінах, і дивиться на двері, на одні, потім на другі. Він не поспішає." }
+  }
+}

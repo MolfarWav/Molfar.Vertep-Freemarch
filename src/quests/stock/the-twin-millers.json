@@ -1,0 +1,147 @@
+{
+  "id": "the-twin-millers",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The twin millers", "uk": "Мельники-близнюки" },
+  "asker": { "en": "A village elder", "uk": "Староста" },
+  "trouble": {
+    "en": "Two brothers keep our mill, one on odd days, one on even. Each says the other steals flour, and they will not stand in one room. Find the thief, or the steward will take the mill back from both.",
+    "uk": "Наш млин тримають два брати: один у непарні дні, другий у парні. Кожен каже, що другий краде борошно, і в одній хаті вони не стануть. Знайдіть злодія, бо управитель забере млин в обох."
+  },
+  "truth": {
+    "en": "One brother died some while ago. The other plays both, a day each, and made up the feud so nobody would expect them together. Flour runs short because one man does two men's work.",
+    "uk": "Один брат давно помер. Другий грає обох, кожного свого дня, і вигадав сварку, щоб ніхто не чекав побачити їх разом. Борошна бракує, бо один чоловік робить роботу за двох."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The elder meets you at the mill door with a whole sack of complaints. Today is the elder brother's day: a gruff man in a leather apron, who calls his twin a thief and spits. Tomorrow, the elder says, the younger will say the same, only cheerfully. Both have the same broken nose, and neither has been seen with the other since anyone can recall.",
+        "uk": "Староста зустрічає вас біля млина з цілим мішком скарг. Сьогодні день старшого брата: похмурий чоловік у шкіряному фартусі називає близнюка злодієм і спльовує. Завтра, каже староста, молодший скаже те саме, тільки весело. Ніс в обох зламаний однаково, а разом їх ніхто не бачив уже бозна відколи."
+      },
+      "options": [
+        {
+          "label": { "en": "Weigh the sacks against the tally", "uk": "Звірити мішки з биркою" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The flour is short, but evenly, a little from every sack, as from a tired hand and not a thief's. And odd days and even are notched by the same knife.", "uk": "Борошна бракує, але рівномірно, потроху з кожного мішка, наче рука втомлена, а не злодійська. І непарні дні, і парні зарубано тим самим ножем." },
+          "bad": { "en": "The tally is kept in flour dust and thumbprints. You get more flour on yourselves than sense out of it.", "uk": "Облік тут ведуть борошняним пилом і відбитками пальців. Борошна на вас осідає більше, ніж толку з того обліку." }
+        },
+        {
+          "label": { "en": "Ask the gruff brother about his twin", "uk": "Розпитати похмурого брата про близнюка" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "He speaks of his brother carefully, the way a man walks on thin ice. Then he remembers some work and turns away a little too quickly.", "uk": "Про брата він говорить обережно, як ступають по тонкому льоду. А тоді згадує про якусь роботу й відвертається трохи надто швидко." },
+          "bad": { "en": "“Ask him yourselves, tomorrow,” he says, and shuts the door. Flour sifts down on you from the lintel.", "uk": "«Завтра в нього й питайте», каже він і зачиняє двері. З одвірка на вас сиплеться борошно." }
+        },
+        { "label": { "en": "Tell the elder that brothers sort out their own", "uk": "Сказати старості, що брати самі розберуться" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Next morning the younger brother is at the mill: cap tilted, apron off, whistling. He calls his twin a thief merrily, like a joke told many times. The same broken nose, the same hard hands, and on the left one the same burn from the same millstone. The elder, watching from the bridge, shrugs: twins.",
+        "uk": "Наступного ранку на млині молодший: шапка набакир, без фартуха, насвистує. Брата злодієм називає весело, як жарт, що його розповідали вже сто разів. Той самий зламаний ніс, ті самі тверді руки, і на лівій той самий опік від того самого жорна. Староста дивиться з містка й знизує плечима: близнюки."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep watch on the mill through the night", "uk": "Цілу ніч стежити за млином" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "Nobody comes and nobody goes. At midnight the lamp moves to the other window, a man turns his cap the other way round, and the whistling stops.", "uk": "Ніхто не приходить і ніхто не йде. Опівночі лампа переходить до іншого вікна, чоловік перевертає шапку, і свист уривається." },
+          "bad": { "en": "All night you see a lamp, a cat and the insides of your own eyelids. In the morning there is still one brother at the mill.", "uk": "За цілу ніч ви бачите лампу, кота й зсередини власні повіки. Уранці на млині знову тільки один брат." }
+        },
+        {
+          "label": { "en": "Tell him his brother spoke kindly of him", "uk": "Сказати, що брат озивався про нього тепло" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "He laughs, then stops. “He said that?” he asks quietly, and for a moment the whistle goes out of him entirely.", "uk": "Він сміється, а тоді вмовкає. «Він таке сказав?» питає тихо, і на мить із нього весь свист кудись дівається." },
+          "bad": { "en": "“He never says kind things,” the miller says, very sure. “He can't. I mean, he won't.”", "uk": "«Він ніколи нічого доброго не каже», впевнено відповідає мельник. «Не може. Тобто не хоче»." }
+        },
+        {
+          "label": { "en": "Help him carry sacks for the day", "uk": "Цілий день допомагати йому носити мішки" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "He works like two men and eats like half of one. By evening he falls asleep sitting up on a sack, cap over his eyes.", "uk": "Працює він за двох, а їсть за пів одного. Під вечір засинає сидячи на мішку, шапка на очах." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "Behind the mill, under the willow, one long patch of grass grows greener than the rest. On it lies a chip of millstone, set there the way one sets a marker that must not look like a marker. The miller sees you standing by it and comes over without hurrying.",
+        "uk": "За млином, під вербою, одна довга латка трави зеленіша за решту. На ній лежить уламок жорна, покладений так, як кладуть знак, що не має скидатися на знак. Мельник бачить, що ви там стоїте, і підходить, не поспішаючи."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him which brother lies there", "uk": "Спитати, котрий із братів тут лежить" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "He sits down on the grass. The younger, he says, the one who whistled. He learned the whistle afterwards, so the mill would not notice.", "uk": "Він сідає на траву. Молодший, каже він, той, що насвистував. Свистіти він навчився вже потім, щоб млин не помітив." },
+          "bad": { "en": "He hears an accusation and his face shuts like a sluice. “Cattle are buried there,” he says. “A good cow.”", "uk": "Він чує звинувачення, і обличчя в нього зачиняється, як шлюз. «Тут худобу закопали», каже він. «Добру корову»." }
+        },
+        {
+          "label": { "en": "Say nothing and help him pull the weeds", "uk": "Нічого не казати й допомогти йому прополоти" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "You weed side by side until the patch is clean. He does not explain, and you do not ask. When you stand up, he nods to you as to family.", "uk": "Ви поруч полете, поки латка не стає чистою. Він нічого не пояснює, ви нічого не питаєте. Коли ви встаєте, він киває вам, як своїм." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The miller takes a cart of flour to market, and you have the mill to yourselves for an hour. In the back room stand two beds. One is rumpled. The other is made up so neatly that nobody can have slept in it for a long while, and on its pillow lies a cap.",
+        "uk": "Мельник везе на торг віз борошна, і на годину млин ваш. У задній кімнаті два ліжка. Одне зім'яте. Друге застелене так рівно, що на ньому явно давно ніхто не спав, а на подушці лежить шапка."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the chest at the foot of the made bed", "uk": "Обшукати скриню в ногах застеленого ліжка" },
+          "approach": "thievery", "stake": "item_gained", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Under one shirt, folded, lies a mourning band. Under another, a whistle carved from willow, with two sets of teeth marks on it.", "uk": "Під однією сорочкою лежить складена жалобна пов'язка. Під другою вербова свистілка, на якій сліди двох різних зубів." },
+          "bad": { "en": "The lid squeals like a pig. A neighbour's wife looks in at the window and goes straight off to tell somebody.", "uk": "Віко вищить, як порося. У вікно зазирає сусідка й одразу біжить комусь розповідати." }
+        },
+        {
+          "label": { "en": "Ask the neighbours when they last heard two voices", "uk": "Спитати сусідів, коли вони востаннє чули два голоси" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Nobody can say. They remember shouting through the door, but always from one side. A child says that once, in the rain, the cheerful one cried.", "uk": "Ніхто не може сказати. Крики крізь двері пам'ятають, але завжди з одного боку. Якась дитина каже, що раз, під дощем, веселий плакав." },
+          "bad": { "en": "Everybody has a theory, and every theory has a ghost in it. You come back with your ears full and no nearer.", "uk": "У кожного своя здогадка, і в кожній здогадці є привид. Ви вертаєтеся з повними вухами й ані на крок не ближче." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A rider comes down the road a day early: the steward's man. He has heard of a feud at the mill and wants both brothers before him at noon, side by side, to swear which one steals. The miller goes white under his flour. The elder looks from him to you and slowly begins to understand.",
+        "uk": "Дорогою на день раніше приїжджає вершник, управителів чоловік. Він чув про сварку на млині й хоче опівдні бачити обох братів перед собою, поруч, щоб поклялися, хто краде. Мельник блідне під борошном. Староста переводить погляд із нього на вас і помалу починає розуміти."
+      },
+      "options": [
+        {
+          "label": { "en": "Win the elder over to the miller's side", "uk": "Схилити старосту на бік мельника" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "The elder rubs his face for a long time. “A mill needs a miller,” he says at last, “and we have one.” He will stand beside him at noon.", "uk": "Староста довго тре обличчя. «Млинові потрібен мельник», каже він нарешті, «а він у нас є». Опівдні він стоятиме поруч." },
+          "bad": { "en": "“Lies to the steward? In my village?” He is not against the miller, but he will not lie, and now he is not sure about you either.", "uk": "«Брехати управителеві? У моєму селі?» Він не проти мельника, але брехати не стане, і тепер уже й вам не дуже вірить." }
+        },
+        {
+          "label": { "en": "Stand the steward's man a meal and slow him down", "uk": "Пригостити управителевого чоловіка й затримати його" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He eats well and slowly, and talks about his own brother, who owes him money. Noon drifts towards afternoon.", "uk": "Він їсть добре й неквапно, а говорить про власного брата, що винен йому гроші. Полудень потроху сповзає на пообіддя." }
+        },
+        {
+          "label": { "en": "Plan the noon meeting down to the minute", "uk": "Продумати полуденну зустріч до дрібниць" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The sun behind the mill, the steward's man facing it, a door at either end. You walk it through twice, and the miller almost smiles.", "uk": "Сонце за млином, управителів чоловік лицем до нього, двері з обох кінців. Ви двічі все проходите, і мельник майже всміхається." },
+          "bad": { "en": "Every plan needs two millers at once, and you keep counting one. By the end the miller is more frightened than before.", "uk": "Кожен задум вимагає двох мельників одночасно, а ви щоразу налічуєте одного. Під кінець мельник наляканий іще дужче." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Noon. The steward's man sits on a sack by the door, slate on his knee. The elder stands by. The miller stands in the doorway in his leather apron, his brother's cap in his hand. “Well,” says the steward's man. “Where is the other one?”",
+      "uk": "Полудень. Управителів чоловік сидить на мішку біля дверей, грифель на коліні. Староста поруч. Мельник стоїть у дверях у шкіряному фартусі, у руці братова шапка. «Ну», каже управителів чоловік. «А де ж другий?»"
+    },
+    "options": [
+      { "label": { "en": "Play both brothers, in at one door and out the other", "uk": "Розіграти обох братів: то в одні двері, то в другі" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Let him tell it, and plead for the mill with him", "uk": "Дати йому розповісти й разом просити за млин" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Tell the steward's man yourselves, for his reward", "uk": "Самим усе викласти управителевому чоловікові, за винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Noon passes, and the mill keeps both its lease and its miller. The steward's man rides off with a full sack and no more questions. That evening the miller pays you, then goes to sit a long while under the willow, and the elder goes and sits with him.", "uk": "Полудень минає, і в млина лишаються і оренда, і мельник. Управителів чоловік їде собі з повним мішком і без зайвих питань. Увечері мельник платить вам, а тоді довго сидить під вербою, і староста приходить і сідає поруч." },
+    "part": { "en": "The steward's man is not fooled, and not cruel either. The mill stays with the miller, on a shorter lease and a dearer rent, and the village will be watching. The miller pays you a little. On even days now he no longer whistles.", "uk": "Управителевого чоловіка не обдуриш, але він і не лютий. Млин лишається мельникові, тільки на коротший строк і за дорожчу плату, і село тепер пильнуватиме. Мельник платить вам небагато. У парні дні він більше не насвистує." },
+    "fail": { "en": "The steward's man sees it in a moment, and by evening the mill is taken back. The miller loads his one cart and goes without a word to anyone. The elder gives you the look owed to people who came to settle a feud and dug up a grave instead.", "uk": "Управителів чоловік усе бачить за мить, і до вечора млин забирають. Мельник вантажить свій єдиний віз і їде, нікому не сказавши ні слова. Староста дивиться на вас так, ніби ви прийшли розсудити сварку, а натомість розкопали могилу." },
+    "dark": { "en": "The steward's man pays well for the truth and takes the mill back that same day. The miller passes you on the road with his cart and does not look at you. The village will remember for a long time who told.", "uk": "Управителів чоловік добре платить за правду й того ж дня забирає млин. Мельник проїжджає повз вас дорогою з возом і навіть не дивиться. Село ще довго пам'ятатиме, хто розповів." },
+    "refused": { "en": "As you leave, the miller is shouting at his brother through the mill door. The brother does not answer. He never does.", "uk": "Коли ви йдете, мельник кричить на брата крізь двері млина. Брат не відповідає. Він ніколи не відповідає." }
+  }
+}

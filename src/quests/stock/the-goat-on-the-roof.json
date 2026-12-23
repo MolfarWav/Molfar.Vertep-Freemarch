@@ -1,0 +1,99 @@
+{
+  "id": "the-goat-on-the-roof",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A goat above the door", "uk": "Коза над дверима" },
+  "asker": { "en": "A chapel sexton", "uk": "Паламар" },
+  "trouble": {
+    "en": "There is a goat on the chapel roof. Right on the ridge, above the door, and soon people come for evening prayers. My ladder is too short, my legs are too old, and the goat is very pleased with herself.",
+    "uk": "У нас на даху каплиці коза. На самому гребені, над дверима, а скоро люди підуть на вечірню молитву. Драбина в мене закоротка, ноги застарі, а коза дуже собою задоволена."
+  },
+  "truth": {
+    "en": "The little ones of the village bet the big boys they could put a goat on the roof. They did it with a plank from the shed. To win, they must also get her down.",
+    "uk": "Малеча з села побилася об заклад зі старшими хлопцями, що виставить козу на дах. Зробили це дошкою з повітки. Щоб виграти, мусять іще й зняти її."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A white goat stands on the ridge of the little chapel and chews moss off the slates. Below, the sexton props a ladder that ends well short of her. A row of small children sits on the fence, very serious, as if at a fair. Across the road a few bigger boys lean on a wall and grin.",
+        "uk": "Біла коза стоїть на гребені маленької каплиці й об'їдає мох із черепиці. Унизу паламар підпирає драбину, яка до кози не дістає. На тину рядочком сидить малеча, дуже поважна, як на ярмарку. Через дорогу кілька старших хлопців підпирають стіну й шкіряться."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb up the slates after the goat", "uk": "Полізти черепицею за козою" },
+          "approach": "evasion", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Halfway up the goat steps one slate further, politely. From there you see a plank laid from the shed roof to the chapel. It is fresh, with small handprints in the dust.", "uk": "На півдорозі коза чемно відступає ще на одну черепицю. Звідти ви бачите дошку, перекинуту з даху повітки на каплицю. Свіжу, з маленькими долоньками в пилюці." },
+          "bad": { "en": "A slate slides out from under you. You come down faster than you went up, and the row on the fence claps.", "uk": "Черепиця вислизає з-під ноги. Униз ви спускаєтеся швидше, ніж піднімалися, і рядочок на тину плеще в долоні." }
+        },
+        {
+          "label": { "en": "Ask the children how a goat gets on a roof", "uk": "Спитати малих, як коза потрапляє на дах" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“She flew,” they answer all together. The smallest girl thinks and adds: “With help.” The others hiss at her.", "uk": "«Вона злетіла», відповідають усі хором. Найменша дівчинка думає й додає: «Із поміччю». Решта на неї сичить." },
+          "bad": { "en": "The children look at you as at a grown-up who asks foolish questions, and the sexton tells you not to tease them.", "uk": "Малі дивляться на вас як на дорослого, що питає дурниці, а паламар просить їх не дражнити." }
+        },
+        { "label": { "en": "Leave the goat to her view", "uk": "Залишити козу милуватися краєвидом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The big boys stroll over at last. Whoever owns the goat, says the tallest, owes the sexton for broken slates, and they will see it is paid. The children on the fence stop swinging their legs. Down the road a woman with an empty halter is calling for someone named Little White.",
+        "uk": "Старші хлопці нарешті підходять. Хто власник кози, каже найвищий, той і винен паламареві за биту черепицю, вже вони простежать. Малеча на тину перестає бовтати ногами. Десь на дорозі жінка з порожнім налигачем гукає якусь Білочку."
+      },
+      "options": [
+        {
+          "label": { "en": "Find out what the bet is", "uk": "Вивідати, на що вони б'ються об заклад" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The tallest gives in: the little ones swore they could put a goat on the roof. If they win, the big boys give up the swing by the pond. But only if the goat comes down too.", "uk": "Найвищий здається: малі заприсяглися, що поставлять козу на дах. Виграють, і старші віддадуть їм гойдалку біля ставу. Але тільки якщо коза ще й зійде." },
+          "bad": { "en": "The boys stiffen and close ranks. Now the bet is a secret of the whole street, and you are on the wrong side of it.", "uk": "Хлопці набурмосюються й стають плечем до плеча. Тепер заклад є таємницею всієї вулиці, а ви не з того її боку." }
+        },
+        {
+          "label": { "en": "Show the little ones the plank you found", "uk": "Показати малим дошку, яку ви знайшли" },
+          "stake": "time", "gives": "ally", "needs": "clue",
+          "good": { "en": "The smallest girl sighs like an old woman and climbs down from the fence. “Only don't tell,” she says, and takes your hand.", "uk": "Найменша зітхає, як стара баба, і злазить із тину. «Тільки не кажіть», просить вона й бере вас за руку." }
+        },
+        {
+          "label": { "en": "Walk the road and look for the goat's owner", "uk": "Піти дорогою пошукати господиню кози" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "The woman with the halter is a widow, and she is not angry. She is proud. “Little White always was a climber,” she says, and hurries back with you.", "uk": "Жінка з налигачем виявляється вдовою, і вона не сердиться. Вона пишається. «Білочка змалку по дахах лазить», каже вона й поспішає з вами назад." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The widow stands under the chapel and calls up tenderly. The goat looks down at her and does not move. The sexton wrings his cap: the first old women are already coming up the road for prayers. The children on the fence look at you, all at once, as if you had promised them something.",
+        "uk": "Вдова стоїть під каплицею й ніжно кличе догори. Коза дивиться на неї згори й не рухається. Паламар мне шапку: дорогою вже йдуть на молитву перші бабусі. Малеча на тину дивиться на вас, уся разом, ніби ви їм щось пообіцяли."
+      },
+      "options": [
+        {
+          "label": { "en": "Lure her down with bread from the widow's apron", "uk": "Приманити козу хлібом із вдовиного фартуха" },
+          "approach": "taming", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "The goat comes three slates closer and takes the bread from your fingers with great dignity. She is listening now.", "uk": "Коза підходить на три черепиці ближче й бере хліб із ваших пальців дуже поважно. Тепер вона слухає." },
+          "bad": { "en": "The goat eats the bread, the crust, and the corner of the apron, and stays exactly where she was.", "uk": "Коза з'їдає хліб, скоринку й ріжок фартуха, а стоїть там, де й стояла." }
+        },
+        {
+          "label": { "en": "Put the plank back while nobody looks", "uk": "Тихенько покласти дошку назад, поки ніхто не бачить" },
+          "approach": "stealth", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The plank goes back in its old place with only a splinter in your palm. The goat notices it at once and approves.", "uk": "Дошка лягає на старе місце, а вам лишається тільки скалка в долоні. Коза одразу її помічає й схвалює." },
+          "bad": { "en": "The tallest boy sees you on the shed roof and shouts that it is cheating. The plank stays where it is, and you stay up there with it.", "uk": "Найвищий хлопець бачить вас на повітці й кричить, що це нечесно. Дошка лишається, де була, а ви разом із нею." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The goat stands at the very edge, above the door, and the old women stop under her with their mouths open. The widow holds out her arms, the sexton holds out his cap, and the two gangs of children hold their breath. Somebody has to bring her down now, and everybody is watching how.",
+      "uk": "Коза стоїть на самому краю, над дверима, і бабусі спиняються під нею з роззявленими ротами. Вдова простягає руки, паламар простягає шапку, а обидва гурти дітлахів затамовують подих. Хтось мусить зняти її зараз, і всі дивляться, як саме."
+    },
+    "options": [
+      { "label": { "en": "Let the little ones bring her down their own way", "uk": "Дати малечі зняти козу по-своєму" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Call her down the plank the way she went up", "uk": "Покликати козу вниз дошкою, якою вона зайшла" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Tie two ladders together and carry her down", "uk": "Зв'язати дві драбини й знести козу на руках" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The goat walks down the plank as if she did it every day, the little ones behind her like a procession. The big boys hand over the swing with long faces and promise to pay for the slates. The sexton blesses everyone, the goat twice, and pays you from the chapel box.", "uk": "Коза сходить дошкою так, ніби робить це щодня, а малеча за нею, як на процесії. Старші хлопці з кислими пиками віддають гойдалку й обіцяють заплатити за черепицю. Паламар благословляє всіх, козу двічі, і платить вам із капличної скриньки." },
+    "part": { "en": "The goat comes down in your arms, kicking and offended. The bet is declared a draw, so the swing stays with the big boys and the slates with nobody. The widow kisses her goat, and the sexton finds you a little something for the trouble.", "uk": "Коза з'їжджає вниз у вас на руках, брикаючись і ображаючись. Заклад оголошують нічиєю, тож гойдалка лишається старшим, а черепиця нікому. Вдова цілує свою козу, а паламар нашкрібає вам дещо за клопіт." },
+    "fail": { "en": "The goat takes fright, runs along the ridge and tangles herself in the bell rope. The bell rings out over the whole village, people come running from every yard, and in the noise nobody pays anybody. The goat stays up there, ringing now and then.", "uk": "Коза лякається, біжить гребенем і чіпляється за дзвонову мотузку. Дзвін лунає над усім селом, з усіх дворів збігаються люди, і в тому гаморі ніхто нікому не платить. Коза лишається нагорі й час від часу дзвонить." },
+    "refused": { "en": "When you look back from the bend, the goat is still on the roof and the old women are praying under her. It looks almost as if she were leading the service.", "uk": "Коли ви озираєтеся з повороту, коза досі на даху, а бабусі моляться під нею. Здається, ніби службу править саме вона." }
+  }
+}

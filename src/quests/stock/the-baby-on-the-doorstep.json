@@ -1,0 +1,98 @@
+{
+  "id": "the-baby-on-the-doorstep",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The baby on the doorstep", "uk": "Підкидьок на порозі" },
+  "asker": { "en": "An innkeeper with a baby on his arm", "uk": "Шинкар із дитиною на руках" },
+  "trouble": {
+    "en": "Somebody left a baby on my step, in my own bread basket. I keep an inn, not a foundling house. Find who did it, and let them take it back. Only quietly, it has just gone to sleep.",
+    "uk": "Хтось підкинув мені на поріг дитину, та ще й у моєму ж кошику для хліба. У мене заїзд, а не притулок. Знайдіть, хто це зробив, і хай забирає назад. Тільки тихо, воно щойно заснуло."
+  },
+  "truth": {
+    "en": "The baby is the innkeeper's own grandchild. His daughter went off to serve in a big house, came back with a child and no husband, and was too afraid of him to knock. She left it on his step and hid in the hayloft.",
+    "uk": "Дитина шинкареві рідна онука. Його донька пішла служити у великий дім, вернулася з дитиною й без чоловіка і так боялася батька, що не наважилася постукати. Вона лишила дитину на порозі й сховалася в сіннику."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The innkeeper holds the baby in the crook of his arm, like a man who has done it before, and grumbles without a pause. The basket stands on the counter. Carters lean over it, the maid warms milk though nobody asked her to, and somebody's dog sniffs the doorstep and whines.",
+        "uk": "Шинкар тримає дитину на згині ліктя, як людина, що вже колись це робила, і бурчить, не змовкаючи. Кошик стоїть на шинквасі. Візники заглядають у нього, служниця гріє молоко, хоч її ніхто не просив, а чийсь пес нюхає поріг і скавулить."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the basket and the swaddling", "uk": "Оглянути кошик і сповиток" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The swaddling is an old tablecloth with a border of cockerels. The maid gasps: the late mistress stitched those, and the cloth left with the daughter's dowry.", "uk": "Сповиток зшитий зі старої скатертини з півниками по краю. Служниця ахає: таких півників вишивала покійна господиня, і скатертина поїхала разом із доньчиним приданим." },
+          "bad": { "en": "You unfold one corner and the baby wakes. For a while nobody in the inn can hear anything, and the innkeeper looks at you as at a thief.", "uk": "Ви відгортаєте один край, і дитина прокидається. Якийсь час у заїзді нічого не чути, а шинкар дивиться на вас, як на злодія." }
+        },
+        {
+          "label": { "en": "Ask the carters who passed the door", "uk": "Розпитати візників, хто проходив повз двері" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "One carter saw a young woman in a grey shawl by the well. She did not drink, he says, only stood there and looked at the inn's windows.", "uk": "Один візник бачив біля криниці молоду жінку в сірій хустці. Води не пила, каже, тільки стояла й дивилася на вікна заїзду." },
+          "bad": { "en": "Each carter hears a hint about himself in the question. Two leave without paying, and the innkeeper adds it to your account in his head.", "uk": "Кожен візник чує в запитанні натяк на себе. Двоє йдуть, не заплативши, і шинкар подумки записує це на вас." }
+        },
+        { "label": { "en": "Leave the inn to its new guest", "uk": "Лишити заїздові нового гостя" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Neither the maid nor the carters can settle the baby. It goes quiet only when the innkeeper hums, and so he hums, glaring at everyone over its head. Meanwhile the milk jug in the cellar is half empty again, and a grey thread hangs on the ladder to the hayloft.",
+        "uk": "Ні служниця, ні візники не можуть заколисати дитину. Вона затихає лише тоді, коли мугикає шинкар, тож він мугикає, дивлячись на всіх спідлоба. Тим часом глечик із молоком у льоху знову напівпорожній, а на драбині до сінника висить сіра нитка."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep up into the hayloft", "uk": "Тихенько залізти в сінник" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "In the hay sits a young woman in a grey shawl, listening to the humming below with wet eyes. She does not run. “He used to sing that to me,” she whispers.", "uk": "У сіні сидить молода жінка в сірій хустці й слухає мугикання знизу, а очі мокрі. Вона не тікає. «Він це мені колись співав», шепоче вона." },
+          "bad": { "en": "A rung cracks and you land in the hay chin first. Someone light jumps down past you and is gone into the yard.", "uk": "Щабель тріщить, і ви пірнаєте в сіно підборіддям. Повз вас хтось легкий зіскакує вниз і зникає надворі." }
+        },
+        {
+          "label": { "en": "Tell the maid you already know everything", "uk": "Сказати служниці, що ви вже все знаєте" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "The maid sags at once. The master's daughter is back, she says, and too afraid to show herself; the maid has been taking her milk from the cellar.", "uk": "Служниця одразу м'якне. Хазяйська донька вернулася, каже вона, і боїться показатися батькові; служниця носить їй молоко з льоху." },
+          "bad": { "en": "“Then why ask?” the maid says sweetly and goes on warming milk. From now on she watches you more than the baby.", "uk": "«То нащо питаєте?» солодко каже служниця й далі гріє молоко. Відтепер вона пильнує вас більше, ніж дитину." }
+        },
+        {
+          "label": { "en": "Pour the maid a cup and hear the inn's gossip", "uk": "Пригостити служницю й послухати плітки" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "Over the cup the maid says the master's daughter went to serve in a big house and never wrote once. Then she bites her tongue and looks at the ceiling.", "uk": "За кухлем служниця розповідає, що хазяйська донька пішла служити у великий дім і жодного разу не написала. Тоді прикушує язика й дивиться на стелю." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The baby is asleep at last on the innkeeper's chest. Then a young woman in a grey shawl comes in from the yard, as if straight off the road, and stops by the door. The innkeeper looks up. The taproom goes so quiet that you can hear the cat lapping.",
+        "uk": "Дитина нарешті спить у шинкаря на грудях. І тут із двору заходить молода жінка в сірій хустці, наче тільки-но з дороги, і спиняється біля дверей. Шинкар підводить очі. У шинку стає так тихо, що чути, як хлебче кіт."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit father and daughter at one table", "uk": "Посадити батька й доньку за один стіл" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "They sit facing each other with the basket between them. Neither speaks, but neither gets up either.", "uk": "Вони сідають одне навпроти одного, а між ними кошик. Обоє мовчать, але ніхто й не встає." },
+          "bad": { "en": "“I have no daughter,” the innkeeper says, much too loudly, and the baby wakes and roars back at him.", "uk": "«Нема в мене доньки», надто голосно каже шинкар, і дитина прокидається та кричить на нього щосили." }
+        },
+        {
+          "label": { "en": "Let her speak, and rock the basket yourselves", "uk": "Дати їй сказати, а кошик колихати самим" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "You rock while she talks: the big house, the master's son, the door. The innkeeper does not interrupt once, which the maid says has never happened.", "uk": "Ви колишете, поки вона говорить: великий дім, панський син, а потім двері. Шинкар жодного разу не перебиває, а такого, каже служниця, ще не бувало." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The innkeeper looks from the basket to his daughter and back, and his beard trembles. The carters pretend to eat. Everything hangs on his next word, and he is known for always picking the wrong one.",
+      "uk": "Шинкар переводить погляд із кошика на доньку й назад, і в нього тремтить борода. Візники вдають, що їдять. Усе вирішить наступне слово, а шинкар славиться тим, що завжди обирає не те."
+    },
+    "options": [
+      { "label": { "en": "Ask him to name the child, as a grandfather should", "uk": "Попросити його дати дитині ім'я, як годиться дідові" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Step outside and leave them to it", "uk": "Вийти надвір і лишити їх самих" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He names the child after his late wife, then blows his nose loudly and blames the pepper. The daughter gets her old room back. He pays your contract in full and grumbles that it was the dearest find of his life.", "uk": "Шинкар називає дитину на честь покійної дружини, тоді гучно сякається й каже, що це від перцю. Доньці віддають її давню кімнату. Вам він сповна платить за роботу й бурчить, що дорожчої знахідки в нього ще не було." },
+    "part": { "en": "When you come back in, father and daughter are still not talking, but the basket stands by the stove and the daughter has an apron on. The innkeeper pays you less than he promised: you found nothing, he says, that was not his already.", "uk": "Коли ви вертаєтеся, батько з донькою ще не розмовляють, але кошик стоїть біля печі, а донька вже у фартусі. Шинкар платить менше, ніж обіцяв: ви, мовляв, не знайшли нічого, що й так не було його." },
+    "fail": { "en": "The word comes out wrong: he shouts. His daughter takes the basket and walks out, and he stands in the doorway watching her go and does not call. You leave without pay; nobody in the inn will look at you.", "uk": "Слово виходить не те: він кричить. Донька бере кошик і йде, а він стоїть у дверях, дивиться їй услід і не кличе. Ви йдете без плати; ніхто в заїзді не хоче на вас дивитися." },
+    "refused": { "en": "When you leave, the innkeeper is still humming at the counter and grumbling between verses. The basket he has already moved closer to the stove.", "uk": "Коли ви йдете, шинкар і далі мугикає за шинквасом, а між куплетами бурчить. Кошик він уже переставив ближче до печі." }
+  }
+}

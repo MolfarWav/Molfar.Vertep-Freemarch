@@ -1,0 +1,253 @@
+{
+  "id": "one-prisoner-short",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "One prisoner short", "uk": "Бракує одного в'язня" },
+  "asker": { "en": "A jailer with a bunch of keys", "uk": "Тюремник зі в'язкою ключів" },
+  "trouble": {
+    "en": "Last evening I locked up eleven. This morning I have ten, and an inspector is on the road. The ten saw nothing. They tell me so together, in two-part harmony. Find my man before I am the one behind the door.",
+    "uk": "Увечері я замкнув одинадцятьох. Уранці маю десятьох, а сюди вже їде ревізор. Решта нічого не бачили й співають про це хором, ще й на два голоси. Знайдіть мені чоловіка, поки за ґрати не сів я сам."
+  },
+  "truth": {
+    "en": "The jailer's wife lets the prisoners out at night to work their own fields, and they always come back. This one's field is far off, and his child was being born.",
+    "uk": "Тюремникова дружина відпускає в'язнів на ніч обробляти свої поля, і вони щоразу вертаються. У цього поле далеко, а жінка саме народжувала."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The jailer counts his prisoners on his fingers, runs out at ten and starts again, jingling. Eleven went in last evening. The ten on the benches gaze at the ceiling. “We saw nothing,” they say, one voice leading and the rest coming in neatly.",
+        "uk": "Тюремник лічить в'язнів на пальцях, на десятому збивається й починає знову, бряжчачи ключами. Увечері заходило одинадцять. Десятеро на лавах дивляться в стелю. «Нічого не бачили», виводить один, а решта злагоджено підхоплюють."
+      },
+      "options": [
+        {
+          "label": { "en": "Question them one at a time", "uk": "Розпитати їх по одному" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Apart they lose the tune. The youngest lets slip that the missing man left in a great hurry and took a knitted sock with him.", "uk": "Поодинці вони збиваються з мотиву. Наймолодший прохоплюється, що зниклий дуже поспішав і прихопив із собою в'язану шкарпеточку." },
+          "bad": { "en": "The first refuses to sing without the others. The rest drum on the wall until you let him back.", "uk": "Перший відмовляється співати без гурту. Решта гатять у стіну, доки ви не повертаєте його назад." }
+        },
+        {
+          "label": { "en": "Look them over from hats to heels", "uk": "Оглянути їх від шапок до п'ят" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The hats are dry and clean. Under the benches stand ten pairs of boots, each wearing a different field's worth of soil.", "uk": "Шапки сухі й чисті. Зате під лавами стоять десять пар чобіт, і на кожній земля зовсім з іншого поля." },
+          "bad": { "en": "They notice you peering and tuck their feet away all at once, like a row of hens settling.", "uk": "Помітивши, куди ви зазираєте, вони всі разом підбирають ноги, наче кури на сідалі." }
+        },
+        { "label": { "en": "Say that jail sums are not your trade", "uk": "Сказати, що тюремна лічба не ваш клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The jail yard is paved and swept, yet every boot in the cells is caked to the ankle. The jailer says he hadn't noticed: he counts heads, not feet. The eldest prisoner, jailed for striking a bailiff with a cheese, scrapes his heel and whistles.",
+        "uk": "Подвір'я в'язниці вимощене й заметене, а чоботи в камерах заляпані по кісточки. Тюремник каже, що не помічав: він лічить голови, не ноги. Найстарший в'язень, посаджений за те, що вдарив судового пристава сиром, шкребе підбор і насвистує."
+      },
+      "options": [
+        {
+          "label": { "en": "Threaten the old man with the inspector", "uk": "Налякати старого ревізором" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "“Inspectors come and go,” he says, “but turnips want weeding.” Then he shuts his mouth, having said more than he meant.", "uk": "«Ревізори приїздять і їдуть», каже він, «а ріпу полоти треба». І прикушує язика, бо бовкнув більше, ніж хотів." },
+          "bad": { "en": "He has outlived sterner faces than yours. He lies down and pulls his hat over his nose, and nine hats follow.", "uk": "Він пережив і суворіші обличчя. Лягає, насуває шапку на ніс, а за ним ще дев'ять шапок." }
+        },
+        {
+          "label": { "en": "Try the lock and the hinges", "uk": "Перевірити замок і завіси" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The bolt slides without a whisper. Someone tends this door better than any door in the village.", "uk": "Засув ходить без найменшого писку. Хтось доглядає ці двері краще за будь-які інші в селі." },
+          "bad": { "en": "The hasp catches your knuckle, and the prisoners politely explain what you did wrong.", "uk": "Защіпка прищемлює вам палець, а в'язні чемно пояснюють, що ви зробили не так." }
+        },
+        {
+          "label": { "en": "Send out for sausage and share it round", "uk": "Послати по ковбасу й пригостити всіх" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Sausage makes friends. With full mouths they promise that whatever you learn, their comrade is no runaway.", "uk": "Ковбаса здружує. З повними ротами вони запевняють: хоч що ви дізнаєтеся, а їхній товариш не втікач." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "The hinges and the bolt are smeared thick with goose fat, fresh since last evening. Prisoners keep no geese. Behind the jailer's kitchen something cackles, and on the sill there a crock of the same fat stands without its lid.",
+        "uk": "Завіси й засув щедро змащені гусячим смальцем, і то недавно, з учорашнього вечора. В'язні гусей не тримають. За тюремниковою кухнею щось ґелґоче, а на тамтешньому підвіконні стоїть незакритий горщик того самого смальцю."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the greasy thumbprints", "uk": "Піти по масних відбитках пальців" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "They lead from the bolt to the lantern hook and on to the kitchen latch. The thumb is small and wears a thimble.", "uk": "Вони ведуть від засува до гачка з ліхтарем і далі до кухонної клямки. Палець маленький і в наперстку." },
+          "bad": { "en": "The trail ends on your own sleeve. The jailer gives you a long, doubtful look and counts his spoons.", "uk": "Слід обривається на вашому ж рукаві. Тюремник довго й недовірливо дивиться на вас, а тоді перелічує ложки." }
+        },
+        {
+          "label": { "en": "Lie in the straw and wait for dusk", "uk": "Залягти в соломі й дочекатися сутінків" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "At dusk a woman's voice calls the roll in a whisper, and the men file out with hoes: “Home by the rooster, mind.”", "uk": "Смеркає, жіночий голос пошепки робить переклик, і чоловіки вервечкою виходять із сапами. «Щоб до півнів були вдома», чується навздогін." },
+          "bad": { "en": "Something in the straw bites first. You jump up shouting, and whoever stood at the door with a lantern is gone.", "uk": "Першим кусає хтось із соломи. Ви схоплюєтеся з криком, і той, хто стояв під дверима з ліхтарем, зникає." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Word that you think their comrade has bolted reaches the benches, and ten men rise, deeply wounded. “Run away? We? We gave our word!” They will not say to whom. The bass turns his back and folds his arms.",
+        "uk": "До лав доходить, що ви маєте їхнього товариша за втікача, і десятеро встають, ображені до глибини душі. «Утік? Щоб наш? Та ми слово дали!» Кому саме дали, не кажуть. Бас повертається спиною й схрещує руки."
+      },
+      "options": [
+        {
+          "label": { "en": "Beg the pardon of the whole bench", "uk": "Перепросити всю лаву" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "They accept, after some thought, and shake hands in order of seniority. You are now counted as people of sense.", "uk": "Вони, подумавши, приймають вибачення й тиснуть руки за старшинством. Відтепер вас мають за тямущих людей." },
+          "bad": { "en": "The apology is judged too short. A second one is judged too long. They begin a hymn to drown out the third.", "uk": "Перше вибачення визнано закоротким, друге задовгим. Третє вони заглушують церковним співом." }
+        },
+        {
+          "label": { "en": "Wonder aloud whose word could bind ten", "uk": "Вголос подивуватися, чиє слово тримає десятьох" },
+          "approach": "deceit", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "“You could not keep your word to a ladle,” you sigh. Every eye flies to the kitchen door and back.", "uk": "«Та ви й ополоникові слова не втримали б», зітхаєте ви. Усі очі стрибають на двері кухні й назад." },
+          "bad": { "en": "They see the hook before you have finished baiting it, and discuss your manners at length.", "uk": "Вони бачать гачок раніше, ніж ви начепите наживку, і довго обговорюють ваше виховання." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The jailer's wife shuts the kitchen door and sets bread before you. “The boys have fields,” she says. “Barley won't wait out a sentence.” So she lets them out at night and they come back. But his field is the farthest, and his wife was due.",
+        "uk": "Тюремникова дружина зачиняє кухню й кладе перед вами хліб. «У хлопців поля», каже вона. «Ячмінь строку не відсиджуватиме». Тож на ніч вона їх випускає, і вони вертаються. А в того нивка найдальша, та ще й жінці настав час родити."
+      },
+      "options": [
+        {
+          "label": { "en": "Have her trace the road to his field", "uk": "Попросити намалювати дорогу до нього" },
+          "approach": "survival", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "She draws it in flour: a ford, a split oak, a hut. You could walk it blindfold now.", "uk": "Вона малює пальцем по борошну: брід, розчахнутий дуб, хатина. Тепер дійдете хоч із зав'язаними очима." },
+          "bad": { "en": "The cat walks across the map. You set off with a rough idea of the way, and rough means wrong.", "uk": "Кіт проходиться по карті. Ви запам'ятовуєте дорогу приблизно, а приблизно означає не туди." }
+        },
+        {
+          "label": { "en": "Swear her husband won't hear it from you", "uk": "Пообіцяти, що тюремник від вас не почує" },
+          "stake": "standing", "gives": "owed",
+          "good": { "en": "She cuts a second slice, which in this house is a treaty. The jailer, she adds, sleeps like a sack and thinks his locks are very fine.", "uk": "Вона відкраює другу скибку, а в цій хаті це все одно що угода. Тюремник, додає вона, спить як лантух і дуже пишається своїми замками." }
+        },
+        {
+          "label": { "en": "Get the old cheese fighter to vouch for him", "uk": "Взяти в старого поруку за зниклого" },
+          "needs": "deal", "stake": "time", "gives": "won",
+          "good": { "en": "Still tasting your sausage, the old man stakes his beard on it: the father will be back before the day is old.", "uk": "Ще пам'ятаючи смак вашої ковбаси, дід закладає бороду: татусь повернеться, поки день не постарів." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A landowner in yellow gloves raps on the gate with his crop. He has heard that a debtor of his is loose. A man caught running owes double and works it off on the creditor's land. “My dogs are fed,” he says, “and I am public-spirited.”",
+        "uk": "У браму стукає нагайкою пан у жовтих рукавичках. Чув, що його боржник десь гуляє. А впійманий втікач винен удвічі більше й відробляє борг на землі позикодавця. «Собаки в мене нагодовані», каже пан, «а я людина громадської совісті»."
+      },
+      "options": [
+        {
+          "label": { "en": "Send him hunting in the wrong direction", "uk": "Пустити пана хибним слідом" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "A man in a prison shirt, you say, was seen at the far mill. Off go the gloves, the dogs and the public spirit.", "uk": "Біля дальнього млина, кажете ви, бачили когось у тюремній сорочці. І рукавички, і собаки, і совість мчать туди." },
+          "bad": { "en": "“The far mill burnt down,” says the landowner, who should know: it was his. He takes his dogs the other way, the right one.", "uk": "«Той млин згорів», каже пан, а вже йому знати: млин був його. І веде собак у другий бік, тобто в правильний." }
+        },
+        {
+          "label": { "en": "Read the debt note he keeps waving", "uk": "Прочитати розписку, якою він махає" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "The note says nothing about running: it speaks of failing to return. Home before the count is not running at all.", "uk": "Про втечу в розписці ані слова, там ідеться про неповернення. Хто вдома до переклички, той і не тікав." },
+          "bad": { "en": "The script is all curls. You nod gravely at it upside down, and he takes it back with a smirk.", "uk": "Письмо суцільні закарлючки. Ви поважно киваєте, тримаючи папір догори ногами, і пан з усмішкою забирає його." }
+        },
+        {
+          "label": { "en": "Stand his groom a jug and ask about the dogs", "uk": "Поставити панському конюхові глечик" },
+          "stake": "coins", "gives": "opened",
+          "good": { "en": "Over the jug the groom confides that the hounds are overfed and lazy: quick to bark and slow to bite.", "uk": "За глечиком конюх звіряється, що пси в пана перегодовані й ліниві: гавкати мастаки, а кусати не квапляться." }
+        }
+      ]
+    },
+    {
+      "only_if": "won",
+      "scene": {
+        "en": "The road stays quiet, and along it comes your man at a trot, muddy to the knees and grinning like a gate left open. “A girl!” he shouts before anyone asks. He was hurrying back to be locked up, and he still has the little sock.",
+        "uk": "На дорозі тихо, і нею підтюпцем біжить ваш чоловік, по коліна в багні, усміхнений на весь рот. «Дівчинка!» гукає він, хоч ніхто ще не питав. Поспішає назад, щоб його замкнули, а шкарпеточку досі несе з собою."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk back beside him and hear it all", "uk": "Пройтися з ним і все вислухати" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You learn the weight of the child, the views of the midwife and the state of the barley. He will do anything you ask now.", "uk": "Ви дізнаєтеся вагу дитини, думку повитухи й стан ячменю. Тепер він готовий зробити для вас що завгодно." }
+        },
+        {
+          "label": { "en": "Pick a way the neighbours can't watch", "uk": "Вибрати шлях подалі від сусідських очей" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Behind the tannery and along the ditch nobody looks, on account of the smell. A very private road.", "uk": "За чинбарнею і вздовж канави ніхто не дивиться, бо смердить. Надзвичайно потаємна дорога." },
+          "bad": { "en": "The ditch is deeper than it looked. A woman hanging washing sees three heads and remarks on it loudly.", "uk": "Канава глибша, ніж здавалося. Молодиця, що вішає прання, помічає три голови над краєм і голосно це обговорює." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Barking leads you to a pear tree. Your man sits in the top of it, hounds circling below, and shouts down that he is on his way to prison and they are making him late. In one fist he holds a little knitted sock.",
+        "uk": "На гавкіт ви виходите до груші. Ваш чоловік сидить на самому вершечку, унизу кружляють гончаки, а він кричить їм, що йде до в'язниці й через них спізнюється. У кулаці стискає в'язану шкарпеточку."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk the pack into losing interest", "uk": "Заспокоїти зграю, щоб відчепилася" },
+          "approach": "bestiary", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "A low voice, a flat palm, no staring. The leader yawns and lies down, and the climber swears his child will thank you one day.", "uk": "Низький голос, відкрита долоня й жодних поглядів у вічі. Вожак позіхає й лягає, а верхолаз клянеться, що дитя вам ще подякує." },
+          "bad": { "en": "The leader takes your calm for an invitation and tries your calf. Your shouting frightens him off in the end.", "uk": "Вожак сприймає ваш спокій як запрошення й куштує литку. Зрештою його відлякує ваш власний лемент." }
+        },
+        {
+          "label": { "en": "Draw the hounds off with his shirt", "uk": "Відманити гончаків його сорочкою" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "His prison shirt, tied to a runaway goat, leads the whole pack toward the landowner's own cabbages.", "uk": "Тюремна сорочка, прив'язана до прудкої кози, веде всю зграю просто в панську капусту." },
+          "bad": { "en": "The goat eats the shirt. You run the decoy yourselves, round two fields, before the dogs tire of it.", "uk": "Коза з'їдає сорочку. Приманкою доводиться бігати вам самим, аж два поля, поки псам не набридає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The inspector has come early. He is a narrow man who counted the steps on the way up, then counted them again. Now he is in the yard sharpening a pencil. Your runaway crouches behind the woodshed, breathing hard, within a spit of the door.",
+        "uk": "Ревізор прибув завчасу. Вузенький чоловічок, який, підіймаючись, порахував сходи, а тоді перерахував. Тепер стоїть на подвір'ї й гострить олівець. Ваш утікач сидить навпочіпки за дровітнею й важко дихає, до дверей рукою подати."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him to recite the rules of counting", "uk": "Попросити розтлумачити правила лічби" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Delighted, he explains that a prisoner counts when seen inside the walls, and nobody asks how he got there.", "uk": "Він радо пояснює: в'язень зараховується, коли його бачать у стінах, а як він туди потрапив, ніхто не питає." },
+          "bad": { "en": "“Who wants to know the rules,” says the inspector, licking his pencil, “usually wants to get round one.”", "uk": "«Хто питає про правила», каже ревізор, слинячи олівець, «той зазвичай шукає, як їх обійти»." }
+        },
+        {
+          "label": { "en": "Boost the man through the kitchen window", "uk": "Підсадити його в кухонне вікно" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Heels up, a soft thump among the pans, and the wife hands him a spoon as if he had been stirring since dawn.", "uk": "Майнули п'яти, м'яко гупнуло серед каструль, і господиня тицяє йому ложку, наче він мішає кашу з досвітку." },
+          "bad": { "en": "He sticks at the hips. The shutter comes down on your fingers, and the inspector writes something short.", "uk": "Він застрягає стегнами. Віконниця падає вам на пальці, а ревізор щось коротко занотовує." }
+        },
+        {
+          "label": { "en": "Cue the ten to strike up their choir", "uk": "Подати десятьом знак заспівати" },
+          "needs": "ally", "stake": "time", "gives": "won",
+          "good": { "en": "Three verses about a faithful heart. The inspector, who sang bass in his youth, shuts his eyes and loses his place.", "uk": "Три куплети про вірне серце. Ревізор, який замолоду тягнув басом, заплющує очі й збивається з ліку." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The inspector squares his paper for the official count. The jailer drips. His wife stands by with a ladle, the landowner leans on the gate, and ten prisoners look innocent in unison. Whatever number goes down now stays down.",
+      "uk": "Ревізор рівняє аркуш для офіційної переклички. Тюремник обливається потом. Його дружина стоїть з ополоником, пан сперся на браму, а десятеро злагоджено вдають невинних. Яке число зараз запишуть, таке вже й залишиться."
+    },
+    "options": [
+      { "label": { "en": "Line up all the men so the count comes right", "uk": "Вишикувати всіх так, щоб лічба зійшлася" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Tell the inspector everything and plead", "uk": "Розповісти ревізорові все й просити" }, "kind": "safe" },
+      { "label": { "en": "Give the runaway to the gloves for a reward", "uk": "Здати втікача панові за винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Eleven, says the inspector. Eleven again. He writes it, praises the discipline and drives off. The landowner is left holding his gloves. That evening the wife oils the bolt, and the jailer, who has guessed a thing or two, snores with great care. He pays you gladly.",
+      "uk": "Одинадцять, каже ревізор. Знову одинадцять. Записує, хвалить дисципліну й від'їжджає. Пан лишається м'яти рукавички. Увечері господиня змащує засув, а тюремник, який про дещо вже здогадався, старанно хропе. Платить він вам залюбки."
+    },
+    "part": {
+      "en": "The inspector notes eleven, one of them late, and fines the jailer the price of a good goose. The night walks will pause until he is far away. The new father keeps his old debt and no more, and there is a modest sum for your trouble.",
+      "uk": "Ревізор пише: одинадцять, один із запізненням, і штрафує тюремника на вартість доброї гуски. Нічні прогулянки припиняться, поки гість не від'їде подалі. Татусеві лишається тільки старий борг, а вам перепадає скромна плата."
+    },
+    "fail": {
+      "en": "He counts, frowns and finds the mud. By noon there is a new lock, a new jailer's assistant and no key for the kitchen. Ten fields will go to weeds, and nobody in the house feels like paying you.",
+      "uk": "Він лічить, хмуриться й помічає багно. До обіду на дверях новий замок, у тюремника новий помічник, а кухня лишається без ключа. Десять полів заросте бур'яном, і платити вам тут ніхто не має охоти."
+    },
+    "dark": {
+      "en": "The gloves count coins into your palm. The man goes off to plough another's land, looking back at the jail as if it were home. The ten do not sing when you leave, and in the village they will remember who sold him.",
+      "uk": "Жовті рукавички відлічують вам монети в долоню. Чоловік іде орати чужу землю й озирається на в'язницю, як на рідну хату. Десятеро не співають вам услід, а в селі ще довго пам'ятатимуть, хто його продав."
+    },
+    "refused": {
+      "en": "You leave him rattling his keys. Behind you the choir starts up again, sweetly, and the jailer begins counting from the beginning.",
+      "uk": "Ви лишаєте його бряжчати ключами. За спиною знов лагідно заводить хор, а тюремник починає лічити спочатку."
+    }
+  }
+}

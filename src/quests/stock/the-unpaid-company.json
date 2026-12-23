@@ -1,0 +1,237 @@
+{
+  "id": "the-unpaid-company",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "Where the pay went", "uk": "Куди поділася платня" },
+  "asker": { "en": "A village elder", "uk": "Сільський староста" },
+  "trouble": {
+    "en": "Ever since their pay cart was robbed on the road, a company of sell-swords has sat in our village. They say the lord owes them, so we pay: with our hens, our beds and our nerves. Talk to them. You are armed and you are not from here.",
+    "uk": "Відколи на дорозі пограбували їхній віз із платнею, у нашому селі стоять найманці. Кажуть, що їм винен пан, тож платимо ми: курми, постелями й нервами. Поговоріть із ними. Ви при зброї й не тутешні."
+  },
+  "truth": {
+    "en": "The lieutenant robbed the pay cart himself, with the two men who guarded it, and lets his company blame the lord while he waits for a chance to leave with the rest.",
+    "uk": "Віз із платнею пограбував сам лейтенант разом із двома охоронцями того воза, а загонові дозволяє винити пана й чекає нагоди втекти з рештою."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The sell-swords have made the village their barracks: a shield hangs on every fence, somebody is cooking porridge in a helmet. They are not cruel, only bored, hungry and owed. Their lieutenant, a neat man with clean nails, receives you in the elder's own chair and is very sorry for everybody.",
+        "uk": "Найманці влаштували в селі казарму: на кожному тину висить щит, у шоломі хтось варить кашу. Вони не жорстокі, просто знуджені, голодні й без платні. Лейтенант, охайний чоловік із чистими нігтями, приймає вас у старостиному ж кріслі й дуже всім співчуває."
+      },
+      "options": [
+        {
+          "label": { "en": "Play the dull visitor and let him talk", "uk": "Удати простаків і дати йому виговоритися" },
+          "approach": "deceit", "stake": "time", "gives": "heard", "risks": "noticed",
+          "good": { "en": "He talks well and long: the lord's cruelty, the robbers' cunning, his own grief. Only once does he say “the box”, when nobody has mentioned a box.", "uk": "Говорить він гарно й довго: про панську жорстокість, про хитрість грабіжників, про власне горе. Лише раз каже «скринька», хоча ніхто про скриньку не згадував." },
+          "bad": { "en": "He sees you are not as dull as you pretend, smiles, and talks charmingly about nothing at all for a very long time.", "uk": "Він бачить, що ви не такі прості, як удаєте, усміхається й довго та чарівно говорить ні про що." }
+        },
+        {
+          "label": { "en": "Walk among the soldiers and see how they live", "uk": "Пройтися між вояками й подивитися, як вони живуть" },
+          "approach": "scouting", "stake": "wound", "gives": "clue",
+          "good": { "en": "Boots held together with string, belts knotted where buckles were. Except for two men by the well, who wear new boots and are drunk already.", "uk": "Чоботи, підв'язані мотузками, паски з вузлами замість пряжок. Окрім двох біля криниці: ті в нових чоботях і вже п'яні." },
+          "bad": { "en": "A soldier decides you are the lord's spies and says so with his fist. His mates pull him off, but your ribs remember.", "uk": "Один вояк вирішує, що ви панські шпигуни, і каже це кулаком. Товариші його відтягують, але ребра ваші пам'ятатимуть." }
+        },
+        { "label": { "en": "Tell the elder soldiers are not your trade", "uk": "Сказати старості, що вояки не ваша справа" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The paymaster lies on straw in a barn with a broken head and a worse temper. Masked robbers, he says, by the old ford; they knew the cart, the hour and the guard. He lost the box, two teeth and his good opinion of the world. The company's cook sits beside him, feeding him soup.",
+        "uk": "Скарбник лежить у клуні на соломі з розбитою головою й ще гіршим настроєм. Грабіжники в масках, каже він, біля старого броду; знали і віз, і годину, і охорону. Він утратив скриньку, два зуби й добру думку про світ. Поряд сидить кашовар загону й годує його юшкою."
+      },
+      "options": [
+        {
+          "label": { "en": "See to his head", "uk": "Оглянути йому голову" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "You clean and bind it. Grateful, he tells you what nags at him: the robbers went straight for the right box out of four, without looking.", "uk": "Ви промиваєте й перев'язуєте рану. Вдячний, він каже, що не дає йому спокою: грабіжники з чотирьох скриньок пішли просто до потрібної, навіть не глянувши." },
+          "bad": { "en": "You tie it too tight, and he tells you so at length, with all his remaining teeth. The cook takes the bandage from you.", "uk": "Ви затягуєте пов'язку надто туго, і він довго про це каже, усіма зубами, що лишилися. Кашовар забирає у вас бинт." }
+        },
+        {
+          "label": { "en": "Ask the cook who knew the hour of the cart", "uk": "Спитати кашовара, хто знав, коли вирушить віз" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "The paymaster, the lieutenant who chose the hour, and the guard. The guard were two men, the same two now sitting by the well. The cook says it slowly, as if tasting it.", "uk": "Знав скарбник, знав лейтенант, бо сам вибирав годину, і знала охорона. Охороною були двоє, ті самі, що тепер сидять біля криниці. Кашовар каже це повільно, ніби куштує." },
+          "bad": { "en": "The cook says soldiers do not talk about their company to strangers, and turns his back to stir the pot.", "uk": "Кашовар каже, що вояки не обговорюють загін із чужими, і повертається до вас спиною мішати в казані." }
+        },
+        {
+          "label": { "en": "Leave a coin for the paymaster's keep", "uk": "Лишити монету на догляд за скарбником" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "The cook pockets it for the paymaster and nods to you, the way soldiers nod at people who pay their own way.", "uk": "Кашовар ховає монету для скарбника й киває вам, як вояки кивають тим, хто платить за себе." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The robbery was at the old ford, not far down the road. The cart is still there, on its side in the reeds, picked clean. The tracks are a muddle of hooves and boots, and the reeds have closed over half of them. Downstream a heron stands and watches, unimpressed.",
+        "uk": "Пограбували біля старого броду, недалеко по дорозі. Віз і досі там, на боці в очереті, обчищений до дошки. Сліди це мішанина копит і чобіт, і половину вже затягнув очерет. Нижче за течією стоїть чапля й дивиться без жодного захвату."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the tracks around the cart", "uk": "Прочитати сліди довкола воза" },
+          "approach": "survival", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Three riders came from the village side and went back the same way, slowly, as men ride when nobody is chasing them. One horse is newly shod in front.", "uk": "Троє вершників приїхали з боку села й тим самим шляхом повернулися, неспішно, як їдуть ті, за ким ніхто не женеться. Одного коня спереду недавно підкували." },
+          "bad": { "en": "The reeds, the heron and the mud each tell a different story. You come out wet to the knee with a theory about the heron.", "uk": "Очерет, чапля й багно розповідають кожне своє. Ви виходите мокрі до колін і з теорією про чаплю." }
+        },
+        {
+          "label": { "en": "Search the cart and the reeds for anything dropped", "uk": "Обшукати віз і очерет, чи не загубили чогось" },
+          "approach": "scouting", "stake": "item_gained", "gives": "opened",
+          "good": { "en": "In the reeds lies a mask of black cloth with a company badge pinned inside. Robbers do not usually wear the badge of the men they rob.", "uk": "В очереті лежить маска з чорної тканини, а зсередини до неї приколото знак загону. Зазвичай грабіжники не носять знаків тих, кого грабують." },
+          "bad": { "en": "You find a boot, a fish and a leech, which finds you. Whatever the robbers dropped, the river has kept.", "uk": "Ви знаходите чобіт, рибу й п'явку, яка знаходить вас. Що б грабіжники не загубили, річка лишила собі." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "If the robbers rode back towards the village, they sleep in it. There is one forge here, and its smith is the only one who shoes horses. He stays at his anvil and goes on working while you talk, which is how you know he is listening.",
+        "uk": "Якщо грабіжники повернулися до села, то й ночують вони в селі. Кузня тут одна, і коваль один, хто кує коней. Він стоїть біля ковадла й не перестає працювати, поки ви говорите, і саме з цього видно, що слухає."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask whose horse he shod new, and when", "uk": "Спитати, кому він недавно кував коня й коли" },
+          "approach": "haggling", "stake": "coins", "gives": "truth", "risks": "closed",
+          "good": { "en": "For a price he remembers: the lieutenant's grey, the day before the robbery, in a hurry, and the lieutenant paid in old coin, not company silver.", "uk": "За плату він пригадує: лейтенантового сірого, напередодні грабунку, поспіхом, і заплатив лейтенант старою монетою, а не загоновим сріблом." },
+          "bad": { "en": "He names a price, then a higher one, then says he has forgotten. The forge is hot and the talk is not.", "uk": "Він називає ціну, тоді вищу, а тоді каже, що забув. У кузні гаряче, а розмова не клеїться." }
+        },
+        {
+          "label": { "en": "Look over the horses in the company's lines", "uk": "Оглянути коней на загоновій стоянці" },
+          "approach": "bestiary", "stake": "wound", "gives": "truth",
+          "good": { "en": "Among the tired company nags stands one grey with new front shoes and a coat brushed better than any soldier's. Its saddle bears the lieutenant's mark.", "uk": "Серед виснажених загонових шкап стоїть один сірий у нових передніх підковах, вичищений краще за будь-якого вояка. На сідлі лейтенантове клеймо." },
+          "bad": { "en": "The grey lashes out, as officers' horses do, and the lines fill with soldiers asking what you are doing among their horses.", "uk": "Сірий хвицає, як і належить офіцерському коневі, і стоянка вмить заповнюється вояками, які питають, що ви робите біля їхніх коней." }
+        },
+        {
+          "label": { "en": "Wait for the smith to finish and walk with him", "uk": "Дочекатися, доки коваль закінчить, і пройтися з ним" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "On the way he says only that he shoes horses for whoever pays and asks nothing, and that the lieutenant paid very well for nothing to be asked.", "uk": "Дорогою він каже лише, що кує коней кожному, хто платить, і нічого не питає, а лейтенант дуже щедро заплатив, щоб нічого не питали." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "With no trail from the ford, you have only the village and its guests. The soldiers have begun to talk of marching on the lord's manor to take their pay themselves, and some are sharpening things. The lieutenant encourages them gently, from his chair.",
+        "uk": "Без сліду від броду лишаються тільки село та його гості. Вояки вже заговорюють про те, щоб піти на панський маєток і взяти платню самим, і дехто щось гострить. Лейтенант лагідно підбадьорює їх зі свого крісла."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the soldiers why the lieutenant is not angry", "uk": "Спитати вояків, чому лейтенант не сердиться" },
+          "approach": "leadership", "stake": "standing", "gives": "clue", "risks": "rift",
+          "good": { "en": "They had not thought of it. He lost as much as any of them, yet he is the only one sleeping well. A few soldiers look at the chair differently.", "uk": "Про це вони не думали. Він утратив не менше за кожного, а спить добре лише він. Дехто з вояків уже інакше дивиться на крісло." },
+          "bad": { "en": "The soldiers hear you speak against their officer and close round him. Whatever they think of him, you are not theirs.", "uk": "Вояки чують, що ви кажете проти їхнього офіцера, і стають довкола нього. Хай що вони про нього думають, ви не їхні." }
+        },
+        {
+          "label": { "en": "Listen under the lieutenant's window", "uk": "Підслухати під лейтенантовим вікном" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "He is counting softly, and the coins chink like company silver. Then he tells somebody to have the grey saddled for the morning.", "uk": "Він тихо лічить, і монети дзенькають, як загонове срібло. А тоді велить комусь осідлати сірого на ранок." },
+          "bad": { "en": "A shutter swings open into your face. By the time you can see again, the window is shut and the lieutenant knows someone was there.", "uk": "Віконниця відчиняється просто вам в обличчя. Поки ви знову щось розгледите, вікно вже зачинене, а лейтенант знає, що хтось тут був." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The two men by the well, in their new boots, are on their second jug, or perhaps their fifth. They are the guard who did not guard the cart. They laugh at everything, and stop laughing whenever the lieutenant walks past.",
+        "uk": "Двоє біля криниці, у нових чоботях, сидять над другим глеком, а може, над п'ятим. Це охорона воза, яка його не вберегла. Вони сміються з усього й замовкають щоразу, як повз проходить лейтенант."
+      },
+      "options": [
+        {
+          "label": { "en": "Drink with them and steer the talk", "uk": "Випити з ними й підвести до розмови" },
+          "approach": "oratory", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "Over the fourth cup one of them weeps that he never meant to hit the paymaster so hard. The other punches his arm, too late.", "uk": "За четвертим кухлем один зі сльозами каже, що не хотів так сильно бити скарбника. Другий штурхає його в плече, але запізно." },
+          "bad": { "en": "They drink you under the table, kindly, and you wake with a lighter purse and a heavier head.", "uk": "Вони по-доброму перепивають вас, і ви прокидаєтеся з легшим гаманцем і важчою головою." }
+        },
+        {
+          "label": { "en": "Frighten them with talk of the lord's hangman", "uk": "Налякати їх розмовами про панського ката" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The older one goes pale and says whoever planned it should hang first, not those who only held the horses. He names no name. He looks at a chair.", "uk": "Старший блідне й каже, що вішати треба спершу того, хто все задумав, а не тих, хто тримав коней. Імені не називає. Дивиться на крісло." },
+          "bad": { "en": "They are too drunk to be frightened and just drunk enough to fight. The well gets a dent, and so do you.", "uk": "Вони занадто п'яні, щоб злякатися, і якраз настільки, щоб битися. На цямрині лишається вм'ятина, і на вас теж." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lieutenant has taken the elder's best room, and in it stands a chest with a new lock. The door is guarded by a soldier who is mostly asleep. Through the window you can see the chest, and on it the lieutenant's travelling cloak, neatly folded.",
+        "uk": "Лейтенант оселився в найкращій світлиці старости, і стоїть там скриня з новим замком. Двері охороняє вояк, що здебільшого спить. Крізь вікно видно скриню, а на ній акуратно складений лейтенантів дорожній плащ."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip past the sentry and open the chest", "uk": "Прослизнути повз вартового й відкрити скриню" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Under the cloak and a spare shirt lies the company's pay box, its seal broken and half its silver gone. Two shares spent, then, and the rest packed to travel.", "uk": "Під плащем і запасною сорочкою лежить загонова скринька з платнею, печатку зламано, а срібла лишилася половина. Дві частки витрачено, решту спаковано в дорогу." },
+          "bad": { "en": "The sentry wakes at the worst moment and calls you thieves, which, at that moment, is fair.", "uk": "Вартовий прокидається в найгірший момент і називає вас злодіями, і саме тієї миті це чиста правда." }
+        },
+        {
+          "label": { "en": "Ask the elder for the spare key to his own room", "uk": "Попросити в старости запасний ключ від його ж світлиці" },
+          "stake": "standing", "gives": "deal",
+          "good": { "en": "The elder fetches it from under a floorboard with shaking hands. Whatever is in there, he says, he never saw it, and he would like to go on never seeing it.", "uk": "Староста тремтячими руками дістає його з-під мостини. Хай що там лежить, каже він, він цього не бачив і хотів би й далі не бачити." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lieutenant seeks you out first. He shuts the door behind him, pours two cups and does not drink. He knows what you know, more or less. The company is owed a great deal, he says, and the lord will never pay it; a share of nothing is nothing, but a share of something might be yours.",
+        "uk": "Лейтенант знаходить вас раніше, ніж ви його. Зачиняє за собою двері, наливає два кухлі й не п'є. Він знає те, що знаєте ви, більш-менш. Загонові винні дуже багато, каже він, і пан цього ніколи не заплатить; частка з нічого це ніщо, а от частка з чогось може стати вашою."
+      },
+      "options": [
+        {
+          "label": { "en": "Haggle, to learn how much he is hiding", "uk": "Поторгуватися, щоб дізнатися, скільки він приховує" },
+          "approach": "haggling", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "He offers a little, then more, then a great deal more, and each offer tells you how much is left in the box. He sees it too late and stops smiling.", "uk": "Він пропонує трохи, тоді більше, тоді значно більше, і кожна пропозиція видає, скільки ще лишилося в скриньці. Він розуміє це запізно й перестає всміхатися." },
+          "bad": { "en": "He haggles better than you and says nothing true. You leave the room with an offer and no idea of its size.", "uk": "Він торгується краще за вас і не каже ні слова правди. Ви виходите з пропозицією й гадки не маєте, яка вона завбільшки." }
+        },
+        {
+          "label": { "en": "Tell him the company will hear of it", "uk": "Сказати, що загін про все дізнається" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "He sets the cup down. For a moment the neat man is gone and you see the one who planned a robbery. Then he smiles again, but now he is afraid.", "uk": "Він ставить кухоль. На мить охайний чоловік зникає, і ви бачите того, хто задумав грабунок. Тоді він знову всміхається, але тепер боїться." },
+          "bad": { "en": "He has a knife in his sleeve and very quick hands. He does not use it to kill, only to make a point, on your arm.", "uk": "У нього в рукаві ніж і дуже спритні руки. Він не вбиває, лише дає зрозуміти, на вашій руці." }
+        },
+        {
+          "label": { "en": "Hear him out and say nothing yet", "uk": "Вислухати й поки нічого не казати" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He talks a long time about fairness. When he is done, you know he means to leave in the morning, and that he thinks you are coming with him.", "uk": "Він довго говорить про справедливість. Коли закінчує, ви знаєте, що вранці він хоче поїхати й що, на його думку, ви поїдете з ним." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The company gathers in the square: the lieutenant has called them to march on the lord's manor for their pay. The grey is saddled. The paymaster has been carried out on a door. The villagers watch from behind their fences, hoping the soldiers go and fearing what they will leave behind.",
+        "uk": "Загін збирається на майдані: лейтенант скликав усіх іти на панський маєток по платню. Сірий осідланий. Скарбника винесли на дверях. Селяни дивляться з-за тинів, сподіваючись, що вояки підуть, і боячись того, що ті по собі лишать."
+      },
+      "options": [
+        {
+          "label": { "en": "Set the paymaster down beside the two drinkers", "uk": "Поставити скарбника поряд із двома пияками" },
+          "approach": "tactics", "stake": "time", "gives": "ally", "risks": "noticed",
+          "good": { "en": "The paymaster looks at their new boots, then at their faces, and says loudly enough: “Those are my teeth on your knuckles.” The ranks stir.", "uk": "Скарбник дивиться на їхні нові чоботи, тоді на обличчя й досить голосно каже: «Це ж мої зуби на твоїх кісточках». Шеренга ворушиться." },
+          "bad": { "en": "The drinkers slip into the back ranks before you can bring him near. The paymaster is set down at the edge, cursing everyone.", "uk": "Поки ви його підносите, пияки пірнають у задні ряди. Скарбника ставлять скраю, і він клене всіх." }
+        },
+        {
+          "label": { "en": "Let the cook speak first, as the oldest", "uk": "Хай першим скаже кашовар, як найстарший" },
+          "stake": "standing", "gives": "ally", "needs": "owed",
+          "good": { "en": "The cook clears his throat and says the company has never yet marched on a lord without knowing whom to blame. He has been with them longer than the lieutenant. They listen.", "uk": "Кашовар відкашлюється й каже, що загін ще ніколи не йшов на пана, не знаючи, кого винити. Він у загоні довше за лейтенанта. Його слухають." }
+        },
+        {
+          "label": { "en": "Stand between the villagers and the ranks", "uk": "Стати між селянами й строєм" },
+          "approach": "leadership", "stake": "wound", "gives": "deal", "risks": "rift",
+          "good": { "en": "You stand where a fight would start, and keep standing. The villagers stay behind their fences and the soldiers keep their hands to themselves.", "uk": "Ви стаєте там, де почалася б бійка, і стоїте. Селяни лишаються за тинами, а вояки тримають руки при собі." },
+          "bad": { "en": "A shove, a shove in return, and you are in the middle of it. It is over quickly, but not before your nose has taken part.", "uk": "Штурхан, штурхан у відповідь, і ви в самій гущі. Закінчується швидко, але ваш ніс устигає взяти участь." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The lieutenant is in the saddle, the company is in ranks, and everyone is looking at you, because you asked to speak. What you say now decides where the company marches: on the lord, out of the village, or after its own officer.",
+      "uk": "Лейтенант у сідлі, загін у шерензі, і всі дивляться на вас, бо слова попросили ви. Від того, що ви скажете, залежить, куди рушить загін: на пана, геть із села чи навздогін за власним офіцером."
+    },
+    "options": [
+      { "label": { "en": "Lay out all you know before the ranks", "uk": "Викласти все, що знаєте, перед строєм" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Seize the grey's bridle before he can ride", "uk": "Схопити сірого за вуздечку, доки він не поїхав" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Ride out with the lieutenant for your share", "uk": "Поїхати з лейтенантом по свою частку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The company turns, slowly, from the road to the man in the saddle. The box is found, what is left of the silver is counted out on a drum, and the lieutenant is tied to his own horse to be taken to the lord. The soldiers march out with their pay and owe the village nothing. The elder pays you and sits down in his own chair.", "uk": "Загін повільно повертається від дороги до чоловіка в сідлі. Скриньку знаходять, рештки срібла лічать просто на барабані, а лейтенанта прив'язують до власного коня, щоб відвезти до пана. Вояки йдуть із села зі своєю платнею й нічого йому не винні. Староста платить вам і сідає у своє крісло." },
+    "part": { "en": "The lieutenant gets away in the confusion, but the box stays behind, and so does the truth. The soldiers take what is left of their pay and go, grumbling, leaving the village its chairs if not its hens. The elder scrapes together a fee for you.", "uk": "У метушні лейтенант утікає, але скринька лишається, а з нею й правда. Вояки забирають рештки платні й ідуть, бурчачи, і лишають селу крісла, хоч і без курей. Староста платить вам, скільки може." },
+    "fail": { "en": "The lieutenant answers smoothly, the company believes the man it knows, and you are marched to the edge of the village at spear point. The soldiers stay on, and now they are angry as well.", "uk": "Лейтенант відповідає гладко, загін вірить тому, кого знає, і вас під списами виводять за околицю. Вояки так і лишаються в селі, і тепер вони ще й злі." },
+    "dark": { "en": "You ride out at the lieutenant's side while the company is still arguing. The share he gives you is honest enough. Behind you, the village will feed the company for a long time yet, and it knows whom to thank.", "uk": "Ви їдете поруч із лейтенантом, поки загін ще сперечається. Частку він дає вам більш-менш чесну. А село позаду ще довго годуватиме загін і знає, кому за це дякувати." },
+    "refused": { "en": "The elder watches you go, then goes back inside to count his hens. There are fewer than when you came.", "uk": "Староста дивиться вам услід і йде лічити курей. Їх менше, ніж було, коли ви прийшли." }
+  }
+}

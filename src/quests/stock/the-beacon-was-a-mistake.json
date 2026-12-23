@@ -1,0 +1,168 @@
+{
+  "id": "the-beacon-was-a-mistake",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The beacon lit by mistake", "uk": "Сигнальний вогонь помилково" },
+  "asker": { "en": "A beacon keeper with singed brows", "uk": "Сторож із обсмаленими бровами" },
+  "trouble": {
+    "en": "I lit the war beacon by mistake! The next hill has answered, the levy's gathering, and somebody will get hurt before night. I can't take back a fire on my own. Help me!",
+    "uk": "Я помилково запалив сигнальний вогонь! Із сусіднього пагорба вже відповіли, ополчення збирається, і до ночі комусь переламають ребра. Самому мені вогонь назад не забрати. Поможіть!"
+  },
+  "truth": {
+    "en": "It was no mistake: his wife went into labour, and fire was the only way he knew to call her sister, the midwife, from the next hill.",
+    "uk": "Ніякої помилки не було: у його жінки почалися перейми, а вогонь був єдиним способом, яким він міг покликати з сусіднього пагорба її сестру, повитуху."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The beacon roars, and far off another has taken it up, and past that a third. A keeper with scorched eyebrows runs round his own fire with a bucket that has no bottom. “Mistake,” he says. “All a mistake. Put it back!”",
+        "uk": "Багаття на вежі реве, вдалині його вже перехопило друге, а за тим третє. Сторож без брів гасає довкола власного вогню з відром, у якому нема дна. «Помилочка», каже. «Усе помилочка. Заберіть назад!»"
+      },
+      "options": [
+        {
+          "label": { "en": "Smother the fire under wet turf", "uk": "Задушити полум'я мокрим дерном" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "The flames go down and a fat column of smoke goes up, which in any army means “very urgent”. At least the fire has stopped growing.", "uk": "Полум'я сідає, зате вгору валить жирний дим, який у будь-якому війську означає «дуже терміново». Та хоч вогонь уже не росте." },
+          "bad": { "en": "The turf was dry as hay. The blaze thanks you and doubles, and your eyebrows go the way of his.", "uk": "Дерен виявився сухий, як сіно. Вогонь дякує й удвічі вищає, а ваші брови йдуть услід за сторожевими." }
+        },
+        {
+          "label": { "en": "Make him tell how a man lights that by mistake", "uk": "Спитати, як таке запалюють випадково" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "A spark from his pipe, he says. There is no pipe. He also says it to the path below and not to you.", "uk": "Іскра з люльки, каже. Люльки ніде нема. Та й каже він це не вам, а стежці внизу." }
+        },
+        { "label": { "en": "Leave him to explain it to the army", "uk": "Лишити його пояснюватися з військом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The first of the levy come puffing up: farmers with scythes and one with a churn lid for a shield. They are longing for an enemy. A hay cart on the far track looks to them very much like cavalry, and they begin to line up.",
+        "uk": "Догори дихавично деруться перші ополченці: косарі з косами й один із кришкою від маслянки замість щита. Ворога їм кортить неабияк. Віз сіна на дальній стежці дуже скидається на кінноту, і вони вже шикуються."
+      },
+      "options": [
+        {
+          "label": { "en": "Announce that the enemy fled at the sight of them", "uk": "Оголосити, що ворог утік, їх уздрівши" },
+          "approach": "deceit", "stake": "standing", "gives": "ally", "risks": "suspected",
+          "good": { "en": "They had suspected as much. They lean on their scythes, modestly, and the churn lid begins his account for the grandchildren.", "uk": "Вони так і думали. Скромно спираються на коси, а кришка від маслянки вже складає розповідь для онуків." },
+          "bad": { "en": "Then where, asks a sharp old woman, are his tracks? They decide he is hiding, possibly in you.", "uk": "А сліди ж його де, питає гостра на око бабця. Вирішують, що ворог причаївся і чи не у вашій подобі." }
+        },
+        {
+          "label": { "en": "Watch where the keeper keeps looking", "uk": "Простежити, куди раз у раз зиркає сторож" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Not at the far hills, not at the pikes. Every few breaths he looks down at his own cottage, where the shutters are closed.", "uk": "Не на далекі пагорби й не на вила. Що кілька подихів він дивиться вниз, на власну хату із зачиненими віконницями." },
+          "bad": { "en": "He catches you creeping round him and takes you for the enemy. The farmers are delighted.", "uk": "Він помічає, що ви підкрадаєтеся, і з переляку репетує «ворог!». Косарі щасливі." }
+        },
+        {
+          "label": { "en": "Broach a keg to slow them down", "uk": "Відкоркувати барильце, щоб не квапилися" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "War can certainly wait for a mouthful. They sit in the grass facing the wrong way and argue about rations.", "uk": "Задля кухля війна почекає. Вони всідаються в траві спиною до фронту й сперечаються про харч." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "At the cottage door the keeper gets in front of you with his arms out. Behind it something long and low is moaning, and then swearing at him by every pet name there is. A full kettle boils away unwatched on the hearth.",
+        "uk": "Коло дверей хати сторож заступає вам дорогу, розвівши руки. Зсередини хтось протяжно стогне, а тоді на всі лади кляне його лагідними прізвиськами. На припічку марно википає повний чавун."
+      },
+      "options": [
+        {
+          "label": { "en": "Say you know a woman in labour when you hear one", "uk": "Прямо сказати, що там пологи" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "His arms drop. Her sister is the midwife over on the next hill, he says, and they agreed long ago: one fire means come now.", "uk": "Руки в нього опускаються. Сестра жінчина, каже, повитухує на тому пагорбі, і вони давно умовилися: горить, то біжи." },
+          "bad": { "en": "It's the cat, he says. The cat calls him a great goose and asks for water.", "uk": "Це кішка, каже. Кішка обзиває його бевзем і просить пити." }
+        },
+        {
+          "label": { "en": "Take over the kettle and the cloths", "uk": "Взяти на себе чавун і рушники" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "Between contractions the wife informs you that her sister has never in her life been late, except today, and whose fire was that anyway?", "uk": "Між переймами жінка повідомляє, що сестра зроду не спізнювалася, крім сьогодні, і чи той бовдур хоч добре розпалив?" }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The keeper sticks to his mistake and tells it again, better. A shepherd's fire, he took it for, and answered. But the wood under his beacon was dry and stacked for weeks, and on the line behind the cottage hangs one very small shirt.",
+        "uk": "Сторож тримається своєї помилочки й розповідає її знову, вже кращу: прийняв, мовляв, пастуше вогнище й відповів. Тільки дрова в нього сушені й складені заздалегідь, а за хатою на мотузці сохне крихітна сорочечка."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold up the little shirt and wait", "uk": "Показати йому сорочечку й мовчати" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He takes it from you very carefully. “Her sister catches babies,” he says, “on that hill. What was I to do, shout?”", "uk": "Він бере її з ваших рук дуже обережно. «Її сестра на тому пагорбі приймає дітей», каже. «Що мені було, гукати?»" }
+        },
+        {
+          "label": { "en": "Lead his goat away until he talks sense", "uk": "Відвести його козу, доки не заговорить путнє" },
+          "approach": "taming", "stake": "wound", "gives": "honest", "risks": "sour",
+          "good": { "en": "The goat comes like a lamb. The milk, cries the keeper, she'll want the milk for after! And there it all is.", "uk": "Коза йде, як ягня. «А молоко!» зойкає сторож. «Їй же потім молока!» І все стає ясно." },
+          "bad": { "en": "The goat declines, with a lowered head. The keeper watches you tumble and confesses nothing.", "uk": "Коза відмовляється, нахиливши лоба. Сторож дивиться, як ви летите, і ні в чому не признається." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Down on the track a stout woman with a bag is shoving uphill against the whole levy. Her mule has stopped. She saw the fire, knew exactly what it meant and has been shouting “midwife!” at men who hear “enemy”.",
+        "uk": "На стежці огрядна жінка з торбою пробивається нагору проти всього ополчення. Мул під нею став. Вогонь вона побачила, зрозуміла з першого разу й тепер горлає «повитуха!» людям, яким чується «супостат»."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk the mule into moving again", "uk": "Умовити мула рушити з місця" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "A word in the ear and a hand over one eye, and off it goes, uphill, at a pace nobody thought it owned.", "uk": "Слово на вухо, долоню на око, і мул жене вгору так, як ніхто від нього не чекав." },
+          "bad": { "en": "The mule considers your argument and sits down. The midwife says she has seen quicker births of elephants.", "uk": "Мул обмірковує ваші слова й сідає. Повитуха каже, що слонята, мабуть, і то швидше родяться." }
+        },
+        {
+          "label": { "en": "Walk ahead of her chanting as before a relic", "uk": "Вести її з піснеспівами, мов святиню" },
+          "approach": "rites", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Off come the caps. Scythes are lowered on both sides, and the sisterhood of one midwife passes through in great dignity.", "uk": "Летять додолу шапки. Коси опускаються по обидва боки, і повитуха з торбою пропливає крізь юрбу з великою пошаною." },
+          "bad": { "en": "Half the levy falls in behind you singing, and now the procession cannot be stopped either.", "uk": "Пів ополчення пристає позаду й підтягує, тож тепер уже й цей хід не спинити." }
+        },
+        {
+          "label": { "en": "Say you saw where the keeper keeps looking", "uk": "Сказати, що бачили, куди дивиться сторож" },
+          "needs": "lead", "stake": "time", "gives": "ally",
+          "good": { "en": "That is all she needs. She throws you the bag, tucks up her skirt and takes the goat path straight up.", "uk": "Їй того досить. Кидає вам торбу, підтикає спідницю й дереться навпростець козячою стежкою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A levy sergeant arrives, scarlet from the climb, with a tally book. A false alarm, he says, is a hanging matter, or at least a matter of the keeper's cow. Somebody is going to have cried wolf in writing.",
+        "uk": "Видирається ополченський десятник, червоний, як буряк, із книжкою обліку. За облудний сполох, каже, належить шибениця, а щонайменше сторожева корова. Хтось мусить бути записаний брехуном."
+      },
+      "options": [
+        {
+          "label": { "en": "Swear it was a drill ordered long ago", "uk": "Божитися, що то давно наказані навчання" },
+          "approach": "deceit", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "Ordered by whom? By someone higher than him, you say, and he has a great respect for that fellow. He licks his pencil.", "uk": "Ким наказані? Кимось вищим за вас, пане десятнику, кажете ви, а того чоловіка він дуже шанує. І слинить писальце." },
+          "bad": { "en": "He is the one who orders drills. He mentions this gently, and then not gently.", "uk": "Навчання наказує саме він. Повідомляє про це спершу лагідно, а далі вже ні." }
+        },
+        {
+          "label": { "en": "Hide the keeper among his own beanpoles", "uk": "Сховати сторожа серед квасолиння" },
+          "approach": "stealth", "stake": "wound", "gives": "wary", "risks": "noticed",
+          "good": { "en": "A thin man with no eyebrows passes easily for a stake. The sergeant leans on him while filling in the date.", "uk": "Сухорлявий чоловік без брів легко сходить за тичку. Десятник спирається на нього, доки виводить число." },
+          "bad": { "en": "The bean row sneezes. The sergeant adds “evading” to the page and underlines it.", "uk": "Квасоля чхає. Десятник дописує «ховався» і проводить жирну риску." }
+        },
+        {
+          "label": { "en": "Tell him whose child that fire is for", "uk": "Пояснити, заради чиєї дитини той вогонь" },
+          "needs": "truth", "stake": "time", "gives": "inside",
+          "good": { "en": "The pencil stops. He has seven of his own, he says, and was late for five. And down on the step he sits, to think it over.", "uk": "Писальце завмирає. У нього самого семеро, каже, і на п'ятьох він спізнився. І сідає на поріг подумати." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hillside is full of armed farmers, the sergeant has his book open, and from the cottage comes a thin, furious cry. Everybody turns. The keeper stands with his mouth open and no idea what to say to an army.",
+      "uk": "Схил повний озброєних селян, десятник тримає книжку розгорнутою, а з хати чути тоненький розлючений крик. Усі обертаються. Сторож стоїть із роззявленим ротом і не знає, що казати цілому війську."
+    },
+    "options": [
+      { "label": { "en": "Turn the muster into a naming feast, with rites", "uk": "Обернути збір на родини з усім обрядом" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Have him confess a slip and take the fine", "uk": "Хай визнає помилочку й прийме пеню" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "A scythe is held over the child for luck, the churn lid is named godfather of nothing in particular, and the sergeant writes “birth, one, loud”. The army goes home singing. The keeper pays you with the thanks of both sisters and his savings.", "uk": "Над немовлям на щастя тримають косу, дядька з кришкою записують у куми, а десятник виводить у книжці: «народини одні, гучні». Військо розходиться зі співом. Сторож платить вам із заощаджень, а сестри дякують удвох." },
+    "part": { "en": "The word “slip” goes into the book and a sack of oats goes out of the shed. The levy trudges off feeling cheated of a war. The keeper does not care; he is indoors. He sends out a few coins for you by the midwife.", "uk": "У книжку лягає слово «недогляд», а з комори виїжджає мішок вівса. Ополчення бреде додому, ображене, що лишилося без війни. Сторожеві байдуже, він у хаті. Монети вам передає через повитуху." },
+    "fail": { "en": "Someone shouts that the cry is a signal. The levy charges the haystack, breaks two fences and its own cart, and the sergeant marches the keeper off. There is nobody left to pay you, and a good deal of bruising.", "uk": "Хтось кричить, що це умовний знак. Ополчення йде на приступ копиці, ламає два тини й власний віз, а десятник веде сторожа під вартою. Платити вам нема кому, синців натомість удосталь." },
+    "refused": { "en": "You go your way while the smoke leans over the road. Ahead of you a man runs out of his house pulling on a helmet that is clearly a pot.", "uk": "Ви рушаєте своєю дорогою, а дим стелиться впоперек. Попереду з хати вибігає чоловік і на ходу натягує шолом, дуже схожий на горщик." }
+  }
+}

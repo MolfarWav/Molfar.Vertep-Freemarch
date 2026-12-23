@@ -1,0 +1,322 @@
+{
+  "id": "the-blunt-sword",
+  "size": "adventure",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "The sword that would not cut",
+    "uk": "Меч, що масла не бере"
+  },
+  "asker": {
+    "en": "A swordsmith with his honour at stake",
+    "uk": "Зброяр, чию честь зачепили"
+  },
+  "trouble": {
+    "en": "He waves my sword about the market and saws at a pat of butter with it, and the butter wins! It left my forge so keen it shaved the bench. Prove it, or I may as well shoe geese.",
+    "uk": "Він носиться з моїм мечем по всьому ринку, пиляє ним грудку масла, і масло перемагає! З кузні меч вийшов такий, що лаву голив. Доведіть це, бо мені хоч іди гусей кувати."
+  },
+  "truth": {
+    "en": "The customer swore to settle an old score with that sword, against the smith's own brother. His wife has been blunting it on the doorstep night after night.",
+    "uk": "Замовник заприсягся поквитатися цим мечем за давню кривду з рідним братом зброяра. Жінка замовника щоночі тупить клинок об поріг."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Half the market stands around the butter. The customer, a broad man with a neat beard, saws at it again to loud delight. The smith, purple to the ears, clutches a melon he has bought to prove something and cannot now think what. The blade is dull from hilt to tip, and oddly scratched.",
+        "uk": "Пів ринку товпиться довкола масла. Замовник, кремезний чоловік із доглянутою бородою, знову пиляє його під загальний регіт. Зброяр, буряковий по самі вуха, тулить до грудей диню, яку купив, щоб щось довести, а що саме, вже забув. Клинок тупий від руків'я до вістря й дивно подряпаний."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Study the scratches as you would claw marks",
+            "uk": "Роздивитися подряпини, як сліди кігтів"
+          },
+          "approach": "bestiary",
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "All slant one way, and grit is lodged in them, grey and fine. No whetstone did that. A step might.",
+            "uk": "Усі йдуть навскоси в один бік, а в них застряг дрібний сірий пісок. Точильний брус такого не робить. Кам'яна сходинка могла б."
+          },
+          "bad": {
+            "en": "The customer snatches the blade back to show the butter trick to newcomers, and nearly takes your eyebrow by sheer weight.",
+            "uk": "Замовник вихоплює меч, щоб показати фокус із маслом новоприбулим, і мало не збиває вам брову самою вагою."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell the crowd the show is over",
+            "uk": "Гримнути на роззяв, що виставу скінчено"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "They drift off. Without an audience the customer mutters that he does not much care whether it cuts. Then he bites his lip.",
+            "uk": "Роззяви розходяться. Без глядачів замовник бурмоче, що йому, власне, не так уже й кортить, щоб той меч різав. І прикушує язика."
+          },
+          "bad": {
+            "en": "The butter seller says you are driving off her trade, and the crowd takes her side and the melon.",
+            "uk": "Перекупка кричить, що ви їй розганяєте торг, і гурт стає за неї, прихопивши заразом диню."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave the smith to argue with his butter",
+            "uk": "Лишити зброяра сперечатися з маслом"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back at the forge the smith tries another blade from the same bar on the melon, which falls in halves, and then on his own forearm, which is now bald in a stripe. He wants you to say that out loud to someone. He also wants to know what the man does with his sword at home.",
+        "uk": "У кузні зброяр пробує клинок з тієї самої штаби на дині, і та розпадається навпіл, а тоді на власній руці, де тепер лиса смуга. Він хоче, щоб ви це комусь засвідчили. А ще хоче знати, що той чоловік виробляє зі своїм мечем удома."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Lie in wait by the customer's door after dark",
+            "uk": "Засісти поночі під дверима замовника"
+          },
+          "approach": "stealth",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "A shape in a nightshirt comes out hugging something long, kneels on the step and begins to scrape, humming.",
+            "uk": "З дверей виходить постать у нічній сорочці, тулить щось довге, стає навколішки на порозі й заходиться шкребти, мугикаючи."
+          },
+          "bad": {
+            "en": "A dog finds you first. You go home with a torn legging and the knowledge that he has a dog.",
+            "uk": "Спершу вас знаходить пес. Ви вертаєтеся з роздертою холошею та знанням, що в них є пес."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the neighbours what they hear at night",
+            "uk": "Спитати сусідів, що їм чути ночами"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "wary",
+          "good": {
+            "en": "Scrape, scrape, for a week. One neighbour thought it was mice with ambitions, another the man's conscience.",
+            "uk": "Шкряб та шкряб цілий тиждень. Один сусід гадав, що то миші з великими намірами, інша, що то в чоловіка совість."
+          },
+          "bad": {
+            "en": "They heard nothing, they say, and what they did not hear is no business of strangers.",
+            "uk": "Нічого вони не чули, кажуть, а чого не чули, те приблуд не обходить."
+          }
+        },
+        {
+          "label": {
+            "en": "Examine the groove in his doorstep",
+            "uk": "Оглянути жолобок на їхньому порозі"
+          },
+          "stake": "time",
+          "gives": "inside",
+          "good": {
+            "en": "A fresh groove as long as a forearm, bright with metal dust. His wife watches you measure it and invites you in, fast.",
+            "uk": "Свіжий жолобок на добрий лікоть, аж блищить від металевого пилу. Жінка бачить, як ви його міряєте, і хутко кличе вас у хату."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "It was his wife in the nightshirt. She catches your eye, hushes you with her hand and draws you into the hen yard. Seven nights she has done it, she whispers. Let the smith be a laughing stock. A laughing stock is better than a brother in the ground.",
+        "uk": "То була його жінка. Вона помічає вас, затуляє вам рота долонею й тягне до курника. Сім ночей отак, шепоче. Нехай зі зброяра сміються. Краще посміховисько, ніж брат у сирій землі."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask what the brother ever did to them",
+            "uk": "Спитати, чим їм завинив той брат"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "At a wedding he called her husband's beard a mop and cut off half for a bet. The whole table clapped.",
+            "uk": "На весіллі обізвав чоловікову бороду помелом і на заклад відчикрижив половину. Увесь стіл плескав."
+          },
+          "bad": {
+            "en": "She shuts her mouth like a purse. You have the hens' opinion and nothing else.",
+            "uk": "Вона затискає губи, мов гаман. Вам лишається хіба думка курей."
+          }
+        },
+        {
+          "label": {
+            "en": "Swear the smith will learn nothing from you",
+            "uk": "Побожитися, що зброяр від вас не дізнається"
+          },
+          "stake": "standing",
+          "gives": "ally",
+          "good": {
+            "en": "She presses a warm egg into your hand and promises that when the moment comes she will say what is needed.",
+            "uk": "Вона вкладає вам у долоню тепле яйце й обіцяє, що в потрібну хвилину скаже потрібне."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The smith has no patience left. He marches off to the man's house himself, taking the bald arm, the good blade and you. The customer comes out at once. Two men with swords, one sharp and one not, stand on either side of a very worn doorstep.",
+        "uk": "Терпець у зброяра урвався. Він сам суне до замовникової хати, прихопивши голу руку, добрий клинок і вас. Той виходить одразу. Двоє з мечами, гострим і тупим, стають по різні боки добряче стертого порога."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Stare them both into lowering the steel",
+            "uk": "Так на них глянути, щоб опустили зброю"
+          },
+          "approach": "intimidation",
+          "stake": "wound",
+          "gives": "won",
+          "good": {
+            "en": "The smith drops his point first. The customer looks relieved to have somebody to obey.",
+            "uk": "Зброяр опускає вістря перший. Замовник, здається, тільки радий, що є кого послухатися."
+          },
+          "bad": {
+            "en": "You get between them and catch the flat of the dull one across your knuckles.",
+            "uk": "Ви стаєте між ними й дістаєте плазом тупого по пальцях."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the man to shave with it, since he doubts",
+            "uk": "Хай поголиться ним, коли вже не вірить"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "He covers his beard with both hands. Only one side of it has grown back properly, you now notice.",
+            "uk": "Він затуляє бороду обома долонями. Тепер видно, що один її бік так і не відріс як слід."
+          }
+        },
+        {
+          "label": {
+            "en": "Hold the scratched blade up beside the step",
+            "uk": "Прикласти подряпаний клинок до порога"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "Scratch and hollow agree to a hair. The smith looks at the stone, then at the man, and at last up at the window.",
+            "uk": "Подряпини лягають у виїмку, як ключ у замок. Зброяр дивиться на камінь, тоді на чоловіка, а насамкінець угору на вікно."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Over a jug the customer grows heavy. He has a score to settle, he says, with a certain person, a cooper by trade, who happens to share a mother with the smith. The smith stops drinking. The customer goes on to say that he has been practising a speech and has got no further than “So!”.",
+        "uk": "За дзбанком замовник обважнів. Має, каже, один рахунок з однією особою, бондарем за ремеслом, у котрого зі зброярем спільна мати. Зброяр ставить кухоль. А той веде далі: готував промову, та далі слова «Ну!» не просунувся."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Show him what a boar hunter's first cut means",
+            "uk": "Показати, що буває після першого удару"
+          },
+          "approach": "hunting",
+          "stake": "wound",
+          "gives": "opened",
+          "risks": "shaken",
+          "good": {
+            "en": "You gut the melon's remains with some feeling. He watches the seeds slide out and turns a delicate green.",
+            "uk": "Ви з чуттям патраєте рештки дині. Він дивиться, як випливає насіння, і делікатно зеленіє."
+          },
+          "bad": {
+            "en": "Your demonstration goes through the jug. He is soaked and more warlike than before.",
+            "uk": "Ваш показ проходить крізь дзбанок. Замовник облитий і войовничіший, ніж був."
+          }
+        },
+        {
+          "label": {
+            "en": "Fetch the wife to finish what she began",
+            "uk": "Покликати дружину, хай докінчить почате"
+          },
+          "needs": "ally",
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "She says she likes him with half a beard and with a whole one, but not from behind bars. He has no reply.",
+            "uk": "Вона каже, що він їй милий і з пів бородою, і з цілою, тільки не за ґратами. Крити йому нічим."
+          }
+        },
+        {
+          "label": {
+            "en": "Let him rehearse his speech on you",
+            "uk": "Дати йому відрепетирувати промову на вас"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "At the sixth “So!” he sits down and admits that what he wants is to hear one word from the cooper.",
+            "uk": "На шостому «Ну!» він сідає й визнає, що насправді хоче почути від бондаря одне-єдине слово."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cooper himself rolls a barrel up to the forge for a new hoop, whistling. The customer stands with the sword, the smith with the whetstone in his fist, and nobody has yet decided whether that blade is to be sharpened.",
+      "uk": "До кузні, насвистуючи, підкочує бочку сам бондар: треба новий обруч. Замовник стоїть із мечем, зброяр із бруском у кулаці, і досі не вирішено, чи гострити той клинок."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Make the cooper say sorry before the whole market",
+          "uk": "Змусити бондаря перепросити при всьому ринку"
+        },
+        "kind": "risk",
+        "approach": "intimidation"
+      },
+      {
+        "label": {
+          "en": "Take the sword back to the forge and keep it there",
+          "uk": "Забрати меч у кузню і там лишити"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Sharpen it quietly and sell tickets to the duel",
+          "uk": "Тихцем нагострити й торгувати місцями на поєдинок"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The cooper is sorry, loudly, and offers his own chin for the shears. Half is enough. The customer hangs the sword over the hearth unsharpened, to cut nothing for ever, and tells the butter sellers that the smith's work is the best there is. The smith pays you and gives his brother a look.",
+      "uk": "Бондар перепрошує на всю горлянку й підставляє під ножиці власну бороду. Половини досить. Замовник вішає негострений меч над піччю, хай довіку нічого не ріже, а перекупкам каже, що кращої роботи нема. Зброяр платить вам і скоса зиркає на брата."
+    },
+    "part": {
+      "en": "The sword stays at the forge, wrapped in sacking. The smith's name is half mended, since he can show the edge of its twin. The customer goes home still owed something, and you are paid in coin and melon.",
+      "uk": "Меч лишається в кузні, загорнутий у мішковину. Добре ім'я зброяра полагоджене наполовину: може хоч показувати лезо близнюка. Замовник іде додому з невідплаченою кривдою, а вам дають трохи грошей і диню."
+    },
+    "fail": {
+      "en": "The cooper laughs at the beard again. The customer swings the dull sword, hits the barrel and hurts his own wrist. All three agree that strangers made it worse, and the smith will not pay for butter or for you.",
+      "uk": "Бондар знову кепкує з бороди. Замовник гепає тупим мечем по бочці й вивихає собі зап'ясток. Усі троє сходяться на тому, що приблуди тільки напсували, і зброяр не платить ані за масло, ані вам."
+    },
+    "refused": {
+      "en": "You leave the market as the melon goes up on the block. There is a clean, wet sound, then a voice saying that melons prove nothing.",
+      "uk": "Ви йдете з ринку, коли диню кладуть на колоду. Чути соковите «хрясь», а потім чийсь голос, що диня ще нічого не доводить."
+    },
+    "dark": {
+      "en": "The tickets sell well. The duel ends at the first cut, with the cooper holding his arm and the wife shrieking at you by the door. You leave with a fat purse, and the village will not soon forget who whetted the thing.",
+      "uk": "Місця розходяться жваво. Поєдинок скінчується з першим махом: бондар тримається за руку, жінка клене вас із порога. Ви забираєтеся з тугим гаманцем, а село довго пам'ятатиме, хто нагострив залізяку."
+    }
+  }
+}

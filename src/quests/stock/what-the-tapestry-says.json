@@ -1,0 +1,205 @@
+{
+  "id": "what-the-tapestry-says",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "What the tapestry says", "uk": "Що виткано на гобелені" },
+  "asker": { "en": "A lady's maid with small scissors", "uk": "Покоївка з маленькими ножицями" },
+  "trouble": {
+    "en": "Tonight my lady unveils the great hanging. In the corner the weaver has put something that must never be seen. I have scissors and one pair of hands, and it is not enough. Help me unpick it before the cord is pulled.",
+    "uk": "Увечері пані відкриває великий гобелен. А в кутку ткаля виткала таке, чого ніхто не повинен бачити. У мене тільки ножиці та дві руки, і цього мало. Поможіть розпустити, поки не смикнули за шнур."
+  },
+  "truth": {
+    "en": "A serf may not bear witness against a steward in court. The weaver saw him move the boundary posts, and wove it, crooked hat and all. The maid fears what he will do to her.",
+    "uk": "Кріпачка не може свідчити в суді проти управителя. Ткаля бачила, як той переносив межові стовпи, й виткала це разом із його кривим капелюхом. Покоївка боїться, що він їй зробить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The great hall is locked until supper, with a sleepy guard and a mastiff at the door. Inside, under a sheet, hangs a season's worth of weaving. The maid keeps feeling for her scissors in her sleeve.",
+        "uk": "Велика зала замкнена до вечері, при дверях сонний вартовий і вовкодав. Усередині під простирадлом висить багатомісячна робота. Покоївка раз у раз намацує ножиці в рукаві."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk in as people sent to hang candles", "uk": "Зайти під виглядом людей зі свічками" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "The guard holds the door for you and your armful of wax, and asks you to mind the step.", "uk": "Вартовий притримує двері вам і вашій в'язці воску та радить не перечепитися через поріг." },
+          "bad": { "en": "He asks who sent you, and the name you give belongs to a cook who has been dead a year. You get in by the kitchen instead.", "uk": "Він питає, хто вас послав, а кухар, якого ви назвали, рік як помер. Доводиться пробиратися через кухню." }
+        },
+        {
+          "label": { "en": "Make friends with the mastiff at the door", "uk": "Заприятелювати з вовкодавом при дверях" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "The beast rolls over for a scratch, and the guard is so moved that he forgets to ask your business.", "uk": "Псисько перекидається на спину, щоб почухали, і вартовий так розчулюється, що забуває спитати, чого вам." },
+          "bad": { "en": "The mastiff closes his jaws on your boot and will not let go until the maid offers her own slipper.", "uk": "Вовкодав стискає зуби на вашому чоботі й не відпускає, доки покоївка не віддає йому свій капець." }
+        },
+        { "label": { "en": "Say that a lady's hanging is not your affair", "uk": "Сказати, що панський гобелен не ваш клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The maid lifts the sheet. Fine horsemen, fine ladies, a unicorn with a cold look. And low in the corner a little man in a crooked hat walks away with a striped post over his shoulder.",
+        "uk": "Покоївка відгортає простирадло. Гарні вершники, гарні панни, одноріг із холодним поглядом. А внизу в кутку чоловічок у кривому капелюсі прямує кудись зі смугастим стовпом на плечі."
+      },
+      "options": [
+        {
+          "label": { "en": "Study the knots under the little figure", "uk": "Роздивитися вузлики під чоловічком" },
+          "approach": "arcana", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "They are witness knots, the old kind: each one stands for a night. There are three, pulled very tight.", "uk": "Це давні свідчі вузли: кожен означає ніч. Їх три, і затягнуті вони щосили." },
+          "bad": { "en": "The unicorn seems to follow you with its eye wherever you stand, and you end up studying the unicorn.", "uk": "Здається, одноріг стежить за вами, хоч де станьте, тож зрештою роздивляєтеся ви тільки однорога." }
+        },
+        {
+          "label": { "en": "Ask the maid why the little man must go", "uk": "Спитати покоївку, чим їй заважає чоловічок" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Her own mother lost a strip of field this year. She says nothing more, and pulls the sheet straight very hard.", "uk": "Цього року її мати лишилася без смужки поля. Більше вона нічого не каже, тільки дуже різко смикає простирадло." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The weaver is rolling up spare yarn by the window, with large calm hands. She does not ask why you have come. On a nail beside her hangs a long stick full of notches.",
+        "uk": "Ткаля мотає біля вікна зайву пряжу великими спокійними руками. Чого ви прийшли, не питає. Поруч на цвяху висить довга палиця, вся в зарубках."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down and hold the skein for her", "uk": "Сісти й тримати їй моток" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "By the second ball she is talking about posts, and how deep a hole they leave when they are moved.", "uk": "На другому клубку вона вже розповідає про стовпи й про те, яка глибока яма лишається, коли їх переносять." }
+        },
+        {
+          "label": { "en": "Pretend you already know whom she wove", "uk": "Удати, ніби ви знаєте, кого вона виткала" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“The hat, then,” she says, not at all surprised. “I did the hat three times till it sat as his does.”", "uk": "Вона анітрохи не дивується: «Виходить, по капелюху. Я його тричі перетикала, поки не сів, як на ньому»." },
+          "bad": { "en": "She lays down the yarn and says that if you knew, you would not need to ask so loudly.", "uk": "Вона відкладає пряжу й каже, що коли б ви знали, то не питали б так гучно." }
+        },
+        {
+          "label": { "en": "Lift the notched stick off its nail", "uk": "Непомітно зняти з цвяха палицю із зарубками" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Each notch is a measure from the old elm to a post. Someone has checked them again and again.", "uk": "Кожна зарубка означає відстань від старого в'яза до стовпа. Хтось перевіряв їх не раз і не двічі." },
+          "bad": { "en": "The stick catches the loom and rattles like a fence. The weaver takes it back and stands on her dignity.", "uk": "Палиця чіпляє верстат і торохтить, мов паркан. Ткаля мовчки відбирає її й тримає коло себе." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "A crooked hat, a post and a measure from the elm: together they make a tale that any surveyor would understand. The field below the window looks oddly narrow.",
+        "uk": "Кривий капелюх, стовп і міра від в'яза: разом це історія, яку зрозуміє кожен землемір. Поле під вікном і справді якесь дивно вузьке."
+      },
+      "options": [
+        {
+          "label": { "en": "Pace from the elm to the posts before supper", "uk": "Перед вечерею переміряти все від в'яза" },
+          "approach": "survival", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Twenty paces short on the peasants' side, and fresh turf patted down where a post once stood.", "uk": "Селянській землі бракує двадцяти кроків, а на старому місці стовпа свіжий притоптаний дерен." },
+          "bad": { "en": "You tread into a molehill, then another, lose count, begin again and end up counting molehills.", "uk": "Ви вступаєте в кротовину, потім у другу, збиваєтеся з ліку й зрештою рахуєте самі кротовини." }
+        },
+        {
+          "label": { "en": "Mention measures to the lady's clerk", "uk": "Побалакати з писарем про межові міри" },
+          "approach": "deceit", "stake": "standing", "gives": "deal", "risks": "noticed",
+          "good": { "en": "The clerk says boundaries are settled by whoever the lady believes at her own table, and tonight she is in a mood.", "uk": "Писар каже, що межі вирішує той, кому пані повірить за власним столом, а сьогодні вона якраз у настрої." },
+          "bad": { "en": "He takes out his tablets, asks for your interest in the matter in writing, and follows you to the door.", "uk": "Він дістає дощечки, просить письмово пояснити ваш інтерес і проводжає вас аж до дверей." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The steward bustles in, hat askew, and praises the work at the top of his voice without once looking at it. He especially admires, he says, the unicorn's kindly face.",
+        "uk": "Управитель влітає в залу з капелюхом набакир і на весь голос хвалить роботу, навіть не глянувши. Особливо, каже, йому припало до душі лагідне личко однорога."
+      },
+      "options": [
+        {
+          "label": { "en": "Lead him off to praise the other wall", "uk": "Відвести його хвалити протилежну стіну" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "He admires a stuffed boar with real feeling and leaves to change for supper.", "uk": "Він щиро милується кабанячою головою й іде перевдягатися до вечері." },
+          "bad": { "en": "He has seen the boar. He wants to know what there is to see on this side that you are so anxious about.", "uk": "Кабана він уже бачив. І тепер йому цікаво, чим це вас так тривожить оцей бік." }
+        },
+        {
+          "label": { "en": "Ask him to explain the picture to you", "uk": "Попросити його розтлумачити картину" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He explains the whole thing from memory, horse by horse, without turning his head. He has never seen the corner.", "uk": "Він тлумачить усе з пам'яті, коня за конем, не повертаючи голови. Кутка він не бачив жодного разу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lady sweeps in to inspect before the guests. She trusts her maid with her hair and her letters and knows nothing of all this. She is heading for the corner with a candle.",
+        "uk": "Перед гостями пані сама приходить усе оглянути. Покоївці вона довіряє і коси, і листи, а про це нічого не знає. Зі свічкою в руці вона йде прямісінько в куток."
+      },
+      "options": [
+        {
+          "label": { "en": "Drop a garland across the corner in time", "uk": "Вчасно накинути на куток гірлянду" },
+          "approach": "thievery", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Ivy from the mantel does it. The lady says the greenery is a charming thought and takes the credit.", "uk": "Плющ із каміна стає в пригоді. Пані каже, що зелень придумано чудово, і приписує вигадку собі." },
+          "bad": { "en": "The garland brings down a candlestick. The lady turns, and gives you a long look that will be remembered.", "uk": "Гірлянда тягне за собою свічник. Пані обертається й дивиться на вас так, що це запам'ятається." }
+        },
+        {
+          "label": { "en": "Tell her the corner still wants a finishing", "uk": "Сказати, що куток ще не доведено до ладу" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "She hates anything unfinished and goes off to scold the pastry cook until it is done.", "uk": "Недороблене вона терпіти не може й іде сварити пекаря, доки тут не закінчать." },
+          "bad": { "en": "She says it looked finished when she paid for it, and calls for more candles.", "uk": "Вона каже, що коли платила, все було готове, і наказує принести ще свічок." }
+        },
+        {
+          "label": { "en": "Tell her what you have noticed and ask about her fields", "uk": "Розказати їй, що ви розгледіли, й спитати про поля" },
+          "stake": "standing", "gives": "truth", "needs": "clue",
+          "good": { "en": "She calls to mind where the elm stands and where the posts are now, and her eyes narrow. She says nothing yet.", "uk": "Вона пригадує, де стояв в'яз і де тепер стовпи, й очі її звужуються. Поки що мовчить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Guests are on the stairs. The maid kneels at the corner with her scissors and her hands will not stop shaking. The weaver stands in the doorway, arms folded, and watches.",
+        "uk": "Гості вже на сходах. Покоївка стає навколішки біля кутка, а руки з ножицями не слухаються. На порозі, схрестивши руки, стоїть ткаля й дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the weaver for leave before anyone cuts", "uk": "Спитати в ткалі дозволу, перш ніж різати" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She considers the maid and then you. “I wove it,” she says, “but it is she who has to be afraid. Let her choose.”", "uk": "Вона дивиться на дівчину, потім на вас. І каже: «Виткала я, а боятися їй. Хай сама вирішує»." }
+        },
+        {
+          "label": { "en": "Snip a single thread and watch the weaver's face", "uk": "Чикнути одну нитку й глянути на ткалю" },
+          "approach": "thievery", "stake": "wound", "gives": "won", "risks": "rift",
+          "good": { "en": "Her face does not move, only her thumb, and it is enough to tell you that she can put the thread back.", "uk": "Обличчя в неї нерухоме, ворухнувся лише великий палець, і з нього видно: нитку вона поверне." },
+          "bad": { "en": "The scissors slip into your knuckle, and a drop of red settles on the steward's little hat.", "uk": "Ножиці чиркають вас по пальцю, і червона краплина лягає на капелюшок управителя." }
+        },
+        {
+          "label": { "en": "Remind her of the yarn you held together", "uk": "Нагадати про пряжу, яку мотали разом" },
+          "stake": "time", "gives": "deal", "needs": "owed",
+          "good": { "en": "She softens and shows the maid which three threads hold the hat, so that it may come off and go back.", "uk": "Вона тане й показує дівчині три нитки, на яких тримається капелюх: зняти можна, і повернути теж." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hall fills. The lady takes hold of the cord. The steward stands at her elbow with a cup, smiling broadly at the sheet, ready to admire anything at all. The maid has stopped breathing.",
+      "uk": "Зала повна. Пані бере шнур. Управитель стоїть біля неї з келихом і широко всміхається до простирадла, готовий захоплюватися чим завгодно. Покоївка не дихає."
+    },
+    "options": [
+      { "label": { "en": "Coax the steward into describing the corner", "uk": "Підбити управителя самому описати куток" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Stand before the corner all evening", "uk": "Простояти перед кутком увесь вечір" }, "kind": "safe" },
+      { "label": { "en": "Sell the steward the secret before the cord", "uk": "Продати управителеві таємницю, поки не пізно" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Without looking he praises it: the good man in the corner, he declares, carrying a post to where it belongs. Then the whole table looks, and he looks, and his cup tips over. A steward's own mouth needs no serf's witness. The lady pays you herself.",
+      "uk": "Не дивлячись, він вихваляє: який славний чоловік у кутку, несе стовп туди, де йому місце. Тоді дивляться всі за столом, дивиться й він, і келих перекидається. Коли свідчить сам управитель, кріпацьке слово вже ні до чого. Пані платить вам власноруч."
+    },
+    "part": {
+      "en": "The evening passes on unicorns. Late, when the guests have gone, the lady lingers at the corner with a candle and asks her maid how far the elm is from the field. The maid slips you your pay and goes back to answer.",
+      "uk": "Увесь вечір гості хвалять однорога. Пізно, коли всі розходяться, пані затримується зі свічкою біля кутка й питає покоївку, чи далеко від в'яза до поля. Дівчина тицяє вам плату й вертається відповідати."
+    },
+    "fail": {
+      "en": "The sheet drops and the steward sees the hat before anyone else does. He has the hanging rolled up “for moths” and you put out of doors, with no coin and the mastiff to see you off.",
+      "uk": "Простирадло падає, і капелюх першим помічає саме управитель. Гобелен велять згорнути «від молі», а вас виставляють за двері без гроша, і проводжає вас вовкодав."
+    },
+    "dark": {
+      "en": "The steward pays fast, in heavy silver. Before the guests arrive the corner holds a bush, and by next week the weaver has no loom. The maid finds the scissors are still in her sleeve and does not look at you again.",
+      "uk": "Управитель платить швидко й щирим сріблом. До приходу гостей у кутку росте кущ, а за тиждень у ткалі нема верстата. Покоївка знаходить у рукаві ножиці й більше на вас не дивиться."
+    },
+    "refused": {
+      "en": "You leave the maid in the passage turning her scissors over. From the hall comes the voice of a man admiring something he has not yet seen.",
+      "uk": "Покоївка лишається в коридорі й крутить у пальцях ножиці. Із зали чути, як хтось захоплюється тим, чого ще не бачив."
+    }
+  }
+}

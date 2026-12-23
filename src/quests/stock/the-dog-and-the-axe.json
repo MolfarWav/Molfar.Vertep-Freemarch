@@ -1,0 +1,93 @@
+{
+  "id": "the-dog-and-the-axe",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The dog and the axe", "uk": "Пес і сокира" },
+  "asker": { "en": "An old farmer", "uk": "Старий господар" },
+  "trouble": { "en": "My dog has gone mad. He snarls, he foams. I took the axe, went out, stood there and went back in. Three times now. It is easier for a stranger, he never saw him as a pup. Do it for me. I will pay, only let it be quick.", "uk": "Пес у мене сказився. Гарчить, піна йде. Я взяв сокиру, вийшов, постояв і зайшов назад. І так тричі. Чужому легше, він його цуценям не бачив. Зробіть ви. Заплачу, тільки щоб швидко." },
+  "truth": { "en": "The dog is not mad. A splinter of bone is stuck in its jaw: it cannot swallow its spittle, and it snarls when anyone touches its muzzle.", "uk": "Пес не скажений. У нього в щелепі застряг уламок кістки: слини він не може ковтнути, а гарчить, коли хтось торкається морди." },
+  "layers": [
+    {
+      "scene": {
+        "en": "An old dog is tied to a pear tree, grey in the muzzle and covered in foam. The farmer says it has gone mad and holds an axe out to you, handle first: do it, for he cannot. Then he turns away to the gate and begins to study the latch.",
+        "uk": "До старої груші прив'язаний пес, сивий на морді й весь у піні. Господар каже, що пес сказився, і простягає вам сокиру держаком уперед: зробіть, бо сам він не може. Тоді відвертається до воріт і починає роздивлятися клямку."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the dog from a distance", "uk": "Придивитися до пса здалеку" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "A mad dog does not know its master. This one thumps its tail on the tree at the mere sound of his voice. And it keeps rubbing its muzzle with a paw, on one side.", "uk": "Скажений господаря не впізнає. А цей від самого його голосу гупає хвостом об грушу. І раз у раз тре лапою морду, з одного боку." },
+          "bad": { "en": "Foam is foam, and a snarl is a snarl. The longer you look, the less you understand. And the farmer still stands with his back to you.", "uk": "Піна як піна, гарчання як гарчання. Що довше ви дивитеся, то менше розумієте. А господар усе стоїть до вас спиною." }
+        },
+        {
+          "label": { "en": "Put a bowl of water before the dog", "uk": "Поставити перед псом миску води" },
+          "approach": "taming", "stake": "wound", "gives": "opened",
+          "good": { "en": "A mad dog would shy away, but this one drinks. That is, it laps, whimpers and lets the water run out again, pink.", "uk": "Скажений сахнувся б, а цей п'є. Точніше, хлепче, скімлить і випускає воду назад, рожеву." },
+          "bad": { "en": "You came too close, and its teeth ran along your arm. Not a bite, a scratch. It looks at the water like any thirsty dog.", "uk": "Ви підійшли заблизько, і зуби проїхалися по руці. Не вкусив, подряпав. А на воду дивиться, як кожен пес, що хоче пити." }
+        },
+        { "label": { "en": "Give him back the axe", "uk": "Повернути йому сокиру" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The farmer says to the latch: “The neighbours have been. There are children about. They gave me until tomorrow. And he never snarled at me in his life. Only once, now, when I put my hand on his muzzle.” He shows you the hand. There is not a scratch on it.",
+        "uk": "Господар каже до клямки: «Сусіди вже приходили. Діти ж бігають. Дали мені час до завтра. А він на мене зроду не гарчав. Один раз, оце тепер, як я поклав йому руку на морду». Він показує ту руку. На ній жодної подряпини."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what the dog has been eating", "uk": "Розпитати, що пес їв останнім часом" },
+          "approach": "healing", "stake": "time", "gives": "truth",
+          "good": { "en": "“Nothing. Not since the neighbour married off his daughter.” There was mutton at the wedding, and the bones went over the fence. At the word “bones” the farmer stops.", "uk": "«Та нічого. Відколи сусід доньку заміж віддавав». На весіллі їли баранину, а кістки кидали через тин. На слові «кістки» господар замовкає." },
+          "bad": { "en": "He tells you what the dog ate in its time: a mitten, a rooster, half a saddle. You never get as far as the last few days.", "uk": "Він розповідає, що пес їв колись: рукавицю, півня, пів сідла. До останніх днів ви так і не дійшли." }
+        },
+        {
+          "label": { "en": "Get a loop round the dog's neck", "uk": "Накинути псові петлю на шию" },
+          "approach": "hunting", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The loop falls right at the first throw. The dog does not struggle. It stands, breathes on your knee and waits for what comes next.", "uk": "Петля лягає з першого разу. Пес не виривається. Стоїть, дихає вам у коліно й чекає, що далі." },
+          "bad": { "en": "The loop falls right at the third throw. The first two cost you the skin of your knuckles.", "uk": "Петля лягає з третього разу. За перші два ви платите шкірою на кісточках." }
+        },
+        {
+          "label": { "en": "Get the farmer to sit down by the dog", "uk": "Умовити господаря сісти коло пса" },
+          "stake": "time", "gives": "ally", "needs": "clue",
+          "good": { "en": "He sits down on the bare ground, and the dog lays its head on his boot, on one side only. So they sit, and you do not hurry them, though time is going by.", "uk": "Він сідає просто на землю, і пес кладе голову йому на чобіт, тільки одним боком. Так вони й сидять, і ви їх не кваплите, хоч час іде." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now you see what the matter is. The dog's mouth does not close, and deep inside, between the back teeth, there is something white that is not a tooth. The farmer bends down, looks, and lets the axe drop into the nettles. And the neighbour is standing in the gate with a pitchfork: “Well, who does it, you or I?”",
+        "uk": "Тепер ви бачите, в чому річ. Паща в пса не закривається, а в глибині, між задніми зубами, стирчить щось біле, і це не зуб. Господар нахиляється, дивиться і впускає сокиру в кропиву. А у воротах уже стоїть сусід із вилами: «То хто, ви чи я?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Bring the neighbour up to the dog and show him", "uk": "Підвести сусіда до пса й показати" },
+          "approach": "oratory", "stake": "standing", "gives": "deal",
+          "good": { "en": "The neighbour looks into the dog's mouth as if into a well. “That's from our wedding,” he says at last, and leans the pitchfork on the fence.", "uk": "Сусід зазирає псові в пащу, як у криницю. «То з нашого весілля», каже він нарешті й ставить вила під тин." },
+          "bad": { "en": "He will come no nearer than the length of his fork. He says he has met clever people before, and calls others over to have a look at you.", "uk": "Ближче, ніж на довжину вил, він не підходить. Каже, що розумних уже бачив, і гукає людей, щоб і вони на вас подивилися." }
+        },
+        {
+          "label": { "en": "Brew the dog something to make it sleepy", "uk": "Зварити псові сонного зілля" },
+          "approach": "herbalism", "stake": "time", "gives": "inside",
+          "good": { "en": "Poppy milk, valerian, a spoon of honey. The dog licks up what it can, and its eyelids grow heavy. The neighbour's pitchfork slowly sinks as well.", "uk": "Макове молочко, валер'яна, ложка меду. Пес злизує, скільки може, і повіки в нього важчають. Вила в сусіда теж помалу опускаються." },
+          "bad": { "en": "Half of the brew runs down the dog's neck and half down your elbows. Everybody yawns except the dog, and time goes by.", "uk": "Половина варива стікає псові по шиї, половина вам по ліктях. Позіхають усі, крім пса, а час іде." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The farmer holds the dog against him and whispers to it things that are not meant for you. Even the neighbour has come up and is holding a lamp. The only pincers to be found are the ones for pulling nails. The mouth is open, but the dog will not bear it long.",
+      "uk": "Господар притискає пса до себе й шепоче йому таке, чого вам чути не треба. Навіть сусід підійшов і тримає каганець. Кліщі знайшлися тільки ті, якими тягають цвяхи. Паща розкрита, але довго пес так не витримає."
+    },
+    "options": [
+      { "label": { "en": "Grip the bone with the pincers and pull", "uk": "Ухопити кістку кліщами й смикнути" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Snap off the end, so that it can swallow", "uk": "Відламати край, щоб пес міг ковтати" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The bone comes out with a crunch, as long as a finger. The dog leaps back, coughs, then goes to the bowl and drinks until the bottom shows. The farmer gives you the money he had put aside for a pup: what would he do with a young one, this one is trouble enough. He will look for the axe later. The nettles are high.", "uk": "Кістка виходить із хрускотом, завдовжки з палець. Пес відскакує, кашляє, а тоді йде до миски і п'є, доки не показується дно. Господар віддає вам гроші, відкладені на цуценя: який там малий, йому і з цим клопоту вистачить. Сокиру він шукатиме потім. Кропива висока." },
+    "part": { "en": "The bone crumbles, and not all of it comes out. But the dog swallows, for the first time in days, and lays its head on the farmer's boot. The rest should work its way out, like a thorn. The neighbour promises to look in tomorrow, without the pitchfork. You are given a little silver and asked to put the axe up in the loft, out of sight.", "uk": "Кістка кришиться, і виходить не вся. Але пес ковтає, вперше за ці дні, і кладе голову господареві на чобіт. Решта має вийти сама, як скалка. Сусід обіцяє зайти завтра, вже без вил. Вам дають трохи срібла й просять закинути сокиру кудись на горище, щоб не лежала перед очима." },
+    "fail": { "en": "The dog lunged, the rope snapped, and it ran across the garden into the bushes. The farmer calls it for a long time, and then he stops calling. The neighbour says something about the children and goes to gather people. The farmer leaves the gate wide open and sits down under the pear tree to wait. He has forgotten about you.", "uk": "Пес рвонувся, мотузка лопнула, і він побіг через город у кущі. Господар кличе його довго, потім уже не кличе. Сусід каже щось про дітей і йде збирати людей. Господар лишає ворота навстіж і сідає під грушею чекати. Про вас він забув." },
+    "refused": { "en": "He takes the axe as if it were hot. You are a good way off, and there is still no sound of it. All you can hear is him telling the dog something, calmly and at length.", "uk": "Він бере сокиру так, наче вона гаряча. Ви вже далеко, а удару все не чути. Чути тільки, як він щось розповідає псові, спокійно й довго." }
+  }
+}

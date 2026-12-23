@@ -1,0 +1,253 @@
+{
+  "id": "the-wood-that-was-sold",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "The wood that was sold", "uk": "Проданий ліс" },
+  "asker": { "en": "A woman tied to an oak", "uk": "Жінка, прив'язана до дуба" },
+  "trouble": {
+    "en": "Our lord sold the common wood and the axemen are here. I have tied myself to this oak with my own apron strings. My husband is sharpening their saws for a day's wage. Make somebody stop before we all stop speaking.",
+    "uk": "Пан продав громадський ліс, і дроворуби вже тут. Я прив'язалася до дуба зав'язками власного фартуха. А мій чоловік за поденну платню гострить їм пилки. Спиніть це, поки ми всі не перестали розмовляти."
+  },
+  "truth": {
+    "en": "The lord sold the wood to ransom his captured nephew and is ashamed to say it. The buyer was born here, a poor boy once flogged for gathering sticks among these very trees.",
+    "uk": "Пан продав ліс, щоб викупити племінника з полону, і соромиться це сказати. Покупець родом звідси: колись його хлопчиськом відшмагали за оберемок хмизу з-під цих дерев."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Half the village is roped to the trunks. The other half stands behind the woodcutters with axes and new coins in their fists. The woman on the oak shouts at her husband to mind his back, and he shouts that she should mind hers.",
+        "uk": "Половина села прив'язалася до стовбурів. Друга половина стоїть за дроворубами з сокирами й новенькими монетами в жменях. Жінка на дубі кричить чоловікові берегти спину, а він їй, щоб берегла свою."
+      },
+      "options": [
+        {
+          "label": { "en": "Plant yourselves between the axes and the ropes", "uk": "Стати між сокирами й мотузками" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The first axe stops halfway and goes down to rest on a boot. Its owner remembers that he has not had his breakfast.", "uk": "Перша сокира завмирає на півдорозі й опускається на чобіт. Її власник згадує, що ще не снідав." },
+          "bad": { "en": "A chip as big as a ladle catches you on the shin. The axeman apologises and carries on to the next trunk.", "uk": "Тріска завбільшки з ополоник б'є вас по гомілці. Дроворуб перепрошує й береться за наступний стовбур." }
+        },
+        {
+          "label": { "en": "Feed the woman on the oak and hear her out", "uk": "Нагодувати жінку на дубі й вислухати" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Between spoonfuls she says the lord has not been seen at the window for weeks, and that this is unlike a man who counts his own geese.", "uk": "Між ложками вона розказує, що пан уже кілька тижнів не визирає у вікно, а це дивно для людини, яка сама лічить своїх гусей." }
+        },
+        { "label": { "en": "Leave the village to quarrel over its wood", "uk": "Піти далі: хай село гризеться саме" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Supper is served across the rope. The daughter carries one pot from the oak to the sawhorses and back, and each parent asks what the other said. The grandmother sits on a fallen branch between them and keeps the only spoon worth having.",
+        "uk": "Вечеряють через мотузку. Донька носить один горщик від дуба до козлів і назад, а батьки щоразу випитують, що сказав другий. Бабуся сидить між ними на сухій гілляці й тримає єдину путящу ложку."
+      },
+      "options": [
+        {
+          "label": { "en": "Work out how fast the crew can clear the slope", "uk": "Прикинути, як скоро бригада вирубає узлісся" },
+          "approach": "tactics", "stake": "time", "gives": "wary", "risks": "noticed",
+          "good": { "en": "They fell the young trees first and leave the oldest for last. Somebody has told them to be slow about the big ones.", "uk": "Спершу валять молодняк, а найстаріші лишають на потім. Хтось велів їм не квапитися з великими." },
+          "bad": { "en": "You count stumps aloud. The foreman hears, spits and puts two more men on the nearest beech.", "uk": "Ви лічите пеньки вголос. Старший чує, спльовує й ставить на найближчий бук ще двох." }
+        },
+        {
+          "label": { "en": "Ask the grandmother what the old custom says", "uk": "Спитати бабусю, що велить давній звичай" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "Dead wood belongs to anyone who can carry it. A living tree falls only after the seller has stood under it and told the village why.", "uk": "Сухе дерево бере, хто донесе. А живе падає лише тоді, коли продавець постоїть під ним і скаже людям, навіщо продав." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The foreman keeps the bill of sale in his hat, out of the damp. He is a large, anxious man who crosses himself at owls and would rather not be here after dusk.",
+        "uk": "Старший носить купчу під шапкою, щоб не відволожилася. Це кремезний полохливий чоловік: хреститься на сову й волів би не сидіти тут після смеркання."
+      },
+      "options": [
+        {
+          "label": { "en": "Borrow the bill and read every line", "uk": "Позичити купчу й прочитати кожен рядок" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The sum is an odd one, down to the last copper, and a note in the margin asks for it to be paid before the frontier gate shuts.", "uk": "Сума дивна, до останнього мідяка, а на берегах приписано: сплатити, поки не зачинили прикордонну браму." },
+          "bad": { "en": "The hat grease has swallowed half the page. The foreman takes it back and buttons his coat over it.", "uk": "Жир із шапки поглинув пів аркуша. Старший забирає папір і защібає на ньому свиту." }
+        },
+        {
+          "label": { "en": "Describe what nests in old oaks, at length", "uk": "Довго розповідати, хто гніздиться в старих дубах" },
+          "approach": "bestiary", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "Hornets, martens, a sort of owl that remembers faces. By the owl the foreman has moved his men to the thin end of the wood.", "uk": "Шершні, куниці, сова, що пам'ятає обличчя. Дослухавши про сову, старший переводить своїх людей на ріденький край лісу." },
+          "bad": { "en": "He asks which oak has the owl, and then cuts that one first, to be safe.", "uk": "Він питає, на котрому дубі та сова, і для певності зрубує саме його першим." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "Odd sums have odd reasons. Beside the figure someone has also noted the price of two horses and an escort. Nobody buys horses to cut wood that stands at his own doorstep.",
+        "uk": "Дивна сума має дивну причину. Поряд із нею ще й пораховано двох коней та охорону. Хто ж купує коней, щоб рубати ліс під власним порогом?"
+      },
+      "options": [
+        {
+          "label": { "en": "Lean on the foreman until he says who rode off", "uk": "Притиснути старшого: хто поїхав з грошима" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "The steward, he whispers, with the lord's own purse, towards the frontier where they sell prisoners back to their families.", "uk": "Управитель, шепоче той, повіз панський гаманець аж до кордону, де полонених продають назад родинам." },
+          "bad": { "en": "He says he is paid to cut and not to gossip, and says it loud enough to warm up every man behind him.", "uk": "Каже, що йому платять за рубання, а не за плітки, і так гучно, що за спиною оживає вся бригада." }
+        },
+        {
+          "label": { "en": "Follow the hoofprints from the manor gate", "uk": "Піти по кінських слідах від панської брами" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Two horses, heavily laden, going to the frontier road. The manor gatekeeper says the young master has been missing since a raid there.", "uk": "Двоє нав'ючених коней пішли на прикордонний тракт. Брамник каже, що панський небіж зник там після наскоку." },
+          "bad": { "en": "The prints mix with a herd of cows, and you follow a cow with great confidence for a mile.", "uk": "Сліди змішуються з коров'ячими, і ви добрий шмат дороги впевнено йдете за коровою." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The steward trots out to hurry the work. He looks at no tree and no face, and keeps touching the pocket where a letter crackles. His boots are dusty from a long road.",
+        "uk": "Управитель прикочується підганяти роботу. Не дивиться ні на дерева, ні на людей, тільки мацає кишеню, де шурхотить лист. Чоботи в куряві з дальньої дороги."
+      },
+      "options": [
+        {
+          "label": { "en": "Shadow him back to the manor", "uk": "Нишком простежити за ним до садиби" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Through a window you see the lord's empty strongbox and a child's wooden sword hung on the wall, which someone dusts daily.", "uk": "У вікно видно порожню панську скриню та дитячу дерев'яну шаблю на стіні, з якої хтось щодня стирає пил." },
+          "bad": { "en": "The manor geese raise the alarm, and you return without your dignity or one of your buttons.", "uk": "Панські гуси здіймають ґвалт, і ви повертаєтеся без гідності та без ґудзика." }
+        },
+        {
+          "label": { "en": "Catch his bridle and ask what the letter says", "uk": "Ухопити коня за вуздечку й спитати про лист" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He goes grey. “It says he is alive and on the road,” he blurts, bites his lip too late and spurs off.", "uk": "Він сіріє. «Пише, що живий і вже в дорозі», випалює, запізно прикушує язика й шпорить коня." },
+          "bad": { "en": "He lays his riding crop across the bridle and reminds you whose road this is, loud enough for both halves of the village.", "uk": "Він кладе нагайку поперек вуздечки й нагадує, чия це дорога, так голосно, що чують обидві половини села." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A carriage stops at the edge of the wood. The buyer climbs out in a coat too fine for the mud and walks along the trunks. He greets villagers by their old nicknames: the one who threw a stone, the one who laughed, the one who looked away.",
+        "uk": "Край лісу спиняється повіз. З нього вилазить покупець у жупані, задорогому для такої грязюки, і йде вздовж стовбурів. Вітається з селянами за давніми прізвиськами: хто кинув камінь, хто сміявся, а хто відвернувся."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk beside him and let him remember", "uk": "Іти поруч і дати йому пригадувати" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He knows where the best mushrooms grow and says so to nobody. Then he stops, as if the path had ended under his feet.", "uk": "Він знає, де найкращі гриби, і бурмоче це сам до себе. Тоді спиняється, ніби стежка скінчилася під ногами." }
+        },
+        {
+          "label": { "en": "Stare him down and ask why he counts faces", "uk": "Дивитися впритул: навіщо він лічить обличчя" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He holds your eye longer than is polite, then admits that he is not here for the timber. The timber is rather bad, in fact.", "uk": "Він довше, ніж годиться, дивиться вам у вічі й визнає, що приїхав не по деревину. Деревина, до речі, так собі." },
+          "bad": { "en": "He is used to being looked down on and has learned to enjoy it. He doubles the wage of anyone who starts on the oaks.", "uk": "Він звик, що на нього дивляться згори, і навчився з цього тішитися. Подвоює платню тим, хто візьметься за дуби." }
+        },
+        {
+          "label": { "en": "Quote him the custom about living trees", "uk": "Нагадати йому звичай про живе дерево" },
+          "stake": "time", "gives": "ally", "needs": "opened",
+          "good": { "en": "He laughs, not kindly, and then stops. “The seller must stand here? Then fetch him. I want to see that.”", "uk": "Він недобре сміється, тоді затихає. «Продавець мусить стати тут? То ведіть його. Я хочу це бачити»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By a hollow stump the buyer sits down in his good coat. He turns a dry twig in his fingers, over and over, and his other hand rubs the back of his legs without his noticing.",
+        "uk": "Біля дуплястого пенька покупець сідає просто у своєму гарному жупані. Крутить у пальцях суху гілочку, а другою рукою тре собі литки й сам того не помічає."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer salve for an old ache and listen", "uk": "Запропонувати мазь від старого болю й слухати" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Here, he says, a boy took an armful of sticks so his mother could cook. A man with a switch counted the strokes aloud while people watched.", "uk": "Тут, розповідає він, один хлопчисько назбирав хмизу, щоб мати зварила їсти. Чоловік із лозиною рахував удари вголос, а люди дивилися." },
+          "bad": { "en": "He knocks the jar out of your hand. Nobody, he says, has rubbed anything into him for a very long time.", "uk": "Він вибиває баночку з рук. Уже дуже давно, каже, ніхто нічого йому не втирав." }
+        },
+        {
+          "label": { "en": "Lay a bundle of dead wood at his feet", "uk": "Покласти йому під ноги в'язку сухого гілляччя" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "He looks at it a long while. Then he picks up one stick, weighs it, and puts it in his coat pocket where it spoils the line.", "uk": "Він довго дивиться на неї. Бере один патичок, зважує й ховає в кишеню, де той псує весь крій." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The man with the switch, he says, was the old forester, father of the woman on the oak. She has heard every word, and her knots are suddenly very interesting to her.",
+        "uk": "Той, із лозиною, каже він, був старий лісник, батько жінки з дуба. Вона чула все до слова, і її власні вузли раптом стали їй страшенно цікаві."
+      },
+      "options": [
+        {
+          "label": { "en": "Get her to speak for her father", "uk": "Умовити її відповісти за батька" },
+          "approach": "leadership", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "“He was a hard man,” she says, “and I am sorry you were small.” The buyer looks away into the branches for a long time.", "uk": "Вона каже: «Крутий був чоловік, і шкода, що ви тоді були такі малі». Покупець довго дивиться кудись у гілля." },
+          "bad": { "en": "She says her father did his duty, and so does she. Her husband, for once, takes the buyer's side.", "uk": "Вона каже, що батько робив свою службу, і вона робить свою. Чоловік, уперше за день, стає за покупця." }
+        },
+        {
+          "label": { "en": "Have the onlookers own up to watching", "uk": "Хай ті, що тоді дивилися, зізнаються" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "An old cooper admits he laughed. A widow says she brought the boy bread afterwards, and he remembers the crust.", "uk": "Старий бондар визнає, що сміявся. Удова каже, що потім приносила малому хліба, і він пам'ятає ту скоринку." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The buyer stands, brushes his knees and orders the oaks marked with red chalk. The paid half of the village hesitates with the pots of chalk, each looking for somebody else to go first.",
+        "uk": "Покупець підводиться, обтрушує коліна й велить позначити дуби червоною крейдою. Наймана половина села вагається з крейдою в руках, і кожен чекає, щоб почав сусід."
+      },
+      "options": [
+        {
+          "label": { "en": "String the children's swing across the marked oaks", "uk": "Повісити дитячу гойдалку на помічені дуби" },
+          "approach": "tactics", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "No father will chalk a tree with his own child swinging from it, and the line of markers stops short.", "uk": "Жоден батько не крейдуватиме дерево, на якому гойдається його дитина, і позначки уриваються." },
+          "bad": { "en": "The swing rope is older than anyone thought. You catch the child, and the rope catches you across the ear.", "uk": "Шнур у гойдалки виявляється старішим, ніж гадали. Дитину ви ловите, а шнур ловить вас по вуху." }
+        },
+        {
+          "label": { "en": "Carry off the chalk and hide it in the porridge pot", "uk": "Забрати крейду й сховати в горщик з кашею" },
+          "stake": "standing", "gives": "owed",
+          "good": { "en": "Supper is pink and nobody can mark a thing. The grandmother eats hers without remark, which frightens everyone.", "uk": "Вечеря рожева, а позначати нічим. Бабуся їсть свою порцію без жодного слова, і це всіх лякає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A thin young man limps down the road with no hat and a rope burn on each wrist. A woodcutter hails him as the lord's nephew and jokes that half a forest went to get him home. The young man stops dead.",
+        "uk": "Дорогою шкандибає худий юнак без шапки, зі слідами мотузки на зап'ястках. Дроворуб упізнає панського небожа й жартує, що за нього віддали пів лісу. Хлопець стає мов укопаний."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him plainly what he cost and whom", "uk": "Розповісти прямо, що й кому він коштував" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He looks from tree to tree and counts them under his breath. Then he asks which one is the woman's and goes to sit under it.", "uk": "Він переводить очі з дерева на дерево й пошепки лічить. Тоді питає, котре з них тієї прив'язаної жінки, і сідає під ним." }
+        },
+        {
+          "label": { "en": "Fetch his uncle from the manor at once", "uk": "Негайно привести з садиби його дядька" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "The lord comes in his slippers. He sees the boy, then the stumps, and cannot decide which to look at.", "uk": "Пан прибігає в капцях. Бачить хлопця, тоді пеньки, і ніяк не вирішить, куди дивитися." },
+          "bad": { "en": "The manor door stays shut. You shout the news at it, and a window on the upper floor closes too.", "uk": "Двері садиби не відчиняються. Ви гукаєте новину в них, і нагорі зачиняється ще й вікно." }
+        },
+        {
+          "label": { "en": "Tell him where his uncle's money went", "uk": "Розповісти, куди поділися дядькові гроші" },
+          "stake": "time", "gives": "truth", "needs": "lead",
+          "good": { "en": "He knows the road to the frontier from the inside of a cart. “They told me my uncle hesitated,” he says slowly. “He did not.”", "uk": "Дорогу до кордону він знає з воза, зсередини. Хлопець повільно мовить: «Мені казали, що дядько вагався. Не вагався»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The lord has come at last, and stands under the oldest oak with his nephew at his side. Both halves of the village wait with ropes and axes. The buyer folds his arms. The custom wants a reason, spoken aloud, and the lord's lips keep moving without it.",
+      "uk": "Пан таки прийшов і стоїть під найстарішим дубом, поруч із небожем. Обидві половини села чекають із мотузками й сокирами. Покупець схрестив руки. Звичай вимагає сказати причину вголос, а панські губи ворушаться без слів."
+    },
+    "options": [
+      { "label": { "en": "Help the lord say why, in front of everyone", "uk": "Допомогти панові сказати причину при всіх" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Divide the wood: the thin half falls, the old stays", "uk": "Поділити ліс: молодняк рубати, старий лишити" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“For him,” says the lord, and can say no more. It is enough. The buyer hears it, gives up the oaks and asks only for the dead wood as long as he lives. The woman unties herself, ties the apron on her husband and sends him for water. The lord pays you from what is left, and it is not much, but honestly paid.",
+      "uk": "«Заради нього», каже пан і більше не може. Цього досить. Покупець вислуховує, відступається від дубів і просить тільки хмиз, доки житиме. Жінка відв'язується, чіпляє фартух на чоловіка й шле його по воду. Пан платить вам із того, що лишилося, небагато, зате чесно."
+    },
+    "part": {
+      "en": "The young half of the wood comes down and the old trees stand with rags on them to show they are spared. The husband goes home by one path and the wife by another, meeting at the door. Your pay comes out of the timber money.",
+      "uk": "Молодий край лісу лягає, а старі дерева стоять обв'язані ганчірками на знак, що їх пощадили. Чоловік іде додому однією стежкою, жінка іншою, і сходяться на порозі. Плату вам дають із виторгу за колоди."
+    },
+    "fail": {
+      "en": "The lord turns round and walks home without a word. The axes start again before he reaches the gate. The woman holds on to her oak, her husband holds the saw, and neither side has a mind to remember who was supposed to pay you.",
+      "uk": "Пан мовчки повертає й іде додому. Сокири озиваються ще до того, як він дійшов до брами. Жінка тримається за дуб, чоловік за пилку, і ніхто з них не збирається згадувати, хто мав вам заплатити."
+    },
+    "refused": {
+      "en": "You walk on to the sound of axes and argument. Behind you somebody asks who took the only good spoon, and the whole wood answers at once.",
+      "uk": "Ви йдете далі під стукіт сокир і лайку. Позаду хтось питає, хто взяв єдину путящу ложку, і відповідає увесь ліс разом."
+    }
+  }
+}

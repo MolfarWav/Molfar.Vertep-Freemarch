@@ -1,0 +1,98 @@
+{
+  "id": "the-slowest-horse",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A race to come last", "uk": "Перегони, хто пізніше" },
+  "asker": { "en": "An old carter who does not hurry", "uk": "Старий візник, який не поспішає" },
+  "trouble": {
+    "en": "My old friend and I are racing for an inheritance: whoever's horse comes in last gets it. We have stood here since yesterday, and I am out of tobacco. Spare a pipeful and an idea.",
+    "uk": "Ми з давнім приятелем змагаємося за спадок: чий кінь прийде останнім, того й добро. Стоїмо тут від учора, і тютюн скінчився. Позичте щіпку тютюну й крихту розуму."
+  },
+  "truth": {
+    "en": "The inheritance is a barrel of stale beer. Neither hurries, because after the race each must go home to an empty house.",
+    "uk": "Увесь спадок складається з барила скислого пива. Обидва не поспішають, бо після перегонів кожен вернеться в порожню хату."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two carts stand abreast and fill the road. Two old men sit on them, facing each other, playing cards on an upturned pail. One horse is asleep. The other is pretending. Every passer-by shouts the same clever thing: swap horses, grandads!",
+        "uk": "Два вози стоять поруч і займають усю дорогу. На них двоє дідів, лицем один до одного, ріжуться в дурня на перевернутому відрі. Один кінь спить, другий прикидається. Кожен перехожий гукає те саме мудре: поміняйтеся кіньми, діди!"
+      },
+      "options": [
+        {
+          "label": { "en": "Give them the clever advice about swapping", "uk": "Порадити помінятися кіньми" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "They groan together. They knew it the first hour, they say, and have agreed never to mention it.", "uk": "Вони стогнуть у два голоси. Додумалися, кажуть, ще першої години й домовилися ніколи про це не згадувати." }
+        },
+        {
+          "label": { "en": "Slip a look into the inheritance papers", "uk": "Нишком глянути в папери про спадок" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Asking to see “how it is worded”, you read it: one barrel, oak, contents of last year's brewing or older.", "uk": "Під приводом глянути, «як там написано», ви читаєте: одне барило, дубове, а в ньому пиво торішнє чи й старше." },
+          "bad": { "en": "The carter wets his thumb, turns the sheet round and asks which way up you managed to read that.", "uk": "Візник слинить палець, перевертає аркуш і питає, з котрого ж боку ви це вичитали." }
+        },
+        { "label": { "en": "Squeeze past and leave them to it", "uk": "Протиснутися повз і лишити їх" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Up comes the notary on foot, red in the face. He has waited at the inn since yesterday, eating at his own expense. He must see which horse is last, and he has money for one more bowl of soup.",
+        "uk": "Пішки прибуває писар, увесь червоний. Від учора чекає в корчмі й харчується власним коштом. Йому треба побачити, чий кінь останній, а грошей лишилося на одну миску юшки."
+      },
+      "options": [
+        {
+          "label": { "en": "Coax the sleeping horse with a crust", "uk": "Поманити сонного коня окрайцем" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "He opens an eye and takes two steps. Its master flushes with fright and hauls him back by the tail.", "uk": "Кінь розтуляє око й ступає двічі. Господар пополотнів і тягне його назад за хвіст." },
+          "bad": { "en": "He takes the crust and your fingers with it, without waking.", "uk": "Кінь бере окраєць разом із вашими пальцями, не прокидаючись." }
+        },
+        {
+          "label": { "en": "Stand the notary a meal to buy an hour", "uk": "Нагодувати писаря, щоб почекав ще годину" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "Over dumplings he lets slip that the deceased brewed badly and boasted of it.", "uk": "За галушками він прохоплюється, що покійний варив пиво кепсько й ще й хвалився тим." }
+        },
+        {
+          "label": { "en": "Ask the carters where they go afterwards", "uk": "Спитати дідів, куди вони потім" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“Home,” says one. The other says nothing and deals the cards again, though they are in mid game.", "uk": "«Додому», каже один. Другий мовчить і здає карти наново, хоч кін ще не дограний." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Evening comes down on the carts. One old man says his stove will be cold, the other that his has been cold for a long time. They both look quickly at the horses. Neither touches the reins.",
+        "uk": "Вечір сідає на вози. Один дід каже, що піч удома вистигла, другий, що його піч давно вже не топлена. Обидва швиденько переводять очі на коней. Віжок не чіпає жоден."
+      },
+      "options": [
+        {
+          "label": { "en": "Share your own supper on the carts", "uk": "Поділитися з ними вечерею на возах" },
+          "stake": "standing", "gives": "ally",
+          "good": { "en": "All your suppers laid on one pail make a feast. They talk of who used to cook for them, and how badly.", "uk": "Харчі на одному відрі виходять бенкетом. Вони згадують, хто їм колись куховарив і як кепсько." }
+        },
+        {
+          "label": { "en": "Sing the old drovers' evening song", "uk": "Затягнути стару вечірню пісню погоничів" },
+          "approach": "rites", "stake": "time", "gives": "honest", "risks": "tired",
+          "good": { "en": "They join in, cracked and loud. At the end one admits he would not mind if this race went on until they both dropped.", "uk": "Вони підхоплюють, хрипко й гучно. Наприкінці один зізнається, що хай би ці перегони тяглися хоч довіку." },
+          "bad": { "en": "You know only the first line and give it many times. Even the sleeping horse moves away.", "uk": "Ви знаєте тільки перший рядок і виводите його без кінця. Навіть сонний кінь відсувається." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The notary says he will rule at moonrise, race or no race. The barrel sits on his hired barrow, sweating through its staves. The two old friends hold their cards and wait to see what you will make of them.",
+      "uk": "Писар заявляє, що присудить, коли зійде місяць, хоч би що. Барило стоїть на його найнятій тачці й пріє крізь клепки. Двоє давніх приятелів тримають карти й чекають, що ви з ними зробите."
+    },
+    "options": [
+      { "label": { "en": "Persuade them the barrel needs two keepers", "uk": "Переконати, що барило треба берегти вдвох" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Declare a draw and broach the barrel", "uk": "Оголосити нічию й відкоркувати барило" }, "kind": "safe" },
+      { "label": { "en": "Drive both horses off to the horse fair", "uk": "Відігнати обох коней на кінський торг" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "They agree the barrel cannot be left unwatched and that it will be watched in one house by both. The horses go home side by side at a crawl. The beer is vile. The carters pay you gladly and the notary takes his soup.", "uk": "Сходяться на тому, що без нагляду барило не лишиш, а доглядати треба вдвох і в одній хаті. Коні плентаються поряд. Пиво гидотне. Діди охоче платять вам, а писар дістає свою юшку." },
+    "part": { "en": "The bung comes out and a smell of old bread fills the road. They drink one mug each, shudder and divide the empty barrel. Then they drive off by different turnings, more slowly than need be. Something is found for you.", "uk": "Чіп вискакує, і дорогу заливає дух старого хліба. Випивають по кухлю, здригаються й ділять порожнє барило. Далі роз'їжджаються кожен своїм поворотом, повільніше, ніж треба. Дещо перепадає й вам." },
+    "fail": { "en": "Both fall out over your proposal and, for the first time since yesterday, whip up. They race off to get home first, having forgotten the rules. Nobody pays you, and the notary keeps the barrel.", "uk": "Обидва сваряться через вашу пропозицію й уперше від учора б'ють по конях. Мчать наввипередки додому, забувши умову. Про платню вам ніхто не згадує, а барило писар забирає собі." },
+    "dark": { "en": "You sell two patient horses for a fair sum before anyone has finished dealing. The old men walk home together along the road, arguing which of them lost, and look back often.", "uk": "Ви продаєте двох терплячих коней за добрі гроші, поки діди роздають карти. Додому вони бредуть пішки разом, сперечаються, хто програв, і часто озираються." },
+    "refused": { "en": "Behind you a card slaps the pail and a voice says “your turn”. There is a very long pause, on purpose.", "uk": "Позаду ляскає карта по відру, і голос каже «твій хід». Далі довга пауза, і то навмисна." }
+  }
+}

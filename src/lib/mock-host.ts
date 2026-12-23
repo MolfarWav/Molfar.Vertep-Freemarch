@@ -46,6 +46,8 @@ function canned(user: string, st: any): unknown {
       notes: user.includes("talk with") && head ? [{ op: "add", text: "(preview) The person asked the party to come back with news.", about: head, knownBy: [head, "me"], kind: "promise", weight: "important" }] : [],
     };
   }
+  // the field book's entry
+  if (user.includes("An entry in the party's own field book")) return { text: "(preview words) We wrote this down by the fire, from what we saw ourselves and what was told to us on the road." };
   if (user.includes("travellers overhear talk")) return { lines: ["A carter swears the roads are worse than last year.", "Someone at the well says the guild is paying in good coin.", "The guard mutters that nights come early now."] };
   if (user.includes("overheard in passing")) return { lines: [{ who: "c1", text: "Hear that? Nothing. I hate nothing." }, { who: "c2", text: "You hate everything before breakfast." }] };
   if (user.includes("voice the player's companions")) {

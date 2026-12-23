@@ -36,5 +36,9 @@
 .fb-entry p { margin: 0; line-height: 1.45; }
 .fb-facts { margin: 0; padding-left: 18px; line-height: 1.5; }
 .fb-locked { display: flex; align-items: center; gap: 6px; }
+.fb-card.away .fb-pic { opacity: .6; }
+.fb-entry p.fb-away { font-style: italic; }
+.fb-facts s { opacity: .7; }
+.fb-note { width: 100%; box-sizing: border-box; min-height: 72px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); font: inherit; line-height: 1.45; resize: vertical; }
 .fb-bonus { color: var(--ok); }
 [data-h="book"] .km-ico { color: var(--gold); }

@@ -1,0 +1,99 @@
+{
+  "id": "the-broken-mirror",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The miller's wife's mirror", "uk": "Дзеркало мельничихи" },
+  "asker": { "en": "A miller's wife", "uk": "Мельничиха" },
+  "trouble": {
+    "en": "My mirror is gone. Real glass, in a carved frame, the only one in the village. It hung by the door yesterday, and today there is just a nail. Find the thief and I'll pay, and the whole village will hear who it was.",
+    "uk": "Пропало моє дзеркало. Справжнє, скляне, в різьбленій рамці, одне на все село. Учора висіло коло дверей, а сьогодні стирчить сам цвях. Знайдіть злодія, я заплачу, і все село почує, хто це був."
+  },
+  "truth": {
+    "en": "Her daughter knocked it down while trying on her mother's beads. She hid the pieces in the hen house, afraid of seven years' bad luck and even more of her mother.",
+    "uk": "Дочка збила його, коли приміряла материне намисто. Скалки сховала в курнику, бо боїться семи років нещастя, а ще дужче матері."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The miller's wife shows you the nail the way one shows a wound. She has already suspected the tinker, the widow next door and the miller himself, who says he has never looked in a mirror in his life, and it shows. Her daughter, a girl of twelve or so, is sweeping the same corner for the third time.",
+        "uk": "Мельничиха показує вам цвях, як показують рану. Вона вже підозрювала лудильника, сусідку-вдову й самого мельника, а той каже, що зроду в дзеркало не заглядав, і це видно. Дочка, дівчинка років дванадцяти, утретє замітає той самий куток."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the floor under the nail", "uk": "Обшукати підлогу під цвяхом" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Between two floorboards something glints: a sliver of glass, thin as a fingernail. Stolen mirrors do not usually leave crumbs.", "uk": "Між двома дошками щось поблискує: скалочка скла, тонка, як ніготь. Украдені дзеркала зазвичай крихт не лишають." },
+          "bad": { "en": "The girl has swept so well that there is nothing to find. She goes on sweeping round your feet the whole time you look.", "uk": "Дівчинка так добре вимела, що й шукати нічого. Поки ви роздивляєтеся, вона все мете довкола ваших ніг." }
+        },
+        {
+          "label": { "en": "Hear the whole tale of the tinker", "uk": "Вислухати всю історію про лудильника" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He came, he mended a pot, he looked at the mirror, as everybody does. When he is mentioned the girl's broom stops for a breath, then goes faster.", "uk": "Прийшов, полатав казанок, глянув у дзеркало, як усі заглядають. Коли про нього згадують, дівчинчин віник на мить завмирає, а тоді мете швидше." }
+        },
+        { "label": { "en": "A mirror is vanity; we'll be going", "uk": "Дзеркало то марнота, ми підемо" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The village has heard there is a theft and comes to the gate to help with opinions. The widow next door says the mirror was cracked anyway. The tinker, it turns out, is still here, mending kettles at the well, and very keen to know who is calling him a thief.",
+        "uk": "Село прочуло про крадіжку й збирається біля воріт допомагати порадами. Сусідка-вдова каже, що дзеркало й так було тріснуте. А лудильник, виявляється, досі тут, латає казанки біля криниці й дуже хоче знати, хто це називає його злодієм."
+      },
+      "options": [
+        {
+          "label": { "en": "Go through the tinker's cart while he works", "uk": "Перетрусити лудильникового воза, поки він при роботі" },
+          "approach": "thievery", "stake": "wound", "gives": "won", "risks": "suspected",
+          "good": { "en": "Pots, rags, a dead mouse, no mirror. The tinker, who watched you the whole time, thanks you kindly for the tidying.", "uk": "Казанки, ганчір'я, дохла миша, а дзеркала нема. Лудильник, який увесь час вас бачив, щиро дякує за прибирання." },
+          "bad": { "en": "The cart's lid comes down on your fingers. The tinker shouts “thief” before anyone else can, which is only fair.", "uk": "Віко воза падає вам на пальці. Лудильник першим кричить «злодій!», і це, загалом, справедливо." }
+        },
+        {
+          "label": { "en": "Clear the crowd away from the gate", "uk": "Розігнати юрбу від воріт" },
+          "approach": "intimidation", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "You send them home one by one, each with a job. The last to go is the widow, who says over her shoulder that the girl has been odd since yesterday.", "uk": "Ви відсилаєте їх додому по одному, кожного з якимсь дорученням. Остання йде вдова й кидає через плече, що дівчинка від учора сама не своя." },
+          "bad": { "en": "They go home, but angry, and now each of them has an opinion about you as well.", "uk": "Вони розходяться, але сердиті, і тепер кожен має думку ще й про вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the yard the hens are fussing round the hen house, and the girl goes over to them too quickly. Her mother does not notice; she is telling the miller what she will do to the thief. The girl comes back with straw on her skirt and a small cut on her thumb that she hides in her fist.",
+        "uk": "На подвір'ї кури метушаться довкола курника, і дівчинка надто квапливо йде до них. Мати не помічає: вона розказує мельникові, що зробить зі злодієм. Дівчинка вертається з соломою на спідниці й невеликим порізом на пальці, який ховає в кулаці."
+      },
+      "options": [
+        {
+          "label": { "en": "Have a look inside the hen house", "uk": "Зазирнути в курник" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Under the straw, in a nest of rags, lie the pieces of the mirror and its frame, laid together carefully, as if they might still fit back.", "uk": "Під соломою, у гнізді з ганчірок, лежать скалки дзеркала й рамка, дбайливо складені докупи, наче їх ще можна стулити." },
+          "bad": { "en": "The rooster takes your visit personally. You come out with a peck on the cheek and straw in your hair, and the girl has seen you.", "uk": "Півень сприймає ваші відвідини як особисту образу. Ви виходите з дзьобнутою щокою й соломою у волоссі, а дівчинка все бачила." }
+        },
+        {
+          "label": { "en": "Bind the girl's thumb and talk to her quietly", "uk": "Перев'язати дівчинці палець і тихенько поговорити" },
+          "approach": "healing", "stake": "standing", "gives": "ally",
+          "good": { "en": "While you bind it she says nothing, then all at once: is it really seven years? And can the bad luck go to someone else, if they don't know?", "uk": "Поки ви перев'язуєте, вона мовчить, а тоді випалює: це справді сім років? А нещастя може перейти на когось іншого, якщо той не знає?" },
+          "bad": { "en": "She snatches her hand back: a pot did it. Her mother looks over: what pot?", "uk": "Вона висмикує руку: то все горщик. Мати озирається: який іще горщик?" }
+        },
+        {
+          "label": { "en": "Tell the girl the tinker will be blamed", "uk": "Сказати дівчинці, що винним зроблять лудильника" },
+          "stake": "time", "gives": "honest", "needs": "heard",
+          "good": { "en": "She goes still. “They'll beat him?” she whispers. She looks at the hen house, then at her mother, then at her own feet.", "uk": "Вона завмирає. «Його битимуть?» шепоче вона. Дивиться на курник, тоді на матір, тоді собі під ноги." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The girl stands by the hen house, fist closed over her cut thumb, looking at you like someone already found out. Her mother is at the gate, asking the whole street for a thief's name.",
+      "uk": "Дівчинка стоїть біля курника, затиснувши в кулаці порізаний палець, і дивиться на вас так, ніби ви вже все сказали. Мати біля воріт допитується в цілої вулиці, як звати злодія."
+    },
+    "options": [
+      { "label": { "en": "Bring mother and daughter together over the pieces", "uk": "Звести матір і дочку над скалками" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Lift the bad luck with a solemn little rite", "uk": "Зняти нещастя урочистим обрядом" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Tell the mother it fell, and leave out who", "uk": "Сказати матері, що воно впало, і не казати, хто" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Whatever the girl feared, her mother sits down on the step and laughs till she cries: at that age she broke her own mother's comb and buried it in the garden. The pieces go into a little box, and the tinker gets a pie by way of apology. You are paid in coins and a jug of milk.", "uk": "Хоч чого боялася дівчинка, мати сідає на поріг і сміється до сліз: у такому віці вона сама зламала материн гребінець і закопала на городі. Скалки кладуть у скриньку, а лудильникові на перепросини дають пиріг. Вам платять монетами й глеком молока." },
+    "part": { "en": "The miller's wife accepts that the mirror fell by itself, and looks at her daughter for a long time. The tinker is let off with a grumble, and you with a few coins. Nobody says the word thief again, at least not in the yard.", "uk": "Мельничиха погоджується, що дзеркало впало саме, і довго дивиться на дочку. Лудильника відпускають із бурчанням, а вас із кількома монетами. Слова «злодій» більше ніхто не каже, принаймні на подвір'ї." },
+    "fail": { "en": "The girl runs off to the mill and will not come out, her mother shouts after her, and the miller shouts at both. In the uproar the word thief somehow sticks to the tinker. You leave unpaid, and he leaves without his customers.", "uk": "Дівчинка втікає до млина й не виходить, мати кричить їй услід, а мельник на обох. У цьому гаморі слово «злодій» якось прилипає до лудильника. Ви йдете без плати, а він без замовників." },
+    "refused": { "en": "As you go, the girl stops sweeping and watches you go, as though you carried off something of hers. Behind her, her mother is still counting suspects.", "uk": "Коли ви йдете, дівчинка перестає мести й дивиться вам услід, ніби ви забираєте з собою щось її. Позаду неї мати все ще перелічує підозрюваних." }
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "id": "an-exchange-of-prisoners",
+  "size": "adventure",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "An exchange of prisoners",
+    "uk": "Обмін полоненими"
+  },
+  "asker": {
+    "en": "A miller's wife with a truce rag",
+    "uk": "Мірошничка з білою ганчіркою"
+  },
+  "trouble": {
+    "en": "After the brawl they kept my miller and we kept their cooper. Today we swap on the bridge. Both sides have turned out with pitchforks, and neither fool will come out of the house he is locked in.",
+    "uk": "Після бійки вони лишили в себе мого мірошника, а наші їхнього бондаря. Сьогодні на мосту обмін. Обидва села прийшли з вилами, а жоден із двох дурнів не хоче виходити з-під замка."
+  },
+  "truth": {
+    "en": "Each prisoner eats better with the enemy than at home, and by letter the two are in the middle of a card game in which one of them owes the other a pig.",
+    "uk": "Обом у ворога годують ситніше, ніж удома, а ще вони листуються й ніяк не дограють у карти, і один уже винен другому свиню."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At each end of the bridge an army leans on its forks and unties bundles of bacon and onion. The miller's wife waves a dishcloth on a rake. From a window on the far bank her husband waves back, holding a spoon.",
+        "uk": "На обох кінцях мосту стоїть по війську: сперлися на вила й розв'язують вузлики з салом і цибулею. Мірошничка махає рушником на граблях. З вікна за річкою чоловік махає у відповідь ложкою."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Wade under the bridge to their side",
+            "uk": "Пробратися під мостом на той берег"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "shaken",
+          "good": {
+            "en": "You come up behind the lock-up. It is not locked from outside. There is a hook, and it is on the inside.",
+            "uk": "Ви виринаєте за холодною. Знадвору вона не замкнена. Є гачок, і накинутий він зсередини."
+          },
+          "bad": {
+            "en": "The bank is nettles all the way up, and somebody's grandson pelts you with plum stones.",
+            "uk": "Увесь берег у кропиві, а згори чийсь онук обстрілює вас сливовими кісточками."
+          }
+        },
+        {
+          "label": {
+            "en": "Watch both camps from the reeds",
+            "uk": "Придивитися до обох таборів з очерету"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "A barefoot boy runs to and fro between the lock-ups all morning. Nobody stops a boy.",
+            "uk": "Босий хлопчак увесь ранок гасає від однієї холодної до другої. Малих ніхто не спиняє."
+          },
+          "bad": {
+            "en": "You sneeze, and two villages that agreed on nothing agree to throw clods.",
+            "uk": "Ви чхаєте, і два села, що ні в чому не сходились, дружно жбурляють грудками."
+          }
+        },
+        {
+          "label": {
+            "en": "Cross at the ford and mind your own road",
+            "uk": "Перейти бродом і йти своєю дорогою"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The miller leans on the sill, rounder than his wife remembers. He would love to come home, he says, only his back, the damp, the principle of the thing. Behind him something sizzles.",
+        "uk": "Мірошник спирається на підвіконня, гладший, ніж пам'ятає жінка. Додому, каже, радий би, та в попереку коле, надворі сиро, та й узагалі це діло честі. За спиною в нього щось шкварчить."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Haggle: what would bring him out",
+            "uk": "Поторгуватися, за що він вийде"
+          },
+          "approach": "haggling",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "Not dumplings, not a new shirt. He asks for a week, and wants to know whether the cooper is still locked up.",
+            "uk": "Ані за вареники, ані за нову сорочку. Просить тиждень і доскіпується, чи бондар іще сидить."
+          },
+          "bad": {
+            "en": "He names a price that includes a feather bed, and the enemy side writes it down as an idea.",
+            "uk": "Він править за себе перину, і ворожа господиня бере це собі на замітку."
+          }
+        },
+        {
+          "label": {
+            "en": "Slip bitter herbs into his dinner",
+            "uk": "Підсипати йому в обід гіркого зілля"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "suspected",
+          "good": {
+            "en": "He bolts for the privy and leaves the pillow unguarded. Under it: a fan of greasy letters.",
+            "uk": "Він прожогом біжить за хлів і лишає подушку без нагляду. Під нею віяло замащених листів."
+          },
+          "bad": {
+            "en": "The dog gets the dinner. It looks at you all afternoon.",
+            "uk": "Обід з'їдає пес і потім до вечора дивиться тільки на вас."
+          }
+        },
+        {
+          "label": {
+            "en": "Send in a pie from his own kitchen",
+            "uk": "Передати пиріг із рідної печі"
+          },
+          "stake": "coins",
+          "gives": "deal",
+          "good": {
+            "en": "He eats it politely, to the end, and says theirs has more egg. His wife goes white.",
+            "uk": "Він чемно доїдає до крихти й каже, що тутешні кладуть більше яєць. Жінка біліє."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "The letters are a card game. Each sheet holds one card, drawn with a burnt stick, and a boast. The last reads: that makes a whole pig you owe me, neighbour. It is signed by the cooper.",
+        "uk": "Листи виявляються грою в дурня. На кожному клапті намальована вуглиною одна карта й похвальба. На останньому: тепер із тебе, сусідо, ціле порося. Підписав бондар."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Peep at the cooper's cards through his window",
+            "uk": "Підгледіти бондареві карти крізь вікно"
+          },
+          "needs": "inside",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "Three trumps are drawn on his wall, ready to be sent. The miller has no chance on paper.",
+            "uk": "У нього на стіні намальовано три козирі. На папері в мірошника жодної надії."
+          }
+        },
+        {
+          "label": {
+            "en": "Show the letters to both wives",
+            "uk": "Показати листи обом жінкам"
+          },
+          "stake": "standing",
+          "gives": "honest",
+          "good": {
+            "en": "The cooper's wife reads that her husband has never slept better. She folds it very small.",
+            "uk": "Бондариха вичитує, що її чоловік зроду так добре не спав, і складає клаптик дрібно-дрібно."
+          }
+        },
+        {
+          "label": {
+            "en": "Work out which of them cheats",
+            "uk": "Вирахувати, хто з них махлює"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "tired",
+          "good": {
+            "en": "Counting queens turns up five. Both gentlemen have been helping their luck.",
+            "uk": "Краль у листах назбиралося п'ять. Обидва пани потроху підсобляють долі."
+          },
+          "bad": {
+            "en": "You lose your place among the scraps and begin again, twice.",
+            "uk": "Ви плутаєтеся в клаптиках і починаєте спочатку, а тоді ще раз."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A barefoot boy trots past with a folded leaf of paper and asks for a copper to let you see. It is the queen of bells, drawn with a burnt stick, and underneath: your pig is as good as mine.",
+        "uk": "Босий хлопчак пробігає зі складеним клаптиком і просить мідяк за подивитися. Там бубнова краля, намальована вуглиною, а під нею: вважай, що порося вже моє."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Take the next letter and deliver it",
+            "uk": "Перехопити наступний лист і занести самим"
+          },
+          "approach": "evasion",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "The cooper takes it through the window without looking up, and deals you in.",
+            "uk": "Бондар бере листа крізь вікно, не підводячи очей, і здає карти на вас."
+          },
+          "bad": {
+            "en": "The boy defends his trade with his teeth.",
+            "uk": "Хлопчак боронить свій заробіток зубами."
+          }
+        },
+        {
+          "label": {
+            "en": "Pay the boy to tell the score",
+            "uk": "Дати малому мідяк за рахунок гри"
+          },
+          "stake": "coins",
+          "gives": "heard",
+          "good": {
+            "en": "Eleven games to nine, a pig at stake, and neither will leave while the other can cheat from home.",
+            "uk": "Одинадцять партій проти дев'яти, на кону порося, і жоден не піде, доки другий може махлювати вдома."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the boy to deal you the whole story",
+            "uk": "Посадити малого й вислухати все по черзі"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "He sits on the parapet and tells it from the first trump, with both men's swearing in their own voices.",
+            "uk": "Він всідається на поручні й викладає від першого козиря, з чужими прокльонами на два голоси."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The two wives have drifted to the same stretch of railing. They began with who started the brawl and have reached how to get grease out of linen. The armies wait and eat.",
+        "uk": "Обидві жінки непомітно опинилися біля тих самих поручнів. Почали з того, хто перший бився, а дійшли вже до того, чим виводити жир із полотна. Війська чекають і жують."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Let them compare their husbands' suppers",
+            "uk": "Хай порівняють, чим годують чоловіків"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "Each has been feeding the other's man like a guest of honour, to shame his village. Both men have noticed.",
+            "uk": "Кожна годувала чужого, як рідного кума, щоб утерти носа чужому селу. Чоловіки це добре розкуштували."
+          }
+        },
+        {
+          "label": {
+            "en": "Offer the cooper's wife a deal on the pig",
+            "uk": "Запропонувати бондарисі угоду щодо свині"
+          },
+          "needs": "heard",
+          "stake": "standing",
+          "gives": "deal",
+          "good": {
+            "en": "She has a boar, the miller's wife has a sow. They shake on a litter.",
+            "uk": "У бондарихи є кабан, а в мірошнички льоха. Вони б'ють по руках на майбутній приплід."
+          }
+        },
+        {
+          "label": {
+            "en": "Rouse both banks to go home for dinner",
+            "uk": "Умовити обидва села піти обідати"
+          },
+          "approach": "haggling",
+          "stake": "time",
+          "gives": "won",
+          "risks": "sour",
+          "good": {
+            "en": "Fewer forks, fewer witnesses. The prisoners, with no audience for their principles, start to fidget.",
+            "uk": "Менше вил і менше свідків. Без глядачів для своїх засад полонені починають соватися."
+          },
+          "bad": {
+            "en": "They have brought dinner with them, and take the suggestion as an insult to it.",
+            "uk": "Обід у них із собою, і пропозицію сприймають як образу сала."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Noon has come and gone, and the elders want their swap. Two windows open. Each prisoner says he will step out the moment the other has paid, and looks at you as at the only honest dealer present.",
+      "uk": "Полудень давно минув, старости вимагають обміну. Відчиняються два віконця. Кожен бранець каже, що вийде, щойно другий розрахується, і дивиться на вас, як на єдиного чесного здавача карт."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Strike a bargain that settles the pig",
+          "uk": "Виторгувати угоду, яка закриє свинячий борг"
+        },
+        "kind": "risk",
+        "approach": "haggling"
+      },
+      {
+        "label": {
+          "en": "Let the wives haul each man out by hand",
+          "uk": "Хай жінки самі витягнуть своїх за комір"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Claim the pig as your fee and leave",
+          "uk": "Забрати свиню за посередництво й піти"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The pig is to be fattened by both houses and eaten by both on the bridge. The prisoners cross in the middle, shaking hands, with a full larder each on their ribs. The game goes on in the open, and the wives hold the stakes.",
+      "uk": "Порося годуватимуть удвох і з'їдять удвох тут-таки, на мосту. Бранці розминаються посередині, тиснуть руки, в кожного на ребрах добрий запас. Гра триває вже відкрито, а ставки тримають жінки."
+    },
+    "part": {
+      "en": "Each wife goes in, takes her own by the collar and walks him over. The debt is not settled, and they shout cards at each other across the water. Something is put in your bag for the trouble, smelling of onion.",
+      "uk": "Кожна жінка заходить, бере свого за комір і переводить через міст. Борг лишається, і чоловіки ще довго гукають карти через воду. Вам у торбу за клопіт тицяють щось із духом цибулі."
+    },
+    "fail": {
+      "en": "Your bargain has the pig owed twice. Both men call it cheating, slam their shutters, and the armies, who have finished eating, begin again where the brawl left off.",
+      "uk": "За вашою угодою порося винні вже двічі. Обидва кричать «махлюєте!», грюкають віконницями, а війська, доївши, беруться за бійку з того самого місця."
+    },
+    "dark": {
+      "en": "You drive the pig off up the road while they argue about whose it was. It is the first thing the two villages have agreed about in years, and they agree about you.",
+      "uk": "Поки сперечаються, чия свиня, ви женете її шляхом. Це перша за багато років справа, в якій обидва села одностайні, і одностайні вони щодо вас."
+    },
+    "refused": {
+      "en": "The ford is cold. From the middle of it you hear the elders calling the prisoners out for the third time, and a polite refusal from each bank.",
+      "uk": "Брід крижаний. Посеред нього ви чуєте, як старости втретє кличуть бранців, і як з кожного берега чемно відмовляються."
+    }
+  }
+}

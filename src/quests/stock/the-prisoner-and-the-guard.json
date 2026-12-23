@@ -1,0 +1,224 @@
+{
+  "id": "the-prisoner-and-the-guard",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "Who is leading whom", "uk": "Хто кого веде" },
+  "asker": { "en": "A guard with a prisoner", "uk": "Вартовий з арештантом" },
+  "trouble": {
+    "en": "I'm taking a prisoner to the guard post, and my two mates have dropped behind. The road is empty, there's one of me, and he says nothing. I don't like the way he says it. Walk with us as far as the post, and I'll manage from there.",
+    "uk": "Веду арештанта на заставу, а двоє моїх відстали. Дорога порожня, я один, а він мовчить. Не подобається мені, як він мовчить. Ходімо разом до застави, а там уже я сам."
+  },
+  "truth": {
+    "en": "Both are lying. The real guard is the one in irons: he was overpowered on the road and is ashamed to say so. The other is an innocent prisoner. He is afraid to run, for then he would be guilty for ever.",
+    "uk": "Брешуть обидва. Справжній вартовий той, що в кайданах: його скрутили в дорозі, і він соромиться сказати. Другий невинний арештант. Утекти він боїться, бо тоді буде винен довіку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A guard is leading a man in irons by a rope. The guard's jacket is wide in the shoulders, and his boots thump out of step. The prisoner walks one pace behind and looks you straight in the eye. “My two mates dropped behind, sore feet,” explains the guard. “See us to the post. It's quieter in company.”",
+        "uk": "Вартовий веде на мотузці чоловіка в кайданах. Куртка на вартовому широка в плечах, чоботи гупають невлад. Арештант ступає на крок позаду й дивиться вам просто в очі. «Двоє моїх відстали, ноги натерли», пояснює вартовий. «Проведіть нас до застави. Гуртом спокійніше»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask for the prisoner's papers", "uk": "Попросити папери на арештанта" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The letter is sealed and addressed to the captain of the post. The guard holds it with two fingers, and either wants you very much to open it, or very much does not.", "uk": "Лист запечатаний, на ньому написано: старшині застави. Вартовий тримає його двома пальцями й чи то дуже хоче, щоб ви його відкрили, чи то дуже не хоче." },
+          "bad": { "en": "You study the writing on the letter for a long time. It says “to the post”. That much you knew.", "uk": "Ви довго вивчаєте напис на листі. Там написано «на заставу». Це ви вже знали." }
+        },
+        {
+          "label": { "en": "Check that the irons are properly locked", "uk": "Перевірити, чи добре замкнено кайдани" },
+          "approach": "thievery", "stake": "wound", "gives": "lead",
+          "good": { "en": "They are locked fast, but upside down. Whoever did it was doing it for the first time.", "uk": "Замкнено міцно, але догори дриґом. Хто це робив, той робив уперше." },
+          "bad": { "en": "The lock snaps shut on your finger. They both help to free you, and the prisoner is the handier of the two.", "uk": "Замок клацає вам на пальці. Визволяють вас обидва, і в арештанта це виходить спритніше." }
+        },
+        { "label": { "en": "Say that you are going the other way", "uk": "Сказати, що вам в інший бік" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At a stream the guard goes to fetch water. The prisoner leans over to you, and the irons do not clink: he knows how to hold them. “He's no guard,” he says, barely moving his lips. “I'm an honest harness-maker, I was going about my business, and he tied me up. Only don't let him see that you know.”",
+        "uk": "Біля струмка вартовий іде набрати води. Арештант нахиляється до вас, і кайдани при цьому не дзенькають: він знає, як їх тримати. «Він ніякий не вартовий», каже самими губами. «Я чесний лимар, їхав у своїй справі, а він мене скрутив. Тільки не показуйте, що знаєте»."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at his wrists under the irons", "uk": "Оглянути йому руки під кайданами" },
+          "approach": "healing", "stake": "time", "gives": "truth",
+          "good": { "en": "The skin is almost whole: the iron has not been on long. And the honest harness-maker has not one mark of an awl on his hands. The callus runs across, as from the shaft of a spear.", "uk": "Шкіра майже ціла: залізо на ньому недавно. А долоні в чесного лимаря без жодного сліду від шила. Мозоля поперек, як від держака списа." },
+          "bad": { "en": "He hisses with pain, and the guard turns round. The prisoner falls silent, and from there on it is you who carry the water.", "uk": "Він сичить від болю, і вартовий обертається. Арештант замовкає, а воду далі несете ви." }
+        },
+        {
+          "label": { "en": "Ask the guard aloud if he is a guard", "uk": "Голосно спитати вартового, чи він вартовий" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "The guard sets his flask down beside the stone instead of on it. “What else would I be?” he says. A guard would have asked who was telling such tales.", "uk": "Вартовий ставить баклагу повз камінь. «А хто ж іще?» каже він. Вартовий спитав би, хто це таке плеще." },
+          "bad": { "en": "“See the jacket?” he answers. Now nobody is talking to anybody, and people coming the other way go round you by the field.", "uk": "«Куртку бачите?» відповідає він. Тепер не розмовляє ніхто, і зустрічні обходять вас полем." }
+        },
+        {
+          "label": { "en": "Say nothing and watch them both as you walk", "uk": "Змовчати й придивитися до обох у дорозі" },
+          "approach": "scouting", "stake": "wound", "gives": "wary",
+          "good": { "en": "The prisoner keeps step: left, right, left. The guard keeps glancing at the bushes by the road, sighs, and walks on.", "uk": "Арештант крокує рівно: лівою, правою, лівою. А вартовий раз у раз поглядає на кущі обабіч, зітхає і йде далі." },
+          "bad": { "en": "You watch them so hard that you miss the root. They pick you up between them, and remarkably neatly.", "uk": "Ви так придивляєтеся, що не помічаєте кореня. Підіймають вас обидва, і то напрочуд злагоджено." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A ravine cuts across the road, and over it lies a single log, a slippery one. Nobody could cross it in irons. The guard takes out the key, looks at it, at the prisoner, at the bottom of the ravine. You can see he has not decided which he fears more: that the man will run, or that he will fall.",
+        "uk": "Дорогу перетинає яр, а через нього лежить одна колода, та й та слизька. У кайданах по ній не пройти. Вартовий дістає ключ, дивиться на нього, на арештанта, на дно яру. Видно, що він не вирішив, чого боїться більше: що той утече чи що впаде."
+      },
+      "options": [
+        {
+          "label": { "en": "Take them over apart, the prisoner first", "uk": "Перевести їх нарізно, арештанта першим" },
+          "approach": "tactics", "stake": "wound", "gives": "inside",
+          "good": { "en": "The prisoner goes first, with your hand on his collar. The guard has to wait behind, and there is a moment to talk.", "uk": "Арештант переходить першим, ваша рука в нього на комірі. Вартовий лишається позаду, і є хвилина на розмову." },
+          "bad": { "en": "The log feels that this is too many people. You go down into the ravine sitting, but at least all together.", "uk": "Колода вважає, що стільки людей це забагато. У яр ви з'їжджаєте сидячи, зате всі разом." }
+        },
+        {
+          "label": { "en": "Stretch the rope for a handrail", "uk": "Напнути мотузку замість поруччя" },
+          "approach": "survival", "stake": "wound", "gives": "ally",
+          "good": { "en": "Halfway over the prisoner slips, and the guard grabs him before he has time to think. Afterwards both are embarrassed.", "uk": "На середині арештант сковзає, і вартовий хапає його раніше, ніж устигає подумати. Потім обом ніяково." },
+          "bad": { "en": "The rope holds, your palms do not. They burn for a good while.", "uk": "Мотузка тримає, долоні ні. Печуть вони ще довго." }
+        },
+        {
+          "label": { "en": "Go round, although it is longer", "uk": "Піти в обхід, хоч воно й далі" },
+          "stake": "time",
+          "good": { "en": "It is a long way round, thorns from end to end. Neither of them says a word, but each time they hold back the branches for each other.", "uk": "Обхід довгий і весь у терні. Обидва мовчать, але гілки притримують один одному щоразу." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "The prisoner sits down on a stump. “All right, I'm no harness-maker,” he grumbles. “But who I am I won't say. You'd laugh. You tell me this: where does he keep the key, round his neck or in his pocket?” On the other side the guard is waving both arms: can he come now?",
+        "uk": "Арештант сідає на пень. «Ну гаразд, я не лимар», бурчить він. «А хто, не скажу. Сміятиметеся. Ви мені ліпше скажіть, де він носить ключа: на шиї чи в кишені?» З того боку вартовий махає обома руками: можна вже йти?"
+      },
+      "options": [
+        {
+          "label": { "en": "Promise not to laugh", "uk": "Пообіцяти не сміятися" },
+          "approach": "oratory", "stake": "time", "gives": "truth",
+          "good": { "en": "He goes red right down to the irons. “It should be round the neck,” he says. “My neck. Fifteen years it hung there.” And he turns away.", "uk": "Він червоніє аж по кайдани. «На шиї має бути ключ», каже. «На моїй. П'ятнадцять років там висів». І відвертається." },
+          "bad": { "en": "“There you are,” he says. “You're smiling already.” And nothing more can be got out of him.", "uk": "«Отож», каже він. «Ви вже всміхаєтеся». І більше з нього нічого не витягти." }
+        },
+        {
+          "label": { "en": "Tell him it is in the pocket, and watch his face", "uk": "Сказати, що в кишені, і подивитися на нього" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "“In his pocket!” he groans like an injured schoolmaster. “Who keeps a key in a pocket! Anybody could take it!” Then he remembers something and stops.", "uk": "«У кишені!» стогне він, як скривджений учитель. «Хто ж носить ключа в кишені! Його ж витягнуть!» Тут він щось пригадує й замовкає." },
+          "bad": { "en": "He narrows his eyes: “You never even looked.” Now he does not trust you either.", "uk": "Він примружується: «Ви ж туди й не дивилися». Тепер він не вірить ще й вам." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Beyond the ravine everyone sits down to see to their boots. The guard's are stuffed with hay: too big. “Tell me,” he asks suddenly, “if a man is sentenced for nothing, and he runs away, what is he then?” The prisoner is snoring. A little too loudly for somebody who has only just sat down.",
+        "uk": "За яром сідають перевзутися. У вартового чоботи напхані сіном: завеликі. «Скажіть», питає він раптом, «якщо людину засудили ні за що, а вона втекла, то хто вона тоді?» Арештант хропе. Трохи заголосно як на того, хто щойно сів."
+      },
+      "options": [
+        {
+          "label": { "en": "Answer that then he is a runaway", "uk": "Відповісти, що тоді вона втікач" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "“That's it,” he says, and starts stuffing the hay back into his boots. “That's why I'm walking.”", "uk": "«Отож», каже він і знову напихає сіно в чоботи. «Отож я й іду»." },
+          "bad": { "en": "“Thank you,” he says very politely, and from then on he walks by himself, ten paces ahead of everyone.", "uk": "«Дякую», каже він дуже чемно, і далі йде сам, на десять кроків попереду всіх." }
+        },
+        {
+          "label": { "en": "Hand him a boot and see whose it is", "uk": "Подати йому чобота й глянути, чий він" },
+          "approach": "scouting", "stake": "time", "gives": "truth",
+          "good": { "en": "There is a mark burnt into the leg of the boot. The same mark is on the prisoner's belt. Either they are brothers, or one of them is wearing the other's things.", "uk": "На халяві випалено значок. Такий самий на паску в арештанта. Або вони брати, або один із них у чужому." },
+          "bad": { "en": "The boot slips and rolls into the ravine. Somehow it falls to you to go down and get it.", "uk": "Чобіт вислизає й котиться в яр. Лізти по нього випадає чомусь вам." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A hay cart comes rolling towards you. The driver sees the irons, stops his horse and pulls off his cap. To the prisoner. “Sir! Whoever did that to you? And your two are still asleep in my barn, they did finish the barrel.” Your two companions are looking hard in two different directions.",
+        "uk": "Назустріч котиться віз із сіном. Візник бачить кайдани, спиняє коня й стягає шапку. Перед арештантом. «Пане вартовий! Хто ж це вас так? А ваші двоє й досі сплять у мене в клуні, барило таки допили». Обидва ваші супутники пильно дивляться в різні боки."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the cart on and sit them both down by the road", "uk": "Відпустити воза й посадити обох на узбіччі" },
+          "approach": "leadership", "stake": "time", "gives": "deal",
+          "good": { "en": "They sit down side by side like schoolboys. “With my own belt he did it,” says the real guard. “I did say sorry,” says the other.", "uk": "Вони сідають поряд, як школярі. «Він мене моїм же паском», каже справжній вартовий. «Я ж перепросив», каже другий." },
+          "bad": { "en": "The driver is not going anywhere. He unharnesses his horse, takes out some bacon and wants to know how it ends.", "uk": "Візник нікуди не їде. Він розпрягає коня, дістає сало й хоче знати, чим воно скінчиться." }
+        },
+        {
+          "label": { "en": "Snatch the key from the one in the jacket", "uk": "Вихопити ключа в того, хто в куртці" },
+          "approach": "evasion", "stake": "wound", "gives": "won",
+          "good": { "en": "You have the key, and he does not even struggle. “I'd have given it up,” he says. “Only I didn't know who to.”", "uk": "Ключ у вас, він і не пручається. «Я б сам віддав», каже. «Тільки не знав кому»." },
+          "bad": { "en": "Instead of the key you get an elbow under the ribs. He is dreadfully sorry, and tucks the key further down.", "uk": "Замість ключа ви дістаєте ліктем під ребра. Він страшенно перепрошує, а ключа ховає глибше." }
+        },
+        {
+          "label": { "en": "Ask him why he never ran for the bushes", "uk": "Спитати його, чого ж він не втік у кущі" },
+          "stake": "time", "gives": "truth", "needs": "wary",
+          "good": { "en": "“I could have, ten times,” he says. “And each time I thought: if I run, then I am guilty, for good.” The real guard stops snorting and listens.", "uk": "«Разів десять міг», каже він. «І щоразу думав: утечу, і тоді вже буду винен, назавжди». Справжній вартовий перестає сопіти й слухає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The man in the jacket was a clerk at a grain store. He saw that sacks were vanishing, wrote a complaint, and the loss was put down to him. The complaint, he says, should be in that same letter, if nobody has thrown it out. “You're all innocent,” grumbles the real guard. Then he asks: “How many sacks?”",
+        "uk": "Той, що в куртці, був писарем на зерновому складі. Помітив, що мішки пропадають, написав скаргу, і пропажу записали на нього. Скарга, каже він, має лежати в тому ж листі, коли її не викинули. «Усі ви невинні», бурчить справжній вартовий. Тоді питає: «А скільки мішків?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Break the seal and read the letter", "uk": "Розпечатати лист і прочитати" },
+          "approach": "lore", "stake": "standing", "gives": "clue",
+          "good": { "en": "The complaint is there, and it was written before the theft that he was sentenced for. The guard reads it over your shoulder, twice.", "uk": "Скарга на місці, і написано її раніше, ніж сталася крадіжка, за яку його судили. Вартовий читає через ваше плече, двічі." },
+          "bad": { "en": "The seal crumbles, and the handwriting is such that you can make out only “sacks” and “guilty”. The guard mutters that somebody will answer for that seal.", "uk": "Печатка розсипається, а почерк такий, що видно лише «мішків» і «винен». Вартовий бурчить, що за печатку спитають." }
+        },
+        {
+          "label": { "en": "Grill the clerk on his figures, like a merchant", "uk": "Поганяти писаря по цифрах, як купець" },
+          "approach": "haggling", "stake": "time", "gives": "opened",
+          "good": { "en": "Sacks, carts, weights, who signed and when. He does not slip once. “That's not how people lie,” the guard admits. “That's how they count.”", "uk": "Мішки, вози, ваги, хто коли підписував. Він не збивається ні разу. «Так не брешуть», визнає вартовий. «Так тільки рахують»." },
+          "bad": { "en": "He is nervous and goes wrong at the third cart. The guard grunts and counts it on his finger.", "uk": "Він хвилюється і збивається на третьому возі. Вартовий хмикає й загинає палець." }
+        },
+        {
+          "label": { "en": "Undo the irons and give the guard some water", "uk": "Розімкнути кайдани й дати вартовому води" },
+          "stake": "time", "gives": "ally", "needs": "won",
+          "good": { "en": "The guard rubs his wrists for a long time, drinks for a long time and grabs nobody by the collar. “You can give the jacket back later,” he tells the clerk. “It's too big for you.”", "uk": "Вартовий довго розтирає руки, довго п'є і нікого не хапає за комір. «Куртку потім віддаси», каже він писареві. «Вона тобі завелика»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Round the bend the post comes into sight: a palisade, smoke, a bored sentry at the gate. You can't walk up to it like this, with the jacket on the wrong man. Any other way is frightening too: the guard will be laughed at and the clerk locked up. Both of them stop and wait for what you will say.",
+        "uk": "За поворотом уже видно заставу: частокіл, дим, на воротях нудиться сторожа. Іти отак не можна: куртка не на тій людині. Інакше теж страшно: вартового засміють, а писаря замкнуть. Обидва спиняються й чекають, що скажете ви."
+      },
+      "options": [
+        {
+          "label": { "en": "Settle who is going to say what", "uk": "Домовитися, хто що казатиме" },
+          "approach": "leadership", "stake": "time", "gives": "deal",
+          "good": { "en": "You go through it all three times. The third time the guard adds something of his own: “And he brought me water. Say that too.”", "uk": "Тричі проходите все від початку. На третій раз вартовий сам додає: «І води він мені носив. Це теж скажіть»." },
+          "bad": { "en": "Each forgets his own part and corrects the other's. The only bit that comes out right is “good day”.", "uk": "Кожен забуває своє і виправляє чуже. До ладу виходить тільки «добридень»." }
+        },
+        {
+          "label": { "en": "Have them swap clothes behind a bush, unseen", "uk": "Перевдягти їх за кущем, поки ніхто не бачить" },
+          "approach": "stealth", "stake": "standing", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The jacket fits the guard like his own skin. Without it the clerk is a head shorter. The irons the guard hangs on his own belt, and not on the clerk.", "uk": "Куртка сідає на вартового, як рідна. Писар без неї стає менший на голову. Кайдани вартовий вішає собі на пояс, а не на писаря." },
+          "bad": { "en": "The sentry sees two men undressing behind a bush while you hold the boots. More and more heads show above the palisade.", "uk": "Сторожа на воротях бачить, як двоє роздягаються за кущем, а ви тримаєте чоботи. За частоколом більшає голів." }
+        },
+        {
+          "label": { "en": "Turn your backs and let the clerk run if he likes", "uk": "Відвернутися й дати писареві нагоду втекти" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "You count to a hundred. The sentry stares at you as if you had lost your wits. The clerk stands where he stood. “You had ninety-seven twice,” he says.", "uk": "Ви рахуєте до ста. Сторожа дивиться на вас, як на диваків. Писар стоїть, де й стояв. «Дев'яносто сім було двічі», каже він." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The gate opens. The captain of the post comes out with a spoon in his hand. He looks at the irons, at the jacket, at the boots with hay sticking out of them, and then at you. “Well,” he says. “And who is leading whom here?”",
+      "uk": "Ворота відчиняються. Старшина застави виходить із ложкою в руці. Дивиться на кайдани, на куртку, на чоботи, з яких стирчить сіно, а тоді на вас. «Ну», каже він. «То хто тут кого веде?»"
+    },
+    "options": [
+      { "label": { "en": "Tell it all as it was and give him the letter", "uk": "Розповісти все як було й покласти перед ним лист" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Hand them both over and stay as witnesses", "uk": "Здати йому обох і лишитися за свідків" }, "kind": "safe" },
+      { "label": { "en": "Say that you caught a runaway, and take the reward", "uk": "Сказати, що втікача зловили ви, і взяти нагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The captain reads the letter, the complaint, then the letter again. The clerk is put not in the lock-up but in the kitchen, and somebody is sent to the grain store for the books. The guard gets a reprimand, and his key back, round his neck. The pay of the two in the barn goes to you: you, says the captain, at least arrived.", "uk": "Старшина читає лист, скаргу, тоді знову лист. Писаря саджають не в холодну, а на кухню, і посилають на склад по книги. Вартовий дістає догану, а заразом і свій ключ, знову на шию. Платню тих двох, що сплять у клуні, старшина віддає вам: ви, каже він, хоч дійшли." },
+    "part": { "en": "The clerk is locked up until things are cleared, but the captain puts his letter on top of the pile and not at the bottom. The guard takes him a blanket and says that it is in the regulations. You get a few coins for the escort, and a receipt, in which the clerk, through the bars and with apologies, corrects a mistake.", "uk": "Писаря замикають, доки все не з'ясується, але лист старшина кладе зверху, а не на спід. Вартовий несе йому ковдру й каже, що так за статутом. Вам дають кілька монет за супровід і розписку, у якій писар крізь ґрати, перепросивши, виправляє помилку." },
+    "fail": { "en": "Everyone talks at once, and it turns out that everyone is guilty. The captain locks the two of them in neighbouring cells and puts you out of the gate before your turn comes as well. Through the palisade you can hear the guard explaining to the clerk which corner is out of the draught.", "uk": "Усі говорять разом, і виходить, що винен кожен. Старшина замикає обох у сусідні комірки, а вас виводить за ворота, поки не дійшла черга й до вас. Крізь частокіл чути, як вартовий пояснює писареві, в якому кутку вночі не дме." },
+    "dark": { "en": "The reward is counted out at once. The clerk is led across the yard in irons, properly locked this time. He does not shout, he only looks back at the road. The real guard stands by, in his jacket again, and says nothing: it is easier for him too. He does not look at you.", "uk": "Нагороду відлічують відразу. Писаря ведуть через двір у кайданах, тепер замкнених як слід. Він не кричить, тільки озирається на дорогу. Справжній вартовий стоїть поряд, уже в куртці, і мовчить: йому так теж зручніше. На вас він не дивиться." },
+    "refused": { "en": "You turn the other way. Looking back, you see the two of them walking on: one leads, and the other shows him where to put his feet.", "uk": "Ви звертаєте в інший бік. Озирнувшись, бачите, як ті двоє йдуть далі: один веде, а другий показує йому, куди ступити." }
+  }
+}

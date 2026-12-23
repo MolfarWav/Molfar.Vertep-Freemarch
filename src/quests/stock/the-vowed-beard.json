@@ -1,0 +1,195 @@
+{
+  "id": "the-vowed-beard",
+  "size": "trifle",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "The beard that was waiting",
+    "uk": "Борода, що чекала брата"
+  },
+  "asker": {
+    "en": "A barber with a sheet on his arm",
+    "uk": "Цирульник із простирадлом на руці"
+  },
+  "trouble": {
+    "en": "I have shaved off a vow. A drover as wide as a door swore not to cut his beard till his brother came home, and it is in my sweepings. He sits on my step with a cudgel and weeps.",
+    "uk": "Я зголив обітницю. Гуртівник завширшки з двері присягнув не стригти бороди, доки брат не вернеться, а вона лежить у мене в смітті. А сам сидить на порозі з києм і плаче."
+  },
+  "truth": {
+    "en": "The drover asked for the shave with a wink and then lost his nerve: he is tired of waiting and ashamed of it. The brother has long been living well three villages off.",
+    "uk": "Гуртівник сам підморгнув, щоб поголили, а тоді злякався: йому набридло чекати, і за це соромно. Брат давно й добре живе за три села звідси."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A huge man with a raw pink chin sits on the barber's step, nursing a cudgel like a baby and sobbing. The barber peeps over the half door. A small crowd is discussing how long that beard had been.",
+        "uk": "На порозі цирульні сидить здоровило з голим рожевим підборіддям, колише кия, як немовля, й рюмсає. Цирульник визирає з-за дверцят. Гурточок роззяв сперечається, якої довжини була борода."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ease the cudgel out of his lap",
+            "uk": "Забрати кия в нього з колін"
+          },
+          "approach": "taming",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "shaken",
+          "good": {
+            "en": "You murmur as to a bull and scratch his shoulder. He hands over the stick and leans on you, heavily.",
+            "uk": "Ви примовляєте, як до бугая, чухаєте йому плече. Він віддає палюгу й усією вагою прихиляється до вас."
+          },
+          "bad": {
+            "en": "He hugs the cudgel and you together. Your ribs discover how much he has been feeling.",
+            "uk": "Він пригортає кия разом із вами. Ваші ребра дізнаються, як багато в нього накипіло."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit on the step and hear him out",
+            "uk": "Сісти поруч і вислухати"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "His brother went for a sack of salt. It has been a long sack. He speaks of him fondly and then, oddly, crossly.",
+            "uk": "Брат пішов по мішок солі. Довгенький вийшов мішок. Згадує його ніжно, а тоді чомусь сердито."
+          }
+        },
+        {
+          "label": {
+            "en": "Leave barber and chin to settle it",
+            "uk": "Хай цирульник і підборіддя самі миряться"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The barber has an idea: goat clippings and fish glue, stuck on before the drover's mother sees. He is already stirring the pot. The drover eyes it and feels his chin with something like pleasure, then snatches his hand away.",
+        "uk": "У цирульника задум: козяча шерсть і риб'ячий клей, приліпити, доки не побачила гуртівникова мати. Казанок уже булькає. Здоровило косує на нього, гладить голе підборіддя мовби з приємністю й квапливо відсмикує руку."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Fit the goat beard with a straight face",
+            "uk": "Приладнати козячу бороду з поважним видом"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "suspected",
+          "good": {
+            "en": "For a moment he is a patriarch. Then a goat comes by, shows deep interest, and leads off half of him.",
+            "uk": "На мить перед вами поважний дід. Тоді надходить коза, щиро зацікавлюється й забирає половину тієї поважності."
+          },
+          "bad": {
+            "en": "It slides to his neck. The crowd applauds, and the drover looks at you over it without applauding.",
+            "uk": "Борода сповзає на шию. Роззяви плещуть, а гуртівник дивиться на вас поверх неї й не плеще."
+          }
+        },
+        {
+          "label": {
+            "en": "Tip out the glue and ask about the shave",
+            "uk": "Вилити клей і розпитати про гоління"
+          },
+          "stake": "time",
+          "gives": "clue",
+          "good": {
+            "en": "The barber swears the man sat down, winked and said “the lot”. The drover finds something to study in the gutter.",
+            "uk": "Цирульник божиться, що той сів, підморгнув і сказав «під корінь». Гуртівник раптом захоплюється стічною канавкою."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "He empties his pockets for a rag: a cheese rind, a cork and a much folded note he has never opened all the way. It smells of somebody's kitchen. He tucks it back quickly and says it is nothing.",
+        "uk": "Шукаючи, чим утертися, він вивертає кишені: сирна шкоринка, корок і затерта записка, якої він так і не розгорнув до кінця. Пахне вона чиєюсь кухнею. Він хутко ховає її й каже, що то пусте."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Lift the note and read it",
+            "uk": "Непомітно витягти записку й прочитати"
+          },
+          "approach": "thievery",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "noticed",
+          "good": {
+            "en": "From the brother: a wife, a tannery, three villages off, very happy, come and see us. It has been unfolded just far enough to read “happy”.",
+            "uk": "Від брата: жінка, чинбарня, три села звідси, живу добре, приїжджай. Розгорнуто папірець якраз доти, де слово «добре»."
+          },
+          "bad": {
+            "en": "His hand clamps your wrist. He weeps harder, now about thieves too.",
+            "uk": "Його лапа змикається на вашому зап'ясті. Ридає він тепер іще й через злодіїв."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask him if he is tired of waiting",
+            "uk": "Спитати, чи не набридло йому чекати"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "The crying stops. He checks that his mother is not about, and nods, once, the smallest nod a neck like that can make.",
+            "uk": "Плач уривається. Він озирається, чи нема матері, й киває, ледь-ледь, як тільки може кивнути така шия."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "His mother is coming up the street with a basket. Nobody but him ever heard the vow sworn, and nobody can say what ends it. The drover grips your arm and breathes: “Tell me what I am to do.”",
+      "uk": "Вулицею з кошиком суне його мати. Присяги, крім нього, ніхто не чув, і чим її скасувати, ніхто не скаже. Гуртівник вчіплюється вам у лікоть і шепоче: «Ну скажіть, що мені робити»."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Rule the vow ended by the custom of oaths",
+          "uk": "Оголосити присягу скінченою за давнім чином"
+        },
+        "kind": "risk",
+        "approach": "rites"
+      },
+      {
+        "label": {
+          "en": "Swear the brother sent leave to shave",
+          "uk": "Запевнити, що брат сам дозволив голитися"
+        },
+        "kind": "risk",
+        "approach": "deceit"
+      },
+      {
+        "label": {
+          "en": "Start the vow anew from today's stubble",
+          "uk": "Почати обітницю наново від сьогодні"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The mother hears it out, pats the bare chin and says she has not seen it for so long, and it is a good one. The drover sets off to visit his brother, whistling. The barber pays you before anyone changes their mind.",
+      "uk": "Мати вислуховує, ляскає його по голій щоці й каже, що давненько не бачила цього підборіддя, а воно ж гарне. Гуртівник, насвистуючи, лаштується до брата в гості. Цирульник платить вам, доки ніхто не передумав."
+    },
+    "part": {
+      "en": "The mother sniffs, says beards grow, and takes her son home to soup. He will think about the brother when there is something to stroke again. The barber slips you a few coins behind the sheet.",
+      "uk": "Мати пирхає, що волосся не зуби, відросте, і веде синочка їсти юшку. Про брата він подумає, коли знов буде що гладити. Цирульник з-під простирадла тицяє вам дрібняки."
+    },
+    "fail": {
+      "en": "The mother sees the chin, then the goat, then you. The basket comes into play. The barber bolts his door with you on the wrong side of it, and there is no talk of money.",
+      "uk": "Мати бачить голе підборіддя, тоді козу, тоді вас. У хід іде кошик. Цирульник замикається, лишивши вас надворі, і про гроші мови нема."
+    },
+    "refused": {
+      "en": "You go by with your eyes on your own business. The sobbing follows you to the corner, where somebody is selling goats.",
+      "uk": "Ви проходите повз, пильно заклопотані своїм. Ридання чути аж до рогу, де якраз торгують козами."
+    }
+  }
+}

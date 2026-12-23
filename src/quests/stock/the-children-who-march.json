@@ -1,0 +1,500 @@
+{
+  "id": "the-children-who-march",
+  "size": "matter",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "The small army on the road",
+    "uk": "Мале військо на шляху"
+  },
+  "asker": {
+    "en": "A mother holding one small shoe",
+    "uk": "Мати з одним черевичком у руці"
+  },
+  "trouble": {
+    "en": "They are going! Children from three villages, behind a boy with a stick, singing. I called mine and she looked through me. She lost this shoe and did not even stop for it.",
+    "uk": "Ідуть! Діти з трьох сіл, за хлопчиськом із палицею, ще й співають. Я гукаю свою, а вона дивиться крізь мене. Загубила черевичок і навіть не спинилася підняти."
+  },
+  "truth": {
+    "en": "The boy overheard the elders agreeing to hire the children out to a far weaving house and took it for a sale. He is leading them away and has no idea where.",
+    "uk": "Хлопець підслухав, як старшина домовлялася віддати дітей у найми до далекої ткальні, і вирішив, що їх продають. Тепер веде всіх геть, а куди, сам не знає."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Forty children raise dust along the road, in step where their legs allow. A boy of nine leads with a stick held like a spear. Mothers trot along the ditch calling names, and not one small head turns.",
+        "uk": "Сорок дітлахів здіймають куряву й крокують у ногу, наскільки ніжки дозволяють. Попереду дев'ятирічний ватажок несе палицю, як спис. Матері дріботять канавою й гукають дітей на ім'я, та жодна голівка не повертається."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Take stock of the column from the bank",
+            "uk": "Оглянути колону з пагорбка"
+          },
+          "approach": "scouting",
+          "stake": "time",
+          "gives": "wary",
+          "risks": "noticed",
+          "good": {
+            "en": "They carry bread, onions and a kitten, and no toys. Whoever packed them up meant to be gone for good.",
+            "uk": "Несуть хліб, цибулю й кошеня, а жодної іграшки. Хто їх збирав, той не думав вертатися."
+          },
+          "bad": {
+            "en": "A scout of theirs, aged about six, spots you and pipes an alarm. The whole column doubles its pace.",
+            "uk": "Їхній дозорець літ шести помічає вас і зчиняє писк. Уся колона наддає ходи."
+          }
+        },
+        {
+          "label": {
+            "en": "Fall in at the tail and sing along",
+            "uk": "Пристати ззаду й заспівати з ними"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "suspected",
+          "good": {
+            "en": "The song has one verse of their own: nobody shall be sold by the bushel. They sing it very cheerfully.",
+            "uk": "У пісні є один власний куплет: не продамося ані на вагу, ані на міру. Співають його дуже бадьоро."
+          },
+          "bad": {
+            "en": "You get the words wrong. A girl with plaits declares you a grown-up in disguise, and stones are gathered.",
+            "uk": "Ви плутаєте слова. Дівчинка з кісками оголошує вас перевдягненим дорослим, і малеча нагинається по грудки."
+          }
+        },
+        {
+          "label": {
+            "en": "Trust them to tire and walk on",
+            "uk": "Понадіятися, що самі втомляться"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The girl with plaits guards the rear and recites the rules: no crying before noon, no grown-up nearer than ten paces, whoever says “home” carries the pot. A very small boy is carrying the pot.",
+        "uk": "Дівчинка з кісками замикає похід і карбує статут: до полудня не ревти, дорослих ближче як на десять кроків не пускати, хто сказав «додому», несе казан. Казан тягне зовсім малий хлопчик."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Offer to carry the pot under their rules",
+            "uk": "Взятися нести казан за їхнім статутом"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "After a long council you are admitted as beasts of burden. The small boy hands over the pot and nearly weeps, well after noon.",
+            "uk": "Після довгої ради вас приймають як тяглову силу. Малий віддає казан і мало не схлипує, бо вже по обіді."
+          }
+        },
+        {
+          "label": {
+            "en": "Question the girl about the reason",
+            "uk": "Випитати в дівчинки, навіщо все це"
+          },
+          "approach": "leadership",
+          "stake": "standing",
+          "gives": "wary",
+          "risks": "sour",
+          "good": {
+            "en": "Reasons are for the general, she says. But she adds that the general heard it himself, lying in the hayloft over the elders.",
+            "uk": "Навіщо, каже вона, знає тільки воєвода. Але додає, що він чув усе сам, із горища над старшиною."
+          },
+          "bad": {
+            "en": "She salutes, turns her back and forbids the column to speak to you until further notice.",
+            "uk": "Вона віддає честь, повертається спиною й забороняє всьому війську розмовляти з вами до окремого наказу."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The army drops down by a stream. Off come the shoes: blisters like peas, a cut heel, someone's sock that has become part of the foot. The general paces and says that real travellers do not have feet.",
+        "uk": "Військо валиться біля потоку. Летить геть взуття: пухирі, як горох, розсічена п'ята, чиясь онуча вже приросла до ноги. Воєвода походжає й запевняє, що в справжніх мандрівників ніг не буває."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Dress the heels with leaves and rag",
+            "uk": "Обкласти п'яти листям і обв'язати шматтям"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "ally",
+          "risks": "tired",
+          "good": {
+            "en": "Plantain goes on, howls stop. The general watches sideways, then sits down and, as if by accident, takes off one boot.",
+            "uk": "Подорожник лягає на п'яти, і виття вщухає. Воєвода зиркає скоса, тоді сідає й мовби ненароком роззуває одну ногу."
+          },
+          "bad": {
+            "en": "There are far more feet than rags. By the time you finish one side of the stream, the other side has waded in again.",
+            "uk": "Ніг значно більше, ніж ганчір'я. Поки впораєтеся з одним берегом, другий уже знову бовтається у воді."
+          }
+        },
+        {
+          "label": {
+            "en": "Judge the sock quarrel fairly",
+            "uk": "Розсудити по правді суперечку за онучу"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "sour",
+          "good": {
+            "en": "Your verdict, each gets it on alternate feet, is received as wisdom. The pot bearer gives you his onion.",
+            "uk": "Ваш присуд, носити по черзі, визнано мудрим. Носій казана дарує вам свою цибулину."
+          },
+          "bad": {
+            "en": "Both claimants bite. The court is dissolved and the sock floats away downstream.",
+            "uk": "Обидва позивачі кусаються. Суд розпущено, а онуча пливе собі за водою."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "For the healing you are let into the general's circle. He scratches a map with his stick: a road, a tree, a great blank. He asks, very offhand, whether you happen to know what comes after the tree.",
+        "uk": "За лікування вас пускають у воєводине коло. Він креслить палицею карту: шлях, дерево, далі порожньо. І немовби між іншим питає, чи не знаєте ви випадково, що там за деревом."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Tell him honestly what lies past it",
+            "uk": "Чесно розповісти, що за деревом"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "honest",
+          "risks": "shaken",
+          "good": {
+            "en": "A toll gate, two villages with fierce geese, then more road. The general swallows. “And where do people stop?” he asks.",
+            "uk": "Застава, два села з лютими гусьми, а тоді знову шлях. Воєвода ковтає слину й питає: «А де ж люди спиняються?»"
+          },
+          "bad": {
+            "en": "You mention wolves, merely in passing. Half the circle starts hiccuping and the general glares at you.",
+            "uk": "Ви мимохідь згадуєте вовків. Пів кола гикає з переляку, а воєвода дивиться вовком."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask him why he led them all away",
+            "uk": "Розпитати, чому він усіх повів"
+          },
+          "approach": "healing",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "rift",
+          "good": {
+            "en": "“I heard it from the hayloft: so much a head, paid to the house,” he whispers. “Like geese.” He has not told the others the part about geese.",
+            "uk": "«З горища чув: стільки-то з голови, гроші в дім», шепоче він. «Як за гусей». Про гусей він іншим не казав."
+          },
+          "bad": {
+            "en": "He says a commander does not explain himself to strangers and moves his map a pace away.",
+            "uk": "Каже, що воєводі не личить звітувати перед чужинцями, і переносить свою карту на крок убік."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The general's stump is out of bounds to grown-ups. From a distance you see him alone on it, scratching a map with his stick. It has a road, a tree, and after the tree he keeps rubbing something out.",
+        "uk": "До воєводиного пенька дорослим зась. Здалеку видно, як він сам-один креслить там палицею карту. Є на ній шлях, є дерево, а далі він раз у раз щось затирає."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Slip close and see the map",
+            "uk": "Підкрастися й подивитися на карту"
+          },
+          "approach": "stealth",
+          "stake": "time",
+          "gives": "honest",
+          "risks": "noticed",
+          "good": {
+            "en": "Past the tree he has drawn a house, then crossed it out, then drawn it again with his own mother at the door.",
+            "uk": "За деревом він намалював хату, перекреслив, а тоді намалював знову, з мамою на порозі."
+          },
+          "bad": {
+            "en": "A sentry sits on your hand and yells until you retreat. The map is wiped with a bare foot.",
+            "uk": "Дозорець сідає вам на руку й репетує, доки не відступите. Карту затирають босою п'ятою."
+          }
+        },
+        {
+          "label": {
+            "en": "Send the smallest one to ask where they are bound",
+            "uk": "Послати найменшого по відповідь"
+          },
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "He returns with the whole secret in one breath: they are all to be sold to loom people, by the head, like geese.",
+            "uk": "Той вертається й одним духом викладає всю таємницю: їх продають ткачам, поголовно, як гусей."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Across the stream the mothers and fathers argue in whispers. Each, it turns out, had half agreed to something last week, and each believed the other had flatly refused. A father is trying to hide in a hat.",
+        "uk": "За потоком пошепки гризуться матері з татами. Виявляється, минулого тижня кожне з них наполовину на щось пристало й гадало, що друга половина рішуче відмовила. Один татко ховається у власну шапку."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Make them say aloud what they agreed",
+            "uk": "Змусити вголос сказати, на що пристали"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "honest",
+          "risks": "sour",
+          "good": {
+            "en": "Out it comes: two years at the weaving house, food and wages, home at feasts. “Hired,” says a mother, “not sold!”",
+            "uk": "Вилазить усе: два роки в ткальні, харчі й платня, на свята додому. «У найми», каже одна мати, «а не в продаж!»"
+          },
+          "bad": {
+            "en": "They unite for the first time all week, against you, and go back to whispering with their backs turned.",
+            "uk": "Уперше за тиждень вони єднаються, проти вас, і знову шепчуться, повернувшись спинами."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell them what the children believe",
+            "uk": "Переказати, що собі надумали діти"
+          },
+          "needs": "truth",
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "“By the head?” says the biggest father, and sits down in the wet. Nobody argues about hats any more.",
+            "uk": "«Поголовно?» перепитує найдебеліший тато й сідає просто в мокре. Суперечки про шапки вщухають."
+          }
+        },
+        {
+          "label": {
+            "en": "Get bread across the stream to the young",
+            "uk": "Переправити дітям за потік харчі"
+          },
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "The army accepts tribute. The crusts go round by strict turn, and the general counts that nobody is left out.",
+            "uk": "Військо приймає данину. Окрайці йдуть по колу за суворою чергою, і воєвода пильнує, щоб нікого не обнесли."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A plump man in a fine coat drives up with a basket of honey cakes and a paper with ribbons. He is the agent of the weaving house. He crouches, beaming, and starts handing sweets to the front rank.",
+        "uk": "Під'їжджає кругленький пан у доброму жупані, з кошиком медяників і папером зі стрічками. Це прикажчик ткальні. Він присідає, сяє усмішкою й заходиться роздавати ласощі передній лаві."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask to see the paper and read it through",
+            "uk": "Попросити папір і вчитати до кінця"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "suspected",
+          "good": {
+            "en": "Under the ribbons: wages go to the parents, and a child stays until the cost of bed and soup is paid off. That can be long.",
+            "uk": "Під стрічками дрібно: платню беруть батьки, а дитя лишається, доки не відробить ліжко й юшку. Це може бути довго."
+          },
+          "bad": {
+            "en": "He snatches it back and says that people who finger ribbons usually have their own buyers in mind.",
+            "uk": "Він вихоплює папір і каже, що хто мацає стрічки, той зазвичай має на оці власних покупців."
+          }
+        },
+        {
+          "label": {
+            "en": "Send him and his cakes back to the cart",
+            "uk": "Завернути його разом із медяниками"
+          },
+          "approach": "intimidation",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "shaken",
+          "good": {
+            "en": "He retreats to his seat, leaving the basket. The army falls upon it and regards you with new respect.",
+            "uk": "Він задкує до воза, покинувши кошик. Військо налітає на здобич і дивиться на вас із повагою."
+          },
+          "bad": {
+            "en": "His driver is larger than he looked sitting down. You measure the ditch with your back.",
+            "uk": "Його візник, підвівшись, виявляється куди більшим. Ви міряєте канаву власною спиною."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "You know now what the paper is really about. The agent is mild and patient: the parents have as good as agreed, and a looms' hall is warm. He holds out a quill toward the biggest father.",
+        "uk": "Тепер ви знаєте, що криється в тому папері. Прикажчик лагідний і нікуди не квапиться: батьки, мовляв, уже майже згодні, а в ткальні тепло. І простягає перо найдебелішому таткові."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Bargain for a set term and a way home",
+            "uk": "Виторгувати певний строк і дорогу назад"
+          },
+          "approach": "haggling",
+          "stake": "time",
+          "gives": "deal",
+          "risks": "sour",
+          "good": {
+            "en": "He winces, strikes out the soup and writes in one year, for those over twelve, who go only if they wish.",
+            "uk": "Він кривиться, викреслює юшку й дописує: один рік, лише кому минуло дванадцять і хто сам захоче."
+          },
+          "bad": {
+            "en": "He says the terms are the terms in every village, and taps the quill until your teeth ache.",
+            "uk": "Каже, що умови скрізь однакові, і постукує пером, доки вам не зводить зуби."
+          }
+        },
+        {
+          "label": {
+            "en": "Read the small lines out to the mothers",
+            "uk": "Прочитати матерям дрібні рядки"
+          },
+          "stake": "standing",
+          "gives": "won",
+          "good": {
+            "en": "At the word soup the mothers cross the stream in their skirts. The quill ends up floating away downstream.",
+            "uk": "На слові «юшку» матері бредуть через потік просто в спідницях. Перо тим часом пливе собі за водою."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Before long the agent is sitting among the little ones, showing them a bright ribbon from his looms. The general watches with his stick across his knees, pale, while his own ranks edge toward the cakes.",
+        "uk": "Прикажчик невдовзі вже сидить серед найменших і хизується яскравою тасьмою зі своїх верстатів. Воєвода, блідий, тримає палицю впоперек колін і дивиться, як його ряди потроху сунуть до медяників."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Rally the little ones round their general",
+            "uk": "Згуртувати малечу довкола воєводи"
+          },
+          "approach": "leadership",
+          "stake": "time",
+          "gives": "won",
+          "risks": "tired",
+          "good": {
+            "en": "A marching song does it. Cakes in cheeks, they shuffle back into line, and the agent is left holding a ribbon.",
+            "uk": "Досить похідної пісні. З медяниками за щоками вони вертаються в стрій, а прикажчик лишається з тасьмою в руках."
+          },
+          "bad": {
+            "en": "They march, but in three directions. It takes an age to gather them out of the bushes.",
+            "uk": "Марширувати вони марширують, але на три боки. Довго потім ви визбируєте їх по кущах."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the agent what a child eats there",
+            "uk": "Спитати, чим там годують дітей"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "“Thin soup, charged to the account,” he says before he can stop himself. The mothers hear every word.",
+            "uk": "«Ріденькою юшкою, під запис», вихоплюється в нього. Матері чують кожнісіньке слово."
+          },
+          "bad": {
+            "en": "He describes dumplings so tenderly that two more soldiers desert to his side.",
+            "uk": "Він так ніжно описує вареники, що ще двоє вояків перебігають на його бік."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Dusk. The army pretends it is not looking back toward the villages. The general has not slept since last night and props his chin on the stick. It slips, he jerks up and orders nobody to notice.",
+        "uk": "Смеркає. Військо вдає, що й не поглядає в бік сіл. Воєвода не спав ще з минулої ночі й підпирає підборіддя палицею. Палиця вислизає, він схоплюється й наказує нікому цього не помічати."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Offer to stand watch while he sleeps",
+            "uk": "Пообіцяти вартувати, поки він спить"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "He makes you swear on the onion, curls round the stick and is gone before the oath is done.",
+            "uk": "Він бере з вас клятву на цибулині, скручується довкола палиці й засинає, не дослухавши присяги."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him a commander may lead them back",
+            "uk": "Сказати, що вести назад теж по-воєводськи"
+          },
+          "approach": "oratory",
+          "stake": "standing",
+          "gives": "opened",
+          "risks": "sour",
+          "good": {
+            "en": "He thinks it over with his eyes shut. “Only if nobody says they were wrong to go,” he murmurs.",
+            "uk": "Він міркує, заплющивши очі. «Тільки щоб ніхто не казав, що дарма ходили», бурмоче."
+          },
+          "bad": {
+            "en": "“You are one of them,” he says, and wakes the girl with plaits to march through the night.",
+            "uk": "«Ви з їхніх», каже він і будить дівчинку з кісками, щоб рушати вночі."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On one bank the villages, with the mothers in front. On the other forty tired soldiers and a general who will not move without terms. The agent waits in his cart and has not yet put away the paper.",
+      "uk": "На однім березі села з матерями попереду. На другім сорок зморених вояків і воєвода, що без умов не зрушить. Прикажчик чекає на возі й паперу ще не сховав."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Have the parents tear the deal before the army",
+          "uk": "Намовити батьків порвати угоду перед військом"
+        },
+        "kind": "risk",
+        "approach": "leadership"
+      },
+      {
+        "label": {
+          "en": "March them home with nothing decided",
+          "uk": "Повести додому, нічого поки не вирішуючи"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The biggest father rips the paper across, ribbons and all. The general inspects both halves, shoulders his stick and leads the march home himself, where he sleeps for a day and a night. The mothers pay you from the egg money.",
+      "uk": "Найдебеліший татко роздирає папір разом зі стрічками. Воєвода оглядає обидві половинки, бере палицю на плече й сам веде похід додому, де спить добу без просипу. Матері розраховуються з вами грішми, вторгованими за яйця."
+    },
+    "part": {
+      "en": "They come home at dark under a truce: no child leaves before the next council, and the general may attend it. The agent says he will call again. A tired woman pushes a few coins at you and goes to wash feet.",
+      "uk": "Вертаються вже поночі, уклавши перемир'я: до наступної ради ніхто нікуди не їде, а воєводу на неї пустять. Прикажчик обіцяє навідатися знову. Змучена жінка тицяє вам кілька монет і йде мити дитячі ноги."
+    },
+    "fail": {
+      "en": "The paper does not tear, the fathers quarrel over who holds it, and the army melts into the dark. All night people with lanterns collect children from barns. Nobody thinks of paying whoever started the argument.",
+      "uk": "Папір не рветься, татки сваряться, кому його тримати, і військо розчиняється в пітьмі. Цілу ніч люди з ліхтарями визбирують дітей по клунях. Платити тим, хто затіяв суперечку, нікому й на думку не спадає."
+    },
+    "refused": {
+      "en": "The singing goes on up the road and grows thinner. The woman runs after it, still holding the small shoe by its strap.",
+      "uk": "Спів котиться далі шляхом і дедалі тоншає. Жінка біжить за ним, досі тримаючи черевичок за ремінець."
+    }
+  }
+}

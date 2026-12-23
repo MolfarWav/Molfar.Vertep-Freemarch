@@ -1,0 +1,166 @@
+{
+  "id": "nails-in-the-road",
+  "size": "trifle",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "Nails before the smithy",
+    "uk": "Цвяхи перед кузнею"
+  },
+  "asker": {
+    "en": "A carter with a lame horse",
+    "uk": "Візник із кривим конем"
+  },
+  "trouble": {
+    "en": "Third horse this week! Nails all over the road, and a smithy just round the bend. Who gains from a lame horse? I have found myself a good stick, and you may come and watch.",
+    "uk": "Третя коняка за тиждень! Дорога всіяна цвяхами, а за поворотом кузня. Кому зиск із кривого коня? Ломаку я вже вибрав добрячу, а ви як хочете, йдіть подивитися."
+  },
+  "truth": {
+    "en": "The nails drop from old chapel boards that a thrifty sexton hauls home every evening for his hen house. The smith has been straightening them for nothing.",
+    "uk": "Цвяхи сиплються зі старих дощок від каплички, які ощадливий паламар щовечора тягає собі на курник. Коваль тим часом задарма їх вирівнює."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A grey mare blocks the highway, standing on three legs. The carter tries the weight of his stick against his palm and glares at the bend, where a hammer rings without a care in the world.",
+        "uk": "Посеред шляху на трьох ногах стоїть сива кобила. Візник зважує в долоні дрючок і свердлить поглядом поворот, з-за якого безтурботно дзвенить молот."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Pick the nail out of the mare's hoof",
+            "uk": "Вийняти цвях із кобилячого копита"
+          },
+          "approach": "bestiary",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "It is square, bent and red with old rust, forged by somebody's grandfather. No smith now alive would own it.",
+            "uk": "Він чотиригранний, кривий, рудий від давньої іржі, кований ще чиїмось дідом. Жоден теперішній коваль такого не визнає за свій."
+          },
+          "bad": {
+            "en": "The mare explains with her other hoof that the sore one is private.",
+            "uk": "Кобила другим копитом пояснює, що хворе чіпати не слід."
+          }
+        },
+        {
+          "label": {
+            "en": "Take the stick away before it is used",
+            "uk": "Відібрати дрючка, доки не пішов у діло"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "sour",
+          "good": {
+            "en": "He surrenders it, grumbling, and agrees to look first and hit later.",
+            "uk": "Візник, бурчачи, віддає ломаку й згоден спершу роздивитися, а вже потім лупцювати."
+          },
+          "bad": {
+            "en": "He hangs on, you hang on, and the mare looks away from the pair of you.",
+            "uk": "Він тягне до себе, ви до себе, а кобила соромливо відвертається."
+          }
+        },
+        {
+          "label": {
+            "en": "Say horses and nails are his affair",
+            "uk": "Сказати, що коні й цвяхи то його клопіт"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The smith, sooty and mild, shows a bucket full of nails and says he has been getting them straight for nothing, as a favour. More nails lie in a dotted line past his door and on toward the chapel lane.",
+        "uk": "Коваль, закіптюжений і сумирний, показує повне відро цвяхів і каже, що рівняє їх за спасибі, по доброті. А цвяхи низкою тягнуться повз його двері й далі, у завулок до каплички."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Follow the dotted line of nails",
+            "uk": "Пройти слідом за розсипаними цвяхами"
+          },
+          "approach": "hunting",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "tired",
+          "good": {
+            "en": "A thin wheel rut, nail after nail, and at the end a low gate with feathers on it and fresh old boards behind.",
+            "uk": "Тонка колія, цвях за цвяхом, а наприкінці низенька хвіртка в пір'ї та купа щойно привезених трухлявих дощок."
+          },
+          "bad": {
+            "en": "You follow them the wrong way and arrive, footsore, at the chapel, where half a wall of planking is missing.",
+            "uk": "Ви йдете слідом не в той бік і, натомивши ноги, впираєтеся в капличку, де бракує пів дощаної стіни."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the smith who brings him the nails",
+            "uk": "Спитати коваля, хто приносить йому цвяхи"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "The sexton, every evening, with a barrow. Waste not, says the sexton, and leaves before the word “pay”.",
+            "uk": "Паламар, щовечора, з тачкою. Каже, що добру не слід пропадати, і зникає ще до слова «заплатити»."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Here comes the sexton, wheeling a heap of grey planks toward his hens and leaving a nail at every bump. He nods kindly to the lame mare. The carter's eye goes from him to the smith.",
+      "uk": "А ось і паламар: пре до своїх курей тачку сірих дощок і на кожній вибоїні губить по цвяху. Кривій кобилі співчутливо киває. Візник переводить погляд з нього на коваля."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Make him pull the nails and sweep",
+          "uk": "Змусити його повитягати цвяхи й замести шлях"
+        },
+        "kind": "risk",
+        "approach": "tactics"
+      },
+      {
+        "label": {
+          "en": "Have him pay to get the mare shod",
+          "uk": "Стягти з нього на підковування кобили"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Back the carter against the smith for half",
+          "uk": "Підтримати візника проти коваля за половину"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The sexton sits on the verge with pincers, drawing nails into the smith's bucket, and the smith at last names a price. The mare walks sound by evening. Carter and smith both pay you something.",
+      "uk": "Паламар сидить край дороги з обценьками й тягає цвяхи в ковалеве відро, а коваль нарешті називає ціну. Увечері кобила вже ступає на всі чотири. І візник, і коваль вам віддячують."
+    },
+    "part": {
+      "en": "The sexton counts out the price of a shoe coin by coin, sighing over each. The boards will still travel, only under sacking. The carter gives you a share of what he did not spend.",
+      "uk": "Паламар відраховує на підкову по монеті, над кожною зітхаючи. Дошки їздитимуть і далі, хіба що під мішковиною. Візник ділиться з вами рештою."
+    },
+    "fail": {
+      "en": "While you are still instructing the sexton, he trundles off through his gate and shuts it. The road keeps its nails, you find one with your own foot, and the carter pays nobody.",
+      "uk": "Поки ви муштруєте паламаря, він закочує тачку у двір і зачиняє хвіртку. Цвяхи лишаються на шляху, один знаходить вашу п'яту, а візник не платить нікому."
+    },
+    "dark": {
+      "en": "The smith, who cannot argue fast, empties his jar to be rid of the stick. You take your half. The sexton wheels past, nodding to everyone, and drops a nail.",
+      "uk": "Коваль не меткий на язик, тож вивертає горщик із виручкою, аби здихатися ломаки. Ви берете половину. Паламар котить повз, усім киває й губить цвях."
+    },
+    "refused": {
+      "en": "You step carefully round the mare and the rusty points. Behind the bend the hammer stops, and a different sort of noise begins.",
+      "uk": "Ви обережно обминаєте кобилу й іржаві вістря. За поворотом молот стихає, і починається зовсім інший гуркіт."
+    }
+  }
+}

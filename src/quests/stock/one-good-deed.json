@@ -1,0 +1,142 @@
+{
+  "id": "one-good-deed",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "One good deed by tonight", "uk": "Хоч одна добра справа до вечора" },
+  "asker": { "en": "A poet with a chewed pen", "uk": "Віршар із покусаним пером" },
+  "trouble": {
+    "en": "I have been paid to praise our lord, and the money is eaten. All I need is one good deed to put in the verses. I have asked everywhere and nobody can think of one. The reading is tonight!",
+    "uk": "Мені заплатили, щоб я прославив нашого пана, і гроші вже проїдені. Треба лиш один добрий вчинок у вірші. Обпитав усіх, жоден не пригадає. А читати сьогодні ввечері!"
+  },
+  "truth": {
+    "en": "The lord secretly keeps a widow and her children, whose father died carrying out his order, and he forbids anyone to speak of it.",
+    "uk": "Пан потай утримує вдову з дітьми, чий батько загинув, виконуючи його наказ, і заборонив про це навіть згадувати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The poet has a sheet with a splendid opening, then a gap, then a splendid ending. He needs a good deed of the lord's to fill the middle. A carter he asks just spits, neatly, between his own shoes. A woman with a yoke laughs until the pails slop.",
+        "uk": "У віршаря на аркуші пишний зачин, далі порожньо, далі пишний кінець. Посередину треба панську добру справу. Візник на таке питання мовчки спльовує собі між чоботи. Жінка з коромислом регоче, аж вода хлюпає."
+      },
+      "options": [
+        {
+          "label": { "en": "Pose as chroniclers gathering noble acts", "uk": "Назватися літописцями й збирати чесноти" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "Before a chronicler people try harder. An old man recalls that the lord once did something, then shuts his mouth hard.", "uk": "Перед літописцем люди стараються. Один дідок пригадує, що пан колись таки щось зробив, і міцно стуляє губи." },
+          "bad": { "en": "They ask to see your chronicle. You show the poet's sheet, and the middle of it is very visibly blank.", "uk": "Вам кажуть показати літопис. Ви даєте віршарів аркуш, а посередині він красномовно білий." }
+        },
+        {
+          "label": { "en": "Ask the old gatekeeper on his bench", "uk": "Розпитати старого воротаря на лавці" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "“Good? I'm not allowed,” he says, and then claims to be deaf, having heard the question perfectly.", "uk": "«Добре? Мені не велено», каже той і одразу прикидається глухим, хоч запитання розчув чудово." }
+        },
+        { "label": { "en": "Leave the man to his blank middle", "uk": "Лишити віршаря з його діркою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Outside the bakery a boy is loading a hand barrow: loaves, a sack of meal, a crock of fat. The baker chalks nothing on his debt board for any of it. Asked who it is for, he says “customers” and drops the tray.",
+        "uk": "Біля пекарні хлопчак вантажить тачку: буханці, мішечок крупи, горщик смальцю. На борговій дошці пекар за це нічого не пише. Коли питають, для кого, каже «покупцям» і впускає деко."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the baker's private order slate", "uk": "Зазирнути в пекареву потайну дощечку" },
+          "approach": "thievery", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "One line, paid each week in advance, with a little drawing of a signet ring and the words “end house”.", "uk": "Один рядок, оплачений наперед щотижня, біля нього намальований перстень і слова «крайня хата»." },
+          "bad": { "en": "The slate is behind the oven door. You learn how hot an oven door is and nothing else.", "uk": "Дощечка лежить за заслінкою печі. Ви дізнаєтеся, яка гаряча та заслінка, і більше нічого." }
+        },
+        {
+          "label": { "en": "Buy a tray of buns and let him chat", "uk": "Купити булок і дати пекареві поговорити" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "Trade loosens him. Some people's bread, he says, is paid by a man who would skin him for mentioning it.", "uk": "Після виторгу язик у нього м'якшає. За чийсь хліб, каже, платить чоловік, який за саму згадку з нього шкуру спустить." }
+        },
+        {
+          "label": { "en": "Help the boy push the barrow", "uk": "Допомогти хлопчакові котити тачку" },
+          "stake": "wound", "gives": "owed",
+          "good": { "en": "The shaft skins your knuckles. The boy, grateful, says he always knocks twice and never asks questions.", "uk": "Держак здирає вам кісточки на пальцях. Вдячний хлопчак каже, що стукає двічі й ніколи нічого не питає." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The end house has a patched roof and two children in boots far too good for it. A woman in a faded black kerchief takes in the loaves without surprise. When she sees the poet's pen, she starts to close the door.",
+        "uk": "У крайньої хати латана стріха, а в двох дітлахів чоботи, надто добрі для такої стріхи. Жінка в полинялій чорній хустці приймає буханці без подиву. Уздрівши віршарське перо, вона починає зачиняти двері."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer to look at the little one's cough", "uk": "Запропонувати послухати, як кашляє мале" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "Over the steaming basin she tells it. Her man went up to mend the lord's weathercock in a gale, because he was told to. He did not come down alive.", "uk": "Над мискою з паром вона розповідає. Чоловік поліз у саму бурю лагодити панського флюгера, бо так було велено. Живим не зліз." },
+          "bad": { "en": "You prescribe a remedy she has tried and hated. The door shuts on the poet's sleeve.", "uk": "Ви радите ліки, які вона вже пробувала й прокляла. Двері зачиняються на віршаревому рукаві." }
+        },
+        {
+          "label": { "en": "Put the pen away and sit on the step", "uk": "Сховати перо й сісти на порозі" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "In a while she sits too. “He pays so I'll be quiet,” she says, “and so he can sleep. I don't know which.”", "uk": "Згодом сідає й вона. «Він платить, щоб я мовчала», каже, «і щоб самому спати. Не знаю, що дужче»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The lord's clerk eats lunch on the counting house step with the ledger open on his knees. He keeps one finger on a page and shields it from the poet. His other hand is busy with a pickled cucumber that drips.",
+        "uk": "Панський писар обідає на порозі контори, розгорнувши книгу на колінах. Одну сторінку притискає пальцем і затуляє від віршаря. У другій руці в нього квашений огірок, з якого капає."
+      },
+      "options": [
+        {
+          "label": { "en": "Turn his page while he fights the cucumber", "uk": "Перегорнути, поки він воює з огірком" },
+          "approach": "thievery", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "“Bread and boots, end house, on account of the roofer who fell.” The next line says it is never to be read aloud.", "uk": "«Хліб і чоботи, крайня хата, за покрівельника, що впав». Нижче приписка: вголос не читати." },
+          "bad": { "en": "The page tears. He reads you the price of the ledger and then the price of the page.", "uk": "Сторінка рветься. Писар оголошує вам, скільки коштує книга, а скільки окрема сторінка." }
+        },
+        {
+          "label": { "en": "Tell him his master will be praised tonight", "uk": "Сказати, що пана нині славитимуть" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He chokes. “Praise the horses,” he advises earnestly. “Praise the gate. Stay off the end house.”", "uk": "Він давиться. «Хваліть коней», щиро радить. «Хваліть браму. А крайню хату обминіть»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now the poet has ink on his chin and a fever in his eye. He has written the lord as an angel with loaves under his wings. It reads dreadfully. He waves it in the lane, and a kitchen maid hurries off toward the manor to tell.",
+        "uk": "Віршар уже весь у чорнилі, очі горять. Він написав пана янголом із буханцями під крилами. Читається жахливо. Він махає аркушем посеред вулиці, і куховарчине дівча біжить у двір доповісти."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the lord's palm at his kitchen door", "uk": "Напроситися поворожити панові з руки" },
+          "approach": "arcana", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "You speak vaguely of an old debt and bad nights. His palm turns damp, and he does not take it back.", "uk": "Ви туманно згадуєте про давній борг і погані сни. Долоня в нього мокріє, але руки він не забирає." },
+          "bad": { "en": "The cook takes you for chicken thieves and throws a broom with real skill.", "uk": "Куховарка має вас за курокрадів і метає віник зі справжнім хистом." }
+        },
+        {
+          "label": { "en": "Make the poet cross out the wings", "uk": "Змусити віршаря викреслити крила" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He weeps over them and cuts. What remains is bread, a door and a man who says nothing. It is his best.", "uk": "Він мало не плаче, але ріже. Лишаються хліб, двері й чоловік, що мовчить. Нічого кращого він ще не писав." }
+        },
+        {
+          "label": { "en": "Get the widow to say what may be said", "uk": "Випитати у вдови, що можна сказати" },
+          "needs": "truth", "stake": "standing", "gives": "ally",
+          "good": { "en": "“Say there is bread,” she answers. “Don't say whose fault. The children will hear it someday as it is.”", "uk": "«Скажіть, що є хліб», відповідає вона. «Чия вина, не кажіть. Діти колись самі почують»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening. Benches, candles, neighbours who have come to hear their lord praised and are prepared to cough. His chair stands empty, but the side door is open a finger's width, and a ringed hand holds the latch. The poet rises with his sheet.",
+      "uk": "Вечір. Лави, свічки, сусіди, які прийшли послухати хвалу панові й уже готові покашлювати. Його крісло порожнє, та бічні двері прочинені на палець, і клямку тримає рука з перснем. Віршар підводиться з аркушем."
+    },
+    "options": [
+      { "label": { "en": "Tell the deed as a tale with no names", "uk": "Обернути вчинок на казку без імен" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Coax the lord out to own it himself", "uk": "Виманити пана, щоб признався сам" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Have the poet praise the horses", "uk": "Хай віршар хвалить панських коней" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The room falls quiet and nobody coughs at all. By the end the side door is wide and the lord stands in it, red to the ears, furious and not denying a word. The poet is paid a second time and splits it with you on the stairs.", "uk": "У залі тихо, ніхто й не кашлянув. Наприкінці бічні двері вже навстіж, а в них пан, червоний по самі вуха, лютий і нічого не заперечує. Віршареві платять удруге, і він ділиться з вами на сходах." },
+    "part": { "en": "The verses pass. People nod at the bits about horses or bread and go home. The side door closes softly. The poet keeps his fee, gives you a share and buys a new pen.", "uk": "Читання минає мирно. Слухачі кивають там, де про коня чи про хліб, і розходяться. Бічні двері тихо зачиняються. Віршар лишає платню собі, віддає вам частку й купує нове перо." },
+    "fail": { "en": "Somebody shouts “liar!” and the rest join in with pleasure. The side door slams. The poet is asked to return money that no longer exists, and you are shown out after him.", "uk": "Хтось гукає «брехня!», і решта охоче підхоплює. Бічні двері грюкають. Від віршаря вимагають повернути гроші, яких уже нема, а вас виводять слідом." },
+    "refused": { "en": "He goes off along the lane, stopping every passer. You hear him ask a child, very politely, whether his lordship ever gave it anything, and the child thinks a long time.", "uk": "Він плентається вулицею й зупиняє кожного стрічного. Чути, як чемно питає дитину, чи пан коли що їй дав, і дитина довго думає." }
+  }
+}

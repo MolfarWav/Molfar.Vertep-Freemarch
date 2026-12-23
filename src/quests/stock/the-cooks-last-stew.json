@@ -1,0 +1,144 @@
+{
+  "id": "the-cooks-last-stew",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The stew nobody can make", "uk": "Печеня, якої ніхто не вміє" },
+  "asker": { "en": "An innkeeper with an empty room", "uk": "Шинкар із порожньою залою" },
+  "trouble": {
+    "en": "Our cook is a month in her grave, and her stew went into the ground with her. People came from three roads for it. Now they eat once, pull a face and don't come back. Find out how she made it, and I'll pay.",
+    "uk": "Нашу куховарку місяць як поховали, а з нею й її печеню. По неї з'їжджалися з трьох доріг. Тепер скуштують раз, скривляться й більше не вертаються. Дізнайтеся, як вона її готувала, і я заплачу."
+  },
+  "truth": {
+    "en": "She taught it to the scullery boy, who scrubbed her pots for years. He cooks it secretly at night for himself and does not dare say so: the innkeeper would never let a pot boy near the hearth.",
+    "uk": "Вона навчила її хлопця-посудника, який роками шкріб її казани. Він потай варить її ночами для себе й боїться признатися: шинкар нізащо не підпустить посудника до печі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The inn is clean, warm and empty. The innkeeper has tried everything: more pepper, less pepper, wine, beer, a cook from town who left after a week with hurt feelings. On the shelf the dead cook's big pot shines like a bell. In the corner a skinny scullery boy is scouring a pot that is already clean.",
+        "uk": "У шинку чисто, тепло й порожньо. Шинкар пробував усе: більше перцю, менше перцю, вино, пиво, кухаря з міста, який за тиждень поїхав ображений. На полиці сяє, як дзвін, великий казан покійної куховарки. У кутку худий хлопчина-посудник шорує казанок, який і так блищить."
+      },
+      "options": [
+        {
+          "label": { "en": "Taste the stew they serve now", "uk": "Скуштувати печеню, яку подають тепер" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "It is a decent stew and nothing more. Something is missing: smoke, or sweetness, or both. The innkeeper watches your face to see if you can name it.", "uk": "Печеня пристойна, і не більше. Чогось бракує: чи то диму, чи солодкого, чи обох разом. Шинкар стежить за вашим обличчям, чи ви це назвете." }
+        },
+        {
+          "label": { "en": "Ask the regulars what they remember", "uk": "Розпитати завсідників, що вони пам'ятають" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "An old carter says it was dark, sweet and smoky at once, and that she never let anyone see her put in the last thing. In the corner the scullery boy drops his pot.", "uk": "Старий візник каже, що вона була темна, солодка й димна водночас, і що останню дрібку куховарка завжди кидала так, щоб ніхто не бачив. У кутку посудник упускає казанок." },
+          "bad": { "en": "The regulars, both of them, remember only that it was better. They say so loudly, in front of the innkeeper.", "uk": "Завсідники, обидва, пам'ятають тільки, що було смачніше. І кажуть це голосно, при шинкареві." }
+        },
+        { "label": { "en": "A stew is a stew; good day to you", "uk": "Печеня то печеня, бувайте здорові" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cook's room is as she left it, because nobody dares clear it. A narrow bed, a chest, bunches of dried herbs along the rafters and a little spice box with a lock. The key is nowhere. The innkeeper says she wore it round her neck and was buried with it, which he now regrets.",
+        "uk": "Кімната куховарки така, як вона її лишила, бо прибрати ніхто не наважується. Вузьке ліжко, скриня, в'язки сушених трав під сволоком і маленька скринька для прянощів із замочком. Ключа ніде нема. Шинкар каже, що вона носила його на шиї й так із ним і похована, про що він тепер шкодує."
+      },
+      "options": [
+        {
+          "label": { "en": "Name the herbs on the rafters", "uk": "Розпізнати трави під сволоком" },
+          "approach": "herbalism", "stake": "time", "gives": "clue",
+          "good": { "en": "Thyme, lovage, bay, and one bundle of a bitter root that does not grow near here. Somebody has cut from it, and not long ago.", "uk": "Чебрець, любисток, лавр і одна в'язка гіркого коріння, яке тут не росте. Хтось від неї відрізав, і зовсім недавно." },
+          "bad": { "en": "Dust and herbs come down together the moment you touch them, and you sneeze for a good while. Everything smells of everything.", "uk": "Пил і трави сиплються разом, щойно ви торкаєтеся, і ви довго чхаєте. Усе пахне всім." }
+        },
+        {
+          "label": { "en": "Pick the lock of the spice box", "uk": "Відімкнути скриньку без ключа" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Inside are salt, cloves and a twist of something black, and nothing written. But the twist has been opened and folded shut again, lately, by a careful hand.", "uk": "Усередині сіль, гвоздика й закрутка з чимось чорним, і жодного запису. Але закрутку розгортали й знову згортали, нещодавно й дбайливою рукою." },
+          "bad": { "en": "The box has a sharp edge, and behind you stands an innkeeper who never said you could. You stop with a cut thumb and a reputation.", "uk": "Скринька має гострий край, а позаду стоїть шинкар, який дозволу не давав. Ви зупиняєтеся з порізаним пальцем і зіпсованою славою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Each time you come into the kitchen, the scullery boy is sent to the cellar. The innkeeper says he is a good lad but slow, kept on by the cook out of pity. On the hearth, under the ashes, someone has banked a small fire, the way cooks do when something must simmer all night.",
+        "uk": "Щоразу, як ви заходите на кухню, посудника відсилають у льох. Шинкар каже, що хлопець добрий, але тугодум, і куховарка тримала його з жалю. А на черені під попелом хтось пригорнув невеликий жар, як роблять кухарі, коли щось мусить томитися цілу ніч."
+      },
+      "options": [
+        {
+          "label": { "en": "Look under the ashes", "uk": "Зазирнути під попіл" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Under the ashes stands a small clay pot, hot to the touch, its lid sealed with dough. It smells exactly as the old carter described.", "uk": "Під попелом стоїть маленький глиняний горщик, гарячий, накривка замазана тістом. Пахне він точнісінько так, як казав старий візник." },
+          "bad": { "en": "The innkeeper walks in while you are on your knees in the ashes and asks if you have lost something. You say a coin. He kindly helps you look.", "uk": "Шинкар заходить, коли ви навколішки порпаєтеся в попелі, і питає, чи ви щось загубили. Ви кажете, що монету. Він люб'язно допомагає шукати." }
+        },
+        {
+          "label": { "en": "Go down to the cellar after the boy", "uk": "Спуститися в льох услід за хлопцем" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "He sits on a barrel with a spoon, tasting from a little pot and moving his lips as if counting. He has not heard you come.", "uk": "Він сидить на діжці з ложкою, куштує щось із маленького горщика й ворушить губами, ніби лічить. Як ви зайшли, він не почув." },
+          "bad": { "en": "The cellar stairs are steep, and you take the last few fast. The boy helps you up very politely and then hides among the barrels.", "uk": "Сходи в льох круті, і останні кілька ви долаєте надто швидко. Хлопець дуже чемно допомагає вам підвестися, а тоді ховається між діжками." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last the boy is cornered in the yard, between the woodpile and the well. He says he knows nothing about any stew. He says it three times, each time more quietly. His hands are scrubbed raw from pots, and they smell of smoke and something bitter.",
+        "uk": "Нарешті хлопця вдається перестріти на подвір'ї, між дровами й криницею. Він каже, що ні про яку печеню нічого не знає. Каже тричі, щоразу тихіше. Руки в нього стерті казанами до червоного, і пахнуть вони димом і чимось гірким."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him you found the pot under the ashes", "uk": "Сказати, що ви знайшли горщик під попелом" },
+          "stake": "time", "gives": "truth", "needs": "lead",
+          "good": { "en": "He goes white, then red. “She taught me,” he whispers. “Every night, for years. She said I'd know what to do with it. I don't.”", "uk": "Він біліє, тоді червоніє. «Вона мене навчила», шепоче він. «Щоночі, роками. Казала, я знатиму, що з цим робити. А я не знаю»." }
+        },
+        {
+          "label": { "en": "Offer him a bargain: the stew for a place at the hearth", "uk": "Запропонувати угоду: печеня в обмін на місце біля печі" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "closed",
+          "good": { "en": "He likes it so much he forgets to deny anything. “At the hearth? Me?” Then he remembers, and denies it, but too late.", "uk": "Йому це так подобається, що він забуває заперечувати. «Біля печі? Я?» Потім згадує й заперечує, але вже запізно." },
+          "bad": { "en": "He decides you work for the innkeeper and shuts like a clam. All you get out of him now is “I scrub pots.”", "uk": "Він вирішує, що ви від шинкаря, і закривається, як мушля. Тепер із нього не витягнеш нічого, крім «я мию казани»." }
+        },
+        {
+          "label": { "en": "Sit by the well and wait for him to speak", "uk": "Сісти біля криниці й почекати, поки заговорить" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "You sit. He fidgets. In the end he says the cook used to sit just there, and the rest comes out of him slowly, like stew out of a narrow jar.", "uk": "Ви сидите. Він переминається. Зрештою каже, що куховарка любила сидіти саме тут, і решта витікає з нього помалу, як печеня з вузького глечика." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Whatever he has owned up to, the boy now stands in the kitchen doorway and will come no further. The innkeeper is at the hearth with the big pot, trying for the fifth time and swearing. The boy watches him put in the wine too early and shuts his eyes.",
+        "uk": "Хоч у чому б він признався, а тепер хлопець стоїть у дверях кухні й далі не йде. Шинкар біля печі з великим казаном, пробує вп'яте й лається. Хлопець дивиться, як той зарано ллє вино, і заплющує очі."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the boy by the shoulder and set him at the pot", "uk": "Узяти хлопця за плече й поставити до казана" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He shakes, but his hands know the way: the wine out, the bitter root in, a pinch, not two. The innkeeper begins to shout, sniffs, and stops.", "uk": "Він тремтить, але руки знають, що робити: вино геть, гіркий корінь туди, дрібку, а не дві. Шинкар набирає повітря, щоб кричати, нюхає й замовкає." },
+          "bad": { "en": "The innkeeper sees the pot boy at his hearth and bellows. The boy is out in the yard before you can turn round, and the innkeeper is furious with you.", "uk": "Шинкар бачить посудника біля своєї печі й реве. Хлопець на подвір'ї, перш ніж ви встигаєте обернутися, а шинкар лютує на вас." }
+        },
+        {
+          "label": { "en": "Keep the innkeeper busy with his accounts", "uk": "Відволікти шинкаря його рахунками" },
+          "approach": "deceit", "stake": "time", "gives": "opened", "risks": "suspected",
+          "good": { "en": "You walk him through his debts until he forgets the pot. Behind his back the boy quietly mends the stew, a pinch here, a stir there.", "uk": "Ви так довго розпитуєте його про борги, що він забуває про казан. А за його спиною хлопець тихенько рятує печеню: тут дрібка, там помішати." },
+          "bad": { "en": "He sees through you halfway down the second column and goes back to the pot, now sure you are plotting something.", "uk": "Десь на середині другого стовпчика він вас розкушує й вертається до казана, тепер певний, що ви щось замишляєте." }
+        },
+        {
+          "label": { "en": "Buy the boy a clean apron and cap", "uk": "Купити хлопцеві чистий фартух і ковпак" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "He holds the apron as if it were a coat of mail. With it on, he looks less like a scullion and more like somebody's apprentice.", "uk": "Він тримає фартух, як кольчугу. А вдягнувши його, вже менше схожий на посудника й більше на чийогось учня." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The innkeeper has sent word down the road that there is stew again, and a handful of old customers have come to see if it is true. They sit with their spoons ready. Somebody has to carry out the pot, and somebody has to say who made it.",
+      "uk": "Шинкар переказав по дорозі, що печеня знову є, і жменька давніх гостей прийшла перевірити, чи правда. Сидять із ложками напоготові. Хтось має винести казан, і хтось має сказати, хто її зварив."
+    },
+    "options": [
+      { "label": { "en": "Tell the guests plainly that the pot boy made it", "uk": "Сказати гостям прямо, що варив посудник" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Let the innkeeper serve it as his own", "uk": "Хай шинкар подає її як свою" }, "kind": "safe" },
+      { "label": { "en": "Sell the recipe to the inn on the next road", "uk": "Продати рецепт шинкові на сусідній дорозі" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The old carter eats, puts down his spoon and asks for the cook. The boy is pushed forward, red to the ears. There is a silence, then somebody knocks on the table, then everybody does. The innkeeper pays you, and the boy's bed is moved from the cellar to the cook's room.", "uk": "Старий візник їсть, кладе ложку й питає, де кухар. Хлопця виштовхують наперед, червоного по самі вуха. Стає тихо, потім хтось стукає по столу, а тоді й усі. Шинкар вам платить, а хлопцеву постіль переносять із льоху в кімнату куховарки." },
+    "part": { "en": "The guests eat, nod, and come back the next day with friends. The innkeeper takes the praise and pays you fairly. The boy goes on scrubbing pots, but now he is let near the hearth when nobody is looking.", "uk": "Гості їдять, кивають і наступного дня приходять із друзями. Шинкар приймає похвалу й чесно вам платить. Хлопець і далі шорує казани, але тепер його пускають до печі, коли ніхто не бачить." },
+    "fail": { "en": "The pot comes out, the guests taste, and somebody says it is good but not hers. In the argument that follows the boy loses his nerve and swears he only stirred. The innkeeper decides you have made a fool of him and pays nothing.", "uk": "Казан виносять, гості куштують, і хтось каже, що смачно, але не те. У суперечці, яка зчиняється, хлопець губиться й божиться, що тільки помішував. Шинкар вирішує, що ви пошили його в дурні, і не платить нічого." },
+    "dark": { "en": "The keeper of the inn on the next road pays well for a stew written down on paper. Soon all his guests are this inn's old guests. The boy still scrubs pots, for a master with an empty room.", "uk": "Господар шинку на сусідній дорозі добре платить за печеню, записану на папері. Невдовзі всі його гості це давні гості цього шинку. А хлопець і далі шорує казани для хазяїна з порожньою залою." },
+    "refused": { "en": "As you go, the boy watches from the kitchen door. Under the ashes the little pot is simmering, for nobody.", "uk": "Коли ви йдете, хлопець дивиться вам услід із дверей кухні. Під попелом томиться маленький горщик, ні для кого." }
+  }
+}

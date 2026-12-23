@@ -1,0 +1,146 @@
+{
+  "id": "the-bounty-on-the-cobbler",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The cobbler's face on the notice", "uk": "Шевцеве обличчя на об'яві" },
+  "asker": { "en": "A laundress from next door", "uk": "Праля з сусіднього двору" },
+  "trouble": {
+    "en": "Somebody nailed a notice to the well: a reward for a toll robber, and the face is our cobbler's! He mends children's shoes for nothing, he would not kick a cat. Clear his name before the hunters get here.",
+    "uk": "Хтось прибив до криниці об'яву: нагорода за грабіжника митниці, а обличчя нашого шевця! Він дітям чоботи латає задарма, кота ногою не штовхне. Очистьте його ім'я, поки не приїхали мисливці за головами."
+  },
+  "truth": {
+    "en": "The face belongs to the cobbler's twin brother, who robbed a toll keeper of the money the keeper had won from him with loaded dice. The cobbler hides him in his cellar and would rather be taken himself.",
+    "uk": "Обличчя належить шевцевому братові-близнюкові: той пограбував митника, забравши гроші, які митник виграв у нього фальшивими кістками. Швець ховає брата в льоху й радше дасться схопити сам."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the well hangs a notice with a well-drawn face and a big sum under it. Across the lane, in his workshop, sits the cobbler with that same face, bent over a child's shoe, tapping in nails one by one. Neighbours crowd his doorway. He says nothing at all, and does not look at the well.",
+        "uk": "На криниці висить об'ява з добре намальованим обличчям і великою сумою під ним. Через провулок, у майстерні, сидить швець із тим самим обличчям, схилившись над дитячим черевиком, і вбиває цвяшки один за одним. Сусіди товпляться в дверях. Він не каже нічого й на криницю не дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the notice up next to the cobbler's face", "uk": "Притулити об'яву поруч зі шевцевим обличчям" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The same nose, the same ears, the same sad mouth. But the man on the notice has a scar through his left brow, and the cobbler's brows are smooth.", "uk": "Той самий ніс, ті самі вуха, той самий сумний рот. Але в чоловіка на об'яві шрам через ліву брову, а в шевця брови рівні." },
+          "bad": { "en": "The neighbours lean in to compare as well, and in the crush the notice tears in half, across the face. Now nobody can compare anything.", "uk": "Сусіди теж пхаються порівняти, і в штовханині об'ява рветься навпіл, просто через обличчя. Тепер ніхто нічого не порівняє." }
+        },
+        {
+          "label": { "en": "Ask the cobbler where he was that day", "uk": "Спитати шевця, де він був того дня" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“Here,” he says, “as always,” and the neighbours all nod. Then he adds, not looking up: “Don't trouble yourselves too much on my account.”", "uk": "«Тут», каже він, «як завжди», і сусіди хором кивають. А тоді додає, не підводячи очей: «Не дуже за мене клопочіться»." },
+          "bad": { "en": "He takes it as a charge and goes very quiet. The laundress tells you that is no way to talk to a man with a hammer.", "uk": "Він чує в цьому звинувачення й зовсім замовкає. Праля каже, що так із чоловіком, у якого в руці молоток, не говорять." }
+        },
+        { "label": { "en": "Leave notices to those who nail them up", "uk": "Лишити об'яви тим, хто їх прибиває" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cobbler lives alone, everyone agrees. On his shelf two mugs are drying side by side. A worn rug lies in the middle of the floor where no rug is needed, and the cobbler walks round it, never over it.",
+        "uk": "Швець живе сам, це всі знають. На полиці сохнуть поруч два кухлі. Посеред підлоги, де жодного килимка не треба, лежить витертий килимок, і швець обходить його, ніколи не ступаючи."
+      },
+      "options": [
+        {
+          "label": { "en": "Buy a loaf at the bakery and ask about the cobbler", "uk": "Купити хлібину в пекарні й розпитати про шевця" },
+          "stake": "coins", "gives": "lead",
+          "good": { "en": "The baker says the cobbler has bought two loaves every morning for a week now. “Hungry from worry,” she says kindly. She does not believe it either.", "uk": "Пекарка каже, що вже тиждень швець щоранку купує дві хлібини. «З журби їсть», лагідно каже вона. Сама в це теж не вірить." }
+        },
+        {
+          "label": { "en": "Listen at the floorboards by the rug", "uk": "Прислухатися до мостин біля килимка" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Under the floor someone coughs, stops himself, and coughs again into a sleeve. The cobbler drops his hammer and does not pick it up.", "uk": "Під підлогою хтось кашляє, стримується й знову кашляє в рукав. Швець упускає молоток і не підіймає." },
+          "bad": { "en": "The cobbler starts hammering so loudly that you hear nothing but the shoe. He keeps it up until you leave the room.", "uk": "Швець починає гатити молотком так гучно, що ви чуєте тільки черевик. І не перестає, поки ви не виходите з кімнати." }
+        },
+        {
+          "label": { "en": "Ask the laundress who has visited lately", "uk": "Спитати пралю, хто тут останнім часом бував" },
+          "approach": "oratory", "stake": "standing", "gives": "wary",
+          "good": { "en": "Nobody, she says. Though somebody has been hanging a second shirt on the cobbler's line at night, and taking it in before dawn.", "uk": "Ніхто, каже вона. Хоча на шевцевій мотузці хтось уночі вивішує другу сорочку, а до світанку знімає." },
+          "bad": { "en": "The laundress is offended that you ask her, of all people, to spy on a neighbour. She takes her basket and her goodwill elsewhere.", "uk": "Праля ображається, що саме її просять шпигувати за сусідом. Вона забирає кошик і свою прихильність деінде." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The cobbler lifts the rug without a word. Below, on a sack, sits his double: thinner, with a scar through one brow and his right hand wrapped in rags. The toll keeper played him with loaded dice, he says, and he took the money back with his fist. “It was my money,” he says. “The fist was extra.”",
+        "uk": "Швець мовчки підіймає килимок. Унизу, на мішку, сидить його двійник: худіший, зі шрамом через брову й правою рукою, обмотаною ганчір'ям. Митник грав із ним фальшивими кістками, каже він, і він забрав гроші назад кулаком. «То були мої гроші», каже він. «А кулак уже на додачу»."
+      },
+      "options": [
+        {
+          "label": { "en": "See to his hand", "uk": "Оглянути йому руку" },
+          "approach": "healing", "stake": "wound", "gives": "honest",
+          "good": { "en": "A split knuckle, badly bound. While you clean it, he tells you the cobbler has not slept a full night since he came.", "uk": "Розбитий суглоб, погано перев'язаний. Поки ви його промиваєте, він розповідає, що швець відтоді, як він прийшов, жодної ночі не спав як слід." },
+          "bad": { "en": "He jerks his hand away and catches you on the cheek with the good one. Twins, it seems, both mean well and both hit hard.", "uk": "Він висмикує руку й зачіпає вас по щоці здоровою. Близнюки, схоже, обоє добрі й обоє б'ють міцно." }
+        },
+        {
+          "label": { "en": "Ask the cobbler why he would hang for him", "uk": "Спитати шевця, навіщо йому за брата відповідати" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "“He was born first,” the cobbler says. “He has been taking the blame for me since we were small. It is my turn.”", "uk": "«Він народився першим», каже швець. «Змалку брав на себе мою вину. Тепер моя черга»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A boy runs up the lane, out of breath. Two hunters have come to the inn: big men with a dog and a rope, asking the way to the cobbler's. The neighbours scatter to their own doorways. The cobbler takes off his apron, folds it, and sits down to wait.",
+        "uk": "Провулком прибігає захеканий хлопчак. До корчми приїхали двоє мисливців: здоровані з псом і мотузкою, питають дорогу до шевця. Сусіди розбігаються по своїх порогах. Швець знімає фартух, складає його й сідає чекати."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep the hunters busy at the inn", "uk": "Затримати мисливців у корчмі" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "You tell them about another cobbler two villages away, a very suspicious one. They do not quite believe you, but they finish their beer to think it over.", "uk": "Ви розповідаєте їм про іншого шевця за два села звідси, дуже підозрілого. Вони не зовсім вірять, але допивають пиво, щоб це обміркувати." },
+          "bad": { "en": "The bigger hunter listens, smiles, and says he never trusts anyone who is in a hurry to help. He gets up at once.", "uk": "Більший мисливець слухає, усміхається й каже, що не вірить тим, хто так поспішає допомогти. І одразу підводиться." }
+        },
+        {
+          "label": { "en": "Get the neighbours to fill the lane with work", "uk": "Підбити сусідів захарастити провулок роботою" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "In no time the lane is full of washing tubs, a cart with a wheel off and a goat that nobody owns. It will take a while to get through.", "uk": "За мить провулок повен ночов із білизною, воза без колеса й кози, яка нічия. Пробиратися доведеться довго." },
+          "bad": { "en": "Half the neighbours hide, the other half argue whose tub goes where. The lane stays clear, and so does your mistake.", "uk": "Половина сусідів ховається, друга половина сперечається, чиї ночви куди ставити. Провулок лишається вільним, а ваша помилка всім видна." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Boots on the step. The two hunters fill the doorway, the dog sniffs the rug, the rope is coiled ready. The bigger hunter looks from the cobbler to the notice in his own hand, then back. “That's him,” he says, not quite sure. The cobbler stands up and holds out his wrists.",
+        "uk": "На порозі чоботи. Двоє мисливців затуляють собою двері, пес нюхає килимок, мотузка звита напоготові. Більший мисливець переводить погляд зі шевця на об'яву в руці й назад. «Це він», каже він, не зовсім певно. Швець підводиться й простягає руки."
+      },
+      "options": [
+        {
+          "label": { "en": "Point out the scar that is not there", "uk": "Показати на шрам, якого нема" },
+          "stake": "standing", "needs": "clue", "gives": "won",
+          "good": { "en": "The hunter holds the notice to the cobbler's brow, squints, and swears. A scar like that does not heal smooth in a week, and he knows it.", "uk": "Мисливець прикладає об'яву до шевцевої брови, мружиться й лається. Такий шрам за тиждень гладенько не загоїться, і він це знає." }
+        },
+        {
+          "label": { "en": "Ask what the hunters get, and who pays it", "uk": "Спитати, скільки мисливцям дадуть і хто платить" },
+          "approach": "haggling", "stake": "standing", "gives": "inside", "risks": "sour",
+          "good": { "en": "The toll keeper himself pays, and only half up front. The hunters do not like him much. “Dice player,” says the bigger one, and spits.", "uk": "Платить сам митник, і лише половину наперед. Мисливці його не надто люблять. «Гравець», каже більший і спльовує." },
+          "bad": { "en": "The bigger hunter decides you are trying to buy the cobbler off him and doubles his interest in the whole house.", "uk": "Більший мисливець вирішує, що ви хочете відкупити в нього шевця, і вдвічі пильніше роздивляється всю хату." }
+        },
+        {
+          "label": { "en": "Sit down on the rug and stay there", "uk": "Сісти на килимок і не вставати" },
+          "approach": "stealth", "stake": "wound", "gives": "wary",
+          "good": { "en": "You sit as if you have always sat there. The dog sniffs you, sneezes and loses interest in the rug.", "uk": "Ви сидите так, ніби завжди тут сиділи. Пес обнюхує вас, чхає й утрачає до килимка будь-який інтерес." },
+          "bad": { "en": "The dog finds you more interesting than the rug and says so with its teeth, gently, but in the ankle.", "uk": "Псові ви цікавіші за килимок, і він каже це зубами, обережно, але в кісточку." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cobbler still holds out his wrists. Under the floor somebody is holding his breath. The hunters are not fools, only tired and paid by the head, and a head is a head.",
+      "uk": "Швець досі простягає руки. Під підлогою хтось затамував подих. Мисливці не дурні, лише втомлені, а платять їм за голову, і голова є голова."
+    },
+    "options": [
+      { "label": { "en": "Send the hunters off on a trail that leads away", "uk": "Пустити мисливців по сліду, що веде геть" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Slip the brother out the back while they argue", "uk": "Вивести брата задвірками, поки вони сперечаються" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Lift the rug and claim a share of the bounty", "uk": "Підняти килимок і взяти частку нагороди" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The hunters ride off, sure that the man on the notice is not in this village. The laundress takes the notice down and uses it to light her stove. The cobbler pays you and, for the first time in a week, sleeps the whole night through.", "uk": "Мисливці їдуть, певні, що чоловіка з об'яви в цьому селі нема. Праля знімає об'яву й розпалює нею піч. Швець платить вам і вперше за тиждень спить цілу ніч." },
+    "part": { "en": "The hunters leave without anyone, but one of them stays on at the inn with a view of the cobbler's door. The cobbler pays you a little and goes on buying two loaves every morning.", "uk": "Мисливці йдуть ні з чим, але один лишається в корчмі, звідки видно шевцеві двері. Швець трохи вам платить і далі купує щоранку дві хлібини." },
+    "fail": { "en": "The dog finds the rug, the rug finds the trapdoor, and the hunters find two men with one face. They take the brother and are not gentle about it. Nobody in the lane pays the people who brought that about.", "uk": "Пес знаходить килимок, килимок ляду, а мисливці двох чоловіків з одним обличчям. Брата вони забирають, і не делікатно. Тим, хто до цього довів, у провулку ніхто не платить." },
+    "dark": { "en": "You lift the rug yourselves and get your share of the bounty. The brother goes out roped, the cobbler shuts his door, and the lane will not mend so much as a bootlace for you again.", "uk": "Ви самі підіймаєте килимок і дістаєте свою частку нагороди. Брата виводять на мотузці, швець зачиняє двері, а в цьому провулку вам більше й шнурка не полагодять." },
+    "refused": { "en": "When you leave, the cobbler is still tapping in nails, one by one. Under the floor, somebody coughs into a sleeve.", "uk": "Коли ви йдете, швець і далі вбиває цвяшки, один за одним. Під підлогою хтось кашляє в рукав." }
+  }
+}

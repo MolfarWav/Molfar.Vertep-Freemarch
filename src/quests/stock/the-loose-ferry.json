@@ -1,0 +1,105 @@
+{
+  "id": "the-loose-ferry",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A ferry on one strand", "uk": "Пором на одному пасмі" },
+  "asker": { "en": "A ferryman", "uk": "Перевізник" },
+  "trouble": {
+    "en": "The rope has gone! We are hanging by one strand, six people and a cow, and below us are the rapids that will make kindling of us. You on the bank, help!",
+    "uk": "Канат луснув! Висимо на одному пасмі, а на поромі шестеро людей і корова. Нижче пороги, там нас розіб'є на тріски. Хто на березі, поможіть!"
+  },
+  "truth": {
+    "en": "The ferryman knew the rope was rotten and asked the owner of the crossing for a new one three times. The owner grudged the money, and now he is aboard himself.",
+    "uk": "Перевізник знав, що канат гнилий, і тричі просив у хазяїна переправи новий. Той шкодував грошей, а тепер сам пливе на цьому поромі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The ferry has swung side on in the middle of the river. One strand is left of the rope, and it creaks. The ferryman leans on his pole and shouts for help before they are swept onto the rapids. Six people crowd to one rail, and that rail is already dipping water. The cow stands steady.",
+        "uk": "Пором розвернуло боком посеред річки. Від каната лишилося одне пасмо, і воно потріскує. Перевізник упирається жердиною в дно й кричить, щоб помогли, бо знесе на пороги. Шестеро людей тиснуться до одного борту, і той борт уже черпає воду. Корова стоїть рівно."
+      },
+      "options": [
+        {
+          "label": { "en": "Wade in and throw a line to the ferry", "uk": "Зайти в річку й докинути до порома мотузку" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "The ferryman catches the line at the second throw and winds it round a post. The ferry stops jerking like a hooked fish.", "uk": "Перевізник ловить мотузку з другого разу й мотає на стовпчик. Пором перестає смикатися, як риба на гачку." },
+          "bad": { "en": "The current takes your legs and drags your knees over the stones. The line comes back to you by itself, wet and of no use to anybody.", "uk": "Течія збиває вас із ніг і протягує коліньми по камінню. Мотузка повертається до вас сама, мокра й нікому не потрібна." }
+        },
+        {
+          "label": { "en": "Shout to the people to sit down and spread out", "uk": "Гукнути людям, щоб сіли й розійшлися по палубі" },
+          "approach": "leadership", "stake": "standing", "gives": "ally",
+          "good": { "en": "They do not sit at once, but they sit. The rail lifts out of the water, and the ferryman gets his first full breath.", "uk": "Сідають не одразу, але сідають. Борт підіймається з води, і перевізник уперше за весь час переводить дух." },
+          "bad": { "en": "They all rush to the near rail to hear you better. What the ferryman shouts at you makes a woman cover her child's ears.", "uk": "Усі кидаються до берегового борту, щоб краще вас чути. Перевізник кричить вам таке, що жінка на палубі затуляє дитині вуха." }
+        },
+        { "label": { "en": "Go your way: there is no arguing with a river", "uk": "Іти своєю дорогою: з річкою не посперечаєшся" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A man with a basket fishes the broken end out of the water and rubs it between his fingers. It falls to dust. “But it's rotten!” In a moment they are all shouting at the ferryman, somebody has him by the collar, and the ferry leans again. He does not defend himself, he only keeps hold of the pole.",
+        "uk": "Чоловік із кошиком вивуджує з води обірваний кінець і м'не його в пальцях. Канат розсипається на порох. «Та він же гнилий!» За мить усі кричать на перевізника, хтось хапає його за комір, і пором знову хилиться. Перевізник не боронеться, тільки не випускає жердини."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the end of the rope left on the bank", "uk": "Роздивитися той кінець каната, що лишився на березі" },
+          "approach": "scouting", "stake": "time", "gives": "truth",
+          "good": { "en": "The rot is old, and over it there is patch upon patch: hemp, bast, even a girth strap. Somebody took great pains to make this rope last until the next one.", "uk": "Гниль давня, а поверх неї латка на латці: конопля, лико, навіть чиясь попруга. Хтось дуже старався, щоб цей канат дожив до нового." },
+          "bad": { "en": "While you pick the wet tow apart it falls to pieces. Rotten, and that is all you learn, and time has gone.", "uk": "Поки ви розплутуєте мокре клоччя, воно розлазиться в руках. Гниле, та й годі, а час минув." }
+        },
+        {
+          "label": { "en": "Roar at them to do their fighting ashore", "uk": "Гаркнути, щоб билися вже на березі" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "Your voice comes out such that the river itself seems to stop. They let go of the ferryman's collar and straighten it for him.", "uk": "Голос у вас виходить такий, що замовкає навіть річка. Комір перевізникові відпускають і поправляють." },
+          "bad": { "en": "“And who are you?” Now all six are shouting at you from the ferry, united at last.", "uk": "«А ви хто такі?» Тепер на вас кричать із порома всі шестеро, і в цьому вони нарешті заодно." }
+        },
+        {
+          "label": { "en": "Pay the salt carter for his sacks and have them dumped", "uk": "Відкупити в чумака сіль і звеліти скинути мішки у воду" },
+          "stake": "coins", "gives": "opened",
+          "good": { "en": "The carter watches his salt go as one watches family. But at once the ferry rides a hand higher.", "uk": "Чумак проводжає мішки очима, наче рідню. Зате пором одразу підіймається на долоню." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "“Three times I asked the owner for a new rope,” says the ferryman. “There he is, ask him yourselves.” He nods at a man in a good cloak who has his arms round the cow's neck. The man looks at the water. “A rope costs money,” he says quietly. The strand cracks again.",
+        "uk": "«Тричі я просив у хазяїна новий канат», каже перевізник. «Он він, спитайте самі». І киває на чоловіка в доброму плащі, який обіймає корову за шию. Той дивиться на воду. «Канат грошей коштує», каже він тихо. Пасмо тріскає ще раз."
+      },
+      "options": [
+        {
+          "label": { "en": "Coax the cow to swim ashore with a line on her", "uk": "Принадити корову, щоб припливла з мотузкою до берега" },
+          "approach": "taming", "stake": "wound", "gives": "opened",
+          "good": { "en": "The cow thinks it over until everyone has lost hope, and then she jumps. She swims better than anyone aboard, and she brings the end of a line on her horns.", "uk": "Корова думає, аж поки всі не зневіряться, і тоді стрибає. Пливе краще за будь-кого на поромі, а на рогах несе кінець мотузки." },
+          "bad": { "en": "The cow swims straight at you and comes ashore over your feet. The line she has lost on the way.", "uk": "Корова пливе просто на вас і виходить на берег по ваших ногах. Мотузку вона загубила дорогою." }
+        },
+        {
+          "label": { "en": "Get the owner's word, before them all, for a new rope", "uk": "Вирвати в хазяїна при всіх слово, що канат буде новий" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "He bargains even now: first for half a rope, then for a used one. When the rail dips again, he agrees to new.", "uk": "Він торгується навіть тепер: спершу пів каната, тоді вживаний. Коли борт черпає воду, згоджується на новий." },
+          "bad": { "en": "“Extortion!” he cries across the whole reach. Some aboard begin to think that you did come for money.", "uk": "«Здирники!» кричить він на все плесо. Дехто на поромі починає думати, що ви справді прийшли по гроші." }
+        },
+        {
+          "label": { "en": "Shore up the post on the bank before it leaves the ground", "uk": "Укріпити на березі стовп, поки він не виліз із землі" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "The stones have to be carried from far off, and you sweat for it. But the post no longer stirs, however hard it is pulled.", "uk": "Каміння доводиться носити здалеку, і ви добре впріваєте. Зате стовп уже не ворушиться, хоч як його смикає." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The strand snaps. The ferryman has just time to throw you the end, you have just time to catch it, and at once the river starts pulling you off the bank. Nobody on the ferry is quarrelling now.",
+      "uk": "Пасмо лускає. Перевізник встигає кинути вам кінець, ви встигаєте його спіймати, і річка одразу тягне вас із берега. На поромі вже ніхто не свариться."
+    },
+    "options": [
+      { "label": { "en": "Take a turn round a tree and haul in bit by bit", "uk": "Обкрутити кінець довкола дерева й вибирати потроху" }, "kind": "risk", "approach": "survival" },
+      { "label": { "en": "Lead them by voice: all to the poles, together, on the count", "uk": "Вести їх голосом: усі до жердин, разом і на рахунок" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Pay out the rope and let the ferry ground on the shallows", "uk": "Попускати канат і дати порому сісти на мілину нижче" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The ferry bumps its nose against the bank. The owner of the crossing steps ashore wet to the waist and looks for a long time at the broken rope, then at the people. The new one is brought before his cloak is dry. The day's takings the ferryman pours into your hands, and for once the owner says nothing.", "uk": "Пором тицяється носом у берег. Хазяїн переправи сходить на землю мокрий по пояс, довго дивиться на обірваний канат, тоді на людей. Новий привозять раніше, ніж висихає його плащ. А денний виторг перевізник висипає вам у долоні, і хазяїн цього разу мовчить." },
+    "part": { "en": "The ferry grounds on the shallows, and everyone wades ashore, wet and angry. The bottom is stove in, there will be no crossing for a while. But the ferryman has a whole bank of witnesses now, and the owner does not know where to look. The people club together for you, as much as each finds in wet pockets.", "uk": "Пором сідає на мілину, і до берега всі бредуть самі, мокрі й злі. Днище пробите, переправи поки не буде. Зате в перевізника тепер повен берег свідків, і хазяїнові нема куди подіти очі. Люди скидаються вам, хто скільки знайшов у мокрих кишенях." },
+    "fail": { "en": "The rope burns your palms and is gone. The ferry is swept round the bend, runs onto a spit, and all of them get off alive. By the time you come running, the owner of the crossing is telling people that it was you who dropped the rope. In part it is true.", "uk": "Канат обпікає долоні й вислизає. Пором несе за закрут, там він налітає на косу, і всі вибираються живі. Поки ви туди добігаєте, хазяїн переправи вже розповідає людям, що канат упустили ви. Почасти це правда." },
+    "refused": { "en": "The crack can be heard as far as the road. Then a scream, then a splash, then the cow. She lows for a long time and angrily, and that is some comfort.", "uk": "Тріск чути аж на дорозі. Потім крик, потім плескіт, потім мукає корова. Мукає довго й сердито, і це трохи втішає." }
+  }
+}

@@ -1,0 +1,510 @@
+{
+  "id": "the-heir-who-keeps-goats",
+  "size": "matter",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "The heir who keeps goats",
+    "uk": "Спадкоємець при козах"
+  },
+  "asker": {
+    "en": "A clerk with a crooked wig",
+    "uk": "Писар у перекошеній перуці"
+  },
+  "trouble": {
+    "en": "I've found the lost heir to a great house! He herds goats, he said no, he fed my papers to the herd and climbed a tree. Please, help me talk him round. I can't go back without him.",
+    "uk": "Я знайшов зниклого спадкоємця знатного дому! Він пасе кіз, сказав «ні», згодував мої папери стаду й виліз на дерево. Допоможіть його вмовити. Без нього мені вертатися не можна."
+  },
+  "truth": {
+    "en": "He is nobody's heir. The steward needs an unlettered lad to sign, and the clerk, sent to find one, has grown fond of this one and cannot sleep. The real heiress has cooked in that house for years.",
+    "uk": "Ніякий він не спадкоємець. Управителю треба неписьменного хлопця, щоб підписав, а писар, посланий такого знайти, прив'язався до цього й не спить. Справжня спадкоємиця роками там куховарить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A clerk hops under a pear tree with his wig over one ear. Up in the branches sits a goatherd, eating. Below him the goats are finishing the proof that he is heir to a great house. “Talk him down,” the clerk begs, “before they reach the seals.”",
+        "uk": "Під грушею підстрибує писар, перука сповзла йому на вухо. На гілляці сидить козопас і щось жує. Унизу кози доїдають докази того, що він спадкоємець знатного дому. «Зніміть його, поки вони не дісталися печаток», благає писар."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Wrestle the papers back from the goats",
+            "uk": "Відібрати в кіз папери"
+          },
+          "approach": "taming",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "shaken",
+          "good": {
+            "en": "You save one sheet with half a seal. It is very white and very crisp for a thing that has waited since the boy's cradle.",
+            "uk": "Ви рятуєте один аркуш із половиною печатки. Як на папір, що чекав від самої його колиски, він напрочуд білий і хрусткий."
+          },
+          "bad": {
+            "en": "The old nanny holds on to her share and lends you her horns. The goatherd watches from above with real interest.",
+            "uk": "Стара коза своєї пайки не віддає й щедро частує вас рогами. Козопас стежить згори з непідробною цікавістю."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit under the tree and hear him out",
+            "uk": "Сісти під деревом і вислухати його"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "He has one question to start with. If he goes to be a lord, who milks the goats tonight? The clerk has no answer written down.",
+            "uk": "Для початку в нього одне запитання: якщо він піде в пани, хто ввечері доїтиме кіз? У писаря такого ніде не записано."
+          }
+        },
+        {
+          "label": {
+            "en": "Wish the clerk luck and walk on",
+            "uk": "Побажати писареві щастя й піти далі"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The goatherd stays on his branch and goes on asking. Does an heir get to sleep late? Must he be nice to relatives? What is the work? “Hardly any,” says the clerk quickly. “Just a signature. You needn't even read it.” Then he looks at the ground.",
+        "uk": "Козопас сидить на гілці й розпитує далі. Чи можна спадкоємцеві спати досхочу? Чи мусить він терпіти родичів? А робота яка? «Та майже ніякої, підпис поставити», квапиться писар. «Навіть читати не треба». І ховає очі в траву."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask the clerk, hard, why reading is not needed",
+            "uk": "Притиснути писаря: чому читати не треба"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "wary",
+          "risks": "sour",
+          "good": {
+            "en": "The clerk's mouth opens and shuts. He pulls the wig off, wipes his face with it and says they had better talk away from the boy.",
+            "uk": "Писар розтуляє рота, стуляє, стягує перуку, витирає нею обличчя й каже, що краще побалакати подалі від хлопця."
+          },
+          "bad": {
+            "en": "He takes offence, and offence makes him fluent. The law, it seems, spares noblemen all sorts of effort.",
+            "uk": "Писар ображається, а з образи стає красномовним. Виявляється, закон береже панство від усілякого зайвого труду."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell the lad what an heir really answers for",
+            "uk": "Пояснити хлопцеві, за що відповідає спадкоємець"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "honest",
+          "risks": "tired",
+          "good": {
+            "en": "Debts, roofs, ditches, quarrels over a fence. He nods at each. “So it's goats,” he says, “only they talk.”",
+            "uk": "Борги, дахи, канави, сварки за межу. На кожне він киває. «То ті самі кози», каже, «тільки балакучі»."
+          },
+          "bad": {
+            "en": "You get lost somewhere between entailments and widows' shares. The goatherd dozes off against the trunk.",
+            "uk": "Ви заплутуєтеся десь між заповітними застереженнями та вдовиними частками. Козопас куняє, припавши до стовбура."
+          }
+        },
+        {
+          "label": {
+            "en": "Coax him down with bread and sausage",
+            "uk": "Виманити його хлібом і ковбасою"
+          },
+          "stake": "coins",
+          "gives": "ally",
+          "good": {
+            "en": "Down he comes, one foot after the other. “Nobody who means me harm,” he says with his mouth full, “brings the good sausage.”",
+            "uk": "Він злазить, намацуючи ногою сучки. «Хто хоче мені зла», каже з повним ротом, «той доброї ковбаси не несе»."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "wary",
+      "scene": {
+        "en": "Behind the goat shed the clerk talks in a whisper. His master, the steward, said to bring a lad of the right age who cannot tell one letter from another. “I brought him three. This one asked how I was keeping.” He has not slept since.",
+        "uk": "За козячим хлівом писар переходить на шепіт. Управитель звелів привести хлопця потрібного віку, щоб жодної літери не тямив. «Трьох я вже приводив. А цей спитав, як мені самому ведеться». Відтоді писар не спить."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Get him to say what the signature gives away",
+            "uk": "Випитати, що віддає той підпис"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "rift",
+          "good": {
+            "en": "It names the steward keeper of everything, for as long as the young master lives elsewhere. A hut has already been picked for him.",
+            "uk": "Підпис робить управителя розпорядником усього, поки молодий пан живе деінде. Хатину для того «деінде» вже нагледіли."
+          },
+          "bad": {
+            "en": "“I only copy,” says the clerk, and clamps his lips, and the wig goes back on as if it were a helmet.",
+            "uk": "«Я тільки переписую», каже писар, стуляє вуста й насуває перуку, мов шолом."
+          }
+        },
+        {
+          "label": {
+            "en": "Promise you won't let him face the steward unbacked",
+            "uk": "Пообіцяти, що підставите йому плече"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "He shakes your hand for far too long. Then he hands over his seal wax, as though it were a weapon he could no longer be trusted with.",
+            "uk": "Він довго не випускає вашої руки. Тоді віддає вам свій сургуч, наче зброю, яку йому більше не можна довіряти."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The clerk says he will rest his eyes, sits against the trunk and begins to mutter. “Not this one, sir. Find a duller one. This one counts.” The goatherd looks down at him, then at you, and very gently takes the wig so the man can lie flat.",
+        "uk": "Писар каже, що тільки дасть очам спочити, прихиляється до груші й починає бурмотіти: «Не цього, пане. Пошукайте тупішого. Цей рахує». Козопас дивиться на нього, потім на вас і обережно знімає з нього перуку, щоб зручніше лежалося."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Answer in the steward's voice and see",
+            "uk": "Озватися голосом управителя"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "suspected",
+          "good": {
+            "en": "“Yes, sir, he signs, sir, and off to the hut with him,” says the sleeper. The goatherd stops chewing altogether.",
+            "uk": "«Так, пане, підпише, пане, і гайда його в хатину», відповідає сонний. Козопас навіть жувати перестає."
+          },
+          "bad": {
+            "en": "Your gruff voice wakes him. He leaps up saluting and then will not trust a word from anyone.",
+            "uk": "Від вашого басу він прокидається, схоплюється, виструнчується, а потім не вірить жодному вашому слову."
+          }
+        },
+        {
+          "label": {
+            "en": "Cover him with a sack and let him sleep",
+            "uk": "Укрити його мішком і дати виспатися"
+          },
+          "stake": "time",
+          "gives": "owed",
+          "good": {
+            "en": "He wakes looking ten years younger and says nobody has tucked him in since his mother. He will remember it.",
+            "uk": "Прокидається він помолоділий і каже, що його не вкривали відтоді, як жила мати. Він цього не забуде."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk's satchel still holds the deed itself, the one the goats never reached. It says the child was given to a herder's wife long ago. The writing is handsome, the ribbon bright. The goatherd asks whether old things are usually so clean.",
+        "uk": "У писаревій торбі лежить сама грамота, до якої кози не добралися. Там написано, що колись давно дитину віддали пастушій жінці. Почерк гарний, стрічка яскрава. Козопас цікавиться, чи старі речі завжди такі чистенькі."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Sniff the ink and finger the wax",
+            "uk": "Понюхати чорнило й помацати віск"
+          },
+          "approach": "herbalism",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "Oak gall, still sharp enough to make you sneeze, and wax that takes a thumbprint. This document is hardly older than last week's bread.",
+            "uk": "Чорнильні горішки досі б'ють у носа, а на воску лишається слід пальця. Ця грамота навряд чи старша за вчорашній хліб."
+          },
+          "bad": {
+            "en": "It smells of satchel, and the satchel smells of cheese. You learn what the clerk had for dinner and nothing else.",
+            "uk": "Пахне торбою, а торба пахне сиром. Ви дізнаєтеся, чим обідав писар, і більше нічого."
+          }
+        },
+        {
+          "label": {
+            "en": "Lay the chewed seal beside the whole one",
+            "uk": "Прикласти пожований відтиск до цілого"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "Both seals have the same fresh nick in the rim. One hand stamped the lot in one sitting, the chewed sheet and the whole one.",
+            "uk": "На обох печатках та сама свіжа щербинка. Усе штампували за один присід: і пожоване, і ціле."
+          }
+        },
+        {
+          "label": {
+            "en": "Read the deed aloud, slowly, to the herd and all",
+            "uk": "Неквапом прочитати грамоту вголос"
+          },
+          "approach": "lore",
+          "stake": "standing",
+          "gives": "honest",
+          "risks": "sour",
+          "good": {
+            "en": "Near the end it says the heir “gives over all care of the house”. The goatherd asks to hear that line twice more.",
+            "uk": "Ближче до кінця стоїть, що спадкоємець «передає всяку опіку над домом». Козопас просить повторити цей рядок ще двічі."
+          },
+          "bad": {
+            "en": "Lawyers' sentences have no doors. You go in at “whereas” and come out nowhere.",
+            "uk": "Канцелярські речення не мають дверей: заходиш на «позаяк», а вийти нема куди."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Wheels on the road: the steward's carriage. He steps down, all smiles, and hangs a blue coat with silver buttons on the door for the young master. A stout woman with a basket climbs off the back step, and the coachman sits down to an onion.",
+        "uk": "Дорогою гуркочуть колеса: прибув управитель. Він сходить, увесь в усмішках, і вішає на дверцята синій каптан зі срібними ґудзиками для молодого пана. З задньої приступки злазить огрядна жінка з кошиком, а візник сідає їсти цибулину."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Slip into the carriage while the steward preens",
+            "uk": "Шаснути в карету, поки управитель красується"
+          },
+          "approach": "stealth",
+          "stake": "time",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "Under the seat lie boots in several sizes, still stuffed with straw, and a locked travelling desk that is not so very locked.",
+            "uk": "Під сидінням стоять чоботи різних розмірів, ще напхані соломою, і замкнена дорожня скринька, не надто, правда, замкнена."
+          },
+          "bad": {
+            "en": "The step creaks like a gate. You explain that you were admiring the upholstery, and the steward says it is indeed very fine.",
+            "uk": "Приступка скрипить, як хвіртка. Ви пояснюєте, що милувалися оббивкою, і управитель погоджується: оббивка пречудова."
+          }
+        },
+        {
+          "label": {
+            "en": "Read the ruts to see where it has been",
+            "uk": "Прочитати по коліях, де вона їздила"
+          },
+          "approach": "hunting",
+          "stake": "time",
+          "gives": "lead",
+          "risks": "tired",
+          "good": {
+            "en": "Red clay on grey mud on chalk: it has been round several villages lately. This lad is not the first stop.",
+            "uk": "Червона глина поверх сірої, а знизу крейда: останнім часом карета об'їхала кілька сіл. Ця зупинка не перша."
+          },
+          "bad": {
+            "en": "You follow the ruts a long way back and learn that a wagon, a barrow and some geese have used the road as well.",
+            "uk": "Ви довго йдете назад по коліях і з'ясовуєте, що тут ще проїжджали віз, тачка й чимало гусей."
+          }
+        },
+        {
+          "label": {
+            "en": "Try the blue coat on the biggest billy goat",
+            "uk": "Приміряти синій каптан на цапа"
+          },
+          "stake": "standing",
+          "gives": "won",
+          "good": {
+            "en": "It fits him no worse than anyone. The goatherd laughs until he has to sit, and after that the coat frightens him much less.",
+            "uk": "На цапові він сидить не гірше, ніж на будь-кому. Козопас регоче, аж осідає, і після цього обнови вже не боїться."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "The travelling desk gives up a list in the steward's tidy hand. Lads of the right age, village by village. Beside each a note: “reads”, struck out; “spells a little”, struck out. Your goatherd's line says “not a letter” and is underlined.",
+        "uk": "З дорожньої скриньки видобувається список, виведений охайною управителевою рукою. Хлопці потрібного віку, село за селом. «Читає» викреслено, «трохи складає» викреслено. Біля вашого козопаса стоїть «ані букви», ще й підкреслено."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Pocket the list",
+            "uk": "Прибрати список собі за пазуху"
+          },
+          "approach": "thievery",
+          "stake": "standing",
+          "gives": "opened",
+          "risks": "suspected",
+          "good": {
+            "en": "It slides into your sleeve. At the foot of it, in another ink, someone has noted: “keep the cook below stairs”.",
+            "uk": "Папірець ковзає вам у рукав. Унизу іншим чорнилом дописано: «куховарку далі кухні не пускати»."
+          },
+          "bad": {
+            "en": "It tears. You keep the top half, with the villages, and the steward's desk keeps the part that explains them.",
+            "uk": "Аркуш рветься. Вам дістається верх із назвами сіл, а все, що їх пояснює, лишається в скриньці."
+          }
+        },
+        {
+          "label": {
+            "en": "Show the goatherd his own line",
+            "uk": "Показати козопасові його рядок"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "He cannot read it, so you do. He is quiet, then asks you to show him which mark means “not”. He traces it in the dust.",
+            "uk": "Читати він не вміє, тож читаєте ви. Він мовчить, а тоді просить показати, де там «ані», і виводить це пальцем у пилюці."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The coachman has finished his onion and wants company. He has driven this house a long while, he says, and never saw the steward so merry. “Sings all the way. Though he stops singing when the cook asks who the young man is.”",
+        "uk": "Візник доїв цибулину й шукає співрозмовника. Возить він цей дім давно, каже, але таким веселим управителя ще не бачив. «Всю дорогу співає. Замовкає тільки тоді, коли куховарка питає, що то за панич»."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Share your flask and ask about the old master",
+            "uk": "Пригостити з фляги й розпитати про старого пана"
+          },
+          "stake": "coins",
+          "gives": "lead",
+          "good": {
+            "en": "The old man left a daughter, the coachman recalls, by a wife the family did not care for. What became of her, “ask them that stir the pots”.",
+            "uk": "У старого, пригадує візник, була донька від дружини, якої рідня не визнавала. Де вона поділася, «питайте тих, хто помішує в горщиках»."
+          }
+        },
+        {
+          "label": {
+            "en": "Lean on him about the steward's errands",
+            "uk": "Натиснути: куди ще їздив управитель"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "honest",
+          "risks": "sour",
+          "good": {
+            "en": "Village after village, always asking for lads of one age, never for one who had been to school. The coachman found it odd himself.",
+            "uk": "Село за селом, і всюди питав хлопців одного віку, аби лиш не з дяківської школи. Візникові й самому чудно."
+          },
+          "bad": {
+            "en": "He remembers that a coachman who talks walks home. He turns his back and discusses the matter with the near horse.",
+            "uk": "Він згадує, що балакучі візники ходять пішки, повертається спиною й обговорює все це з підручним конем."
+          }
+        },
+        {
+          "label": {
+            "en": "Help water the horses and just listen",
+            "uk": "Допомогти напоїти коней і слухати"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "Between buckets he grumbles that the cook was brought along only to feed the boy, and that she has been brooding over something all the way.",
+            "uk": "Між відрами він бурчить, що куховарку взяли тільки годувати паничика, а вона всю дорогу щось собі обмірковує."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The woman with the basket is the cook. She spreads a cloth, feeds everyone, the goats included, and looks the lad over. “Thin,” she says. She has been in that kitchen since she was small, and she folds napkins the way only the old lady of the house did.",
+        "uk": "Жінка з кошиком виявляється куховаркою. Вона стелить скатерку, годує всіх разом із козами й міряє хлопця оком: «Миршавенький». На тій кухні вона змалку, а серветки згортає так, як уміла тільки стара пані."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Gently ask who taught her to fold them",
+            "uk": "Обережно спитати, хто її так навчив"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "truth",
+          "risks": "sour",
+          "good": {
+            "en": "“My mother.” She stops. Her mother was never a servant, only sent below after the burying, and told to be thankful for a roof.",
+            "uk": "«Мати». І замовкає. Мати ніколи не була служницею, її спровадили на кухню після похорону й звеліли дякувати за дах."
+          },
+          "bad": {
+            "en": "“Napkins,” she says, “fold themselves for those who ask fewer questions.” You get no second helping.",
+            "uk": "«Серветки», каже вона, «самі складаються в того, хто менше випитує». Добавки вам не дають."
+          }
+        },
+        {
+          "label": {
+            "en": "Let the goatherd put his questions to her",
+            "uk": "Дати козопасові розпитати її самому"
+          },
+          "needs": "ally",
+          "stake": "time",
+          "gives": "won",
+          "good": {
+            "en": "He asks who milks, who mends and who decides in that house. To each she answers “I do”, more slowly every time.",
+            "uk": "Він питає, хто там доїть, хто латає, хто вирішує. На все вона відповідає «я», і щоразу повільніше."
+          }
+        },
+        {
+          "label": {
+            "en": "Praise her pies until she talks",
+            "uk": "Вихваляти пироги, доки не розговориться"
+          },
+          "stake": "standing",
+          "gives": "heard",
+          "good": {
+            "en": "She says the steward likes them too, and has lately forbidden her to carry them upstairs, where the papers are.",
+            "uk": "Управителеві вони теж смакують, каже вона, тільки віднедавна він не велить носити їх нагору, туди, де папери."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The steward unfolds a little table on the road, sets out ink and puts a pen in the goatherd's fist. “A cross will do.” The clerk has lost all colour. The cook is packing her basket, and the goats have found the tablecloth.",
+      "uk": "Управитель розкладає просто на дорозі столик, ставить каламар і всовує козопасові в кулак перо: «Досить і хрестика». Писар білий як крейда. Куховарка складає кошик, а кози вже взялися до скатерки."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Make the steward say all of it before the cook",
+          "uk": "Змусити управителя сказати все при куховарці"
+        },
+        "kind": "risk",
+        "approach": "intimidation"
+      },
+      {
+        "label": {
+          "en": "Have the lad refuse and send the carriage home",
+          "uk": "Хай хлопець відмовиться, а карета їде геть"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Let him sign and name your price to the steward",
+          "uk": "Дати підписати й правити з управителя своє"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The steward stumbles over his own tale, the clerk at last says it whole, and the cook takes off her apron and says the house, as it happens, is hers. She keeps the carriage. The goatherd keeps the coat for the billy goat, and you are paid from the house purse.",
+      "uk": "Управитель плутається у власних байках, писар нарешті викладає все, а куховарка знімає фартух і каже, що дім, власне, її. Карета лишається за нею, каптан за цапом, а вам платять із панського гаманця."
+    },
+    "part": {
+      "en": "The pen goes back in the inkwell unused. The carriage rolls home with the steward sulking inside, and the cook rides beside the coachman, thinking hard. The clerk presses some silver on you and asks if goats need a bookkeeper.",
+      "uk": "Перо вертається в каламар сухим. Карета їде додому з надутим управителем, куховарка сидить біля візника й міцно думає. Писар тицяє вам трохи срібла й питає, чи не треба козам рахівника."
+    },
+    "fail": {
+      "en": "In the middle of your speech the billy goat eats the pen, the steward takes offence, and everyone is bundled into the carriage, lad and all. The clerk waves from the window without his wig. Nobody pays you.",
+      "uk": "Посеред вашої промови цап з'їдає перо, управитель ображається, і всіх, разом із хлопцем, запихають у карету. Писар махає з віконця, уже без перуки. Платити вам нема кому."
+    },
+    "dark": {
+      "en": "The goatherd draws his cross, proud of how straight it came out. The steward counts silver into your palm behind the carriage. As you leave, the cook is washing plates and the lad is asking when he may go back to his goats.",
+      "uk": "Козопас ставить хрестик і тішиться, що вийшов рівний. Управитель за каретою відлічує вам срібло. Коли ви рушаєте, куховарка миє миски, а хлопець питає, коли йому можна назад до кіз."
+    },
+    "refused": {
+      "en": "Behind you the clerk is still pleading with the upper branches. Something paper flutters down, and a goat catches it before it lands.",
+      "uk": "Позаду писар і далі благає верхні гілки. Згори пурхає якийсь папірець, і коза ловить його, не давши впасти."
+    }
+  }
+}

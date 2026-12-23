@@ -1,0 +1,175 @@
+{
+  "id": "voices-behind-the-stone",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Knocking behind the stone", "uk": "Стукіт за каменем" },
+  "asker": { "en": "A quarry foreman", "uk": "Десятник каменярні" },
+  "trouble": {
+    "en": "The quarry face came down on a man. He's alive, he is knocking. You have to dig, but slowly. Very slowly. Why? Because I am the foreman here.",
+    "uk": "Стіна в каменярні з'їхала й завалила людину. Каменяр живий, стукає. Треба копати, але повільно. Дуже повільно. Чому? Бо десятник тут я."
+  },
+  "truth": {
+    "en": "The foreman sold the timber for the props, so nothing held the face. The trapped man had just counted how many were missing, and the foreman is afraid of what he will say.",
+    "uk": "Десятник продав ліс на стійки, і стіну не було чим підперти. Завалений каменяр якраз перелічив, скільки стійок бракує, і десятник боїться, що той заговорить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Half the quarry face lies at the bottom, and somewhere under it is a living man: now and again you hear him knock. Six are digging. Whenever one takes up a crowbar the foreman lifts his hand: “Slowly!” He is glad you came, but begs you not to hurry the men. His boots are white with dust and his palms are clean.",
+        "uk": "Пів стіни каменярні лежить унизу, і десь під нею живий каменяр: раз у раз чути стукіт. Копають шестеро. Щойно хтось береться за лом, десятник підіймає руку: «Повільно!» Він радий, що ви прийшли, але просить не квапити людей. Чоботи в нього білі від пороху, а долоні чисті."
+      },
+      "options": [
+        {
+          "label": { "en": "Study the fall: what holds and what is creeping", "uk": "Роздивитися завал: що тримає, а що повзе" },
+          "approach": "tactics", "stake": "wound", "gives": "opened",
+          "good": { "en": "The big blocks have come to rest on one another and hold by themselves. There is a hollow under them, and the way to it is from the left.", "uk": "Великі брили лягли одна на одну й тримаються самі. Під ними порожнина, і підходити до неї треба зліва." },
+          "bad": { "en": "A stone the size of a bucket comes down from above. You get your head out of the way in time, but not your shoulder.", "uk": "Згори зривається каменюка завбільшки з відро. Голову ви прибрати встигаєте, плече ні." }
+        },
+        {
+          "label": { "en": "Question the men while the foreman's back is turned", "uk": "Розпитати каменярів, поки десятник відвернувся" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "“They had words this morning, the foreman and him,” whispers one. “We didn't hear what about. Then he took a bit of charcoal and went in to count something.”", "uk": "«Лаялися вони зранку, десятник із ним», шепоче один. «Про що, не чули. А тоді той узяв вуглину й пішов у прохід щось лічити»." },
+          "bad": { "en": "The foreman can hear with his back. “They are paid for stone, not for talk.” The men look at their feet, and no longer at you.", "uk": "Десятник усе чує спиною. «Їм платять за камінь, а не за язик». Каменярі ховають очі, і від вас теж." }
+        },
+        { "label": { "en": "Decline: let them dig as they are told", "uk": "Відмовитися: хай копають, як їм велено" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The knocking changes: three strokes, a pause, and three again. The men stand still. “That is the stone settling,” says the foreman. Nobody believes him, but nobody picks up a crowbar either.",
+        "uk": "Стукіт міняється: три удари, перерва, і знов три. Каменярі завмирають. «То камінь осідає», каже десятник. Ніхто йому не вірить, але й лома ніхто не підіймає."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock an answer on the solid rock", "uk": "Відстукати йому відповідь по цілій скелі" },
+          "approach": "lore", "stake": "time", "gives": "heard",
+          "good": { "en": "You knock four times, and so does he. Then he goes on by himself, each time further to the left: he is showing you where to dig.", "uk": "Ви стукаєте чотири рази, і він чотири. Тоді довго стукає сам, щораз лівіше: показує, де розбирати." },
+          "bad": { "en": "The echo muddles everything. It sounds as if a whole crew sat behind the stone, each knocking a tune of his own.", "uk": "Луна плутає все на світі. Скидається на те, що за каменем сидить ціла артіль і кожен стукає своє." }
+        },
+        {
+          "label": { "en": "Feel for a crack with air coming through", "uk": "Пошукати щілину, з якої тягне повітрям" },
+          "approach": "scouting", "stake": "wound", "gives": "heard",
+          "good": { "en": "Your palm feels the cold. You put your ear to the crack, and from inside somebody asks quite calmly: “Has anyone got any water?”", "uk": "Долоня чує холод. Ви припадаєте до щілини, і звідти цілком спокійно питають: «А води ні в кого нема?»" },
+          "bad": { "en": "There are many cracks, and all are sharp. You scrape your cheek, and the draught turns out to come from the men's cellar.", "uk": "Щілин багато, і всі гострі. Ви обдираєте щоку, а тягне, виявляється, з каменярського льоху." }
+        },
+        {
+          "label": { "en": "Ask the foreman to his face why it can't go faster", "uk": "Спитати десятника в очі, чому не можна швидше" },
+          "approach": "intimidation", "stake": "standing", "gives": "clue",
+          "good": { "en": "“Because the roof will go!” he bursts out. And lower: “There's nothing to...” Here he bites his tongue and goes off to inspect the spades.", "uk": "«Бо стеля піде!» зривається він. І тихіше: «Її ж нічим...» Тут він прикушує язика й іде перевіряти лопати." },
+          "bad": { "en": "“Because I answer for them!” he thunders. For the first time the men look at him kindly. Not at you.", "uk": "«Бо я за них відповідаю!» гримить він. Каменярі вперше дивляться на нього прихильно. На вас ні." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "One more block out, and now everybody can hear the voice, dry and even. “My leg is caught, the rest of me is whole. Is the foreman there? Then let him listen: I've counted the props.” Dust trickles down, and the voice breaks into coughing. “Everyone back!” shouts the foreman. “It's dangerous!” The fall, meanwhile, lies perfectly quiet.",
+        "uk": "Ще одна брила геть, і голос чути вже всім, сухий і рівний. «Ногу привалило, решта ціла. Десятник там? То хай слухає: я стійки полічив». Далі сиплеться порох, і голос заходиться кашлем. «Усі назад!» кричить десятник. «Небезпечно!» Обвал тим часом лежить собі тихо."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask about the leg and tell him what to do with it", "uk": "Розпитати про ногу й підказати, що з нею робити" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "He does everything as you say, and the voice grows stronger. “And who are you? Strangers? So much the better,” he says.", "uk": "Він робить усе, як ви кажете, і голос міцнішає. «А ви хто? Чужі? То й добре», каже він." },
+          "bad": { "en": "One word in three gets through the stone. He carefully binds the sound leg, and it is a long while before this comes out.", "uk": "Крізь камінь доходить одне слово з трьох. Він старанно перев'язує здорову ногу, і з'ясовується це не скоро." }
+        },
+        {
+          "label": { "en": "Ask, so that all can hear, what props he means", "uk": "Спитати голосно, щоб чули всі, що то за стійки" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“The ones that are in the papers and not in the passage,” replies the stone. One of the men slowly lays down his spade.", "uk": "«Ті, що в паперах є, а в проході нема», відповідає камінь. Хтось із каменярів повільно кладе лопату." },
+          "bad": { "en": "“He's raving!” the foreman shouts you down. “Stop tormenting the man!” Some of them nod: true enough, why torment him.", "uk": "«Та він марить!» перекрикує вас десятник. «Не мучте людину!» Дехто киває: справді, нащо мучити." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The knocking stops. “His troubles are over,” says the foreman and takes off his cap, somehow a little too fast. The men stand there. The apprentice, small and white with dust, pulls your sleeve: behind the gravel heap there is an old drain where they used to let the water out. He has been in it. A grown person might get through too.",
+        "uk": "Стукіт стихає. «Відмучився», каже десятник і скидає шапку, якось аж надто швидко. Каменярі стоять. Учень, малий і білий від пороху, смикає вас за рукав: за купою щебеню є старий стік, туди колись спускали воду. Він там лазив. Дорослий, може, теж пролізе."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl into the drain yourselves", "uk": "Полізти в стік самим" },
+          "approach": "evasion", "stake": "wound", "gives": "inside",
+          "good": { "en": "The drain is tight but straight. At the end you see a boot, and the boot moves. “You took your time,” says the man.", "uk": "Стік тісний, зате прямий. У кінці видно чобіт, і чобіт ворушиться. «Довго ж ви», каже каменяр." },
+          "bad": { "en": "The drain narrows just where you have shoulders. You come back scraped raw, but you did hear somebody cough ahead.", "uk": "Стік вужчає саме там, де у вас плечі. Назад ви вертаєтеся обдерті, зате чули, як попереду хтось кашляв." }
+        },
+        {
+          "label": { "en": "Pass water and bread down the drain behind his back", "uk": "Просунути стоком воду й хліб, щоб десятник не бачив" },
+          "approach": "stealth", "stake": "standing", "gives": "ally",
+          "good": { "en": "The rope is tugged twice. Back comes the empty flask, and with it a splinter on which twelve lines have been scratched.", "uk": "Мотузку смикають двічі. Назад приїздить порожня фляга, а з нею тріска, на якій видряпано дванадцять рисок." },
+          "bad": { "en": "The foreman catches you with the flask. “Taking it to the dead?” he asks the whole quarry, and the men look away.", "uk": "Десятник ловить вас із флягою. «Мертвим носите?» питає він на всю каменярню, і люди відводять очі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last the biggest block is rolled away, and you can see the passage. A heap of broken props ought to be lying there. There is one. “Where are the rest?” asks the youngest. The carter who has brought the water scratches his head. “Why, I took them myself,” he says. “To market.” They all turn to the foreman.",
+        "uk": "Найбільшу брилу нарешті відвалюють, і стає видно прохід. Там мала б лежати купа поламаних стійок. Лежить одна. «А решта де?» питає наймолодший. Візник, який привіз воду, чухає потилицю. «Та я ж їх і возив», каже він. «На торг». Усі повертаються до десятника."
+      },
+      "options": [
+        {
+          "label": { "en": "Step between the men and the foreman", "uk": "Стати між каменярами й десятником" },
+          "approach": "leadership", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "“First get your own man out,” you say, “then settle with this one.” The crowbars go down, and back to the stone.", "uk": "«Спершу дістаньте свого», кажете ви, «а тоді питайте з цього». Ломи опускаються й повертаються до каменю." },
+          "bad": { "en": "Somebody swings at the foreman and hits you. They beg your pardon most sincerely and go on hammering the stone instead of him.", "uk": "Хтось замахується на десятника, а влучає у вас. Перепрошують щиро й далі довбають камінь замість нього." }
+        },
+        {
+          "label": { "en": "Make the foreman buy the timber back, this minute", "uk": "Змусити десятника викупити ліс назад, негайно" },
+          "approach": "haggling", "stake": "standing", "gives": "deal",
+          "good": { "en": "He pays without counting. The carter whips up his horses and returns with props. Not with all of them, but enough for the passage.", "uk": "Він платить, не лічачи. Візник жене коней і вертається зі стійками. Не з усіма, але на прохід стане." },
+          "bad": { "en": "The foreman swears that the money is gone. While you bargain with him, the men look at you and at him in just the same way.", "uk": "Десятник божиться, що грошей уже нема. Поки ви з ним торгуєтеся, люди дивляться на нього й на вас однаково." }
+        },
+        {
+          "label": { "en": "Take the foreman's office apart for props", "uk": "Розібрати на стійки десятникову контору" },
+          "approach": "survival", "stake": "time", "gives": "opened",
+          "good": { "en": "It is a sound office: oak posts, a porch, even a little shelf. Before long it is gone, and the passage is propped.", "uk": "Контора в нього добротна: дубові стовпи, ґанок, навіть поличка. Незабаром її нема, зате прохід підперто." },
+          "bad": { "en": "It was built, as it turns out, of what the market would not take. You fight rotten planks for a long time, and only the doorposts are any good.", "uk": "Збудували її, виявляється, з того, що не взяли на торзі. Ви довго воюєте з гнилими дошками, а годяться тільки одвірки." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "One slab is left between you and the man. He can see the light already, and suddenly he says: “Stop. Let him own up first, before everybody. Once I'm out they'll say that I was raving.” The roof creaks. The foreman stands with a lamp in his hands and is silent.",
+        "uk": "До каменяра лишається одна плита. Він уже бачить світло і раптом каже: «Стійте. Хай спершу він сам признається, при всіх. Бо як вилізу, скажуть, що я марив». Стеля потріскує. Десятник стоїть із каганцем у руках і мовчить."
+      },
+      "options": [
+        {
+          "label": { "en": "Force the foreman to say it aloud", "uk": "Змусити десятника сказати це вголос" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "“I sold that timber,” he says to his feet. “I thought it would stand as it was.” The echo says it after him twice.", "uk": "«Продав я той ліс», каже він собі під ноги. «Думав, і так простоїть». Луна повторює за ним двічі." },
+          "bad": { "en": "The foreman opens his mouth, but only a cough comes out. “Go on,” says the man. There is no more. The others sigh and look at you.", "uk": "Десятник відкриває рота, але виходить тільки кашель. «Далі», каже каменяр. Далі нічого нема. Каменярі зітхають і дивляться на вас." }
+        },
+        {
+          "label": { "en": "Crawl in under the slab and free his leg", "uk": "Залізти під плиту й звільнити йому ногу" },
+          "approach": "healing", "stake": "wound", "gives": "ally",
+          "good": { "en": "The leg is blue, but all there. He holds you by the collar and explains which stone you had better not touch.", "uk": "Нога синя, але вся на місці. Каменяр притримує вас за комір і пояснює, за який камінь не братися." },
+          "bad": { "en": "The slab settles on your fingers, and you and the trapped man say the same word at the same moment.", "uk": "Плита сідає вам на пальці, і ви з каменярем водночас кажете те саме слово." }
+        },
+        {
+          "label": { "en": "Remind him that he has told of the props before all", "uk": "Нагадати, що про стійки він уже сказав при всіх" },
+          "stake": "time", "gives": "opened", "needs": "truth",
+          "good": { "en": "One by one the men bend to the crack and say: “We heard.” It takes long, since each has something to add. “Well, pull then,” he sighs.", "uk": "Каменярі по одному нахиляються до щілини й кажуть: «Чули». Виходить довго, бо кожен додає ще щось від себе. «Ну, тягніть», зітхає він." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The slab has begun to move. A little more, and it will either come out or settle for good. The foreman presses close and pushes money into your hand. “You'll tell the owner that the props were there,” he whispers. “There, but broken. You are outsiders, he will believe you.”",
+      "uk": "Плита рушила. Ще трохи, і вона або вийде, або сяде назавжди. Десятник тулиться до вас і тицяє в руку гроші. «Хазяїнові скажете, що стійки були», шепоче він. «Були, та зламалися. Ви люди сторонні, вам він повірить»."
+    },
+    "options": [
+      { "label": { "en": "Lever up the slab and pull the man out in one go", "uk": "Підважити плиту й висмикнути каменяра одним ривком" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Take the slab apart from above, however long it takes", "uk": "Розбирати плиту згори, хоч би скільки це тривало" }, "kind": "safe" },
+      { "label": { "en": "Take the money and say that the props were there", "uk": "Узяти гроші й сказати, що стійки були" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "They carry the man out in their arms. He squints at the light for a while, then his eyes find the foreman. “Twelve,” he says. “And every one of them standing.” The foreman fetches the timber himself and sets it up himself, while the men sit in a row and tell him: “Slowly. Very slowly.” For you they club together out of their wages.", "uk": "Каменяра виносять на руках. Він довго мружиться на світло, тоді знаходить очима десятника. «Дванадцять», каже він. «Щоб усі стояли». Ліс десятник привозить сам і сам його ставить, а каменярі сидять рядком і примовляють: «Повільно. Дуже повільно». Вам вони скидаються з платні." },
+    "part": { "en": "They get the man out alive, but his leg will be in splints for a long time. The passage settles behind you, and half a year's work stays under the stones. The foreman pays you in silence, with everybody looking on, and everybody knows where he had that money from. He does not come to work again. Nobody sends for him.", "uk": "Каменяра дістають живого, але нога в нього надовго в лубках. Прохід сідає за вами, і пів року роботи лишається під камінням. Десятник платить вам мовчки, на очах у всіх, і всі знають, звідки в нього ці гроші. На роботу він більше не виходить. Ніхто по нього й не посилає." },
+    "fail": { "en": "The slab drops back, and you are dragged clear by your feet. A voice comes from behind the stone, alive and very angry: “Get everybody out of there who is not a quarryman!” After that they dig by themselves, fast and without a word. They remember you once, when you stand in their light.", "uk": "Плита сідає на місце, а вас відтягують за ноги. З-за каменю чути голос, живий і дуже злий: «Приберіть звідти всіх, хто не каменяр!» Далі вони копають самі, швидко й без розмов. Про вас згадують один раз, коли ви заступаєте світло." },
+    "dark": { "en": "They pull the man out, and he tells the owner how it was. Then you tell it. The owner believes the ones who do not cough and are steady on their feet. The foreman's money is real and heavy. There are still no more props in the quarry than there were.", "uk": "Каменяра витягають, і він розповідає хазяїнові, як було. Потім розповідаєте ви. Хазяїн вірить тим, хто не кашляє й твердо стоїть на ногах. Гроші в десятника справжні, важкі. Стійок у каменярні так і не додалося." },
+    "refused": { "en": "From the gate you can still hear it: three strokes, a pause, three strokes. Then the foreman's voice: “Slowly!” Then three strokes again.", "uk": "Від воріт іще чути: три удари, перерва, три удари. Тоді голос десятника: «Повільно!» Тоді знову три удари." }
+  }
+}

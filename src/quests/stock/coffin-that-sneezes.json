@@ -1,0 +1,100 @@
+{
+  "id": "coffin-that-sneezes",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The coffin that sneezes", "uk": "Труна, яка чхає" },
+  "asker": { "en": "A hired bearer", "uk": "Найманий носій" },
+  "trouble": {
+    "en": "We were paid to carry this coffin to the graveyard, and as far as the bend it behaved itself. Then it sneezed. My mate says it was the boards. Boards don't sneeze like that. Would one of you take a look?",
+    "uk": "Нам заплатили, щоб донести цю труну до цвинтаря, і до самого повороту вона поводилася пристойно. А тоді чхнула. Товариш каже, що то дошки. Дошки так не чхають. Може, хтось із вас гляне?"
+  },
+  "truth": {
+    "en": "The man in the coffin is alive: he paid for his own funeral to slip away from moneylenders, and did not warn the bearers.",
+    "uk": "Чоловік у труні живий: він сам оплатив собі похорон, щоб утекти від лихварів, а носіїв не попередив."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The coffin stands at the roadside, and the two bearers stand as far from it as they can, each behind his own tree. “It sneezed,” the elder explains. “Twice. We're no cowards, but a dead man ought to be past catching cold.” The younger says the lid is a job for somebody brave, and for some reason looks at you.",
+        "uk": "Труна стоїть на узбіччі, а двоє носіїв якнайдалі від неї, кожен за своїм деревом. «Вона чхнула», пояснює старший. «Двічі. Ми люди не полохливі, але небіжчик мав би вже своє відчхати». Молодший каже, що віко має підняти хтось хоробрий, і чомусь дивиться на вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the coffin over from every side", "uk": "Оглянути труну з усіх боків" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "At the head somebody has drilled a neat row of holes, and at the foot the corner of a clean napkin sticks out from under the lid.", "uk": "В узголів'ї хтось просвердлив рядок охайних дірочок, а в ногах із-під віка стирчить ріжок чистої серветки." },
+          "bad": { "en": "You go round it twice and find one splinter, though a big one. It is in your palm now.", "uk": "Ви обходите її двічі й знаходите одну скалку, зате велику. Тепер вона у вашій долоні." }
+        },
+        {
+          "label": { "en": "Knock and politely ask who is there", "uk": "Постукати й чемно спитати, хто там" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "shaken",
+          "good": { "en": "“Nobody,” says the coffin, offended. The younger bearer sits down where he stood.", "uk": "«Нікого», ображено відповідає труна. Молодший носій сідає, де стояв." },
+          "bad": { "en": "The coffin says nothing, and takes great care over it. The elder bearer, though, has remembered a prayer and says the whole of it right into your ear.", "uk": "У труні мовчать, і то дуже старанно. Зате старший носій згадав молитву й читає її вам у саме вухо, від початку до кінця." }
+        },
+        { "label": { "en": "Wish everybody good health and walk on", "uk": "Побажати всім здоров'я й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The coffin sneezes again, so hard that the lid hops. The younger man grabs the spade: bury it right here while it is still polite, and be done. The elder says nobody paid them for “right here”. They argue, and under the lid somebody is quietly finishing a mouthful.",
+        "uk": "Труна чхає знову, та так, що підстрибує віко. Молодший хапає лопату: закопати її просто тут, поки ще чемна, та й по всьому. Старший каже, що за «просто тут» їм не платили. Вони сперечаються, а під віком хтось тихенько щось дожовує."
+      },
+      "options": [
+        {
+          "label": { "en": "Tip a pinch of ground pepper into the crack", "uk": "Сипнути в шпарину дрібку меленого перцю" },
+          "approach": "herbalism", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "Five sneezes in a row, then a muffled “All right, enough, I'm coming out!” The bearers listen with their mouths open.", "uk": "П'ять чхів поспіль, а тоді глухе: «Та годі вже, вилажу!» Носії слухають, роззявивши роти." },
+          "bad": { "en": "The pepper flies the wrong way. You sneeze, the elder bearer sneezes, and this time only the coffin keeps its dignity.", "uk": "Перець летить не туди. Чхаєте ви, чхає старший носій, і тільки труна цього разу тримається гідно." }
+        },
+        {
+          "label": { "en": "Quietly ease the lid up with a knife", "uk": "Тихенько підважити віко ножем" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Two of the four nails turn out to be nothing but heads, glued on for show. The lid is barely holding.", "uk": "Два цвяхи з чотирьох виявляються самими капелюшками, приклеєними для годиться. Віко ледь тримається." },
+          "bad": { "en": "The lid gives, and then somebody inside pulls it shut again. With your fingers in it.", "uk": "Віко піддається, а тоді хтось ізсередини смикає його назад. Разом із вашими пальцями." }
+        },
+        {
+          "label": { "en": "Take the spade away from the younger man", "uk": "Забрати в молодшого лопату" },
+          "stake": "standing", "gives": "ally",
+          "good": { "en": "The elder thanks you. The younger sulks: he has one good idea a year, and now it has been taken off him.", "uk": "Старший вам дякує, а молодший дметься: раз на рік у нього буває добра думка, і ту забрали." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lid slides off, and a stout man in a white shirt sits up in the coffin with a half-eaten pie. “Gentlemen, I paid you for quiet,” he tells the bearers. He ordered the funeral himself, since moneylenders don't chase the dead. He gave the bearers no warning: he was afraid they would lie worse than he does.",
+        "uk": "Віко з'їжджає, і в труні сідає огрядний чоловік у білій сорочці, з надкушеним пирогом. «Панове, я платив вам за тишу», каже він носіям. Похорон він замовив собі сам, бо за мертвими лихварі не ганяються. А носіїв не попередив: боявся, що брехатимуть гірше за нього."
+      },
+      "options": [
+        {
+          "label": { "en": "Bargain a bonus for the bearers: they were hired for a dead man", "uk": "Виторгувати носіям доплату, як за живого" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "They settle on price and a half for a live one. The pie is shared out, and the younger man already wonders who else might need carrying.", "uk": "Сходяться на півтори ціни за живого. Пиріг ділять на всіх, і молодший уже питає, чи не треба кого ще поносити." },
+          "bad": { "en": "The bearers recall every fright they have had since the bend, and each has its price. Now all three are offended, mostly with you.", "uk": "Носії згадують кожен свій переляк від самого повороту й на кожен мають ціну. Тепер ображаються всі троє, переважно на вас." }
+        },
+        {
+          "label": { "en": "Ask how much he owes, and to whom", "uk": "Розпитати, скільки він винен і кому" },
+          "stake": "clue",
+          "good": { "en": "He owes only one man, but has owed him for ages. “A man of feeling,” says the deceased. “He goes to the funerals of all his debtors. To make sure.”", "uk": "Винен він одному, зате давно. «Чуйна людина», каже небіжчик. «До всіх своїх боржників на похорон їздить. Перевіряє»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The moneylender's gig rolls round the bend. The man himself is in black, handkerchief at the ready. “I came to say goodbye,” he says. “And I'll take the coffin: the debt is large, and the oak is good.” The dead man is already lying down with his hands folded. There are crumbs on his chest.",
+      "uk": "Із-за повороту викочується бричка лихваря. Сам він у чорному, з хусточкою напоготові. «Приїхав попрощатися», каже він. «І труну заберу: борг великий, а дуб добрий». Небіжчик уже лежить, склавши руки. На грудях у нього крихти."
+    },
+    "options": [
+      { "label": { "en": "Hold a funeral that would make even a lender weep", "uk": "Відправити похорон так, щоб заплакав і лихвар" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Let the dead man off across the field and give up the coffin", "uk": "Випустити небіжчика полем, а труну віддати" }, "kind": "safe" },
+      { "label": { "en": "Wink at the moneylender and name your price", "uk": "Підморгнути лихвареві й назвати свою ціну" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You speak of the dead man so well that he sobs himself, and the lender blames the bearers. He dries his eyes on the page with the debt, then tears it out and lays it in the coffin. He asks no more about the oak. Round the bend the deceased climbs out, pays everybody, you included, and wonders if he might have that speech in writing.", "uk": "Ви так говорите про небіжчика, що він сам схлипує, а лихвар думає на носіїв. Сльози він витирає сторінкою з боргом, тоді видирає її й кладе в труну. Про дуб більше не згадує. За поворотом покійник вилазить, платить усім, і вам теж, та питає, чи не можна ту промову записати." },
+    "part": { "en": "The lender believes not a word of it, but oak is oak: he takes the coffin for half the debt and drives off. The deceased trots away across the field in his shirt. The bearers get what they were promised, and a little silver from inside that shirt comes your way too.", "uk": "Лихвар не вірить жодному слову, але дуб є дуб: він забирає труну за половину боргу й їде. Покійник у самій сорочці чимчикує полем у другий бік. Носії дістають своє, і вам теж перепадає трохи срібла з-за його пазухи." },
+    "fail": { "en": "At the most sorrowful word the coffin sneezes. “Bless you,” says the lender, and climbs down from his gig. You are not the one he talks to after that. The dead man is driven off to work for his debt, and the bearers walk behind, asking who is going to pay them now.", "uk": "На найжалобнішому слові труна чхає. «Будьте здорові», каже лихвар і злазить із брички. Далі він говорить уже не з вами. Небіжчика везуть відробляти, а носії йдуть слідом і питають, хто ж тепер їм заплатить." },
+    "dark": { "en": "The lender pays for the hint without haggling and hammers the lid down himself, with real nails this time. “So there's no draught,” he says. The coffin is loaded on the gig, and from under the lid you can hear yourselves cursed a long way down the road.", "uk": "Лихвар платить за підказку, не торгуючись, і сам забиває віко, цього разу справжніми цвяхами. «Щоб не протягло», каже він. Труну вантажать на бричку, і з-під віка ще довго лають вас на всю дорогу." },
+    "refused": { "en": "You are a good way off when somebody sneezes behind you. Then again. Then two men run past you with a spade, but without a coffin.", "uk": "Ви вже далеченько, коли позаду хтось чхає. Потім ще раз. Потім повз вас пробігають двоє чоловіків із лопатою, але без труни." }
+  }
+}

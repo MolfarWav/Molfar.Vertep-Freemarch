@@ -1,0 +1,164 @@
+{
+  "id": "glass-on-a-bad-road",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "Careful, it is all glass", "uk": "Обережно, там саме скло" },
+  "asker": { "en": "A glazier on a cart full of straw", "uk": "Скляр на возі, повному соломи" },
+  "trouble": {
+    "en": "I am taking coloured glass for a chapel window down the worst road there is. Every bump stops my heart. Walk beside me, I beg you. If something happens, I want witnesses.",
+    "uk": "Везу кольорове скло на вікно до каплиці, а дорога гірша нікуди. На кожній вибоїні в мене серце стає. Пройдіться поруч, прошу. Як щось станеться, щоб були свідки."
+  },
+  "truth": {
+    "en": "Half the glass broke in his own yard before he set out. He hopes to be robbed or tipped over, so that the loss will not be his fault.",
+    "uk": "Половина скла розбилася в його власному дворі ще до виїзду. Він сподівається, що його пограбують або перекинуть, і тоді винен буде не він."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The glazier drives his cart of glass at a crawl and shuts his eyes at every jolt. From under the straw comes a merry chinking. There is a perfectly dry rut to the left. He studies it, clicks his tongue and steers into the hole on the right.",
+        "uk": "Скляр тягнеться з возом ледь-ледь і жмуриться на кожному підскоку. З-під соломи долинає веселе дзенькання. Ліворуч лежить гарна суха колія. Він на неї дивиться, цмокає на коня й править праворуч, у яму."
+      },
+      "options": [
+        {
+          "label": { "en": "Go ahead and pick him a smooth line", "uk": "Піти вперед і вибирати йому рівне" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "sour",
+          "good": { "en": "You mark the good ground with sticks. He thanks you warmly and drives between them with one wheel on a root.", "uk": "Ви ставите віхи на добрих місцях. Він щиро дякує й проїжджає між ними так, щоб одне колесо стрибнуло по кореню." },
+          "bad": { "en": "Your smooth line ends in a bog. He is strangely cheerful about it until you haul him out.", "uk": "Ваша рівна стежина впирається в трясовину. Він чомусь веселий, доки ви не беретеся його витягати." }
+        },
+        {
+          "label": { "en": "Stuff more straw between the chests", "uk": "Напхати між скрині ще соломи" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He does not want you lifting anything. Straw in, he says, but hands off the lids, and says it twice.", "uk": "Солому класти дозволяє, а от віка чіпати не дає, і наказує це двічі." }
+        },
+        { "label": { "en": "Wish him a soft road and walk on", "uk": "Побажати м'якої дороги й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Where the road forks, one way runs open through meadows. The other goes into a wood so dark that the horse stops to think. The glazier chooses the wood. “Shorter,” he says, though you can see it is longer and full of stumps.",
+        "uk": "На роздоріжжі один шлях біжить лугами, відкритий. Другий пірнає в такий темний ліс, що кінь зупиняється подумати. Скляр вибирає ліс. «Ближче», каже, хоч і сліпому видно: далі, та ще й самі пеньки."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the reins and order a halt", "uk": "Перехопити віжки й скомандувати привал" },
+          "approach": "leadership", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "He climbs down meekly and sits on a stump. “Would you say a man can be blamed for robbers?” he asks.", "uk": "Він покірно злазить і сідає на пеньок. «А от скажіть, чи можна людину винуватити за розбійників?» питає." },
+          "bad": { "en": "You tug one way and he the other. The horse settles it by walking into the wood.", "uk": "Ви тягнете в один бік, він у другий. Суперечку розв'язує кінь: чимчикує в ліс." }
+        },
+        {
+          "label": { "en": "Listen closely to what chinks under the straw", "uk": "Прислухатися, що саме дзенькає" },
+          "approach": "lore", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "Whole panes knock dully. These tinkle high and thin, like a sack of spoons.", "uk": "Цілі шибки стукають глухо. А тут дзвенить тонко й дрібно, ніби в мішку з ложками." },
+          "bad": { "en": "You walk with your ear to the planks through the whole wood, bent double. All you hear is your own back.", "uk": "Ви бредете весь ліс зігнуті, з вухом при дошці. Чути хіба власний поперек." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Robbers, at last. Three of them, with one cudgel between them. The glazier brightens as if at the sight of relatives, climbs off the box and waves toward the chests. “Don't be shy,” he tells them. “Take it all.”",
+        "uk": "Нарешті розбійники. Троє на один дрючок. Скляр розквітає, ніби родичів побачив, злазить з передка й показує на скрині. «Не соромтеся, хлопці», припрошує. «Беріть усе»."
+      },
+      "options": [
+        {
+          "label": { "en": "Let them open a chest and see", "uk": "Хай відкриють скриню й самі глянуть" },
+          "stake": "standing", "gives": "clue",
+          "good": { "en": "The chief pulls out a blue splinter, sucks his thumb and asks if there is nothing made of silver. There is not.", "uk": "Отаман витягає синю скалку, смокче палець і питає, чи нема чого срібного. Нема." }
+        },
+        {
+          "label": { "en": "Lead the horse off while they argue", "uk": "Вивести коня, поки вони сперечаються" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "They are still disputing who carries what when the cart is round the bend. The glazier looks almost hurt.", "uk": "Вони ще ділять, хто що нестиме, а віз уже за поворотом. Скляр мало не ображений." },
+          "bad": { "en": "The cudgel finds your shoulder. Then they peer into the straw, swear at length and go home.", "uk": "Дрючок дістає ваше плече. Потім вони зазирають у солому, довго лаються й ідуть додому." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "A lid hangs open. The pieces inside are not freshly smashed: their edges are dusty, and they have been sorted by colour, blue with blue, red with red. Somebody has even swept them up with care. A tuft of broom is still among them.",
+        "uk": "Віко одної скрині теліпається. Уламки там не свіжі: краї припорошені, і все розкладене за барвами, синє до синього, червоне до червоного. Хтось навіть дбайливо їх замітав, бо й прутик від віника тут."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold up the broom twig and wait", "uk": "Підняти прутик і мовчки чекати" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“A shelf,” he says at length. “In my yard. A shelf and a cat.” And now he has told it to somebody.", "uk": "«Полиця», озивається він згодом. «У дворі. Полиця й кіт». Ну от хоч комусь розказав." }
+        },
+        {
+          "label": { "en": "Remind him how he guarded those lids", "uk": "Нагадати, як він стеріг свої віка" },
+          "needs": "wary", "stake": "standing", "gives": "honest",
+          "good": { "en": "Hands off the lids, was it? He has the grace to go pink, and then the whole yard story comes out.", "uk": "То віка не чіпати, так? Він хоч має совість почервоніти, а тоді викладає все про свій двір." }
+        },
+        {
+          "label": { "en": "Count how much is still whole", "uk": "Полічити, скільки ще ціле" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The bottom chest was never touched by the disaster. Saints' faces, hands and one fine lamb, all sound.", "uk": "Нижньої скрині лихо не зачепило. Лики, долоні та гарненьке ягня, усе цілісіньке." },
+          "bad": { "en": "You reach in bare-handed. The count stops at your second finger, and it stings all day.", "uk": "Ви пхаєте туди голу руку. Лічба закінчується на другому пальці, і пече до самого вечора." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "On the next slope a wheel walks off by itself. The cart tilts over a ditch. The glazier drops the reins, folds his hands on his stomach and shuts his eyes with the calm face of a man who has waited a long time for this.",
+        "uk": "На наступному схилі колесо йде гуляти саме. Віз нахиляється над ровом. Скляр кидає віжки, складає руки на животі й заплющує очі з лагідним лицем людини, яка давно цього чекала."
+      },
+      "options": [
+        {
+          "label": { "en": "Put your shoulders under the cart", "uk": "Підперти віз плечима" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "The cart stays up. He opens one eye, sighs heavily and goes to look for his wheel.", "uk": "Віз вистояв. Він розплющує одне око, тяжко зітхає й бреде шукати колесо." },
+          "bad": { "en": "The cart settles on you like a tired aunt. The chests slide, and something inside sounds very old and very broken.", "uk": "Віз вмощується на вас, як утомлена тітка. Скрині з'їжджають, а всередині щось дзвенить, давно й докладно побите." }
+        },
+        {
+          "label": { "en": "Ask him why he closed his eyes", "uk": "Спитати, навіщо він заплющився" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“So as not to see it was nobody's doing,” he says, and only then notices what he has said.", "uk": "«Щоб не бачити, що ніхто не винен», каже він і аж тоді чує, що бовкнув." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The roofs of the village show below. Already the chapel keeper is waiting at the last gate, a small old woman with a ladder she has borrowed for the occasion. The glazier stops the cart behind a bush and cannot make his legs go further.",
+        "uk": "Унизу вже видно стріхи. Біля крайніх воріт чатує паламарка, дрібненька бабуся, і драбину для такої нагоди позичила. Скляр спиняє віз за кущем, і далі ноги його не несуть."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay every piece out on the grass", "uk": "Викласти всі шматки на траві" },
+          "approach": "tactics", "stake": "time", "gives": "deal", "risks": "suspected",
+          "good": { "en": "Spread out, the splinters stop looking like a loss. Put a lead strip between them and you have a sky.", "uk": "На траві це вже не схоже на збиток. Пустити між скалками свинцеві жилки, і вийде небо." },
+          "bad": { "en": "A goat walks across the middle. There are now noticeably more pieces than before.", "uk": "Посередині проходить коза. Шматків помітно більшає." }
+        },
+        {
+          "label": { "en": "Boil pine resin to seat loose pieces", "uk": "Наварити живиці, щоб скріпити уламки" },
+          "approach": "herbalism", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "He sniffs the pot, takes the stick from your hand and shows you how it ought to be done. His own knack wakes up.", "uk": "Він нюхає казанок, відбирає у вас паличку й показує, як треба. Прокидається майстер." },
+          "bad": { "en": "The resin catches on your sleeve and on the fire at once. The keeper shades her eyes and peers at the smoke.", "uk": "Живиця хапається водночас за ваш рукав і за вогонь. Паламарка прикриває очі долонею й роздивляється дим." }
+        },
+        {
+          "label": { "en": "Tell him the cat will not be mentioned", "uk": "Пообіцяти, що про кота ні слова" },
+          "needs": "truth", "stake": "standing", "gives": "ally",
+          "good": { "en": "That is all the courage he lacked. He stands up, brushes the straw off and reaches for his glass knife.", "uk": "Оцього йому й бракувало для духу. Він підводиться, обтрушує солому й намацує за пазухою склоріз." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The old woman has come round the bush. She looks at the cart, at the straw, at the glazier, and asks in a clear voice where her window is. He opens his mouth and nothing comes. He looks at you.",
+      "uk": "Бабуся обійшла кущ. Дивиться на віз, на солому, на скляра й дзвінко питає, де її вікно. Він роззявляє рота, а звідти нічого. І дивиться на вас."
+    },
+    "options": [
+      { "label": { "en": "Set the pieces into a new picture at once", "uk": "Тут-таки скласти з уламків нову картину" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Have him say what broke, and when", "uk": "Хай скаже сам, що й коли побилося" }, "kind": "safe" },
+      { "label": { "en": "Tip the cart and blame brigands", "uk": "Перекинути віз і звалити на розбійників" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "She walks round the coloured patchwork on the grass and says she never liked the old design. The window goes up pieced like a quilt and throws freckles of light on the floor. He shares his fee with you before she can think again.", "uk": "Паламарка обходить строкатий візерунок на траві й каже, що старий малюнок їй ніколи не подобався. Вікно стає клаптикове, як ковдра, і розсипає долівкою кольорові цятки. Скляр ділиться з вами платнею, поки вона не передумала." },
+    "part": { "en": "She hears him out without blinking. Half the window now, half when he has cut new glass, and half the money to match. It is more than he feared, and he counts your portion out on the tailboard.", "uk": "Вона вислуховує й оком не змигне. Пів вікна зараз, пів, коли наріже нового скла, і грошей стільки ж. Це краще, ніж він боявся, і вашу пайку він відлічує на задку воза." },
+    "fail": { "en": "Her good opinion of him drops very fast, and then she goes for the ladder. You leave at a trot. Behind you the glazier is still trying to explain about his yard.", "uk": "Її добра думка про нього тане на очах, і бабуся береться за драбину. Ви відходите підтюпцем. Позаду скляр знай торочить щось про свій двір." },
+    "dark": { "en": "The chapel pays him for his pains, being sorry for a robbed man, and he pays you for your story. The keeper sweeps the ditch herself, piece by piece, and asks which way those villains went.", "uk": "Каплиця, жаліючи пограбованого, платить йому за труди, а він вам за байку. Паламарка сама визбирує скалки з рову й усе допитується, куди побігли ті лиходії." },
+    "refused": { "en": "The chinking follows you up the road for a while. Then you hear a long, hopeful crunch of wheels, and a sigh, because nothing has tipped over.", "uk": "Дзенькання ще трохи чути за спиною. Далі довго й з надією скрегоче колесо, а потім хтось зітхає, бо нічого не перекинулося." }
+  }
+}

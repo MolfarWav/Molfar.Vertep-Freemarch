@@ -1,0 +1,234 @@
+{
+  "id": "the-trampled-fields",
+  "size": "matter",
+  "doors": ["road", "board"],
+  "title": { "en": "The trampled barley", "uk": "Витоптаний ячмінь" },
+  "asker": { "en": "An old ploughman", "uk": "Старий орач" },
+  "trouble": {
+    "en": "The lord's hunt rode through our barley as if it were a road, and now there's nothing to reap. Our young men swear they'll kill the lord's great stag in return. If they do, they'll hang. Talk sense into them, or find us another way.",
+    "uk": "Панське полювання проскакало через наш ячмінь, як по шляху, і тепер нема чого жати. Наші хлопці клянуться, що в одвіт уб'ють панського великого оленя. Як уб'ють, то й повиснуть. Напоумте їх або знайдіть нам інший вихід."
+  },
+  "truth": {
+    "en": "By the lord's own old rule the hunt pays for every sown field it crosses. The money goes through the steward, who keeps it and would gladly hang a poacher to keep the village quiet. The huntsman, village-born, keeps the hunt book.",
+    "uk": "За давнім панським звичаєм полювання платить за кожне засіяне поле, яким проскакало. Гроші йдуть через управителя, а той їх ховає й радо повісив би браконьєра, щоб село мовчало. Ловчий, родом звідси, веде мисливську книгу."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The barley lies flat in wide brown swathes, churned into mud by hooves and stamped with hounds' prints. The old ploughman walks you along the edge without a word, then points to the far end, where the young men sit on the fence sharpening things that are not sickles.",
+        "uk": "Ячмінь лежить покотом широкими бурими смугами, копита збили його в багно, скрізь собачі сліди. Старий орач мовчки веде вас краєм поля, а тоді показує в дальній кінець: там на тину сидять хлопці й гострять щось, що не схоже на серпи."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the field and judge the loss", "uk": "Обійти поле й оцінити шкоду" },
+          "approach": "survival", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Most of it is lost, but not all: the edges could still be cut for fodder. And the hoofprints run dead straight, field after field, as if the hunt had a right of way and knew it.", "uk": "Пропало більше, ніж уціліло, але не все: краї ще можна скосити на корм. А сліди копит ідуть навпростець, поле за полем, наче полювання мало тут право проїзду й знало про це." },
+          "bad": { "en": "You walk the whole field and come back muddy to the knee and no wiser. The young men on the fence applaud.", "uk": "Ви обходите все поле й вертаєтеся в багні по коліна, а мудрішими не стали. Хлопці на тину плещуть у долоні." }
+        },
+        {
+          "label": { "en": "Go and sit on the fence with the young men", "uk": "Піти посидіти на тину з хлопцями" },
+          "approach": "leadership", "stake": "standing", "gives": "heard", "risks": "rift",
+          "good": { "en": "Seeing you won't preach, they talk. The great stag drinks at the salt lick under the oaks each night. Three have bows. The loudest one's father ploughed that field all his life.", "uk": "Коли бачать, що повчати ви не будете, хлопці розговорюються. Великий олень щоночі ходить на солонець під дубами. Луки є в трьох. Батько найгучнішого орав це поле все життя." },
+          "bad": { "en": "They hear a sermon before you open your mouths. The loudest one suggests you go and sit on the lord's fence instead.", "uk": "Вони чують повчання ще до того, як ви щось кажете. Найгучніший радить вам іти посидіти на панському тину." }
+        },
+        { "label": { "en": "Advise the old man to sow again and hope", "uk": "Порадити старому посіяти знову й сподіватися" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "That evening the young men meet in a barn, and you are let in, or at least not thrown out. Someone strings a bow; an old knife goes from hand to hand. The loudest one draws the stag's path in the dust with a stick. The others listen to him the way young men listen to whoever is angriest.",
+        "uk": "Увечері хлопці збираються в клуні, і вас пускають, чи принаймні не виганяють. Хтось натягає тятиву, старий ніж іде з рук у руки. Найгучніший малює патиком на долівці оленячу стежку. Інші слухають його так, як молоді слухають найзлішого."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what happens the morning after", "uk": "Спитати, що буде вранці після того" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "Nobody has thought about the morning. The quietest one says it aloud: the steward counts the stags, and he will count this one. The knife stops going round.", "uk": "Про ранок ніхто не думав. Найтихіший каже вголос: управитель лічить оленів, і цього полічить теж. Ніж перестає ходити по колу." },
+          "bad": { "en": "“The morning after, there'll be venison,” says the loudest one, and the barn laughs. It is the laugh of people who have made up their minds.", "uk": "«Уранці буде оленина», каже найгучніший, і клуня регоче. Так сміються ті, хто вже вирішив." }
+        },
+        {
+          "label": { "en": "Quietly slacken the bowstrings", "uk": "Тихенько послабити тятиви" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Three bows, three strings now a little too long. They will find out, but not tonight, and not at the salt lick.", "uk": "Три луки, три тятиви, тепер трохи задовгі. Вони дізнаються, але не сьогодні й не на солонці." },
+          "bad": { "en": "The third string snaps back into your face. Everyone turns, and there you stand holding a bow that is not yours.", "uk": "Третя тятива б'є вас по обличчю. Усі обертаються, а ви стоїте з чужим луком у руках." }
+        },
+        {
+          "label": { "en": "Stand them a barrel and talk it over", "uk": "Поставити всім барило й поговорити" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Beer cools anger better than words. By the bottom of the barrel they agree to wait one night and see what the steward does. One night, they repeat, pointing at you.", "uk": "Пиво остуджує гнів краще за слова. Коли барило показує дно, хлопці погоджуються почекати одну ніч, подивитися, що зробить управитель. Одну, повторюють вони, тицяючи в вас пальцем." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the steward rides into the village on a fat grey, two men behind him. He has heard talk, he says, about the lord's stag. Whoever lays a finger on it will hang from the oak at the crossroads, and the village will pay for the rope. He speaks to the ploughman and looks at the young men.",
+        "uk": "Уранці в село в'їжджає управитель на гладкому сірому коні, позаду двоє його людей. До нього дійшли розмови, каже він, про панського оленя. Хто бодай пальцем його торкнеться, той повисне на дубі при роздоріжжі, а за мотузку заплатить громада. Говорить він до орача, а дивиться на хлопців."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the steward who pays for the barley", "uk": "Спитати управителя, хто заплатить за ячмінь" },
+          "approach": "haggling", "stake": "standing", "gives": "lead", "risks": "noticed",
+          "good": { "en": "The steward laughs: the lord's hunt pays nobody. But one of his men shifts in the saddle and looks away, and the steward rides off a little too quickly.", "uk": "Управитель сміється: панське полювання нікому не платить. Але один із його людей совається в сідлі й відводить очі, а управитель від'їжджає трохи заквапливо." },
+          "bad": { "en": "“You are not from here,” the steward observes, “and I would not stay.” His men take a good long look at your faces.", "uk": "«Ви не тутешні», зауважує управитель, «і я б тут не затримувався». Його люди добре роздивляються ваші обличчя." }
+        },
+        {
+          "label": { "en": "Keep the young men from answering back", "uk": "Не дати хлопцям огризнутися" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You stand in front of the loudest one, and he has to talk through you. By the time he gets round you, the steward is gone.", "uk": "Ви стаєте перед найгучнішим, і говорити йому доводиться крізь вас. Поки він вас обійде, управителя вже нема." },
+          "bad": { "en": "The loudest one shoves past and says something about the steward's horse and the steward's mother. A whip comes down, and you catch half of it.", "uk": "Найгучніший протискається повз вас і каже щось про управителевого коня й про його матір. Падає нагай, і половина дістається вам." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The steward's man comes back alone, on foot, by the backs of the gardens. He will not give his name. He says only: ask the huntsman about the hunt book, and ask him alone. Then he is gone, faster than he came.",
+        "uk": "Управителів чоловік вертається сам, пішки, задвірками. Свого імені він не каже. Каже тільки: спитайте ловчого про мисливську книгу, і спитайте наодинці. І зникає, швидше, ніж прийшов."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow him and see where he goes", "uk": "Піти за ним і подивитися, куди він іде" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "He goes straight to his sister's house in the village and sits there with his head in his hands. Whatever he knows, he is ashamed of knowing it.", "uk": "Він іде просто до сестри, що живе в селі, і сидить там, схопившись за голову. Хоч що він знає, йому соромно, що знає." },
+          "bad": { "en": "He doubles back through the cabbages, and after a while you notice that you are following a goat.", "uk": "Він петляє городами, і згодом ви помічаєте, що йдете за козою." }
+        },
+        {
+          "label": { "en": "Ask the old ploughman what the hunt book is", "uk": "Спитати старого орача, що то за мисливська книга" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The old man frowns, then remembers: in his grandfather's day the huntsman wrote down every field the hunt crossed, and the lord paid for each. He has never seen a coin of it.", "uk": "Старий морщить лоба, а тоді пригадує: за його діда ловчий записував кожне поле, яким пройшло полювання, і пан за кожне платив. Ані монети з того він за своє життя не бачив." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The village does not wait. By noon half the women are at the elder's gate, arguing over whom to give up if somebody has to hang. Nobody says it outright, but everybody looks at the loudest one's mother, and she looks straight back.",
+        "uk": "Село не чекає. До обіду половина жінок уже біля воріт старости, і сваряться вони про те, кого видати, якщо вже когось мають повісити. Прямо цього ніхто не каже, але всі дивляться на матір найгучнішого, а вона дивиться просто на них."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand beside the loudest one's mother", "uk": "Стати поруч із матір'ю найгучнішого" },
+          "approach": "intimidation", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "You say little; you just stand there. The gate empties. The mother tells you her husband once went to the steward about trampled oats and came back with nothing but a bruise.", "uk": "Ви мало кажете, тільки стоїте поруч. Біля воріт поволі порожніє. Мати розповідає, що її чоловік колись ходив до управителя через витоптаний овес і вернувся тільки з синцем." },
+          "bad": { "en": "The women decide you are on the side of the hotheads, and the talk of hanging grows louder, not softer.", "uk": "Жінки вирішують, що ви за гарячі голови, і розмови про шибеницю стають гучнішими, а не тихішими." }
+        },
+        {
+          "label": { "en": "Ask the oldest woman what a hunt owes", "uk": "Спитати найстаршу жінку, що винне полювання" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The oldest remembers: a hunt that crosses a sown field leaves a coin for it, an old rule of the lord's own house. Her mother got one once. Nobody has since.", "uk": "Найстарша пам'ятає: полювання, що проскакало засіяним полем, лишає за нього монету, давній звичай самого панського двору. Її мати таку колись отримала. Відтоді ніхто." },
+          "bad": { "en": "The oldest woman tells you about every hunt she ever saw, beginning with a very long one before you were born. By evening she has not finished.", "uk": "Найстарша розповідає про кожне полювання, яке бачила, починаючи з одного дуже довгого, ще до вашого народження. До вечора вона не закінчує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The huntsman's lodge stands at the edge of the lord's wood, antlers over the door and a pack of hounds that greets you with more joy than sense. The huntsman is mending a net. He grew up in the village, he says before you ask; his mother's cottage is three doors from the ploughman's.",
+        "uk": "Будиночок ловчого стоїть на краю панського лісу, над дверима роги, а зграя гончаків зустрічає вас радше радо, ніж розумно. Сам ловчий латає сітку. Він виріс у цьому селі, каже він, ще до того, як ви спитали, мамина хата за три двори від орачевої."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him straight about the hunt book", "uk": "Спитати його прямо про мисливську книгу" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "closed",
+          "good": { "en": "He sets the net down. Yes, he writes every field, as his father did. Each year he hands the book to the steward, and every year the steward says the lord has paid. He has wondered.", "uk": "Він відкладає сітку. Так, він записує кожне поле, як і його батько. І щороку віддає книгу управителеві, і щороку той каже, що пан заплатив. Він уже й сам дивувався." },
+          "bad": { "en": "His face shuts like a door. He serves the lord, he says, and the book is the lord's business. The hounds feel the mood and stop wagging.", "uk": "Обличчя ловчого зачиняється, як двері. Він служить панові, каже, а книга то панова справа. Гончаки відчувають настрій і перестають махати хвостами." }
+        },
+        {
+          "label": { "en": "Help with the hounds and talk of the village", "uk": "Допомогти з гончаками й поговорити про село" },
+          "approach": "taming", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "The hounds come to you one by one, and after a while so does the huntsman. He asks after his mother's neighbours by their nicknames and goes quiet when you mention the barley.", "uk": "Гончаки по одному підходять до вас, а згодом і ловчий. Він розпитує про маминих сусідів, називаючи їх прізвиськами, і замовкає, коли ви згадуєте ячмінь." },
+          "bad": { "en": "The pack decides you are a new kind of hare. When the huntsman calls them off at last, he is laughing too hard to speak.", "uk": "Зграя вирішує, що ви якийсь новий різновид зайця. Коли ловчий нарешті їх відкликає, він сміється так, що й слова не скаже." }
+        },
+        {
+          "label": { "en": "Look along his shelf for the book yourselves", "uk": "Самим пошукати книгу в нього на полиці" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "It stands in plain sight: years of fields in a careful hand, this week's barley among them. Beside every field, a sum. Beside none of them, a mark that it was paid.", "uk": "Вона на полиці, на видноті: роки полів, записаних старанною рукою, і цьоготижневий ячмінь теж. Біля кожного поля сума. Біля жодного нема позначки, що сплачено." },
+          "bad": { "en": "You reach for the book just as the huntsman turns round. He takes it from you, puts it on a higher shelf and asks you to leave his things alone.", "uk": "Ви тягнетеся до книги саме тоді, як ловчий обертається. Він забирає її, ставить вище й просить не чіпати його речей." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The huntsman takes you to the salt lick under the oaks, to see what the young men mean to kill. As the light fails the great stag steps out of the trees: a grey old king with a crown of antlers, slow and sure of himself. The lord has spared him for years for one feast. If he dies, says the huntsman, somebody hangs, and he would rather it were nobody.",
+        "uk": "Ловчий веде вас до солонця під дубами, щоб ви побачили, кого збираються вбити хлопці. Коли смеркає, з-за дерев виходить великий олень: сивий старий із короною рогів, повільний і певний себе. Пан береже його роками для одного бенкету. Як він загине, каже ловчий, когось повісять, а краще б нікого."
+      },
+      "options": [
+        {
+          "label": { "en": "Plan with the huntsman how to keep the lads off", "uk": "Змовитися з ловчим, як не підпустити хлопців" },
+          "approach": "tactics", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "At night the wind always blows from the village, he says. Hang a few hound blankets by the lick, and the stag will drink elsewhere for a while, where no villager knows.", "uk": "Уночі вітер завжди тягне від села, каже він. Повісити біля солонця кілька собачих попон, і олень якийсь час питиме деінде, де з села ніхто не знає." },
+          "bad": { "en": "You argue about the wind until the stag, bored with you both, walks off of its own accord. It will be back tomorrow.", "uk": "Ви сперечаєтеся про вітер, аж поки оленеві набридає, і він іде сам. Завтра він повернеться." }
+        },
+        {
+          "label": { "en": "Read the stag's tracks for its other paths", "uk": "Прочитати оленячі сліди й знайти його інші стежки" },
+          "approach": "hunting", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "There are two more drinking places, both deep in the lord's wood, far from any village bow. If the lick is spoiled for a few nights, he has somewhere to go.", "uk": "Є ще два водопої, обидва глибоко в панському лісі, далеко від будь-якого сільського лука. Якщо солонець на кілька ночей зіпсувати, олень має куди піти." },
+          "bad": { "en": "You follow the tracks into a thicket and meet the stag coming the other way. It passes you very politely, and you return the courtesy from the ground.", "uk": "Ви йдете слідом у хащі й стрічаєте оленя, що йде назустріч. Він дуже чемно вас минає, і ви відповідаєте тією ж чемністю, лежачи на землі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night. The young men are coming down to the oaks with their bows, the loudest in front. Up at the manor a light burns in the steward's window. The huntsman stands beside you and says that tonight he can manage one thing, but not two.",
+        "uk": "Ніч. До дубів спускаються хлопці з луками, найгучніший попереду. У панському дворі світиться вікно управителя. Ловчий стоїть поруч із вами й каже, що сьогодні впорається з чимось одним, але не з двома."
+      },
+      "options": [
+        {
+          "label": { "en": "Meet the young men on the path and stop them", "uk": "Перестріти хлопців на стежці й зупинити" },
+          "approach": "leadership", "stake": "wound", "gives": "ally", "risks": "rift",
+          "good": { "en": "You stand in the path and say only that the steward is waiting for exactly this. The loudest one stops. The others stop behind him, and are glad to.", "uk": "Ви стаєте на стежці й кажете тільки, що управитель саме цього й чекає. Найгучніший спиняється. Інші спиняються за ним, і раді цьому." },
+          "bad": { "en": "They go round you through the bracken, and you hear them reach the oaks. Then the twang of a loosed string, and a curse: a miss.", "uk": "Вони обходять вас папороттю, і ви чуєте, як вони дійшли до дубів. Тоді дзенькіт тятиви й лайка: промах." }
+        },
+        {
+          "label": { "en": "Keep watch on the steward's window", "uk": "Постежити за вікном управителя" },
+          "approach": "stealth", "stake": "time", "gives": "wary", "risks": "noticed",
+          "good": { "en": "The steward is not asleep. He sits with his two men and a coil of rope, waiting for a bowstring to sing. He has been hoping for this since the hunt.", "uk": "Управитель не спить. Сидить зі своїми двома людьми й мотком мотузки й чекає, коли дзенькне тятива. Він сподівався на це від самого полювання." },
+          "bad": { "en": "A dog at the manor gate hears you first. The window goes dark, and you will never know what was behind it.", "uk": "Пес біля панських воріт чує вас першим. Вікно гасне, і що за ним було, ви так і не дізнаєтеся." }
+        },
+        {
+          "label": { "en": "Pay the steward's man to keep the gate shut", "uk": "Заплатити управителевому чоловікові, щоб не відчиняв воріт" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "He takes the coins as if they burned him, and nods. Whatever happens at the oaks tonight, nobody will ride out of that gate in a hurry.", "uk": "Він бере монети, наче вони печуть, і киває. Хоч що станеться сьогодні під дубами, з тих воріт ніхто поспіхом не виїде." }
+        }
+      ]
+    },
+    {
+      "only_if": "wary",
+      "scene": {
+        "en": "When no bowstring sounds, the steward runs out of patience. He rides down towards the oaks himself, with his men and his rope, to find somebody to use it on. His road runs right past the huntsman's lodge.",
+        "uk": "Коли тятива так і не дзенькає, управителеві уривається терпець. Він сам їде до дубів, зі своїми людьми й мотузкою, шукати, на кому її спробувати. Його шлях іде просто повз будиночок ловчого."
+      },
+      "options": [
+        {
+          "label": { "en": "Let the hounds loose across his road", "uk": "Випустити гончаків йому під копита" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "The pack pours across the road, the fat grey shies, and the steward spends the rest of the night in a ditch, calling for his hat.", "uk": "Зграя висипає на дорогу, гладкий сірий шарахається, і управитель решту ночі просиджує в рові, гукаючи свого капелюха." },
+          "bad": { "en": "The hounds know the steward's horse and greet it like an old friend. He rides on through them, and sees you by the lodge.", "uk": "Гончаки знають управителевого коня й вітають його, як давнього друга. Він проїжджає крізь них і бачить вас біля будиночка." }
+        },
+        {
+          "label": { "en": "Send him after the lads the wrong way", "uk": "Послати його за хлопцями не в той бік" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "You tell him the young men went to the far drinking place. He gallops off there with his rope and finds nothing but owls until morning.", "uk": "Ви кажете, що хлопці пішли до дальнього водопою. Він мчить туди з мотузкою й до ранку не знаходить там нікого, крім сов." },
+          "bad": { "en": "He looks at you for a long moment and says he will remember your faces. Then he rides on, the right way.", "uk": "Він довго на вас дивиться й каже, що запам'ятає ваші обличчя. А тоді їде далі, куди й їхав." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Morning. The young men are at home, the stag is somewhere in the lord's wood, and the steward is in a foul temper. Today the lord himself rides in to hear about his stag. The huntsman has his book, the village has its trampled barley, and somebody has to stand before the lord and say what both of them mean.",
+      "uk": "Ранок. Хлопці вдома, олень десь у панському лісі, а управитель лютий, як оса. Сьогодні в'їжджає сам пан, послухати про свого оленя. У ловчого книга, у села витоптаний ячмінь, і хтось мусить стати перед паном і сказати, що це все означає."
+    },
+    "options": [
+      { "label": { "en": "Lay the hunt book before the lord", "uk": "Покласти перед паном мисливську книгу" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Ask the lord's mercy for the village, no more", "uk": "Попросити пана змилуватися над селом, та й годі" }, "kind": "safe" },
+      { "label": { "en": "Sell the steward the book and the names", "uk": "Продати управителеві книгу й імена" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The lord reads the book page by page while the steward's face goes from red to grey. The trampling money is counted out of the steward's own chest, for all the missing years, and the barley is paid for twice over. Nobody hangs. The huntsman goes to his mother's for supper, and the village pays you out of its new silver.", "uk": "Пан читає книгу сторінку за сторінкою, а управителеве обличчя з червоного стає сірим. Гроші за витоптане відлічують з управителевої ж скрині, за всі пропущені роки, і за ячмінь заплачено двічі. Нікого не вішають. Ловчий іде вечеряти до матері, а громада платить вам із нового срібла." },
+    "part": { "en": "The lord listens with half an ear and, as a kindness, orders a sack of seed grain sent down. The steward keeps his post and his chest, but he leaves the young men alone: too many people know too much now. The village gives you what it can, and after a lost field that is not much.", "uk": "Пан слухає впіввуха й з ласки велить прислати мішок посівного зерна. Управитель лишається при посаді й при скрині, але хлопців не чіпає: тепер забагато людей знає забагато. Громада дає вам, що може, а після втраченого поля може небагато." },
+    "fail": { "en": "The lord takes his steward's word over a book brought by strangers. The huntsman is dismissed, the young men are fined for their talk alone, and the village pays it out of its seed money. Nobody hangs, but nobody thanks you either, and the young men glance at their bows.", "uk": "Пан вірить управителеві більше, ніж книзі, яку принесли чужі. Ловчого проганяють, хлопців штрафують за самі лише розмови, і село сплачує це з посівних грошей. Нікого не повісили, але й дякувати вам ніхто не дякує, а хлопці поглядають на свої луки." },
+    "dark": { "en": "The steward pays well for the book and better for the names of the young men with bows. Two are fined and one is flogged; the stag is safe, and so is the steward's chest. The huntsman never speaks to you again, and the village spits where you have walked.", "uk": "Управитель добре платить за книгу і ще краще за імена хлопців із луками. Двох штрафують, одного шмагають, олень у безпеці, як і управителева скриня. Ловчий із вами більше не розмовляє, а село спльовує вам услід." },
+    "refused": { "en": "On your way out you pass the young men on the fence. The loudest one raises a hand to you, the way one waves to people going the other way.", "uk": "Ідучи геть, ви минаєте хлопців на тину. Найгучніший піднімає вам руку, як махають тим, кому з ними не по дорозі." }
+  }
+}

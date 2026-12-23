@@ -1,0 +1,130 @@
+{
+  "id": "the-ghost-did-not-come",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "No ghost by midnight", "uk": "Привид не з'явився" },
+  "asker": { "en": "An indignant guest", "uk": "Обурений постоялець" },
+  "trouble": {
+    "en": "I paid extra for the room with the ghost. Midnight, they said, and chains. I sat up till cockcrow with my knees knocking in advance, and nothing came. Not a clink. I want my money back, and you look like you can ask.",
+    "uk": "Я доплатив за кімнату з привидом. Обіцяли опівночі, ще й із ланцюгами. Просидів до третіх півнів, коліна заздалегідь трусилися, а нічого не прийшло. Ані брязку. Хочу свої гроші назад, а ви, бачу, вмієте вимагати."
+  },
+  "truth": {
+    "en": "The ghost is the innkeeper's mother-in-law in a sheet. She is on strike until she gets a share of the takings and a warmer sheet.",
+    "uk": "Привид це шинкарева теща в простирадлі. Вона страйкує, доки не дістане частку виторгу й тепліше простирадло."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The guest paces the common room in his nightcap, waving the receipt. The innkeeper polishes one mug again and again and says the poor spirit has caught a cold. A second lodger asks, very politely, for a room without any.",
+        "uk": "Постоялець у нічному ковпаку міряє шинок кроками й вимахує розпискою. Шинкар без кінця тре той самий кухоль і каже, що бідний дух застудився. Інший гість дуже чемно просить кімнату без духів."
+      },
+      "options": [
+        {
+          "label": { "en": "Sweep the haunted room for a real spirit", "uk": "Перевірити кімнату на справжнього духа" },
+          "approach": "arcana", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Not a trace of the beyond. There is, however, a squeaky board, a hole for a cord and a strong smell of goose grease.", "uk": "Потойбіччям і не пахне. Зате є скрипуча мостина, дірка для мотузочка й міцний дух гусячого смальцю." },
+          "bad": { "en": "Your charm raises only moths. In the dark something slams, and it is your own shutter.", "uk": "Замовляння піднімає саму міль. Потемки щось грюкає, і це ваша ж віконниця." }
+        },
+        {
+          "label": { "en": "Ask the innkeeper how one treats such colds", "uk": "Спитати, чим лікують таку застуду" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Raspberry, says the innkeeper, and then, without thinking: “but she won't take it from me.”", "uk": "Малиною, каже шинкар, а тоді, не подумавши: «Та з моїх рук вона не візьме»." }
+        },
+        { "label": { "en": "Tell the guest to enjoy the good sleep", "uk": "Порадити гостеві тішитися, що виспиться" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the passage the pantry door stands ajar. Inside, between the onions and a ham, a length of rusty chain hangs on a nail, neatly coiled, with a card tied to it: DO NOT TOUCH. The cook guards the door with a ladle.",
+        "uk": "У сінях прочинені двері комори. Усередині, між цибулею та шинкою, на цвяшку висить охайно змотаний іржавий ланцюг із табличкою «НЕ ЧІПАТИ». Двері стереже куховарка з ополоником."
+      },
+      "options": [
+        {
+          "label": { "en": "Nip past the cook for a closer look", "uk": "Прослизнути повз куховарку в комору" },
+          "approach": "evasion", "stake": "wound", "gives": "lead", "risks": "noticed",
+          "good": { "en": "The card goes on, in another hand: “until terms are met.” From the chain a trail of wool leads upstairs.", "uk": "На звороті іншим почерком: «доки не виконають умови». А від ланцюга нагору тягнеться вовняна нитка." },
+          "bad": { "en": "The ladle is quicker than it looks. You retire with a ringing ear and an onion in your collar.", "uk": "Ополоник прудкіший, ніж здається. Ви відступаєте з дзвоном у вусі й цибулиною за коміром." }
+        },
+        {
+          "label": { "en": "Demand the refund with a sour face", "uk": "Вимагати гроші назад із кислою міною" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "The innkeeper offers half now, and all if the ghost stays away tonight as well. He clearly dreads that she will.", "uk": "Шинкар дає половину зараз, а все, якщо привид і нині не вийде. Видно, що саме цього він і боїться." },
+          "bad": { "en": "He points to the small print under the sign: apparitions are subject to health.", "uk": "Він тицяє в дрібний напис під вивіскою: поява духів залежить від здоров'я." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The thread ends in the linen room. A broad old woman sits on a basket in three shawls, knitting. “Looking for me?” she says without looking up. “I'm off. Tell that skinflint my daughter married.”",
+        "uk": "Нитка веде в комірку з білизною. На кошику сидить дебела стара в трьох хустках і плете. «Мене шукаєте?» каже, не підводячи очей. «Я не виходжу. Так і передайте тому скнарі, за якого пішла моя донька»."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen to her chest and ask the terms", "uk": "Послухати їй груди й спитати умови" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "The cold is real. A tenth of the ghost money and a flannel sheet, she wheezes, or he can rattle his own chains.", "uk": "Кашель справжній. Десята частка з привидних грошей і байкове простирадло, хрипить вона, або хай брязкає сам." },
+          "bad": { "en": "She has a great many ailments and gives each a full hearing. The terms never arrive.", "uk": "Болячок у неї безліч, і кожна дістає окрему розповідь. До умов справа так і не доходить." }
+        },
+        {
+          "label": { "en": "Praise her famous wail", "uk": "Похвалити її славетне завивання" },
+          "stake": "standing", "gives": "ally",
+          "good": { "en": "She sets down the needles. Few people notice the craft: you start low, she says, and never hurry the chain.", "uk": "Вона відкладає спиці. Мало хто, каже, тямить у цьому ремеслі: починати треба низько, а з ланцюгом не квапитися." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A broad old woman in three shawls stumps downstairs for an onion, coughing like a bellows. She sees the guest, sees the receipt and sniffs. “A ghost on his wages?” she says, with a look at the innkeeper. “There's none today.”",
+        "uk": "Сходами по цибулину тупає дебела стара в трьох хустках і кашляє, мов ковальський міх. Бачить гостя, бачить розписку й пирхає. «Привида за його платню?» киває на шинкаря. «Сьогодні не буде»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what she thinks of modern wailing", "uk": "Спитати, що вона думає про завивання" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Shrill, she says, all shriek and no chest. A decent moan takes years, warm feet and respect from the management.", "uk": "Верещать, каже, самим горлом. Добрий стогін вимагає років, теплих ніг і поваги від господаря." }
+        },
+        {
+          "label": { "en": "Offer to mix her something for the cough", "uk": "Приготувати їй щось від кашлю" },
+          "approach": "healing", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Between sips it all comes out: the sheet with a hole, the empty stairs, and not one copper of her own since the start.", "uk": "Між ковтками все виходить: діряве простирадло, холодні сходи й жодного мідяка їй за весь час." },
+          "bad": { "en": "She tastes it, pours it into the slop pail and says that her son-in-law evidently sent you.", "uk": "Вона куштує, виливає в помийницю й каже, що вас, видно, підіслав зять." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening again. The guest has climbed into the haunted bed with the receipt under his pillow. Downstairs the innkeeper chews his moustache, and his mother-in-law sits with folded arms. The chain still hangs where it hung.",
+      "uk": "Знову вечір. Гість умостився спати в кімнаті з привидом, а розписку сховав під подушку. Унизу шинкар жує вуса, теща сидить, схрестивши руки. Ланцюг висить там, де й висів."
+    },
+    "options": [
+      { "label": { "en": "Haggle her a share before midnight", "uk": "Виторгувати тещі частку до опівночі" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Get the guest half back and a quiet night", "uk": "Повернути гостеві половину й тиху ніч" }, "kind": "safe" },
+      { "label": { "en": "Rattle the chain yourselves and bill him", "uk": "Самим брязкати й узяти з гостя доплату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "She gets a tenth and a flannel sheet, and gives the performance of her life. The guest comes down white as curd and delighted, asking for the same room next time. The innkeeper pays you with only a little weeping.",
+      "uk": "Стара дістає десяту частку й байкове простирадло та видає найкращий виступ у житті. Гість сходить блідий, як сир, щасливий і замовляє ту саму кімнату наступного разу. Шинкар платить вам, лиш трохи схлипуючи."
+    },
+    "part": {
+      "en": "The guest pockets half and sleeps like a log. Talks go on over raspberry tea, the chain stays on its nail, and the second lodger is charged extra for the quiet. A few coins find their way to you.",
+      "uk": "Гість ховає половину й спить, як убитий. Переговори тривають за малиновим чаєм, ланцюг нікуди не дівся, а з другого постояльця беруть доплату за тишу. Кілька монет перепадає й вам."
+    },
+    "fail": {
+      "en": "Offence is taken on every side. She announces that she is retiring from the profession, the guest takes his money from the till himself, and the innkeeper has nothing left to give you but a look.",
+      "uk": "Образилися всі. Теща оголошує, що кидає ремесло, гість сам вигрібає своє зі скриньки, а шинкареві лишається хіба глянути на вас, бо платити вже нічим."
+    },
+    "dark": {
+      "en": "Your moan is a fine one and the guest pays for an encore. From the stairs she watches you wear her chain. By noon the whole road knows who steals an old woman's trade.",
+      "uk": "Стогнете ви знатно, і гість доплачує, щоб іще. Теща зі сходів дивиться, хто це брязкає її ланцюгом. До обіду вся дорога знає, хто відбиває в старої жінки хліб."
+    },
+    "refused": {
+      "en": "You leave him waving the receipt. From somewhere over the stairs comes a cough, and then, pointedly, silence.",
+      "uk": "Ви лишаєте його вимахувати розпискою. Десь над сходами хтось кашляє, а тоді демонстративно замовкає."
+    }
+  }
+}

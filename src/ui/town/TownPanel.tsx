@@ -11,9 +11,10 @@ import { GameFact } from "@/ui/GameFact";
 import { TraitChips } from "@/ui/PersonBits";
 import { PlateButton } from "@/ui/PlateButton";
 import { PersonRow } from "@/ui/Panels";
+import { GuestAsk } from "@/ui/Guest";
 import { buildingLine, buildingName, gateName } from "./TownBoard";
 import { Recruits } from "@/ui/party/Mates";
-import { HOMES, KEEPERS, knock, talkToFolk, talkToKeeper } from "@/game/folk";
+import { HOMES, KEEPERS, extortHere, knock, talkToFolk, talkToKeeper } from "@/game/folk";
 import { FolkActions } from "./FolkActions";
 import { LotMarket, Stakes, SettlementPlate } from "@/ui/econ/Province";
 import portraits from "@/ui/art/town-portraits.json";
@@ -253,6 +254,7 @@ export function TownPanel() {
       </Head>
       <Portrait people={town.people} size={size} placeId={p.id} label={t("town.portrait", { name: placeName(p.id) })} />
       {p.trouble > st.clock.t && <p className="town-trouble">{t("place.trouble")}</p>}
+      <GuestAsk />
       <SettlementPlate placeId={p.id} />
       <LotMarket placeId={p.id} />
       <Stakes placeId={p.id} />
@@ -260,6 +262,7 @@ export function TownPanel() {
       <ul className="town-heard">{town.rumours.map((line, i) => <li key={i}>{line}</li>)}</ul>
       <div className="km-actions">
         <PlateButton icon="leave" label={t("town.leave")} cta onClick={leaveTown} />
+        {p.kind === "village" && <PlateButton icon="coin" label={t("folk.extortVillage")} disabled={!!L.extortBlock(st, p.id)} title={t(L.extortBlock(st, p.id) ? `folk.err.${L.extortBlock(st, p.id)}` : "folk.extortNote")} onClick={() => extortHere(p.id)} />}
       </div>
     </div>
   );

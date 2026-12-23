@@ -1,0 +1,240 @@
+{
+  "id": "who-cut-the-rope",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "Who cut the rope", "uk": "Хто перерізав мотузку" },
+  "asker": { "en": "A guild clerk with three statements", "uk": "Гільдійський писар із трьома свідченнями" },
+  "trouble": {
+    "en": "Three went down the old shaft and two came back. The rope was cut. Each swears he knows nothing, the third is raving with fever, and I must write a verdict by nightfall. The third statement is still blank.",
+    "uk": "У стару шахту спустилися троє, а нагору піднялися двоє. Мотузку перерізано. Кожен божиться, що нічого не знає, третій марить у гарячці, а мені до ночі писати вирок. Третє свідчення досі порожнє."
+  },
+  "truth": {
+    "en": "The porter cut the rope himself, from below, so as not to drag the others down. Each of the two above believes the other did it, and lies to shield him.",
+    "uk": "Носій сам перерізав мотузку знизу, щоб не потягти за собою товаришів. Кожен із двох нагорі думає, що це зробив інший, і бреше, щоб його вигородити."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The clerk has three sheets laid out, two inked and one bare. A lamp bearer and a mapmaker sit at opposite ends of a long bench. Behind the door their porter lies sweating, pulled up from the old shaft by others this morning. The rope that held him was cut, and the guild wants a culprit.",
+        "uk": "У писаря на столі три аркуші: два списані, один чистий. На різних краях довгої лави сидять ліхтарник і кресляр. За дверима пітніє їхній носій, якого вранці витягли з шахти вже інші люди. Мотузку, на якій він висів, перерізано, і гільдії потрібен винний."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay the two statements side by side", "uk": "Покласти обидва свідчення поруч" },
+          "approach": "lore", "stake": "time", "gives": "heard",
+          "good": { "en": "Each man swears he stood at the rope alone, and that the other was nowhere near the edge. Two men cannot both have been alone there.", "uk": "Кожен клянеться, що стояв біля мотузки сам, а товариш і близько до краю не підходив. Обидва поодинці там стояти не могли." },
+          "bad": { "en": "The clerk's hand is all loops and blots, and by the second page you have read the same line twice without noticing.", "uk": "У писаря самі закарлючки й плями, і на другій сторінці ви двічі читаєте той самий рядок, не помітивши." }
+        },
+        {
+          "label": { "en": "Sit on the bench between them and say nothing", "uk": "Сісти між ними на лаві й мовчати" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "Neither man looks at the other. Yet when the sick one groans, both rise at the same moment and both pretend they were only stretching.", "uk": "Один на одного вони навіть не дивляться. Та коли за дверима стогне хворий, обидва схоплюються разом і вдають, ніби тільки розминали ноги." }
+        },
+        { "label": { "en": "Leave the judging to the man with the quill", "uk": "Лишити суд тому, хто тримає перо" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk unwraps the only witness that cannot lie: the rope end that came up, stiff with grit and dark in one place. He holds it as if it might still bite. Both men on the bench find something to study in the floorboards.",
+        "uk": "Писар розгортає єдиного свідка, який не бреше: кінець мотузки, що повернувся нагору, жорсткий від піску й темний в одному місці. Тримає його так, наче той ще вкусить. Обидва на лаві раптом зацікавилися мостинами."
+      },
+      "options": [
+        {
+          "label": { "en": "Study the cut strand by strand", "uk": "Роздивитися зріз пасмо за пасмом" },
+          "approach": "survival", "stake": "time", "gives": "lead",
+          "good": { "en": "The blade went in low and came out high, sawing. Somebody standing over a hole does not cut like that.", "uk": "Лезо зайшло знизу, а вийшло вгорі, різали туди-сюди. Хто стоїть над дірою, так не ріже." },
+          "bad": { "en": "You pick at the strands until the end comes apart into a tassel. The clerk makes a small noise of grief.", "uk": "Ви колупаєте пасма, доки кінець не розпускається в китицю. Писар тихо зойкає з жалю." }
+        },
+        {
+          "label": { "en": "Pay a ropemaker to read the cut", "uk": "Заплатити мотузникові, щоб прочитав зріз" },
+          "stake": "coins", "gives": "lead",
+          "good": { "en": "The ropemaker sniffs it, turns it over and says the knife came from underneath. Then he asks who bought such cheap hemp.", "uk": "Мотузник нюхає, крутить у пальцях і каже, що ніж ішов з-під низу. А тоді питає, хто брав такі дешеві коноплі." }
+        },
+        {
+          "label": { "en": "Try both men's knives against the cut", "uk": "Приміряти до зрізу ножі обох чоловіків" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Neither blade has a fibre in its notches, and both are greasy with bacon. These knives cut supper, not hemp.", "uk": "У щербинках обох лез ані волоконця, зате обидва в салі. Цими ножами краяли вечерю, а не коноплю." },
+          "bad": { "en": "The mapmaker's knife is sharper than it looks. The clerk writes down that someone bled during the inquiry, namely you.", "uk": "Ніж кресляра гостріший, ніж здається. Писар заносить до протоколу, що під час розгляду пролилася кров, а саме ваша." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "A cut from beneath sends you to the old shaft, where a timber frame still stands over the dark. A groove is worn into the lip, and someone's boot heels are pressed deep into the clay beside it.",
+        "uk": "Зріз ізнизу веде вас до старої шахти, де над темрявою досі стоїть дерев'яна рама. На краю протерто борозну, а поруч у глині глибоко вдавилися чиїсь підбори."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb down to the ledge where he hung", "uk": "Спуститися на уступ, де висів носій" },
+          "approach": "evasion", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "On the ledge lies a short knife with a thumb notch in the handle. A porter's knife, for cutting bales off his own back.", "uk": "На уступі лежить короткий ніж із виїмкою під великий палець. Такими носії зрізають паки з власної спини." },
+          "bad": { "en": "The ledge is narrower than rumour. You come up grazed, with a fistful of wet moss and nothing else.", "uk": "Уступ виявився вужчим, ніж казали. Ви вилазите подряпані, з пучком мокрого моху, і тільки." }
+        },
+        {
+          "label": { "en": "Read the marks around the lip", "uk": "Роздивитися сліди навколо краю" },
+          "approach": "hunting", "stake": "time", "gives": "clue",
+          "good": { "en": "Two pairs of heels, side by side, dug in and dragged. Whoever stood here was pulling hard, both of them, at once.", "uk": "Дві пари підборів поруч, уриті й протягнуті по глині. Ті, хто тут стояв, тягли щосили, обоє разом." },
+          "bad": { "en": "Half the village has trampled the clay to stare down the hole. You find mostly prints of one very curious goat.", "uk": "Пів села витоптало глину, заглядаючи в діру. Знаходяться переважно сліди однієї дуже допитливої кози." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The rope end tells you nothing yet, so you walk to the lodging the three shared. It smells of wet wool. There are three pallets, three packs, and a pot with porridge for three gone hard.",
+        "uk": "Мотузка поки нічого не каже, тож ви йдете в хатину, де мешкали всі троє. Пахне мокрою вовною. Три лежанки, три торби й горщик із затверділою кашею на трьох."
+      },
+      "options": [
+        {
+          "label": { "en": "Go through the packs", "uk": "Перетрусити торби" },
+          "approach": "thievery", "stake": "standing", "gives": "clue",
+          "good": { "en": "Both upper men have tied up a little purse with the porter's mark on it. They put his share aside before anyone asked.", "uk": "Обидва вцілілі зав'язали окремий гаманчик із позначкою носія. Відклали його частку, хоч ніхто не просив." },
+          "bad": { "en": "The landlady walks in while your arm is in a stranger's bag, and she has a voice that carries.", "uk": "Господиня заходить саме тоді, коли ваша рука в чужій торбі, а голос у неї гучний." }
+        },
+        {
+          "label": { "en": "Wait and watch them come home to supper", "uk": "Дочекатися їх на вечерю й поспостерігати" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "They eat from one pot without a word, then each pushes the best piece toward the empty place.", "uk": "Їдять мовчки з одного горщика, а тоді кожен підсуває найкращий шматок до порожнього місця." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A woman in black has planted herself in the doorway of the guild hall with a new rope over her shoulder. Her husband died on a cut line long ago and nobody paid for it. Today, she tells anyone near, somebody will.",
+        "uk": "У дверях гільдії стає жінка в чорному з новою мотузкою через плече. Її чоловік колись загинув на перерізаній линві, і ніхто за це не відповів. Сьогодні, повідомляє вона всім поблизу, хтось відповість."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit with her and hear about her husband", "uk": "Сісти з нею й вислухати про чоловіка" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "His partner swore the line had frayed, and she never believed it. She wants the truth more than a neck, though she would not admit it.", "uk": "Напарник клявся, що мотузка перетерлася, а вона не повірила. Правда їй потрібна більше за чиюсь шию, хоч вона цього не визнає." }
+        },
+        {
+          "label": { "en": "Tell her the blade came from below", "uk": "Сказати їй, що лезо йшло знизу" },
+          "needs": "lead", "stake": "standing", "gives": "deal",
+          "good": { "en": "She turns your words over a long while. From below, she says, is a long way for a murderer to reach. Then she sits down.", "uk": "Вона довго перетравлює ваші слова. Знизу, каже, душогубові далеченько тягтися. І сідає на лаву." }
+        },
+        {
+          "label": { "en": "Order her out before the whole hall", "uk": "Наказати їй вийти при всьому зборі" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "She measures you, then moves to the back wall. The rope stays on her shoulder, but her mouth stays shut.", "uk": "Вона міряє вас поглядом і відходить під задню стіну. Мотузка лишається на плечі, зате язик за зубами." },
+          "bad": { "en": "She shouts that the guild shields its own, and half the benches find this a very reasonable thought.", "uk": "Вона кричить, що гільдія покриває своїх, і половина лав вважає це дуже слушною думкою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk calls the pair to the table. They stand apart, hands behind their backs, and give the same short answers as before. He dips his quill and looks to you to get something new out of them.",
+        "uk": "Писар кличе обох до столу. Стоять порізно, руки за спинами, відповідають так само скупо, як і раніше. Тоді вмочує перо й дивиться на вас: видобудьте з них щось нове."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell each that the other has confessed", "uk": "Сказати кожному, що другий уже зізнався" },
+          "approach": "deceit", "stake": "standing", "gives": "honest", "risks": "suspected",
+          "good": { "en": "The lamp bearer cries that it is a lie, he did it himself. The mapmaker, told the same, says exactly that too.", "uk": "Ліхтарник кричить, що це брехня, бо різав він. Кресляр, почувши те саме, відказує так само, слово в слово." },
+          "bad": { "en": "They know each other too well. “He would never,” both say, and after that they trust nothing you tell them.", "uk": "Вони надто добре знають один одного. «Він би не зміг», кажуть обидва, і відтоді не вірять жодному вашому слову." }
+        },
+        {
+          "label": { "en": "Dress their raw palms while they talk", "uk": "Перев'язати їм здерті долоні, поки говорять" },
+          "approach": "healing", "stake": "time", "gives": "honest",
+          "good": { "en": "Both pairs of hands are burnt straight across, the same way. Men do not get such stripes from watching.", "uk": "В обох долоні обпечені впоперек, однаково. Від споглядання таких смуг не буває." },
+          "bad": { "en": "The salve stings, the lamp bearer snatches his hand away, and the pot lands on the clerk's clean sheet.", "uk": "Мазь пече, ліхтарник висмикує руку, і горщик летить на чистий аркуш писаря." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "During a pause each of them finds a moment to pluck your sleeve. The wish is the same from both: condemn me, leave the other alone. Neither seems to notice that he has just called his friend guilty.",
+        "uk": "У перерві кожен нишком смикає вас за рукав. Прохання в обох однакове: засудіть мене, а того не чіпайте. Жоден не помічає, що цим назвав друга винним."
+      },
+      "options": [
+        {
+          "label": { "en": "Make each walk you through the last moment", "uk": "Змусити кожного пройти останню мить" },
+          "approach": "tactics", "stake": "time", "gives": "truth", "risks": "rift",
+          "good": { "en": "The lamp went out. He heard the hemp go, and nobody else stood up there but his friend. He never once thought of looking down.", "uk": "Ліхтар згас. Тріснули волокна, а нагорі, крім друга, нікого. Глянути донизу йому й на думку не спало." },
+          "bad": { "en": "Walking it through turns into a shoving match about who held what, and the clerk rescues his inkwell.", "uk": "Відтворення переростає в штовханину, хто за що тримав, і писар рятує каламар." }
+        },
+        {
+          "label": { "en": "Show him his friend's statement", "uk": "Показати йому свідчення друга" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "He reads it with a moving finger and swears every line is wrong in his own favour. His friend is shielding him, badly.", "uk": "Він читає, водячи пальцем, і клянеться, що кожен рядок бреше на його користь. Друг його вигороджує, ще й невміло." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Neither man will add a word. The clerk sharpens his quill, very loudly, and remarks that a verdict can be written on whoever stands nearest, which at present is the lamp bearer.",
+        "uk": "Жоден не додає ані слова. Писар дуже голосно загострює перо й зауважує, що вирок можна виписати тому, хто стоїть ближче, а зараз це ліхтарник."
+      },
+      "options": [
+        {
+          "label": { "en": "Act the haul out on the stairs", "uk": "Розіграти підйом на сходах" },
+          "approach": "tactics", "stake": "wound", "gives": "clue",
+          "good": { "en": "With a sack on the rope, the two holders cannot let go with either hand. Nobody up there had a hand free for a knife.", "uk": "Поки тримають мішок, жоден із двох не може звільнити руку. Нагорі не було кому взятися за ніж." },
+          "bad": { "en": "The sack wins. You descend the stairs on your back and learn only how hard guild oak is.", "uk": "Перемагає мішок. Ви з'їжджаєте сходами на спині й дізнаєтеся тільки, який твердий гільдійський дуб." }
+        },
+        {
+          "label": { "en": "Listen to what the porter mutters", "uk": "Прислухатися, що бурмоче носій" },
+          "approach": "herbalism", "stake": "time", "gives": "heard",
+          "good": { "en": "Again and again he says the same two words to somebody who is not there: hold on, and then, let be.", "uk": "Він знову й знову каже комусь, кого тут нема, два слова: тримайте, а потім облиште." },
+          "bad": { "en": "He talks only of soup, at great length, with a clear opinion about dill.", "uk": "Говорить лише про юшку, довго й з твердою думкою щодо кропу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The healer puts her head out: the porter has opened his eyes and asked for water. He will not stay awake long. The clerk is already gathering his sheets to go in with you.",
+        "uk": "Знахарка визирає з дверей: носій розплющив очі й просить води. Сил у нього ненадовго. Писар уже згрібає аркуші, щоб зайти разом із вами."
+      },
+      "options": [
+        {
+          "label": { "en": "Cool the fever long enough for him to talk", "uk": "Збити жар, щоб устиг заговорити" },
+          "approach": "herbalism", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "He asks if both got up. Told that they did, he says the knife was sharp enough, then, and sleeps.", "uk": "Він питає, чи обидва вилізли. Почувши, що так, каже: значить, ніж був досить гострий. І засинає." },
+          "bad": { "en": "The draught is too strong. He thanks his mother for it, warmly, and drifts off again.", "uk": "Відвар виходить заміцний. Він щиро дякує за нього мамі й знову провалюється." }
+        },
+        {
+          "label": { "en": "Sit by the bed and wait", "uk": "Посидіти коло ліжка й зачекати" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He pats the empty sheath at his belt, frowns, and pats it again, like a man who has lost something he used well.", "uk": "Він мацає порожні піхви на поясі, хмуриться, мацає ще раз, наче загубив річ, яка добре послужила." }
+        },
+        {
+          "label": { "en": "Lay the rope end on his blanket", "uk": "Покласти кінець мотузки йому на ковдру" },
+          "needs": "clue", "stake": "standing", "gives": "won",
+          "good": { "en": "His fingers find the slant of the cut and settle on it. He nods to it as to an old workmate.", "uk": "Пальці намацують косий зріз і завмирають на ньому. Він киває йому, як давньому товаришеві по роботі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hall is full to the rafters. The clerk holds his quill over the third sheet, the widow holds her rope, and the two on the bench half rise together. The guild wants a name, or a very good reason to write none.",
+      "uk": "Зала повна по самі крокви. Писар заніс перо над третім аркушем, удова тримає мотузку, а двоє на лаві водночас підводяться. Гільдії треба ім'я або дуже вагома причина не писати жодного."
+    },
+    "options": [
+      { "label": { "en": "Show the hall that nobody above cut it", "uk": "Довести зборам, що нагорі ніхто не різав" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Rule that the old shaft parted the rope", "uk": "Постановити, що мотузку перетерла шахта" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Your reckoning carries the hall, and the porter, propped in the doorway, bears it out: his knife, his rope, his idea. The two men stare at each other like fools, then quarrel about who suspected whom first. The widow coils her rope and leaves it on the clerk's table.",
+      "uk": "Ваші докази переконують залу, а носій, підпертий одвірком, підтверджує: його ніж, його мотузка, його задум. Двоє дивляться один на одного, як дурні, а тоді сперечаються, хто кого перший запідозрив. Удова змотує свою мотузку й лишає писареві на столі."
+    },
+    "part": {
+      "en": "The clerk writes that the rope gave way, sands the page and looks relieved. Both men walk out free and take opposite ends of the street. Perhaps the porter will set them right when he can sit up. The guild pays you for a finished paper.",
+      "uk": "Писар пише, що мотузка не витримала, притрушує аркуш піском і зітхає з полегшенням. Обидва виходять вільними й розходяться в різні боки вулиці. Може, носій їх помирить, коли зможе сісти. Гільдія платить вам за дописаний папір."
+    },
+    "fail": {
+      "en": "The hall will not have it. The clerk writes down the lamp bearer, the mapmaker shouts that it was himself, and both are struck off the roll until further notice. The widow goes home unsatisfied, and so, without your fee, do you.",
+      "uk": "Зала вам не вірить. Писар вписує ліхтарника, кресляр волає, що винен він, і обох викреслюють із гільдійського списку до окремого рішення. Удова йде додому невдоволена, і ви теж, без платні."
+    },
+    "refused": {
+      "en": "You leave the clerk blowing on his quill. Behind you the two men shift along the bench, a little farther apart, and someone inside calls faintly for water.",
+      "uk": "Ви лишаєте писаря дмухати на перо. За спиною двоє відсуваються на лаві ще трохи далі один від одного, а хтось за дверима кволо просить води."
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "Export",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The campaign as one Roleplay world package (vertep.world-package v1): the hero as the persona, the companions as cards in a narrator group, the people met, places, groups and fronts as a World DM world, the story so far from the memory. Code only: reads the save's files, writes nothing, no model call.",
   "origin": "local",
   "permissions": ["routes", "fs"]

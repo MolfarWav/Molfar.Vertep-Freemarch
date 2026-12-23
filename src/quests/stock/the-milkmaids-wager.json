@@ -1,0 +1,99 @@
+{
+  "id": "the-milkmaids-wager",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The milkmaids' wager", "uk": "Доярки б'ються об заклад" },
+  "asker": { "en": "A milkmaid with a yoke", "uk": "Доярка з коромислом" },
+  "trouble": {
+    "en": "My friend and I have a jug of cream on which of you will look back first. Only she says you are walking wrong. Go past us once more, slowly, and don't turn round, or it's all spoilt.",
+    "uk": "Ми з подругою побилися об заклад на глечик вершків, хто з вас перший озирнеться. Тільки вона каже, що ви не так ідете. Пройдіть повз нас іще раз, поволі, і не обертайтеся, бо зіпсуєте все."
+  },
+  "truth": {
+    "en": "They are not betting on you at all but on the lad driving the cart behind you: at which of the two he will look back. The thin one always bets against herself, so as not to hope.",
+    "uk": "Об заклад вони б'ються зовсім не на вас, а на хлопця, що везе воза за вами: на котру з двох він озирнеться. Худенька завжди ставить проти себе, щоб не сподіватися дарма."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two milkmaids sit on the verge with their pails, one plump and quick to laugh, the other thin and very busy with her kerchief. They want you to walk past again and not look back. Behind you, at a walk, comes a cart with milk cans and a long lad on the box who has been keeping your pace for some time.",
+        "uk": "Дві доярки сидять на узбіччі з дійницями: одна кругленька й смішлива, друга худенька й дуже зайнята своєю хусткою. Вони хочуть, щоб ви пройшли повз них іще раз і не озирнулися. Позаду ступою їде віз із бідонами, а на передку довготелесий хлопець, що вже давно тримається вашого кроку."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk past again, eyes front", "uk": "Пройти ще раз, дивлячись перед себе" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "You march by like a guard of honour. Behind your backs they whisper, but not about you at all: “Did he? He didn't. He's looking at the horse.”", "uk": "Ви крокуєте повз них, як почесна варта. За спиною шепочуться, але зовсім не про вас: «Глянув? Не глянув. Він на коня дивиться»." }
+        },
+        {
+          "label": { "en": "Look back on purpose and watch their eyes", "uk": "Навмисне озирнутися й стежити за їхніми очима" },
+          "approach": "scouting", "stake": "standing", "gives": "clue", "risks": "noticed",
+          "good": { "en": "You turn, and neither of them even notices. Both are staring past you at the cart, and the thin one has pulled her kerchief up to her nose.", "uk": "Ви обертаєтеся, а вони навіть не помічають. Обидві дивляться повз вас, на віз, і худенька натягла хустку аж на носа." },
+          "bad": { "en": "“Looked!” shrieks the plump one. “You looked first, the bet's off, and who will pay for the cream now?” You, it seems.", "uk": "«Озирнулися!» верещить кругленька. «Першими озирнулися, заклад не рахується, а хто тепер за вершки заплатить?» Схоже, що ви." }
+        },
+        { "label": { "en": "Tell them you have no time for games", "uk": "Сказати, що вам не до ігор" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cart stops at a roadside well, and the lad waters his horse with great care, as if it were the only horse in the world. The plump milkmaid says he is shy as a hare. The thin one says he looked back once already, at the bridge, only she won't say at whom. They are about to quarrel.",
+        "uk": "Віз спиняється коло криниці при дорозі, і хлопець напуває коня так дбайливо, наче це єдиний кінь на світі. Кругленька каже, що він полохливий, як заєць. Худенька каже, що він уже раз озирнувся, коло мосту, тільки на кого, не скаже. Ось-ось посваряться."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the lad at whom he would look back", "uk": "Спитати хлопця, на кого він озирнувся б" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "He goes red right up to his hat. He looks at the road, he says, mostly. And sometimes at the thin one, because she always bets against herself. He knows: he hears every bet.", "uk": "Він червоніє аж під бриль. Дивиться він на дорогу, каже, здебільшого. А часом на худеньку, бо вона завжди ставить проти себе. Він знає, він чує кожен їхній заклад." },
+          "bad": { "en": "He hears the question, glances at the girls and hides behind the horse. The horse, unlike him, looks straight at you, and not kindly.", "uk": "Хлопець чує запитання, глипає на дівчат і ховається за коня. Кінь, на відміну від нього, дивиться просто на вас, і недобре." }
+        },
+        {
+          "label": { "en": "Help him water the horse", "uk": "Допомогти йому напоїти коня" },
+          "approach": "taming", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "The horse drinks from your bucket and rests its head on you. The lad thaws: he drives behind these two every day, he says, and slower than the horse would like.", "uk": "Кінь п'є з вашого відра й кладе вам голову на плече. Хлопець відтає: він щодня їде за цими двома, каже, і повільніше, ніж хотілося б коневі." },
+          "bad": { "en": "The horse prefers the bucket upside down, and on your foot. The lad apologises for it four times and says not a word more.", "uk": "Кінь вирішує, що відро краще перекинути, і то вам на ногу. Хлопець чотири рази за нього перепрошує, і більше ні слова." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "So it is the thin one, and the thin one has bet that he will look at the other. The lad twists his hat and asks you, as if you knew such things, what a person says first. He has been working on it since the bridge and has got as far as “good day”.",
+        "uk": "Отже, худенька, а худенька поставила на те, що він гляне на іншу. Хлопець мне бриль і питає вас, наче ви на цьому знаєтеся, що кажуть спершу. Він обмірковує це від самого мосту й дійшов поки до «добридень»."
+      },
+      "options": [
+        {
+          "label": { "en": "Rehearse a few words with him behind the cart", "uk": "Порепетирувати з ним кілька слів за возом" },
+          "approach": "leadership", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "At the fourth try he gets out a whole sentence without looking at his boots. It is about cream, but it is a start.", "uk": "З четвертого разу він каже ціле речення й не дивиться на чоботи. Речення про вершки, але це вже щось." },
+          "bad": { "en": "Each try comes out quieter than the last. In the end he can only nod, and so, for some reason, can you.", "uk": "Щоразу виходить тихше. Наприкінці він здатен тільки кивати, і ви чомусь теж." }
+        },
+        {
+          "label": { "en": "Buy him a jug of cream to offer", "uk": "Купити йому глечик вершків, щоб пригостив" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "With a jug in his hands he looks almost brave. A man with a gift, he reasons, has a reason to talk.", "uk": "З глечиком у руках він виглядає майже сміливим. Коли маєш гостинець, міркує він, є й привід заговорити." }
+        },
+        {
+          "label": { "en": "Offer the girls a ride on the cart", "uk": "Запропонувати дівчатам під'їхати возом" },
+          "approach": "tactics", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "The pails are heavy, and the girls climb up without much coaxing. Somehow the thin one ends up next to the box. It just happened, everyone says.", "uk": "Дійниці важкі, тож дівчата вилазять на віз без довгих умовлянь. Худенька якось опиняється біля передка. Так вийшло, кажуть усі." },
+          "bad": { "en": "The plump one climbs up and sits right by the lad, and the thin one says she would rather walk. The lad studies the horse's ears.", "uk": "Кругленька вилазить і сідає просто коло хлопця, а худенька каже, що краще пройдеться. Хлопець дивиться коневі між вуха." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Ahead the road forks: the cart goes one way, the milkmaids' path the other. If the lad does not look back at the fork, the bet waits until tomorrow, and so does everything else. The thin one says loudly that she does not care in the least.",
+      "uk": "Попереду дорога розходиться: віз їде в один бік, стежка доярок в інший. Якщо на роздоріжжі хлопець не озирнеться, заклад чекатиме до завтра, а з ним і все решта. Худенька голосно каже, що їй байдужісінько."
+    },
+    "options": [
+      { "label": { "en": "Loosen a can so that he has to look back", "uk": "Послабити бідон, щоб йому довелося озирнутися" }, "kind": "risk", "approach": "stealth" },
+      { "label": { "en": "Call it a draw and pay for the cream yourselves", "uk": "Оголосити нічию й заплатити за вершки самим" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The can rattles, the lad turns, and his eyes go nowhere near the can. The thin one loses the bet and has never been so glad to lose. The plump one takes the cream and laughs till she hiccups, and the two of them pay you out of their milk money.", "uk": "Бідон деренчить, хлопець обертається, і дивиться зовсім не на бідон. Худенька програє заклад і ще ніколи так не тішилася програшу. Кругленька забирає вершки, сміється до гикавки, і обидві платять вам із молочних грошей." },
+    "part": { "en": "Nobody wins the bet and nobody loses it. The lad promises, mostly to his horse, to drive this way tomorrow as well. The milkmaids give you a few coins and exchange a look, as if something has been settled after all.", "uk": "Заклад ніхто не виграв і ніхто не програв. Хлопець обіцяє, здебільшого коневі, що й завтра їхатиме цією дорогою. Доярки дають вам кілька монет і переглядаються так, ніби дещо все ж вирішилося." },
+    "fail": { "en": "The can does not rattle, it falls, and the road turns white. The lad looks back, all right: at the milk. Both girls decide it is your fault, and on that, for once, they agree.", "uk": "Бідон не деренчить, а падає, і дорога біліє. Хлопець таки озирається: на молоко. Обидві дівчини вирішують, що винні ви, і в цьому вони, на диво, згодні." },
+    "refused": { "en": "Behind your backs a squeal goes up: “He looked!” And the other voice: “At the horse!” You never find out which of them was right.", "uk": "За спиною лунає вереск: «Глянув!» І другий голос: «На коня!» Хто з них мав рацію, ви так і не дізнаєтеся." }
+  }
+}

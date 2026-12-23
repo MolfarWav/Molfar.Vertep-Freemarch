@@ -1,0 +1,101 @@
+{
+  "id": "the-scholar-and-the-goat",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The goat ate the treatise", "uk": "Коза з'їла трактат" },
+  "asker": { "en": "A travelling scholar", "uk": "Мандрівний учений" },
+  "trouble": {
+    "en": "Judge this goat! She has eaten my treatise, seven years of work, every page but the cover. I demand a proper trial, with witnesses. You look very much like witnesses.",
+    "uk": "Судіть цю козу! Вона з'їла мій трактат, працю семи років, усе, крім палітурки. Вимагаю справжнього суду, зі свідками. А ви якраз дуже схожі на свідків."
+  },
+  "truth": {
+    "en": "The treatise was dreadful and he knew it. He is glad it is gone. What he fears is the merchant who paid for it in advance and wants his name on the first page.",
+    "uk": "Трактат був жахливий, і вчений це знав. Він радий, що його нема. Боїться він купця, який заплатив наперед і хоче бачити своє ім'я на першій сторінці."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On a milestone sits a man in an ink-stained coat, wringing his hands. Beside him a brown goat is finishing something in a leather cover. The man points at her and lists her crimes in a fine, practised voice: theft, ruin, contempt of learning. Now and then he glances at the cover and, oddly enough, does not weep.",
+        "uk": "На верстовому стовпі сидить чоловік у поплямленому чорнилом каптані й ламає руки. Поруч бура коза доїдає щось у шкіряній палітурці. Чоловік тицяє в неї пальцем і поставленим голосом перелічує злочини: крадіжка, нищення, зневага до науки. Час від часу він зиркає на палітурку і, як не дивно, не плаче."
+      },
+      "options": [
+        {
+          "label": { "en": "Read what is left of the pages", "uk": "Прочитати, що лишилося від сторінок" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Three scraps survive. On them the scholar proves at length that a hedgehog is a kind of pear. The goat, you notice, spat out the middle part.", "uk": "Уціліло три клаптики. На них учений довго доводить, що їжак є різновидом груші. Середину, як ви помічаєте, коза виплюнула." },
+          "bad": { "en": "The scraps are wet and chewed. You squint at them so long that the scholar decides you are moved, and thanks you warmly.", "uk": "Клаптики мокрі й пожовані. Ви мружитеся так довго, що вчений вирішує, ніби ви зворушені, і щиро вам дякує." }
+        },
+        {
+          "label": { "en": "Try the goat with all due form", "uk": "Судити козу за всіма правилами" },
+          "approach": "rites", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "You swear the goat in. She bleats at just the right moment, and the scholar, carried away, admits she listens better than any of his students.", "uk": "Ви приводите козу до присяги. Вона мекає саме вчасно, і вчений, захопившись, визнає, що слухає вона краще за всіх його студентів." },
+          "bad": { "en": "A passing carter laughs so hard he has to stop his horse. The scholar takes offence at you. The goat takes offence at nobody.", "uk": "Візник, що їде мимо, так регоче, що мусить спинити коня. Учений ображається на вас. Коза не ображається ні на кого." }
+        },
+        { "label": { "en": "Leave the goat to her reading", "uk": "Лишити козу з її читанням" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The scholar calms down rather too quickly. The treatise, he says, was ordered by a cloth merchant who loves learning and loves his own name even more. The merchant paid in advance, and the money is long eaten. Each time the scholar says “merchant”, he looks at the road behind you.",
+        "uk": "Учений заспокоюється якось надто швидко. Трактат, каже він, замовив суконщик, який любить науку, а своє ім'я ще більше. Купець заплатив наперед, і ті гроші давно проїдені. Щоразу, як учений каже «купець», він зиркає на дорогу за вашими спинами."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him whether the treatise was any good", "uk": "Спитати, чи добрий був трактат" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He opens his mouth to defend it, shuts it, and laughs for the first time. “Dreadful,” he says. “Seven years of dreadful. The goat has taste.”", "uk": "Він розтуляє рота, щоб боронити трактат, стуляє його й уперше сміється. «Жахливий», каже він. «Сім років жаху. А в кози є смак»." },
+          "bad": { "en": "He defends every page, beginning with the hedgehogs. By the time he reaches the pears you have no strength left to argue.", "uk": "Він боронить кожну сторінку, починаючи з їжаків. Коли доходить до груш, сил сперечатися у вас уже нема." }
+        },
+        {
+          "label": { "en": "Trade the goat some oats for the cover", "uk": "Виміняти в кози палітурку на овес" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "For a handful of oats the goat gives up the cover. On the flyleaf the merchant's name is still whole, written out in gold.", "uk": "За жменю вівса коза віддає палітурку. На форзаці ще цілісіньке купцеве ім'я, виписане золотом." }
+        },
+        {
+          "label": { "en": "Look over where the goat was tied", "uk": "Оглянути місце, де була прив'язана коза" },
+          "approach": "scouting", "stake": "wound", "gives": "lead",
+          "good": { "en": "The rope was tied anyhow, a scholar's knot, and the satchel lay open right under her nose. Nobody treats seven years of work like that by chance.", "uk": "Мотузку зав'язано абияк, по-вченому, а торба лежала відкрита просто під козячим носом. Із працею семи років так не поводяться випадково." },
+          "bad": { "en": "The goat decides you have come for her rope and defends it with her horns. All you learn is her opinion of you.", "uk": "Коза вирішує, що ви прийшли по її мотузку, і боронить її рогами. Дізнаєтеся ви тільки те, що вона про вас думає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Dust rises on the road. A covered cart comes round the bend, and the scholar turns the colour of his pages. “The merchant,” he whispers. “We were to meet at the inn. He could not wait.” He tugs his coat straight and looks at you the way the goat looked at his satchel.",
+        "uk": "На дорозі здіймається курява. Із-за повороту виїжджає критий віз, і вчений стає кольору своїх сторінок. «Купець», шепоче він. «Ми мали зустрітися в заїзді. Не втерпів». Він обсмикує каптан і дивиться на вас так, як коза дивилася на його торбу."
+      },
+      "options": [
+        {
+          "label": { "en": "Think up a new book with him, quickly", "uk": "Швиденько вигадати з ним нову книжку" },
+          "approach": "lore", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "Before the cart reaches you there is a title: “On the Goat, Her Habits and Her Judgment.” The scholar is already in love with it.", "uk": "Поки віз під'їжджає, назва вже є: «Про козу, її звичаї та її розсуд». Учений уже в неї закоханий." },
+          "bad": { "en": "Every idea you give him he turns into pears. The cart is here, and so are the pears.", "uk": "Кожну вашу думку він обертає на груші. Віз уже тут, і груші теж." }
+        },
+        {
+          "label": { "en": "Make him look robbed, not relieved", "uk": "Надати йому вигляду пограбованого, а не врятованого" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "You ruffle his hair and put the chewed cover in his hands. He looks so ruined that even the goat seems sorry.", "uk": "Ви куйовдите йому чуприну й даєте до рук пожовану палітурку. Вигляд у нього такий розбитий, що навіть коза, здається, шкодує." },
+          "bad": { "en": "He overdoes it and faints into the ditch, carefully, onto his good side. The merchant watches it all from the box.", "uk": "Він перестарається й непритомніє в рів, обережно, на кращий бік. Купець бачить усе це з передка." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The merchant climbs down, round and pink, with a ring on every finger. He looks at the scholar, at the cover, at the goat, and last of all at you, since you seem to be in charge. “Well,” he says. “Where is my book?”",
+      "uk": "Купець злазить, круглий і рожевий, з перснем на кожному пальці. Дивиться на вченого, на палітурку, на козу, а тоді на вас, бо ви тут, схоже, за старших. «Ну», каже він. «І де моя книжка?»"
+    },
+    "options": [
+      { "label": { "en": "Call the goat the first critic and sell him a better book", "uk": "Назвати козу першим критиком і продати йому кращу книжку" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Witness that the goat ate it, and part them quietly", "uk": "Засвідчити, що книжку з'їла коза, і тихо їх розвести" }, "kind": "safe" },
+      { "label": { "en": "Whisper that he sold the book elsewhere, for a fee", "uk": "Шепнути, що вчений продав книжку деінде, і взяти за це" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The merchant laughs until his rings jingle and orders a book about the goat, with the goat on the cover and his own name on the first page. The scholar kisses the goat between the horns. You are paid from the merchant's purse, since you too, he says, are critics.", "uk": "Купець регоче так, що дзвенять персні, і замовляє книжку про козу: коза на палітурці, його ім'я на першій сторінці. Учений цілує козу між рогами. Вам платять із купцевого гаманця, бо ви, каже він, теж критики." },
+    "part": { "en": "You write it out and sign as witnesses: eaten by a goat, in the presence of all. The merchant takes back half his advance in promises and drives on. The scholar walks off lighter by a whole book and presses on you a coin he can barely spare.", "uk": "Ви пишете й підписуєтеся як свідки: з'їдено козою, при всіх. Купець забирає половину завдатку обіцянками й їде далі. Учений рушає своєю дорогою, легший на цілу книжку, і тицяє вам монету, яку ледве може віддати." },
+    "fail": { "en": "The merchant hears the word “goat” and stops listening. He wants his money, the scholar has none, and while they shout the goat eats the merchant's receipt as well. You leave before anyone remembers you.", "uk": "Купець чує слово «коза» і далі вже не слухає. Він хоче свої гроші, в ученого їх нема, і поки вони кричать, коза з'їдає ще й купцеву розписку. Ви йдете, поки про вас ніхто не згадав." },
+    "dark": { "en": "The merchant pays you for the word and drives on, promising to warn everyone who pays for learning. The scholar is left on the milestone with the goat, and for once he has nothing to say. The goat has.", "uk": "Купець платить вам за слово й їде далі, обіцяючи попередити кожного, хто платить за науку. Учений лишається на стовпі з козою і вперше не знає, що сказати. Коза знає." },
+    "refused": { "en": "Behind you the scholar begins the charges again from the top. The goat listens with her head on one side. You suspect it is the best audience he has ever had.", "uk": "За вашими спинами вчений знову починає обвинувачення з самого початку. Коза слухає, схиливши голову набік. Здається, кращих слухачів у нього ще не було." }
+  }
+}

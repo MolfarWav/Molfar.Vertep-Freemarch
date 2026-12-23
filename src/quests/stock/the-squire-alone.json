@@ -1,0 +1,130 @@
+{
+  "id": "the-squire-alone",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A squire with no knight", "uk": "Зброєносець без лицаря" },
+  "asker": { "en": "A young squire", "uk": "Молодий зброєносець" },
+  "trouble": {
+    "en": "My knight told me to wait here and guard his armour. That was yesterday. I cannot leave, I was told to wait. But you could look a little way down the road, could you not?",
+    "uk": "Мій лицар звелів чекати тут і стерегти його обладунок. Це було вчора. Піти я не можу, мені ж сказано чекати. А от ви могли б трохи пройтися дорогою, правда?"
+  },
+  "truth": {
+    "en": "The knight rode off with a miller's wife he met at the ford and told the squire to wait so he would not follow.",
+    "uk": "Лицар поїхав із мельничихою, яку зустрів біля броду, а зброєносцеві звелів чекати, щоб той за ним не поплентався."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A squire sits on a heap of armour by the road and polishes a greave that already shines. His knight told him to wait and guard it all, and that was yesterday. The last crust is gone. He will not move from the spot: he was told to wait. But perhaps you might look a little way down the road?",
+        "uk": "Край дороги на купі обладунку сидить зброєносець і полірує наголінник, який і так блищить. Лицар звелів йому чекати й стерегти все це, і було то вчора. Остання скоринка вже з'їдена. Із місця він не зрушить, бо сказано чекати. Але, може, ви трохи пройдетеся дорогою?"
+      },
+      "options": [
+        {
+          "label": { "en": "Read the hoofprints at the roadside", "uk": "Роздивитися відбитки копит край дороги" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "One horse went off at a canter, heavy behind, as if it carried two. In the hedge hangs a woman's kerchief, white with flour.", "uk": "Один кінь пішов чвалом, і задні копита вгрузали глибоко, наче ніс двох. На живоплоті висить жіноча хустка, біла від борошна." },
+          "bad": { "en": "Carts have rolled over the prints since. All you learn is that horses use this road, which the squire knew already.", "uk": "Відтоді по відбитках проїхало кілька возів. Ви дізнаєтеся тільки, що цією дорогою ходять коні, а це зброєносець знав і сам." }
+        },
+        {
+          "label": { "en": "Share your food and get him talking", "uk": "Поділитися харчами й розговорити його" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "Between bites he tells it: at the ford the knight met a miller's wife, was most gallant, then remembered urgent business. “Knights always have urgent business,” he says proudly.", "uk": "Жуючи, він розповідає: біля броду лицар зустрів мельничиху, був дуже чемний, а тоді згадав про нагальну справу. «У лицарів завжди нагальні справи», гордо каже він." }
+        },
+        { "label": { "en": "Tell him to keep waiting, and go", "uk": "Порадити чекати далі й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A flour cart creaks up, a miller on the box with a flail across his knees. He sees the armour and pulls up. “Whose tin is that?” His wife went to the ford with the washing yesterday, he says, and the washing was found on the bank, folded. The squire rises and says with dignity that it belongs to his knight.",
+        "uk": "Підтарабанює віз із борошном, на передку мельник, ціп у нього на колінах. Побачивши обладунок, він натягає віжки. «Чия це бляха?» Його жінка, каже він, учора пішла прати до броду, а білизну знайшли на березі, складену. Зброєносець підводиться й гідно відповідає, що бляха його лицаря."
+      },
+      "options": [
+        {
+          "label": { "en": "Step between the miller and the squire", "uk": "Стати між мельником і зброєносцем" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The flail stays on his knees. The miller looks at you, then at the boy, and decides to ask questions before he swings anything.", "uk": "Ціп лишається на колінах. Мельник дивиться на вас, тоді на хлопця й вирішує, що спершу краще розпитати, а махати потім." },
+          "bad": { "en": "A flail is quicker than it looks. You catch it on the forearm, and the squire ducks behind the breastplate.", "uk": "Ціп швидший, ніж здається. Ви ловите його передпліччям, а зброєносець ховається за нагрудником." }
+        },
+        {
+          "label": { "en": "Say you are waiting for that knight too", "uk": "Сказати, що ви теж чекаєте того лицаря" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "“Then we wait together,” says the miller and settles on his cart. At least now he sits where you can see him.", "uk": "«То почекаємо разом», каже мельник і вмощується на возі. Принаймні тепер він сидить там, де вам його видно." },
+          "bad": { "en": "He narrows his eyes. “Then why does the boy keep looking at you like that?” He climbs down from the cart.", "uk": "Він мружиться. «А чого ж тоді хлопець так на вас зиркає?» І злазить із воза." }
+        },
+        {
+          "label": { "en": "Ask the miller about his wife", "uk": "Розпитати мельника про дружину" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She sings at work, he says, and laughs at everything, and once told him he was as dull as his own millstone. He says it as if he has only now heard it.", "uk": "Вона співає за роботою, каже він, і сміється з усього, а якось сказала, що він нудний, як його ж жорно. Каже це так, наче тільки тепер почув." }
+        }
+      ]
+    },
+    {
+      "only_if": "suspected",
+      "scene": {
+        "en": "The miller has decided the armour is a pledge for his wife. He starts loading it onto his cart, piece by piece, while the squire hangs on to the helmet with both hands and says nothing at all, which is somehow worse than shouting.",
+        "uk": "Мельник вирішив, що обладунок буде заставою за жінку. Він вантажить його на віз, шматок за шматком, а зброєносець учепився обома руками в шолом і мовчить. І це чомусь гірше, ніж якби кричав."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the miller what the tracks say", "uk": "Розповісти мельникові, що кажуть сліди" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "needs": "lead",
+          "good": { "en": "He hears about the horse that carried two and stops with a vambrace in his hand. Then he lays it back on the heap, very gently.", "uk": "Почувши про коня, що ніс двох, він завмирає з наручем у руці. А тоді кладе його назад на купу, дуже обережно." },
+          "bad": { "en": "“Two on a horse? So he stole her and the horse!” The vambrace goes onto the cart with a crash.", "uk": "«Удвох на коні? То він украв і її, і коня!» Наруч із брязкотом летить на віз." }
+        },
+        {
+          "label": { "en": "Help the squire drag his armour off the cart", "uk": "Допомогти зброєносцеві стягти обладунок із воза" },
+          "approach": "evasion", "stake": "wound", "gives": "won",
+          "good": { "en": "Every piece you pull off, the miller puts back, until everybody is too winded to go on. A sort of truce follows.", "uk": "Кожен шматок, який ви стягаєте, мельник кладе назад, аж поки всі не видихаються. Настає щось схоже на перемир'я." },
+          "bad": { "en": "A greave slides off the cart onto your foot. The squire apologises to the greave.", "uk": "Наголінник з'їжджає з воза вам на ногу. Зброєносець просить у наголінника вибачення." }
+        },
+        {
+          "label": { "en": "Sit down on the cart and wait for him to tire", "uk": "Сісти на віз і почекати, поки він утомиться" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "A breastplate is heavy, and a miller is not a young man. Soon he is sitting beside you, red in the face, and asking if you have water.", "uk": "Нагрудник важкий, а мельник уже не молодий. Невдовзі він сидить поряд із вами, червоний, і питає, чи нема у вас води." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The miller sits on his cart and the squire on his armour, and both stare down the road the same way. A barefoot boy comes up from the ford and says, though nobody asked, that a knight and a woman in a floury apron are at the inn over the water, eating pancakes.",
+        "uk": "Мельник сидить на возі, зброєносець на обладунку, і обидва дивляться в один бік дороги. Від броду підходить босий хлопчак і, хоч ніхто не питав, каже, що лицар і жінка в борошняному фартусі сидять у корчмі за водою та їдять млинці."
+      },
+      "options": [
+        {
+          "label": { "en": "Pay the boy to run back and say who waits here", "uk": "Заплатити хлопчакові, щоб побіг і сказав, хто тут чекає" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The boy is off like a shot. He will tell it in his own words, which are worse than anything you could think of.", "uk": "Хлопчак зривається з місця. Перекаже він усе своїми словами, а вони гірші за все, що ви могли б вигадати." }
+        },
+        {
+          "label": { "en": "Keep the miller from charging off to the inn", "uk": "Не пустити мельника гнати до корчми" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "“Let them come to you,” you say, “and you will be the one sitting down.” He grumbles, but stays on the box.", "uk": "«Хай вони самі прийдуть», кажете ви, «а ви тим часом сидітимете». Він бурчить, але з передка не злазить." },
+          "bad": { "en": "He hears “stay put” as “you cannot stop them”. He stays, but he will not speak to you now.", "uk": "У ваших словах він чує «однаково не втримаєш». Лишається, але тепер із вами не розмовляє." }
+        },
+        {
+          "label": { "en": "Walk down to the ford and look across", "uk": "Сходити до броду й глянути на той берег" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Across the water a knight's horse is tied by the inn door, and a floury apron dries on the fence. You bring the news back, and the miller takes it quietly.", "uk": "За водою біля дверей корчми прив'язаний лицарський кінь, а на тину сохне борошняний фартух. Ви приносите цю новину, і мельник вислуховує її мовчки." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "From the ford come two on one horse: the knight, his shirt undone, and the miller's wife, still laughing at something. At the sight of the cart the knight reins in, and she stops laughing. The squire stands to attention beside the armour. Then all four turn to you, the judge nobody appointed.",
+      "uk": "Від броду їдуть двоє на одному коні: лицар у розхристаній сорочці й мельничиха, яка ще з чогось сміється. Побачивши віз, лицар натягає повід, а вона замовкає. Зброєносець стає струнко біля обладунку. І всі четверо дивляться на вас, наче суддя тут ви."
+    },
+    "options": [
+      { "label": { "en": "Ask the miller's wife what she actually wants", "uk": "Спитати мельничиху, чого вона насправді хоче" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Make the knight pay for everybody's trouble", "uk": "Змусити лицаря заплатити всім за клопіт" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Help the squire buckle his knight in and leave", "uk": "Допомогти зброєносцеві вдягти лицаря й піти" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "In the end the knight pays: the miller for his trouble, the squire his wages owed. The miller's wife climbs up beside her husband and, to his great surprise, asks him about the mill. The squire hands you part of his wages and asks, very seriously, whether you have need of a squire.", "uk": "Зрештою лицар платить: мельникові за клопіт, а зброєносцеві заборговане. Мельничиха сідає на віз поруч із чоловіком і, на його превеликий подив, питає про млин. Зброєносець віддає вам частину своєї платні й дуже серйозно питає, чи вам, бува, не треба зброєносця." },
+    "part": { "en": "The miller takes his wife home on the cart, both of them silent. The knight gets into his armour with much grumbling and rides off, the squire trotting behind. Somebody pays you a little, and nobody looks pleased about it.", "uk": "Мельник везе жінку додому, і обоє мовчать. Лицар, бурчачи, влазить в обладунок і їде геть, а зброєносець біжить слідом. Хтось вам трохи платить, і ніхто при цьому не радіє." },
+    "fail": { "en": "Words turn to shoving, the flail comes off the cart, and the horse bolts with the helmet tied to its saddle. The squire runs after the horse. The others run after each other. Nobody remembers you.", "uk": "Слова переходять у штурханину, ціп злітає з воза, а кінь кидається навтьоки з шоломом, прив'язаним до сідла. Зброєносець біжить за конем. Решта біжить одне за одним. Про вас ніхто не згадує." },
+    "refused": { "en": "When you look back, the squire is polishing the same greave. He will still be at it when the knight returns, if the knight ever does.", "uk": "Коли ви озираєтеся, зброєносець полірує той самий наголінник. Він буде полірувати його й тоді, як лицар вернеться. Якщо вернеться." }
+  }
+}

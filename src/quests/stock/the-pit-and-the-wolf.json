@@ -1,0 +1,105 @@
+{
+  "id": "the-pit-and-the-wolf",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Two in a pit", "uk": "У ямі вдвох" },
+  "asker": { "en": "A trapper in a pit", "uk": "Звіролов у ямі" },
+  "trouble": {
+    "en": "Hey, up there! Keep off the edge, it crumbles. I fell into my own wolf pit, and the wolf is in it already. He sits across from me and stares. Get me out, but quietly.",
+    "uk": "Гей, там нагорі! До краю не підходьте, він кришиться. Я впав у власну вовчу яму, а вовк уже тут. Сидить навпроти й дивиться. Витягніть мене, тільки тихо."
+  },
+  "truth": {
+    "en": "The wolf is half tame: the old forester who had the trapper's hut before him raised it and died. It kept coming home, and now it is as frightened as the man.",
+    "uk": "Вовк напівручний: його виростив старий лісник, який жив у цій хаті до звіролова й помер. Звір ходив додому, а тепер боїться не менше за чоловіка."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The pit is deep and was dug with care. In one corner sits the trapper, knees drawn up, holding a boot before him like a shield. In the other a wolf presses itself to the wall. Between them lie broken poles and the meat put there for bait. “I dug it and I fell in it,” whispers the trapper. “Now pull me out.”",
+        "uk": "Яма глибока й викопана на совість. В одному кутку сидить звіролов, підібгавши ноги, і тримає перед собою чобіт, наче щит. У протилежному тулиться вовк. Між ними зламані жердини й шмат м'яса, покладений на приманку. «Сам копав, сам і впав», шепоче звіролов. «Тягніть мене звідси»."
+      },
+      "options": [
+        {
+          "label": { "en": "Lie down at the edge and study the wolf", "uk": "Лягти на край і роздивитися вовка" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue",
+          "good": { "en": "Ears flat, tail under the belly: nobody leaps from that. And the fur on its neck is rubbed away in a ring, as if by a collar.", "uk": "Вуха притиснуті, хвіст під черевом. Так не лаштуються до стрибка. А шерсть на шиї витерта кільцем, ніби від нашийника." },
+          "bad": { "en": "The edge gives way and you nearly join them. Your elbows are skinned, the wolf growls, and so does the trapper.", "uk": "Край обсипається, і ви мало не з'їжджаєте в яму третіми. Лікті обдерті, вовк гарчить, звіролов теж." }
+        },
+        {
+          "label": { "en": "Order the trapper to sit still and put the boot away", "uk": "Наказати звіролову сидіти тихо й сховати чобіт" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "He lays the boot down slowly, the way one lays down a knife. The wolf comes a little away from the wall.", "uk": "Він кладе чобіт на землю, повільно, як кладуть ніж. Вовк трохи відліплюється від стіни." },
+          "bad": { "en": "“Come down here and give orders!” The hiss brings the wolf to its feet. From now on the trapper listens to you with half an ear.", "uk": "«Самі сюди злізьте й командуйте!» Від цього шепоту вовк схоплюється на ноги. Далі звіролов слухає вас неохоче." }
+        },
+        { "label": { "en": "Walk on: his pit, his wolf", "uk": "Піти далі: яма його, і вовк теж його" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "“It was him I dug it for,” says the trapper. “Every evening he came to my hut, sat down facing the door and said nothing. I would rather he howled.” The wolf shifts from paw to paw, earth trickles down the wall, and the man feels for his boot again.",
+        "uk": "«Я ж на нього цю яму й копав», озивається звіролов. «Щовечора приходив до моєї хати, сідав навпроти дверей і мовчав. Краще б уже вив». Вовк переступає з лапи на лапу, зі стіни сиплеться земля, і чоловік знову тягнеться по чобіт."
+      },
+      "options": [
+        {
+          "label": { "en": "Lower a branchy trunk into the pit as a ladder", "uk": "Спустити в яму стовбур із сучками, як драбину" },
+          "approach": "survival", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "The trunk settles at a slant and holds. The wolf sniffs the lowest branch and steps back, as if to let somebody by.", "uk": "Стовбур лягає навскоси й не хитається. Вовк обнюхує нижній сучок і відходить, ніби дає комусь дорогу." },
+          "bad": { "en": "The trunk slips and lands flat on the bottom. Finding another and dragging it here takes a good while.", "uk": "Стовбур вислизає з рук і падає на дно плазом. Поки ви знаходите інший і тягнете його до ями, спливає чимало часу." }
+        },
+        {
+          "label": { "en": "Throw the wolf some food from your bag", "uk": "Кинути вовкові харчів зі своєї торби" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "The meat lands right at its paws. The wolf looks at it, then at you. Only when you nod does it eat.", "uk": "М'ясо падає йому під самі лапи. Вовк дивиться на нього, тоді на вас. І аж коли ви киваєте, їсть." }
+        },
+        {
+          "label": { "en": "Keep the wolf busy with a stick while the man finds a hold", "uk": "Відволікти вовка палицею, поки чоловік шукає опору" },
+          "approach": "tactics", "stake": "wound", "gives": "opened",
+          "good": { "en": "The wolf takes the end of the stick in its teeth, gently, as if to carry it. Meanwhile the trapper finds a root in the wall that will bear him.", "uk": "Вовк бере кінець палиці в зуби обережно, як поноску. Звіролов тим часом намацує в стіні корінь, який його витримає." },
+          "bad": { "en": "The wolf pulls, and you follow the stick on your belly over the stones. Luckily you let go in time.", "uk": "Вовк смикає палицю до себе, і ви їдете за нею животом по камінню. Добре, що вчасно розтискаєте пальці." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The wolf takes a step. “Sit!” shrieks the trapper in a voice not his own. The wolf sits. Straight, paws together, eyes on the man. It gets very quiet. “An old forester had that hut before me,” the trapper says at last. “He died. People said he left a dog behind. A big one. Grey.”",
+        "uk": "Вовк робить крок уперед. «Сидіти!» верещить звіролов не своїм голосом. Вовк сідає. Рівно, лапи докупи, очі на чоловіка. Стає дуже тихо. «До мене в тій хаті старий лісник жив», каже звіролов згодом. «Помер. Люди казали, після нього пес лишився. Великий такий. Сірий»."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb down and look at the wolf's bruised paw", "uk": "Спуститися й оглянути вовкові забиту лапу" },
+          "approach": "healing", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "The paw is swollen but whole. The wolf bears your fingers and only turns its face away, like a child at the healer's.", "uk": "Лапа розпухла, але ціла. Поки ви її мацаєте, вовк терпить і тільки відвертає морду, як дитина в знахарки." },
+          "bad": { "en": "You press exactly where it hurts. The jaws snap, half your sleeve is gone, and there is a red stripe on the arm.", "uk": "Ви натискаєте саме там, де болить. Вовк клацає зубами, і від рукава лишається половина, а на руці червона смуга." }
+        },
+        {
+          "label": { "en": "Ask the trapper to remember what the dog was called", "uk": "Попросити звіролова згадати, як звали того пса" },
+          "approach": "oratory", "stake": "time", "gives": "truth",
+          "good": { "en": "He goes through names, each sillier than the last. At the fifth the wolf lifts its head. The trapper says it again, softly now.", "uk": "Він перебирає клички, одну дурнішу за другу. На п'ятій вовк підводить голову. Звіролов повторює її ще раз, уже тихо." },
+          "bad": { "en": "He goes through names for a long time and grows crosser with each. The wolf listens politely and answers to none.", "uk": "Він довго перебирає клички й дедалі дужче сердиться. Вовк чемно слухає й не озивається на жодну." }
+        },
+        {
+          "label": { "en": "Cut the edge down so that both can walk out", "uk": "Зрізати край ями, щоб вийшли обидва" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "The ground is hard, the spade is of course in the pit, and the job drags on. But one side now looks like a slope and not a wall.", "uk": "Земля тверда, лопата, звісно, лежить у ямі, і морока тягнеться довго. Зате один бік уже схожий на схил, а не на стіну." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The only way up is on the wolf's side, where it is less steep. The trapper must pass half a step from the beast, and the beast must let him. Both look at you: who goes first?",
+      "uk": "Вилізти можна тільки з вовчого боку, там положистіше. Звіролов має пройти за пів кроку від звіра, а звір має його пропустити. Обидва дивляться на вас: хто перший?"
+    },
+    "options": [
+      { "label": { "en": "Call the wolf to you and bring it out first", "uk": "Покликати вовка до себе й вивести першим" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Lead the trapper past the wolf without a sound", "uk": "Тихенько провести звіролова повз вовка" }, "kind": "risk", "approach": "stealth" },
+      { "label": { "en": "Haul the man out by rope and leave the wolf a sloping log", "uk": "Витягти чоловіка мотузкою, а вовкові лишити похилу колоду" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "At the top both shake themselves, each on his own side. The trapper sets off for his hut, and the wolf follows some ten steps behind. “Not in the house,” says the man without turning. And a little further on: “Well, the doorstep, maybe.” The money he was saving for a new trap goes to you.", "uk": "Нагорі обидва обтрушуються, кожен окремо. Звіролов рушає до хати, вовк іде за ним кроків за десять. «Тільки не в хату», каже чоловік, не озираючись. А трохи далі: «Ну, хіба на поріг». Вам він віддає гроші, відкладені на новий капкан." },
+    "part": { "en": "The trapper crawls out all clay and cannot get his boot on for a long time. The wolf waits until everyone has moved off, jumps out by itself and is gone among the trees. The man shakes out for you what he was carrying to buy salt and starts filling in the pit. Now and then he looks round at the wood.", "uk": "Звіролов вилазить увесь у глині й довго не може взути чобіт. Вовк чекає, поки всі відійдуть, вискакує сам і зникає між деревами. Чоловік витрушує вам із капшука те, що ніс на сіль, і береться засипати яму. Раз у раз він озирається на ліс." },
+    "fail": { "en": "Somebody flinches first, and there is no telling who. The wolf flies over the trapper, over the edge, over you, and is gone in the thicket. The man climbs out by himself, one boot short, and wants no more of your help.", "uk": "Хтось смикається перший, і вже не розбереш хто. Вовк перелітає через звіролова, через край ями, через вас і щезає в гущавині. Чоловік вилазить сам, без чобота, і чути про вашу поміч більше не хоче." },
+    "refused": { "en": "For a long time you can hear the trapper talking to somebody in the pit. There are no answers, but by the sound of him, he is being listened to.", "uk": "Ще довго чути, як звіролов у ямі з кимось розмовляє. Відповідей нема, але, судячи з голосу, його слухають." }
+  }
+}

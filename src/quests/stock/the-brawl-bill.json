@@ -1,0 +1,121 @@
+{
+  "id": "the-brawl-bill",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "Who pays for the brawl", "uk": "Хто платить за бійку" },
+  "asker": { "en": "A tavern keeper", "uk": "Корчмар" },
+  "trouble": {
+    "en": "Two parties smashed my common room to kindling, and now each swears the other started it. Benches, the long table, the good jugs. Somebody has to pay, and I don't care who, as long as it's soon.",
+    "uk": "Дві компанії розтрощили мені залу на тріски, а тепер кожна божиться, що почала інша. Лави, довгий стіл, добрі глечики. Хтось мусить заплатити, мені однаково хто, аби швидше."
+  },
+  "truth": {
+    "en": "The keeper started it himself with a cup thrown from behind the bar, hoping the merchant's guards would pay for his rotten old furniture. The drovers get the blame because they are poor.",
+    "uk": "Почав сам корчмар: пожбурив кухоль з-за шинквасу, сподіваючись, що купцева охорона заплатить за його гнилі старі меблі. А винними роблять погоничів, бо вони бідні."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The common room looks as if a bull had been through it. Along one wall sit three merchant's guards with bandaged knuckles, along the other four drovers with black eyes. Neither side looks at the other. The keeper stands between them with a slate full of sums and a face full of grief.",
+        "uk": "Зала має такий вигляд, наче нею пройшовся бик. Під однією стіною сидять троє купцевих охоронців із перев'язаними кулаками, під другою четверо погоничів із синцями під очима. Ніхто ні на кого не дивиться. Між ними стоїть корчмар із грифельною дощечкою, списаною цифрами, і з обличчям, повним горя."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the wreckage", "uk": "Оглянути уламки" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The broken bench legs are brown with rot inside. One table was mended with wire long ago. Behind the bar lies a cup that hit the wall from that side.", "uk": "Поламані ніжки лав усередині брунатні від гнилі. Один стіл колись лагодили дротом. А за шинквасом лежить кухоль, який ударився об стіну саме з того боку." },
+          "bad": { "en": "You gain a splinter as long as a finger and learn only that the benches were old. The keeper says they were family benches.", "uk": "Ви здобуваєте скалку завдовжки з палець і дізнаєтеся тільки, що лави були старі. Корчмар каже, що то родинні лави." }
+        },
+        {
+          "label": { "en": "Ask the drovers how it began", "uk": "Розпитати погоничів, із чого почалося" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“A cup came flying and hit their sergeant. He thought it was us. We thought it was them.” The oldest drover adds that the cup came from rather far back.", "uk": "«Прилетів кухоль і влучив їхньому десятникові. Він подумав, що то ми. Ми подумали, що то вони». Найстарший погонич додає, що летів той кухоль звідкись іздалеку." },
+          "bad": { "en": "The drovers only say they won't pay, and the youngest says it with both fists on the table.", "uk": "Погоничі кажуть тільки, що платити не будуть, а наймолодший каже це, поклавши обидва кулаки на стіл." }
+        },
+        { "label": { "en": "Pay or don't, it's not our tavern", "uk": "Платіть чи ні, корчма не наша" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The guards' sergeant says his merchant will pay nothing, though he might pay something if the drovers were flogged. The drovers say they have nothing but their mules, which the keeper has already locked in his yard as a pledge. The keeper nods to everyone and adds a line to his slate.",
+        "uk": "Десятник охорони каже, що купець не заплатить нічого, хіба що трохи, якщо погоничів відшмагають. Погоничі кажуть, що в них нема нічого, крім мулів, а мулів корчмар уже замкнув у себе на подвір'ї як заставу. Корчмар усім киває й дописує рядок на дощечці."
+      },
+      "options": [
+        {
+          "label": { "en": "Read what the keeper has written on his slate", "uk": "Прочитати, що корчмар понаписував на дощечці" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "Every bench is priced as new oak and every jug as painted. Add it up, and it comes near to what a whole new tavern would cost.", "uk": "Кожна лава записана за ціною нового дуба, кожен глечик як мальований. Як скласти, то виходить мало не ціла нова корчма." },
+          "bad": { "en": "The keeper turns the slate over with a smile. “Sums are for whoever pays.”", "uk": "Корчмар з усмішкою перевертає дощечку. «Рахунок для того, хто платить»." }
+        },
+        {
+          "label": { "en": "Sit the sergeant and the oldest drover at one table", "uk": "Посадити десятника й старого погонича за один стіл" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "They sit. They drink. Each finds out the other was hit by the same cup, and that neither saw who threw it.", "uk": "Сідають. П'ють. Кожен дізнається, що другого влучив той самий кухоль і що ніхто з них не бачив, хто кидав." },
+          "bad": { "en": "They sit, and the table, the last whole one in the room, does not survive it.", "uk": "Сідають, і стіл, останній цілий у залі, цього не витримує." }
+        },
+        {
+          "label": { "en": "Buy a round for both sides", "uk": "Пригостити обидві сторони" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Everyone drinks, even the keeper, who pours generously on your coin. Tongues loosen, and the drovers begin to grin through their bruises.", "uk": "П'ють усі, навіть корчмар, який на ваші гроші наливає щедро. Язики розв'язуються, і погоничі вже шкіряться крізь синці." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The keeper sees you adding up his oak and his painted jugs. He suddenly needs something from the cellar and asks his wife to keep you company. She is a big woman with a broom. She sits down across from you and remarks that her husband throws well, always has.",
+        "uk": "Корчмар бачить, як ви підраховуєте його дуб і мальовані глечики. Йому раптом щось треба в льоху, і він просить дружину вас розважити. Вона огрядна жінка з віником. Сідає навпроти вас і зауважує, що її чоловік добре кидає, завжди добре кидав."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw out the wife with a little flattery", "uk": "Розговорити дружину, трохи підлестившись" },
+          "approach": "deceit", "stake": "wound", "gives": "truth",
+          "good": { "en": "She says he threw the cup to wake up the guards' purse. She says it as one talks of the weather, and adds that the benches were her mother's and good riddance.", "uk": "Вона каже, що кухоль він кинув, аби розбудити гаманці охоронців. Каже це, як про погоду, і додає, що лави були її матері, і нехай їм грець." },
+          "bad": { "en": "She sees through you like a window and says only that a broom is for sweeping. Then she shows you what else it is for.", "uk": "Вона бачить вас наскрізь, як шибку, і каже лише, що віник для підмітання. А тоді показує, для чого він ще." }
+        },
+        {
+          "label": { "en": "Follow the keeper down to the cellar", "uk": "Спуститися слідом за корчмарем у льох" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "In the cellar stand new benches, still smelling of the joiner, ordered and waiting. The keeper sits on one and counts on his fingers.", "uk": "У льоху стоять нові лави, ще пахнуть столяром, замовлені й готові. Корчмар сидить на одній і щось рахує на пальцях." },
+          "bad": { "en": "The cellar steps have one missing, as in every old tavern. You arrive with a bruise and the keeper's full attention.", "uk": "На сходах у льох бракує сходинки, як у кожній старій корчмі. Ви прибуваєте із синцем і з усією увагою корчмаря." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The keeper is back at his slate, and everybody waits for somebody to say something. The guards want to be on the road; the drovers want their mules out of the yard. Somebody will leave this room poorer, and the keeper is plainly hoping it will not be him.",
+        "uk": "Корчмар знову над своєю дощечкою, і всі чекають, хто що скаже. Охоронцям кортить у дорогу, погоничам забрати мулів із подвір'я. Хтось вийде з цієї зали біднішим, і корчмар явно сподівається, що не він."
+      },
+      "options": [
+        {
+          "label": { "en": "Open the yard and give the drovers their mules", "uk": "Відчинити подвір'я й віддати погоничам мулів" },
+          "stake": "standing", "gives": "owed",
+          "good": { "en": "The drovers lead out their mules and stand beside them, ready to swear to anything you like. The keeper's slate cracks in his grip.", "uk": "Погоничі виводять мулів і стають поруч, готові засвідчити що завгодно. Дощечка в руці корчмаря тріскає." }
+        },
+        {
+          "label": { "en": "Lean on the sergeant till he says what he saw", "uk": "Притиснути десятника, хай скаже, що бачив" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "He saw a cup, a flash and his own boots. Asked again, he grants that cups seldom fly out of drovers' ears.", "uk": "Він бачив кухоль, спалах і власні чоботи. На друге запитання визнає, що з вух погоничів кухлі вилітають нечасто." },
+          "bad": { "en": "The sergeant leans back harder, being used to it. He wins, and your shoulder knows it.", "uk": "Десятник притискає у відповідь, бо йому не звикати. Перемагає він, і ваше плече це добре відчуває." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "One room, one slate, one bill. The keeper wipes his hands on his apron and waits for a verdict that suits him. The guards and the drovers wait for one that does not.",
+      "uk": "Одна зала, одна дощечка, один рахунок. Корчмар витирає руки об фартух і чекає присуду, який йому до смаку. Охоронці й погоничі чекають такого, що йому не до смаку."
+    },
+    "options": [
+      { "label": { "en": "Lay it all out and make the keeper pay half", "uk": "Викласти все як є й змусити корчмаря платити половину" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Split the bill evenly and leave", "uk": "Поділити рахунок порівну й піти" }, "kind": "safe" },
+      { "label": { "en": "Pin it on the drovers and take the keeper's thanks", "uk": "Звалити все на погоничів і взяти корчмареву подяку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Put that way, the room laughs, and the keeper laughs along a little late. He pays half his own bill, the guards a quarter for their sergeant's temper, and the drovers stand everyone one jug. You are paid out of the rest by the keeper, who says you are bad for trade.", "uk": "Коли все розказано отак, зала регоче, і корчмар підхоплює, хоч і трохи запізно. Він платить половину власного рахунку, охоронці чверть за норов свого десятника, а погоничі ставлять усім по глечику. Вам із решти платить корчмар і каже, що ви шкідливі для торгівлі." },
+    "part": { "en": "Everybody pays a share, the keeper's sums are cut in two, and nobody is flogged. The drovers get their mules, the guards their road, and you a handful of coins pushed across the bar by a man who had hoped for more.", "uk": "Кожен платить свою частку, корчмарів рахунок урізано вдвічі, і нікого не шмагають. Погоничі дістають мулів, охоронці дорогу, а ви жменю монет, яку через шинквас підсуває чоловік, що сподівався на більше." },
+    "fail": { "en": "The keeper raises his voice, the sergeant raises his fist, and the second brawl is shorter than the first, there being less left to break. When it is over, nobody pays anybody, least of all you.", "uk": "Корчмар підвищує голос, десятник підіймає кулак, і друга бійка коротша за першу, бо ламати вже майже нічого. Коли все вщухає, ніхто нікому не платить, а вам і поготів." },
+    "dark": { "en": "The drovers pay with two of their mules and say nothing. The keeper is generous to you, and the guards ride off in good spirits. On your way out, the oldest drover looks at you the way he looked at that cup.", "uk": "Погоничі розплачуються двома мулами й мовчать. Корчмар щедрий до вас, а охоронці від'їжджають у доброму гуморі. Коли ви виходите, найстарший погонич дивиться на вас так само, як дивився на той кухоль." },
+    "refused": { "en": "Behind you the keeper adds one more line to his slate. From the look of it, it is for the door you did not close.", "uk": "Позаду корчмар дописує на дощечці ще один рядок. Схоже, за двері, які ви не зачинили." }
+  }
+}

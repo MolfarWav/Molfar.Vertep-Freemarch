@@ -1,0 +1,147 @@
+{
+  "id": "the-stolen-company-drum",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "A company without its drum", "uk": "Загін без барабана" },
+  "asker": { "en": "A miller with flour on his hands", "uk": "Мірошник у борошні" },
+  "trouble": {
+    "en": "Sell-swords were passing through, and somebody took their drum. They say a company without a drum is a rabble, and they will turn our village inside out till it turns up. We have until they finish eating. They eat fast.",
+    "uk": "Через село йшли найманці, і хтось поцупив їхній барабан. Кажуть, загін без барабана не загін, а зграя, і вони переберуть усе село, доки його не знайдуть. Дали нам часу, доки вони їдять. А їдять вони швидко."
+  },
+  "truth": {
+    "en": "Their own drummer boy hid it. Without the drum he is no use to them, and he hoped they would leave him behind somewhere with bread and no sergeant.",
+    "uk": "Барабан сховав їхній власний барабанщик. Без барабана він загонові ні до чого, і він сподівався, що його лишать десь, де є хліб і нема сержанта."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Sell-swords sit along the village street, eating everything with both hands. Their sergeant, a man with a voice that could split logs, walks up and down kicking empty baskets. The villagers stand in their doorways. A thin boy with drumsticks still in his belt sits apart and eats nothing.",
+        "uk": "Уздовж вулиці сидять найманці й наминають усе обома руками. Сержант, чоловік із голосом, від якого тріскають колоди, ходить туди-сюди й копає порожні кошики. Селяни стоять на порогах. Осторонь сидить худий хлопчина з паличками за поясом і нічого не їсть."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the sergeant where the drum was last seen", "uk": "Спитати сержанта, де барабан бачили востаннє" },
+          "approach": "oratory", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "On the baggage cart, under the cover, a sentry beside it. The sentry swears he never slept. The sentry also has straw in his hair.", "uk": "На обозному возі, під рядниною, а поряд вартовий. Вартовий божиться, що не спав. А ще в нього солома у волоссі." },
+          "bad": { "en": "The sergeant hears an insult to the sentry, to the company and to himself. He settles it on your ribs.", "uk": "Сержант чує в запитанні образу вартового, загону й себе особисто. І зганяє її на ваших ребрах." }
+        },
+        {
+          "label": { "en": "Sit down beside the boy with the drumsticks", "uk": "Підсісти до хлопця з паличками" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "At first he says nothing. Then he asks whether villages like this ever need a lad to herd or carry, and asks it as if it were nothing at all.", "uk": "Спершу він мовчить. А тоді питає, чи не треба в таких селах хлопця пасти чи носити, і питає так, ніби це дурниця." }
+        },
+        { "label": { "en": "Keep well clear of soldiers", "uk": "Триматися від вояків подалі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The sergeant has decided to begin with the houses nearest the cart, and the first door is a widow's. The villagers look at you, because you are armed and not his. Behind the widow's house the hens are making a fuss about something in the nettles.",
+        "uk": "Сержант вирішив почати з хат, найближчих до воза, і перші двері вдовині. Селяни дивляться на вас, бо ви при зброї й не його люди. За вдовиною хатою кури зчинили гвалт через щось у кропиві."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand in the widow's door and talk the sergeant down", "uk": "Стати у вдовиних дверях і втихомирити сержанта" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "You do not budge, and you say “finish eating first” in such a voice that he goes back for his bread. The widow brings you water.", "uk": "Ви не рухаєтеся й так кажете «спершу доїжте», що він таки вертається по свій хліб. Вдова виносить вам води." },
+          "bad": { "en": "He goes round you, and his men go round him. The widow's chest is emptied into the street, and they remember who stood in the door.", "uk": "Він обходить вас, а його люди обходять його. Вдовину скриню витрушують посеред вулиці, а того, хто стояв у дверях, запам'ятовують." }
+        },
+        {
+          "label": { "en": "See what the hens are fussing about", "uk": "Глянути, що там непокоїть курей" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "In the nettles, a trodden path of small feet leading off towards the old mill. And a drum's strap, snapped and left behind.", "uk": "У кропиві протоптана стежка, маленькі сліди, що ведуть до старого млина. І ремінь від барабана, обірваний і покинутий." },
+          "bad": { "en": "The hens were fussing about a ferret, and now they are fussing about you. You come out of the nettles with nothing but nettles.", "uk": "Кури гвалтували через тхора, а тепер гвалтують через вас. Ви вибираєтеся з кропиви ні з чим, окрім кропиви." }
+        },
+        {
+          "label": { "en": "Pay the sergeant to search slowly", "uk": "Заплатити сержантові, щоб шукав поволі" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He takes the coin and grins. “Slowly it is.” His men search each house as if they were counting the spoons.", "uk": "Він бере монету й шкірить зуби. «Поволі то й поволі». Його люди обшукують кожну хату, ніби ложки лічать." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The path through the nettles ends at an old mill with no wheel. Inside it is dim and smells of rats and flour long gone. Up on a beam, wrapped in sacking, something round sits like a hen on eggs. The ladder up to it is missing three rungs.",
+        "uk": "Стежка крізь кропиву впирається в старий млин без колеса. Усередині темно й пахне щурами та давнім борошном. Угорі на сволоку, загорнуте в мішковину, сидить щось кругле, як квочка на яйцях. У драбини, що веде туди, бракує трьох щаблів."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb to the beam without the ladder", "uk": "Вилізти на сволок без драбини" },
+          "approach": "evasion", "stake": "wound", "gives": "opened",
+          "good": { "en": "It is the drum, swaddled as carefully as a baby, with a crust of bread tucked into the sacking. Whoever hid it meant to come back.", "uk": "Це барабан, сповитий дбайливо, як немовля, а в мішковину ще й засунуто окраєць хліба. Хто його ховав, той збирався вернутися." },
+          "bad": { "en": "The beam is further than it looked and the floor is nearer. You lie in old flour and listen to the rats laugh.", "uk": "Сволок далі, ніж здавалося, а підлога ближче. Ви лежите в давньому борошні й слухаєте, як регочуть щурі." }
+        },
+        {
+          "label": { "en": "Wait in the dark and see who comes for it", "uk": "Причаїтися в темряві й подивитися, хто прийде" },
+          "approach": "stealth", "stake": "time", "gives": "truth",
+          "good": { "en": "Soon the thin boy slips in, climbs like a cat and sits by the drum with his arms round his knees. He talks to it quietly, as one talks to a friend before a long parting.", "uk": "Невдовзі прослизає худий хлопчина, видирається нагору, як кіт, і сідає біля барабана, обхопивши коліна. Він тихо з ним говорить, як говорять із другом перед довгою розлукою." },
+          "bad": { "en": "You wait until you are stiff. Whoever was coming has seen you from the doorway, and the footsteps go away again.", "uk": "Ви чекаєте, аж задубіли. Хто мав прийти, побачив вас від дверей, і кроки віддаляються." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "With no trail to follow, there is only the village. The sergeant's men turn out a cellar, then a hayloft, then a cradle. The villagers whisper that it must be the simple lad from the mill, or the pedlar who left yesterday. The thin boy with the drumsticks searches with them, harder than anyone.",
+        "uk": "Без сліду лишається тільки село. Сержантові люди перевертають льох, тоді сінник, тоді колиску. Селяни шепочуться, що це, певно, недоумкуватий хлопець із млина або рознощик, що пішов учора. Худий хлопчина з паличками шукає разом з усіма, старанніше за всіх."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch where the boy searches, and where he does not", "uk": "Простежити, де хлопець шукає, а де ні" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "He turns over every barrel in the village and never once goes near the old mill. He even steers two soldiers away from it with a tale about a mad dog.", "uk": "Він перевертає кожну діжку в селі й жодного разу не підходить до старого млина. Ба навіть відводить звідти двох вояків, розповівши про скаженого пса." },
+          "bad": { "en": "As far as you can tell, he searches everywhere, honestly. Perhaps he is only frightened. Perhaps you are wrong about him.", "uk": "Наскільки ви бачите, він чесно шукає всюди. Може, він просто наляканий. А може, ви помиляєтеся." }
+        },
+        {
+          "label": { "en": "Calm the villagers before they hand somebody over", "uk": "Заспокоїти селян, доки вони когось не видали" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Nobody is handed over. The widow says aloud what everyone thinks: that soldiers lose their own things and blame the nearest roof.", "uk": "Нікого не видають. Вдова вголос каже те, що думають усі: вояки самі гублять своє, а винять найближчу стріху." },
+          "bad": { "en": "Fear wins. Two families start pointing at each other, and the sergeant listens with great interest.", "uk": "Перемагає страх. Дві родини починають тицяти одна на одну, а сержант слухає з величезним інтересом." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Sooner or later the boy tells it, or you read it in his face: he hid the drum. Without it he is no use to the company, and a useless boy, he hoped, gets left behind somewhere with bread and no sergeant. He has marched with them since he could walk. He would like to stop walking.",
+        "uk": "Рано чи пізно хлопець розповідає сам, або ви читаєте це з його обличчя: барабан сховав він. Без барабана він загонові ні до чого, а непотрібного, як він сподівався, лишають десь, де є хліб і нема сержанта. Він марширує з ними, відколи навчився ходити. І дуже хотів би вже перестати."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the widow whether she would take in a lad", "uk": "Спитати вдову, чи не прийме вона хлопця" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "The widow looks at him a long time, at his boots, at his drumsticks. “Can he chop wood?” He can. “Then he can stay, if they let him go.”", "uk": "Вдова довго дивиться на нього, на його чоботи, на палички. «Дрова рубати вміє?» Уміє. «То хай лишається, якщо відпустять»." },
+          "bad": { "en": "She has three of her own and no man. She says no kindly, but the boy hears only the no.", "uk": "У неї своїх троє і нема чоловіка. Вона відмовляє лагідно, але хлопець чує тільки «ні»." }
+        },
+        {
+          "label": { "en": "Look in the company's paybook", "uk": "Зазирнути в платіжну книгу загону" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "The book says the drummer has never been paid, not once: “fed instead”. For a company that eats this fast, they cannot have fed him much.", "uk": "У книзі записано, що барабанщикові не платили жодного разу: «натомість годували». Як на загін, що їсть так швидко, годували його небагато." },
+          "bad": { "en": "The paymaster catches your hand in his satchel and holds it up for the company to see. Nobody laughs, which is worse.", "uk": "Скарбник ловить вашу руку у своїй торбі й підносить її, щоб бачив увесь загін. Ніхто не сміється, і це гірше." }
+        },
+        {
+          "label": { "en": "Promise the boy you will not give him away", "uk": "Пообіцяти хлопцеві, що не видасте його" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He nods, wipes his face and says the drum is not hurt. He slackened the skin himself, so it would not split in the damp.", "uk": "Він киває, утирає обличчя й каже, що барабан цілий. Він сам послабив шкіру, щоб не тріснула від вогкості." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The company has eaten. The sergeant stands in the middle of the street with his hand on his sword and says he is counting to a hundred. The boy is beside you, the drum is wherever it is, the widow watches from her door. The village holds its breath, and so do the hens.",
+      "uk": "Загін наївся. Сержант стоїть посеред вулиці, тримаючи руку на мечі, і каже, що лічить до ста. Хлопець поряд із вами, барабан там, де він є, вдова дивиться з порога. Село затамувало подих, і кури теж."
+    },
+    "options": [
+      { "label": { "en": "Buy the boy out of the company, drum returned", "uk": "Викупити хлопця з загону, а барабан повернути" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Give back the drum as “found in the nettles”", "uk": "Віддати барабан, мовляв, «знайшовся в кропиві»" }, "kind": "safe" },
+      { "label": { "en": "Hand over the boy and take the sergeant's reward", "uk": "Видати хлопця й узяти від сержанта винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The drum goes back with a new strap, and the boy does not. The sergeant curses, counts the coins twice and marches his men off to a beat he thumps out himself on a pot. The boy stays in the village, and soon somebody has given him an axe and a bowl. The village pays you from what the soldiers did not eat.", "uk": "Барабан повертається з новим ременем, а хлопець ні. Сержант лається, двічі перелічує гроші й веде загін геть під такт, який сам вибиває на казанку. Хлопець лишається в селі, і невдовзі хтось уже дав йому сокиру й миску. Село платить вам із того, чого вояки не встигли з'їсти." },
+    "part": { "en": "The drum is “found in the nettles”, and the sergeant is too pleased to ask how. The company marches away, the boy among them, beating the time without a backward look. The village gives you something, gladly, for the quiet.", "uk": "Барабан «знайшовся в кропиві», і сержант надто радий, щоб питати, як. Загін рушає, а хлопець іде з ним, вибиває такт і не озирається. Село охоче дає вам дещо за спокій." },
+    "fail": { "en": "The sergeant has had enough of talk. His men find the drum themselves, and the boy with it, and the village pays for both with its last hens. Nobody thanks you, and somebody throws a turnip.", "uk": "Сержантові набридли балачки. Його люди самі знаходять барабан, а з ним і хлопця, і село розплачується за обох останніми курми. Ніхто вам не дякує, а хтось жбурляє ріпу." },
+    "dark": { "en": "The sergeant gets his drum and his drummer and pays you for both. The boy marches out at the front, beating the time, and looks straight ahead the whole length of the village.", "uk": "Сержант отримує і барабан, і барабанщика й платить вам за обох. Хлопець іде попереду, вибиває такт і через усе село дивиться тільки перед собою." },
+    "refused": { "en": "Behind you the sergeant starts counting. You are far down the road before he reaches a hundred, but not so far that you miss the first door being kicked in.", "uk": "Позаду сержант починає лічити. До ста він доходить, коли ви вже далеко на дорозі, але перші вибиті двері ви ще чуєте." }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "id": "the-oxen-will-not-cross",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The oxen will not cross", "uk": "Воли не йдуть у брід" },
+  "asker": { "en": "A carter with a goad", "uk": "Візник із поганялом" },
+  "trouble": {
+    "en": "Three carts, six oxen, and not one beast will set a hoof in that ford. They roll their eyes and bellow. The other carters say something drowned lives in it now. I need to be across today, not listen to tales.",
+    "uk": "Три вози, шестеро волів, і жоден не ступить у той брід. Вивертають очі й ревуть. Інші візники кажуть, що там тепер живе якийсь утопленик. Мені треба переправитися сьогодні, а не байки слухати."
+  },
+  "truth": {
+    "en": "The ford keeper's son stole a dealer's mare to get even for his father; she broke a leg on the stones and drowned. He sank her under old millstones. The oxen smell the carcass, and his father sells charms.",
+    "uk": "Син сторожа броду вкрав у баришника кобилу, щоб відплатити за батька, а вона зламала ногу на камінні й утонула. Він привалив її уламками жорен. Воли чують падло, а батько продає обереги."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The ford is wide and shallow, and the oxen stand before it as before a wall. Now and then a bubble rises near the middle. On the bank is a hut, and in its door an old ford keeper offering bone charms against the drowned one, a coin apiece. His son, a lanky youth, will not come out of the hut at all.",
+        "uk": "Брід широкий і мілкий, а воли стоять перед ним, як перед стіною. Раз у раз посередині спливає бульбашка. На березі хатина, і в її дверях старий сторож броду продає кістяні обереги від утопленика, по монеті штука. Його син, довготелесий парубок, із хати не виходить зовсім."
+      },
+      "options": [
+        {
+          "label": { "en": "Wade in and feel the bottom", "uk": "Зайти у воду й обмацати дно" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "Halfway across your foot finds something soft under a stone, and a smell comes up with the bubbles. Whatever lives here is not living.", "uk": "На півдорозі нога натрапляє під каменем на щось м'яке, і разом із бульбашками здіймається сморід. Хоч що б тут жило, воно вже не живе." },
+          "bad": { "en": "The stones are green and the current lazy but stubborn. You come back wet to the chest, having found the bottom mostly with your knees.", "uk": "Каміння зелене, а течія лінива, зате вперта. Ви вертаєтеся мокрі по груди, а дно знайшли переважно колінами." }
+        },
+        {
+          "label": { "en": "Calm the lead ox and try to lead it in", "uk": "Заспокоїти передового вола й повести його" },
+          "approach": "taming", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "The ox lets you take its horn and walks three steps into the water. Then it stops and snorts at the middle of the ford. It is not afraid of water. It is afraid of something in it.", "uk": "Віл дозволяє взяти себе за ріг і робить три кроки у воду. Тоді спиняється й шумно дмухає в бік середини броду. Він не боїться води. Він боїться чогось у ній." },
+          "bad": { "en": "The ox lets you come close enough to stand on your foot. After that it does not move at all, and nor do you, for a while.", "uk": "Віл підпускає вас рівно настільки, щоб наступити вам на ногу. Після цього він не рухається зовсім, і ви теж, якийсь час." }
+        },
+        { "label": { "en": "Let the carters wait it out", "uk": "Хай візники перечікують" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The carters sit round a fire and trade what they have heard: a drowned man, a water thing, a dead ferryman who wants his fare. The old keeper sells them charm after charm. Behind the hut his son is scrubbing something in a bucket, hard, as if it had insulted him.",
+        "uk": "Візники сидять біля вогнища й переказують почуте: утопленик, водяник, мертвий перевізник, якому не заплатили. Старий сторож продає їм оберіг за оберегом. За хатою його син щось шкребе у відрі, затято, наче воно його образило."
+      },
+      "options": [
+        {
+          "label": { "en": "Buy a charm and chat with the old man", "uk": "Купити оберіг і погомоніти зі старим" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "The charm is a pig's knuckle with a hole in it, and the old man does not pretend otherwise. The oxen began refusing, he says, the morning after his son came home soaked.", "uk": "Оберіг виявляється свинячою кісточкою з дірочкою, і старий цього не приховує. Воли почали впиратися, каже він, наступного ранку після того, як син прийшов додому мокрий до нитки." }
+        },
+        {
+          "label": { "en": "See what the son is scrubbing", "uk": "Подивитися, що там шкребе син" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "A bridle, good leather, with a dealer's brass tag on the cheek strap. The son scrubs at the tag as if it could be washed off.", "uk": "Вуздечка, добра шкіра, а на нащічному ремені мідна бляшка баришника. Син шкребе ту бляшку, ніби її можна відмити." },
+          "bad": { "en": "The son sees you, tips the bucket into the reeds and goes into the hut. You hear the bolt.", "uk": "Син помічає вас, вихлюпує відро в очерет і йде до хати. Ви чуєте, як клацає засув." }
+        },
+        {
+          "label": { "en": "Ask the carters if anyone has lost a horse", "uk": "Спитати візників, чи ніхто не губив коня" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "Not them, but a dealer a few villages back has been shouting about a grey mare at every inn. The carters nod together: they all heard it, and none of them thought of it.", "uk": "Не вони, але баришник за кілька сіл звідси кричить про сиву кобилу в кожній корчмі. Візники разом кивають: усі це чули, і ніхто не подумав." },
+          "bad": { "en": "The carters take it as mockery: they came about oxen, not horses. The fire grows noticeably less warm.", "uk": "Візники вбачають у цьому глум: вони тут через волів, а не через коней. Біля вогнища стає помітно прохолодніше." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The son knows you have seen the bridle. Before long he slips out the back with a rope and a pole and heads upstream, away from the road, looking over his shoulder every few steps.",
+        "uk": "Син знає, що ви бачили вуздечку. Невдовзі він вислизає задніми дверима з мотузкою й жердиною і йде вгору за течією, геть від дороги, раз у раз озираючись."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow him along the bank", "uk": "Піти слідом за ним берегом" },
+          "approach": "hunting", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "He wades back in where the water is darker and feels about with the pole. He is trying to shift something heavy further from the road.", "uk": "Він заходить у воду там, де вона темніша, й обмацує дно жердиною. Намагається відтягти щось важке далі від дороги." },
+          "bad": { "en": "A heron rises, loud as a door slamming, and the son spins round and sees you. He stands in the water and waits for you to say it.", "uk": "Злітає чапля, гучно, як грюкіт дверей, і син обертається й бачить вас. Він стоїть у воді й чекає, коли ви це скажете." }
+        },
+        {
+          "label": { "en": "Call to him quietly from the reeds", "uk": "Тихенько гукнути його з очерету" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "He stops. He does not run. He only says: “Not here. Not where my father can hear.”", "uk": "Він спиняється. Не втікає. Тільки каже: «Не тут. Не там, де чує батько»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The son does not come out, and the old man sells his last charm. The carters talk of turning back, which will cost them a day. In the middle of the ford the bubbles rise again, and one bursts with a smell like an old tannery.",
+        "uk": "Син не виходить, а старий продає останній оберіг. Візники вже говорять, що треба вертати, а це день утрати. Посеред броду знову спливають бульбашки, і одна лопається із запахом старої чинбарні."
+      },
+      "options": [
+        {
+          "label": { "en": "Rig a hook on a pole and probe the middle", "uk": "Приладнати гак до жердини й помацати посередині" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "The hook brings up a horseshoe and, a moment later, a smell that drives the carters back from the bank. Something dead is down there, and it wore shoes.", "uk": "Гак витягає підкову, а за мить і такий дух, що візники відступають від берега. Там унизу щось мертве, і воно було підковане." },
+          "bad": { "en": "The hook catches, the pole bends and snaps, and you sit down hard in the shallows. Whatever is down there is heavy and staying put.", "uk": "Гак зачіпається, жердина гнеться й ламається, і ви з розгону сідаєте на мілині. Те, що внизу, важке й нікуди не збирається." }
+        },
+        {
+          "label": { "en": "Knock at the hut and ask for the son", "uk": "Постукати до хати й покликати сина" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The son opens on the third knock and looks at your boots, not your face. “It was a horse,” he says. Nothing more, but it is enough.", "uk": "Син відчиняє на третій стук і дивиться на ваші чоботи, а не в обличчя. «То був кінь», каже він. Більше нічого, але й цього досить." },
+          "bad": { "en": "The old man fills the doorway and says his son is ill, and you are no healers. Now he sells the carters charms against you as well.", "uk": "Старий затуляє собою двері й каже, що син хворий, а ви не лікарі. Тепер він продає візникам обереги ще й від вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end the middle of the ford gives up its secret. Under a heap of broken millstones lies a grey mare, her bridle gone. The son stands on the bank, his father beside him, looking from the mare to his boy. The old man's charms slip from his hand into the sand.",
+        "uk": "Зрештою середина броду віддає свою таємницю. Під купою уламків жорен лежить сива кобила без вуздечки. Син стоїть на березі, а поруч батько, який переводить погляд із кобили на сина. Обереги випадають у старого з руки в пісок."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the stones round the carcass", "uk": "Обшукати каміння довкола падла" },
+          "approach": "scouting", "stake": "item_gained", "gives": "clue", "risks": "tired",
+          "good": { "en": "Between the stones lies what fell from the saddlebags, and some of it is worth keeping. There is also the dealer's brass tag, which the carters read out loud.", "uk": "Між камінням лежить те, що випало із сідельних торб, і дещо з того варто забрати. А ще мідна бляшка баришника, яку візники читають уголос." },
+          "bad": { "en": "The stones shift and pinch your hands. You find only cold fingers and the certainty that this smell will stay in your clothes.", "uk": "Каміння зсувається й прищемлює руки. Ви знаходите тільки задубілі пальці й певність, що цей дух лишиться у вашому одязі." }
+        },
+        {
+          "label": { "en": "Sit father and son down by the fire together", "uk": "Посадити батька й сина разом біля вогнища" },
+          "approach": "leadership", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The son says it flatly: the dealer cheated his father, he took the mare to get even, and she broke a leg in the ford. He sank her because he could think of nothing else.", "uk": "Син розповідає рівним голосом: баришник ошукав батька, він забрав кобилу, щоб поквитатися, а вона зламала ногу в броді. Привалив її, бо нічого іншого не спало на думку." },
+          "bad": { "en": "The father plants himself between you and his son and says nobody questions his boy in his own yard. The son stares at the ground as if it might open.", "uk": "Батько стає між вами й сином і каже, що в його дворі його хлопця ніхто не допитуватиме. Син дивиться в землю, ніби та може розступитися." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The oxen are still bellowing on the bank, the carters want to be gone, and the dead mare still lies in the water. The son waits to hear what becomes of him. If the carcass comes out, the oxen will cross; if it comes out in front of everyone, so will the story.",
+      "uk": "Воли й далі ревуть на березі, візникам кортить рушати, а мертва кобила досі лежить у воді. Син чекає, що з ним буде. Якщо витягти падло, воли перейдуть; якщо витягти його при всіх, то вийде на світ і вся історія."
+    },
+    "options": [
+      { "label": { "en": "Haul the carcass out with ropes and every carter", "uk": "Витягти падло мотузками, гуртом з усіма візниками" }, "kind": "risk", "approach": "survival" },
+      { "label": { "en": "Lead the oxen across blindfolded, upstream of it", "uk": "Перевести волів із зав'язаними очима вище за течією" }, "kind": "safe" },
+      { "label": { "en": "Take the son's coins to keep quiet about it", "uk": "Узяти в сина гроші за мовчанку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "It takes ropes, every carter and a great deal of language, but the mare comes out and is buried on the bank. The oxen cross as if nothing had ever been the matter. The carters pay you, and the son sets off down the road to find the dealer and tell him himself, which is either brave or foolish.", "uk": "Знадобилися мотузки, усі візники й чимало міцних слів, але кобилу витягають і ховають на березі. Воли переходять брід, наче нічого й не було. Візники вам платять, а син рушає дорогою шукати баришника, щоб самому все йому розповісти, а це чи то відвага, чи то дурість." },
+    "part": { "en": "Blindfolded and coaxed, the oxen cross upstream, one cart at a time. The carters pay you something and leave the ford to its smell. The mare stays where she is, and so does the son's secret, for now.", "uk": "Із зав'язаними очима, під умовляння, воли переходять вище за течією, віз за возом. Візники дещо вам платять і лишають брід із його духом. Кобила лежить, де й лежала, і синова таємниця теж, поки що." },
+    "fail": { "en": "The rope slips, the carcass rolls, and the stink spreads through the whole ford. The oxen bolt back up the road with a cart, and the carters run after them. Nobody pays, and the old man sells his last charms to the next travellers at twice the price.", "uk": "Мотузка зісковзує, падло перевертається, і сморід розходиться по всьому броду. Воли гонять назад дорогою разом із возом, а візники біжать за ними. Ніхто не платить, а старий продає останні обереги наступним подорожнім удвічі дорожче." },
+    "dark": { "en": "The son hands over everything he has, and the old man goes on selling charms with your blessing. The oxen are led across far upstream. The mare stays in the ford, the smell stays with her, and the son will remember who took his coins.", "uk": "Син віддає все, що має, а старий і далі продає обереги з вашого благословення. Волів переводять далеко вище за течією. Кобила лишається в броді, сморід разом із нею, а син пам'ятатиме, хто забрав його гроші." },
+    "refused": { "en": "Behind you the oxen go on bellowing at the water. By the sound of it, the old man has sold another charm.", "uk": "Позаду воли й далі ревуть на воду. Судячи з голосів, старий продав іще один оберіг." }
+  }
+}

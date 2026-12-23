@@ -1,0 +1,80 @@
+{
+  "id": "a-door-on-his-back",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The house went without its door", "uk": "Хату продано без дверей" },
+  "asker": { "en": "A man carrying a door", "uk": "Чоловік із дверима на спині" },
+  "trouble": {
+    "en": "I sold my house, fair and square. Now the buyer is chasing me: the door went with it, he says, and I walked off with it. It's my door. Stand between us, would you, he has long legs.",
+    "uk": "Я продав хату, чесно, як годиться. А тепер покупець женеться за мною: двері, каже, йшли з хатою, а я їх поцупив. Це мої двері. Станьте між нами, бо в нього ноги довгі."
+  },
+  "truth": {
+    "en": "The edge of the door is notched with his children's heights, and the children are grown and gone.",
+    "uk": "На ребрі дверей зарубками позначено, як росли його діти, а діти вже виросли й роз'їхалися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the middle of the road stands a door, upright, with no house anywhere near it. Behind it a man is having a rest and a crust. When you knock he calls “who's there?” out of long habit and shifts the latch to look.",
+        "uk": "Посеред дороги стоять двері, сторчма, і жодної хати довкола. За ними відпочиває чоловік зі скоринкою хліба. На стук він за давньою звичкою гукає «хто там?» і піднімає клямку, щоб визирнути."
+      },
+      "options": [
+        {
+          "label": { "en": "Run your eyes over the door's edges", "uk": "Роздивитися двері з усіх боків" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "Down one edge run little notches, some with a letter, lowest at your knee and highest above his own ear.", "uk": "Уздовж ребра йдуть зарубки, деякі з літерами: найнижча вам по коліно, найвища йому вище вуха." },
+          "bad": { "en": "He swings the door round, edge to his chest, and nearly takes your nose off with the handle.", "uk": "Він крутить двері ребром до себе й мало не зносить вам носа клямкою." }
+        },
+        {
+          "label": { "en": "Hear how the sale was agreed", "uk": "Вислухати, як рядилися про продаж" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He sold walls, roof, stove and pear tree. “Door” was never said, because who says it? He lingers over the word.", "uk": "Продав стіни, стріху, піч і грушу. Про двері не згадував ніхто, бо хто ж про них згадує? На цьому слові він затинається." }
+        },
+        { "label": { "en": "Wish him well and step around the door", "uk": "Побажати легкої ноші й рушити своєю дорогою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Here comes the buyer, wrapped in a blanket, with a red nose. Since the sale he has slept in a house with a hole in front, and a neighbour's sow has moved in twice. He seizes the latch. The other man seizes the hinges.",
+        "uk": "А ось і покупець, загорнутий у ряднину, з червоним носом. Відколи купив, спить у хаті з дірою спереду, і сусідська льоха вже двічі вселялася. Він хапає двері за клямку. Другий за завіси."
+      },
+      "options": [
+        {
+          "label": { "en": "Make them put it down and talk in turn", "uk": "Змусити їх поставити двері й говорити по черзі" },
+          "approach": "leadership", "stake": "wound", "gives": "won", "risks": "rift",
+          "good": { "en": "The door is laid across two stones like a table. Over it the buyer admits he only wants to be warm.", "uk": "Двері кладуть на два камені, мов стіл. Над ними покупець визнає, що йому аби тепло." },
+          "bad": { "en": "They put it down on your foot, both at once, and argue over your head about whose fault that was.", "uk": "Вони ставлять двері вам на ногу, обидва разом, і сперечаються понад вашою головою, хто винен." }
+        },
+        {
+          "label": { "en": "Brew something hot for the buyer's chill", "uk": "Заварити покупцеві гарячого від застуди" },
+          "approach": "herbalism", "stake": "time", "gives": "ally", "risks": "suspected",
+          "good": { "en": "Lime blossom and mint. Thawed, he says any sound door would do him, so long as it shuts.", "uk": "Липовий цвіт і м'ята. Відігрівшись, він каже, що годяться будь-які міцні двері, аби зачинялися." },
+          "bad": { "en": "One sip and he asks what you have against him. He drinks it anyway, glaring.", "uk": "Ковтнувши, він питає, за що ви його так. Однак допиває, зиркаючи спідлоба." }
+        },
+        {
+          "label": { "en": "Show the buyer what is cut into the edge", "uk": "Показати покупцеві зарубки на ребрі" },
+          "needs": "clue", "stake": "standing", "gives": "truth",
+          "good": { "en": "The buyer counts them with a finger. He has a small daughter at home and is quiet all the way up.", "uk": "Покупець веде по них пальцем знизу вгору. Удома в нього мала донька, і він довго мовчить." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Door, two men, one road. Down the lane a joiner's yard shows a stack of new doors leaning in the shade. The man with the door will not part from it: its edge, you now see, is notched with his children's heights. The other will not go home without a door.",
+      "uk": "Двері, двоє чоловіків і одна дорога. Неподалік у столяра на подвір'ї стоять сторчма нові двері. Той, що з дверима, з ними не розлучиться: на ребрі зарубками видно, як росли його діти. Другий без дверей додому не піде."
+    },
+    "options": [
+      { "label": { "en": "Get the buyer to take a new door instead", "uk": "Умовити покупця взяти натомість нові двері" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Saw off the notched strip, hand over the rest", "uk": "Відпиляти брус із зарубками, решту віддати" }, "kind": "safe" },
+      { "label": { "en": "Take the door yourselves and sell it", "uk": "Забрати двері собі й продати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The joiner swaps a new door for a day of hauling. The buyer walks off under it, delighted. The other man stands his own against a tree, checks the top notch with his hand, and pays you from the price of the house.", "uk": "Столяр віддає нові двері за день тяганини з дошками. Покупець іде під ними вдоволений. Другий притуляє свої до дерева, міряє долонею найвищу зарубку й розплачується з вами грошима за хату." },
+    "part": { "en": "The saw goes through along the edge. One man gets a door a finger narrower, which will whistle in the wind, and the other tucks the strip under his arm. Both grumble and both give you something.", "uk": "Пила проходить уздовж краю. Одному дістаються двері, на палець вужчі, які тепер свистітимуть на вітрі, другий бере брусок під пахву. Обидва бурчать, і обидва щось вам тицяють." },
+    "fail": { "en": "The talk ends with each of them holding half a door, split along the grain. Neither has a thought to spare for your fee. The sow is seen heading happily toward the house.", "uk": "Розмова кінчається тим, що кожен тримає по пів дверей, розколотих уздовж. Про вашу платню не згадує жоден. Льоха тим часом бадьоро чимчикує до хати." },
+    "dark": { "en": "A joiner gives a fair sum for good oak and planes the edge clean before you have pocketed it. Its owner watches the shavings curl. He does not shout this time.", "uk": "Столяр дає за добрий дуб пристойні гроші й ще до того, як ви їх сховали, вистругує ребро начисто. Хазяїн дверей дивиться, як закручується стружка. Цього разу він не кричить." },
+    "refused": { "en": "You go round the door on the grassy side. Behind you comes a knock, a pause, and his voice asking politely who is there.", "uk": "Ви обминаєте двері травою. Позаду стукають, далі тиша, і його голос чемно питає, хто там." }
+  }
+}

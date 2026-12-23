@@ -1,0 +1,127 @@
+{
+  "id": "a-horse-in-the-bog",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Horse, satchel and bog", "uk": "Кінь, сумка й багно" },
+  "asker": { "en": "A courier", "uk": "Гінець" },
+  "trouble": {
+    "en": "The satchel! Save the satchel, it's on the saddle, you can still see it! What? Yes, the horse is sinking, I can see that it's sinking. The satchel, I tell you!",
+    "uk": "Сумка! Рятуйте сумку, вона на сідлі, її ще видно! Що? Так, кінь тоне, я бачу, що тоне. Сумку, кажу вам!"
+  },
+  "truth": {
+    "en": "In the satchel is a pardon for a man who is waiting for it. It was the courier who drove the horse straight across the bog, so as to be in time.",
+    "uk": "У сумці помилування для чоловіка, який на нього чекає. Гінець сам погнав коня навпростець через багно, щоб устигнути вчасно."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The horse is in up to its belly and no longer struggles, only breathes hard. The courier stands on a tussock with one boot missing and shouts to you to save the satchel on the saddle. Of the horse he says not a word. The horse rolls an eye at him.",
+        "uk": "Кінь загруз по черево й уже не б'ється, тільки важко дихає. Гінець стоїть на купині без одного чобота й кричить, щоб ви рятували сумку на сідлі. Про коня він не каже ні слова. Кінь косить на нього оком."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay a path of branches out to the horse", "uk": "Вимостити до коня доріжку з гілля" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The branches crack and sag, but they hold. Now one can get as far as the saddle, provided one does not stop.", "uk": "Гілля тріщить і просідає, але тримає. До сідла тепер можна дійти, якщо не спинятися." },
+          "bad": { "en": "The branches slide apart and you go in to the waist. One calf is scraped, both boots are full, and the horse has begun to thrash with fright.", "uk": "Гілля розповзається, і ви шубовстаєте по пояс. Литку здерто, чоботи повні, а кінь із переляку забив ногами." }
+        },
+        {
+          "label": { "en": "Calm the horse with your voice", "uk": "Заспокоїти коня голосом" },
+          "approach": "taming", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "The horse pricks up its ears and stops straining. The quieter it stands, the slower it sinks.", "uk": "Кінь нашорошує вуха й перестає рватися. Що спокійніше він стоїть, то повільніше тоне." },
+          "bad": { "en": "“The satchel, the satchel!” shrieks the courier right over your ear. The horse shies at the noise and settles another hand deeper.", "uk": "«Та сумку ж, сумку!» верещить гінець просто вам над вухом. Кінь сахається від крику й осідає ще на долоню." }
+        },
+        { "label": { "en": "Keep out of the bog: it is not your satchel", "uk": "Не лізти в багно по чужу сумку" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "shaken",
+      "scene": {
+        "en": "The horse thrashes, the saddle slips, and the satchel is touching the mud. The courier can bear it no longer and jumps. A moment later he can be seen only from the armpits up. “Two cubits to the satchel,” he reports. His arms, alas, are shorter.",
+        "uk": "Кінь б'ється, сідло з'їжджає набік, і сумка вже торкається жижі. Гінець не витримує й стрибає. За мить його видно тільки до пахв. «До сумки два лікті», доповідає він звідти. Руки в нього, на жаль, коротші."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl out to him along a pole", "uk": "Доповзти до нього по жердині" },
+          "approach": "evasion", "stake": "wound", "gives": "ally",
+          "good": { "en": "You haul him by the collar; he swears at you but crawls. On the tussock he gets his breath and for the first time says “thank you”.", "uk": "Ви тягнете його за комір, він вас лає, але повзе. На купині гінець відсапується й уперше каже «дякую»." },
+          "bad": { "en": "The pole rolls, and the courier climbs out over your back. The one boot he has left is, as luck would have it, a nailed one.", "uk": "Жердина крутиться, і гінець вилазить просто по вашій спині. Той єдиний чобіт у нього, як на зло, підкований." }
+        },
+        {
+          "label": { "en": "Bark at him to stop floundering and lie on his back", "uk": "Гримнути, щоб не борсався й ліг на спину" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal",
+          "good": { "en": "He is startled into obeying. He lies back, spreads his arms, and the bog reluctantly gives him up.", "uk": "З переляку він слухається. Лягає, розкидає руки, і багно неохоче його віддає." },
+          "bad": { "en": "He goes on floundering and now shouts at you. He gets out by himself when he comes upon a root, and has no mind to thank anyone.", "uk": "Він борсається далі й кричить уже на вас. Вибирається сам, коли натрапляє на корінь, і дякувати не збирається." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The courier is no longer shouting. “Cut the satchel off and leave the horse,” he says hoarsely. “He is old. He'll understand.” The horse lays its head on a tussock. There is a large seal on the satchel, and what is inside the courier will not say.",
+        "uk": "Гінець уже не кричить. «Зріжте сумку, а коня лишіть», каже він хрипко. «Він старий. Він зрозуміє». Кінь кладе голову на купину. На сумці видно велику печатку, а що всередині, гінець не признається."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what in there is worth more than the horse", "uk": "Спитати, що там таке, дорожче за коня" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“A paper,” he says. And after a silence: “About a man. Alive, so far.”", "uk": "«Папір», каже він. І, помовчавши: «Про людину. Поки що живу»." },
+          "bad": { "en": "“That's above your heads!” he snaps, and from then on he speaks not to you but to the seal.", "uk": "«То не вашого розуму діло!» гаркає він і далі говорить уже не до вас, а до печатки." }
+        },
+        {
+          "label": { "en": "Undo the girth by feel, down in the mud", "uk": "Наосліп розстебнути попругу в багнюці" },
+          "approach": "thievery", "stake": "wound", "gives": "inside",
+          "good": { "en": "The buckle gives at the third try. The saddle slides, and at once the horse breathes easier. The satchel hangs on by its strap alone.", "uk": "Пряжка піддається з третього разу. Сідло сповзає, і коневі одразу легше дихати. Сумка тримається на самому ремені." },
+          "bad": { "en": "The buckle is bent and pinches your fingers till they bleed. The saddle sits where it sat.", "uk": "Пряжку перекосило, і вона прищемлює вам пальці до крові. Сідло сидить, як сиділо." }
+        },
+        {
+          "label": { "en": "Work two poles under the horse's belly", "uk": "Підсунути коневі під черево дві жердини" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "Finding straight ones and working them in takes an age. But the horse goes no deeper now.", "uk": "Поки знайдеш рівні та поки підсунеш, минає ціла вічність. Зате глибше кінь уже не йде." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The strap of the satchel creaks, and the courier gives in. “It's a pardon,” he says. “The man is sitting there waiting. I took the short way, to be in time. The horse didn't want to, and I drove him.” He looks at his bare foot. “I'll never make it on foot.”",
+        "uk": "Ремінь на сумці потріскує, і гінець здається. «Там помилування», каже він. «Чоловік сидить і чекає. Я навпростець погнав, щоб устигнути. Кінь не хотів, а я погнав». Він дивиться на свою босу ногу. «Пішки я туди не встигну»."
+      },
+      "options": [
+        {
+          "label": { "en": "Throw your own baggage under the horse's hooves", "uk": "Підкинути коневі під копита власну поклажу" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Groats, the spare blanket, some rope, something else you can no longer make out. And suddenly the horse feels a bottom under it.", "uk": "Крупа, запасна ковдра, мотузка, ще щось, чого вже не розгледиш. І раптом кінь чує під собою дно." }
+        },
+        {
+          "label": { "en": "Take out the paper and see whether it is soaked", "uk": "Дістати папір і глянути, чи не розмок" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The wax is whole and the ink is dry. The paper calls the man “the aforesaid”, but the signature under it is a real one.", "uk": "Віск цілий, чорнило сухе. Чоловіка в папері названо «вищезгаданим», зате підпис під ним справжній." },
+          "bad": { "en": "One does not handle seals with wet hands. You wipe them for a long time on a shirt that is dry only at the collar, and then give up the idea.", "uk": "Мокрими руками печаток не чіпають. Ви довго витираєте їх об сорочку, суху хіба що на комірі, та й кидаєте цю думку." }
+        },
+        {
+          "label": { "en": "Pull the horse not forward but sideways, to firm ground", "uk": "Тягти коня не вперед, а вбік, до твердого" },
+          "approach": "tactics", "stake": "wound", "gives": "opened",
+          "good": { "en": "Sideways he comes more easily. There is something hard under one fore hoof, and the horse noticed it before you did.", "uk": "Убік він подається легше. Під переднім копитом щось тверде, і кінь помітив це раніше за вас." },
+          "bad": { "en": "The rope slips and you sit down hard. There is one stone in the whole of this bog, and you have found it.", "uk": "Мотузка зривається, і ви з розгону сідаєте. На все багно тут один камінь, і ви його знайшли." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The horse is gathering its strength. You can see that it will try once more, and not twice. The courier winds the rein round his fist and looks not at the satchel but at the horse.",
+      "uk": "Кінь збирається на силі. Видно, що один раз він іще спробує, а вдруге вже ні. Гінець намотує повід на кулак і дивиться не на сумку, а на коня."
+    },
+    "options": [
+      { "label": { "en": "Call the horse and pull when it pulls", "uk": "Кликати коня й тягти разом із ним" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Send the courier off on foot and get the horse out slowly", "uk": "Послати гінця з сумкою пішки, а коня витягати поволі" }, "kind": "safe" },
+      { "label": { "en": "Take the satchel and ask a ransom for the paper", "uk": "Забрати сумку й узяти за папір викуп" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The horse comes out black from ears to hooves and stands with its legs apart, as if it did not believe in the ground. The courier strokes its nose for a long time and clumsily. He gives you his travel money, for he does not mean to stop anywhere now. Later you hear of a man who walked home and greeted every post along the road.", "uk": "Кінь виходить чорний від вух до копит і стоїть, розставивши ноги, ніби не вірить у землю. Гінець довго й невміло гладить його по морді. Дорожні гроші він віддає вам, бо спинятися більше не думає. Згодом ви чуєте про чоловіка, який вернувся додому пішки й дорогою вітався з кожним стовпом." },
+    "part": { "en": "The horse lies on firm ground and breathes, but there will be no riding it now. The courier hangs the satchel round his neck, gives you his travel money so that it won't jingle, asks you to look after the old fellow, and runs, in one boot. The horse gazes after him. Whether he was in time you never learn.", "uk": "Кінь лежить на твердому й дихає, але верхи на ньому тепер не поїдеш. Гінець вішає сумку на шию, віддає вам дорожні гроші, щоб не бряжчали, просить доглянути старого й біжить, в одному чоботі. Кінь дивиться йому вслід. Чи він устиг, ви так і не дізнаєтеся." },
+    "fail": { "en": "The strap breaks. The horse bursts out onto the bank, wild and light, and the satchel is no longer on it. The courier goes down on his knees and gropes in the mud with both hands, tussock after tussock. You say something to him. He does not turn round.", "uk": "Ремінь лускає. Кінь виривається на берег, ошалілий і легкий, а сумки на ньому вже нема. Гінець стає на коліна й нишпорить у багнюці руками, купина за купиною. Ви щось йому кажете. Він не обертається." },
+    "dark": { "en": "The man's family pays without haggling: they had no time to haggle. The courier stayed by his horse. He did not shout after you, he only looked, as if learning your faces by heart.", "uk": "Родина того чоловіка платить, не торгуючись: на торг у неї не було часу. Гінець лишився коло коня. Він не кричав вам услід, тільки дивився, наче заучував обличчя." },
+    "refused": { "en": "“The satchel!” you hear for a long time. Then the courier begins to shout something else. It sounds like the horse's name.", "uk": "«Сумку!» чути ще довго. А тоді гінець починає кричати щось інше. Здається, кличе коня на ім'я." }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "the-runaway-apprentices",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Two apprentices in a ditch", "uk": "Двоє учнів у рові" },
+  "asker": { "en": "A runaway apprentice", "uk": "Учень-утікач" },
+  "trouble": {
+    "en": "Please, the master is riding after us. If he asks, you saw nobody. Two lads, a tall one and a small one, you never saw them. We'll be gone by the time he's past, honest.",
+    "uk": "Благаємо, за нами женеться майстер. Як спитає, ви нікого не бачили. Двох хлопців, високого й малого, ви й близько не бачили. Ми щезнемо, щойно він проїде, слово честі."
+  },
+  "truth": {
+    "en": "The small apprentice is the saddler's daughter in boy's clothes, and the elopement is her plan. The saddler does not care about the lad at all. He was saving for their wedding and never told them.",
+    "uk": "Малий учень насправді лимарева донька в хлопчачій одежі, і втеча була її задумом. До хлопця лимареві байдуже. Він потай відкладав їм на весілля й нічого їм не казав."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two apprentices crouch in the ditch with their bundles. The tall one is shaking and keeps looking back. The small one wears a cap far too big and has a very determined chin. Hooves sound somewhere behind the bend. “If you give us away,” says the small one, “I shall never forgive you,” and it sounds like a threat of some weight.",
+        "uk": "У рові з клунками причаїлися двоє учнів. Високий тремтить і раз у раз озирається. Малий у завеликому кашкеті й має дуже рішуче підборіддя. Десь за поворотом цокають копита. «Як видасте нас», каже малий, «ніколи вам не пробачу», і звучить це як погроза неабиякої ваги."
+      },
+      "options": [
+        {
+          "label": { "en": "Look a little closer at the small one", "uk": "Придивитися до малого уважніше" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Hands too soft for a saddler's bench, boots too good for an apprentice, and under the cap a braid pinned up in a hurry. The small one notices you noticing.", "uk": "Руки заніжні для лимарської лави, чоботи задобрі для учня, а під кашкетом нашвидку підколена коса. Малий помічає, що ви помітили." },
+          "bad": { "en": "The small one glares at you so fiercely that you look away first. The tall one whispers that it is always like this.", "uk": "Малий так люто на вас зиркає, що ви першими відводите очі. Високий шепоче, що так завжди." }
+        },
+        {
+          "label": { "en": "Hide them behind your packs", "uk": "Сховати їх за своїми клунками" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "You sit on the edge of the ditch, packs at your backs, and look bored. Two apprentices fit behind you exactly, as long as the tall one folds up.", "uk": "Ви сідаєте на край рову, клунки за спинами, і робите нудний вигляд. Двоє учнів уміщаються якраз, якщо високий складеться вдвоє." },
+          "bad": { "en": "The tall one's elbow sticks out from behind a pack whatever you do. It looks exactly like an elbow.", "uk": "Хоч як ви вмощуєте, з-за клунка стирчить лікоть високого. І виглядає він точнісінько як лікоть." }
+        },
+        { "label": { "en": "Tell them to run while they can", "uk": "Сказати їм тікати, поки можуть" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A rider comes round the bend: a saddler in his leather apron still, on a lathered horse. He is not red with anger but grey with fright. He does not ask about two lads. “A small one,” he says. “Did you see a small one? The tall one can go where he likes, I don't care.” Behind you, somebody in the ditch stops breathing.",
+        "uk": "Із-за повороту виїжджає вершник: лимар, досі у шкіряному фартусі, на змиленому коні. Він не червоний від гніву, а сірий від страху. Про двох хлопців не питає. «Малого», каже він. «Малого не бачили? Високий хай іде куди хоче, мені байдуже». За вашими спинами хтось у рові перестає дихати."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him why only the small one", "uk": "Спитати, чому тільки малого" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He wipes his face with the apron. “Because the small one is my daughter,” he says, “and the road is no place for her. Lads are cheap. I have only one of her.”", "uk": "Він утирає обличчя фартухом. «Бо малий то моя донька», каже він. «Дорога не для неї. Учнів багато, а вона в мене одна»." },
+          "bad": { "en": "“Because I asked,” he snaps, and rides up and down the road, peering into every bush. He is getting closer to the ditch.", "uk": "«Бо я питаю», гаркає він і їздить дорогою туди й назад, зазираючи в кожен кущ. Дедалі ближче до рову." }
+        },
+        {
+          "label": { "en": "Say you saw nobody at all", "uk": "Сказати, що ви нікого не бачили" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The saddler believes you, and it is plain how much it costs him. He turns his horse the wrong way, slowly.", "uk": "Лимар вам вірить, і видно, чого йому це коштує. Він повільно розвертає коня не в той бік." },
+          "bad": { "en": "He looks at your packs, at the ditch, and back at you. “Nobody,” he repeats, and gets down from his horse.", "uk": "Він дивиться на ваші клунки, на рів, тоді знову на вас. «Нікого», повторює він і злазить із коня." }
+        },
+        {
+          "label": { "en": "Share your food and drink with him", "uk": "Поділитися з ним харчами й питвом" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "He drinks half the flask at once. Then he says, to nobody, that he has been putting coins in a pot for years and has never once told anyone what for.", "uk": "Він випиває пів баклаги одним духом. А тоді каже, ні до кого, що роками кидав монети в горщик і нікому так і не сказав навіщо." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The saddler sits down on a stone by the road. Her mother died young, he says, and he has kept the girl close since. The tall one is his best apprentice, a good, slow, honest lad. He was going to marry them. He was going to say so, only it never seemed the right day. The ditch is very quiet now.",
+        "uk": "Лимар сідає на камінь край дороги. Мати дівчини померла рано, каже він, і відтоді він тримає доньку біля себе. А високий його найкращий учень, добрий, повільний, чесний хлопець. Він збирався їх оженити. Збирався сказати, тільки все не випадав слушний день. У рові тепер дуже тихо."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to bring her out to talk", "uk": "Пообіцяти вивести її до розмови" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He nods, twisting the apron in his hands. “Only talk,” he says. “I won't grab her. I swear it on my awl.”", "uk": "Він киває, мнучи фартух у руках. «Тільки поговорити», каже. «Хапати не буду. Шилом своїм клянуся»." }
+        },
+        {
+          "label": { "en": "Tell him what she said in the ditch", "uk": "Переказати, що вона казала в рові" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "He laughs, wet-eyed: never forgive, yes, that is her mother all over. He looks at the ditch differently now.", "uk": "Він сміється крізь сльози: ніколи не пробачить, авжеж, це в неї від матері. На рів він тепер дивиться інакше." },
+          "bad": { "en": "He hears only that she is near, jumps up, and from the ditch comes a scuffle of somebody about to run again.", "uk": "Він чує тільки, що вона близько, схоплюється, і з рову долинає шарудіння: хтось знову збирається тікати." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The saddler rides on, but not far: he stops at the next bend and waits there, as a man waits who knows his road. In the ditch the tall one finally speaks. The small one is the master's daughter, he whispers, and the running was all her idea. He only came along because someone had to carry the bundles.",
+        "uk": "Лимар їде далі, та недалеко: спиняється на наступному повороті й чекає, як чекає той, хто знає свою дорогу. У рові нарешті озивається високий. Малий насправді майстрова донька, шепоче він, і втеча була її задумом. Він пішов, бо хтось мусив нести клунки."
+      },
+      "options": [
+        {
+          "label": { "en": "Calm the tall one down before he bolts", "uk": "Заспокоїти високого, поки він не дременув" },
+          "approach": "healing", "stake": "time", "gives": "honest", "risks": "tired",
+          "good": { "en": "He breathes slower and admits the rest: he would marry her tomorrow, only properly, with her father at the table.", "uk": "Він дихає повільніше й зізнається в решті: оженився б із нею хоч завтра, тільки як годиться, з її батьком за столом." },
+          "bad": { "en": "He calms down so thoroughly that he falls asleep in the ditch. The daughter kicks him awake, and both of them are cross with you.", "uk": "Він заспокоюється так ґрунтовно, що засинає просто в рові. Донька будить його копняком, і обоє сердяться на вас." }
+        },
+        {
+          "label": { "en": "Run to the bend and keep the saddler talking", "uk": "Добігти до повороту й забалакати лимаря" },
+          "approach": "evasion", "stake": "wound", "gives": "lead",
+          "good": { "en": "You reach him through the brambles before he turns back. He is glad of company, and before long he is telling you about the pot of coins for a wedding.", "uk": "Ви продираєтеся до нього крізь ожину, поки він не повернув назад. Він радий товариству, і невдовзі вже розповідає вам про горщик із монетами на весілля." },
+          "bad": { "en": "The shortcut is all brambles. You arrive scratched and puffing, and he eyes you like a couple of runaways yourselves.", "uk": "Навпростець сама ожина. Ви приходите подряпані й засапані, і він дивиться на вас, наче ви теж звідкись утекли." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "At last they all stand on one patch of road: the saddler with his reins, the daughter with her cap in her fist and her braid down, the tall apprentice with both bundles. Nobody speaks first. The horse eats the verge. They are all looking at you, because you are the only ones here who are not family.",
+      "uk": "Нарешті всі стоять на одному клаптику дороги: лимар із поводами, донька з кашкетом у кулаці й розпущеною косою, високий учень з обома клунками. Ніхто не озивається першим. Кінь скубе узбіччя. Усі дивляться на вас, бо ви тут єдині не рідня."
+    },
+    "options": [
+      { "label": { "en": "Sit them all down and make them say it aloud", "uk": "Посадити всіх і змусити сказати це вголос" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Walk the girl home and leave the rest to them", "uk": "Провести дівчину додому, а решту хай самі" }, "kind": "safe" },
+      { "label": { "en": "Take the saddler's silver to hold them both for him", "uk": "Узяти в лимаря срібло й притримати обох для нього" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The saddler tells them about the pot of coins. The daughter says he could have said so a year ago. The apprentice says nothing and goes red to the ears. In the end the three of them ride home on one horse, very slowly, and the saddler pays you from the pot, since there is plenty left.", "uk": "Лимар розповідає про горщик із монетами. Донька каже, що міг би й рік тому сказати. Учень мовчить і червоніє до вух. Зрештою всі троє їдуть додому на одному коні, дуже повільно, а лимар платить вам із того горщика, бо там іще багато." },
+    "part": { "en": "The daughter goes home beside you, sulking, and the tall apprentice walks on to find work in the next town. They promise to write. The saddler thanks you, gives you something for the trouble, and looks for a long time down the road the lad took.", "uk": "Донька йде додому поруч із вами, надувши губи, а високий учень рушає шукати роботу в сусідньому містечку. Вони обіцяють писати. Лимар дякує вам, дає дещо за клопіт і довго дивиться на дорогу, якою пішов хлопець." },
+    "fail": { "en": "Everybody speaks at once. The daughter runs off across the field, the saddler after her, the horse after the saddler. The tall apprentice sits down in the road with both bundles and stays there. Nobody remembers to pay you.", "uk": "Усі заговорюють разом. Донька тікає полем, лимар за нею, кінь за лимарем. Високий учень сідає посеред дороги з обома клунками й так і сидить. Про плату вам ніхто не згадує." },
+    "dark": { "en": "The saddler pays you well to keep the pair from running, and you do. The daughter rides home tied to the saddle, the apprentice trudges behind with a black eye, and the pot of coins, you suspect, will stay shut a while longer.", "uk": "Лимар щедро платить вам, щоб пара не втекла, і ви її не пускаєте. Донька їде додому прив'язана до сідла, учень плентається позаду з синцем під оком, а горщик із монетами, мабуть, іще довго стоятиме закритий." },
+    "refused": { "en": "The two of them run off across the field, the small one in front. Behind you the hooves come round the bend. You do not look back to see whether the saddler turns into the field or keeps to the road.", "uk": "Обоє тікають полем, малий попереду. За вашими спинами з-за повороту вже вистукують копита. Ви не озираєтеся, щоб побачити, чи лимар зверне в поле, чи поїде дорогою." }
+  }
+}

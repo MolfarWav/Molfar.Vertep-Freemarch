@@ -1,0 +1,139 @@
+{
+  "id": "the-recruiters-are-coming",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "A boy in the haystack", "uk": "Хлопець у копиці" },
+  "asker": { "en": "A mother with an apron full of bread", "uk": "Мати з повним фартухом хліба" },
+  "trouble": {
+    "en": "The recruiters are on the road, I can hear their drum. My boy is in that haystack. Stand in front of it, talk to them, send them on, anything. He is all I have. Please, before they come round the bend.",
+    "uk": "По дорозі йдуть вербувальники, я чую їхній барабан. Мій хлопець у тій копиці. Станьте перед нею, заговоріть їх, відправте далі, що завгодно. Він у мене один. Благаю, поки вони не вийшли з-за повороту."
+  },
+  "truth": {
+    "en": "The son wants to go and hides badly on purpose. It is the mother who cannot let him, because his father once went with a drum and did not come back. The sergeant is honest and takes only those who sign themselves.",
+    "uk": "Син хоче піти й ховається погано навмисне. Це мати не може його відпустити, бо його батько колись пішов за барабаном і не вернувся. А сержант чесний і бере тільки тих, хто підписується сам."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "By the road stands a lone haystack, and out of it, at the bottom, stick two large boots. A woman stands in front of the boots with her apron full of bread, as if she meant to throw loaves at the army. Down the road a drum beats, slowly and not very well. One of the boots twitches in time to it.",
+        "uk": "Край дороги стоїть самотня копиця, а з неї внизу стирчать два великі чоботи. Перед чоботами стоїть жінка з повним фартухом хліба, наче збирається жбурляти в усе військо паляницями. Дорогою б'є барабан, повільно й не дуже вміло. Один чобіт посмикується йому в такт."
+      },
+      "options": [
+        {
+          "label": { "en": "Tuck the boots in and hide him better", "uk": "Заправити чоботи й сховати його краще" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "You push the boots in and pile hay over them. A moment later one boot quietly works its way out again. He is hiding, but not very hard.", "uk": "Ви запихаєте чоботи всередину й присипаєте сіном. За мить один чобіт тихенько вилазить знову. Він ховається, та не дуже старається." },
+          "bad": { "en": "The haystack sneezes. Then it sneezes again, louder, and the mother puts her face in her hands.", "uk": "Копиця чхає. Потім ще раз, гучніше, і мати затуляє обличчя руками." }
+        },
+        {
+          "label": { "en": "Talk to the boy in the hay", "uk": "Поговорити з хлопцем крізь сіно" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "A voice from the hay says, very quietly so his mother will not hear, that he wants to go. He has wanted to for a year. He is only hiding because she asked.", "uk": "Голос із сіна каже, дуже тихо, щоб мати не почула, що він хоче піти. Уже рік як хоче. Ховається він тільки тому, що вона попросила." },
+          "bad": { "en": "The mother hears you whispering to the haystack and decides you are recruiters too, only sneakier. She keeps a loaf ready.", "uk": "Мати чує, як ви шепочетеся з копицею, і вирішує, що ви теж вербувальники, тільки хитріші. Хлібину вона тримає напоготові." }
+        },
+        { "label": { "en": "Say it is not your war, and walk on", "uk": "Сказати, що це не ваша війна, і йти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The recruiters come round the bend: an old sergeant with a limp, a drummer boy and two raw recruits who keep stepping on each other's heels. The sergeant stops, takes off his hat to the mother, and asks you politely for water and whether there are any young men about who might care to serve. He does not look at the haystack. He is trying very hard not to.",
+        "uk": "Із-за повороту виходять вербувальники: старий кульгавий сержант, хлопчак-барабанщик і двоє зелених новобранців, які раз у раз наступають один одному на п'яти. Сержант спиняється, знімає перед матір'ю капелюха й чемно просить у вас води, а заразом питає, чи нема тут молодих чоловіків, охочих послужити. На копицю він не дивиться. Дуже старається не дивитися."
+      },
+      "options": [
+        {
+          "label": { "en": "Swear there is nobody for miles", "uk": "Заприсягтися, що на кілька верст довкола нікого" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The sergeant nods gravely and says he believes you, every word. Then he winks at the haystack, very slightly.", "uk": "Сержант поважно киває й каже, що вірить кожному слову. А тоді ледь помітно підморгує копиці." },
+          "bad": { "en": "As you swear, the boot in the hay taps along with the drum. The sergeant sighs, like a man who has seen this many times.", "uk": "Поки ви присягаєтеся, чобіт у сіні вистукує під барабан. Сержант зітхає, як людина, що бачила таке вже не раз." }
+        },
+        {
+          "label": { "en": "Share your water and ask about the service", "uk": "Поділитися водою й розпитати про службу" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He drinks, thanks you, and answers plainly: a garrison, a cold one, short of men. Bread every day, pay most months. He does not dress it up.", "uk": "Він п'є, дякує й відповідає прямо: залога, холодна, людей бракує. Хліб щодня, платня майже щомісяця. Він нічого не прикрашає." }
+        },
+        {
+          "label": { "en": "Slip the sergeant a coin to march on", "uk": "Сунути сержантові монету, щоб ішов собі далі" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He looks at the coin, then at you, and hands it to the drummer boy for new drumsticks. “We were going on anyway,” he says. “Slowly.”", "uk": "Він дивиться на монету, тоді на вас і віддає її барабанщикові на нові палички. «Ми й так ішли далі», каже він. «Повільно»." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "The sergeant sits on the milestone to rest his bad leg and opens a battered book. Every name in it, he says, is signed by the man himself, or marked with his own cross. He has never put a name there that did not ask to be. Then he adds, to the road in general, that a garrison needs a farrier more than it needs a hero.",
+        "uk": "Сержант сідає на верстовий стовпчик дати спочинок хворій нозі й розгортає пошарпану книгу. Кожне ім'я в ній, каже він, підписано власною рукою, або поставлено власний хрестик. Він ніколи не вписував того, хто сам не просився. А тоді додає, звертаючись до дороги загалом, що залозі коваль потрібен більше за героя."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what a lad who shoes horses would do there", "uk": "Спитати, що там робитиме хлопець, який кує коней" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Shoe horses, says the sergeant, and eat well, and sleep behind walls. The boot in the haystack goes perfectly still, listening.", "uk": "Кувати коней, каже сержант, і добре їсти, і спати за мурами. Чобіт у копиці завмирає, прислухаючись." }
+        },
+        {
+          "label": { "en": "Ask him to speak to the mother himself", "uk": "Попросити його самого поговорити з матір'ю" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "He limps over, hat in hand, and says he will take no one she has not blessed. She does not answer, but she lowers the loaf.", "uk": "Він шкутильгає до неї з капелюхом у руці й каже, що не візьме нікого без її благословення. Вона не відповідає, але хлібину опускає." },
+          "bad": { "en": "She hears “sergeant” and nothing after it. The loaf flies, and the sergeant, who has been in real battles, ducks too late.", "uk": "Вона чує «сержант» і більше нічого. Хлібина летить, і сержант, що бував у справжніх боях, пригинається запізно." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The haystack gives up. Out climbs a big, red-faced lad with hay in his hair and a farrier's hands, and says, to the sergeant and not to his mother, that he wants to sign. His mother grabs his sleeve with both hands. Her bread falls in the dust, and nobody picks it up.",
+        "uk": "Копиця здається. З неї вилазить здоровий червонощокий хлопець із сіном у чуприні й ковальськими руками і каже, сержантові, а не матері, що хоче підписатися. Мати хапає його за рукав обома руками. Хліб падає в порох, і ніхто його не піднімає."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down with the mother on the verge", "uk": "Сісти з матір'ю на узбіччі" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "shaken",
+          "good": { "en": "She lets go of the sleeve to hold your hand instead, which is something. She breathes. She does not cry, not yet.", "uk": "Вона відпускає рукав, щоб натомість учепитися у вашу руку, і це вже щось. Вона дихає. Не плаче, принаймні поки що." },
+          "bad": { "en": "She will not sit and will not let go. Her grip moves from the sleeve to his collar, and the lad, who is twice her size, goes meekly red.", "uk": "Сідати вона не хоче й не відпускає. Пальці перебираються з рукава на комір, і хлопець, удвічі більший за неї, покірно червоніє." }
+        },
+        {
+          "label": { "en": "Test whether the lad can even keep up", "uk": "Перевірити, чи хлопець узагалі дотримає кроку" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "You set him to march with the recruits. He outpaces both of them and carries the drummer's pack without being asked. The sergeant writes something in his book.", "uk": "Ви ставите його маршувати з новобранцями. Він переганяє обох і, не питаючи, несе ранець барабанщика. Сержант щось записує у книгу." },
+          "bad": { "en": "He trips over his own big boots into you, and you both go into the ditch. The recruits laugh, the mother does not.", "uk": "Він перечіпається через власні великі чоботи просто на вас, і ви обоє летите в рів. Новобранці сміються, мати ні." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last the mother says it, to nobody in particular. His father went off after a drum once, years ago, a tall man with the same red face, and that drum never brought him back. The sergeant takes off his hat again. He does not promise anything, which is perhaps the most honest thing anyone has said all day.",
+        "uk": "Нарешті мати каже це, ні до кого зокрема. Його батько колись теж пішов за барабаном, давно, високий, з таким самим червоним обличчям, і той барабан його так і не привів назад. Сержант знову знімає капелюха. Він нічого не обіцяє, і це, мабуть, найчесніше, що хтось сьогодні сказав."
+      },
+      "options": [
+        {
+          "label": { "en": "Bargain with the sergeant for letters home", "uk": "Виторгувати в сержанта листи додому" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "A letter by every supply cart, says the sergeant, written by the lad or by him if the lad is lazy. He shakes on it with the mother, not with you.", "uk": "Лист із кожним обозом, каже сержант, писатиме хлопець, а як полінується, то він сам. По руках він б'є з матір'ю, а не з вами." },
+          "bad": { "en": "The sergeant will promise nothing he cannot keep, and he is right. The mother hears only the no.", "uk": "Сержант не обіцяє того, чого не зможе дотримати, і має рацію. Мати чує тільки «ні»." }
+        },
+        {
+          "label": { "en": "Let her pack his bundle with her own hands", "uk": "Дати їй самій зібрати йому клунок" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "She gathers the bread out of the dust, wipes every loaf on her apron and packs them in. She puts in far too much. Nobody says so.", "uk": "Вона збирає хліб із пороху, обтирає кожну паляницю фартухом і складає в клунок. Кладе геть забагато. Ніхто їй цього не каже." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The drummer boy waits with his sticks raised. The sergeant waits with his book open. The lad waits with his bundle, looking at his mother and not at the road. She stands between them and the bend, and one word from you, the right one or the wrong one, will tip it.",
+      "uk": "Барабанщик чекає з піднятими паличками. Сержант чекає з розгорнутою книгою. Хлопець чекає з клунком і дивиться на матір, а не на дорогу. Вона стоїть між ними й поворотом, і одне ваше слово, правильне чи ні, переважить."
+    },
+    "options": [
+      { "label": { "en": "Get mother and sergeant to agree on terms", "uk": "Домогтися, щоб мати й сержант дійшли згоди" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Ask the sergeant to come back next time round", "uk": "Попросити сержанта прийти іншим разом" }, "kind": "safe" },
+      { "label": { "en": "Tell the sergeant where other lads hide, for a fee", "uk": "Шепнути сержантові, де ховаються інші хлопці, і взяти за це" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The lad signs with a big careful cross, and the mother signs below it, which the sergeant has never seen before and allows. The drum starts up, much better now, as the drummer is showing off. The mother walks with them to the bend. The sergeant pays you from the recruiting purse, calling it a finder's fee, with a look at the haystack.", "uk": "Хлопець ставить великий старанний хрестик, а мати підписується під ним, чого сержант ще не бачив, але дозволяє. Барабан озивається, тепер значно краще, бо барабанщик хизується. Мати проводжає їх до повороту. Сержант платить вам із вербувального гаманця, називаючи це платою за знахідку й кидаючи погляд на копицю." },
+    "part": { "en": "The sergeant closes his book and promises to pass this way again, not soon. The lad stays, sulking at first, then less. The mother gives you a loaf and a coin, and the lad, when she is not looking, asks you which way the garrison lies.", "uk": "Сержант закриває книгу й обіцяє колись знову пройти цією дорогою, нескоро. Хлопець лишається, спершу дметься, потім менше. Мати дає вам паляницю й монету, а хлопець, коли вона не бачить, питає вас, у який бік та залога." },
+    "fail": { "en": "Everyone says the wrong thing at once. The lad marches off without a goodbye, the mother runs after him, and the sergeant, very tired, says he cannot take a man who leaves like that. The lad comes back, sullen, and nobody thanks you for any of it.", "uk": "Усі водночас кажуть не те. Хлопець рушає, не попрощавшись, мати біжить за ним, а сержант, дуже втомлений, каже, що не візьме того, хто так іде з дому. Хлопець повертається похмурий, і за все це вам ніхто не дякує." },
+    "dark": { "en": "The sergeant pays you for the names, though he looks at you a long while before he does. By evening two more boys from the next farms are marching behind the drum, not of their own will. The mother keeps her son and never speaks to you again; nor does anyone on that road.", "uk": "Сержант платить вам за імена, хоч перед тим довго на вас дивиться. Надвечір за барабаном крокують іще двоє хлопців із сусідніх хуторів, і не з власної волі. Мати лишає сина при собі й більше до вас не озивається. Як і будь-хто на тій дорозі." },
+    "refused": { "en": "The drum follows you for a while, then fades. Looking back from the hill, you see the haystack standing alone by the road, and two boots sticking out of it, keeping time.", "uk": "Барабан іще трохи йде слідом, а тоді стихає. Озирнувшись із пагорба, ви бачите самотню копицю край дороги, а з неї два чоботи, що відбивають такт." }
+  }
+}

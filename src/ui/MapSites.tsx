@@ -2,12 +2,10 @@
 // party has seen (`st.sites`), chimney smoke over settlements, cloud shadows and birds. The pictures of the sites are
 // the isometric atlas's own ruins, landmarks, camps and yards.
 import type { CSSProperties } from "react";
-import { pics, type Pic } from "@/ui/map-iso-art";
-import atlasJson from "@/ui/art/map-iso.json";
-import pageUrl from "@/ui/art/map-iso-0.webp";
+import { pics } from "@/ui/map-iso-art";
+import type { Country, Pic } from "@/ui/map-country";
 import { hashId } from "@/lib/icons";
 
-const PAGE = atlasJson.pages[0];
 // kind -> the atlas pool and tag that show it, and how wide it stands on the board
 const LOOK: Record<string, [string, string, number]> = {
   cache: ["roadside", "milestone", 24],
@@ -24,33 +22,33 @@ const LOOK: Record<string, [string, string, number]> = {
 };
 const FLAT = 0.6; // the flat map's cells are small: the same pictures, smaller
 
-function pictureStyle(pic: Pic, width: number): CSSProperties {
-  const k = width / pic.w;
+function pictureStyle(country: Country, pic: Pic, width: number): CSSProperties {
+  const k = width / pic.w, { url, w, h } = country.page;
   return {
     width,
     height: pic.h * k,
     marginLeft: -pic.fx * width,
     marginTop: -pic.fy * pic.h * k,
-    backgroundImage: `url(${pageUrl})`,
-    backgroundSize: `${PAGE.w * k}px ${PAGE.h * k}px`,
+    backgroundImage: `url(${url})`,
+    backgroundSize: `${w * k}px ${h * k}px`,
     backgroundPosition: `${-pic.x * k}px ${-pic.y * k}px`,
   };
 }
 
-export function MapSites({ sites, iso, pt, picked }: { sites: any[]; iso: boolean; pt: (x: number, y: number) => [number, number]; picked: string | null }) {
+export function MapSites({ sites, country, iso, pt, picked }: { sites: any[]; country: Country; iso: boolean; pt: (x: number, y: number) => [number, number]; picked: string | null }) {
   return (
     <>
       {sites.filter((s) => s.found && !s.gone).map((s) => {
         const [x, y] = pt(s.x, s.y);
         const [pool, tag, wide] = LOOK[s.kind] || LOOK.cache;
-        const list = pics(pool, [tag]);
+        const list = pics(country, pool, [tag]);
         const pic = list[hashId(s.id) % Math.max(1, list.length)];
         const width = iso ? wide : wide * FLAT;
         const top = pic ? pic.fy * pic.h * (width / pic.w) : 20; // how high the picture reaches over its ground point
-        const mark = s.foe ? "⚔" : s.used ? "" : "?";
+        const mark = s.foe ? "!" : s.used ? "" : "?";
         return (
           <div key={`${s.id}-${iso}`} className="km-site" style={{ left: x, top: y }}>
-            {pic && <div className="km-sitepic" style={pictureStyle(pic, width)} />}
+            {pic && <div className="km-sitepic" style={pictureStyle(country, pic, width)} />}
             <button className="km-sitehit" data-site={s.id} aria-label={s.name} title={s.name} />
             {mark && <b className={s.foe ? "km-sitemark foe" : "km-sitemark"} style={{ top: -top - 14 }} aria-hidden="true">{mark}</b>}
             {picked === s.id && <span className="km-movername">{s.name}</span>}
@@ -62,12 +60,12 @@ export function MapSites({ sites, iso, pt, picked }: { sites: any[]; iso: boolea
 }
 
 /** The picture of one site, `width` pixels wide, for the screen that offers to search it. */
-export function SitePicture({ kind, id, width }: { kind: string; id: string; width: number }) {
+export function SitePicture({ country, kind, id, width }: { country: Country; kind: string; id: string; width: number }) {
   const [pool, tag] = LOOK[kind] || LOOK.cache;
-  const list = pics(pool, [tag]);
+  const list = pics(country, pool, [tag]);
   const pic = list[hashId(id) % Math.max(1, list.length)];
   if (!pic) return null;
-  const style = pictureStyle(pic, width);
+  const style = pictureStyle(country, pic, width);
   return <div className="km-siteshot" style={{ ...style, marginLeft: 0, marginTop: 0 }} />;
 }
 

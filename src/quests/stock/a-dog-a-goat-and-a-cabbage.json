@@ -1,0 +1,85 @@
+{
+  "id": "a-dog-a-goat-and-a-cabbage",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A dog, a goat and a cabbage", "uk": "Пес, коза й капустина" },
+  "asker": { "en": "A ferryman scratching his head", "uk": "Перевізник, що чухає потилицю" },
+  "trouble": {
+    "en": "My boat takes two at a time. I have a man with a dog, a woman with a goat and an old gardener with a cabbage you could hide in, and not one of them will leave another alone on either bank.",
+    "uk": "У мій човен сідає двоє за раз. А тут дядько з псом, тітка з козою й старий городник із капустиною, за якою сховатися можна, і ніхто нікого не лишає самих ні на тому березі, ні на цьому."
+  },
+  "truth": {
+    "en": "The animals get on splendidly. It is the three owners who have quarrelled: they are cousins bound for the same family feast.",
+    "uk": "Тварини між собою ладнають чудово. Посварилися хазяї: вони двоюрідні й поспішають на ту саму родинну гостину."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Three parties stand as far apart as the little landing allows. The ferryman has drawn the old riddle in the mud with his pole and crossed it out twice. The goat is admiring the cabbage.",
+        "uk": "Три партії стоять так далеко одна від одної, як дозволяє причал. Перевізник уже надряпав жердиною на мокрій глині стару загадку і двічі перекреслив. Коза милується капустиною."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the goat across first, by the riddle", "uk": "Спершу перевезти козу, як велить загадка" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "The goat goes gladly. Her mistress will not follow: the gardener sat there last, and his side of the family is catching.", "uk": "Коза йде в човен охоче. Хазяйка впирається: там щойно сидів городник, а вся його гілка роду їй у печінках." }
+        },
+        {
+          "label": { "en": "Bark out who goes with whom", "uk": "Гаркнути, хто з ким пливе" },
+          "approach": "intimidation", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "They obey as far as the gangplank, muttering “just like your mother” at one another.", "uk": "Слухаються аж до сходні, бурмочучи одне одному «вся в тітку»." },
+          "bad": { "en": "All three turn on you, together for the first time that day.", "uk": "Усі троє накидаються на вас, уперше за день дружно." }
+        },
+        { "label": { "en": "Walk upstream and look for a ford", "uk": "Піти вгору берегом шукати броду" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A large bite is now missing from the cabbage. The gardener says it was meant for the feast. The man with the dog and the woman with the goat both look up sharply and ask which feast.",
+        "uk": "У капустині вже зяє чималий надгриз. Городник бідкається, що віз її на гостину. Дядько з псом і тітка з козою разом нашорошуються: на яку це гостину?"
+      },
+      "options": [
+        {
+          "label": { "en": "Creep close while each one grumbles", "uk": "Підкрастися, поки кожен бубонить собі" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "The same aunt, the same table, and an old dispute over which of them was promised her churn.", "uk": "Тітка в усіх одна, стіл один, а гризуться через маслянку, яку вона колись обіцяла невідомо кому." },
+          "bad": { "en": "You tread on the dog's tail, and he tells everyone where you are.", "uk": "Ви наступаєте псові на хвіст, і він доповідає всім, де ви сидите." }
+        },
+        {
+          "label": { "en": "Leave dog and goat together to show them", "uk": "Звести пса з козою хазяям на науку" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The dog lies down and the goat lies against him. The owners have nothing left to point at.", "uk": "Пес лягає, коза вмощується йому під бік. Хазяям нема вже на що кивати." },
+          "bad": { "en": "The goat is delighted with the dog and takes it out on you.", "uk": "Коза така рада псові, що з радощів буцає вас." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The feast is at an aunt's, and the aunt is shared: all three are cousins. It is getting late, and she does not keep supper waiting. The ferryman sits on his upturned bailer. The cousins eye the two places in the boat.",
+      "uk": "Гостина в тітки, і тітка на всіх одна: це двоюрідні. Уже пізно, а вона з вечерею нікого не чекає. Перевізник сів на перекинутий черпак. Родичі міряють очима два місця в човні."
+    },
+    "options": [
+      { "label": { "en": "Call on the old custom: kin carry one load", "uk": "Нагадати звичай: рідня несе гостинець разом" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Ferry them one by one until dark", "uk": "Перевозити по одному до самої ночі" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The man takes one side of the cabbage, the woman the other, and they cross first, with the gardener calling advice from the bank until his turn. Two trips and no quarrel. The goat and the dog swim.",
+      "uk": "Дядько береться за капустину з одного боку, тітка з другого, і пливуть першими, а городник роздає поради з берега, доки не прийде його черга. Дві ходки без жодної сварки. Коза з псом пливуть самі."
+    },
+    "part": {
+      "en": "The last of them lands when the windows are already lit. What is left of the cabbage would fit in a cap. The ferryman shares his fee with you, and the dog escorts the goat up the hill.",
+      "uk": "Останній виходить на берег, коли вже світяться вікна. Від капустини лишилося стільки, що влізе в шапку. Перевізник ділиться з вами платнею, а пес веде козу на пагорб."
+    },
+    "fail": {
+      "en": "Each claims the custom puts his own branch of the family first. The cabbage rolls off the landing and sets out downstream alone, and three cousins and a ferryman blame you.",
+      "uk": "Кожен доводить, що за звичаєм його коліно старше. Капустина скочується з причалу й вирушає за водою сама, а троє родичів і перевізник винуватять вас."
+    },
+    "refused": {
+      "en": "The ford is a long way off. From the next bend you can see the boat crossing with nobody in it but the ferryman and the goat.",
+      "uk": "До броду далеко. З наступного повороту видно, як пливе човен, а в ньому тільки перевізник і коза."
+    }
+  }
+}

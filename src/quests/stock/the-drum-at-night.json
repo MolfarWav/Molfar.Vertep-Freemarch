@@ -1,0 +1,116 @@
+{
+  "id": "the-drum-at-night",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The drum at night", "uk": "Барабан уночі" },
+  "asker": { "en": "An elder who sleeps in his boots", "uk": "Староста, що спить у чоботях" },
+  "trouble": {
+    "en": "Every night our alarm drum beats. Every night we run to the square with pitchforks, and nobody's there. Half the village sleeps in its boots now. Find who's doing it, before we stop running when it's real.",
+    "uk": "Щоночі б'є наш сполошний барабан. Щоночі ми біжимо з вилами на майдан, а там нікого. Пів села вже спить у чоботях. Знайдіть, хто це робить, поки ми не перестали бігти, коли буде по-справжньому."
+  },
+  "truth": {
+    "en": "The watchman's son drums at night to practise the soldiers' marches his father once taught him; he wants to join the army's drummers. The watchman has guessed and keeps quiet, half proud and half afraid of losing him.",
+    "uk": "Сторожів син уночі вправляється у вояцьких маршах, яких колись навчив його батько: хоче піти в барабанщики до війська. Сторож здогадався й мовчить, бо водночас пишається сином і боїться його втратити."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The drum hangs under a little roof in the middle of the square, a pair of sticks on a nail beside it. Grown men doze on the benches around it with their boots on. The watchman, grey and deaf in one ear, swears he walks his rounds all night and hears nothing. With that ear, people say, small wonder.",
+        "uk": "Барабан висить під дашком посеред майдану, поруч на цвяху пара паличок. Довкола на лавах дрімають дорослі чоловіки, не роззуваючись. Сторож, сивий і глухий на одне вухо, божиться, що цілу ніч обходить село й нічого не чує. З таким вухом, кажуть люди, не диво."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the drum and its sticks", "uk": "Оглянути барабан і палички" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The skin is worn pale in one small spot, dead in the middle: whoever beats it hits true every time. The sticks are wrapped in rag, as if somebody tried to be quiet and failed.", "uk": "Шкіра витерта до білого в одній маленькій цятці, точно посередині: хто б'є, той щоразу влучає. Палички обмотані ганчіркою, наче хтось хотів бити тихо, та не вийшло." },
+          "bad": { "en": "You tap the skin to hear it. The drum booms, half the village leaps up with pitchforks, and this time there is somebody on the square: you.", "uk": "Ви стукаєте по шкірі, щоб послухати. Барабан гуде, пів села схоплюється з вилами, і цього разу на майдані таки хтось є: ви." }
+        },
+        {
+          "label": { "en": "Press the watchman about his rounds", "uk": "Допитати сторожа про його обходи" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He gets muddled about which lane he walks first and goes red. “I hear nothing,” he says again, but he glances at his own house as he says it.", "uk": "Він плутається, з якого провулка починає обхід, і червоніє. «Нічого не чую», повторює він, але при цьому зиркає на власну хату." },
+          "bad": { "en": "The old man takes offence on behalf of every watchman alive. The village sides with him: deaf or not, he is their watchman.", "uk": "Старий ображається за всіх сторожів на світі. Село стає на його бік: глухий чи ні, а сторож свій." }
+        },
+        { "label": { "en": "Leave the village to its boots", "uk": "Лишити село спати в чоботях" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night comes, and you hide by the square. Somewhere near midnight the drum speaks: not the alarm but a march, quick and clean, the kind soldiers walk to. The old women say it plays better every night. Then it breaks off on a wrong beat, and somebody hisses a curse.",
+        "uk": "Настає ніч, і ви ховаєтеся біля майдану. Десь опівночі барабан озивається: не сполох, а марш, чистий і швидкий, такий, під який ходять вояки. Баби кажуть, що з кожною ніччю він звучить краще. Потім звук уривається на хибному ударі, і хтось сичить лайку."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep up under the little roof", "uk": "Підкрастися під самий дашок" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "You see him at arm's length: a lanky boy with his tongue out, counting under his breath. He has not seen you and starts the march again from the top.", "uk": "Ви бачите його на відстані руки: довготелесий хлопчина висолопив язика й рахує пошепки. Вас він не помітив і починає марш спочатку." },
+          "bad": { "en": "A board creaks under you. The drumming stops, a shadow drops the sticks and goes over the fence like a cat, and you catch your shin on the bench.", "uk": "Під вами рипить дошка. Барабан замовкає, тінь кидає палички й перелітає через тин, як кіт, а ви ще й б'єтеся гомілкою об лаву." }
+        },
+        {
+          "label": { "en": "Hang a bucket of water over the drum", "uk": "Підвісити над барабаном відро з водою" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "The bucket tips on the third beat. In the middle of the square stands a wet and deeply offended boy, still holding the sticks.", "uk": "Відро перекидається на третьому ударі. Посеред майдану стоїть мокрий і дуже ображений хлопець, і палички досі в руках." },
+          "bad": { "en": "The bucket tips too early, onto the elder, who came to see how you were getting on. While you dry him, the drum starts again as if nothing had happened.", "uk": "Відро перекидається зарано, просто на старосту, що прийшов глянути, як ви тут. Поки ви його витираєте, барабан знову б'є, наче нічого й не сталося." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "The shadow does not run out of the village but down the lane, straight to the watchman's hut, and the door closes softly behind it. A moment later the watchman comes out on the porch in his nightshirt and asks loudly, much too loudly, what all the noise is about.",
+        "uk": "Тінь тікає не з села, а провулком, просто до сторожевої хати, і двері за нею тихенько зачиняються. За мить на ґанок виходить сторож у самій сорочці й голосно, аж надто голосно, питає, що тут за гамір."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock and ask to see his son", "uk": "Постукати й попросити показати сина" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The watchman holds the door a long time, then steps aside. His son sits on the bench with the rag from the sticks still round his wrist, and does not lie.", "uk": "Сторож довго тримає двері, тоді відступає. Син сидить на лаві, на зап'ястку ще ганчірка з паличок, і не бреше." }
+        },
+        {
+          "label": { "en": "Climb in at the back window", "uk": "Залізти через заднє вікно" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Inside stands a drum made of a sieve and a pig's bladder, and a boy's feet stick out from under the bed. On the wall hangs his father's old army belt.", "uk": "У хаті стоїть барабан, зроблений із решета й свинячого міхура, а з-під ліжка стирчать ноги хлопця. На стіні висить батьків старий вояцький пояс." },
+          "bad": { "en": "The window is small and you are not. The watchman finds you wedged halfway and is terribly kind about it, and that is worse.", "uk": "Вікно маленьке, а ви ні. Сторож знаходить вас застряглими на півдорозі й поводиться дуже чемно, а це ще гірше." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The drummer turns out to be the watchman's son, a lanky boy with blisters on his palms. He begs you not to tell his father. When recruiters pass this way, he says, they take drummers too, and he has to be the best, or they will laugh at him.",
+        "uk": "Барабанщиком виявляється сторожів син, довготелесий хлопчина з мозолями на долонях. Він благає не казати батькові. Коли тут проходять вербувальники, каже він, то беруть і барабанщиків, і він мусить бути найкращим, бо інакше з нього сміятимуться."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him to play the whole march for you", "uk": "Попросити його зіграти марш до кінця" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "He plays it through without one wrong beat, then looks at you as if you were the recruiters. Somewhere in the dark a window opens, and someone listens instead of shouting.", "uk": "Він вибиває марш до кінця без жодного хибного удару й дивиться на вас, наче ви й є вербувальники. Десь у темряві відчиняється вікно, і хтось слухає, замість кричати." }
+        },
+        {
+          "label": { "en": "Get out of him who taught him that march", "uk": "Випитати, хто навчив його цього маршу" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "His father did, he admits, years ago, with spoons on the table. The old man was a drummer himself, before the ear.", "uk": "Батько, зізнається він, ще давно, ложками по столу. Старий і сам був барабанщиком, поки не оглух на вухо." },
+          "bad": { "en": "He shuts like a box. One more question, and he will beat the alarm himself, and the village will come running at you.", "uk": "Він закривається, як скриня. Ще одне запитання, і він сам ударить на сполох, а збігатимуться вже на вас." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The whole village gathers on the square in boots and nightshirts, carrying pitchforks out of habit. The boy stands by the drum with the sticks, and the watchman stands behind him, staring at the ground. Nobody knows yet whether to scold or to listen.",
+      "uk": "Усе село сходиться на майдан, у чоботях і сорочках, із вилами за звичкою. Хлопець стоїть біля барабана з паличками, а за ним сторож, утупившись у землю. Ніхто ще не знає, сварити чи слухати."
+    },
+    "options": [
+      { "label": { "en": "Speak for the boy before the whole village", "uk": "Заступитися за хлопця перед усім селом" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Lock up the drum and give the sticks to the elder", "uk": "Замкнути барабан, а палички віддати старості" }, "kind": "safe" },
+      { "label": { "en": "Tell the elder the watchman did it, and take the fee", "uk": "Сказати старості, що це сторож, і взяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You speak, the boy plays, and the village hears him out in its nightshirts. They agree he may drum once a day, at noon, as loud as he likes, and his father will teach him the rest. The elder pays you and says he will sleep barefoot tonight.", "uk": "Ви говорите, хлопець грає, і село в нічних сорочках дослуховує до кінця. Домовляються, що він битиме в барабан раз на день, опівдні, хоч як голосно, а решти навчить батько. Староста платить вам і каже, що сьогодні спатиме босим." },
+    "part": { "en": "The drum is locked and the sticks go into the elder's chest. The village sleeps barefoot again. The boy drums on his knees now, very quietly, and the elder pays you a little less: there is no culprit to show.", "uk": "Барабан замикають, палички ховають у старостину скриню. Село знову спить босоніж. Хлопець тепер вибиває марш на колінах, зовсім тихо, а староста платить трохи менше: показати ж нема кого." },
+    "fail": { "en": "Your speech wakes the dogs and nobody else. The boy throws down the sticks and runs off, and the watchman goes after him without a word. The village blames you for another lost night, and the elder pays nothing.", "uk": "Ваша промова будить собак, і більше нікого. Хлопець кидає палички й тікає, а сторож мовчки йде за ним. Село звинувачує вас у ще одній утраченій ночі, і староста нічого не платить." },
+    "dark": { "en": "The elder believes you: who else is on the square at night? The watchman is turned out of his post, and his son stops drumming. You take your fee and go, and the village sleeps very soundly. Too soundly, if anything comes.", "uk": "Староста вам вірить: хто ж іще вночі буває на майдані? Сторожа проганяють із посади, а син більше не грає. Ви берете плату й ідете, а село спить дуже міцно. Аж надто міцно, якщо раптом що." },
+    "refused": { "en": "You leave before dark. Behind you, as soon as night falls, a march rolls out over the roofs, a little better than yesterday's, and the pitchforks run to meet it.", "uk": "Ви йдете ще до темряви. Позаду, щойно западає ніч, над стріхами котиться марш, трохи кращий за вчорашній, і вила біжать йому назустріч." }
+  }
+}

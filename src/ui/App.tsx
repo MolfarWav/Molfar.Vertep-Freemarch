@@ -25,6 +25,7 @@ import { CampScene } from "@/ui/camp/CampScene";
 import { MorningCard } from "@/ui/camp/MorningCard";
 import { HeroView, PersonWindow } from "@/ui/hero/HeroView";
 import { Icon } from "@/ui/icons";
+import { downloadRoleplayPackage } from "@/ui/export-roleplay";
 import { Dock, Hud, type Section } from "@/ui/Hud";
 import { MapBoard } from "@/ui/MapBoard";
 import { PlacePop } from "@/ui/PlacePop";
@@ -207,11 +208,24 @@ function Settings() {
   );
 }
 
-// More: Settings, the saved worlds and a new world. Leaving for either saves this world and keeps it (several worlds side by side), so nothing asks first. A bottom sheet on a phone, a small card above the dock on desktop.
+// More: Settings, the saved worlds, a new world and the export to Roleplay. Leaving for either saves this world and keeps it (several worlds side by side), so nothing asks first. A bottom sheet on a phone, a small card above the dock on desktop.
 function MoreMenu({ onClose }: { onClose: () => void }) {
   const t = useT();
   const [settings, setSettings] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportNote, setExportNote] = useState("");
   const box = useRef<HTMLDivElement>(null);
+  const exportNow = async () => {
+    setExporting(true);
+    setExportNote("");
+    try {
+      await downloadRoleplayPackage();
+    } catch (e) {
+      setExportNote(t("hero.export.failed", { why: String((e as Error)?.message || e) }));
+    } finally {
+      setExporting(false);
+    }
+  };
   useEffect(() => {
     const before = document.activeElement as HTMLElement | null;
     box.current?.focus();
@@ -234,7 +248,12 @@ function MoreMenu({ onClose }: { onClose: () => void }) {
             <span className="km-ico"><Icon name="newworld" /></span>
             <span>{t("log.newWorld")}</span>
           </button>
+          <button className="km-tile" data-h="export" disabled={exporting} title={t("hero.export.how")} onClick={() => void exportNow()}>
+            <span className="km-ico"><Icon name="export" /></span>
+            <span>{exporting ? t("hero.export.busy") : t("hero.export.go")}</span>
+          </button>
         </div>
+        {exportNote && <p className="km-note">{exportNote}</p>}
         {settings && <Settings />}
       </div>
     </div>

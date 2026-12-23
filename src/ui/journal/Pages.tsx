@@ -41,6 +41,7 @@ export function Pages({ bar, paged, reset = "", children }: { bar?: ReactNode; p
   };
   const keys = (e: KeyboardEvent) => {
     if (!paged || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+    if (/^(INPUT|TEXTAREA)$/.test((e.target as HTMLElement).tagName)) return; // the arrows move the caret there
     e.preventDefault();
     turn(e.key === "ArrowRight" ? 1 : -1);
   };

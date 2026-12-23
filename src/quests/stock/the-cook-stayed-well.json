@@ -1,0 +1,184 @@
+{
+  "id": "the-cook-stayed-well",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The cook stayed well", "uk": "Куховарка не захворіла" },
+  "asker": { "en": "The host of a feast", "uk": "Господар бенкету" },
+  "trouble": {
+    "en": "After my feast half the village is ill, and I can hardly sit up myself. And the cook is as well as ever! We locked her in the cellar, and she shouts that it is my own fault. Prove that she poisoned us. Or that she didn't, only be quick.",
+    "uk": "Після мого бенкету лежить пів села, і я сам ледве сиджу. А куховарці хоч би що! Замкнули її в льоху, а вона гукає звідти, що я сам винен. Доведіть мені, що це вона отруїла. Або що не вона, тільки швидше."
+  },
+  "truth": {
+    "en": "It was a copper cauldron whose tin has worn off: the sauce stood in it overnight. The cook never eats what has stood in it, and she had told the host about the tin.",
+    "uk": "Усіх отруїв мідний казан, з якого злізла полуда: соус простояв у ньому ніч. Куховарка такого ніколи не їсть, а про полуду вона господареві казала."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The host receives you sitting over a bucket, green in the face, in his best coat. The feast was for his daughter's betrothal. Guests groan along the benches. “Everybody ate, everybody is ill,” he says. “And the cook is well, with cheeks like apples. She's in the cellar. Prove that it was her.” Then he begs your pardon, bends down, and for a while there is no more talk.",
+        "uk": "Господар приймає вас, сидячи над відром, зелений, у святковому каптані. Він заручав доньку. По лавах стогнуть гості. «Усі їли, усі лежать», каже він. «А куховарка здорова, щоки як яблука. Сидить у льоху. Доведіть, що це вона». Тоді просить вибачити, нахиляється, і розмова на якийсь час уривається."
+      },
+      "options": [
+        {
+          "label": { "en": "Examine the sick", "uk": "Оглянути хворих" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "It is the same with all of them: cramps, and a taste as if they had been sucking a copper. Nobody is dying, though three are making their wills.", "uk": "У всіх одне: крутить живіт, а в роті смак, ніби смоктали мідяк. Не помирає ніхто, хоч заповіти складають уже троє." },
+          "bad": { "en": "Each demands to be seen first. One has you by the collar, and another is sick on your boots.", "uk": "Кожен вимагає, щоб почали з нього. Один тримає вас за комір, а другому стає зле просто на ваші чоботи." }
+        },
+        {
+          "label": { "en": "Ask what the cook might want revenge for", "uk": "Спитати, за що куховарка могла мститися" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "The host thinks hard. He was late with her wages, she has only one helper, and that one a child. And she was always asking for something. For what, he did not listen.", "uk": "Господар довго згадує. Платню затримав, помічниця в неї одна, та й та мала. І ще вона весь час чогось просила. Чого саме, він не слухав." },
+          "bad": { "en": "“So you're on her side?” shouts the host, and it makes him worse. From under their wet towels the guests give you ugly looks.", "uk": "«То ви за неї?» кричить господар, і йому гіршає. Гості дивляться на вас з-під мокрих рушників дуже недобре." }
+        },
+        { "label": { "en": "Wish them good health and eat nothing here", "uk": "Побажати здоров'я й нічого тут не їсти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the cellar the cook sits on a cabbage barrel, hands on hips. “I told him!” she thunders as soon as the door creaks. “A hundred times I told him! And he says: later, later. Well, this is later.” What it was that she told him she will not explain. Let him remember, he is a grown man.",
+        "uk": "У льоху на діжці з капустою сидить куховарка, руки в боки. «Казала я йому!» гримить вона, щойно рипнули двері. «Сто разів казала! А він усе: потім, потім. От і маєш своє потім». Що саме казала, вона не пояснює. Хай сам згадає, не маленький."
+      },
+      "options": [
+        {
+          "label": { "en": "Hear out everything she ever told him", "uk": "Вислухати все, про що вона казала господареві" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The chimney smokes. The knives are blunt. The cat steals. The pots want tinning. The onions are rotten. The girl is half asleep. She counts on her fingers and starts again twice.", "uk": "Комин димить. Ножі тупі. Кіт краде. Казани лудити пора. Цибуля гнила. Помічниця спить на ходу. Вона загинає пальці й двічі починає спочатку." }
+        },
+        {
+          "label": { "en": "Get her a warm shawl and something to eat", "uk": "Дістати їй теплу хустку й щось поїсти" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "She wraps herself up and chews. “I only eat things fresh,” she says with her mouth full. “What has slept in the pot is for my betters.”", "uk": "Вона кутається й жує. «Я їм тільки свіже», каже вона з повним ротом. «Що в казані переночувало, те хай пани їдять»." }
+        },
+        {
+          "label": { "en": "Threaten her with the court if she keeps silent", "uk": "Пригрозити судом, якщо мовчатиме" },
+          "approach": "intimidation", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "“Then try me! And call my kitchen as a witness, it will tell you everything.” The cook says it in anger, but without fear.", "uk": "«То судіть! І кухню мою в свідки покличте, вона все скаже». Говорить куховарка сердито, але без страху." },
+          "bad": { "en": "A cabbage comes flying at you. The cook has a good aim: she has practised for years on the cat.", "uk": "У вас летить капустина. Цілить куховарка добре: багато років тренувалася на котові." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The kitchen is just as it was left: hills of bowls, half a roast sheep, cauldrons with the last of a sour sauce, bunches of herbs under the beam. The cook's little helper scrubs the floor and sniffs. On the threshold sits the cat, sleek and healthy, waiting for the first person to turn away from the table.",
+        "uk": "На кухні все так, як покинули: гори мисок, пів барана, казани з рештками кислого соусу, пучки зілля під сволоком. Мала помічниця шурує підлогу й схлипує. На порозі сидить кіт, гладкий і здоровий, і чекає, хто перший відвернеться від столу."
+      },
+      "options": [
+        {
+          "label": { "en": "Sort through the herbs and taste them", "uk": "Перебрати й покуштувати зілля" },
+          "approach": "herbalism", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "Dill, thyme, lovage. The most dreadful thing here is some old mint. Nobody was poisoned with herbs.", "uk": "Кріп, чебрець, любисток. Найстрашніша тут хіба стара м'ята. Зіллям нікого не труїли." },
+          "bad": { "en": "One little root turns out to be horseradish, and a fierce one. You have found no poison, but you have tears enough for everybody.", "uk": "Один корінець виявляється хроном, і то сердитим. Отрути ви так і не знайшли, зате сліз вистачить на всіх." }
+        },
+        {
+          "label": { "en": "Offer the cat the leavings and watch", "uk": "Пригостити кота рештками й подивитися" },
+          "approach": "bestiary", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "The mutton he eats. The bowl he licks. From the sauce in the copper cauldron he goes away sideways, shaking a paw.", "uk": "Барана кіт їсть. Миску облизує. Від соусу з мідного казана відходить боком і трусить лапою." },
+          "bad": { "en": "The cat grabs a whole leg of mutton and makes off past the sick. All that the guests see is you running after it, and they ask if you are quite well.", "uk": "Кіт хапає цілу баранячу ногу й тікає повз хворих. Гості бачать тільки, як ви за ним женетеся, і питають, чи все в вас гаразд." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There is banging at the cellar. The bridegroom's father, who feels a little better, has brought his kin, and they have decided to duck the poisoner in the pond. They are pale, some hold their bellies and some hold each other, but they are already forcing the door. From below the cook advises them to wash themselves first.",
+        "uk": "Біля льоху гуркочуть. Сват, якому трохи полегшало, привів рідню, і вони вирішили скупати отруйницю в ставку. Стоять бліді, хто тримається за живіт, хто за сусіда, але двері вже виважують. Знизу куховарка радить їм спершу вмитися самим."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand in the doorway and order them all to go", "uk": "Стати у дверях і наказати всім розійтися" },
+          "approach": "leadership", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "They obey, having no strength to argue. The bridegroom's father sits down on the step and says that he will wait here, but sitting.", "uk": "Вас слухаються, бо сперечатися нема сили. Сват сідає на поріг і каже, що почекає тут, але сидячи." },
+          "bad": { "en": "“And who are you?” asks the father, and pushes you in the chest. The doorpost is hard. The door is saved only because he feels ill again.", "uk": "«А ви хто такі?» питає сват і штовхає вас у груди. Одвірок твердий. Двері цілі лише тому, що сватові знову зле." }
+        },
+        {
+          "label": { "en": "Say that the same sauce is standing down there", "uk": "Сказати, що там унизу стоїть той самий соус" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The crowd falls back as from a fire. Some are running already, and not from fear.", "uk": "Юрба відступає, як від пожежі. Дехто вже й біжить, і не від страху." },
+          "bad": { "en": "The father turns paler still, and then says that for such a sauce she must be ducked twice. He looks at you as if you had helped to stir it.", "uk": "Сват блідне, а тоді каже, що за такий соус її треба скупати двічі. На вас він дивиться як на помічника." }
+        }
+      ]
+    },
+    {
+      "only_if": "won",
+      "scene": {
+        "en": "It is quiet at last, and the little helper comes up to you, twisting a rag. “It was me,” she whispers. “There were no clean jugs, so I left the sauce in the copper cauldron overnight. She told me never to. She said it was red inside, the tin's gone. And I thought it was meant to be red, being copper.”",
+        "uk": "Стало тихо, і до вас підходить помічниця, мнучи ганчірку. «То я», шепоче вона. «Чистих глеків не було, то я лишила соус на ніч у мідному казані. А вона не веліла. Казала, він усередині вже червоний, полуда злізла. А я думала, він і має бути червоний, він же мідний»."
+      },
+      "options": [
+        {
+          "label": { "en": "Rub the bottom of the cauldron with a rag", "uk": "Потерти дно казана ганчіркою" },
+          "approach": "lore", "stake": "wound", "gives": "truth", "risks": "tired",
+          "good": { "en": "The rag turns green. There is no tin left on the bottom at all, only bare copper, and something sour stood on it all night.", "uk": "Ганчірка зеленіє. Полуди на дні не лишилося зовсім, гола мідь, а кисле стояло на ній цілу ніч." },
+          "bad": { "en": "You rub with such zeal that the cauldron rolls over on your foot. It is heavy even when empty.", "uk": "Ви трете так завзято, що казан перекидається вам на ногу. Порожній він теж важкий." }
+        },
+        {
+          "label": { "en": "Calm her down and ask her to say it aloud", "uk": "Заспокоїти її й попросити повторити вголос" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She tries it on the cat first. The second time there are no tears, and the third time she even shows where the cauldron stood.", "uk": "Спершу вона пробує на котові. Вдруге виходить уже без сліз, а втретє вона навіть показує, де стояв казан." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The crowd is still humming at the door when something crashes in the kitchen. A copper cauldron rolls out to your very feet, and the little helper runs after it. The tin has worn off: inside it is not white but red, with a green line round the edge. “She told me never to leave things in it overnight,” says the girl, and sits down on the floor. “And I did.”",
+        "uk": "Юрба ще гуде під дверима, коли на кухні щось гуркоче. Просто вам під ноги викочується мідний казан, а за ним вибігає помічниця. Полуда з нього злізла: усередині він не білий, а червоний, із зеленою смужкою по краю. «Вона не веліла лишати в ньому на ніч», каже мала й сідає на підлогу. «А я лишила»."
+      },
+      "options": [
+        {
+          "label": { "en": "Match the green line with the guests' illness", "uk": "Порівняти зелену смужку з хворобою гостей" },
+          "approach": "healing", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Copper in the mouth, green on the cauldron, and the sauce was sour. It fits so simply that it is almost a pity.", "uk": "Мідь у роті, зелень на казані, а соус був кислий. Складається так просто, що аж прикро." },
+          "bad": { "en": "To make sure, you try it with your tongue. Now you know that taste too, and so does your belly.", "uk": "Щоб перевірити, ви пробуєте на язик. Тепер ви теж знаєте цей смак, і ваш живіт теж." }
+        },
+        {
+          "label": { "en": "Show the cauldron to the bridegroom's father", "uk": "Показати казан свату" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "He scrapes the bottom with a fingernail and looks at the nail for a long time. “My wife's mother had one like that,” he says at last. “Had.”", "uk": "Сват колупає дно нігтем і довго дивиться на ніготь. «У моєї тещі був такий», каже він нарешті. «І теща була»." },
+          "bad": { "en": "He says it is shameful to blame the dishes. His kin nod, and everybody is ashamed of you.", "uk": "Сват каже, що перекладати вину на посуд соромно. Рідня киває, і всім навколо стає соромно за вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cook is brought up. She sees the cauldron, then the host, and becomes very quiet. “The tinker came by twice,” she says. “I asked you both times. Do you remember what you said?” The host studies the ceiling. The guests stop groaning, so as to hear better.",
+        "uk": "Куховарку виводять нагору. Вона бачить казан, тоді господаря і стає дуже тихою. «Лудильник проїжджав двічі», каже вона. «Я обидва рази просила. Пам'ятаєш, що ти сказав?» Господар вивчає стелю. Гості перестають стогнати, щоб краще чути."
+      },
+      "options": [
+        {
+          "label": { "en": "Set to work with her to nurse the sick", "uk": "Узятися разом із нею відпоювати хворих" },
+          "approach": "herbalism", "stake": "standing", "gives": "deal", "risks": "tired",
+          "good": { "en": "She boils oat gruel in a clay pot, and you carry it round. Nobody is afraid to take it from her hands now, and some ask for more.", "uk": "Вона варить кисіль у глиняному горщику, ви носите. Брати з її рук уже ніхто не боїться, а дехто просить добавки." },
+          "bad": { "en": "The gruel burns, and the sick take it for a second attempt. Two crawl under a bench to hide, and the others stare at you.", "uk": "Кисіль пригорає, і хворі впізнають у ньому нову спробу. Двоє лізуть ховатися під лаву, а решта дивиться на вас." }
+        },
+        {
+          "label": { "en": "Reckon aloud what the tinning would have cost", "uk": "Порахувати вголос, скільки коштувала б полуда" },
+          "approach": "haggling", "stake": "time", "gives": "opened", "risks": "sour",
+          "good": { "en": "The tinker would have taken less than was spent on buckets and towels alone. The host counts along with you, and his lips move.", "uk": "Лудильник узяв би менше, ніж пішло на самі відра й рушники. Господар рахує разом із вами, і губи в нього ворушаться." },
+          "bad": { "en": "The host hears only that somebody wants money from him again. He clutches at his purse and his belly at once.", "uk": "Господареві чути одне: з нього знову правлять гроші. Він хапається за гаманець і за живіт одразу." }
+        },
+        {
+          "label": { "en": "Go through the list she gave you in the cellar", "uk": "Перелічити йому все, що вона казала в льоху" },
+          "stake": "time", "gives": "truth", "needs": "heard",
+          "good": { "en": "You count on your fingers, as she did: chimney, knives, cat, pots. At the pots the host says, very low: “She did.” But the bridegroom's father hears it.", "uk": "Ви загинаєте пальці, як вона: комин, ножі, кіт, казани. На казанах господар тихо каже: «Було». Але сват чує." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bridegroom's father leans on the table with both fists. “So who poisoned us?” he asks. “Her, the cauldron or you?” The host opens his mouth and looks at you with hope. The cook looks at you too, but without any: she has worked here a long time.",
+      "uk": "Сват упирається кулаками в стіл. «То хто нас потруїв?» питає він. «Вона, казан чи ти?» Господар розтуляє рота й дивиться на вас із надією. Куховарка теж дивиться, тільки без надії: вона служить тут давно."
+    },
+    "options": [
+      { "label": { "en": "Tell them all that she asked and he did not listen", "uk": "Сказати при всіх, що вона просила, а він не слухав" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Blame it all on the cauldron and free the cook", "uk": "Звалити все на казан і відпустити куховарку" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The host has to own it himself, and three times, as those at the back did not catch it. The bridegroom's father laughs for a long while, holding his belly, and the betrothal stands. The tinker has been sent for. The cook is paid extra for the cellar, and you for your wits. She gives you a pie for the road and shows you what she baked it in: clay.", "uk": "Господар мусить визнати це сам, і тричі, бо задні не розчули. Сват довго сміється, тримаючись за живіт, і заручин не скасовує. По лудильника вже послали. Куховарці доплачують за льох, а вам за розум. На дорогу вона дає вам пиріг і показує, у чому пекла: у глині." },
+    "part": { "en": "All agree that the cauldron is to blame, since it does not argue. The cook takes her knives and goes where people listen. The host pays you and asks if you happen to know another one. The cauldron is thrown out in the yard, and the cat makes a wide circle round it.", "uk": "Усі погоджуються, що винен казан, бо він не сперечається. Куховарка забирає свої ножі й іде туди, де слухають. Господар платить вам і питає, чи не знаєте ви, бува, іншої. Казан викидають надвір, і кіт обходить його десятою дорогою." },
+    "fail": { "en": "The host says that it is a good cauldron, his grandfather's, and that is that. The bridegroom's father says that the betrothal is off, and that is that too. Everyone who can stand joins in. The cook walks through the middle of it with her knives under her arm, and nobody dares to stop her. You are shown the door.", "uk": "Господар каже, що казан добрий, дідівський, і крапка. Сват каже, що заручин не буде, і теж крапка. Сваряться всі, хто може стояти. Куховарка проходить крізь них із ножами під пахвою, і ніхто не наважується її спинити. Вам показують на двері." },
+    "refused": { "en": "From the windows comes a groaning in several voices, and from the cellar a song, loud and cheerful. As far as you can make out, it is about how she told him so.", "uk": "З вікон чути стогін у кілька голосів, а з льоху спів, бадьорий і гучний. Скільки можна розібрати, пісня про те, що вона ж казала." }
+  }
+}

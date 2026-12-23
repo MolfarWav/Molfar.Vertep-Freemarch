@@ -1,0 +1,240 @@
+{
+  "id": "the-last-seat-on-the-cart",
+  "size": "trifle",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "Five fares, four seats",
+    "uk": "П'ятеро на чотири місця"
+  },
+  "asker": {
+    "en": "A carter clutching a list",
+    "uk": "Візник зі списком у кулаку"
+  },
+  "trouble": {
+    "en": "Five have paid, there are four seats, and the axle is groaning. Somebody gets down here. Each of them has a splendid reason why it can't be them. You pick one, you're strangers, you're fair.",
+    "uk": "Заплатили п'ятеро, а місць чотири, ще й вісь стогне. Хтось мусить злізти тут. У кожного чудова причина, чому не він. Виберіть ви: ви люди сторонні, вам нема за кого тягнути руку."
+  },
+  "truth": {
+    "en": "The carter sold one seat twice. And one passenger, a young man going to an arranged wedding, is praying that somebody will tell him to stay.",
+    "uk": "Візник двічі продав одне місце. А один із пасажирів, парубок, що їде на змовлене весілля, молиться, щоб хтось звелів йому лишитися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A cart sags by the roadside. On it: a beekeeper with a humming sack, a toothless granny with a goose basket, a tanner, a pedlar sitting on an iron-bound trunk, and a young man in squeaking new boots. Nobody will get down.",
+        "uk": "На узбіччі осів віз. На ньому пасічник із гудючим мішком, беззуба бабуся з гускою в кошику, чинбар, крамар верхи на кованій скрині й парубок у нових рипучих чоботях. Злазити не хоче ніхто."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Hear out all their reasons in turn",
+            "uk": "Вислухати по черзі всі причини"
+          },
+          "stake": "time",
+          "gives": "heard",
+          "good": {
+            "en": "Bees spoil, goose pines, hides stink if late, trunk cannot be left. The lad says only that he supposes he is expected.",
+            "uk": "Бджоли запаряться, гуска засумує, шкури засмердяться, скриню не кинеш. А парубок тільки каже, що на нього ніби чекають."
+          }
+        },
+        {
+          "label": {
+            "en": "Judge by the ruts whether the axle is at fault",
+            "uk": "Глянути по коліях, чи винна вісь"
+          },
+          "approach": "hunting",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "The ruts run even the whole way. That axle has borne worse, and recently. It is the carter who groans.",
+            "uk": "Колії всю дорогу рівні. Ця вісь возила й не таке, причому нещодавно. Стогне тут хіба візник."
+          },
+          "bad": {
+            "en": "You walk back a long way bent double and find that carts leave ruts.",
+            "uk": "Ви довго йдете назад, зігнувшись у три погибелі, і виявляєте, що від возів лишаються колії."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell them to draw their own straws",
+            "uk": "Порадити їм самим тягти соломинки"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Weight is the next question. The tanner says the pedlar's trunk is as heavy as two grannies. The granny objects to being a unit. The pedlar clasps the lid with both knees and says it holds feathers.",
+        "uk": "Далі про вагу. Чинбар каже, що крамарева скриня важить, як дві бабусі. Бабуся заперечує, щоб нею міряли. Крамар обхоплює віко колінами й запевняє, що там пір'я."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Peek under the lid while they squabble",
+            "uk": "Зазирнути під віко, поки гиркаються"
+          },
+          "approach": "stealth",
+          "stake": "wound",
+          "gives": "opened",
+          "risks": "noticed",
+          "good": {
+            "en": "Whetstones, packed to the brim. You remark under your breath on these heavy feathers, and the pedlar agrees to drag half of them behind on a hurdle.",
+            "uk": "Точильні камені по самі вінця. Ви стиха зауважуєте, що пір'я нині важке, і крамар згоджується половину тягти за возом волоком."
+          },
+          "bad": {
+            "en": "Down slams the lid on your fingers, with all the weight of the feathers.",
+            "uk": "Віко падає вам на пальці з усією вагою того пір'я."
+          }
+        },
+        {
+          "label": {
+            "en": "Loom over the pedlar until he opens it",
+            "uk": "Нависнути над крамарем, доки не відімкне"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "sour",
+          "good": {
+            "en": "Whetstones. He mumbles, gets off and ties half of them under the cart in a sling. The axle has nothing to say.",
+            "uk": "Точильні камені. Він мимрить, злазить і половину прилаштовує під возом у ряднині. Вісь мовчить."
+          },
+          "bad": {
+            "en": "He screams “robbery” with such skill that the bees come out to see.",
+            "uk": "Він так майстерно горлає «грабують!», що бджоли вилазять подивитися."
+          }
+        },
+        {
+          "label": {
+            "en": "Judge the luggage by its noises",
+            "uk": "Визначити поклажу на слух"
+          },
+          "approach": "bestiary",
+          "stake": "wound",
+          "gives": "inside",
+          "risks": "shaken",
+          "good": {
+            "en": "A young swarm, light as bread, and a goose that is mostly noise. Living things are not your trouble. The fifth seat is.",
+            "uk": "Молодий рій, легкий, мов паляниця, і гуска, з якої самого галасу. Живність тут ні до чого. Річ у п'ятому місці."
+          },
+          "bad": {
+            "en": "The goose takes the examination personally and returns the favour.",
+            "uk": "Гуска сприймає огляд близько до серця й відповідає тим самим."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Loaded or lighter, there are still five and four. The carter blames the axle once more and holds his list very close to his chest. The young man has wandered off to look at a thistle with enormous care.",
+        "uk": "Легший віз чи важчий, а людей п'ятеро на чотири місця. Візник знов нарікає на вісь і тулить список до грудей. Парубок відійшов і надзвичайно уважно вивчає будяк."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Make the carter hold up that list",
+            "uk": "Змусити візника показати список"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "rift",
+          "good": {
+            "en": "Fourth seat: the granny. Fourth seat again, lower down, in fresher ink: the tanner. The carter studies the sky.",
+            "uk": "Четверте місце: бабуся. Нижче свіжішим чорнилом знову четверте: чинбар. Візник пильно роздивляється небо."
+          },
+          "bad": {
+            "en": "He stuffs it in his mouth up to the fold and speaks of the axle round the edges.",
+            "uk": "Він пхає список до рота по самий згин і крізь нього торочить про вісь."
+          }
+        },
+        {
+          "label": {
+            "en": "Join the lad and ask about his thistle",
+            "uk": "Підійти до парубка й спитати про будяк"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "His father and hers shook on it over a calf. He has met her once. She seemed, he says, as sorry as he was.",
+            "uk": "Батьки вдарили по руках, обмиваючи теля. Дівчину він бачив раз. Здається, каже, їй було так само прикро."
+          }
+        },
+        {
+          "label": {
+            "en": "Read where his boot prints keep turning",
+            "uk": "Прочитати, куди завертають його сліди"
+          },
+          "approach": "hunting",
+          "stake": "wound",
+          "gives": "lead",
+          "risks": "noticed",
+          "good": {
+            "en": "Round the cart, then a few paces homeward, then back, over and over. His feet have voted.",
+            "uk": "Довкола воза, тоді кілька кроків у бік дому й назад, і так знову й знову. Ноги вже проголосували."
+          },
+          "bad": {
+            "en": "He sees you crawling after him and hurries aboard, looking more bridegroom than ever.",
+            "uk": "Він бачить, що ви повзете за ним, і квапливо лізе на віз, жених женихом."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The carter picks up his reins and says the next word is final. Five faces turn to you. The young man's is the only one that looks hopeful when your eye falls on him.",
+      "uk": "Візник бере віжки й каже, що наступне слово останнє. П'ять облич повертаються до вас. І тільки парубкове світлішає, коли ваш погляд спиняється на ньому."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Order the lad down, loud enough to quote",
+          "uk": "Гаркнути на парубка, щоб злазив, і щоб чули вдома"
+        },
+        "kind": "risk",
+        "approach": "intimidation"
+      },
+      {
+        "label": {
+          "en": "Hold out five straws and let luck rule",
+          "uk": "Дати тягти п'ять соломинок, як випаде"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Sell the seat again, to whoever pays you most",
+          "uk": "Віддати місце тому, хто більше дасть вам"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“Off!” you roar, and no father could argue with that. The lad leaps down, radiant and pretending to protest. The carter, spared a refund, shares the fare with you, and the boots squeak away homeward.",
+      "uk": "«Геть із воза!» гаркаєте ви, і з таким жоден батько не посперечається. Парубок зіскакує, сяє й удає обурення. Візник, не мусячи вертати гроші, ділиться з вами, а чоботи рипають у бік дому."
+    },
+    "part": {
+      "en": "In the end it is the tanner who climbs down, cursing all the way to the ditch, with half his fare handed back. The cart creaks off with a silent bridegroom. The carter pays you something for doing the dirty work.",
+      "uk": "Зрештою злазить чинбар: кляне все до самої канави, хоч половину грошей йому й вертають. Віз рипить далі з мовчазним женихом. Візник платить вам дещицю за те, що взяли гріх на себе."
+    },
+    "fail": {
+      "en": "Your shout frightens the horse, the cart bolts with all five, and the axle gives way at the first bend. Everyone agrees whose fault that was. The carter does not offer a copper.",
+      "uk": "Від вашого крику кінь рве з місця з усіма п'ятьма, і на першому ж повороті вісь таки ламається. Хто винен, вони вирішують одностайно. Візник не дає ні шеляга."
+    },
+    "dark": {
+      "en": "The seat goes to the deepest pocket, and you keep what came out of it. The granny, who could pay nothing more, is set down in the road with her goose. She has a long memory and a wide acquaintance.",
+      "uk": "Місце дістається тому, хто найщедріше сипнув вам у жменю. Бабусю з гускою, якій доплатити нічим, висаджують серед дороги. Пам'ять у неї довга, а знайомих пів округи."
+    },
+    "refused": {
+      "en": "Behind you the argument starts over from the beginning, this time with the bees taking part.",
+      "uk": "За спиною суперечка заходить на друге коло, тепер уже за участю бджіл."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "id": "the-runaway-grindstone",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The runaway grindstone", "uk": "Камінь, що втік" },
+  "asker": { "en": "A travelling knife-grinder", "uk": "Мандрівний точильник" },
+  "trouble": {
+    "en": "My grindstone has run away. Round, as big as a washtub. It jumped off the axle at the very top of the hill, cleared the ditch and was gone. Without it I am a man with a stick. Help me catch it!",
+    "uk": "У мене втік точильний камінь. Круглий, завбільшки з діжу. На самому горбі зіскочив з осі, перестрибнув рівчак, і тільки його й бачили. Без нього я просто чоловік з палицею. Допоможіть наздогнати!"
+  },
+  "truth": {
+    "en": "The stone rolled as far as a poor cottage. They took it for nobody's and made a table of it, the first they have ever had.",
+    "uk": "Камінь докотився до вбогої хати. Там вирішили, що він нічий, і зробили з нього стіл, перший у своєму житті."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the hilltop stands a grinder's frame with no stone in it: there is a pedal, there is a little pail of water, and in the middle there is nothing. The grinder hovers beside it with a bundle of other people's blunt knives that he promised to bring back sharp. A straight track runs down through the weeds, as if drawn by a giant finger.",
+        "uk": "На горбі стоїть точильний верстат без каменя: педаль є, відерце з водою є, а посередині порожньо. Коло нього тупцяє точильник із в'язкою чужих тупих ножів, які обіцяв повернути гострими. Від дороги вниз крізь бур'яни йде рівна смуга, наче хтось провів велетенським пальцем."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the track downhill", "uk": "Піти вниз по сліду" },
+          "approach": "hunting", "stake": "wound", "gives": "lead",
+          "good": { "en": "The stone missed nothing: here are flattened nettles, here a fence two stakes short, here an offended turkey. Then the track runs out into somebody's garden.", "uk": "Камінь не минув нічого: ось прим'ята кропива, ось тин без двох кілків, ось ображений індик. Далі слід вибігає на чийсь город." },
+          "bad": { "en": "The track goes through the nettles, and so do you. At the ditch one foot travels on ahead and the rest of you sits down.", "uk": "Слід веде крізь кропиву, тож і ви йдете крізь кропиву. На рівчаку нога їде вперед, а ви сідаєте." }
+        },
+        {
+          "label": { "en": "Send the pail down the same way and watch it", "uk": "Пустити з горба відерце й глянути, куди покотиться" },
+          "approach": "tactics", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The pail hops, clangs and settles by a fence at the bottom. Beside it is a deep dent in the ground: the stone has been here. The grinder nods gravely. “Science.”", "uk": "Відерце скаче, дзвенить і лягає під чийсь тин унизу. Поряд у землі глибока вм'ятина: камінь тут уже був. Точильник поважно киває: «Наука»." },
+          "bad": { "en": "The pail turns off into a gully and goes on clanging there for some time. Now there is a pail to fetch as well.", "uk": "Відерце звертає в яр і ще довго там дзвенить. Тепер треба лізти і по відерце." }
+        },
+        { "label": { "en": "Wish him luck and walk on", "uk": "Побажати йому удачі й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the bottom is a kitchen garden: cabbages, onions and one long furrow straight across them. It ends in the middle of the onions. No stone. There is a plank, there are two poles and a great many bare footprints, each smaller than the last. A girl with a goose under her arm speaks before you can ask: “We haven't seen anything round.”",
+        "uk": "Унизу город: капуста, цибуля й довга борозна навпростець через них. Посеред цибулі вона кінчається. Каменя немає. Є дошка, дві палиці й багато слідів босих ніг, одні менші за інші. Дівчинка з гускою під пахвою каже, не чекаючи запитання: «Ми нічого круглого не бачили»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her what they did see, then", "uk": "Спитати, що ж вони тоді бачили" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "The girl considers. “It came by itself,” she says at last. “It knocked on the wall and lay down. Mother said if it came by itself, it's ours.”", "uk": "Дівчинка думає. «Воно саме прийшло», пояснює нарешті. «Стукнуло в стіну й лягло. Мама сказала: як саме, то наше»." },
+          "bad": { "en": "The girl takes a breath and shrieks until the goose breaks free. Neighbours look over their fences to see who is bothering the children.", "uk": "Дівчинка набирає повітря й верещить так, що гуска виривається. З-за тинів визирають сусіди: хто тут чіпає дітей?" }
+        },
+        {
+          "label": { "en": "Follow the bare footprints", "uk": "Піти за слідами босих ніг" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "They rolled the stone all together: the heels sank deep, and twice everybody sat down to rest. The prints lead to a low cottage behind the garden.", "uk": "Камінь котили гуртом: п'яти вгрузали глибоко, і двічі всі сідали спочити. Сліди ведуть до низької хати за городом." },
+          "bad": { "en": "Bare feet have been running here for years, and in every direction. You go round each bed in turn, until the goose shows you the way to the cottage.", "uk": "Босі ноги бігали тут не перший рік, і то в усі боки. Ви обходите кожну грядку, поки до хати вас не виводить гуска." }
+        },
+        {
+          "label": { "en": "Buy an onion from her and say nothing", "uk": "Купити в дівчинки цибулину й помовчати" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "She counts the money twice. Then it comes out by itself: “Only don't take it away. We've already put a cloth on it.”", "uk": "Гроші вона рахує двічі. Потім каже сама: «Тільки не забирайте. Ми вже й скатертину постелили»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "One room, an earthen floor. In the middle, on a stump, lies the grindstone, spread with a piece of clean sacking. On it are a salt dish, six bowls and a twig in a jug. The children sit round it very straight, as people sit at weddings. “We've always eaten off our knees,” says their mother. “And now a table. It rolled in by itself.”",
+        "uk": "Хата на одну кімнату, долівка земляна. Посередині на пеньку лежить точильний камінь, застелений чистою мішковиною. На ньому сільничка, шість мисок і гілочка в глечику. Довкола сидять діти, рівненько, як на весіллі. «Ми все життя їли з колін», каже господиня. «А це стіл. Сам прикотився»."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down with them and have some soup", "uk": "Сісти з ними й поїсти юшки" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "The soup is thin, and it is eaten slowly, with ceremony. The smallest shows you how well one can lean one's elbows. In other houses you get scolded for it.", "uk": "Юшка рідка, їдять її довго й урочисто. Найменший показує вам, як зручно спиратися ліктями. В інших хатах за це сварять." }
+        },
+        {
+          "label": { "en": "Tell the mother whose stone it is", "uk": "Сказати господині, чий це камінь" },
+          "approach": "oratory", "stake": "standing", "gives": "deal",
+          "good": { "en": "She stacks the bowls without a word. Then she asks whether the man would know where one gets boards. Hands they have.", "uk": "Вона мовчки складає миски одна в одну. Потім питає, чи не знає той чоловік, де взяти дощок. Руки в них є." },
+          "bad": { "en": "“So that's what you came for,” she says, and takes the bread off the table. The children look at you as people look at tax collectors.", "uk": "«То ви по нього», каже вона й прибирає зі столу хліб. Шестеро дітей дивляться на вас, як на збирачів податків." }
+        },
+        {
+          "label": { "en": "Look round the yard for anything wooden", "uk": "Пошукати в дворі чогось дерев'яного" },
+          "approach": "scouting", "stake": "wound", "gives": "opened",
+          "good": { "en": "Behind the shed stands an old gate with no fence: oak, broad, very nearly flat. It used to let people in, now it dries blankets.", "uk": "За хлівом стоїть стара хвіртка без паркана: дубова, широка, майже рівна. Колись пускала людей, тепер на ній сушать рядна." },
+          "bad": { "en": "There is plenty of wood in the lean-to, and all of it falls out as soon as the door is opened. Mostly on you.", "uk": "Дерева в повітці багато, і все воно падає, щойно прочинити двері. Переважно на вас." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The grinder is standing in the doorway. He looks at the stone, at the sacking, at the six bowls, and turns his hat round in his hands. “I can't manage without it,” he says quietly, as if he were the one at fault. One by one the children take their elbows off.",
+      "uk": "На порозі стоїть точильник. Дивиться на камінь, на мішковину, на шість мисок і мне в руках шапку. «Мені ж без нього ніяк», каже він тихо, ніби перепрошує. Діти по одному прибирають лікті."
+    },
+    "options": [
+      { "label": { "en": "Knock together a table from what the yard has", "uk": "Збити їм стіл із того, що знайдеться в дворі" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Trade the village sharp knives for a table", "uk": "Виміняти в селі стіл за гострі ножі" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Let them finish eating, then roll the stone out", "uk": "Дати їм доїсти, а тоді викотити камінь" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The new table limps a little, but it is made of wood and has room for twelve elbows. The stone goes back on its axle. The first knife the grinder does is the cottage's own, for nothing; then come all the others in the village, not for nothing, and he gives you a share.", "uk": "Новий стіл трохи кульгає, зате він дерев'яний, і ліктів на ньому вміщається дванадцять. Камінь сідає назад на вісь. Першим точильник гострить хатній ніж, задарма, а потім решту ножів у селі, вже не задарма. Частку з того він віддає вам." },
+    "part": { "en": "The whole family rolls the stone out, and each leans an elbow on it one last time. A plank stays on the stump, and wobbles. The grinder promises to bring a better one, pushes a few coins into your hand and goes on fussing with the axle long after there is nothing left to fix.", "uk": "Камінь викочують усією родиною, і кожен наостанок спирається на нього ліктем. На пеньку лишається дошка, яка хитається. Точильник обіцяє привезти кращу, тицяє вам у руку кілька монет і ще довго порпається з віссю, хоч там усе давно готово." },
+    "fail": { "en": "While everyone is talking it over, the stone decides for itself. It slips off the doorstep, rolls across the onions, through the fence and into the pond. The grinder and the family stand side by side on the bank and watch the rings. Nobody says anything to you.", "uk": "Поки всі радяться, камінь вирішує сам. Він зривається з порога, котиться через цибулю, через тин і гупає в ставок. Точильник і вся родина стоять на березі поряд і дивляться на кола. Вам ніхто нічого не каже." },
+    "refused": { "en": "You walk on. Behind you the grinder is trying to sharpen a knife on the sole of his boot. The sound makes you walk faster.", "uk": "Ви йдете далі. Позаду точильник пробує гострити ніж об підошву. Звук такий, що хочеться йти швидше." }
+  }
+}

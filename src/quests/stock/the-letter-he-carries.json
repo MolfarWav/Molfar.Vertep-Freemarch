@@ -1,0 +1,252 @@
+{
+  "id": "the-letter-he-carries",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The red seal", "uk": "Червона печать" },
+  "asker": { "en": "A page boy with a sealed letter", "uk": "Хлопчик-паж із запечатаним листом" },
+  "trouble": {
+    "en": "It's my very first errand! A letter for the castellan, with a red seal, and I'm to put it in his own hand. Would you tell me the way? I can't read, but I can walk.",
+    "uk": "Це моє найперше доручення! Лист до каштеляна з червоною печаттю, і віддати треба в руки. Покажете дорогу? Читати я не вмію, зате ходити вмію."
+  },
+  "truth": {
+    "en": "The letter says to hang the bearer. The steward wrote it: the boy watched him take silver from the chapel and thought he was cleaning it.",
+    "uk": "У листі наказано повісити того, хто його приніс. Писав ключник: малий бачив, як той виносив срібло з каплиці, і думав, що його несуть чистити."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The boy shows you his letter at arm's length, so you can admire it. The wax has cracked in the heat of his shirt. Through the gap, in a neat clerk's hand, stands a single word: “hang”. He asks whether the castle is left or right.",
+        "uk": "Хлопчик показує листа на витягнутій руці, щоб ви помилувалися. Віск тріснув від тепла за пазухою. У щілинку видно одне слово, виведене рівним писарським письмом: «повісити». Малий питає, куди до замку, ліворуч чи праворуч."
+      },
+      "options": [
+        {
+          "label": { "en": "Borrow the letter for a moment", "uk": "Позичити листа на хвильку" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Tilting the fold, you catch two more words, “the bearer”. You hand it back with a steady face and no appetite.", "uk": "Відхиливши згин, ви вихоплюєте ще два слова: «цього посланця». Повертаєте листа з незворушним лицем і без апетиту." },
+          "bad": { "en": "He snatches it back and buttons it inside his shirt. You are now people who grab at letters.", "uk": "Він вихоплює листа й застібає під сорочкою. Тепер ви ті, хто хапає чужі листи." }
+        },
+        {
+          "label": { "en": "See to his blister and let him chatter", "uk": "Перев'язати йому мозоль і дати виговоритися" },
+          "approach": "healing", "stake": "time", "gives": "heard",
+          "good": { "en": "The steward chose him himself, he says proudly, and gave him a whole pie for the road. The steward never gives anyone anything.", "uk": "Ключник сам його вибрав, хвалиться малий, і дав на дорогу цілий пиріг. А ключник зроду нікому нічого не давав." },
+          "bad": { "en": "He kicks at the first touch and will walk lame before he lets anyone near that foot again.", "uk": "Від першого дотику він брикається й радше кульгатиме, ніж іще раз дасть ногу." }
+        },
+        { "label": { "en": "Point him down the road and wish him luck", "uk": "Показати дорогу й побажати щасти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You walk on together. Some way behind, a rider keeps exactly the same distance. When the boy stops to tie his shoe, the man finds that his stirrup needs long and careful attention.",
+        "uk": "Далі йдете разом. Позаду, не ближче й не далі, їде вершник. Щойно малий нагинається зав'язати шнурок, у того виявляється стремено, яке треба довго й уважно оглядати."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him the steward sent you as escort", "uk": "Сказати, що вас прислав ключник за охорону" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "He looks enormously relieved to have company in the business and climbs down to share his onion.", "uk": "Йому одразу легшає, що не сам у цій справі, аж злазить із коня ділитися цибулиною." },
+          "bad": { "en": "The steward, he says, would not pay two parties for one errand. He falls further back and watches harder.", "uk": "Ключник, каже той, двічі за одне не платить. Відстає ще далі й пильнує ще дужче." }
+        },
+        {
+          "label": { "en": "Shake him off through the orchards", "uk": "Відірватися від нього через садки" },
+          "approach": "evasion", "stake": "time", "gives": "wary", "risks": "tired",
+          "good": { "en": "Two hedges and a pigsty later the rider is out of sight. The boy thinks it a fine game and holds the letter above the mud.", "uk": "Два тини, свинарник, і вершника не видно. Малий гадає, що це гра, й тримає листа над болотом." },
+          "bad": { "en": "A horse, it turns out, knows the way round an orchard. He is waiting at the far gate, eating a plum.", "uk": "Кінь, як виявилося, вміє обійти садок. Вершник уже чекає біля дальньої хвіртки й їсть сливу." }
+        },
+        {
+          "label": { "en": "Treat the rider to a jug at the wayside", "uk": "Пригостити вершника глечиком при дорозі" },
+          "stake": "coins", "gives": "lead",
+          "good": { "en": "He drinks, sighs, and says riding behind children is no work for a grown man.", "uk": "Він п'є, зітхає й каже, що їздити за дітьми не чоловіча робота." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The rider is a groom on a borrowed horse. His whole job is to see the letter reach the castle and ride home to report it. What is in it? He did not ask. The steward, he mentions, was sweating badly when he hired him.",
+        "uk": "Вершник виявляється конюхом на чужому коні. Уся його робота: побачити, що лист потрапив у замок, і повернутися з вісткою. Що там написано, він не питав. Згадує лише, що ключник, наймаючи його, страшенно пітнів."
+      },
+      "options": [
+        {
+          "label": { "en": "Get him to show what he was paid with", "uk": "Виманити, чим із ним розрахувалися" },
+          "approach": "haggling", "stake": "standing", "gives": "clue",
+          "good": { "en": "A little silver spoon, with a cross half filed off the handle. He thought it was only worn.", "uk": "Срібна ложечка, а на держаку хрестик, наполовину зшарканий напилком. Він думав, то просто від ужитку." },
+          "bad": { "en": "He decides you are after his wages and sits on the saddlebag with both cheeks.", "uk": "Він вирішує, що ви ласі на його заробіток, і всім задом сідає на торбу." }
+        },
+        {
+          "label": { "en": "Send him home to say it was delivered", "uk": "Відправити додому з вісткою, що віддано" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He needs no persuading. One steward will sleep soundly tonight, and be in no hurry to hide anything.", "uk": "Умовляти не треба. Один ключник спатиме сьогодні спокійно й не квапитиметься щось ховати." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "By a well the rider turns up and dismounts, far enough off to be a stranger, and dozes with his hat over one eye. The other eye stays open. His saddlebag lies on the grass, strap undone.",
+        "uk": "Біля криниці вершник тут як тут. Злазить досить далеко, щоб лишатися чужим, і куняє, насунувши шапку на одне око. Друге не спить. Його торба лежить на траві з розстебнутим паском."
+      },
+      "options": [
+        {
+          "label": { "en": "Go through the bag while he dozes", "uk": "Обшукати торбу, поки той куняє" },
+          "approach": "thievery", "stake": "wound", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Bread, a horseshoe, and a silver candle snuffer wrapped in the steward's own napkin, his fee for the ride.", "uk": "Хліб, підкова й срібні щипці для свічок, загорнуті в ключникову серветку: плата за поїздку." },
+          "bad": { "en": "The horse treads on your hand with real conviction. The open eye has seen it all.", "uk": "Кінь від щирого серця стає вам на руку. Незаплющене око все бачило." }
+        },
+        {
+          "label": { "en": "Have the boy wave to him cheerfully", "uk": "Хай малий весело йому помахає" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The man starts to wave back, stops, and turns his face to the well. Somebody is ashamed of something.", "uk": "Той уже здіймає руку, спиняється й відвертається до криниці. Комусь тут соромно." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the next halt the boy holds the letter to the light. “Read me one line,” he begs. “Just so I know what face to make when I hand it over. Is it glad news? Should I smile?”",
+        "uk": "На привалі малий підносить листа до світла. «Прочитайте мені хоч рядочок», просить. «Щоб я знав, з яким лицем віддавати. Там добра новина? Мені усміхатися?»"
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him, as gently as it can be told", "uk": "Сказати йому правду, якнайм'якше" },
+          "approach": "healing", "stake": "standing", "gives": "honest", "risks": "shaken",
+          "good": { "en": "He thinks hard. “Then I must have done something,” he says, and starts counting off his days, one by one.", "uk": "Він довго думає. «Значить, я щось накоїв», каже, і починає на пальцях перебирати свої дні." },
+          "bad": { "en": "He howls, runs, and is found in a ditch hugging the letter. He still means to deliver it.", "uk": "Він реве, тікає, а знаходите його в рові з листом у обіймах. Віднести все одно збирається." }
+        },
+        {
+          "label": { "en": "Make up a kinder line and ask about home", "uk": "Вигадати лагідний рядок і спитати про дім" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Happy, he tells all. Last week he saw the steward carry chapel silver home under his cloak, to give it a good scrub.", "uk": "Щасливий, він викладає все. Минулого тижня бачив, як ключник ніс під плащем срібло з каплиці додому, щоб як слід почистити." },
+          "bad": { "en": "Your invented line has a pony in it. He asks about the pony until your head rings.", "uk": "У вашому вигаданому рядку є коник. Про коника він розпитує, аж у вас гуде голова." }
+        },
+        {
+          "label": { "en": "Say that reading other people's post is rude", "uk": "Сказати, що чужі листи читати негарно" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He is deeply struck by your manners and practises a solemn face instead, which suits any news at all.", "uk": "Ваша вихованість його вражає. Натомість він вправляється в поважному обличчі, яке личить будь-якій новині." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The road bends past the chapel the steward looks after. Whatever you say, the boy will not hear of turning back: he gave his word, and a word is not taken back. He polishes the seal with his sleeve.",
+        "uk": "Дорога огинає капличку, якою опікується ключник. Хоч що кажіть, вертатися хлопчик не згоден: дав слово, а слово назад не беруть. Він знай полірує печать рукавом."
+      },
+      "options": [
+        {
+          "label": { "en": "Lift the seal whole with a warm blade", "uk": "Зняти печать цілою нагрітим лезом" },
+          "approach": "thievery", "stake": "time", "gives": "opened", "risks": "sour",
+          "good": { "en": "The wax comes away like the skin off warm milk. The page unfolds in your hands.", "uk": "Віск відстає, як пінка з теплого молока. Аркуш розгортається у вас у руках." },
+          "bad": { "en": "The boy catches the smell of hot wax and bites, then will not let you within a cart's length.", "uk": "Малий чує запах гарячого воску, кусає вас і далі тримається на відстані воза." }
+        },
+        {
+          "label": { "en": "Read the chapel's list of its treasures", "uk": "Звірити каплицю з її описом майна" },
+          "approach": "arcana", "stake": "time", "gives": "truth",
+          "good": { "en": "The old signs on the door board name each vessel. Half the shelves inside hold nothing but clean round marks in the dust.", "uk": "Давні значки на дошці біля дверей називають кожну посудину. А на половині полиць самі чисті кружальця в пилюці." },
+          "bad": { "en": "The board is in a church script so twisted that you count candlesticks as cabbages.", "uk": "Дошка списана таким покрученим церковним письмом, що свічники у вас виходять качанами капусти." }
+        },
+        {
+          "label": { "en": "Ask him which of these things he saw go", "uk": "Спитати, що з цього виносили на його очах" },
+          "needs": "clue", "stake": "time", "gives": "opened",
+          "good": { "en": "He points to shelf after shelf, and then, of his own accord, hands you the letter and says you had better look.", "uk": "Він тицяє в полицю за полицею, а тоді сам віддає вам листа: гляньте вже, каже." }
+        }
+      ]
+    },
+    {
+      "only_if": "opened",
+      "scene": {
+        "en": "The letter is short. The bearer has robbed the chapel, it says, and is to be hanged the same day; ask him nothing, he is a great liar. Those last words are underlined twice. The steward has signed it. The wax is still soft enough to close.",
+        "uk": "Лист короткий. Посланець, мовляв, обікрав капличку, повісити того ж дня, ні про що не питати, бо страшенний брехун. Останні слова підкреслено двічі. Унизу підпис ключника. Віск ще м'який, заклеїти можна як було."
+      },
+      "options": [
+        {
+          "label": { "en": "Practise the steward's handwriting", "uk": "Набити руку на ключниковому почерку" },
+          "approach": "deceit", "stake": "time", "gives": "deal",
+          "good": { "en": "Loop for loop, it is his. You can now write anything he could, spelling mistakes included.", "uk": "Закарлючка в закарлючку. Тепер ви можете написати все, що міг би написати він, і навіть із помилками." },
+          "bad": { "en": "A blot the size of a plum lands on your best capital, and there goes the last clean scrap.", "uk": "На найкращу велику літеру сідає клякса завбільшки зі сливу, і чистий клаптик паперу був останній." }
+        },
+        {
+          "label": { "en": "Learn it by heart and seal it up again", "uk": "Вивчити лист напам'ять і заклеїти, як було" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "A man who writes “ask him nothing” has handed you the first question to ask.", "uk": "Хто пише «ні про що не питати», той сам підказав, про що питати найперше." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The castle gate comes into view, with the seal still in its place. A gatewoman sits on a stool, holding her cheek. Past her, a corner of the yard shows, where somebody is hammering at something wooden.",
+        "uk": "Уже видно замкову браму, а печать і досі на місці. На ослінчику сидить воротарка й тримається за щоку. За нею видніє куток двору, де хтось гупає молотком по чомусь дерев'яному."
+      },
+      "options": [
+        {
+          "label": { "en": "Ease her toothache and ask about the steward", "uk": "Втамувати їй зуб і розпитати про ключника" },
+          "approach": "healing", "stake": "time", "gives": "heard",
+          "good": { "en": "With clove in her cheek she grows chatty. Three servants have left since the steward took charge of the chapel keys.", "uk": "З гвоздикою за щокою вона стає балакуча. Відколи ключник узяв ключі від каплиці, звідти пішло троє слуг." },
+          "bad": { "en": "She bites your finger and calls the guard by a pet name. He comes anyway.", "uk": "Вона прикушує вам палець і гукає вартового пестливим прізвиськом. Той однаково приходить." }
+        },
+        {
+          "label": { "en": "Slip ahead and see what is being built", "uk": "Прокрастися вперед і глянути, що майструють" },
+          "approach": "evasion", "stake": "wound", "gives": "wary", "risks": "noticed",
+          "good": { "en": "Only a hen coop. Still, the carpenter says the castellan does whatever a sealed paper tells him, and grumbles all the while.", "uk": "Усього лиш курник. Але тесля каже: що велить папір із печаттю, те каштелян і зробить, хоч буркотітиме без угаву." },
+          "bad": { "en": "You tumble into the lime pit up to the knees and arrive at the gate in white stockings.", "uk": "Ви по коліна вгрузаєте в яму з вапном і постаєте перед брамою в білих панчохах." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The castellan is a tired man who reads every order twice and likes none of them. He once counted the moat ducks daily for a month because a paper said so. The boy waits by the door, rehearsing his bow.",
+        "uk": "Каштелян чоловік утомлений: кожен наказ читає двічі, і жоден йому не до вподоби. Якось місяць щодня перелічував качок у рові, бо так звелів папір. Малий під дверима репетирує уклін."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him which silver has gone from the chapel", "uk": "Сказати, якого срібла нема в каплиці" },
+          "needs": "truth", "stake": "time", "gives": "won",
+          "good": { "en": "His grandmother gave one of those cups. He puts down his pen and says he will hear the matter out before he obeys anything.", "uk": "Один із тих кубків дарувала ще його бабуся. Він відкладає перо й каже, що спершу вислухає, а тоді виконуватиме." }
+        },
+        {
+          "label": { "en": "Demand a hearing before any seal breaks", "uk": "Вимагати, щоб вислухав до зламу печаті" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "It is so long since anyone ordered him about in person, without paper, that he sits down to listen.", "uk": "Йому так давно ніхто не наказував уголос, без паперу, що він сідає слухати." },
+          "bad": { "en": "Demands, he says, are accepted in writing, before breakfast. You talk him down from that.", "uk": "Вимоги, каже, приймаються писані, натщесерце. Ледве вмовляєте його відступитися від цього." }
+        },
+        {
+          "label": { "en": "Rub his stiff neck while you explain", "uk": "Розім'яти йому шию й тим часом пояснити" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "Something clicks, he groans with joy, and admits he has never cared for the steward's underlining.", "uk": "Щось хрускає, він блаженно стогне й зізнається, що ключникові підкреслення ніколи йому не подобалися." },
+          "bad": { "en": "Something clicks the wrong way. He hears the rest of your tale sideways and in a bad temper.", "uk": "Хрускає не туди. Решту вашої розповіді він слухає скособочений і лихий." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The boy bows exactly as rehearsed, nearly to the floor, and holds up the letter in both hands. The castellan takes it and peers at the seal. Whatever stands on the paper, he will do.",
+      "uk": "Хлопчик кланяється, точнісінько як учив себе, мало не до підлоги, і двома руками подає листа. Каштелян бере й мружиться на печать. Що стоїть на папері, те він і зробить."
+    },
+    "options": [
+      { "label": { "en": "Turn the order back upon its writer", "uk": "Повернути наказ проти того, хто писав" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Whisk the boy off during the second reading", "uk": "Забрати малого, поки каштелян перечитує" }, "kind": "safe" },
+      { "label": { "en": "Sell the steward your silence and leave the boy", "uk": "Продати ключникові мовчанку й покинути малого" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The castellan sends for the steward and, since it is in writing, turns out his cellar. Cups roll everywhere. The boy is praised for his sharp eyes, asks whether he should have smiled after all, and you are paid from the castle chest.",
+      "uk": "Каштелян викликає ключника і, раз уже так написано, перетрушує його льох. Кубки котяться в усі боки. Малого хвалять за пильне око, він питає, чи треба було таки всміхатися, а вам платять із замкової скарбниці."
+    },
+    "part": {
+      "en": "The boy does not hang. He is sent to his aunt, with the rest of the pie, while the matter of the silver is “looked into” at a pace that suits the steward. The aunt and the castellan each find something for your trouble.",
+      "uk": "Малого не вішають. Його виряджають до тітки з рештою пирога, а справу про срібло «розглядають» так неквапно, що ключник задоволений. За клопіт вам дещо перепадає і від тітки, і від каштеляна."
+    },
+    "fail": {
+      "en": "The castellan reads, sighs and has the boy locked in the pantry until a gallows can be requisitioned in proper form. You are shown the gate. From the pantry window a small voice asks whether his errand went well.",
+      "uk": "Каштелян читає, зітхає й велить замкнути малого в коморі, доки шибеницю не випишуть за всіма правилами. Вам показують на браму. З віконця комори тоненький голос питає, чи добре він упорався."
+    },
+    "dark": {
+      "en": "The steward pays in silver that still smells of incense and asks no names. You do not look back at the castle. Somewhere behind you a boy is telling a tired man how proud he is of his first errand.",
+      "uk": "Ключник платить сріблом, яке ще пахне ладаном, і не питає імен. На замок ви не озираєтеся. Десь позаду хлопчик розповідає втомленому чоловікові, як пишається першим дорученням."
+    },
+    "refused": {
+      "en": "The boy thanks you politely and trots off down the road, holding the red seal where everyone can see it.",
+      "uk": "Малий чемно дякує й дрібцює собі далі, тримаючи червону печать так, щоб усі бачили."
+    }
+  }
+}

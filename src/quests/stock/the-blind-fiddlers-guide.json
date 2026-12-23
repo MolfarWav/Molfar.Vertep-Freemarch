@@ -1,0 +1,146 @@
+{
+  "id": "the-blind-fiddlers-guide",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The blind fiddler's boy", "uk": "Поводир сліпого скрипаля" },
+  "asker": { "en": "A blind fiddler", "uk": "Сліпий скрипаль" },
+  "trouble": {
+    "en": "My boy is gone. He leads me from village to village, I play and he holds the cap. This morning I woke under this tree and nobody answered. He is small and silly, but he would not leave me. Would he?",
+    "uk": "Мій малий пропав. Він водить мене від села до села, я граю, а він тримає шапку. Сьогодні вранці я прокинувся під цим деревом, і ніхто не озвався. Він малий і дурненький, але не покинув би мене. Правда ж?"
+  },
+  "truth": {
+    "en": "The boy went off at dawn with a horse dealer who promised to teach him to ride. He regrets it already and does not know how to come back after leaving the old man.",
+    "uk": "На світанку малий пішов із баришником, що пообіцяв навчити його їздити верхи. Він уже шкодує, але не знає, як вернутися, коли кинув старого."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Under a roadside tree sits a blind fiddler, fiddle on his knees, an empty cap beside him. Each time a cart goes by he turns his head and calls a name, and each time it is somebody else. His guide boy was gone when he woke. “He would not leave me,” he says, and plays a few bars, badly.",
+        "uk": "Під деревом край дороги сидить сліпий скрипаль, скрипка на колінах, поруч порожня шапка. Щоразу, як проїжджає віз, він повертає голову й гукає ім'я, і щоразу це хтось інший. Коли він прокинувся, поводиря вже не було. «Він би мене не покинув», каже скрипаль і грає кілька тактів, погано."
+      },
+      "options": [
+        {
+          "label": { "en": "Look for small footprints round the tree", "uk": "Пошукати маленькі сліди довкола дерева" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "Small bare feet go to the road and stop among a crowd of hoofprints. A string of horses passed at dawn, and somebody small climbed up.", "uk": "Маленькі босі ноги дійшли до дороги й спинилися серед купи кінських слідів. На світанку тут пройшов табун, і хтось малий виліз на коня." },
+          "bad": { "en": "Round the tree it is all hooves and cart ruts. If the boy left a track, the road has eaten it.", "uk": "Довкола дерева самі копита й колії. Якщо малий і лишив слід, дорога його з'їла." }
+        },
+        {
+          "label": { "en": "Ask the fiddler what the boy loves best", "uk": "Спитати скрипаля, що малий любить найбільше" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“Horses,” he says at once. “He talks to every one we pass. I tell him a fiddler's boy has no business with horses.” Then he catches his own words.", "uk": "«Коней», каже він одразу. «З кожним балакає, повз якого йдемо. А я йому кажу, що скрипалевому поводиреві коні ні до чого». І тут він чує, що сказав." }
+        },
+        { "label": { "en": "Drop a coin in his cap and walk on", "uk": "Кинути монету в шапку й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "With the fiddler on your arm you go slowly; he counts his steps and names villages by their smell. By a stream a horse dealer's string has stopped to drink: a dozen horses, two grooms, and a stout dealer in a good coat counting coins on a stump. The fiddler lifts his head. He knows that voice from some fair.",
+        "uk": "Зі скрипалем під руку ви йдете повільно: він лічить кроки й упізнає села за запахом. Біля струмка спинився на водопій баришників табун: з десяток коней, двоє конюхів і огрядний баришник у доброму каптані, що лічить гроші на пеньку. Скрипаль підводить голову. Цей голос він чув на якомусь ярмарку."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the dealer straight about a small boy", "uk": "Прямо спитати баришника про малого" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He spreads his hands: the boy asked to come, nobody dragged him. He is with the horses, earning his bread. The dealer does not say how much bread.", "uk": "Він розводить руками: малий сам напросився, ніхто його не тягнув. Він при конях, заробляє на хліб. Скільки того хліба, баришник не уточнює." },
+          "bad": { "en": "“Boys? I deal in horses,” he says, and his grooms come and stand behind him, chewing.", "uk": "«Хлопці? Я торгую кіньми», каже він, і конюхи стають у нього за спиною й жують." }
+        },
+        {
+          "label": { "en": "Walk along the horses like a buyer", "uk": "Пройтися повз коней, як покупці" },
+          "approach": "taming", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Behind the last horse a small boy is mucking out and crying quietly into a mane. He sees you, and his face says he knows whom you came with.", "uk": "За останнім конем малий вигрібає гній і тихенько плаче в гриву. Він бачить вас, і з обличчя видно, що знає, з ким ви прийшли." },
+          "bad": { "en": "A grey mare takes you for the dealer and kicks accordingly. The grooms laugh, and the boy is hustled out of sight.", "uk": "Сіра кобила приймає вас за баришника й хвицає відповідно. Конюхи регочуть, а малого швиденько ховають з очей." }
+        },
+        {
+          "label": { "en": "Let the fiddler play beside the stream", "uk": "Хай скрипаль заграє біля струмка" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "He plays a jig the boy used to dance to. Behind the horses something small stops shovelling, until a groom shouts at it to get on.", "uk": "Він грає козачка, під якого малий колись танцював. За кіньми щось маленьке перестає вигрібати, аж поки конюх не гримає, щоб не лінувалося." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "The dealer has seen enough. The string moves off at a trot, and the boy is set on the last horse, too high up and clinging to the mane. The fiddler hears hooves going away and gets to his feet, as if he could run after them.",
+        "uk": "Баришник надивився досить. Табун рушає риссю, а малого садять на останнього коня, зависоко, і він чіпляється за гриву. Скрипаль чує, як віддаляються копита, і підводиться, наче міг би за ними побігти."
+      },
+      "options": [
+        {
+          "label": { "en": "Run after the string and keep it in sight", "uk": "Бігти за табуном і не випускати його з очей" },
+          "approach": "evasion", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "You keep the last horse in sight over a ditch and a hedge. At the next halt the dealer finds you already there, breathing hard and smiling.", "uk": "Ви не губите останнього коня ні через рів, ні через живопліт. На наступному постої баришник бачить, що ви вже там, захекані й усміхнені." },
+          "bad": { "en": "The ditch is wider than it looked from the road. You arrive at the next halt muddy to the knees and well behind.", "uk": "Рів ширший, ніж здавалося з дороги. До наступного постою ви добираєтеся в болоті до колін і з великим запізненням." }
+        },
+        {
+          "label": { "en": "Cut across the fields to where the road bends", "uk": "Піти навпростець полями туди, де дорога завертає" },
+          "approach": "survival", "stake": "time", "gives": "ally",
+          "good": { "en": "The fiddler counts the paces aloud and is never wrong. You come out at the bend just as the string comes round it.", "uk": "Скрипаль уголос лічить кроки й ні разу не помиляється. Ви виходите до повороту саме тоді, коли табун із-за нього вигулькує." },
+          "bad": { "en": "The fields hide a bog, the bog hides a stream, and the bend is further than either of you thought.", "uk": "У полях ховається мочар, у мочарі струмок, а поворот куди далі, ніж ви думали." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "After watering the dealer moves on, slow and easy, and lets you walk behind the string. The boy rides nothing: he trudges at the back with a shovel and a sack. The fiddler, on your arm, keeps time to the hooves and hums under his breath.",
+        "uk": "Напоївши коней, баришник рушає далі, повільно й без поспіху, і дозволяє вам іти слідом. Малий ні на чому не їде: плентається позаду з лопатою й мішком. Скрипаль у вас під рукою відбиває такт за копитами й мугикає собі під ніс."
+      },
+      "options": [
+        {
+          "label": { "en": "Fall back and walk beside the boy", "uk": "Відстати й піти поруч із малим" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He keeps quiet a good long time. Then he asks, very low, whether the old man has eaten today. That is all, but it is something.", "uk": "Довго він мовчить. Потім дуже тихо питає, чи старий сьогодні їв. Тільки й того, але вже щось." }
+        },
+        {
+          "label": { "en": "Get the grooms talking about their master", "uk": "Розговорити конюхів про їхнього хазяїна" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The grooms grumble freely: every boy he takes on is promised riding, and none ever gets on a horse. They were boys like that themselves.", "uk": "Конюхи охоче бурчать: кожному малому він обіцяє, що навчить їздити, і жоден так на коня й не сідає. Вони самі колись були такими малими." },
+          "bad": { "en": "The grooms decide you are after their jobs. From then on they walk between you and the boy.", "uk": "Конюхи вирішують, що ви хочете зайняти їхнє місце. Відтоді вони йдуть між вами й малим." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the next halt the dealer is ready for you. Yes, the boy is here. Yes, he came of his own will. And he has eaten the dealer's bread and broken a halter, so he owes, and the dealer names a sum a fiddler could not earn in a month. The boy holds a horse and stares at his feet. He has not once looked at the old man.",
+        "uk": "На наступному постої баришник уже на вас чекає. Так, малий тут. Так, прийшов сам. І він їв баришників хліб та ще й порвав недоуздок, тож винен, і баришник називає суму, яку скрипаль не заробить і за місяць. Малий тримає коня й дивиться собі під ноги. На старого він не глянув ні разу."
+      },
+      "options": [
+        {
+          "label": { "en": "Haggle the boy's debt down", "uk": "Збити ціну малого боргу" },
+          "approach": "haggling", "stake": "coins", "gives": "deal", "risks": "closed",
+          "good": { "en": "Under your questions the bread and the halter shrink to a crust and a knot. The dealer laughs, names what you can pay, and says you would make dealers yourselves.", "uk": "Від ваших питань хліб і недоуздок зменшуються до скоринки й вузлика. Баришник сміється, називає ціну, яку ви подужаєте, і каже, що з вас вийшли б баришники." },
+          "bad": { "en": "Every time you argue, the halter grows dearer. By the end it has become a saddle.", "uk": "Щоразу, як ви сперечаєтеся, недоуздок дорожчає. Під кінець він уже сідло." }
+        },
+        {
+          "label": { "en": "Talk to the boy away from the dealer", "uk": "Поговорити з малим подалі від баришника" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He says it into the horse's neck: he wanted to ride, just once, and the man said he could. He has not ridden yet. And how can he go back, after leaving the old man under a tree?", "uk": "Він каже це в конячу шию: хотів проїхатися, хоч раз, а дядько сказав, що можна. Ще жодного разу не їхав. І як тепер вертатися, коли він покинув старого під деревом?" }
+        },
+        {
+          "label": { "en": "Look the string over for the dealer's tricks", "uk": "Оглянути табун, чи нема баришникових хитрощів" },
+          "approach": "bestiary", "stake": "standing", "gives": "won", "risks": "shaken",
+          "good": { "en": "One bay has a filed tooth to look young, and you say so loud enough for a passing buyer to hear. The dealer suddenly wants this quick and quiet.", "uk": "В одного гнідого підпиляний зуб, щоб здавався молодшим, і ви кажете це так, що чує перехожий покупець. Баришникові раптом хочеться залагодити все швидко й тихо." },
+          "bad": { "en": "You announce a filed tooth, and the horse turns out to be simply old and honest. The dealer laughs, and his grooms laugh louder.", "uk": "Ви оголошуєте про підпиляний зуб, а кінь виявляється просто старим і чесним. Баришник сміється, а конюхи ще голосніше." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The dealer wants an answer, the boy stands between a horse and the old man, and the fiddler has taken out his fiddle again, as if it would help. Whatever happens now, the boy has to choose to come back himself, or he will run after the next string of horses that passes.",
+      "uk": "Баришник чекає відповіді, малий стоїть між конем і старим, а скрипаль знову дістав скрипку, наче вона щось змінить. Хай що буде далі, малий мусить сам вирішити вернутися, бо інакше побіжить за першим-ліпшим табуном, що трапиться."
+    },
+    "options": [
+      { "label": { "en": "Win the boy one honest ride, then lead him home", "uk": "Виторгувати малому одну чесну поїздку, а тоді вести додому" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Put the boy on a quiet horse, the old man's hand on his knee", "uk": "Посадити малого на смирного коня, а руку старого йому на коліно" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Take the dealer's coin and send the old man the wrong way", "uk": "Узяти баришникові гроші й послати старого не туди" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The boy gets his ride after all, once round the halt on a fat old mare, and comes down shining. Then he takes the fiddler's hand without being told. At the first village he holds the cap and talks of nothing but horses. The fiddler pays you out of the first full cap.", "uk": "Малий таки їде верхи, раз довкола постою на гладкій старій кобилі, і злазить сяючи. А тоді сам, без нагадування, бере скрипаля за руку. У першому селі він тримає шапку й говорить тільки про коней. Скрипаль платить вам із першої повної шапки." },
+    "part": { "en": "The boy comes back, sulking, and takes the old man's hand as if it were a chore. They set off together all the same. The fiddler pays you a little and says the boy will come round; he says it twice.", "uk": "Малий вертається, надутий, і бере старого за руку, ніби відбуває повинність. Та все ж вони рушають разом. Скрипаль дає вам небагато й каже, що малий ще відтане. Каже це двічі." },
+    "fail": { "en": "The grooms close in, the string moves off, and the boy goes with it, looking back just once. The fiddler sits down by the road and plays the boy's jig, very slowly, until you can no longer hear it.", "uk": "Конюхи підступають, табун рушає, і малий їде з ним, озирнувшись лише раз. Скрипаль сідає край дороги й грає малого козачка, дуже повільно, аж поки ви вже не чуєте." },
+    "dark": { "en": "The dealer's coin is good, and you tell the fiddler the boy went off with a carter the other way. The old man thanks you and sets off the wrong way, tapping his stick. The boy watches it all from the back of a horse.", "uk": "Баришникові гроші добрі, і ви кажете скрипалеві, що малий подався з якимсь візником у протилежний бік. Старий дякує й іде не туди, постукуючи ціпком. Малий дивиться на все це з кінської спини." },
+    "refused": { "en": "Behind you the fiddler starts playing again, to nobody. Each time a cart passes he stops and calls a name.", "uk": "Позаду скрипаль знову грає, нікому. Щоразу, як проїжджає віз, він замовкає й гукає ім'я." }
+  }
+}

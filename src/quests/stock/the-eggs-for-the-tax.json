@@ -1,0 +1,140 @@
+{
+  "id": "the-eggs-for-the-tax",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Dues paid in eggs", "uk": "Данина яйцями" },
+  "asker": { "en": "The steward's clerk", "uk": "Писар управителя" },
+  "trouble": {
+    "en": "The villages pay their dues in eggs. They swear they hand over full baskets, and the steward's men bring in half. The steward means to flog somebody. I would rather it were the right somebody.",
+    "uk": "Села платять данину яйцями. Божаться, що віддають повні кошики, а управителеві люди привозять половину. Управитель збирається когось висікти. Я б хотів, щоб це був той, кого треба."
+  },
+  "truth": {
+    "en": "The two collectors sell half the eggs at the next market through a cousin. The egg women know and fear to say, and they have quietly begun to mark their eggs with a little soot cross.",
+    "uk": "Двоє збирачів продають половину яєць на сусідньому торгу через родича. Жінки знають, але бояться сказати, і нишком почали мітити свої яйця маленьким хрестиком із сажі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The clerk's room is all tally sticks. He lays two side by side, the villages' notches and the collectors'. The villages' stick is twice as busy. “Either the hens lie,” he says, “or somebody does. Hens I cannot flog.” Outside the window the two collectors load empty baskets, whistling.",
+        "uk": "У писаревій кімнаті самі бирки. Він кладе дві поруч: сільські зарубки й зарубки збирачів. На сільській рисок удвічі більше. «Або кури брешуть», каже він, «або хтось інший. Курей я висікти не можу». За вікном двоє збирачів, насвистуючи, вантажать порожні кошики."
+      },
+      "options": [
+        {
+          "label": { "en": "Compare the tally sticks notch by notch", "uk": "Порівняти бирки зарубку за зарубкою" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The villages' notches were cut on each day, by the same hand. The collectors' were cut all at once, fresh, as if somebody did his sums on the road home.", "uk": "Сільські зарубки робили щоразу того самого дня, одна й та сама рука. А збирачеві нарізано все разом, свіжі, ніби хтось рахував дорогою додому." },
+          "bad": { "en": "The notches crawl before your eyes like ants. By the end you are sure only that wood splinters.", "uk": "Зарубки повзають перед очима, як мурахи. Наприкінці ви певні тільки того, що дерево скалиться." }
+        },
+        {
+          "label": { "en": "Ride out with the collectors on their next round", "uk": "Поїхати зі збирачами на наступний обхід" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "They take you gladly; company makes the road shorter. The fat one shares his bread, the thin one his opinions on hens.", "uk": "Вони охоче беруть вас: у компанії дорога коротша. Товстий ділиться хлібом, а худий своїми думками про курей." }
+        },
+        { "label": { "en": "Tell him eggs are beneath you", "uk": "Сказати, що яйця не ваш клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The round. In every yard the egg women hand over full baskets and look at the ground. Nobody grumbles and nobody haggles, which in a village is stranger than shouting. The collectors crack jokes, pack the eggs in straw and count them aloud, just a little too fast.",
+        "uk": "Обхід. У кожному дворі жінки віддають повні кошики й дивляться в землю. Ніхто не бурчить і не торгується, а для села це дивніше за крик. Збирачі жартують, перекладають яйця соломою й лічать їх уголос, трішки заквапно."
+      },
+      "options": [
+        {
+          "label": { "en": "Count the eggs yourselves as they go in", "uk": "Самим лічити яйця, поки їх складають" },
+          "approach": "scouting", "stake": "standing", "gives": "heard", "risks": "noticed",
+          "good": { "en": "You count slower than they do and come to a bigger number. The thin collector sees your lips moving and starts talking very loudly about rain.", "uk": "Ви лічите повільніше за них і доходите до більшого числа. Худий збирач помічає, як ворушаться ваші губи, і дуже голосно заводить про дощ." },
+          "bad": { "en": "You lose count, start again and lose it again. The women watch you with pity, the collectors with delight.", "uk": "Ви збиваєтеся, починаєте знову й знову збиваєтеся. Жінки дивляться на вас із жалем, а збирачі з утіхою." }
+        },
+        {
+          "label": { "en": "Joke along with the collectors as one of theirs", "uk": "Жартувати зі збирачами, як свій" },
+          "approach": "deceit", "stake": "time", "gives": "lead", "risks": "suspected",
+          "good": { "en": "By the third yard the fat one winks: there is a shortcut home past the market town, and a cousin there who is good to friends. Would you care to come?", "uk": "На третьому дворі товстий підморгує: є коротша дорога додому, повз торгове містечко, а там родич, який добрий до друзів. Може, поїдете з ними?" },
+          "bad": { "en": "You laugh at the wrong joke. The thin one stops laughing and watches you for the rest of the day.", "uk": "Ви смієтеся не з того жарту. Худий перестає сміятися й до кінця дня не зводить із вас очей." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The shortcut runs through the market town. At its edge the collectors stop at a stall where a smiling cousin sells eggs, a great many eggs, from baskets just like the steward's. The fat one lifts out a layer of straw and hands it over, humming.",
+        "uk": "Коротка дорога йде через торгове містечко. На його краю збирачі спиняються біля ятки, де усміхнений родич продає яйця, дуже багато яєць, із кошиків, точнісінько як управителеві. Товстий виймає шар соломи й, мугикаючи, передає йому."
+      },
+      "options": [
+        {
+          "label": { "en": "Go along with it and keep your mouth full", "uk": "Підіграти й тримати рот зайнятим" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "The cousin pays them in coppers, counting as fast as they do. Nobody hides a thing from you now: you have eaten their bread.", "uk": "Родич розплачується мідяками й лічить так само швидко, як вони. Тепер від вас ніхто нічого не ховає: ви ж їли їхній хліб." }
+        },
+        {
+          "label": { "en": "Lift a few eggs from the stall unseen", "uk": "Непомітно поцупити з ятки кілька яєць" },
+          "approach": "thievery", "stake": "wound", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Three eggs in your pockets, still warm. On each, faint but certain, is a little cross drawn in soot.", "uk": "У кишенях три яйця, ще теплі. На кожному ледь помітний, але виразний хрестик із сажі." },
+          "bad": { "en": "An egg breaks in your pocket at the worst moment, and the cousin watches the yolk run down your leg.", "uk": "Яйце розбивається в кишені в найгіршу мить, і родич дивиться, як жовток стікає вам по нозі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back in the village the egg women gather round you at the well. At first nobody speaks. Then the eldest, holding a hen under her arm like a purse, asks whether strangers know how to keep their mouths shut. The others study their feet. The collectors will be back next round, and the round after.",
+        "uk": "У селі жінки обступають вас біля криниці. Спершу ніхто не озивається. Тоді найстарша, що тримає курку під пахвою, як гаманець, питає, чи вміють чужі тримати язика за зубами. Решта роздивляються свої ноги. Збирачі ж вернуться на наступний обхід, і на той, що по ньому."
+      },
+      "options": [
+        {
+          "label": { "en": "Help them catch a rooster that got loose", "uk": "Допомогти їм зловити півня, що втік" },
+          "approach": "taming", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "The rooster is fierce and quick, and you catch him anyway. After that you are almost neighbours, and the eldest tells you about the soot crosses.", "uk": "Півень лютий і прудкий, але ви його таки ловите. Після цього ви майже сусіди, і найстарша розповідає вам про хрестики із сажі." },
+          "bad": { "en": "The rooster wins, with spurs. The women laugh and soften a little, but they say nothing more.", "uk": "Перемагає півень, острогами. Жінки сміються й трохи м'якшають, але більше нічого не кажуть." }
+        },
+        {
+          "label": { "en": "Promise that no names will reach the steward", "uk": "Пообіцяти, що до управителя не дійде жодне ім'я" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The eldest looks at you a long time. Then she takes an egg from her apron: a tiny soot cross on the shell. All their eggs carry it now. They were waiting for someone to ask.", "uk": "Найстарша довго на вас дивиться. Тоді дістає з фартуха яйце: на шкаралупі крихітний хрестик із сажі. Тепер він є на всіх їхніх яйцях. Вони чекали, хто ж нарешті спитає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Market day in the next town. At the cousin's stall eggs are heaped high in the steward's own baskets and sold as “fresh from the manor”. The two collectors stroll by, pretending to admire the horses.",
+        "uk": "Торговий день у сусідньому містечку. На ятці родича яйця лежать горою в управителевих же кошиках, і продають їх як «свіжі з маєтку». Двоє збирачів прогулюються поруч і вдають, що милуються кіньми."
+      },
+      "options": [
+        {
+          "label": { "en": "Buy a basket and turn the eggs over", "uk": "Купити кошик і перевернути яйця" },
+          "approach": "haggling", "stake": "coins", "gives": "deal",
+          "good": { "en": "Under the cousin's chatter you turn the eggs one by one. Nearly every shell bears a little soot cross. The cousin notices where your fingers are and stops smiling.", "uk": "Під родичеве торохтіння ви перевертаєте яйця одне за одним. Майже на кожному хрестик із сажі. Родич бачить, що ви роздивляєтеся, і перестає усміхатися." },
+          "bad": { "en": "He sells you a basket of cracked ones at the price of whole, and under the muck you can find no crosses at all.", "uk": "Він продає вам кошик битих за ціною цілих, і під брудом ви не можете розгледіти жодного хрестика." }
+        },
+        {
+          "label": { "en": "Ask the cousin loudly whose eggs these are", "uk": "Голосно спитати родича, чиї це яйця" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The whole row of stalls goes quiet. The cousin stammers about his own hens, very many hens, and his eyes slide to the horse pens, where two men are walking away fast.", "uk": "Увесь ряд яток затихає. Родич белькоче про своїх курей, дуже багато курей, а очі його ковзають до загонів із кіньми, звідки швидко йдуть двоє." },
+          "bad": { "en": "The town does not care for strangers who shout at its people. The market guard asks you to move along, and not politely.", "uk": "Містечко не любить чужих, які кричать на його людей. Ринкова сторожа просить вас іти далі, і не чемно." }
+        },
+        {
+          "label": { "en": "Hide among the horses and watch the handover", "uk": "Сховатися між кіньми й простежити, як передають гроші" },
+          "approach": "stealth", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Coppers change hands behind the stall, and the fat collector counts them twice. All of it plain as day, in the middle of the horse market.", "uk": "За яткою переходять з рук у руки мідяки, і товстий збирач перелічує їх двічі. Усе ясно, як день, посеред кінського торгу." },
+          "bad": { "en": "A mare takes a liking to your hair. By the time you get it back, the coppers have changed hands and pockets.", "uk": "Кобила вподобала ваше волосся. Поки ви його відвойовуєте, мідяки вже змінили і руки, і кишені." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Before the steward. He sits with a switch across his knees and looks bored, which is the dangerous kind of bored. On one side stand the collectors, cheerful. On the other, the egg women, silent, hands wrapped in their aprons. The clerk looks at you.",
+      "uk": "Перед управителем. Він сидить із лозиною на колінах і нудьгує, і це небезпечна нудьга. З одного боку стоять збирачі, веселі. З другого жінки, мовчазні, руки загорнуті у фартухи. Писар дивиться на вас."
+    },
+    "options": [
+      { "label": { "en": "Lay the marked eggs and the tallies before him", "uk": "Викласти перед ним мічені яйця й бирки" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Name nobody and ask that eggs be counted at the gate", "uk": "Нікого не називати й попросити лічити яйця при воротях" }, "kind": "safe" },
+      { "label": { "en": "Take the collectors' coin and blame the villages", "uk": "Узяти гроші збирачів і звинуватити села" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The steward turns the eggs in his fingers, cross after cross, and stops being bored. The collectors are sent off to pay back every egg, and the cousin's stall closes by evening. The women say nothing, but the eldest nods to you. The clerk pays you and starts a new tally stick, just for crosses.", "uk": "Управитель крутить яйця в пальцях, хрестик за хрестиком, і перестає нудьгувати. Збирачів відсилають відробляти кожне яйце, а ятка родича до вечора зачиняється. Жінки мовчать, але найстарша вам киває. Писар платить вам і заводить нову бирку, тільки для хрестиків." },
+    "part": { "en": "The steward grunts, orders the eggs counted at the gate from now on, and flogs nobody. The collectors keep their places and lose their extra coppers. The women still look at the ground, though not quite so low. The clerk pays you a little.", "uk": "Управитель буркає, велить відтепер лічити яйця при воротях і нікого не січе. Збирачі лишаються на місцях, але без зайвих мідяків. Жінки й далі дивляться в землю, хоч уже не так низько. Писар трохи вам платить." },
+    "fail": { "en": "The steward hears the collectors first, and they say the villages hide eggs. The women's tallies count for nothing against two cheerful men. The clerk pays you nothing and does not look up from his sticks.", "uk": "Управитель спершу слухає збирачів, а ті кажуть, що села ховають яйця. Жіночі бирки проти двох веселих чоловіків нічого не важать. Писар вам не платить і не підводить очей від бирок." },
+    "dark": { "en": "By the door the collectors press coins into your hand, and you tell the steward the villages short him. Next round the women pay double. In those yards your money will not buy even an egg now.", "uk": "Біля дверей збирачі тицяють вам монети, і ви кажете управителеві, що села його обдурюють. Наступного обходу жінки платять подвійно. У тих дворах вам більше не продадуть навіть яйця." },
+    "refused": { "en": "The clerk goes back to his sticks and cuts another notch with a sigh. Somewhere a hen lays an egg that will never reach the steward.", "uk": "Писар вертається до своїх бирок і, зітхнувши, робить ще одну зарубку. Десь курка несе яйце, яке ніколи не дійде до управителя." }
+  }
+}

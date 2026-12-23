@@ -1,0 +1,109 @@
+{
+  "id": "the-toast-with-no-end",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The toast with no end", "uk": "Здравиця без кінця" },
+  "asker": { "en": "A bride with her shoes in her hand", "uk": "Молода з черевиками в руці" },
+  "trouble": {
+    "en": "My two grandfathers have been drinking each other's health since noon. A toast left unanswered is an insult here, so nobody may stop and nobody may leave. I want my bed. Please.",
+    "uk": "Двоє моїх дідів з обіду п'ють один за одного. У нас здравиця без відповіді то смертна образа, тож ні спинитися, ні встати з-за столу. А я хочу спати. Прошу вас."
+  },
+  "truth": {
+    "en": "Both old men have been pouring the drink under the table for hours, each waiting for the other to fall. Neither can stand the other's plum brandy.",
+    "uk": "Обидва діди вже кілька годин виливають чарки під стіл і чекають, доки впаде другий. Сливовицю один одного вони на дух не переносять."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the wedding table two white-headed men rise by turns, each with a jug of his own making. The guests sag like washing. The fiddler sleeps on the fiddle. The bride rubs one foot against the other and looks at you.",
+        "uk": "За весільним столом двоє сивих дідів підводяться по черзі, кожен із власним глеком. Гості обвисли, як випране. Музика спить на скрипці. Молода чухає ногою ногу й благально дивиться на вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit between them and match their cups", "uk": "Сісти поміж дідами й пити нарівно з ними" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "By the third cup you notice that their throats never move. Both swallow with their eyebrows only.", "uk": "На третій чарці ви помічаєте, що борлаки в них не ворушаться. Обидва ковтають самими бровами." },
+          "bad": { "en": "The brandy is exactly as described. Somebody has to tell you later where you sat.", "uk": "Сливовиця саме така, як про неї кажуть. Де ви сиділи, вам згодом розповідають інші." }
+        },
+        {
+          "label": { "en": "Drop a spoon and look under the table", "uk": "Впустити ложку й зазирнути під стіл" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Two pairs of boots, a dog, and a steady drip from both ends of the board.", "uk": "Дві пари чобіт, собака й дрібне капотіння з обох кінців столу." }
+        },
+        { "label": { "en": "Drink to the couple and slip away early", "uk": "Випити за молодих і завчасу вислизнути" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Under the cloth the yard dog snores on its back in a puddle that reeks of plums. Above it the grandfathers are up again, praising each other's beards with great warmth and hatred.",
+        "uk": "Під скатертиною дворовий пес хропе черевом догори в калюжі, від якої тхне сливами. А нагорі діди вже знову на ногах і з великою теплотою та ненавистю вихваляють один одному бороди."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask each old man about the other's brandy", "uk": "Спитати кожного про сливовицю другого" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Each, behind his hand, says it tastes of harness. He would pour it anywhere sooner than into himself.", "uk": "Кожен, затулившись долонею, каже, що та відгонить збруєю. Мовляв, вилив би куди завгодно, аби не в себе." },
+          "bad": { "en": "Behind his hand each calls it nectar, loudly enough to be heard across the yard.", "uk": "Кожен, прикрившись долонею, називає її нектаром, та так, що чути на все подвір'я." }
+        },
+        {
+          "label": { "en": "Swap the two jugs without being seen", "uk": "Непомітно поміняти глеки місцями" },
+          "approach": "thievery", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "Now each is treated to his own brew. They sniff, smile for the first time today, actually drink and go very soft.", "uk": "Тепер, частуючи один одного, вони наливають кожному його власну. Обидва нюхають, уперше за день усміхаються й таки п'ють." },
+          "bad": { "en": "You are caught with a jug in each hand, and both houses want to know whose you meant to steal.", "uk": "Вас ловлять із глеком у кожній руці, і обидва роди хочуть знати, чий ви збиралися поцупити." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "An ancient aunt wakes and lays down the rule. A toast may stand unanswered only if there is no way on earth to answer it. Then she shuts her eyes. The grandfathers are already filling up.",
+        "uk": "Прокидається прастара тітка й нагадує давній звичай. Здравицю вільно лишити без відповіді тільки тоді, коли відповісти на неї нема як. І знову заплющує очі. Діди вже наливають."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the aunt to recall how it was once done", "uk": "Випитати в тітки, як таке колись робили" },
+          "approach": "lore", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "Her own wedding ended with a health to somebody who could not stand up to return it.", "uk": "Її власне весілля скінчилося здравицею за того, хто не міг устати й подякувати." },
+          "bad": { "en": "She recalls her own wedding, all of it, dish by dish.", "uk": "Вона згадує своє весілля все до останньої страви, по черзі." }
+        },
+        {
+          "label": { "en": "Rehearse a last toast with the bride", "uk": "Відрепетирувати з молодою останню здравицю" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She suggests raising it to all who are asleep. She has clearly been thinking about sleep a great deal.", "uk": "Вона пропонує підняти чарку за всіх, хто спить. Видно, про сон вона вже намріялася вдосталь." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "It is your turn to speak. The custom gives a guest one toast. Both grandfathers hold their cups low, near the edge of the table, and watch you over the rims.",
+      "uk": "Черга говорити вам. Звичай дає гостеві одну здравицю. Обидва діди тримають чарки низенько, коло краю столу, й зирять на вас понад вінцями."
+    },
+    "options": [
+      { "label": { "en": "Give a toast that cannot be returned", "uk": "Виголосити здравицю, на яку нема відповіді" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Declare both jugs empty and call for water", "uk": "Оголосити глеки порожніми й гукнути води" }, "kind": "safe" },
+      { "label": { "en": "Take bets on which grandfather drops first", "uk": "Збирати заклади, котрий дід упаде перший" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“To those already asleep,” you say. Nobody who answers can be one of them. The aunt nods with shut eyes, the grandfathers gape, then lay their heads down to be included. The bride kisses your hand and pays from the gift chest.",
+      "uk": "«За тих, хто вже спить», кажете ви. Хто відповість, той, виходить, не з них. Тітка киває із заплющеними очима, діди роззявляють роти, а тоді кладуть голови на стіл, щоб і їх порахували. Молода цілує вам руку й платить зі скрині з дарунками."
+    },
+    "part": {
+      "en": "Water is poured, and the old men agree that it is the first decent drink of the day. They are still arguing over it when the bride escapes through the kitchen. Her mother hands you something and a pie.",
+      "uk": "Розливають воду, і діди сходяться на тому, що це перший пристойний напій за день. Вони ще сперечаються, коли молода тікає через кухню. Її мати суне вам дещицю й пиріг."
+    },
+    "fail": {
+      "en": "Your toast has a very obvious answer, and each grandfather gives it at length, then returns it with interest. The bride puts her shoes back on and gives you a look you will remember.",
+      "uk": "Відповідь на вашу здравицю напрошується сама, і кожен дід виголошує її довго, а потім вертає з надбавкою. Молода знову взуває черевики й дарує вам погляд, який запам'ятається."
+    },
+    "dark": {
+      "en": "The guests wake up fast for a wager. You hold the money while the old men pour faster and faster under the table, until the puddle is found. You are gone by then, but it will not be forgotten.",
+      "uk": "Заради закладу гості прокидаються вмить. Гроші тримаєте ви, а діди ллють під стіл дедалі жвавіше, доки не викривається калюжа. Вас тоді вже нема, та вам цього не забудуть."
+    },
+    "refused": {
+      "en": "You raise one cup and leave by the orchard fence. Behind you a cracked voice proposes the health of the departing guests, and somebody groans.",
+      "uk": "Ви перехиляєте по чарці й виходите через перелаз. Услід деренчливий голос пропонує випити за гостей, що пішли, і хтось протяжно стогне."
+    }
+  }
+}

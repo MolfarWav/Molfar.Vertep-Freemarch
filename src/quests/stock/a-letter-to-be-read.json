@@ -1,0 +1,92 @@
+{
+  "id": "a-letter-to-be-read",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A letter to be read", "uk": "Лист, який треба прочитати" },
+  "asker": { "en": "An old woman by the road", "uk": "Стара жінка при дорозі" },
+  "trouble": { "en": "Good people, can you read? A letter has come for me from the army, from my son. I never learned. I have carried it for some days now, there was never time to stop anybody. Read it to me, I will pay.", "uk": "Люди добрі, ви читати вмієте? Мені лист прийшов, із війська, від сина. А я не вчена. Ношу його вже котрий день, усе ніколи було когось спинити. Прочитайте, я заплачу." },
+  "truth": { "en": "She has guessed what is in the letter and wants somebody to say it aloud. She has guessed wrong: her son is alive, but he has lost a leg and is ashamed to come home.", "uk": "Вона здогадується, що в листі, й хоче, щоб хтось сказав це вголос. Здогадується хибно: син живий, але без ноги, і соромиться вертатися додому." },
+  "layers": [
+    {
+      "scene": {
+        "en": "An old woman sits on a log by the road, shelling beans. She asks you to read her a letter from the army, from her son. The seal is whole, but the corners have gone soft from being carried under her shirt. She holds the letter out to you and does not let go.",
+        "uk": "Стара сидить на колоді при дорозі й лущить квасолю. Просить прочитати їй листа з війська, від сина. Печатка ціла, а кутики вже стерлися від того, що його носять за пазухою. Вона простягає листа вам і не відпускає."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the seal before breaking it", "uk": "Оглянути печатку, перш ніж ламати" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "It is the seal of an infirmary, not of a regiment. A captain writes about the dead; an infirmary has no business with them. You keep that thought to yourselves for now.", "uk": "Печатка не полкова, а шпитальна. Про загиблих пише командир, шпиталеві до них діла немає. Цю думку ви поки що лишаєте при собі." },
+          "bad": { "en": "You turn the letter over for too long. She is watching your faces, and the beans fall past the bowl.", "uk": "Ви крутите листа надто довго. Вона стежить за вашими обличчями, і квасоля сиплеться повз миску." }
+        },
+        {
+          "label": { "en": "Sit down beside her and take a handful of beans", "uk": "Сісти поруч і взяти жменю квасолі" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "You shell in silence. Somewhere in the third handful she says her son could not bear beans, but ate them, because she had cooked them. The bowl fills up and the road waits.", "uk": "Лущите мовчки. Десь на третій жмені вона каже, що син квасолі терпіти не міг, а їв, бо варила вона. Миска повніє, дорога чекає." }
+        },
+        { "label": { "en": "Say that you are in a hurry", "uk": "Сказати, що поспішаєте" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last she lets go. “I know what it says. When my husband was gone, the same kind came, a grey one.” A black kerchief lies beside her, washed and folded. “I only need somebody to say it. Or I shall go on sitting here and waiting like a fool.”",
+        "uk": "Вона нарешті відпускає листа. «Та я знаю, що там. Як чоловіка не стало, прийшов такий самий, сірий». Чорна хустка вже лежить поруч, випрана й складена. «Мені тільки треба, щоб хтось сказав. Бо сиджу і все чекаю, як дурна»."
+      },
+      "options": [
+        {
+          "label": { "en": "Read it aloud from the first line", "uk": "Читати вголос, від першого рядка" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "“Mother, a clerk is writing this, for I am not on my feet yet.” She stops you. “Yet?” And she asks you to read that word again.", "uk": "«Мамо, це пише писар, бо сам я ще не встаю». Вона перепиняє вас: «Ще?» І просить прочитати це слово знову." },
+          "bad": { "en": "On the second line the voice breaks. She hears the voice and not the words, and reaches for the kerchief. The rest has to be read in a hurry, to catch her.", "uk": "На другому рядку голос зривається. Вона чує голос, а не слова, і береться за хустку. Далі доводиться читати навздогін." }
+        },
+        {
+          "label": { "en": "Read it to yourselves first", "uk": "Прочитати спершу самим, мовчки" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "You read the letter and she reads you. Somewhere in the middle there must have been a breath let out, for she takes you by the sleeve: “Tell me.” It was a long wait for her.", "uk": "Ви читаєте листа, а вона читає вас. Десь посередині хтось, мабуть, видихнув, бо вона бере вас за рукав: «Кажіть». Чекала вона довго." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The son is alive. They took off his leg, and now he peels turnips in the infirmary kitchen. He will not come home and be a weight round his mother's neck. He asks her to tell people that he is lost. The old woman is silent for a long time. “Which leg?” she asks at last.",
+        "uk": "Син живий. Ногу йому відтяли, сам він тепер чистить ріпу на шпитальній кухні. Додому не поїде, бо не хоче сидіти в матері на шиї. А людям просить казати, що він пропав. Стара довго мовчить. «А котру ногу?» питає нарешті."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the letter for a place to write back to", "uk": "Пошукати в листі, куди відписати" },
+          "approach": "scouting", "stake": "time", "gives": "opened",
+          "good": { "en": "On the back are a carter's mark and a spot of tar: the letter rode with the salt wagons. They will go back the same way, so there is somebody to carry an answer.", "uk": "На звороті візницька мітка й пляма дьогтю: лист їхав із соляною валкою. Вона вертатиметься тим самим шляхом, тож є з ким передати відповідь." },
+          "bad": { "en": "The clerk forgot to say where he was writing from. You hold the paper up to the light until she says: “Don't look a hole in it. It is the only one I have.”", "uk": "Писар забув написати, звідки він. Ви роздивляєтеся папір проти світла, аж доки вона каже: «Не протріть його очима, він у мене один»." }
+        },
+        {
+          "label": { "en": "Ask what he was like as a boy", "uk": "Розпитати, яким син був малим" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "Once he broke the big mixing bowl and hid in a neighbour's barn. She did not call him. She brought bread and sat down by the door. On the third day he came out by himself.", "uk": "Якось розбив макітру й сховався в сусідській клуні. Вона не кликала. Принесла хліба й сіла під дверима. На третій день вийшов сам." },
+          "bad": { "en": "It is the wrong thing to ask. She turns away to the road: he was a boy like any boy, and that is enough about that.", "uk": "Запитання не до речі. Вона відвертається до дороги: був малий як малий, і годі про це." }
+        },
+        {
+          "label": { "en": "Ask what she would cook for him", "uk": "Спитати, що б вона йому зварила" },
+          "stake": "time", "gives": "won", "needs": "honest",
+          "good": { "en": "“Beans,” she says, and smiles. “Let him suffer.” Then she recalls what he really did like. It comes to a good deal, and you only nod.", "uk": "«Квасолі», каже вона й усміхається. «Хай мучиться». Потім пригадує, що він любив насправді. Набирається чимало, і ви тільки киваєте." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "She takes a clean scrap of paper out of the basket; there was salt in it. “I must write back. But I don't know what. If I call him home, he will think that I pity him.” The beans are all shelled, and she has nowhere to put her hands.",
+      "uk": "Вона дістає з кошика чистий клапоть паперу, в якому була сіль. «Треба відписати. Тільки що, я не знаю. Покличу додому, то подумає, що жалію». Квасоля долущена, і їй нема куди подіти руки."
+    },
+    "options": [
+      { "label": { "en": "Write it word for word, the way she talks", "uk": "Писати слово в слово так, як вона говорить" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Write that there is nobody to see to the bees", "uk": "Написати, що нікому ходити коло бджіл" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Write it short: I know it all, I am waiting", "uk": "Написати коротко: знаю все, чекаю" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "She pours into your palms the silver she had put by for the funeral supper. She says it will not be needed now. The answer goes with the first wagons. And some time later there are two people on that log, shelling beans, with a crutch leaning on the fence. One of the two keeps making a face, but he shells.", "uk": "Вона висипає вам у долоні срібло, відкладене на поминки. Каже, тепер не знадобиться. Відповідь іде з першою ж валкою. А згодом на тій самій колоді лущать квасолю вже двоє, і до тину притулена милиця. Один із двох раз у раз морщиться, але лущить." },
+    "part": { "en": "The answer has come out short, and she is not sure herself that it says the right thing. She folds it in four: the first carter shall have it, and then we shall see. The black kerchief goes to the very bottom of the basket. She counts out some coppers to you for the reading, and is offended when you refuse them. You have to take them.", "uk": "Відповідь вийшла коротка, і стара сама не певна, чи про те в ній сказано. Вона складає папір учетверо: віддасть першому візникові, а там як буде. Чорну хустку ховає на саме дно кошика. Вам відраховує по монеті кілька мідяків за читання і ображається, коли ви відмовляєтеся. Доводиться взяти." },
+    "fail": { "en": "The words will not come right. She listens to what is written, nods, and then crushes the paper in her fist. “No. He won't come home for that.” She has no other scrap. She puts her son's letter back under her shirt, where she carried it before, and begins to gather up the husks.", "uk": "Слова не складаються. Вона слухає написане, киває, а тоді бгає папір у кулаці. «Не те. По такому він не вернеться». Іншого клаптя в неї немає. Синового листа вона ховає за пазуху, туди, де й носила, і береться збирати лушпиння." },
+    "refused": { "en": "She nods, as if she had expected that, and puts the letter away. When you look back, she has moved closer to the road and is watching for somebody else to come.", "uk": "Вона киває, наче того й чекала, і ховає листа. Коли ви озираєтеся, вона вже пересіла ближче до дороги й виглядає, чи не йде ще хтось." }
+  }
+}

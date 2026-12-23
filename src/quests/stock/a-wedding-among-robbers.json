@@ -1,0 +1,254 @@
+{
+  "id": "a-wedding-among-robbers",
+  "size": "matter",
+  "doors": ["road", "board"],
+  "title": { "en": "A wedding among robbers", "uk": "Весілля в розбійників" },
+  "asker": { "en": "A village priest in a sack", "uk": "Сільський панотець у мішку" },
+  "trouble": {
+    "en": "They carried me off at night, with many apologies, to marry the chief's girl to a smuggler's boy. Two bands, one table, and I've left my book at home. For pity's sake, don't leave me there on my own!",
+    "uk": "Мене вночі викрали, ще й довго перепрошували. Треба повінчати ватажкову доньку з сином перемитника. Дві ватаги, один стіл, а требник лишився вдома. Змилуйтеся, не кидайте мене з ними самого!"
+  },
+  "truth": {
+    "en": "Each father means to seize the other's store while the feast runs. The bride and groom know it, and planned this wedding as cover for running away from them both.",
+    "uk": "Кожен із батьків хоче під час гулянки захопити чужу комору. Молоді про це знають і затіяли весілля, щоб під його прикриттям утекти від обох."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "By the barn door lies a heap of cudgels, knives and one iron skillet, left there as manners require. Inside, two bands eye each other over one long table. In the corner stands a sack with a priest's head out of it, asking who has seen his shoe.",
+        "uk": "Під дверима клуні навалено купу кийків, ножів і одну чавунну пательню: так велить звичай. Усередині дві ватаги зиркають одна на одну через довжелезний стіл. У кутку стоїть мішок, із нього стирчить попівська голова й питає, чи не бачив хто черевика."
+      },
+      "options": [
+        {
+          "label": { "en": "Untie the priest and find him his shoe", "uk": "Розв'язати панотця й знайти йому черевик" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "The shoe was in the sack all along. Shod, he becomes a calmer man and swears to stick to you like a burr.", "uk": "Черевик весь час був у мішку. Узутий панотець помітно спокійнішає й клянеться триматися вас, мов реп'ях кожуха." }
+        },
+        {
+          "label": { "en": "Take stock of the heap by the door", "uk": "Оглянути купу зброї під дверима" },
+          "approach": "tactics", "stake": "wound", "gives": "heard", "risks": "noticed",
+          "good": { "en": "Plenty on top, little underneath: the good blades never reached the heap. Both sides seem to have been polite only so far.", "uk": "Зверху багато, а насподі порожньо: добрі клинки до купи не дійшли. Чемність обох сторін, виходить, має межу." },
+          "bad": { "en": "The heap shifts and the skillet rings out like a church. Every head turns, and you are invited, firmly, to sit.", "uk": "Купа зсувається, пательня дзвенить, як церковний дзвін. Усі обертаються, і вас дуже наполегливо запрошують сісти." }
+        },
+        { "label": { "en": "Leave the priest to his flock", "uk": "Лишити панотця з його паствою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The priest has married half the district, always with the page under his nose. Now he gets as far as “dearly beloved” and stalls, again and again. The chief's fist is on the table. “The words,” says the chief, “had better be real ones.”",
+        "uk": "Панотець перевінчав пів округи, але завжди читав із аркуша. Тепер він доходить до «возлюблені чада» й застрягає, раз у раз. Ватажок кладе кулак на стіл. «Слова», каже, «щоб були справжні. Мені доньку не жартома віддавати»."
+      },
+      "options": [
+        {
+          "label": { "en": "Rehearse the rite with him behind the barrels", "uk": "Пройти з ним чин вінчання за бочками" },
+          "approach": "rites", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "By the third go he has it, rings and all, plus a blessing for bees that crept in and will not leave.", "uk": "З третього разу все стає на місця, і обручки теж. Приблудилося, щоправда, благословення бджіл і вже не відчіпається." },
+          "bad": { "en": "You and he argue over which comes first, the ring or the question. A smuggler offers to settle it with a coin.", "uk": "Ви з ним сперечаєтеся, що спершу, перстень чи запитання. Якийсь перемитник пропонує кинути на це мідяк." }
+        },
+        {
+          "label": { "en": "Chalk the words for him on a flour sack", "uk": "Написати йому слова крейдою на лантусі" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "Hung across from him, it serves handsomely. The bandits admire the lettering, and two of them ask what it says.", "uk": "Повішений навпроти, лантух служить чудово. Розбійники милуються письмом, а двоє просять сказати, що там." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bride draws the priest aside and you with him. Practical questions only. Does a marriage said in a barn hold in the next parish? Must the fathers stay to the end? How long is the shortest version? She writes nothing down and forgets nothing.",
+        "uk": "Молода відводить убік панотця, а заразом і вас. Запитання самі ділові. Чи має силу вінчання з клуні в чужій парафії? Чи мусять батьки сидіти до кінця? Скільки триває найкоротший чин? Нічого не записує й нічого не забуває."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch her hands and hem while she talks", "uk": "Придивитися до її рук і подолу" },
+          "approach": "survival", "stake": "standing", "gives": "wary", "risks": "suspected",
+          "good": { "en": "Under all that lace she wears stout walking boots, greased for the road, and her apron pocket holds flint and tinder.", "uk": "Під мереживом у неї грубі чоботи, змащені в дорогу, а в кишені фартуха кресало з губкою." },
+          "bad": { "en": "She catches you studying her ankles and calls her aunts, who own a broom apiece.", "uk": "Вона помічає, що ви розглядаєте її литки, і гукає тіток, а в кожної по мітлі." }
+        },
+        {
+          "label": { "en": "Answer her truthfully, point by point", "uk": "Чесно відповісти на всі її запитання" },
+          "approach": "lore", "stake": "time", "gives": "honest", "risks": "sour",
+          "good": { "en": "A marriage holds anywhere, you say, once witnessed. She looks you over as if choosing witnesses, then nods.", "uk": "Шлюб при свідках чинний будь-де, кажете ви. Вона оглядає вас так, ніби саме вибирає свідків, і киває." },
+          "bad": { "en": "Your account of parish boundaries is so long that she walks off in the middle of the second one.", "uk": "Про парафіяльні межі ви розводитеся так довго, що вона йде собі десь посеред другої." }
+        }
+      ]
+    },
+    {
+      "only_if": "wary",
+      "scene": {
+        "en": "Now you know what to look for, you find it: under the bridesmaids' bench, a tight bundle with a loaf, two pairs of socks and a man's shirt. The groom has started glancing at it, and then carefully not glancing.",
+        "uk": "Тепер, коли ви знаєте, що шукати, воно саме лізе на очі: під лавою, де сидять дружки, тугий клунок, а в ньому хлібина, дві пари онуч і чоловіча сорочка. Молодий зиркає туди, а тоді старанно не зиркає."
+      },
+      "options": [
+        {
+          "label": { "en": "Nudge the bundle out of sight for them", "uk": "Непомітно засунути клунок подалі" },
+          "approach": "stealth", "stake": "standing", "gives": "owed", "risks": "noticed",
+          "good": { "en": "You tuck it under the bench end with your heel. The groom breathes out and fills your cup himself.", "uk": "Ви п'ятою запихаєте його в самий кут. Молодий видихає й власноруч наливає вам кухоль." },
+          "bad": { "en": "A small cousin asks loudly why you are kicking her sister's luggage. You say it is an old custom.", "uk": "Дрібна родичка голосно питає, нащо ви копаєте сестрині манатки. Ви кажете, що це давній звичай." }
+        },
+        {
+          "label": { "en": "Ask the groom, low, when they mean to go", "uk": "Тихо спитати молодого, коли вони тікають" },
+          "approach": "intimidation", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He nearly swallows his buttonhole. “When both old men are busy robbing each other,” he whispers, and begs you to forget it.", "uk": "Він мало не ковтає квітку з петлиці. «Коли старі візьмуться грабувати один одного», шепоче й благає це забути." },
+          "bad": { "en": "Your whisper is heavier than you meant. He drops a jug, and his father's men rise to see who frightened the boy.", "uk": "Ваш шепіт виходить загрозливішим, ніж хотілося. Він впускає глека, і батькові хлопці встають глянути, хто лякає дитину." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The groom, a mild young man with big ears, sits beside the priest and sweats. Twice he asks how long a blessing lasts. Once he wants it longer, once shorter. His eyes keep going to the small back door behind the cheeses.",
+        "uk": "Молодий, тихий клаповухий парубок, сидить біля панотця й упріває. Двічі питає, скільки триває благословення. Раз хоче довше, раз коротше. А очі весь час біжать до задніх дверцят за головками сиру."
+      },
+      "options": [
+        {
+          "label": { "en": "Give him something to steady his nerves", "uk": "Дати йому чогось від нервів" },
+          "approach": "healing", "stake": "wound", "gives": "owed", "risks": "sour",
+          "good": { "en": "Honey water and a slap between the shoulders. He says you are the first all day to ask how he was.", "uk": "Медова вода й добрячий ляск межи лопатки. Каже, що за цілий день ви перші спитали, як він." },
+          "bad": { "en": "The remedy goes down the wrong way. His mother takes him over and looks at you as at a poisoner.", "uk": "Ліки йдуть не в те горло. Мати забирає сина й дивиться на вас, як на отруйників." }
+        },
+        {
+          "label": { "en": "Have the priest hear him out, as at confession", "uk": "Хай панотець вислухає його, як на сповіді" },
+          "needs": "ally", "stake": "time", "gives": "truth",
+          "good": { "en": "The priest emerges looking grave. He may repeat nothing, he says, but he advises keeping the back door clear.", "uk": "Панотець виходить поважний. Повторити, каже, не має права, але радить задніх дверей нічим не заставляти." }
+        },
+        {
+          "label": { "en": "Move the cheeses and look at that door", "uk": "Відсунути сири й оглянути дверцята" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "The hinges have been freshly buttered. Somebody prefers this way out to be quiet.", "uk": "Завіси свіжо змащені маслом. Комусь треба, щоб цим виходом ходилося без скрипу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The best man counts guests under his breath, gets a number, frowns and begins again. He counted them in himself. Now there are gaps on both benches, and the gaps are wide, since the absent had broad shoulders.",
+        "uk": "Старший дружба лічить гостей пошепки, доходить до кінця, супиться й починає знову. Він сам їх упускав. А тепер на обох лавах прогалини, ще й широкі, бо відсутні були плечисті."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the trail of the ones who left", "uk": "Пройти слідом за тими, що вийшли" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "Two tracks leave the barn and head opposite ways, each towards the other family's hiding place. Sacks and a handcart went with them.", "uk": "Від клуні йдуть два сліди в різні боки, кожен до чужої схованки. За плечистими подалися порожні мішки й тачка." },
+          "bad": { "en": "The trail leads through nettles to a man relieving himself, who takes it badly.", "uk": "Слід веде крізь кропиву до дядька, що вийшов до вітру й дуже на вас образився." }
+        },
+        {
+          "label": { "en": "Keep filling the best man's mug till he talks", "uk": "Підливати дружбі, доки не розбалакається" },
+          "stake": "coins", "gives": "lead",
+          "good": { "en": "He was told, he confides, to report if anyone noticed the gaps. He is not sure to which of the fathers.", "uk": "Йому веліли, звіряється він, доповісти, якщо хтось помітить порожні місця. Тільки забув, котрому з батьків." }
+        },
+        {
+          "label": { "en": "Count with him and make him name each one", "uk": "Лічити разом із ним, по прізвиськах" },
+          "approach": "leadership", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "The missing are all the strongest carriers on either side. The fiddler and the lame cousin are accounted for.", "uk": "Бракує всіх найдужчих носіїв з обох боків. Скрипаль і кульгавий родич на місці." },
+          "bad": { "en": "Each side accuses the other of hiding men under the table. The priest hides there too, to check.", "uk": "Кожна сторона кричить, що чужі поховали людей під столом. Панотець лізе туди перевірити й лишається там сидіти." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "Out in the dark two files of men with empty sacks are creeping along the same ditch from opposite ends. They have not met yet. When they do, the noise will reach the table, and the table still has both fathers at it.",
+        "uk": "У темряві тим самим ровом назустріч одна одній крадуться дві валки з порожніми мішками. Ще не зустрілися. А як зустрінуться, гамір долетить до столу, за яким сидять обидва батьки."
+      },
+      "options": [
+        {
+          "label": { "en": "Whistle like the patrol and scatter them apart", "uk": "Свиснути по-стражницьки й розігнати їх" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Both files dive into the hazel and lie there, each certain the law has come. They will be some time.", "uk": "Обидві валки пірнають у ліщину й лежать, певні, що по них прийшла сторожа. Це надовго." },
+          "bad": { "en": "One of them answers with a stone. It was a good whistle, he says afterwards, only the patrol never whistles.", "uk": "Один відповідає камінцем. Свист добрий, пояснює згодом, тільки стражники зроду не свистять." }
+        },
+        {
+          "label": { "en": "Meet one file and offer to stand lookout", "uk": "Підійти до одних і зголоситися на варту" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "They are touched. You learn which way they will come back and at what signal, and send them the long way round.", "uk": "Вони розчулені. Ви дізнаєтеся, як і за яким знаком вони вертатимуться, й посилаєте їх кружною стежкою." },
+          "bad": { "en": "“We have a lookout,” says the man, and nods past you at whoever has been breathing on your neck all along.", "uk": "«Вартовий у нас є», каже старший і киває вам за спину, де вже давно хтось сопе." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The two fathers toast each other with tremendous warmth. Brother, says one. Dearer than brother, says the other. Each lifts his mug far more than he drinks from it, and each, over the rim, watches the door.",
+        "uk": "Батьки п'ють одне за одного з нечуваною ніжністю. «Брате», каже перший. «Дорожчий за брата», каже другий. Кожен більше піднімає кухоль, ніж п'є з нього, і кожен поверх вінець позирає на двері."
+      },
+      "options": [
+        {
+          "label": { "en": "Taste what the fathers are pouring each other", "uk": "Скуштувати, що батьки собі наливають" },
+          "approach": "herbalism", "stake": "standing", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Watered, both jugs, and heavily. No man waters wedding drink unless he has work to do later tonight.", "uk": "Обидва глеки щедро розведені водою. Весільного не розбавляють, хіба що мають на потім якусь роботу." },
+          "bad": { "en": "You sample too generously for science and miss a long stretch of the evening.", "uk": "Ви куштуєте надто сумлінно, і чималий шмат вечора минає без вас." }
+        },
+        {
+          "label": { "en": "Propose a toast no father can refuse to drain", "uk": "Підняти тост, який мусять пити до дна" },
+          "approach": "oratory", "stake": "time", "gives": "won", "risks": "sour",
+          "good": { "en": "To unborn grandsons, all seven. There is no decent way to sip at that, and both old men grow heavy and fond.", "uk": "За всіх сімох майбутніх онуків. Таке пригублювати не годиться, і старі помітно важчають та добрішають." },
+          "bad": { "en": "You wish the couple a long life far from here. The fathers put down their cups and ask how far.", "uk": "Ви зичите молодим довгого віку десь далеко звідси. Батьки ставлять кухлі й питають, наскільки далеко." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The robbers' cook stands among her pots behind a sacking curtain thin as soup. She has heard every plan made on either side of it. “Fathers,” she says, stirring, “never think a woman with a ladle has ears.”",
+        "uk": "Розбійницька куховарка порає горщики за завісою з ряднини, тонкою, як пісна юшка. Усе, що мовилося по той бік, вона чула. «Татусі», каже, помішуючи, «гадають, що в баби з ополоником вух нема»."
+      },
+      "options": [
+        {
+          "label": { "en": "Peel onions beside her and let her talk", "uk": "Сісти чистити їй цибулю й дати виговоритися" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "Both old men mean to clean out the other's store tonight. The children have known for a week and baked their own bread for the road.", "uk": "Обидва старі надумали цієї ночі вичистити чужу комору. Діти знають це давно й самі напекли собі хліба в дорогу." }
+        },
+        {
+          "label": { "en": "Tell her what you saw on the bride and ask", "uk": "Розказати, що ви бачили в молодої" },
+          "needs": "wary", "stake": "time", "gives": "deal",
+          "good": { "en": "The cook greased those boots herself. If you will help the girl off, she says, the soup can be made very slow and very filling.", "uk": "Ті чоботи куховарка сама й мастила. Допоможете дівчині, каже, то юшка вийде дуже пізня й дуже ситна." }
+        },
+        {
+          "label": { "en": "Praise the pot and fish for gossip", "uk": "Похвалити страву й випитати плітки" },
+          "approach": "haggling", "stake": "standing", "gives": "inside", "risks": "sour",
+          "good": { "en": "She lets slip that a man with a handcart waits by the willow. He is no robber, only the bride's uncle.", "uk": "Вона прохоплюється, що під вербою стоїть із візком дядько молодої, один на всю рідню не розбійник." },
+          "bad": { "en": "You praise the wrong pot: that one holds the washing. The ladle makes its opinion clear.", "uk": "Ви хвалите не той горщик: у ньому кип'ятиться білизна. Ополоник пояснює вам різницю." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A pedlar at the door says the patrol is an hour off and in no hurry. The bride hears it, takes the groom's hand and comes straight to you. “We are going tonight,” she says. “Hold them a little. After that, we never met.”",
+        "uk": "Мандрівний крамар гукає з порога, що стражники за годину ходу й не квапляться. Молода це чує, бере нареченого за руку й іде просто до вас. «Ми йдемо цієї ночі. Притримайте їх трохи. А далі ми з вами не знайомі»."
+      },
+      "options": [
+        {
+          "label": { "en": "Scout the ditch and pick them a dry way out", "uk": "Розвідати для них суху стежку" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Past the dung heap, along the alders, over one fence with a loose rail. A child could do it in a wedding dress.", "uk": "Повз гноївку, вздовж вільшини, через тин із вийнятною жердиною. Пройти можна й у весільній сукні." },
+          "bad": { "en": "You find the way by falling into it. It is a way, the groom agrees, looking at your knees.", "uk": "Стежку ви знаходите, гепнувшись у неї. Що ж, стежка, погоджується молодий, дивлячись на ваші коліна." }
+        },
+        {
+          "label": { "en": "Shift the weapon heap before tempers need it", "uk": "Перетягти купу зброї подалі від гарячих голів" },
+          "approach": "stealth", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "Armful by armful it goes down the dry well. The skillet you return to the cook.", "uk": "Оберемок за оберемком усе переїжджає в сухий колодязь. Пательню ви повертаєте куховарці." },
+          "bad": { "en": "Halfway to the well a knife drops on a sleeping dog, and the dog reports it to everyone.", "uk": "На півдорозі ніж падає на сонного пса, і пес доповідає про це всій окрузі." }
+        },
+        {
+          "label": { "en": "Get the priest to add a very long sermon", "uk": "Умовити панотця на предовгу проповідь" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He has one about the loaves that has never been heard to the end by anyone. He looks pleased for the first time.", "uk": "Є в нього одна, про хліби, кінця якої ще ніхто не чув. Уперше за вечір він має задоволений вигляд." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The priest stands, both fathers stand, and everybody who is still there takes their hats off. Behind the cheeses the back door waits. The fathers will not sit still for long, and one glance at the wrong moment undoes it all.",
+      "uk": "Панотець підводиться, за ним обидва батьки, а всі, хто ще в клуні, скидають шапки. За сирами чекають задні дверцята. Старі довго смирно не простоять, і один погляд не туди все зведе нанівець."
+    },
+    "options": [
+      { "label": { "en": "Line both bands up for blessing, backs to the door", "uk": "Вишикувати обидві ватаги спинами до дверцят" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Gabble the vows and whisk the priest away", "uk": "Пробубоніти чин і вивести панотця геть" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Two rows of robbers kneel facing the wrong wall while the couple are pronounced married and gone. By the time the fathers look round, they have only each other to shout at. The cook pays you out of the wedding purse, which she was holding.", "uk": "Дві шереги розбійників стоять навколішках лицем не до тієї стіни, а молодих уже оголошено подружжям і слід їхній простиг. Старим лишається горлати один на одного. Платить вам куховарка, з весільної скарбнички, яку вона й тримала." },
+    "part": { "en": "The vows are over before anyone has found his knees. In the scramble after, the couple slip out half seen and the fathers argue over whose fault. You walk the priest home, and he gives you what the robbers gave him.", "uk": "Чин скінчено раніше, ніж гості намацали коліньми долівку. У штовханині молоді вислизають, хоч і не зовсім непомітно, а старі з'ясовують, чия це вина. Ви проводжаєте панотця додому, і той віддає вам усе, що дістав від розбійників." },
+    "fail": { "en": "A father turns at the creak of the door. The couple are marched back to their benches, the benches are overturned, and you leave through a window with the priest under your arm. Neither family thinks it owes you anything.", "uk": "Один із батьків обертається на скрип дверцят. Молодих садять назад, лави летять шкереберть, а ви вибираєтеся у вікно з панотцем під пахвою. Жодна родина не вважає, що вам щось винна." },
+    "refused": { "en": "As you go, the priest's voice follows you, asking whether anyone at least remembers how the second prayer begins.", "uk": "Услід вам летить панотців голос: чи не пам'ятає хоч хтось, як починається друга молитва." }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "one-mule-two-owners",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "One mule, two owners", "uk": "Один мул, два господарі" },
+  "asker": { "en": "A mule driver", "uk": "Погонич мулів" },
+  "trouble": {
+    "en": "This man has my mule by the bridle and swears it is his. We have been shouting since the crossroads, and the mule has eaten my hat. Somebody judge between us.",
+    "uk": "Оцей чоловік тримає мого мула за вуздечку й божиться, що мул його. Ми лаємося від самого перехрестя, а мул уже з'їв мій капелюх. Розсудіть нас хто-небудь."
+  },
+  "truth": {
+    "en": "The same dealer sold the mule twice: both men paid honestly, and both are right.",
+    "uk": "Той самий баришник продав мула двічі: обидва заплатили чесно, і обидва мають рацію."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two men are pulling one mule in two directions. The mule stands like a post and finishes a straw hat. The driver pushes a bill of sale at you; the other man, an inn's cook, draws the very same paper from his shirt.",
+        "uk": "Двоє чоловіків тягнуть одного мула в різні боки. Мул стоїть як укопаний і дожовує солом'яний капелюх. Погонич тицяє вам купчу, а другий, кухар із заїзду, витягає з-за пазухи точнісінько таку саму."
+      },
+      "options": [
+        {
+          "label": { "en": "Compare the two bills of sale", "uk": "Порівняти обидві купчі" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The same hand and the same seal. One dealer wrote both; only in one the mule is grey, and in the other “greyish”.", "uk": "Рука та сама, і печатка та сама. Обидва папери писав один баришник, тільки в одному мул сірий, а в другому «сіруватий»." },
+          "bad": { "en": "Sweat has made soup of the ink. While you squint, both men shout that you are holding it upside down.", "uk": "Від поту чорнило розпливлося. Поки ви мружитеся, обидва кричать, що ви тримаєте папір догори дриґом." }
+        },
+        {
+          "label": { "en": "Let the mule go and see whom it follows", "uk": "Відпустити мула й глянути, за ким він піде" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The mule sniffs them both, sighs and walks to the cook. The driver goes pale: “It is only hungry.” But he shouts less now.", "uk": "Мул обнюхує обох, зітхає й рушає до кухаря. Погонич блідне: «Він просто голодний». Але кричить уже тихіше." },
+          "bad": { "en": "The mule chooses you. Your sleeve, to be exact, and then the elbow in it.", "uk": "Мул обирає вас. Точніше, ваш рукав, а тоді й лікоть у ньому." }
+        },
+        { "label": { "en": "Let them pull, the road will not wait", "uk": "Хай тягнуть далі, дорога не чекає" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cook sits down in the dust and says the mule cost him half a year's wages. The driver shows his palms without a word: before the mule he pulled the cart himself. Neither looks like a thief.",
+        "uk": "Кухар сідає просто в порох і каже, що віддав за мула платню за пів року. Погонич мовчки показує долоні: до мула він тягав воза сам. Жоден не схожий на злодія."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask each of them who sold it", "uk": "Розпитати кожного, хто продавав" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "They describe the same man: red-haired, friendly, in a great hurry. You can see it reach them both at once.", "uk": "Обидва описують того самого чоловіка: рудий, привітний, дуже поспішав. Видно, як до них доходить, до обох одразу." },
+          "bad": { "en": "Each hears a charge in the question. Now they are not quarrelling with each other but with you.", "uk": "Кожен чує в запитанні звинувачення. Тепер вони лаються не між собою, а з вами." }
+        },
+        {
+          "label": { "en": "Buy them both a drink and let them cool", "uk": "Пригостити обох і дати їм охолонути" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Over a mug the shouting turns into talk. The cook asks if the mule always eats hats. “Only new ones,” says the driver.", "uk": "За кухлем крик переходить у розмову. Кухар питає, чи мул завжди їсть капелюхи. «Тільки нові», каже погонич." }
+        },
+        {
+          "label": { "en": "Look through the mule's harness", "uk": "Оглянути збрую мула" },
+          "approach": "scouting", "stake": "wound", "gives": "opened",
+          "good": { "en": "Under the saddle pad lies a bundle of the same bills, signed, with no buyer's name yet. The dealer forgot his stock.", "uk": "Під попоною лежить пачка таких самих купчих, підписаних, але ще без покупця. Баришник забув свій крам." },
+          "bad": { "en": "The mule is patient for exactly two buckles. You take the third one with your shin.", "uk": "Мул терпить рівно дві пряжки. Третю ви приймаєте гомілкою." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Both are tired and look at you. So does the mule. What you say will stand, if you say it so that both believe it.",
+      "uk": "Обидва втомилися й дивляться на вас. Мул теж. Як скажете, так і буде, якщо сказати так, щоб повірили обоє."
+    },
+    "options": [
+      { "label": { "en": "Offer a shared trade: one hauls, one feeds", "uk": "Запропонувати спільну справу: один возить, другий годує" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Draw lots and part them in peace", "uk": "Кинути жереб і розвести їх миром" }, "kind": "safe" },
+      { "label": { "en": "Take the mule yourselves, “until it is settled”", "uk": "Забрати мула собі, «доки не з'ясується»" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "They spit on their palms and shake. Soon the cook is loading his kettles on the mule, and the driver haggles for two. You get a share of the first haul and the advice never to wear a hat near it.", "uk": "Вони плюють на долоні й б'ють по руках. Невдовзі кухар уже вантажить на мула свої казани, а погонич торгується за двох. Вам дістається частка з першого перевозу й порада не носити біля нього капелюха." },
+    "part": { "en": "The mule leaves with one of them; the other gets a little silver and word of a red-haired dealer to look for. Nobody is happy, but nobody is beaten either, and something is pressed on you for the trouble.", "uk": "Мул іде з одним, а другий дістає трохи срібла й прикмети рудого баришника. Ніхто не щасливий, зате ніхто й не битий, і вам дещо тицяють за клопіт." },
+    "fail": { "en": "While you were talking, the mule chewed through the rope. Both men run after it across the field, each shouting “mine!”, and nobody remembers you any more.", "uk": "Поки ви говорили, мул перегриз мотузку. Обидва біжать за ним полем, кожен кричить «мій!» а про вас уже ніхто не пам'ятає." },
+    "dark": { "en": "You lead the mule away and sell it to the first carters behind the hill. The two men stand on the road for a long time, together for once.", "uk": "Ви відводите мула й за першим же пагорбом продаєте його візникам. Двоє чоловіків ще довго стоять на дорозі, цього разу разом." },
+    "refused": { "en": "The shouting is slow to fade behind you. The last thing you hear is cloth tearing and a mule breathing out, well pleased.", "uk": "Крик за спиною стихає не скоро. Останнє, що ви чуєте, це тріск тканини й задоволене сопіння мула." }
+  }
+}

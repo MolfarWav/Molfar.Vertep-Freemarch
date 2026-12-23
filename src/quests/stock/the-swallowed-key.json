@@ -1,0 +1,114 @@
+{
+  "id": "the-swallowed-key",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The swallowed key", "uk": "Проковтнутий ключ" },
+  "asker": { "en": "A steward's housekeeper", "uk": "Ключниця управителя" },
+  "trouble": {
+    "en": "The boy has swallowed the strongbox key. He says so himself, with great pride. Since breakfast the whole house has walked behind him with a pot, waiting. The master is due home. Do something.",
+    "uk": "Малий проковтнув ключ від скрині. Сам так каже і страх як пишається. Зранку весь дім ходить за ним із горщиком і чекає. А господар от-от вернеться. Зробіть що-небудь."
+  },
+  "truth": {
+    "en": "He swallowed nothing and hid the key. The money in the box is to apprentice him to a master in town, and he will not leave his little sister.",
+    "uk": "Нічого він не ковтав, а ключ сховав. Гроші в скрині мають піти майстрові в місті, до якого хлопця віддають у науку, а він не хоче кидати малу сестричку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A round-cheeked boy lies on a bench like a little king, eating stewed plums from a spoon that the housekeeper holds. Behind the bench wait the cook, the groom and an aunt, with the pot.",
+        "uk": "Щокатий хлопчина лежить на лаві, мов царенятко, і ласує пареними сливами з ложки, яку тримає ключниця. За лавою чатують кухарка, конюх і тітка з горщиком."
+      },
+      "options": [
+        {
+          "label": { "en": "Say a solemn rite over his belly", "uk": "Урочисто відшептати йому живіт" },
+          "approach": "rites", "stake": "standing", "gives": "heard", "risks": "noticed",
+          "good": { "en": "Halfway through he giggles, and a boy with a key inside him does not giggle like that. He asks you to do it again.", "uk": "Посеред шепотіння він хихоче, а з ключем у нутрі так не хихочуть. І просить ще разок." },
+          "bad": { "en": "The aunt corrects your words and takes over. It lasts till the plums are cold.", "uk": "Тітка виправляє вам слова й береться шептати сама. Триває це, аж поки сливи не прохолонуть." }
+        },
+        {
+          "label": { "en": "Put a cup to his middle and listen", "uk": "Прикласти кухоль до пуза й послухати" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Gurgles, plums and more gurgles, and nothing that clinks, even when you bounce him a little.", "uk": "Булькає, чвакає сливами й знову булькає, а нічого не дзенькає, навіть коли його легенько підкинути." }
+        },
+        { "label": { "en": "Leave nature to take its course", "uk": "Хай природа робить своє без вас" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The village locksmith is at the door before anyone has sent for him, rubbing his hands. He can open any box, he says, and will take for it only what is lying loose inside.",
+        "uk": "Сільський слюсар уже на порозі, хоч ніхто по нього не посилав, і потирає руки. Відімкне, каже, будь-яку скриню, а за роботу візьме тільки дрібноту, яка валяється там насипом."
+      },
+      "options": [
+        {
+          "label": { "en": "Let him work and count his fingers", "uk": "Дати йому колупати замок і стежити за пальцями" },
+          "approach": "thievery", "stake": "time", "gives": "wary", "risks": "suspected",
+          "good": { "en": "He palms a wax blank under his sleeve. You catch his wrist, and he remembers an urgent job elsewhere.", "uk": "Він ховає в рукав шматочок воску для зліпка. Ви ловите його за руку, і він згадує про термінову роботу деінде." },
+          "bad": { "en": "The pick snaps off in the lock. He charges for the pick.", "uk": "Відмичка ламається в замку, і за відмичку він теж виставляє рахунок." }
+        },
+        {
+          "label": { "en": "Set the yard gander on him", "uk": "Нацькувати на нього дворового гусака" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "sour",
+          "good": { "en": "The gander needs no persuading. The locksmith leaves over the fence, and the boy laughs himself into hiccups.", "uk": "Гусака вмовляти не треба. Слюсар покидає двір через паркан, а малий регоче до гикавки." },
+          "bad": { "en": "The gander chooses his own side, and it is not yours.", "uk": "Гусак обирає, на чиєму він боці, і це не ваш бік." }
+        },
+        {
+          "label": { "en": "Turn out the boy's pockets while he dozes", "uk": "Вивернути малому кишені, поки дрімає" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "A conker, a button, a hair ribbon far too small for him, and a crust saved for somebody.", "uk": "Каштан, ґудзик, стрічечка, якої б йому самому не стало й на палець, і припасений комусь окраєць." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the corner the little sister hems a rag, very neatly. Everyone else has been wailing over her brother since breakfast, and she has not once looked up. Her rag doll has grown a hard square tummy.",
+        "uk": "У куточку мала сестричка старанно підрубує ганчірочку. Усі від ранку голосять над її братом, а вона й ока не звела. Зате в її ляльки з клаптів з'явився твердий квадратний животик."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask if the doll has been eating keys", "uk": "Спитати, чи не наїлася лялька ключів" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "“Only one,” she says, shocked into honesty. “So he can't pay the man and go away.” The bench is suddenly very quiet.", "uk": "«Тільки один», випалює вона з переляку. І пояснює: щоб братик не заплатив тому дядькові й не поїхав. На лаві раптом тихо." },
+          "bad": { "en": "She clutches the doll and screams as only the very small can, and her brother leaps off his bench in a fury.", "uk": "Вона тулить ляльку й верещить, як уміють тільки зовсім малі, а брат розлючено зривається з лави." }
+        },
+        {
+          "label": { "en": "Sit down and help her with the hem", "uk": "Сісти поруч і помогти з рубцем" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "Two seams later she whispers that town is very far, and that somebody has to check under the bed at night.", "uk": "Після двох швів вона шепоче, що місто дуже далеко, а хтось же мусить на ніч заглядати під ліжко." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Wheels in the yard: the master is coming. The boy stops chewing and looks at his sister, and the housekeeper looks at you, pot in hand. The box is as shut as ever.",
+      "uk": "На подвір'ї торохтять колеса: вертається господар. Малий перестає жувати й дивиться на сестру, а ключниця з горщиком дивиться на вас. Скриня замкнена, як і була."
+    },
+    "options": [
+      { "label": { "en": "Trick the boy into saying why, to his father", "uk": "Хитрістю виманити в малого правду при батькові" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Find the key “in the pot” and say nothing", "uk": "Знайти ключ «у горщику» й змовчати" }, "kind": "safe" },
+      { "label": { "en": "Take your fee from the box before it is counted", "uk": "Відсипати свою платню, поки не злічено" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "It all comes out in one breath with plum juice on it. The father, who had not thought about the sister at all, sends for the master to teach the boy here, one day a week. The key appears. He pays you gladly.",
+      "uk": "Усе виривається на одному подиху, зі сливовим соком на губах. Батько, який про доньку взагалі не подумав, домовляється, щоб майстер учив хлопця тут, раз на тиждень. Ключ знаходиться. Платить він вам залюбки."
+    },
+    "part": {
+      "en": "The key is produced from the pot with suitable ceremony. Nobody asks how clean it was. The boy still goes to town, only later, and the housekeeper pays you for sparing her carpets.",
+      "uk": "Ключ урочисто виймають із горщика, і ніхто не питає, чому він такий чистий. До міста малий таки поїде, але згодом. Ключниця платить вам за врятовані половики."
+    },
+    "fail": {
+      "en": "The father hears a muddle of plums, ganders and lies, and breaks the lid with a poker. The boy howls, the sister howls, and you are sent off with nothing while the house is still arguing.",
+      "uk": "Батько чує мішанину зі слив, гусаків і брехні та виламує віко кочергою. Виє малий, виє мала, а вас випроваджують із порожніми руками, поки дім ще гризеться."
+    },
+    "dark": {
+      "en": "The moment the lid is up, a handful of silver goes into your pocket, ahead of the count. The count comes up short, the boy is blamed for it, and his sister watches you the whole way to the gate.",
+      "uk": "Щойно віко відкидають, жменя срібла опиняється у вашій кишені, ще до ліку. Грошей бракує, винним роблять малого, а сестричка дивиться вам у спину аж до воріт."
+    },
+    "refused": {
+      "en": "You leave the household trooping after the boy from bench to yard and back, pot foremost, while he calls for more plums.",
+      "uk": "Ви йдете, а челядь і далі суне за малим від лави до подвір'я й назад, горщиком уперед, поки той вимагає ще слив."
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "the-wrong-grave",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "A grave in the wrong row", "uk": "Могила не в тому ряду" },
+  "asker": { "en": "A carpenter's widow", "uk": "Теслярова вдова" },
+  "trouble": {
+    "en": "The gravedigger dug my husband's grave in the wrong row. The cooper's family say the plot is theirs, bought for their grandmother, and won't let us lower him. He is waiting on the trestles. Settle it before we all take up spades.",
+    "uk": "Гробар викопав могилу для мого чоловіка не в тому ряду. Бондарева рідня каже, що ділянка їхня, куплена для бабусі, і не дає нам його опустити. А він чекає на ослонах. Розсудіть, поки ми всі не взялися за лопати."
+  },
+  "truth": {
+    "en": "The gravedigger dug in the wrong row on purpose. The plot lies beside his late wife; he is ill, cannot afford it, and hoped a quarrel would leave it empty for him.",
+    "uk": "Гробар копав не в тому ряду навмисне. Ділянка поруч із його покійною жінкою. Він хворий, купити її не має за що і сподівався, що через сварку вона лишиться порожня для нього."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two families in black stand on either side of a fresh hole, carefully keeping their eyes off one another. Between them the coffin rests on trestles. The gravedigger leans on his spade, coughing, and says rows are rows and his eyes are old. Beside the hole is a small, well-kept grave with fresh flowers on it.",
+        "uk": "Дві родини в чорному стоять по обидва боки свіжої ями й не дивляться одна на одну. Між ними на ослонах труна. Гробар спирається на лопату, кашляє й каже, що ряди є ряди, а очі в нього старі. Поруч із ямою маленька доглянута могилка зі свіжими квітами."
+      },
+      "options": [
+        {
+          "label": { "en": "Look through the burial book", "uk": "Переглянути книгу поховань" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The plot is the cooper's, bought and paid for. The widow's is two rows over. The book is in perfect order; somebody simply chose not to read it.", "uk": "Ділянка таки бондарева, куплена й оплачена. Вдовина на два ряди далі. У книзі все до ладу, просто хтось вирішив її не читати." },
+          "bad": { "en": "The pages are stuck together with candle wax. You peel apart a whole generation of the dead and learn nothing.", "uk": "Сторінки злиплися від воску. Ви розліплюєте ціле покоління покійників і нічого не довідуєтеся." }
+        },
+        {
+          "label": { "en": "Keep the families from coming to blows", "uk": "Не дати родинам зчепитися" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "You set the men to steady the coffin and the women to steady the men. With every hand busy, there is none left over for a fist.", "uk": "Ви ставите чоловіків тримати труну, а жінок тримати чоловіків. Коли всі руки зайняті, на кулак уже жодної не лишається." },
+          "bad": { "en": "Somebody shoves somebody, and an aunt from each side ends up sitting in the grass. Both blame you.", "uk": "Хтось когось штовхає, і з кожного боку по тітці сідає в траву. Обидві винуватять вас." }
+        },
+        { "label": { "en": "Say the dead can wait, but you cannot", "uk": "Сказати, що покійник почекає, а ви ні" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The gravedigger's hut by the gate is cold. He sits by an unlit stove and coughs into his sleeve. On the table lies a little bunch of the same flowers as on the small grave. He keeps saying how bad his eyes are, and meanwhile threads a needle without looking at it.",
+        "uk": "У гробаревій хатині коло брами холодно. Він сидить біля нетопленої грубки й кашляє в рукав. На столі пучечок таких самих квітів, як на тій могилці. Він усе повторює, які в нього погані очі, і тим часом засиляє нитку в голку, навіть не дивлячись."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him whose small grave that is", "uk": "Спитати, чия то могилка" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "His wife's. Then, after a long cough: the plot beside her stood free for years, and then the cooper bought it. “I only wanted to lie next to her,” he tells the stove.", "uk": "Його жінки. А тоді, після довгого кашлю: ділянка поруч роками стояла вільна, а потім її купив бондар. «Я тільки хотів лягти коло неї», каже він грубці." },
+          "bad": { "en": "“Mind your own graves,” he snaps, and turns his back. Through the window you see both families on their way here.", "uk": "«Своїх мерців глядіть», огризається він і повертається спиною. У вікно видно, що обидві родини вже йдуть сюди." }
+        },
+        {
+          "label": { "en": "Go back and look at the hole's edges", "uk": "Вернутися й оглянути краї ями" },
+          "approach": "scouting", "stake": "wound", "gives": "lead",
+          "good": { "en": "The hole is dug beautifully, square and true: no man with bad eyes digs like that. But it is shallow, as if he never meant it to be used.", "uk": "Яма викопана гарно, рівно, під кутник: людина з поганими очима так не копає. Тільки мілка, наче він і не збирався, щоб її використали." },
+          "bad": { "en": "The edge gives way, and you pay a short visit to the bottom of the hole. Both families watch with interest.", "uk": "Край осипається, і ви ненадовго навідуєтеся на дно ями. Обидві родини дивляться з цікавістю." }
+        },
+        {
+          "label": { "en": "Light his stove and bring him soup", "uk": "Розпалити йому грубку й принести юшки" },
+          "stake": "coins", "gives": "honest",
+          "good": { "en": "He eats slowly and thaws out. “Don't tell them,” he asks, and does not say what.", "uk": "Він їсть повільно й потроху відтає. «Не кажіть їм», просить він, і не каже, чого саме." }
+        }
+      ]
+    },
+    {
+      "only_if": "sour",
+      "scene": {
+        "en": "The families crowd into the doorway, both talking at once, and the old man shrinks on his stool. The cooper's eldest daughter shouts the loudest. The widow says nothing: she is looking at the flowers on the table, and then at the old man's face.",
+        "uk": "Родини товпляться в дверях, говорять обидві разом, а старий маліє на своєму стільці. Найголосніше кричить старша бондарева донька. Вдова мовчить: вона дивиться на квіти на столі, а потім на обличчя старого."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand in the doorway and hold them back", "uk": "Стати в дверях і стримати їх" },
+          "approach": "intimidation", "stake": "wound", "gives": "won",
+          "good": { "en": "You fill the doorway and do not move. The shouting runs out by itself, like water from a cracked jug.", "uk": "Ви затуляєте собою двері й не рухаєтеся. Крик вичерпується сам, як вода з тріснутого глечика." },
+          "bad": { "en": "In the crush somebody's elbow finds your ribs, and the door comes off one hinge.", "uk": "У штовханині чийсь лікоть знаходить ваші ребра, а двері злітають з однієї завіси." }
+        },
+        {
+          "label": { "en": "Ask who tends the small grave", "uk": "Спитати, хто доглядає ту могилку" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Nobody in either family knows. The widow does: “He does. Every morning.” The doorway goes quiet.", "uk": "Ніхто з обох родин не знає. Знає вдова: «Він. Щоранку». У дверях западає тиша." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Back at the hole the families wait, the coffin waits, and the old man stands a little apart, twisting his cap. The plot is the cooper's, the book says so. The hole is the carpenter's, the gravedigger saw to that. And the grass beside the small grave belongs, for now, to nobody.",
+      "uk": "Над ямою знову чекають родини, чекає труна, а старий стоїть трохи осторонь і мне шапку в руках. Ділянка бондарева, так каже книга. Яма для тесляра, про це гробар подбав. А трава коло маленької могилки поки що нічия."
+    },
+    "options": [
+      { "label": { "en": "Ask both families to leave the plot to the old man", "uk": "Попросити обидві родини лишити ділянку старому" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Have the grave dug again in the right row", "uk": "Звеліти перекопати могилу в правильному ряду" }, "kind": "safe" },
+      { "label": { "en": "Give the plot to whichever family pays you more", "uk": "Віддати ділянку тій родині, що більше заплатить" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The cooper's family grumble, then agree: their grandmother is in no hurry, and there is room two rows over. The carpenter is buried where he belongs, and the plot by the small grave is marked with the old man's spade. Both families pay you, each insisting it was their own idea.", "uk": "Бондарева родина побурчала й погодилася: бабуся не поспішає, а місце є й за два ряди. Тесляра ховають, де й належить, а ділянку коло маленької могилки позначено гробаревою лопатою. Платять вам обидві родини, і кожна запевняє, що це вона придумала." },
+    "part": { "en": "The hole is filled in and dug again two rows over, and the old man digs both, coughing. The plot stays the cooper's. The widow pays you, and on the way out you see her lay a flower on the small grave too.", "uk": "Яму засипають і копають наново за два ряди, і старий, кашляючи, копає обидві. Ділянка лишається бондаревою. Вдова вам платить, а виходячи, ви бачите, як вона кладе квітку й на маленьку могилку." },
+    "fail": { "en": "The families quarrel over the hole until the coffin has to be carried back to the house for the night. The old man is told he will dig no more graves. He sits by the small one for a long time, and nobody pays you.", "uk": "Родини сваряться над ямою, аж поки труну доводиться нести назад до хати на ніч. Старому кажуть, що могил він більше копати не буде. Він довго сидить коло маленької, а вам ніхто не платить." },
+    "dark": { "en": "The cooper's family pay more, so the plot is theirs, and the difference goes into your pocket. The carpenter goes two rows over. The old man fills in the hole by himself, very slowly, and does not look at you.", "uk": "Бондарева родина платить більше, тож ділянка їхня, а різниця йде вам у кишеню. Тесляра ховають за два ряди. Старий засипає яму сам, дуже повільно, і на вас не дивиться." },
+    "refused": { "en": "As you go, the gravedigger begins to fill in the hole, slowly, as if he had all the time in the world.", "uk": "Коли ви йдете, гробар потихеньку береться засипати яму, наче часу в нього скільки завгодно." }
+  }
+}

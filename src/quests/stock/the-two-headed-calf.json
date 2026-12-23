@@ -1,0 +1,144 @@
+{
+  "id": "the-two-headed-calf",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "One calf, two heads, no luck", "uk": "Теля з двома головами" },
+  "asker": { "en": "A showman with a painted cart", "uk": "Балаганник із мальованим возом" },
+  "trouble": {
+    "en": "They want to burn my calf. Yes, it has two heads, that is the whole show, a copper a look. They say it brings bad luck. It brings me my tax, that is what it brings. Please, just stand with me until they cool down.",
+    "uk": "Вони хочуть спалити моє теля. Так, у нього дві голови, у цьому вся вистава, шеляг за погляд. Кажуть, воно накликає лихо. Воно мені податок накликає, от що. Прошу, просто постійте зі мною, поки вони не охолонуть."
+  },
+  "truth": {
+    "en": "The calf is real, harmless and growing weaker, because its two heads fight over the feeding horn. The showman is a farmer who could not bring himself to kill it and pays his tax with the coppers.",
+    "uk": "Теля справжнє, сумирне й дедалі слабшає, бо дві голови б'ються за ріжок із молоком. А балаганник насправді хлібороб, який не зміг його зарізати й тепер платить шелягами податок."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the crossroads stands a cart painted with stars and the words “Wonder of the World”. In front of it a man spreads his arms before a little pen. Before him is a crowd with torches and one pitchfork. In the straw lies a spotted calf with two heads: one is asleep, the other watches the torches with mild interest.",
+        "uk": "На перехресті стоїть віз, розмальований зірками й написом «Диво світу». Перед ним чоловік розкинув руки, затуляючи невеличку загорожу. Проти нього юрба зі смолоскипами й одними вилами. У соломі лежить рябе теля з двома головами: одна спить, а друга з лагідною цікавістю розглядає смолоскипи."
+      },
+      "options": [
+        {
+          "label": { "en": "Step in between the crowd and the pen", "uk": "Стати між юрбою й загорожею" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The crowd stops a pace from you. The man with the pitchfork lowers it and pretends he was only leaning on it.", "uk": "Юрба спиняється за крок від вас. Чоловік із вилами опускає їх і вдає, що просто на них спирався." },
+          "bad": { "en": "Somebody throws a clod and it finds you. The crowd takes this as a sign that you are on the calf's side, which is true.", "uk": "Хтось жбурляє грудку землі, і вона влучає у вас. Юрба вважає це знаком, що ви на боці теляти, і це правда." }
+        },
+        {
+          "label": { "en": "Ask the crowd what the calf has done", "uk": "Спитати в юрби, що те теля накоїло" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "They all answer at once, but one voice wins: a stout woman whose cow went dry the very day the cart came by. Everything else is “people say”.", "uk": "Відповідають усі разом, але один голос перекрикує: огрядна жінка, чия корова перестала доїтися того самого дня, як проїхав віз. Решта самі «люди кажуть»." },
+          "bad": { "en": "“It has two heads!” they shout, as if that were an answer. To them it is, and now they eye you as a bad omen too.", "uk": "«У нього дві голови!» кричать вони, ніби це відповідь. Для них так і є, і тепер на вас теж дивляться як на лиху прикмету." }
+        },
+        { "label": { "en": "Leave the omen to the crowd", "uk": "Лишити прикмету юрбі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The crowd agrees to wait, but only a little, and plants its torches in the ground to show how little. The stout woman stands in front with her arms folded. Her cow, she tells everyone, gave a full pail every evening until that cart came by, and since then not a drop. The calf's awake head looks at her and moos politely.",
+        "uk": "Юрба погоджується зачекати, але тільки трохи, і встромляє смолоскипи в землю, щоб було видно, як трохи. Огрядна жінка стоїть попереду, схрестивши руки. Її корова, розповідає вона всім, щовечора давала повну дійницю, аж поки не проїхав той віз, а відтоді ані краплі. Та голова теляти, що не спить, дивиться на неї й чемно мукає."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the calf over properly", "uk": "Як слід оглянути теля" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "It is real, no stitching, no trick. One heart, two hungry mouths, ribs you can count. It is not cursed. It is starving.", "uk": "Справжнє, без швів і без хитрощів. Одне серце, два голодні роти й ребра, які можна полічити. Воно не прокляте. Воно голодне." },
+          "bad": { "en": "The sleeping head wakes up and the two of them butt you in turn. The crowd nods: the beast is wicked after all.", "uk": "Сонна голова прокидається, і обидві по черзі буцають вас. Юрба киває: таки лиха тварюка." }
+        },
+        {
+          "label": { "en": "Ask the stout woman about her cow", "uk": "Розпитати огрядну жінку про її корову" },
+          "approach": "herbalism", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "You ask about pasture, not curses. Since that day, it turns out, her boy has been grazing the cow by the old ditch, where the wormwood grows.", "uk": "Ви питаєте не про прокляття, а про пасовисько. Виявляється, відтоді її малий пасе корову коло старого рову, де росте полин." },
+          "bad": { "en": "She answers every question about grass with another about the cart. You go round and round until you are both worn out.", "uk": "На кожне запитання про траву вона відповідає запитанням про віз. Ви ходите по колу, аж поки обоє не вибиваєтеся з сил." }
+        },
+        {
+          "label": { "en": "Buy the crowd a keg so they wait in comfort", "uk": "Викотити юрбі барильце, щоб чекала зручніше" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "A keg does what reason cannot. The torches sink lower, and someone starts arguing about which head is prettier.", "uk": "Барильце робить те, чого не зробить жоден розум. Смолоскипи опускаються нижче, і хтось уже сперечається, котра голова гарніша." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the cart the showman sits on a bucket and takes off his star-covered hat. He is a farmer, he says, not a showman. The calf was born in his own byre, and he could not bring himself to kill it, nor could his wife. The tax was due, so he painted the cart. Then he holds up a feeding horn and shows you how the two heads fight over it until the milk spills.",
+        "uk": "За возом балаганник сідає на відро й знімає капелюх у зірках. Він хлібороб, каже, а не балаганник. Теля народилося в його власному хліві, і зарізати його він не зміг, і жінка не змогла. Підійшов податок, от він і розмалював віз. Тоді показує вам ріжок для пійла: дві голови б'ються за нього, аж поки молоко не розхлюпається."
+      },
+      "options": [
+        {
+          "label": { "en": "Feed it from two horns at once", "uk": "Напоїти теля з двох ріжків разом" },
+          "approach": "taming", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "With a horn in each hand, one head each, they stop fighting and drink. The farmer watches and has to turn away for a moment.", "uk": "Ріжок у кожній руці, по одному на голову, і вони перестають битися й п'ють. Хлібороб дивиться й мусить на хвильку відвернутися." },
+          "bad": { "en": "Both heads want the same horn, as always, and one of them bites your thumb. Most of the milk ends up on you.", "uk": "Обидві голови хочуть той самий ріжок, як завжди, і одна кусає вас за палець. Більшість молока опиняється на вас." }
+        },
+        {
+          "label": { "en": "Ask how much of the tax is still owing", "uk": "Спитати, скільки податку ще лишилося" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "Not much, he admits, a few more evenings of coppers. He says it like a man who knows the calf may not have a few more evenings.", "uk": "Небагато, зізнається він, іще кілька вечорів по шелягу. Каже це так, як каже той, хто знає, що в теляти тих вечорів може й не бути." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The stout woman will not let it rest and drags you all to her byre to see the cursed cow for yourselves. The cow stands with her head low and her belly blown up like a drum. The woman's boy, all freckles and elbows, stays very close to the door and very far from the questions.",
+        "uk": "Огрядна жінка не вгаває й тягне вас усіх до свого хліва, щоб ви самі подивилися на прокляту корову. Корова стоїть, низько похиливши голову, а живіт у неї роздутий, як барабан. Жінчин малий, самі ластовиння й лікті, тримається біля дверей і якомога далі від запитань."
+      },
+      "options": [
+        {
+          "label": { "en": "Treat the cow's swollen belly", "uk": "Підлікувати корові роздутий живіт" },
+          "approach": "healing", "stake": "time", "gives": "opened", "risks": "sour",
+          "good": { "en": "A long walk, a bellyful of warm water, and a good deal of rubbing. The cow belches like a drayman and looks, for the first time, like a cow.", "uk": "Довга прогулянка, теплої води досхочу й чимало розтирання. Корова відригує, як візник, і вперше має вигляд корови." },
+          "bad": { "en": "The cow does not care for your methods and says so with a hind leg. The woman says that proves it is cursed.", "uk": "Корові ваші методи не до вподоби, і вона повідомляє про це задньою ногою. Жінка каже, що це якраз доводить прокляття." }
+        },
+        {
+          "label": { "en": "Ask the freckled boy where he grazes her", "uk": "Спитати ластатого малого, де він її пасе" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He breaks at once: big boys play on the good meadow, so he took her to the ditch, to the bitter grass. He did not know. His ears go red.", "uk": "Він ламається одразу: на доброму лузі грають старші хлопці, тож він водив корову до рову, на гірку траву. Він не знав. Вуха в малого червоніють." },
+          "bad": { "en": "The boy bursts into tears, and his mother rounds on you for frightening a child. Now you are the curse.", "uk": "Малий ударяється в сльози, і мати накидається на вас, що лякаєте дитину. Тепер прокляття ви." }
+        },
+        {
+          "label": { "en": "Tell her what you saw in the calf's pen", "uk": "Розповісти їй, що ви бачили в загорожі" },
+          "stake": "time", "gives": "honest", "needs": "clue",
+          "good": { "en": "Starving, not cursed. She listens, frowning, and then says, more to herself, that her own cow looks hungry too, now that you mention it.", "uk": "Не прокляте, а голодне. Вона слухає, насупившись, а тоді каже, радше сама собі, що її корова теж якась голодна, як подумати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "When you come back to the crossroads, the elder has arrived, a careful man who has never once been blamed for anything. He has heard the crowd and made his ruling: the calf burns tonight, or the cart is gone by morning. The torches are lit again. The calf has both heads up now, which does not help.",
+        "uk": "Коли ви вертаєтеся на перехрестя, там уже староста, обережний чоловік, якого ще ні разу ні в чому не звинуватили. Він вислухав юрбу й присудив: або теля згорить сьогодні, або до ранку воза тут не буде. Смолоскипи знову запалено. Теля тепер підвело обидві голови, і це не допомагає."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the elder aside and talk sense", "uk": "Відвести старосту набік і поговорити розважно" },
+          "approach": "leadership", "stake": "standing", "gives": "inside", "risks": "rift",
+          "good": { "en": "Away from the crowd the elder is much less certain. He does not want a fire at the crossroads, he admits. He wants nobody to blame him for anything.", "uk": "Без юрби староста вже далеко не такий певний. Вогнища на перехресті він не хоче, зізнається. Він хоче, щоб ніхто його ні в чому не звинуватив." },
+          "bad": { "en": "He takes your sense as defiance and repeats his ruling, louder, for the crowd. The crowd cheers.", "uk": "Вашу розважність він сприймає як непокору й повторює свій присуд гучніше, для юрби. Юрба схвально гуде." }
+        },
+        {
+          "label": { "en": "Let the crowd come up one by one and look", "uk": "Пустити юрбу підходити по одному й дивитися" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "Up close the calf licks a child's hand with one head and a grandmother's sleeve with the other. A torch goes out, then another.", "uk": "Зблизька теля однією головою лиже дитині руку, а другою бабусі рукав. Один смолоскип гасне, за ним другий." },
+          "bad": { "en": "The first to come close is the man with the pitchfork, and the calf, alarmed, kicks the gate down. You catch it, and it catches you.", "uk": "Першим підходить чоловік із вилами, і теля з переляку вибиває ворітця. Ви його ловите, а воно вас." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The whole crossroads waits: the farmer by his pen, the elder by the crowd, the stout woman with her freckled boy, and the calf, breathing fast, in the straw. Whatever happens now happens in front of everyone, and everyone will tell it afterwards their own way.",
+      "uk": "Чекає все перехрестя: хлібороб біля загорожі, староста біля юрби, огрядна жінка з ластатим малим, а теля, часто дихаючи, у соломі. Що б тепер не сталося, станеться воно на очах у всіх, і кожен потім розповідатиме по-своєму."
+    },
+    "options": [
+      { "label": { "en": "Nurse the calf in front of everyone, all night", "uk": "Цілу ніч виходжувати теля в усіх на очах" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Make the crowd the calf's keepers, a copper a look", "uk": "Зробити юрбу опікунами теляти, по шелягу за погляд" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Lead the cart out quietly by the back lane", "uk": "Тихо вивести воза задвірками" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "By morning the calf has drunk from two horns, and nobody is talking about fire. The stout woman brings a jug of milk from her cow, who has decided to be a cow again. The elder takes the coppers for the tax and the credit for the peace. The farmer pays you and asks you, very seriously, which head you liked better.", "uk": "До ранку теля напилося з двох ріжків, і про вогонь уже ніхто не згадує. Огрядна жінка приносить глечик молока від своєї корови, яка вирішила знову бути коровою. Староста бере шеляги на податок, а собі славу миротворця. Хлібороб платить вам і дуже серйозно питає, котра голова вам більше сподобалася." },
+    "part": { "en": "The cart creaks off through the dark with its lamps out, the calf asleep in the straw. Nobody burns anything, and nobody is persuaded either. The farmer pays you what he can spare, which is not much, and says the calf will get the next horn of milk first.", "uk": "Віз зі згашеними ліхтарями рипить у темряві, а теля спить у соломі. Ніхто нічого не палить, але й ніхто ні в чому не переконаний. Хлібороб платить вам, скільки може, а може він небагато, і каже, що наступний ріжок молока перш за все дістанеться теляті." },
+    "fail": { "en": "A torch falls into the straw. Nobody meant it, they all say so afterwards. The calf is saved, carried out in the farmer's arms, but the painted cart burns down to its wheels. The farmer leads his calf away on foot, and he has nothing now to pay you with.", "uk": "Смолоскип падає в солому. Ніхто не хотів, усі потім так і кажуть. Теля врятовано, хлібороб виносить його на руках, але мальований віз згоряє до самих коліс. Хлібороб веде теля пішки, а заплатити вам уже нема чим." },
+    "refused": { "en": "You go on your way, and behind you the crossroads is lit up bright. You never learn what was burning. You do remember the calf's second head watching you go.", "uk": "Ви рушаєте своєю дорогою, а позаду яскраво світиться перехрестя. Що там горіло, ви так і не дізнаєтеся. Зате пам'ятаєте, як друга голова теляти дивилася вам услід." }
+  }
+}

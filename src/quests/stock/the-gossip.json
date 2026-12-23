@@ -1,0 +1,100 @@
+{
+  "id": "the-gossip",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Whose tongue was it", "uk": "Чий то язик" },
+  "asker": { "en": "A miller white with flour", "uk": "Мірошник, білий від борошна" },
+  "trouble": {
+    "en": "The whole village whispers that my daughter is with child. She swears she is not, and I believe her. Find me the tongue that started it. I'll nail it to the mill door, I swear.",
+    "uk": "Усе село шепоче, що моя донька при надії. Вона божиться, що ні, і я їй вірю. Знайдіть мені той язик, що це почав. Приб'ю його до дверей млина, слово даю."
+  },
+  "truth": {
+    "en": "The daughter started it herself, in great secret, to her chattiest friend. She wanted to scare off an old, rich suitor her father likes, and it worked better than she hoped.",
+    "uk": "Чутку пустила сама донька, під великим секретом, найбалакучішій подрузі. Хотіла відлякати старого багатого залицяльника, якого вподобав батько, і вийшло навіть краще, ніж сподівалася."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The mill clatters. The miller, floury to the eyebrows, shakes his fist at the whole village at once. His daughter kneads dough by the window and hums. Down at the well the women fall silent as you come near, then start talking very loudly about turnips.",
+        "uk": "Млин гуркоче. Мірошник, у борошні аж до брів, сварить кулаком на все село разом. Донька місить тісто біля вікна й мугикає. Унизу, біля криниці, жінки замовкають, щойно ви підходите, а тоді дуже голосно заводять про ріпу."
+      },
+      "options": [
+        {
+          "label": { "en": "Pretend you heard it too and ask who told them", "uk": "Удати, що теж чули, й розпитати, хто їм сказав" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "Faces light up: strangers who know! The washerwoman heard it from the tailor's wife, who heard it from a girl with a red ribbon. They point the way.", "uk": "Обличчя аж світлішають: чужі, а знають! Праля чула від кравчихи, а кравчиха від дівчини з червоною стрічкою. Вам навіть показують, куди йти." },
+          "bad": { "en": "You get one detail wrong, and the well goes quiet. Now there is a second rumour in the village, and it is about you.", "uk": "Ви плутаєте одну дрібничку, і біля криниці западає тиша. Тепер у селі ходить друга чутка, і вона про вас." }
+        },
+        {
+          "label": { "en": "Ask the daughter what she makes of it", "uk": "Спитати доньку, що вона про це думає" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She shrugs and smiles. “People talk. Let them.” She seems the only one in the house who slept well, and she cuts the dough into very neat pieces.", "uk": "Вона знизує плечима й усміхається. «Люди балакають. Хай собі». Схоже, вона єдина в хаті, хто добре спав, і тісто ріже дуже рівненько." }
+        },
+        { "label": { "en": "Tell him gossip dies of itself and go", "uk": "Сказати, що плітки самі вмирають, і піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You go from door to door. Each woman heard it from another, each swears she told nobody but one. The chain winds round the village like a lost goat: past the tailor's, the smithy, the girl with the red ribbon, and back up the hill toward the mill.",
+        "uk": "Ви ходите від хати до хати. Кожна чула від іншої, кожна клянеться, що сказала тільки одній. Ланцюжок петляє селом, як заблукала коза: повз кравчиху, кузню, дівчину з червоною стрічкою, і знову вгору, до млина."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the chain right to its end", "uk": "Пройти ланцюжком до самого кінця" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The girl with the ribbon heard it at the mill itself, in the flour loft, “under the greatest secret”. From whom, she won't say, but she glances up the hill.", "uk": "Дівчина зі стрічкою почула це на самому млині, на горищі з борошном, «під найбільшим секретом». Від кого, не каже, але зиркає вгору, на пагорб." },
+          "bad": { "en": "The chain loops twice, and the tailor's wife tells you your own question as fresh news. You are dizzy, and none the wiser.", "uk": "Ланцюжок двічі замикається в коло, а кравчиха переказує вам ваше ж питання як свіжу новину. У голові паморочиться, а ясніше не стало." }
+        },
+        {
+          "label": { "en": "Corner the girl with the red ribbon", "uk": "Притиснути дівчину з червоною стрічкою" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "She bursts into tears and then into talk. Her best friend told her, the miller's own daughter, and made her swear to tell nobody. So of course she told everybody.", "uk": "Вона спершу ударяється в сльози, а тоді в балачки. Сказала їй найкраща подруга, мірошникова донька, ще й заприсягла нікому не казати. Тож, звісно, вона розповіла всім." },
+          "bad": { "en": "Her mother comes out with a rolling pin and a great deal to say. You leave with nothing but her opinion of strangers.", "uk": "Виходить її мати з качалкою й має що сказати. Ви йдете ні з чим, хіба з її думкою про чужинців." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A cart creaks up to the mill: the grain merchant, old and plump, who has courted the daughter for ages. He has not come to court. He wants back his painted chest, his embroidered towels and his goose, and he lists them to the miller in a voice for the whole hill. At the window the daughter hums louder.",
+        "uk": "До млина під'їжджає віз: старий гладкий торговець збіжжям, що віддавна сватається до доньки. Тільки приїхав він не свататися. Він хоче назад свою мальовану скриню, вишиті рушники й гусака і перелічує це мірошникові на весь пагорб. У вікні донька мугикає голосніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the daughter from behind the mill wheel", "uk": "Поспостерігати за донькою з-за млинового колеса" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "When the goose goes back on the cart, she claps her floury hands once, quietly, and does a little step by the trough.", "uk": "Коли гусака саджають назад на віз, вона раз тихенько плескає в борошняні долоні й ступає коло ночов маленький танцювальний крок." },
+          "bad": { "en": "The wheel turns, as wheels do, and you get a bucket of millrace down your collar. The goose sees it all and laughs at you.", "uk": "Колесо крутиться, як і належить колесу, і вам за комір ллється відро води з лотоків. Гусак усе бачить і ґелґоче з вас." }
+        },
+        {
+          "label": { "en": "Ask the merchant what he wants in a bride", "uk": "Спитати торговця, якої йому треба нареченої" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "Quiet, thrifty, and no gossip about her, he says. He wants nothing that laughs. You glance at the window, where the humming has become a song.", "uk": "Тиху, ощадливу, і щоб ніяких пліток, каже він. Щоб не реготала. Ви зиркаєте на вікно, де мугикання вже стало піснею." },
+          "bad": { "en": "He decides you are the miller's people, sent to keep the goose. The quarrel grows, and the miller is not grateful.", "uk": "Він вирішує, що ви мірошникові люди, підіслані відібрати гусака. Сварка росте, і мірошник вам за це не дякує." }
+        },
+        {
+          "label": { "en": "Pay for the goose so it can stay", "uk": "Заплатити за гусака, щоб лишився" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The merchant counts the coins twice and leaves the goose. The goose regards you as its new owner, which you are.", "uk": "Торговець двічі лічить монети й лишає гусака. Гусак дивиться на вас так, ніби ви його купили. Так воно і є." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cart is gone. The miller rubs his floury hands on his apron, turns to you: “Well? Whose tongue?” Behind him his daughter has come to the doorway. She does not beg. She only waits to see what kind of people you are.",
+      "uk": "Віз поїхав. Мірошник витирає руки об фартух і обертається до вас: «Ну? Чий язик?» Позаду в дверях стоїть донька. Вона не благає. Вона просто чекає, що ви за люди."
+    },
+    "options": [
+      { "label": { "en": "Tell him the truth and take her side", "uk": "Сказати йому правду й стати на її бік" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Say a rumour has many mouths and no head", "uk": "Сказати, що в чутки багато ротів і жодної голови" }, "kind": "safe" },
+      { "label": { "en": "Name the washerwoman and take his reward", "uk": "Назвати пралю й узяти в нього винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The miller goes red, then purple, then sits down on a sack. “The goose too?” he asks. “The goose too,” says his daughter. He laughs until he coughs flour, pays you well, and says the next suitor will be asked whether he laughs. His daughter walks you to the road and says nothing, which is thanks enough.", "uk": "Мірошник червоніє, тоді буряковіє, а тоді сідає на мішок. «І гусак теж?» питає він. «І гусак», каже донька. Він сміється, аж кашляє борошном, щедро вам платить і каже, що наступного залицяльника спершу спитають, чи вміє той сміятися. Донька проводжає вас до дороги й мовчить, і це краще за подяку." },
+    "part": { "en": "The miller grumbles that you are no better than the gossips, but he pays you something and stops shaking his fist at the village. The rumour dies down by itself. The merchant does not come back, and nobody in the mill house is sorry.", "uk": "Мірошник бурчить, що ви не кращі за пліткарок, але трохи платить і вже не сварить кулаком на село. Чутка вщухає сама. Торговець більше не приїздить, і в мірошниковій хаті ніхто за ним не шкодує." },
+    "fail": { "en": "The miller does not believe a word, and his daughter will not back you, not with her father that red. He shows you the door. By evening the village has a new rumour: the miller has hired strangers to frighten honest women.", "uk": "Мірошник не вірить жодному слову, а донька вас не підтримує, бо батько аж червоний. Він показує вам на двері. До вечора в селі вже нова чутка: мірошник найняв чужинців лякати чесних жінок." },
+    "dark": { "en": "The miller pays you on the spot and goes down the hill with a hammer. The washerwoman, who only passed on what she heard, is shamed at the well for a long time. The daughter watches you go and closes the shutter.", "uk": "Мірошник платить вам одразу й іде з молотком униз, до криниці. Праля, яка лиш переказала почуте, ще довго ходить осоромлена. Донька дивиться вам услід і зачиняє віконниці." },
+    "refused": { "en": "The mill clatters on behind you. At the well the women watch you leave and, as soon as you are out of earshot, start on you.", "uk": "Млин гуркоче вам у спину. Біля криниці жінки дивляться, як ви йдете, і щойно ви вже не чуєте, беруться за вас." }
+  }
+}

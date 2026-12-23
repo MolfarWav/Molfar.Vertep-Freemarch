@@ -9,6 +9,7 @@ import { currentLang, translate as t } from "@/lib/i18n";
 import * as L from "@/shared/land.js";
 import { itemName } from "@/shared/land.js";
 import { walkMs, type Figure, type Fx, type Pictures } from "@/ui/battle/art";
+import { SPELL_FX, SPELL_LIFE, spellLag } from "@/ui/battle/spell-fx";
 
 export type Mode = "move" | "strike" | "ability" | "skill";
 /** The type table, indexed by a figure's type. */
@@ -29,9 +30,11 @@ export interface BattleUi {
   fx: Fx[];
   now: number;
   walk?: number; // how long the last order's walk takes on the board, in ms
+  cast?: number; // how long the last order's spell takes to land, in ms: the next turn waits for it
   log: string;
   pick: string | null; // the figure being placed
   menu: boolean;
+  book: boolean; // the spell book lies open over the board
   retreatArmed: boolean;
   tutorial: number | null;
 }
@@ -137,21 +140,52 @@ function next(delay: number): void {
   ui.skill = null;
   ui.sel = u.id;
   if (steers(u)) stopTimer();
-  else later(codeStep, delay);
+  else later(codeStep, delay + (ui.cast || 0));
 }
 
 // ---------- applying the rules' events ----------
 const ms = { hit: 1350, leave: 1650 };
-function addFx(f: any, life: number): void {
+function addFx(f: any, life: number, wait = 0): void {
   const n = ++fxSeq;
   const mine = ui;
-  ui!.fx = ui!.fx.concat({ ...f, n, t0: performance.now() });
+  ui!.fx = ui!.fx.concat({ ...f, n, t0: performance.now() + wait });
   setTimeout(() => {
     if (ui !== mine || !ui) return;
     ui.fx = ui.fx.filter((x) => x.n !== n);
     ui.now = performance.now();
     emit();
-  }, life);
+  }, life + wait);
+}
+const stillScreen = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Whose doing each event is, starting from the one who acts: the last to strike, cast or strike back, and nobody's for
+ *  what poison or burning ground does at the start of a turn. */
+export function doers(events: any[], actorId: string | null): (string | null)[] {
+  let by = actorId;
+  return events.map((e) => {
+    if (["strike", "offhand", "counter", "ability", "skill"].includes(e.k)) by = e.id;
+    else if (e.k === "poison" || e.k === "burn") by = null;
+    return by;
+  });
+}
+/** The effect of the spell cast by `events[i]`: where it starts, where it is aimed and whom it reached. Null when the
+ *  event is no spell of the book. */
+export function castOf(events: any[], i: number, before: Map<string, any>): any {
+  const e = events[i];
+  if (e?.k !== "skill" || !SPELL_FX.includes(e.skill)) return null;
+  const at = (id: string): [number, number] => { const u = before.get(id); return [u.c, u.r]; };
+  const struck: string[] = [];
+  const by = doers(events, null);
+  for (const [j, x] of events.entries()) {
+    if (j <= i) continue;
+    if (x.k === "poison" || x.k === "burn") break; // the next figure's turn has begun
+    const reached = x.k === "heal" || x.k === "warded" || x.k === "hardened" || (x.k === "hit" && by[j] === e.id) || (x.k === "miss" && x.by === e.id);
+    if (reached && !struck.includes(x.id)) struck.push(x.id);
+  }
+  const to = e.target ? at(e.target) : null;
+  const S = (B.BATTLE_ACTIVES as any)[e.skill].spell || {}; // Arcana's older spells have rules of their own
+  const free = ([c, r]: number[]) => B.inBoard(c, r) && !ui?.b.blockers[B.key(c, r)];
+  const wide = to && e.skill === "flame_wall" ? [to, [to[0], to[1] - 1], [to[0], to[1] + 1]].filter(free) : to && (S.splash || S.blaze) ? [to, ...B.neighbours(to[0], to[1]).filter(free)] : [];
+  return { kind: "spell", spell: e.skill, from: at(e.id), to, struck: struck.map(at), area: wide };
 }
 function order(action: any): boolean {
   if (!ui) return false;
@@ -161,6 +195,7 @@ function order(action: any): boolean {
   const out = B.act(b, action);
   if (!out.ok) return false;
   ui.walk = 0;
+  ui.cast = 0;
   show(out.events, before, actor?.id ?? null);
   return true;
 }
@@ -171,35 +206,39 @@ function show(events: any[], before: Map<string, any>, actorId: string | null): 
     const u = before.get(id);
     return u.cmd ? nameOf(u).split(" ")[0] : nameOf(u);
   };
-  let by = actorId;
+  const by = doers(events, actorId);
   const lines: string[] = [];
-  for (const e of events) {
+  let wait = 0; // a spell on its way: what it does shows when it lands
+  for (const [i, e] of events.entries()) {
+    const cast = stillScreen() ? null : castOf(events, i, before);
+    if (cast) {
+      ui.cast = wait = spellLag(cast.spell);
+      addFx(cast, SPELL_LIFE);
+    }
+    const plain = wait > 0;
     if (e.k === "move") {
       const steps = Array.isArray(e.path) ? e.path.length : 1;
-      addFx({ kind: "move", id: e.id, from: e.from, path: Array.isArray(e.path) ? e.path : undefined }, walkMs(steps) + 100);
+      addFx({ kind: "move", id: e.id, from: e.from, path: Array.isArray(e.path) ? e.path : undefined }, walkMs(steps) + 100, wait);
       ui.walk = Math.max(ui.walk || 0, walkMs(steps));
       lines.push(t("battle.log.moved", { a: who(e.id) }));
     } else if (e.k === "strike") {
-      by = e.id;
       if (e.close) lines.push(t("battle.log.close", { a: who(e.id) }));
     } else if (e.k === "offhand") {
-      by = e.id;
       lines.push(t("battle.log.offhand", { a: who(e.id) }));
     } else if (e.k === "swap") lines.push(t("battle.log.swap", { a: who(e.id), n: (before.get(e.id)?.kits?.[e.set]?.set ?? e.set + 1) }));
     else if (e.k === "counter") {
-      by = e.id;
       lines.push(t(`battle.log.${e.perk || "counter"}`, { a: who(e.id) }));
     } else if (e.k === "ability") {
-      by = e.id;
       lines.push(t(`battle.log.ability.${e.ability}`, { a: who(e.id) }));
     } else if (e.k === "skill") {
-      by = e.id;
       lines.push(t("battle.log.skill", { a: who(e.id), s: perkName(e.skill) }));
     } else if (e.k === "pinned") lines.push(t("battle.log.pinned", { t: who(e.id) }));
     else if (e.k === "venom") lines.push(t("battle.log.venom", { t: who(e.id) }));
     else if (e.k === "poison") lines.push(t("battle.log.poison", { t: who(e.id) }));
     else if (e.k === "sundered") lines.push(t("battle.log.sundered", { t: who(e.id) }));
-    else if (e.k === "raised") lines.push(t("battle.log.raised", { a: who(e.by), t: who(e.id) }));
+    else if (e.k === "hardened") lines.push(t("battle.log.hardened", { t: who(e.id) }));
+    else if (e.k === "warded") lines.push(t("battle.log.warded", { t: who(e.id) }));
+    else if (e.k === "raised") lines.push(t("battle.log.raised", { t: who(e.id) }));
     else if (e.k === "fire") lines.push(t("battle.log.fire"));
     else if (e.k === "burn") lines.push(t("battle.log.burn", { t: who(e.id) }));
     else if (e.k === "ordered") lines.push(t("battle.log.ordered", { t: who(e.id) }));
@@ -208,13 +247,13 @@ function show(events: any[], before: Map<string, any>, actorId: string | null): 
     else if (e.k === "slipped") lines.push(t("battle.log.slipped", { t: who(e.id) }));
     else if (e.k === "hit") {
       const squad = before.get(e.id).max > 1 && e.losses > 0;
-      addFx({ kind: "hit", id: e.id, c: e.c, r: e.r, label: `−${squad ? e.losses : e.dmg}` }, ms.hit);
-      lines.push(t(squad ? "battle.log.losses" : "battle.log.damage", { a: who(by!), t: who(e.id), n: squad ? e.losses : e.dmg, m: e.morale }));
+      addFx({ kind: "hit", id: e.id, c: e.c, r: e.r, label: `−${squad ? e.losses : e.dmg}`, plain }, ms.hit, wait);
+      lines.push(t(`battle.log.${squad ? "losses" : "damage"}${by[i] ? "" : "Own"}`, { a: by[i] ? who(by[i]!) : "", t: who(e.id), n: squad ? e.losses : e.dmg, m: e.morale }));
     } else if (e.k === "miss") {
-      addFx({ kind: "hit", id: e.id, c: e.c, r: e.r, label: t("battle.miss") }, ms.hit);
+      addFx({ kind: "hit", id: e.id, c: e.c, r: e.r, label: t("battle.miss"), plain }, ms.hit, wait);
       lines.push(t("battle.log.miss", { a: who(e.by), t: who(e.id) }));
     } else if (e.k === "heal") {
-      addFx({ kind: "hit", id: e.id, c: e.c, r: e.r, label: `+${e.n}`, heal: true }, ms.hit);
+      addFx({ kind: "hit", id: e.id, c: e.c, r: e.r, label: `+${e.n}`, heal: true, plain }, ms.hit, wait);
       lines.push(t("battle.log.heal", { t: who(e.id), n: e.n }));
     } else if (e.k === "rally") lines.push(t("battle.log.rally", { t: who(e.id) }));
     else if (e.k === "pulled") lines.push(t("battle.log.pulled", { a: who(e.by), t: who(e.id) }));
@@ -222,7 +261,7 @@ function show(events: any[], before: Map<string, any>, actorId: string | null): 
     else if (e.k === "rout" || e.k === "fell") {
       const u = before.get(e.id);
       const figure = { ...toFigure(u), c: e.c, r: e.r, morale: 0, hp: e.k === "fell" ? 0 : B.hpShare(u) };
-      addFx({ kind: "leave", id: e.id, figure }, ms.leave);
+      addFx({ kind: "leave", id: e.id, figure }, ms.leave, wait);
       lines.push(t(`battle.log.${e.k}${u.max > 1 ? "Many" : ""}`, { t: who(e.id) }));
     } else if (e.k === "guard") lines.push(t("battle.log.guard", { a: who(e.id) }));
     else if (e.k === "wait") lines.push(t("battle.log.wait", { a: who(e.id) }));
@@ -316,6 +355,24 @@ export function confirmMove(): void {
   ui.ghost = null;
   emit();
 }
+/** The foes that would strike at the one whose turn it is on the way to the cell chosen, by name, and whether a
+ *  careful step (one cell, no strike, the whole turn) would do instead. */
+export function partingWarning(): { names: string[]; step: boolean } | null {
+  const a = active();
+  if (!ui?.ghost || !myTurn() || a.moved) return null;
+  const to = B.unkey(ui.ghost) as [number, number];
+  const prev = {};
+  B.reachCells(ui.b, a, prev);
+  const foes: any[] = B.partingOn(ui.b, a, to, prev);
+  const names = new Map<string, number>(); // three wolves are "Wolf ×3"
+  for (const f of foes) names.set(nameOf(f), (names.get(nameOf(f)) || 0) + 1);
+  return foes.length ? { names: [...names].map(([n, k]) => (k > 1 ? `${n} ×${k}` : n)), step: B.dist(a, { c: to[0], r: to[1] }) === 1 } : null;
+}
+export function carefulStep(): void {
+  if (!ui?.ghost || !myTurn()) return;
+  const [c, r] = B.unkey(ui.ghost);
+  if (order({ k: "step", c, r })) done();
+}
 /** `close`: a ranged figure's close blow at an adjacent foe instead of the point-blank shot. */
 export function confirmTarget(close = false): void {
   if (!ui?.target || !myTurn()) return;
@@ -373,10 +430,27 @@ export function skillsOf(a: any): { id: string; name: string; left: number }[] {
   if (!a?.skills) return [];
   return Object.entries(a.skills as Record<string, number>).map(([id, left]) => ({ id, name: perkName(id), left }));
 }
+export function openBook(): void {
+  if (!ui || !myTurn()) return;
+  cancel(); // a spell being aimed goes back into the book
+  ui.book = true;
+  emit();
+}
+export function closeBook(): void {
+  if (!ui) return;
+  ui.book = false;
+  emit();
+}
+/** How many can be aimed at with a learned skill from here; null when it needs no target. */
+export function spellTargets(id: string): number | null {
+  const targets = ui && B.skillTargets(ui.b, active(), id);
+  return targets ? targets.length : null;
+}
 /** Use a learned skill: one aimed at oneself goes at once, others wait for a target on the board. */
 export function orderSkill(id: string): void {
   const a = active();
   if (!ui || !steers(a) || !(a.skills?.[id] > 0)) return;
+  ui.book = false;
   const targets = B.skillTargets(ui.b, a, id);
   if (targets === null) {
     if (order({ k: "skill", id })) {
@@ -545,6 +619,7 @@ export function openBattle(setup: any, save: string, title: string): void {
     log: b.phase === "deploy" ? t("battle.log.place") : t("battle.log.night"),
     pick: null,
     menu: false,
+    book: false,
     retreatArmed: false,
     tutorial: read(TAUGHT) ? null : b.phase === "deploy" ? 0 : 1,
   };

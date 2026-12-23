@@ -1,0 +1,115 @@
+{
+  "id": "the-silent-hermit",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The shut chapel", "uk": "Зачинена каплиця" },
+  "asker": { "en": "A pilgrim woman", "uk": "Прочанка" },
+  "trouble": {
+    "en": "Somebody is shut in the chapel and beats on the door till the plaster falls. I ask who it is, and it says nothing. I ask if it is alive, and it beats again. I came here to pray, and now I am afraid to breathe.",
+    "uk": "У каплиці хтось зачинений і гатить у двері, аж сиплеться тиньк. Питаю, хто там, а воно мовчить. Питаю, чи живе, а воно знову гатить. Я йшла сюди помолитися, а тепер боюся дихнути."
+  },
+  "truth": {
+    "en": "It is a hermit under a vow of silence. The beam above the door has sunk and jammed it, and he will not break his word even to be rescued.",
+    "uk": "Там пустельник, який дав обітницю мовчання. Балка над дверима просіла й заклинила їх, а порушити слово він не хоче навіть заради порятунку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "It is a small wayside chapel with an oak door fit for a granary. Something heavy beats on it from inside: three blows, then silence. The pilgrim has already asked if it is a thief, a ghost or a goat. Not a word comes back, only blows, each time a little crosser. She will not go near it without you.",
+        "uk": "Каплиця при дорозі маленька, а двері дубові, як у коморі. Зсередини в них б'ють чимось важким: тричі, тоді тиша. Прочанка вже питала, чи там злодій, чи привид, чи цап. У відповідь жодного слова, тільки грюкіт, і щоразу сердитіший. Без вас вона туди не підійде."
+      },
+      "options": [
+        {
+          "label": { "en": "Agree on a code: one blow for yes, two for no", "uk": "Домовитися: один удар «так», два «ні»" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“Are you alive?” One blow. “Are you a thief?” Two, deeply offended. “Can you say something?” A long silence, then two very soft ones.", "uk": "«Ти живий?» Удар. «Ти злодій?» Два удари, дуже ображені. «А сказати щось можеш?» Довга тиша, тоді два зовсім тихі." }
+        },
+        {
+          "label": { "en": "Study the signs by the entrance", "uk": "Оглянути знаки біля входу" },
+          "approach": "rites", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "Over the alms bowl hangs a little board: a painted mouth, crossed out. A keeper of silence lives here, and it was not to people that he gave his word.", "uk": "Над мискою для подаянь висить дощечка: намальований рот, перекреслений навхрест. Тут живе мовчальник, і слово він давав не людям." },
+          "bad": { "en": "You explain the carving over the door to the pilgrim at some length. It seems that the chapel was built for bees. The blows from inside do not agree.", "uk": "Ви довго тлумачите прочанці різьбу над дверима. Виходить, що каплицю поставили бджолам. Зсередини гатять, і чути, що не згодні." }
+        },
+        { "label": { "en": "Leave other people's doors alone and walk on", "uk": "Не чіпати чужих дверей і йти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The door gives way neither to shoulders nor to bad words. The latch moves freely, no bolt rattles, yet the oak stands as if it had taken root. High in the side wall is a window, wide enough for a head and one shoulder. Behind the door somebody gets his breath back and drags up a bench for the next round.",
+        "uk": "Двері не піддаються ні плечу, ні лайці. Клямка ходить вільно, засув не брязкає, а дуб стоїть, як урослий. Високо збоку є віконце, саме на голову й одне плече. За дверима хтось відсапується й тягне по підлозі лаву, щоб гатити далі."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb in at the window", "uk": "Залізти у віконце" },
+          "approach": "evasion", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "You get stuck at the waist, but you see everything: a thin old man in a habit, holding a bench like a ram. He puts it down and bows politely.", "uk": "Ви застрягаєте по пояс, зате бачите все: худого старого в рясі, з лавою напереваги. Він ставить лаву й чемно вам кланяється." },
+          "bad": { "en": "One shoulder goes in, the other does not. You come back without a piece of sleeve and the skin beneath it. From below the pilgrim asks if it was the goat.", "uk": "Одне плече пролізло, друге ні. Назад ви вертаєтеся без клаптя рукава і шкіри під ним. Прочанка знизу питає, чи то таки цап." }
+        },
+        {
+          "label": { "en": "Work at the lock with a knife", "uk": "Поколупатися ножем у замку" },
+          "approach": "thievery", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "The lock is open. Nobody ever locked this door: something is holding it from above.", "uk": "Замок відімкнено. Цих дверей ніхто й не замикав: щось тримає їх зверху." },
+          "bad": { "en": "The knife sticks in the crack just as the next blow comes from inside. The handle raps you smartly over the fingers.", "uk": "Ніж застрягає в шпарині, а зсередини саме знову гатять. Руків'я боляче б'є вас по пальцях." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "From up here the trouble is plain: the beam above the door has sunk and sits on it like a broody hen. The old man points at it, then at his mouth, and spreads his hands. He has taken a vow of silence. “You could at least call for help!” the pilgrim shouts from below. The old man shakes his head.",
+        "uk": "Згори добре видно, у чому біда: балка над дверима просіла й сидить на них, як квочка. Старий показує на неї, потім на свій рот і розводить руками. Він дав обітницю мовчати. «Та хоч на поміч погукай!» кричить знизу прочанка. Старий хитає головою."
+      },
+      "options": [
+        {
+          "label": { "en": "Show the old man where to prop the bench", "uk": "Показати старому, куди підставити лаву" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The old man understands at the second wave of your hand. The bench goes upright under the beam, and the door lets out a small sigh.", "uk": "Старий розуміє з другого помаху. Лава стає сторч під балку, і двері тихенько зітхають." },
+          "bad": { "en": "He understands the opposite and levers up the wall beneath you. The shutter comes loose and catches you on the back of the head.", "uk": "Він розуміє навпаки й підважує стіну під вами. Віконниця зривається й дає вам по потилиці." }
+        },
+        {
+          "label": { "en": "Let some water down to him", "uk": "Спустити старому води" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He drinks for a long time without stopping. Then he puts a hand on his heart and points behind the altar: there are planks there, something to prop with.", "uk": "Він п'є довго, не відриваючись. Тоді кладе руку на серце й показує за вівтар: там складено дошки, буде чим підпирати." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A chip of wood slides out from under the door. It has a drawing in charcoal: a door, a thick beam above it, and under the beam a sad little face with its mouth crossed out. The pilgrim says it is a threat. It is a plan: the beam has sunk and jammed the door, and the one behind it has vowed not to speak.",
+        "uk": "З-під дверей висувається тріска. На ній вугликом намальовано двері, над ними товсту балку, а під балкою сумне личко з перекресленим ротом. Прочанка каже, що це погроза. А це креслення: балка просіла й заклинила двері, а той, хто за ними, дав обітницю мовчати."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw an answer and push it back", "uk": "Домалювати відповідь і просунути назад" },
+          "approach": "lore", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "You draw a bench standing on end. Behind the door something is dragged, pushed and grunted over, and the oak lets go a little.", "uk": "Ви малюєте лаву, поставлену сторч. За дверима щось тягнуть, підсовують, крекчуть, і дуб трохи відпускає." },
+          "bad": { "en": "Your bench looks like a goat. The chip comes back with the goat circled twice, in evident surprise.", "uk": "Ваша лава схожа на козу. Тріска вертається, і козу на ній обведено двічі, з великим подивом." }
+        },
+        {
+          "label": { "en": "Lever up the beam with a pole", "uk": "Підважити балку жердиною" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The beam rises by a finger's breadth. In the crack you see a grey beard and a hand that says: a little more.", "uk": "Балка підіймається на палець. У щілину видно сиву бороду й руку, яка показує: ще трохи." },
+          "bad": { "en": "The pole snaps and gets you in the ribs. From the other side comes a sympathetic scratching.", "uk": "Жердина тріскає й дає вам по ребрах. З того боку співчутливо шкребуть по дошках." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The beam cracks and sinks lower still, and plaster comes down on everybody's head. “Say one word, you stubborn man!” the pilgrim begs into the crack. “How are we to save you if you won't talk?” Two blows. He will not. A little more, and the door will have to come out together with the wall.",
+      "uk": "Балка тріщить і сідає ще нижче, на голови сиплеться тиньк. «Та скажи бодай слово, впертий чоловіче!» благає прочанка в шпарину. «Як тебе рятувати, коли ти мовчиш?» У відповідь два удари. Не скаже. Ще трохи, і двері доведеться виймати разом зі стіною."
+    },
+    "options": [
+      { "label": { "en": "Prop the beam and take the door off its hinges", "uk": "Підперти балку й зняти двері з завіс" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Pull him out by the window and leave the door", "uk": "Витягти старого через віконце, а двері лишити" }, "kind": "safe" },
+      { "label": { "en": "Count aloud and heave together with the old man", "uk": "Рахувати вголос і штовхнути разом зі старим" }, "kind": "risk", "approach": "leadership" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The door opens, and out comes the old man, white with plaster. He takes a deep breath, the pilgrim holds hers, and he bows. Into your palm he empties something from the alms bowl, and to her he gives a broom. She thinks about it and begins to sweep.", "uk": "Двері відчиняються, і виходить старий, білий від тиньку. Він набирає повні груди повітря, прочанка завмирає, а він кланяється. Вам він висипає в долоню дещо з миски для подаянь, а їй дає мітлу. Вона думає й починає замітати." },
+    "part": { "en": "The old man is out and whole, apart from his habit. The chapel stays crooked: the beam must be changed, and that is no quick job. He takes your hand, puts a few coins from the bowl in it and lays a finger on his lips. The pilgrim promises to bring a carpenter and to do the talking for two.", "uk": "Старий надворі, цілий, тільки рясу подер. Каплиця лишається перекошеною: балку треба міняти, і нашвидку цього не зробиш. Він бере вас за руку, кладе в неї кілька монет із миски й прикладає палець до губ. Прочанка обіцяє привести теслю й поговорити з ним за двох." },
+    "fail": { "en": "The beam comes all the way down, and a piece of wall falls out on the road. The old man steps over it, safe and sound, looks at the hole and then at you. It would be easier if he said something. The pilgrim goes to pray elsewhere.", "uk": "Балка сідає зовсім, і шматок стіни вивалюється на дорогу. Старий переступає через нього, живий і здоровий, дивиться на діру, тоді на вас. Краще б він щось сказав. Прочанка йде молитися деінде." },
+    "refused": { "en": "You hear the blows for a long while. The pilgrim sits down at a safe distance and begins to tell the door the story of her life. The blows come slower, and then stop: somebody in there has sat down too.", "uk": "Грюкіт чути ще довго. Прочанка сідає оддалік від дверей і починає розповідати їм своє життя. Удари рідшають, а тоді змовкають: там, видно, теж сіли." }
+  }
+}

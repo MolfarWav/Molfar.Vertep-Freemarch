@@ -73,7 +73,7 @@ function skilledTurn(b: any): any[] {
 
 // `quick`: the one-roll fight's modifier when it differs from the grid's `mod` (a sheet's attributes count there)
 type Row = { mod: number; quick?: number; strength: number; size?: number; count?: number; kind?: string; family?: string; plain?: boolean; sheet?: unknown; companions?: unknown[]; gear?: unknown; foeSheets?: unknown; skilled?: boolean };
-function run(row: Row) {
+function run(row: Row, casts?: Record<string, number>) {
   const t = { won: 0, rounds: 0, heroFell: 0, clean: 0, foes: 0, routed: 0, capped: 0, heroLeft: 0, damage: 0, morale: 0, heals: 0, reactions: 0, rallies: 0, guards: 0, braces: 0, supports: 0, skillsUs: 0, skillsThem: 0 };
   for (let i = 0; i < N; i++) {
     const b = B.createBattle({
@@ -92,7 +92,7 @@ function run(row: Row) {
       if (e.k === "guard") t.guards++;
       if (e.k === "ability" && e.ability === "brace") t.braces++;
       if (e.k === "ability" && e.ability === "support") t.supports++;
-      if (e.k === "skill") { if (B.unitById(b, e.id)?.side === "us") t.skillsUs++; else t.skillsThem++; }
+      if (e.k === "skill") { if (B.unitById(b, e.id)?.side === "us") { t.skillsUs++; if (casts) casts[e.skill] = (casts[e.skill] || 0) + 1; } else t.skillsThem++; }
     }
     const o = B.outcomeOf(b);
     if (b.winner === "us") t.won++;
@@ -164,6 +164,34 @@ if (process.argv.includes("--foes")) {
   if (!only || only.includes("band")) for (const strength of [4, 6, 8]) console.log(`${`band, strength ${strength}`.padEnd(22)}${cells({ strength })}`);
   for (const family of ["wolves", "boars", "vermin", "dead", "monsters", "goblins", "spiders", "orcs", "golems", "folk", "mythic"].filter((f) => !only || only.includes(f))) {
     for (const strength of [4, 7]) console.log(`${`${family}, strength ${strength}`.padEnd(22)}${cells({ kind: "beasts", family, strength })}`);
+  }
+  process.exit(0);
+}
+
+// Schools of magic by rank: the same party, whose mage holds a staff and knows one school at ranks 0 to 5, so
+// each step is what that rank's spell gives in the code's hands. `--only=fire,air` keeps those schools; `casts` how
+// often each spell was used a battle at rank 5. `bun scripts/simulate-battle.ts 300 --spells`
+if (process.argv.includes("--spells")) {
+  const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice(7).split(",");
+  // `--ranks=3,4,5` and `--foe=1` (0 to 2) keep a run short; run schools side by side in processes of their own
+  const ranks = (process.argv.find((arg) => arg.startsWith("--ranks="))?.slice(8).split(",") ?? ["0", "1", "2", "3", "4", "5"]).map(Number);
+  const which = process.argv.find((arg) => arg.startsWith("--foe="))?.slice(6);
+  const FOES: [string, Partial<Row>][] = [["band 6, mod 1", { mod: 1, strength: 6 }], ["band 9, mod 3", { mod: 3, strength: 9 }], ["orcs 8, mod 3", { mod: 3, strength: 8, kind: "beasts", family: "orcs" }]];
+  for (const school of B.MAGIC_KINDS as string[]) {
+    if (only && !only.includes(school)) continue;
+    for (const [i, [label, foe]] of FOES.entries()) {
+      if (which && Number(which) !== i) continue;
+      const cells: string[] = [];
+      let casts: Record<string, number> = {};
+      for (const rank of ranks) {
+        const sheet = newSheet("sellsword", { attrs: false });
+        sheet.skills[school] = { rank, marks: 0 };
+        casts = {};
+        const t = run({ mod: 1, strength: 6, sheet: newSheet("sellsword", { attrs: false }), ...foe, companions: [COMPANIONS[0], { who: "caster", type: "mage", sheet, gear: { skill: "arcana", atk: 1, armour: 0, attr: {} } }] } as Row, casts);
+        cells.push(pct(t.won));
+      }
+      console.log(`${school.padEnd(7)} ${label.padEnd(14)} ranks ${ranks.join("/")}: ${cells.join(" ")}   casts ${Object.entries(casts).map(([id, n]) => `${id} ${(n / N).toFixed(2)}`).join(", ")}`);
+    }
   }
   process.exit(0);
 }

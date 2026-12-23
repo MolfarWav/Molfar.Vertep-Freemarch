@@ -1,0 +1,137 @@
+{
+  "id": "the-pickpocket-boy",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A crust and an ear", "uk": "Окраєць і вухо" },
+  "asker": { "en": "A cloth merchant", "uk": "Купець-суконник" },
+  "trouble": {
+    "en": "This little rat had his hand in my purse. I want him tied to the post by the road and given a good dozen, so the whole road learns. Hold him for me, would you? He bites.",
+    "uk": "Оце щуреня вже запхало руку в мій гаманець. Хочу, щоб його прив'язали до придорожнього стовпа й усипали добру дюжину, щоб уся дорога знала. Потримайте його, га? Він кусається."
+  },
+  "truth": {
+    "en": "The boy steals for a blind old woman who took him in. Long ago this same merchant sold her husband, a tailor, cloth by a short yardstick, and ruined his trade.",
+    "uk": "Хлопець краде для сліпої бабусі, яка його прихистила. Колись цей самий купець продавав її чоловікові, кравцеві, сукно короткою міркою й згубив йому ремесло."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A merchant in a good coat holds a small, skinny boy by the ear. The boy hangs there without a sound, like a hare in a snare, and stares at the merchant's boots. In his fist is a crust of bread and nothing else. The merchant wants him at the post and flogged, and he is already looking about for a rope.",
+        "uk": "Купець у доброму каптані тримає за вухо малого худого хлопця. Той висить мовчки, як заєць у сильці, і дивиться купцеві на чоботи. У кулаці в нього окраєць хліба, і більше нічого. Купець хоче відвести його до стовпа й відшмагати, і вже роззирається, де б узяти мотузку."
+      },
+      "options": [
+        {
+          "label": { "en": "See what the boy carries in his shirt", "uk": "Глянути, що хлопець ховає за пазухою" },
+          "approach": "scouting", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "A copper or two and an old wooden spoon wrapped in a rag, worn thin by somebody else's hand. He would sooner lose the ear than the spoon.", "uk": "Мідяк чи два й стара дерев'яна ложка, загорнута в ганчірку, витерта чужою рукою до тонкого. Він радше віддасть вухо, ніж ложку." },
+          "bad": { "en": "He bites, as promised. The merchant says “I told you” with deep content.", "uk": "Він кусається, як і було обіцяно. Купець каже «я ж казав» з глибоким задоволенням." }
+        },
+        {
+          "label": { "en": "Ask the boy whom he steals for", "uk": "Спитати хлопця, для кого він краде" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Through his teeth: for a granny who cannot see. She took him in when nobody would. He says it to the boots, not to you.", "uk": "Крізь зуби: для бабусі, яка не бачить. Вона взяла його, коли більше ніхто не взяв. Каже це чоботям, а не вам." },
+          "bad": { "en": "Not a word from him. The merchant hears your question as taking sides and starts shouting for the whole road.", "uk": "Хлопець ні пари з уст. А купець чує в запитанні, що ви на чужому боці, і починає кричати на всю дорогу." }
+        },
+        { "label": { "en": "Leave the merchant to find his own rope", "uk": "Хай купець сам шукає мотузку" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "An old woman comes down the road, tapping with a stick and calling the boy by a pet name. Her eyes are white. When the merchant speaks she stops dead and turns her face to him. “I know that voice,” she says. “You sold my man cloth by a short stick, and he paid for it the rest of his life.” The merchant says he has never seen her. Which is true enough, the other way round.",
+        "uk": "Дорогою йде стара, стукає ціпком і кличе хлопця пестливим іменем. Очі в неї білі. Почувши купця, вона спиняється й повертає до нього лице. «Я знаю цей голос», каже. «Ти продав моєму чоловікові сукно короткою міркою, і він за це платив до смерті». Купець каже, що бачить її вперше. Що правда, тільки навпаки."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him for cloth and watch him measure", "uk": "Попросити в нього сукна й подивитися, як міряє" },
+          "approach": "haggling", "stake": "coins", "gives": "clue", "risks": "noticed",
+          "good": { "en": "His measuring stick is a thumb short, the end sawn and rubbed smooth. Old habits are slow to die.", "uk": "Його мірка коротша на палець, кінець відпиляний і затертий. Старі звички вмирають поволі." },
+          "bad": { "en": "He smells a trap and for once measures generously. You have paid for cloth you never wanted.", "uk": "Він чує пастку й цього разу міряє щедро. Ви заплатили за сукно, якого вам зовсім не треба." }
+        },
+        {
+          "label": { "en": "Let the old woman tell it from the start", "uk": "Дати бабусі розповісти все спочатку" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She tells it slowly: the tailor, the short cloth, coats that came out tight, customers who never came back. The merchant keeps saying he doesn't remember. Too often.", "uk": "Вона розповідає неквапом: кравець, коротке сукно, тісні каптани, замовники, що більше не вернулися. Купець раз у раз каже, що не пам'ятає. Аж надто часто." }
+        },
+        {
+          "label": { "en": "Take the boy out of the merchant's grip", "uk": "Вивільнити хлопця з купцевої руки" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The merchant lets go of the ear sooner than he would of his purse. The boy goes straight to the old woman and takes hold of her sleeve.", "uk": "Вухо купець відпускає швидше, ніж відпустив би гаманець. Хлопець одразу біжить до бабусі й хапається за її рукав." },
+          "bad": { "en": "He lets go of the ear and catches you with his cane instead. The boy stays where he is: he would never run without her.", "uk": "Вухо він відпускає, зате перетягує ціпком вас. Хлопець лишається де стояв: без неї він нікуди б і не втік." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "The short stick lies in the dust between them. Travellers have stopped, a carter and two women with baskets, and they look from the stick to the merchant and back. The merchant explains that sticks shrink. Everybody knows sticks shrink. One of the women begins, very quietly, to measure her own apron.",
+        "uk": "Коротка мірка лежить у поросі між ними. Подорожні спинилися, візник і дві жінки з кошиками, і дивляться то на мірку, то на купця. Купець пояснює, що палиці всихають. Це ж усі знають, що всихають. Одна з жінок дуже тихо починає міряти власний фартух."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the travellers what they bought from him", "uk": "Спитати подорожніх, що вони в нього купували" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Everyone remembers a shirt that would not close. The carter remembers two. The merchant stops explaining about sticks.", "uk": "Кожен пригадує сорочку, що не сходилася. Візник пригадує аж дві. Купець більше не пояснює про палиці." },
+          "bad": { "en": "They are travellers, and the road is long. One by one they decide they have somewhere to be.", "uk": "Вони ж подорожні, а дорога довга. Один за одним згадують, що їм треба поспішати." }
+        },
+        {
+          "label": { "en": "Snap the stick over your knee", "uk": "Зламати мірку об коліно" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "It breaks with a dry crack. The merchant looks at the halves as if at a dead friend and begins, at last, to talk money.", "uk": "Вона ламається з сухим тріском. Купець дивиться на половинки, як на покійного друга, і нарешті починає говорити про гроші." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The merchant laughs at the old woman: a blind beggar and a thief, a fine pair for the post. A few travellers have stopped to watch, and some of them nod. The boy's ear is red as a coal. The old woman holds on to her stick and does not laugh.",
+        "uk": "Купець сміється з бабусі: сліпа жебрачка й злодюжка, якраз пара до стовпа. Кілька подорожніх зупинилися подивитися, дехто киває. Вухо в хлопця червоне, як жарина. Бабуся тримається за ціпок і не сміється."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the old woman what her husband's trade was", "uk": "Розпитати бабусю, яке ремесло мав її чоловік" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "She sits on a stone and names the coats he made for half the road. Two of the nodding travellers stop nodding: they wore them.", "uk": "Вона сідає на камінь і перелічує каптани, які він шив для пів дороги. Двоє з тих, що кивали, перестають: вони їх носили." },
+          "bad": { "en": "She is too shaken to talk and only holds the boy's hand. The travellers drift off, bored.", "uk": "Вона надто схвильована й тільки тримає хлопця за руку. Подорожнім стає нудно, і вони розходяться." }
+        },
+        {
+          "label": { "en": "Laugh back louder than the merchant", "uk": "Засміятися гучніше за купця" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "You laugh at a man who fears a boy the size of a crust. The travellers laugh too, and not with him.", "uk": "Ви смієтеся з чоловіка, який боїться хлопця завбільшки з окраєць. Подорожні сміються теж, і вже не з ним." },
+          "bad": { "en": "It comes out as a cough. The merchant asks if you want to stand at the post too.", "uk": "Виходить щось схоже на кашель. Купець питає, чи не хочете й ви до стовпа." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The merchant, the old woman and the boy stand by the post, and the post waits too. The merchant still has his purse, the boy still has his crust. Somebody has to go home lighter.",
+      "uk": "Купець, бабуся й хлопець стоять біля стовпа, і стовп теж чекає. Купець досі при гаманці, хлопець досі при окраєці. Хтось мусить піти додому легшим."
+    },
+    "options": [
+      { "label": { "en": "Make him pay the tailor's widow her old due", "uk": "Змусити його віддати кравчисі давній борг" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Pay for the crust and send them all off", "uk": "Заплатити за окраєць і розвести всіх" }, "kind": "safe" },
+      { "label": { "en": "Tie the boy to the post for the merchant's coin", "uk": "Прив'язати хлопця до стовпа за купцеву монету" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The merchant counts out silver into the old woman's palm, coin by coin, as she asks, so she can feel each one. It comes to rather more than a crust. She gives a share of it to you, and the boy walks her home with the spoon in one hand and her sleeve in the other.",
+      "uk": "Купець відлічує срібло бабусі в долоню, монету за монетою, як вона просить, щоб відчути кожну. Набирається трохи більше, ніж за окраєць. Частку вона віддає вам, а хлопець веде її додому, в одній руці ложка, у другій її рукав."
+    },
+    "part": {
+      "en": "The crust is paid for, the ear let go, and the merchant drives off with his short stick and his long memory. The old woman thanks you with what she has, which is not much. The boy turns round twice to look at you.",
+      "uk": "За окраєць заплачено, вухо відпущено, і купець їде собі з короткою міркою та довгою пам'яттю. Бабуся дякує тим, що має, а має небагато. Хлопець двічі обертається на вас."
+    },
+    "fail": {
+      "en": "The merchant has the boy flogged after all, not hard, but in front of everyone. The old woman stands beside the post and counts the strokes aloud. You are not thanked by anybody.",
+      "uk": "Купець таки домагається свого: хлопця шмагають, не сильно, але при всіх. Бабуся стоїть біля стовпа й уголос лічить удари. Вам ніхто не дякує."
+    },
+    "dark": {
+      "en": "The merchant pays well for a rope tied properly. As you go, the old woman is feeling her way to the post to stand beside the boy, and the road watches you leave.",
+      "uk": "За мотузку, зав'язану як слід, купець платить щедро. Коли ви рушаєте, бабуся навпомацки шукає стовпа, щоб стати поруч із хлопцем, а дорога дивиться вам услід."
+    },
+    "refused": {
+      "en": "Behind you the merchant finds a rope at last. You don't look back, but you hear a stick tapping fast along the road towards him.",
+      "uk": "За спиною купець нарешті знаходить мотузку. Ви не озираєтеся, але чуєте, як дорогою до нього швидко стукотить ціпок."
+    }
+  }
+}

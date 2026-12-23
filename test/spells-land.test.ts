@@ -3,9 +3,10 @@ import * as L from "../plugins/land/plugin.js";
 
 // Base spells: the land side's catalogue, the staff's "in hand" rule and the marks of a mage's fight.
 const clone = (x: any) => JSON.parse(JSON.stringify(x));
-const SPELLS = ["fire_bolt", "fireball", "immolate", "frost_shard", "frost_bind", "healing_tide", "stone_shot", "shatter", "rockfall", "gust", "lightning", "chain_lightning", "evil_eye", "wither", "dread", "arcane_bolt", "hearth_glow"];
+const SPELLS = ["fire_bolt", "fireball", "immolate", "frost_shard", "frost_bind", "healing_tide", "stone_shot", "shatter", "rockfall", "gust", "lightning", "chain_lightning", "evil_eye", "wither", "dread", "arcane_bolt", "hearth_glow",
+  "wildfire", "firestorm", "ice_storm", "wellspring", "stone_skin", "earthquake", "thunderclap", "tempest", "life_drain", "pestilence", "circle_of_wards"];
 
-test("every spell is a ready battle active of a magic school, ranks 1 to 3, for the mage alone", () => {
+test("every spell is a ready battle active of a magic school, ranks 1 to 5, for the mage alone", () => {
   for (const id of SPELLS) {
     const p = L.PERKS.find((x: any) => x.id === id);
     expect(p).toBeTruthy();
@@ -13,12 +14,12 @@ test("every spell is a ready battle active of a magic school, ranks 1 to 3, for 
     expect(p.where).toBe("battle");
     expect(p.ready).toBe(true);
     expect(L.MAGIC_SCHOOLS).toContain(p.skill);
-    expect(p.rank >= 1 && p.rank <= 3).toBe(true);
+    expect(p.rank >= 1 && p.rank <= 5).toBe(true);
     expect(L.SKILL_READY[p.skill]).toBe(true);
     expect(L.QUICK_BATTLE_ACTIVES[id]).toEqual({ skill: p.skill, rank: p.rank, types: ["mage"] });
   }
-  // every school has a spell at ranks 1, 2 and 3 (Arcana's third is Ward)
-  for (const k of L.MAGIC_SCHOOLS) for (const r of [1, 2, 3]) {
+  // every school has a spell at ranks 1 to 5 (Arcana's third is Ward, its fifth Flame wall)
+  for (const k of L.MAGIC_SCHOOLS) for (const r of [1, 2, 3, 4, 5]) {
     expect(L.PERKS.some((p: any) => p.skill === k && p.rank === r && p.kind === "active" && p.where === "battle")).toBe(true);
   }
 });

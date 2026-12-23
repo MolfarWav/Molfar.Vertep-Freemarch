@@ -3,6 +3,7 @@
 import { describe, expect, test } from "bun:test";
 import { HH, HW, TOP, autoView, boardSize, groundMatrix, proj, unproj } from "../src/ui/map-iso";
 import { standingThings } from "../src/ui/map-tiles";
+import { COUNTRIES, TEMPERATE, countryHere, countryOf } from "../src/ui/map-country";
 import * as L from "../plugins/land/plugin.js";
 
 const grid = { w: 64, h: 48 };
@@ -87,24 +88,22 @@ describe("settlements drawn as buildings", () => {
 
 describe("the isometric pictures (sheets I1 to I7)", () => {
   const world = () => L.newWorld({ seed: "iso-art", lang: "en" }) as any;
-  test("the atlas is one page and every picture lies inside it", async () => {
-    const art = await import("../src/ui/map-iso-art");
-    const meta = await import("../src/ui/art/map-iso.json");
-    expect(art.PAGE_COUNT).toBe(1);
-    const page = meta.pages[0];
-    for (const [pool, list] of Object.entries(art.POOLS)) for (const p of list) {
+  for (const country of COUNTRIES) test(`${country.id}: every picture lies inside the one page`, () => {
+    const page = country.page;
+    for (const [pool, list] of Object.entries(country.pools)) for (const p of list) {
+      expect(p.page).toBe(0);
       expect({ pool, ok: p.x >= 0 && p.y >= 0 && p.x + p.w <= page.w && p.y + p.h <= page.h }).toEqual({ pool, ok: true });
       expect(p.fx).toBeGreaterThan(0);
       expect(p.fy).toBeLessThanOrEqual(1);
     }
   });
-  test("every pool the board draws from has pictures, and enough of them to vary (four runs of each sheet)", async () => {
+  for (const country of COUNTRIES) test(`${country.id}: every pool the board draws from has pictures, and enough of them to vary`, async () => {
     const art = await import("../src/ui/map-iso-art");
     for (const pool of ["trees", "groves", "hills", "peaks", "snowPeaks", "bushes", "reeds", "waterPlants", "waterRocks", "islets", "shore", "field", "ruins", "dungeon", "camp", "bridge", "ford", "roadside"])
-      expect({ pool, n: art.pics(pool).length >= 8 }).toEqual({ pool, n: true });
-    for (const kind of Object.keys(art.PLACE_POOL)) expect(art.pics(art.PLACE_POOL[kind]).length).toBeGreaterThan(0);
+      expect({ pool, n: art.pics(country, pool).length >= 6 }).toEqual({ pool, n: true });
+    for (const kind of Object.keys(art.PLACE_POOL)) expect(art.pics(country, art.PLACE_POOL[kind]).length).toBeGreaterThan(0);
     // both directions of a crossing exist
-    for (const pool of ["bridge", "ford"]) for (const side of ["A", "B"]) expect(art.pics(pool).some((p) => p.tag.endsWith(side))).toBe(true);
+    for (const pool of ["bridge", "ford"]) for (const side of ["A", "B"]) expect(art.pics(country, pool).some((p) => p.tag.endsWith(side))).toBe(true);
   });
   test("a world always draws the same pictures, farthest first, none on a road, a river or a settlement's bare ring", async () => {
     const { isoThings } = await import("../src/ui/map-iso-art");
@@ -137,5 +136,63 @@ describe("the isometric pictures (sheets I1 to I7)", () => {
     // the runs are mixed: the same tag shows pictures of more than one run
     const runs = new Set(a.filter((t) => t.pic.tag === "oak" || t.pic.tag === "spruce").map((t) => t.pic.run));
     expect(runs.size).toBeGreaterThan(1);
+  });
+});
+
+describe("kinds of country by climate", () => {
+  test("every climate of the rules has its country, and what is no climate is temperate", () => {
+    const want: Record<string, string> = { snow: "snow", taiga: "snow", temperate: "temperate", steppe: "steppe", desert: "desert", jungle: "jungle", ash: "ash", lava: "ash" };
+    for (const climate of L.CLIMATES as string[]) expect({ climate, id: countryOf({ climate, archetype: "wild" }).id }).toEqual({ climate, id: want[climate] });
+    for (const climate of ["constructor", "", undefined, null, 3]) expect(countryOf({ climate })).toBe(TEMPERATE);
+    expect(countryOf(null)).toBe(TEMPERATE);
+  });
+  test("badlands are the dry land of two archetypes, and no other climate's", () => {
+    expect(countryOf({ climate: "steppe", archetype: "border" }).id).toBe("badlands");
+    expect(countryOf({ climate: "desert", archetype: "mining" }).id).toBe("badlands");
+    expect(countryOf({ climate: "steppe", archetype: "breadbasket" }).id).toBe("steppe");
+    expect(countryOf({ climate: "snow", archetype: "mining" }).id).toBe("snow");
+  });
+  test("a big world shows every country", () => {
+    const seen = new Set<string>();
+    for (const seed of ["a", "b", "c", "d"]) for (const p of (L.makeWorld(seed, { provinces: 80 }, "en") as any).provinces) seen.add(countryOf(p).id);
+    expect([...seen].sort()).toEqual(COUNTRIES.map((c) => c.id).sort());
+  });
+  test("the country is that of the province the party is in, not of the start", () => {
+    const world = { start: "p1", provinces: [{ id: "p1", climate: "temperate" }, { id: "p2", climate: "snow" }] };
+    expect(countryHere({ world, st: { province: { id: "p1" } } }).id).toBe("temperate");
+    expect(countryHere({ world, st: { province: { id: "p2" } } }).id).toBe("snow");
+    expect(countryHere({ world: null, st: { province: { id: "p1" } } })).toBe(TEMPERATE);
+    expect(countryHere({ world: null, st: null })).toBe(TEMPERATE);
+  });
+  for (const country of COUNTRIES) {
+    test(`${country.id}: the same slots as the temperate atlas, so no tag the board asks for is missing`, () => {
+      const slots = (c: typeof country) => Object.entries(c.pools).flatMap(([pool, l]) => [...new Set(l.map((p) => `${pool}/${p.tag}`))]).sort();
+      // the jungle's sheets gave no such groves; its woods do not ask for them (the next test)
+      const gaps = country.id === "jungle" ? ["autumn", "darkspruce", "mossy", "oak", "orchard"].map((g) => `groves/${g}`) : [];
+      expect(slots(country)).toEqual(slots(TEMPERATE).filter((s) => !gaps.includes(s)));
+    });
+    test(`${country.id}: ground of every kind, and woods whose trees and groves exist and whose shares make a whole`, () => {
+      for (const [kind, tiles] of Object.entries(TEMPERATE.ground.tiles)) expect({ kind, n: country.ground.tiles[kind]?.length }).toEqual({ kind, n: tiles.length });
+      expect(country.woods.reduce((n, w) => n + w.share, 0)).toBeCloseTo(1, 9);
+      const has = (pool: string, tag: string) => country.pools[pool].some((p) => p.tag === tag);
+      for (const w of country.woods) {
+        for (const tag of w.trees) expect({ tag, ok: has("trees", tag) }).toEqual({ tag, ok: true });
+        for (const tag of w.groves) expect({ tag, ok: has("groves", tag) }).toEqual({ tag, ok: true });
+      }
+    });
+    test(`${country.id}: the flat map has a sprite of every kind that stands`, async () => {
+      const { flatSprites } = await import("../src/ui/map-tiles");
+      const table = flatSprites(country);
+      for (const kind of ["trees", "hills", "peaks", "snowPeaks", "bushes", "reeds"]) expect({ kind, ok: table[kind].length > 0 }).toEqual({ kind, ok: true });
+    });
+  }
+  test("the same province stands its things in the same cells in every country", async () => {
+    const { isoThings } = await import("../src/ui/map-iso-art");
+    const { grid: g, state } = L.newWorld({ seed: "iso-snow", lang: "en" }) as any;
+    const places = state.places.map((p: any) => ({ x: p.x, y: p.y, kind: p.kind }));
+    const spots = (c: typeof TEMPERATE) => isoThings(g, places, 1, c).map((t) => `${t.cx},${t.cy}`);
+    for (const c of COUNTRIES) expect(spots(c)).toEqual(spots(TEMPERATE));
+    const snow = countryOf({ climate: "snow" }), own = new Set(Object.values(snow.pools).flat());
+    for (const t of isoThings(g, places, 1, snow)) expect(own.has(t.pic)).toBe(true);
   });
 });

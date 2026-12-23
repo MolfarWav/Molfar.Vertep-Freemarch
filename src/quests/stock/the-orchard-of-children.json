@@ -1,0 +1,180 @@
+{
+  "id": "the-orchard-of-children",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The orchard of births", "uk": "Сад, де кожен має дерево" },
+  "asker": { "en": "A midwife leaning on a pear tree", "uk": "Стара повитуха під грушею" },
+  "trouble": {
+    "en": "I caught half this village as they came into the world, and the other half are children of that half. The new owner wants our orchard down for a fulling mill. We are sitting under the trees. Help us, my legs are bad.",
+    "uk": "Половину цього села я приймала на руки, друга половина то вже їхні діти. Новий пан хоче звести наш сад під сукновальню. Ми сидимо під деревами. Поможіть, бо ноги в мене нікудишні."
+  },
+  "truth": {
+    "en": "Every tree was planted for a child born here. An old pear was planted for the owner's elder brother, who died before the owner was born, and nobody ever told him.",
+    "uk": "Кожне дерево саджали на чиєсь народження. Стару грушу посадили для панового старшого брата, що помер ще до того, як пан народився. Панові про це ніхто не казав."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The whole village sits under the orchard with its backs to the trunks, knitting and sulking. Facing them stand woodcutters leaning on axes, and the new owner with a paper he keeps unfolding. One stump is already pale and fresh.",
+        "uk": "Усе село сидить у саду, поприхилявшись спинами до стовбурів: хто плете, хто дується. Навпроти спираються на сокири дроворуби, а новий пан раз у раз розгортає якийсь папір. Один пеньок уже біліє свіжим зрізом."
+      },
+      "options": [
+        {
+          "label": { "en": "Borrow the owner's paper and read it through", "uk": "Попросити в пана папір і дочитати до кінця" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "It is no warrant but a debt. If the mill is not turning by the date written there, he loses the land and the house with it.", "uk": "Це не дозвіл, а боргова розписка. Якщо сукновальня не запрацює до вказаного дня, пан утратить і землю, і дім." },
+          "bad": { "en": "You smear a seal with a sticky thumb. He folds the paper away and eyes you as if you were after his buttons.", "uk": "Ви ляпаєте на печатку липким пальцем. Пан ховає папір і дивиться на вас, як на злодіїв." }
+        },
+        {
+          "label": { "en": "Stand between the axes and the trunks", "uk": "Стати між сокирами та стовбурами" },
+          "approach": "leadership", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The woodcutters look relieved to have an excuse. The eldest sits down and takes off a boot.", "uk": "Дроворуби наче тільки й чекали нагоди. Найстарший сідає й роззуває чобіт." },
+          "bad": { "en": "A blade bites the bark a hand from your ear. Everyone agrees that was an accident, loudly.", "uk": "Лезо вгризається в кору за долоню від вашого вуха. Усі гучно погоджуються, що це ненароком." }
+        },
+        { "label": { "en": "Say that an owner may cut his own wood", "uk": "Сказати, що пан у своєму саду господар" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The midwife takes your arm and hobbles along the rows. This plum is the smith, born feet first. That apple is the twins, hence two trunks. At the fresh stump she stops, says nothing for a while and moves on.",
+        "uk": "Повитуха бере вас під руку й шкандибає рядами. Оця слива то коваль, ішов ногами вперед. Та яблуня то близнята, тому й два стовбури. Коло свіжого пенька вона стає, якийсь час мовчить і дибає далі."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk every row with her to the end", "uk": "Пройти з нею всі ряди до останнього" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The rows run out and she keeps walking, past the nettles, as if her feet had their own list.", "uk": "Ряди скінчилися, а вона йде далі, за кропиву, наче ноги мають власний список." }
+        },
+        {
+          "label": { "en": "Judge from the stump how old the tree was", "uk": "Визначити по пеньку, скільки дереву літ" },
+          "approach": "herbalism", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "Young, the age of a small child. Somebody began with the easiest trunk, not the oldest.", "uk": "Молоде, ровесник малої дитини. Почали з найтоншого стовбура, а не з найстарішого." },
+          "bad": { "en": "You count the rings aloud. The tree's owner, aged five, begins to howl.", "uk": "Ви вголос лічите кільця. Господар того деревця, якому п'ять років, заходиться ревом." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "Behind the nettles stands one old pear by itself, bent and rough-barked. Every other tree has a rag or a ribbon tied on by its person. This one has a faded strip too, so old that it has grown into the bark.",
+        "uk": "За кропивою стоїть окремо стара груша, скоцюрблена, в грубій корі. На кожному дереві в саду хтось пов'язав свою ганчірку чи стрічку. Є клапоть і на цій, такий давній, що вже вріс у кору."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her whose tree this is", "uk": "Спитати, чиє це дерево" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "“His brother's,” she says, nodding towards the owner. “Lived till the pears were set. He never heard of the boy.”", "uk": "«Братове», каже вона й киває в бік пана. «Дожив, поки груші зав'язалися. А цей про хлопчика й не чув»." },
+          "bad": { "en": "She says some names are not for passers-by, and turns her whole back.", "uk": "Вона каже, що не всякі імена для перехожих, і повертається до вас спиною." }
+        },
+        {
+          "label": { "en": "Look closely at the strip in the bark", "uk": "Придивитися до клаптя, що вріс у кору" },
+          "approach": "scouting", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "A child's sash, stitched with the same crest the owner wears on his buttons.", "uk": "Дитячий поясок, а на ньому вишитий той самий знак, що в пана на ґудзиках." },
+          "bad": { "en": "Nettles to the elbows, and all you learn is that the cloth was once red.", "uk": "Руки по лікті в кропиві, а дізналися тільки, що ганчірка колись була червона." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The woodcutters have settled on the stump to eat lard and onions. They have nothing against pears. They have been promised wages per trunk, and they have children who are not fed on other people's memories.",
+        "uk": "Дроворуби вмостилися коло пенька з салом і цибулею. Проти груш вони нічого не мають. Їм обіцяно платню з кожного стовбура, а діти в них чужими спогадами ситі не бувають."
+      },
+      "options": [
+        {
+          "label": { "en": "Share their meal and let them talk", "uk": "Підсісти до них і дати побалакати" },
+          "approach": "survival", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The eldest mentions an old pear beyond the nettles that no villager is sitting under. He wonders whose it can be.", "uk": "Найстарший згадує стару грушу за кропивою, під якою ніхто з сельчан не сидить. Цікаво йому, чия ж вона." },
+          "bad": { "en": "The onion is fierce and the talk is all about boots.", "uk": "Цибуля люта, а розмова вся про чоботи." }
+        },
+        {
+          "label": { "en": "Pay them a day's wages to sit still", "uk": "Заплатити за день, аби сиділи сиднем" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "They have seldom been so well paid for doing nothing, and they do it thoroughly.", "uk": "Так добре за неробство їм платили нечасто, тож байдикують вони на совість." }
+        },
+        {
+          "label": { "en": "Tell them whose trees they are sitting on", "uk": "Розказати, чиї дерева їм звеліли рубати" },
+          "stake": "standing", "gives": "ally",
+          "good": { "en": "The youngest learns that the walnut is his own aunt, and hides his axe under his coat.", "uk": "Наймолодший дізнається, що горіх то його рідна тітка, і ховає сокиру під свиту." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The owner sits apart on an upturned basket, adding columns on his knee. He is no ogre. He has inherited debts along with the land, the cloth trade pays, and the stream runs right under the orchard.",
+        "uk": "Пан сидить осібно на перевернутому коші й щось рахує на коліні. Не людожер. Разом із землею йому дісталися борги, сукно нині в ціні, а потік тече саме попід садом."
+      },
+      "options": [
+        {
+          "label": { "en": "Find another spot for the mill downstream", "uk": "Пошукати для сукновальні місце нижче за течією" },
+          "approach": "survival", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "Past the washing stones there is a bank of bare gravel. The fall is smaller, but it is enough.", "uk": "За пральним камінням є берег, голий, жорствяний. Перепад менший, проте вистачить." },
+          "bad": { "en": "You wade the stream till your knees ache and find bog on both sides.", "uk": "Ви бродите потоком, доки коліна не заниють, і по обидва боки саме багно." }
+        },
+        {
+          "label": { "en": "Go through his sums with him", "uk": "Перерахувати разом із ним його борги" },
+          "approach": "haggling", "stake": "standing", "gives": "owed", "risks": "sour",
+          "good": { "en": "He has counted one debt twice. It is the first smile anyone has had from him all day.", "uk": "Один борг він записав двічі. Уперше за весь день від нього бачать усмішку." },
+          "bad": { "en": "He did not ask strangers to add up his shame, and says so.", "uk": "Він не просив приблуд підсумовувати його ганьбу, про що й повідомляє." }
+        },
+        {
+          "label": { "en": "Offer him fruit money instead of timber", "uk": "Запропонувати йому частку врожаю замість дров" },
+          "needs": "clue", "stake": "time", "gives": "deal",
+          "good": { "en": "He does not say yes. He does ask how many baskets a good pear gives.", "uk": "Згоди він не дає. Проте питає, скільки кошів родить добра груша." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The midwife lowers herself onto a root. Under the old pear beyond the nettles, she says, lies a tiny wooden horse. A mother buried it there and forbade the house to speak of it. The owner is that mother's second son.",
+        "uk": "Повитуха опускається на корінь. Під старою грушею за кропивою, каже, лежить маленький дерев'яний коник. Мати сама його там закопала й заборонила в домі про те згадувати. А пан то її другий син."
+      },
+      "options": [
+        {
+          "label": { "en": "Persuade her to tell him herself", "uk": "Умовити повитуху сказати йому самій" },
+          "approach": "healing", "stake": "standing", "gives": "won", "risks": "shaken",
+          "good": { "en": "She straightens her kerchief. She washed that child, she says, so the telling is her job.", "uk": "Вона поправляє хустку. Я того хлопчика купала, каже, мені й розказувати." },
+          "bad": { "en": "“I promised a dead woman,” she snaps, and you feel very young.", "uk": "«Я слово дала покійниці», відрубує вона, і ви почуваєтеся школярами." }
+        },
+        {
+          "label": { "en": "Dig with care for the wooden horse", "uk": "Обережно відкопати дерев'яного коника" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "It comes up black and missing an ear, with a name scratched on its belly.", "uk": "Коник виходить із землі чорний, без одного вуха, з ім'ям, видряпаним на череві." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening. The woodcutters ask whether they are to begin or go home. The owner stands up with his paper, looks over the heads at the rows, and waits to hear any reason at all.",
+      "uk": "Вечоріє. Дроворуби питають, чи їм починати, чи йти по домах. Пан підводиться з папером у руці, дивиться понад головами на ряди й чекає бодай якогось резону."
+    },
+    "options": [
+      { "label": { "en": "Lead him to the old pear and have it told", "uk": "Підвести його до старої груші й усе розповісти" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Agree to save the old rows and lose the rest", "uk": "Відстояти старі ряди, а решту віддати" }, "kind": "safe" },
+      { "label": { "en": "Fell the orchard yourselves overnight, for his silver", "uk": "За панське срібло вирубати сад самим за ніч" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He stands a long time with his hand on the trunk. Then he asks which tree would have been his own, and learns there is none. The mill goes downstream. He pays you, plants a sapling and does not know where to put his eyes.",
+      "uk": "Він довго стоїть, поклавши долоню на стовбур. Тоді питає, котре дерево його власне, і чує, що такого нема. Сукновальня переїздить нижче. Пан платить вам, садить прищепу й не знає, куди подіти очі."
+    },
+    "part": {
+      "en": "Half the orchard stays, half becomes planks for the wheel. Some people lose their tree and go to sit under a neighbour's. The midwife says it could be worse and finds you a few coins and a cloth of dried pears.",
+      "uk": "Пів саду лишається, пів іде на дошки для колеса. Хто втратив своє дерево, перебирається під сусідське. Повитуха каже, що могло бути й гірше, і виносить вам кілька монет та вузлик сушені."
+    },
+    "fail": {
+      "en": "The owner hears one word too many, shouts that he will not be preached at and gives the signal. The village rises too late. The midwife walks home without looking back and without saying goodbye to you.",
+      "uk": "Пан чує одне зайве слово, кричить, що не дозволить себе повчати, і махає дроворубам. Село схоплюється запізно. Повитуха бреде додому, не озираючись, і не прощається з вами."
+    },
+    "dark": {
+      "en": "By morning there is a field of stumps and sawdust, and the owner counts your silver into your palm without meeting your eye. Children wander about looking for their trees. Nobody here will offer you water again.",
+      "uk": "На ранок лишаються пеньки й тирса, а пан, не підводячи очей, відлічує вам срібло в долоню. Малеча блукає, шукає свої дерева. Води вам у цьому селі більше не подадуть."
+    },
+    "refused": {
+      "en": "You go on your way. The sound of the first axe reaches you at the turn, and after it a great many old voices starting to sing.",
+      "uk": "Ви рушаєте далі. На повороті вас наздоганяє перший удар сокири, а за ним заводять пісню багато старечих голосів."
+    }
+  }
+}

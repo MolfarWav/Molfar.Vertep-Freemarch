@@ -1,0 +1,100 @@
+{
+  "id": "the-sleeping-sentry",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The sentry sleeps standing", "uk": "Вартовий спить стоячи" },
+  "asker": { "en": "The sentry's little sister", "uk": "Менша сестра вартового" },
+  "trouble": {
+    "en": "My brother is asleep at the gate, and the gate is wide open. The sergeant comes round soon. I've pinched him, I've shouted, he only says “a little more”. Please wake him, or they'll flog him.",
+    "uk": "Мій брат спить біля брами, а брама навстіж. Скоро обхід, прийде десятник. Я вже і щипала, і кричала, а він тільки каже «ще трошки». Розбудіть його, бо висічуть!"
+  },
+  "truth": {
+    "en": "He stands his own watch by day and another man's by night, to pay for borrowed boots he lost in a bog. The night man sleeps at home and has stopped counting.",
+    "uk": "Він стоїть свою варту вдень і чужу вночі: так сплачує за позичені чоботи, які втопив у болоті. Нічний вартовий тим часом висипається вдома й давно перестав лічити."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The gate stands wide open. A cart of turnips rolls through, then a goat, then a man who looks back twice. The sentry leans on his spear with his chin on his chest and snores politely, almost in a whisper. His sister, small and stern, hangs on his sleeve with both hands.",
+        "uk": "Брама стоїть навстіж. Крізь неї проїжджає віз ріпи, тоді проходить коза, тоді чоловік, який двічі озирається. Вартовий сперся на списа, впустив підборіддя на груди й хропе чемно, майже пошепки. Сестра, маленька й сувора, висить у нього на рукаві обома руками."
+      },
+      "options": [
+        {
+          "label": { "en": "Bring him round with cold water from the trough", "uk": "Привести його до тями холодною водою з корита" },
+          "approach": "healing", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "He gasps, blinks and salutes the goat. Then he sees you and his sister, and his ears go red. “I was listening for the sergeant,” he says.", "uk": "Він хапає ротом повітря, кліпає й віддає честь козі. Тоді помічає вас і сестру, і вуха в нього червоніють. «Я прислухався, чи не йде десятник», каже він." },
+          "bad": { "en": "The bucket is heavier than it looked. Half lands on him, half on his sister, and both glare at you. People stop on the road to enjoy it.", "uk": "Відро важче, ніж здавалося. Половина води дістається йому, половина сестрі, і тепер обоє дивляться на вас вовком. Люди на дорозі спиняються подивитися." }
+        },
+        {
+          "label": { "en": "Shut the gate yourselves and keep it a while", "uk": "Самим причинити браму й постояти за нього" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "The bar is heavy and squeals. Nobody tries to pass but a hen, who is turned away. The sentry sleeps through it all and smiles.", "uk": "Засув важкий і рипить. Пройти ніхто не пробує, крім курки, і їй ви відмовляєте. Вартовий спить і всміхається уві сні." }
+        },
+        { "label": { "en": "Step round him and go on", "uk": "Обійти його й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end the sister finishes the job with a heel on his toe. He stands up straight and swears he only shut his eyes against the dust. His boots do not match: one is his own, worn thin, the other far too big and stuffed with straw. He yawns so wide that his helmet slides.",
+        "uk": "Зрештою справу довершує сестра: наступає йому п'ятою на палець. Він виструнчується й божиться, що тільки примружився від пилу. Чоботи на ньому різні: один свій, стоптаний, а другий завеликий і напханий соломою. Він позіхає так, що шолом з'їжджає набік."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him why he can't keep his eyes open", "uk": "Спитати, чому в нього злипаються очі" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He has stood at this gate since yesterday's dawn and will stand again tonight. “I owe for boots,” he mutters, and nods at the big one.", "uk": "Він стоїть під цією брамою від учорашнього світанку й стоятиме ще й цієї ночі. «Я винен за чоботи», бурмоче він і киває на великий." },
+          "bad": { "en": "“Ask the sergeant why,” he snaps, and turns his back. His sister sighs at him and at you alike.", "uk": "«Спитайте в десятника», огризається він і повертається спиною. Сестра зітхає і на нього, і на вас однаково." }
+        },
+        {
+          "label": { "en": "Look over that odd boot", "uk": "Роздивитися той дивний чобіт" },
+          "approach": "scouting", "stake": "clue", "gives": "clue",
+          "good": { "en": "Good leather, a mended heel, a mark burned inside the top. Grey bog mud has dried right up the shaft. Its twin is clearly not coming back.", "uk": "Шкіра добра, підбор латаний, усередині халяви випалене тавро. Аж до верху засохла сіра болотяна твань. Пара до нього, видно, вже не вернеться." },
+          "bad": { "en": "You bend to look, and he takes it for an attack on his feet. A short dance follows, and he treads on your hand.", "uk": "Ви нахиляєтеся, а він вирішує, що це замах на його ноги. Виходить короткий танець, і він наступає вам на руку." }
+        },
+        {
+          "label": { "en": "Buy him a hot pie from the stall", "uk": "Купити йому гарячого пиріжка на ятці" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He eats it in four bites and wakes up for real. “Nobody's fed me since my last watch,” he says. “Or the one before.”", "uk": "Він з'їдає його на чотири кусні й нарешті прокидається по-справжньому. «Мене ніхто не годував від минулої варти», каже він. «А може, й від позаминулої»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A man strolls up from the tavern with a loaf under his arm, shaved, rested and pink as a radish. Both his boots are of one pair. “Still standing?” he asks kindly. “Good lad. That's another night off the debt.” The sister looks at him the way cats look at dogs.",
+        "uk": "Від корчми неквапом іде чоловік із хлібиною під пахвою: поголений, виспаний, рожевий, як редиска. Обидва чоботи на ньому з однієї пари. «Ще стоїш?» лагідно питає він. «Молодець. Ще одна ніч із боргу геть». Сестра дивиться на нього так, як коти дивляться на собак."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what a pair of boots costs these days", "uk": "Спитати, почім нині пара чобіт" },
+          "approach": "haggling", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "He names a price, and you count aloud the nights already stood. The boots, it turns out, were paid for long ago. He coughs and studies his loaf.", "uk": "Він називає ціну, а ви вголос лічите ночі, які вже відстояно. Виходить, що чоботи сплачено давно. Він кашляє й пильно розглядає свою хлібину." },
+          "bad": { "en": "He haggles like a fishwife and never runs out of breath. When he stops, you have agreed the boots were embroidered, and you are worn out.", "uk": "Торгується він, як перекупка на базарі, і дух у нього не збивається. Коли він замовкає, ви вже погодилися, що чоботи були вишивані, і геть знесилені." }
+        },
+        {
+          "label": { "en": "Remind him loudly that sentries talk to sergeants", "uk": "Гучно нагадати, що вартові говорять із десятниками" },
+          "approach": "intimidation", "stake": "standing", "gives": "owed", "risks": "rift",
+          "good": { "en": "The pink drains out of him. “No need for sergeants,” he says, and promises to stand tonight himself. Which night after that, he does not say.", "uk": "Рожевість із нього сходить. «Десятника сюди не треба», каже він і обіцяє сьогодні стати на варту сам. Котру ніч після цієї, не каже." },
+          "bad": { "en": "“Tell him, then,” he smiles. “And tell him who slept at the gate.” The sentry goes white, and his sister kicks your ankle.", "uk": "«То скажіть», усміхається він. «І заразом скажіть, хто спав під брамою». Вартовий білішає, а сестра копає вас у кісточку." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "A whistle comes round the bend, then a helmet with a plume, then the sergeant himself, red in the face and in no hurry. The sentry pulls himself up so hard that his spear rattles. The night man edges toward the tavern. The sister looks up at you: now.",
+      "uk": "Із-за повороту чути свист, тоді видно шолом із пером, а тоді й самого десятника, червоного й неквапного. Вартовий витягається так, що аж спис дзенькає. Нічний бочком задкує до корчми. Сестра дивиться на вас знизу: ну ж бо."
+    },
+    "options": [
+      { "label": { "en": "Tell the sergeant the whole tale of the boots", "uk": "Розповісти десятникові всю історію з чоботами" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Stand by the sentry until the round has passed", "uk": "Постояти біля вартового, поки мине обхід" }, "kind": "safe" },
+      { "label": { "en": "Sell the sergeant both of them for his thanks", "uk": "Здати десятникові обох за його вдячність" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The sergeant hears it out, looks at the odd boots, then at the night man's matching pair. He sends the boot owner to the gate tonight and tomorrow too, “for the change”. The sentry goes home to sleep. His sister presses a few coins on you from a knotted rag, and the sergeant adds some of his own.", "uk": "Десятник вислуховує, дивиться на різні чоботи, а тоді на парні чоботи нічного. Власникові чобіт він велить стати під браму сьогодні й завтра теж, «на здачу». Вартовий іде додому спати. Сестра тицяє вам кілька монет із вузлика, а десятник докладає своїх." },
+    "part": { "en": "The round passes without a flogging. The sergeant grunts something about boots and walks on. The debt stays where it was, and so do the night watches, but the sister thanks you with what she has.", "uk": "Обхід минає без різок. Десятник буркає щось про чоботи й іде далі. Борг лишається, де був, нічні варти теж, але сестра дякує вам тим, що має." },
+    "fail": { "en": "The sergeant finds the sentry blinking, the night man gone and a goat in the guardhouse. After that he hears nothing. The sentry gets the stick and an extra watch for luck, and his sister will not look at you.", "uk": "Десятник застає вартового, що кліпає очима, нічного вже й сліду нема, а у вартівні коза. Далі він нічого не слухає. Вартовий дістає палиць і ще одну варту на щастя, а сестра на вас і не дивиться." },
+    "dark": { "en": "The sergeant listens with interest and pays you for the news. Both men get the stick, the sleeper first. The sister walks home alone and does not look back. The gate, at least, is shut now.", "uk": "Десятник слухає з цікавістю й платить вам за новину. Палиць дістають обидва, сонько першим. Сестра йде додому сама й не озирається. Зате брама тепер зачинена." },
+    "refused": { "en": "Behind you the snoring goes on, polite and even. A little later a whistle joins it, and then one short, sharp cry.", "uk": "За спиною далі хропуть, чемно й рівно. Трохи згодом до хропіння долучається свист, а тоді один короткий, різкий зойк." }
+  }
+}

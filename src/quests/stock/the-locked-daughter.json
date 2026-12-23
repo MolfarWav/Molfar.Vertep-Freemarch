@@ -1,0 +1,119 @@
+{
+  "id": "the-locked-daughter",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The girl behind the bolt", "uk": "Дівчина за засувом" },
+  "asker": { "en": "A suitor in a borrowed coat", "uk": "Залицяльник у позиченому жупані" },
+  "trouble": {
+    "en": "Her father keeps her bolted in the loft so she can't run off with me. She signals from the window every night. Get her out, and I'll pay all I have, which isn't much yet, but she's worth it.",
+    "uk": "Батько тримає її на горищі під засувом, щоб вона не втекла зі мною. Щоночі вона подає знаки з віконця. Визволіть її, і я віддам усе, що маю, а маю поки небагато, та вона того варта."
+  },
+  "truth": {
+    "en": "She does not want the suitor at all. She signals to the smithy across the road: she wants to learn the smith's trade and slips out to his forge whenever she can. Her father thinks it is the suitor.",
+    "uk": "Залицяльник їй зовсім не потрібен. Знаки вона подає кузні через дорогу: хоче навчитися ковальського ремесла й тікає до горна, коли тільки може. А батько думає, що до залицяльника."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The suitor is in his best, which is somebody else's best, and keeps patting his hair. The father's house is solid, the loft window small and shuttered, with a rag hanging out of it. Across the road is a smithy, where the smith works with a boy too small for the hammer.",
+        "uk": "Залицяльник у найкращому вбранні, яке, щоправда, чуже, і раз у раз пригладжує чуприну. Батьківська хата міцна, віконце горища маленьке, зачинене віконницею, і з нього звисає ганчірка. Через дорогу кузня, де коваль працює з хлопчаком, замалим для молота."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the loft window for the signal", "uk": "Постежити за віконцем, чи буде знак" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The rag moves: left, right, left. Not towards the suitor's side of the road. Across the way the smith looks up from his anvil and nods.", "uk": "Ганчірка ворушиться: ліворуч, праворуч, ліворуч. Але не в бік залицяльника. Через дорогу коваль підводить голову від ковадла й киває." },
+          "bad": { "en": "The rag hangs still the whole time you watch. The suitor explains that she is shy in front of strangers.", "uk": "Поки ви дивитеся, ганчірка висить нерухомо. Залицяльник пояснює, що вона соромиться чужих." }
+        },
+        {
+          "label": { "en": "Ask the suitor how they met", "uk": "Спитати залицяльника, як вони познайомилися" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "At a fair, he says, she smiled. Did she speak to him? Not as such. But she smiled, and again a week later, outside the smithy.", "uk": "На ярмарку, каже він, вона всміхнулася. Чи заговорила? Ну, не те щоб. Але всміхнулася, і ще раз через тиждень, біля кузні." },
+          "bad": { "en": "He talks for a long time, mostly about her eyes and once about her arms, which he says are strong for a girl. None of it is any use.", "uk": "Він довго розповідає, здебільшого про її очі, а раз про руки, які, каже, дуже дужі як на дівчину. Користі з цього ніякої." }
+        },
+        { "label": { "en": "Bolt or no bolt, it's not our door", "uk": "Засув чи ні, а двері не наші" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The father opens the gate a hand's width and looks at you through the gap. He is a big, tired man with flour on his sleeves. He says his daughter is going nowhere with that peacock, and if the peacock hired you, you can go back to him.",
+        "uk": "Батько відчиняє хвіртку на долоню й дивиться на вас крізь шпарину. Він кремезний, утомлений, рукави в борошні. Каже, що його дочка нікуди не піде з тим павичем, а якщо вас найняв павич, то й ідіть собі до нього."
+      },
+      "options": [
+        {
+          "label": { "en": "Pose as travellers asking to water the horses", "uk": "Удати мандрівців, яким треба напоїти коней" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He lets you into the yard, grudgingly. From there you see the loft ladder is gone, and hanging by the loft door is a pair of scorched leather gloves.", "uk": "Він неохоче впускає вас на подвір'я. Звідти видно, що драбини на горище нема, а біля дверцят горища висять пропалені шкіряні рукавиці." },
+          "bad": { "en": "He looks at your clothes, then at the suitor peeping round the corner, and shuts the gate. You hear the bolt.", "uk": "Він оглядає ваш одяг, тоді залицяльника, що визирає з-за рогу, і зачиняє хвіртку. Чути, як брязкає засув." }
+        },
+        {
+          "label": { "en": "Tell him plainly who hired you", "uk": "Чесно сказати, хто вас найняв" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "He snorts, but opens the gate wider. “At least you're honest. She sneaks out at night and comes home black to the elbows. Where else would she go but to him?”", "uk": "Він пирхає, але відчиняє ширше. «То хоч не брешете. Вона ночами тікає й вертається чорна по лікті. Куди ж іще, як не до нього?»" }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Across the road the smith wipes his hands and comes over, slow and heavy. He looks at the loft, at the suitor, at you. “Is she well?” he asks, too quietly for the father to hear. “She hasn't come for three days.”",
+        "uk": "Через дорогу коваль витирає руки й підходить, повільно й важко. Дивиться на горище, на залицяльника, на вас. «Вона здорова?» питає він так тихо, щоб батько не почув. «Уже три дні не приходила»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the smith what she comes to him for", "uk": "Спитати коваля, чого вона до нього ходить" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“To work,” he says, surprised you didn't know. “She has a better eye for heat than my boy. She can draw a nail already. I'd take her, if her father let me.”", "uk": "«Працювати», дивується він, що ви не знали. «Вона жар бачить краще за мого малого. Уже й цвях витягне. Я б її взяв, якби батько дозволив»." },
+          "bad": { "en": "The smith decides you are with the suitor and goes back to his anvil. The hammering is louder now, and it sounds like an answer.", "uk": "Коваль вирішує, що ви з залицяльником заодно, і вертається до ковадла. Тепер молот гупає гучніше, і це звучить як відповідь." }
+        },
+        {
+          "label": { "en": "Look over the nails on the smith's bench", "uk": "Роздивитися цвяхи на ковалевому верстаку" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "There are two kinds: thick crooked ones, and thin straight ones with a tiny mark, a bird. The smith's boy says the thin ones are not his.", "uk": "Цвяхи двох видів: грубі криві й тонкі рівні з маленьким знаком, пташкою. Ковалів хлопчак каже, що тонкі не його." },
+          "bad": { "en": "To you a nail is a nail, and the smith's boy laughs at the way you hold them.", "uk": "Для вас цвях то просто цвях, і ковалів малий сміється з того, як ви їх тримаєте." }
+        },
+        {
+          "label": { "en": "Pay the smith's boy to tell what he knows", "uk": "Заплатити ковалевому малому, щоб розповів" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "The boy bites the coin and tells all: she comes over the roof at night and hammers till the cocks crow, and he gets to sleep.", "uk": "Малий кусає монету й викладає все: вона ночами приходить через дах і кує до третіх півнів, а він тим часом спить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The suitor has had enough of waiting. He has found a ladder somewhere and is propping it under the loft window, whispering her name far too loudly. The rag vanishes inside. The father's dog starts barking, and in the house a door bangs.",
+        "uk": "Залицяльникові урвався терпець. Він десь роздобув драбину й приставляє її до віконця горища, надто голосно шепочучи її ім'я. Ганчірка зникає всередині. Батьків пес заходиться гавкотом, а в хаті грюкають двері."
+      },
+      "options": [
+        {
+          "label": { "en": "Pull the suitor off the ladder before the father comes", "uk": "Стягти залицяльника з драбини, поки не вийшов батько" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "You get him down, and the ladder behind the woodpile, just as the father comes round the corner. The dog gets the borrowed sleeve, which seems fair.", "uk": "Ви стягаєте його, а драбину ховаєте за дрова саме тоді, коли батько виходить із-за рогу. Пес дістає позиченого рукава, і це, мабуть, справедливо." },
+          "bad": { "en": "You both come down with the ladder on top. The father arrives in time to see it, and the dog in time to bite.", "uk": "Ви обидва летите донизу, а драбина зверху. Батько встигає це побачити, а пес укусити." }
+        },
+        {
+          "label": { "en": "Climb up first and speak to the girl", "uk": "Вилізти першими й поговорити з дівчиною" },
+          "approach": "stealth", "stake": "time", "gives": "ally", "risks": "suspected",
+          "good": { "en": "Through the shutter comes a sharp voice: “Not him. Never him. Tell the smith I'll come when I can.” She shows you her palms, blistered and proud of it.", "uk": "З-за віконниці різкий голос: «Не він. Ніколи не він. Скажіть ковалеві, що прийду, як зможу». Вона показує вам долоні в пухирях, і явно ними пишається." },
+          "bad": { "en": "The shutter flies open and a bucket of ash comes out. The girl wanted no visitor, whoever it was.", "uk": "Віконниця розчахується, і звідти летить відро попелу. Дівчина не хотіла гостей, хоч би хто це був." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Now the father, the suitor, the smith and the dog are all in the yard, all talking at once. From the loft the girl calls that nobody has asked her. The father turns grey. For the first time he looks as if he might listen to someone, if that someone found the right words.",
+      "uk": "Тепер на подвір'ї батько, залицяльник, коваль і пес, і всі говорять разом. З горища дівчина гукає, що її ніхто не питав. Батько сіріє. Уперше він має такий вигляд, ніби міг би когось вислухати, якщо той знайде потрібні слова."
+    },
+    "options": [
+      { "label": { "en": "Speak to the father for the girl and her trade", "uk": "Заступитися перед батьком за дівчину та її ремесло" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Get the smith to ask for her as apprentice, properly", "uk": "Хай коваль як годиться попросить її в учениці" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Draw the bolt and let her walk out and choose", "uk": "Відсунути засув і дати їй вийти та вибрати самій" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The father sits down on the chopping block and asks his daughter to come down. She comes, in a leather apron. The suitor looks at the apron and remembers urgent business elsewhere, though he pays you first, since he promised. The smith and the father shake hands over her head, and the father adds a little of his own.", "uk": "Батько сідає на колоду й просить дочку злізти. Вона спускається в шкіряному фартусі. Залицяльник дивиться на фартух і згадує про нагальні справи деінде, але спершу таки платить вам, бо обіцяв. Коваль і батько тиснуть руки над її головою, і батько ще й від себе докладає." },
+    "part": { "en": "The bolt is drawn, the girl walks out and straight across the road, and nobody stops her. The father says nothing at all. The suitor pays you half, saying you did half, and goes to look for a girl who smiles less.", "uk": "Засув відсунуто, дівчина виходить і йде просто через дорогу, і ніхто її не спиняє. Батько не каже ні слова. Залицяльник платить вам половину, бо, каже, ви й зробили половину, і йде шукати дівчину, яка менше всміхається." },
+    "fail": { "en": "Voices rise, the dog joins in, and the father throws everyone out and puts a second bolt on the loft. From the road you hear the girl hammering at it from inside, angrily and very well. Nobody pays.", "uk": "Голоси здіймаються, пес підтягує, і батько виганяє всіх, а на горище чіпляє другий засув. Із дороги чути, як дівчина гамселить у нього зсередини, сердито й дуже вправно. Ніхто не платить." },
+    "refused": { "en": "As you leave, the rag at the loft window twitches, and across the road the smith's hammer misses a beat.", "uk": "Коли ви йдете, ганчірка у віконці горища смикається, а через дорогу ковалів молот збивається з ритму." }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "id": "the-jackdaw-court",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The jackdaw on trial", "uk": "Суд над галкою" },
+  "asker": { "en": "A village elder", "uk": "Сільський староста" },
+  "trouble": {
+    "en": "Rings, silver spoons and my own seal have vanished. Everybody points at a pedlar with a trained jackdaw. There must be a trial, and how do I seal a verdict without a seal? You are strangers, you dislike us all equally. You judge!",
+    "uk": "У селі пропали персні, срібні ложки й моя печатка. Усі показують на коробейника з ученою галкою. Судити треба, а вирок без печатки не скріпиш. Ви тут чужі, вам усі однаково немилі. Посудіть ви!"
+  },
+  "truth": {
+    "en": "The jackdaw does steal, but on her own account. She carries it all to the attic of the cooper, who shouts loudest. He has found the hoard and says nothing.",
+    "uk": "Краде справді галка, але сама для себе. Усе вона носить на горище до бондаря, який кричить найголосніше. Він знайшов схованку й мовчить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The court sits in a threshing barn. On the table, under a sieve, sits the accused, pecking at the sieve. The pedlar stands beside her, pale but combed. “Wring the bird's neck, throw him out of the gate and share out his box!” thunders the cooper. The rest rumble after him, only not so loudly. For want of a seal the elder bangs the table with a shoe.",
+        "uk": "Судять у клуні. На столі під решетом сидить обвинувачена галка й дзьобає решето. Поряд стоїть коробейник, блідий, але причесаний. «Птиці скрутити в'язи, його за ворота, а короб поділити!» гримить бондар. Решта гуде за ним, тільки тихіше. Замість печатки староста грюкає по столу черевиком."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the jackdaw to show what she can do", "uk": "Попросити галку показати, що вона вміє" },
+          "approach": "taming", "stake": "standing", "gives": "clue",
+          "good": { "en": "The jackdaw twists a button off the elder, bows, and carries it not to her master but to the window. “It's always like that,” sighs the pedlar. “She has never brought me anything.”", "uk": "Галка відкручує старості ґудзика, кланяється й несе його не хазяїнові, а до вікна. «Отак завжди», зітхає коробейник. «Мені ще нічого не принесла»." },
+          "bad": { "en": "The jackdaw can say one word, and she says it to the elder. The barn goes very quiet.", "uk": "Галка вміє казати одне слово, і каже його старості. У клуні робиться дуже тихо." }
+        },
+        {
+          "label": { "en": "Turn out the pedlar's box in front of everyone", "uk": "Перетрусити короб при всіх" },
+          "approach": "scouting", "stake": "time", "gives": "honest",
+          "good": { "en": "Needles, ribbons, combs, a letter from his mother. No silver. “There's a false bottom!” shouts the cooper. There is one bottom, and that has a hole in it.", "uk": "Голки, стрічки, гребінці, лист від матері. Срібла нема. «Там подвійне дно!» кричить бондар. Дно одне, і те з діркою." },
+          "bad": { "en": "The needles spill all over the barn. The court goes on with its work on its knees.", "uk": "Голки розсипаються по всій клуні. Далі суд працює навколішки." }
+        },
+        { "label": { "en": "Say that you do not try birds", "uk": "Сказати, що птахів ви не судите" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder gives you until the cooper has had his dinner. The injured parties are queueing outside the barn. The miller's wife has lost a ring, the smith two spoons, the seamstress a silver thimble. Each swears that the thing was lying where it always lay, in plain sight.",
+        "uk": "Староста дає вам час, поки бондар пообідає. Потерпілі стоять під клунею в черзі. Мельничка втратила перстень, коваль дві ложки, швачка срібний наперсток. Кожне клянеться, що річ лежала там, де й завжди, на видноті."
+      },
+      "options": [
+        {
+          "label": { "en": "Go round the houses and see how one would get in", "uk": "Обійти хати й подивитися, як туди можна влізти" },
+          "approach": "thievery", "stake": "wound", "gives": "lead",
+          "good": { "en": "It is the same everywhere: a window open by a hand's breadth, tiny scratches on the sill. An arm would not go through. A beak would.", "uk": "Скрізь те саме: вікно прочинене на долоню, на підвіконні дрібні подряпини. Рука тут не пролізе. Дзьоб пролізе." },
+          "bad": { "en": "At the third window the mistress of the house finds you, and she has an oven fork. She has not yet heard that you are the court.", "uk": "На третьому підвіконні вас застає господиня з рогачем. Вона ще не чула, що ви суд." }
+        },
+        {
+          "label": { "en": "Test what the jackdaw has a taste for", "uk": "Перевірити, на що галка ласа" },
+          "approach": "bestiary", "stake": "wound", "gives": "truth",
+          "good": { "en": "Bread she eats, beads she examines, but a spoon makes her tremble. She never once looks at her master. She steals all right, only not for him.", "uk": "Хліб вона їсть, намисто роздивляється, а від ложки тремтить. На хазяїна при цьому й не глянула. Краде вона, але не для нього." },
+          "bad": { "en": "The jackdaw tries the bread. Then the bacon. Then your finger, and the finger she cannot leave alone.", "uk": "Галка куштує хліб. Потім сало. Потім ваш палець, і від пальця їй не відірватися." }
+        },
+        {
+          "label": { "en": "Talk to the pedlar in private", "uk": "Поговорити з коробейником віч-на-віч" },
+          "approach": "oratory", "stake": "standing", "gives": "ally",
+          "good": { "en": "“Trained, my foot,” he admits. “Her wing was broken, I picked her up. She got well and stayed. The training is just for business.”", "uk": "«Та яка вона вчена», признається він. «Крило було зламане, я підібрав. Вилікувалась і лишилася. А вчена, то для торгівлі»." },
+          "bad": { "en": "He is moved to tears, loud ones. The people behind the door take it for a confession.", "uk": "Він розчулюється й плаче вголос. Під дверима це розуміють як зізнання." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "It remains to ask the bird herself. The elder gives up his last silver spoon, his grandmother's, and kisses it goodbye. The sieve is about to be lifted. The jackdaw looks at the spoon, then at the little window under the thatch, then at the spoon again.",
+        "uk": "Лишається спитати саму галку. Староста жертвує останню срібну ложку, бабину, і цілує її на прощання. Решето ось-ось підіймуть. Галка дивиться на ложку, тоді на віконце під стріхою, тоді знов на ложку."
+      },
+      "options": [
+        {
+          "label": { "en": "Run after her across the yards", "uk": "Бігти за нею через двори" },
+          "approach": "hunting", "stake": "wound", "gives": "lead",
+          "good": { "en": "A yard, another yard, a vegetable patch, somebody's geese. The jackdaw sits down for a rest, and so do you. Then she dives in under the thatch of the cooper's house.", "uk": "Двір, другий двір, город, чиїсь гуси. Галка сідає перепочити, ви теж. А тоді вона пірнає під стріху бондаревої хати." },
+          "bad": { "en": "One has to look up, and you do look up. So you notice the fence only with your chest.", "uk": "Дивитися треба вгору, і ви дивитеся вгору. Тому тин помічаєте вже грудьми." }
+        },
+        {
+          "label": { "en": "Climb the barn beforehand and watch from above", "uk": "Наперед вилізти на клуню й дивитися згори" },
+          "approach": "survival", "stake": "wound", "gives": "lead",
+          "good": { "en": "The whole village lies spread out before you. A black dot with a glint in it makes one circle and vanishes under the cooper's thatch.", "uk": "Село звідси як на долоні. Чорна цятка з блискіткою робить коло й зникає під стріхою в бондаря." },
+          "bad": { "en": "Straw is slippery. You arrive at the bottom before the jackdaw gets to the top.", "uk": "Солома слизька. Униз ви прибуваєте раніше, ніж галка нагору." }
+        },
+        {
+          "label": { "en": "Tie a long red thread to the spoon", "uk": "Прив'язати до ложки довгу червону нитку" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "Finding the thread and tying the knot took so long that the cooper has finished his dinner. But now there is red to be seen above the roofs, until it catches on something.", "uk": "Поки шукали нитку й в'язали вузол, бондар устиг пообідати. Зате тепер над дахами видно червоне, аж доки воно десь не чіпляється." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Under the cooper's thatch is a hole, whitewashed by birds. The ladder to the attic is locked in the storeroom, and the lock is new. He himself sits on his porch and tells the empty street what ought to be done with thieves.",
+        "uk": "Під бондаревою стріхою дірка, побілена пташиним життям. Драбину на горище господар замкнув у коморі, і замок на ній новий. Сам він сидить на ґанку й розповідає порожній вулиці, що треба робити зі злодіями."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb the wall to the hole", "uk": "Залізти до дірки по стіні" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The logs are old and the gaps between them deep. Something glitters inside, and it is laid out rather too neatly.", "uk": "Зруб старий, щілини глибокі. Усередині щось блищить, і лежить воно надто вже рівно." },
+          "bad": { "en": "The hop vine on the wall holds you exactly half the way. The other half, downwards, you do without it.", "uk": "Хміль на стіні тримає вас рівно до половини. Другу половину, вниз, ви долаєте без нього." }
+        },
+        {
+          "label": { "en": "Ask the cooper why a ladder needs a lock", "uk": "Спитати бондаря, навіщо драбині замок" },
+          "approach": "intimidation", "stake": "standing", "gives": "won",
+          "good": { "en": "“So it won't be stolen!” “The ladder?” The cooper opens his mouth, and for the first time that day nothing comes out of it.", "uk": "«Щоб не вкрали!» «Драбину?» Бондар розтуляє рота, і вперше за день звідти нічого не чути." },
+          "bad": { "en": "The answer can be heard well beyond the last house. You are in it, and so are the ladder and all your relations.", "uk": "Відповідь чути аж за околицею. У ній є ви, драбина й уся ваша рідня." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Everyone has lost sight of the jackdaw, except the children. The children are sitting on a fence and have known it all for ages. “She lives in the cooper's attic,” says the smallest. “And he lets nobody up. And he's locked the ladder away. And he eats his soup with two spoons, turn about.”",
+        "uk": "Галку загубили з очей усі, крім дітей. Діти сидять на тині й давно все знають. «Вона в бондаря на горищі живе», каже найменша. «А він туди нікого не пускає. І драбину замкнув. І борщ їсть двома ложками, по черзі»."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the children to make a din under his windows", "uk": "Послати дітей галасувати під його вікнами" },
+          "approach": "leadership", "stake": "time", "gives": "inside",
+          "good": { "en": "The children do their best. The cooper runs out to chase them, and his wife, without a word, brings you the key to the ladder.", "uk": "Діти стараються. Бондар вибігає їх ганяти, а його жінка мовчки виносить вам ключа від комори з драбиною." },
+          "bad": { "en": "The children do so well that their mothers come running. The cooper stands on his porch, and it is you who have to explain.", "uk": "Діти стараються так, що збігаються матері. Бондар стоїть на ґанку, а пояснюєте все ви." }
+        },
+        {
+          "label": { "en": "Get talking to the cooper's wife", "uk": "Завести мову з бондаревою жінкою" },
+          "approach": "oratory", "stake": "standing", "gives": "ally",
+          "good": { "en": "“I told him,” she whispers. “The first ring he meant to give back. And while he was getting round to it, she brought another.”", "uk": "«Казала я йому», шепоче вона. «Перший перстень він хотів віддати. А поки збирався, вона принесла другий»." },
+          "bad": { "en": "“My husband is an honest man!” she says, and looks up at the ceiling. The door closes.", "uk": "«Мій чоловік чесний!» каже вона й дивиться на стелю. Двері зачиняються." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The ladder is found in the end, and you are in the attic. The nest of straw and other people's ribbons is empty. Next to it stands a small chest: rings with rings, spoons with spoons, and on top the seal, wrapped in a clean rag. Jackdaws are clever birds, but they do not do laundry.",
+        "uk": "Драбина зрештою знаходиться, і ви на горищі. Гніздо з соломи й чужих стрічок порожнє. Поряд стоїть скринька: персні до перснів, ложки до ложок, а зверху печатка, загорнута в чисту ганчірку. Галки розумні птахи, але ганчірок не перуть."
+      },
+      "options": [
+        {
+          "label": { "en": "Touch nothing and send for the elder", "uk": "Нічого не чіпати й покликати старосту" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "The elder takes long to climb up, and stands over the chest for longer. “He's godfather to my boy,” he says at last, and begins to wipe the seal with his sleeve.", "uk": "Староста лізе довго, а стоїть над скринькою ще довше. «Він же мій кум», каже нарешті й береться витирати печатку рукавом." }
+        },
+        {
+          "label": { "en": "Go through the chest to the very bottom", "uk": "Перебрати скриньку до самого дна" },
+          "approach": "lore", "stake": "wound", "gives": "deal",
+          "good": { "en": "At the bottom is a sheet in the cooper's hand: what, whose, when to give it back. The days are crossed out, one after another, and new ones written in.", "uk": "На споді аркуш бондаревою рукою: що, чиє, коли віддати. Дні закреслено, один за одним, і дописано нові." },
+          "bad": { "en": "The lady of the nest comes home. She is sure that the thieves here are you, and she carries out the sentence herself.", "uk": "Вертається хазяйка гнізда. Вона певна, що злодії тут ви, і вирок виконує сама." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The barn is full again. The jackdaw sits on the pedlar's shoulder and looks more innocent than anybody. The cooper has come in his best shirt. He is still shouting, but in snatches, for he keeps glancing at the small chest under a cloth. The elder nods to you: judge.",
+      "uk": "Клуня знову повна. Галка сидить у коробейника на плечі й має найневинніший вигляд з усіх. Бондар прийшов у святковій сорочці. Він іще кричить, але уривками, бо раз у раз зиркає на скриньку під рядном. Староста киває вам: судіть."
+    },
+    "options": [
+      { "label": { "en": "Let the jackdaw loose to fly to her own chest", "uk": "Випустити галку, хай сама летить до скриньки" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Let the cooper say himself what is in the chest", "uk": "Дати бондареві самому сказати, що в скриньці" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Announce that it was all in the nest, and hand it out", "uk": "Оголосити, що все було в гнізді, і роздати" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The cooper stops in mid-word, sits down and says the rest quietly: at first he forgot to give it back, and then he was afraid to. People collect their things. The verdict bears the seal: the jackdaw is guilty, nobody is willing to punish her. The village chips in to pay the court, the cooper first, and the same day his wife buys him a new spoon, a wooden one.", "uk": "Бондар замовкає на півслові, сідає й договорює тихо: спершу забув віддати, а потім уже боявся. Речі розбирають. Під вироком стоїть печатка: галка винна, карати нікому. Село скидається вам за суд, бондар перший, а жінка того ж дня купує йому нову ложку, дерев'яну." },
+    "part": { "en": "Everyone takes what is theirs, and the pedlar takes his box and his jackdaw and goes. Why the nest was so tidy nobody asks aloud. The cooper is silent until night, and the village notices how quiet it is. The elder pays you and hides the seal in his boot.", "uk": "Кожне забирає своє, а коробейник забирає короб, галку й іде. Чому в гнізді був такий лад, ніхто вголос не питає. Бондар мовчить до самої ночі, і село помічає, як то тихо. Староста платить вам і ховає печатку в чобіт." },
+    "fail": { "en": "The cooper can shout for longer than you can talk, and by the end it appears that somebody planted the chest on him. The pedlar is shown out of the gate without his box. The jackdaw flies after him, then turns back, picks up somebody's thimble from a sill and settles under the cooper's thatch.", "uk": "Бондар кричить довше, ніж ви говорите, і під кінець виходить, що скриньку йому підкинули. Коробейника випроваджують за ворота без короба. Галка летить за ним, тоді вертається, прихоплює з підвіконня чийсь наперсток і сідає під бондаревою стріхою." },
+    "refused": { "en": "The elder sighs and bangs his shoe again. By now one of your sleeves is short of a button, but it will be some time before you notice.", "uk": "Староста зітхає і знову грюкає черевиком. На рукаві у вас тим часом бракує одного ґудзика, але помітите ви це не скоро." }
+  }
+}

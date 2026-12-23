@@ -1,0 +1,140 @@
+{
+  "id": "the-healing-spring",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The healing spring", "uk": "Цілюще джерело" },
+  "asker": { "en": "A pilgrim mother", "uk": "Прочанка з дитиною" },
+  "trouble": {
+    "en": "We came to the spring to have my boy healed. Three days we've bathed him, and he's worse, he's burning up. The keeper says it's the sickness coming out and I must have faith. I have faith. Tell me I'm doing right.",
+    "uk": "Ми прийшли до джерела, щоб малого зцілило. Три дні вже купаємо, а йому все гірше, горить увесь. Доглядач каже, то хвороба виходить, і треба вірити. Я вірю. Скажіть, що я роблю правильно."
+  },
+  "truth": {
+    "en": "The keeper warms the spring water in a hidden cauldron and salts it so that it tastes of something. It harms nobody, but the boy has a fever that needs a real healer now, and hot baths only feed it.",
+    "uk": "Доглядач гріє воду з джерела в схованому казані й солить, щоб мала якийсь присмак. Вона нікому не шкодить, але в малого гарячка, якій потрібен справжній знахар, і то зараз, а гарячі купелі роблять тільки гірше."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Pilgrims sit in rows round a stone basin with steam rising off the water. A keeper in a clean apron ladles it over the sick and takes a coin from each. The mother holds a boy wrapped in a blanket: bright red cheeks, dull eyes. He does not cry. That frightens her more than crying would.",
+        "uk": "Прочани сидять рядами біля кам'яної купелі, над водою піднімається пара. Доглядач у чистому фартусі поливає хворих із ковша й бере з кожного монету. Мати тримає малого, загорнутого в ковдру: щоки червоні, очі каламутні. Він не плаче. Це лякає її більше за плач."
+      },
+      "options": [
+        {
+          "label": { "en": "Feel the boy's forehead and listen to his chest", "uk": "Помацати малому лоба й послухати груди" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "A high fever and a rattle in the chest. Hot water will not cure that; it feeds it. He needs cool cloths, a bitter drink and someone who knows herbs, today.", "uk": "Сильна гарячка, а в грудях хрипить. Гаряча вода цього не вилікує, а тільки роздмухає. Йому потрібні прохолодні компреси, гірке питво й той, хто знається на зіллі, і то сьогодні." },
+          "bad": { "en": "The boy is hot, that much anyone can tell. The keeper sees your hand on him and announces that strangers' hands drive the healing out.", "uk": "Малий гарячий, це видно й так. Доглядач бачить вашу руку й голосно каже, що чужі руки виганяють зцілення." }
+        },
+        {
+          "label": { "en": "Taste the healing water", "uk": "Скуштувати цілющої води" },
+          "approach": "herbalism", "stake": "time", "gives": "lead", "risks": "suspected",
+          "good": { "en": "Salty, like a soup somebody forgot to finish, and warm all through. Springs come out of the ground cold. This one has had help.", "uk": "Солона, як недоварена юшка, і тепла наскрізь. Джерела б'ють із землі холодні. Цьому хтось допоміг." },
+          "bad": { "en": "You scald your tongue and cough, and the pilgrims nearby look at you with sympathy: the water is clearly working on you.", "uk": "Ви обпікаєте язика й кашляєте, а прочани поруч дивляться співчутливо: вода на вас, видно, діє." }
+        },
+        { "label": { "en": "Tell her that faith is her own affair", "uk": "Сказати, що віра то її власна справа" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The keeper notices you and comes over, all smiles. A little worse before better, he says; that is how the water works. He has seen hundreds healed. He shows you a wall hung with crutches and bandages left by grateful pilgrims, and some of the crutches, you notice, have never touched the ground.",
+        "uk": "Доглядач помічає вас і підходить, увесь у посмішках. Трохи гірше перед кращим, каже він, так ця вода й діє. Він бачив сотні зцілених. Показує стіну, завішану милицями й пов'язками від вдячних прочан, і деякі милиці, ви помічаєте, землі й не торкалися."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the wall of crutches", "uk": "Роздивитися стіну з милицями" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Half the crutches are new and from one maker's hand, with the same notch on each. Nobody left these here. They were bought to be hung up.", "uk": "Половина милиць нові, з-під однієї руки, на кожній однакова зарубка. Їх ніхто тут не лишав. Їх купили, щоб повісити." },
+          "bad": { "en": "You count crutches until the keeper asks, kindly, whether you need one yourselves.", "uk": "Ви лічите милиці, доки доглядач лагідно не питає, чи не потрібна вам самим." }
+        },
+        {
+          "label": { "en": "Ask him to bathe the boy in cold water instead", "uk": "Попросити його купати малого в холодній воді" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He hesitates a moment too long. Then he says that cold water is ordinary water, and ordinary water heals nobody. He says it like a pupil reciting a lesson.", "uk": "Він вагається на мить довше, ніж слід. Тоді каже, що холодна вода звичайна, а звичайна нікого не зцілює. Каже це, як учень, що повторює урок." },
+          "bad": { "en": "He raises his voice for the whole basin to hear: here are people come to mock the spring. The pilgrims turn and look at you, and not kindly.", "uk": "Він підвищує голос, щоб чула вся купіль: от прийшли люди глузувати з джерела. Прочани обертаються до вас, і недобре." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the basin, past a woodpile, stands a shed with smoke rising from its roof. A boy carries a sack in and comes out without it, white to the elbows. The trough that feeds the basin runs from the shed, not from the slope where the spring is supposed to be.",
+        "uk": "За купіллю, за дровітнею, стоїть повітка, і з даху в неї йде дим. Хлопчак заносить туди мішок, а виходить без нього, білий до ліктів. Жолоб, що живить купіль, іде з повітки, а не зі схилу, де мало б бути джерело."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip into the shed", "uk": "Прослизнути в повітку" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "A great cauldron over a fire, water from the real spring running into it, a sack of salt beside it. The spring itself, a little higher up, is cold, clear and perfectly ordinary.", "uk": "Великий казан над вогнем, у нього тече вода зі справжнього джерела, а поруч мішок солі. Саме джерело, трохи вище, холодне, чисте й цілком звичайне." },
+          "bad": { "en": "The floor is wet and the cauldron is hot. You learn both at once, with your elbow, and the boy with the sack runs for the keeper.", "uk": "Підлога мокра, а казан гарячий. Ви дізнаєтеся про це одночасно, ліктем, а хлопчак із мішком біжить по доглядача." }
+        },
+        {
+          "label": { "en": "Ask the boy what he carries in the sack", "uk": "Спитати хлопчака, що він носить у мішку" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "You tell him the keeper sent you to help. Salt, he says, glad of the hands: without it the water tastes of nothing, and nobody believes in water that tastes of nothing.", "uk": "Ви кажете, що вас прислав доглядач на поміч. Сіль, радо каже хлопчак: без неї вода нічим не смакує, а воді, що нічим не смакує, ніхто не вірить." },
+          "bad": { "en": "The boy looks at you, then at the sack, and runs. Shortly afterwards the keeper is very busy near the shed.", "uk": "Хлопчак дивиться на вас, тоді на мішок і тікає. Невдовзі доглядач дуже заклопотано крутиться коло повітки." }
+        },
+        {
+          "label": { "en": "Pay the longest-staying pilgrim to talk", "uk": "Заплатити прочанці, що тут найдовше, щоб розповіла" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "An old woman with a bad hip, here for the sixth time, knows about the salt; she comes for the company and the warmth. But children, she adds, go to the herb woman over the river.", "uk": "Стара з хворим стегном, тут уже вшосте. Про сіль вона знає, а ходить сюди заради товариства й тепла. А от дітей, додає, несуть до знахарки за річкою." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "The keeper finds you by the cauldron. He keeps his voice low, lowers himself onto the salt sack and says he began by warming the water for an old man with frostbitten feet, long ago; the old man said it helped, and then people came. He has never harmed anyone, he says, and looks through the door at the mother.",
+        "uk": "Доглядач знаходить вас коло казана. Він не кричить. Сідає на мішок із сіллю й розповідає, що почав колись давно з того, що грів воду для старого з відмороженими ногами, той сказав, що полегшало, а тоді прийшли люди. Він нікому не зашкодив, каже, і дивиться крізь двері на матір."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him what the heat is doing to the boy", "uk": "Сказати йому, що робить гаряча вода з малим" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "He goes pale and gets up off the sack. He knows the herb woman across the river, he says; he will carry the boy himself if the mother lets him.", "uk": "Він блідне й підводиться з мішка. Знахарку за річкою він знає, каже, і сам понесе малого, якщо мати дозволить." },
+          "bad": { "en": "He hears an accusation and nothing more. He will not stop the baths, or the pilgrims will stop coming, and then what will any of them believe in?", "uk": "Він чує тільки звинувачення. Купелі він не спинить, бо прочани перестануть ходити, і в що тоді всі віритимуть?" }
+        },
+        {
+          "label": { "en": "Promise to keep the salt to yourselves", "uk": "Пообіцяти мовчати про сіль" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "He lets out a breath. A secret kept is a debt, he says, and he will pay it: he will tell the mother himself that the boy must go elsewhere today.", "uk": "Він видихає. Збережена таємниця то борг, каже, і він його поверне: сам скаже матері, що малого треба сьогодні нести деінде." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The mother holds the boy and looks from the steaming basin to you and back. If she leaves now, the keeper's words will follow her: she gave up too soon, she had no faith. The pilgrims are watching. The boy has gone very quiet and very hot.",
+        "uk": "Мати тримає малого й переводить погляд із парної купелі на вас і назад. Якщо вона піде зараз, за нею потягнуться доглядачеві слова: не дотерпіла, не мала віри. Прочани дивляться. Малий зовсім затих і пашить жаром."
+      },
+      "options": [
+        {
+          "label": { "en": "Brew him something bitter for the fever", "uk": "Заварити йому чогось гіркого від гарячки" },
+          "approach": "herbalism", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "Willow bark from the stream, boiled in the keeper's own cauldron. The boy pulls a face at the first sip, and his mother takes that as the best sign in days.", "uk": "Вербова кора з-над струмка, зварена в доглядачевому ж казані. Від першого ковтка малий кривиться, і мати бачить у цьому найкращий знак за кілька днів." },
+          "bad": { "en": "You find willow, but by the time the bark is boiled the boy will not swallow. Most of it ends up in your sleeves.", "uk": "Вербу ви знаходите, та поки кора звариться, малий уже не хоче ковтати. Більша частина питва опиняється у вас у рукавах." }
+        },
+        {
+          "label": { "en": "Speak up for her before the pilgrims", "uk": "Заступитися за неї перед прочанами" },
+          "approach": "leadership", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "You say only that a sick child is not a test of faith. One old woman nods, then another. Nobody will call the mother faithless now, and somebody even offers a cart.", "uk": "Ви кажете тільки, що хвора дитина не перевірка віри. Одна стара киває, за нею друга. Тепер матір ніхто не назве безвірницею, а хтось навіть пропонує воза." },
+          "bad": { "en": "The pilgrims hear strangers lecturing them on faith. They turn their backs all together, and the mother shrinks between you and them.", "uk": "Прочани чують, як чужі вчать їх віри. Вони разом обертаються спинами, і мати зіщулюється між вами й ними." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The herb woman lives across the river, a long walk with a child in your arms. The road is there, and every hour counts. The mother has wrapped the boy up and is waiting for you to say which way.",
+      "uk": "Знахарка живе за річкою, довга дорога, як несеш дитину на руках. Дорога є, і кожна година важить. Мати вже загорнула малого й чекає, що ви скажете, куди."
+    },
+    "options": [
+      { "label": { "en": "Carry the boy to the herb woman at a run", "uk": "Бігом понести малого до знахарки" }, "kind": "risk", "approach": "survival" },
+      { "label": { "en": "Nurse him yourselves through the night", "uk": "Самим виходжувати його всю ніч" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Put them on a pilgrim's cart and walk alongside", "uk": "Посадити їх на прочанського воза й іти поруч" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The fever breaks before morning. The boy sweats, wakes and complains that he is hungry, and his mother repeats this to everyone she meets. She pays you out of her pilgrim's purse, and on the way home she tells everyone bound for the spring to bring cold water and a herb woman.", "uk": "Гарячка спадає ще до ранку. Малий пітніє, прокидається й скаржиться, що голодний, і мати переказує це кожному стрічному. Вона платить вам зі свого прочанського гаманця, а дорогою додому радить усім, хто йде до джерела, брати з собою холодну воду й знахарку." },
+    "part": { "en": "It goes slowly. The boy is still hot when the herb woman takes him, and he will be in bed a good while, but by the next day the rattle in his chest has eased. The mother gives you what she can spare and does not go back to the spring.", "uk": "Усе йде повільно. Малий ще гарячий, коли його бере знахарка, і полежати йому доведеться, але назавтра в грудях хрипить менше. Мати дає вам, що може, і до джерела більше не вертається." },
+    "fail": { "en": "You lose the way, and the jolting does the boy no good. By the time a healer sees him, a short illness has become a long one. He will mend, the herb woman says, but the mother will not look at you, and she pays you nothing.", "uk": "Дорогою ви збиваєтеся, а від трясіння малому не легшає. Поки його оглядає знахарка, коротка хвороба вже стала довгою. Видужає, каже знахарка, але мати на вас не дивиться й нічого не платить." },
+    "refused": { "en": "Behind you the keeper's ladle splashes, and somebody says there is no better water for a fever. The mother says nothing at all.", "uk": "Позаду хлюпає доглядачів ківш, і хтось каже, що від гарячки ця вода найкраща. Мати нічого не каже." }
+  }
+}

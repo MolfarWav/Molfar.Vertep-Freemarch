@@ -1,0 +1,124 @@
+{
+  "id": "the-knife-throwers-wife",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The knife thrower's wife", "uk": "Дружина метальника ножів" },
+  "asker": { "en": "The owner of a travelling show", "uk": "Власник мандрівного балагану" },
+  "trouble": {
+    "en": "The crowd is already gathering, and my knife thrower's wife won't stand at the board. No board, no knives, no money from the crowd. Talk sense into her, or stand there yourselves. I'm joking. Half joking.",
+    "uk": "Публіка вже сходиться, а дружина мого метальника ножів не хоче ставати до дошки. Нема дошки, нема ножів, нема й грошей. Умовте її, або ставайте самі. Жартую. Наполовину."
+  },
+  "truth": {
+    "en": "The knife thrower's hands shake from drink and he hides it; his wife is afraid, but will not shame him. The strongman loves her and begged her not to stand, and he pours away the thrower's flasks, which only makes him buy more.",
+    "uk": "У метальника від пиятики трусяться руки, і він це приховує; дружина боїться, але не хоче його ганьбити. Силач її кохає й умовив не ставати, а ще виливає метальникові фляги, через що той купує нові."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The painted wagons stand in a ring, and in the middle is a wooden board with a woman's outline cut into it by knives. The knife thrower practises on a straw dummy, and most of his knives end up in the dummy's hat. On the steps of a wagon his wife sits sewing on sequins and says, without looking up, that she is not standing there.",
+        "uk": "Розмальовані вози стоять колом, а посередині дерев'яна дошка, на якій ножі вже вирізали обрис жінки. Метальник вправляється на солом'яному опудалі, і більшість ножів влучає опудалові в капелюх. На сходах воза сидить його дружина, пришиває блискітки й, не підводячи очей, каже, що до дошки не стане."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the knife thrower closely", "uk": "Пильно придивитися до метальника" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Between throws he holds his right hand with his left to stop the trembling. When he thinks nobody sees, he sips from a flask, and for a while the hand is steady.", "uk": "Між кидками він тримає праву руку лівою, щоб не трусилася. Коли думає, що ніхто не бачить, ковтає з фляги, і якийсь час рука тверда." },
+          "bad": { "en": "He notices you and plants a knife in the post beside you, very neatly. “Like this, you mean?” While you watch, he throws no more.", "uk": "Він вас помічає й дуже акуратно всаджує ніж у стовп поруч із вами. «Ви про оце?» Поки ви дивитеся, він більше не кидає." }
+        },
+        {
+          "label": { "en": "Ask the wife why", "uk": "Спитати дружину, чому" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "She bites off a thread. “Ask him what's in his flask,” she says. “And ask the strongman why he won't look at me.”", "uk": "Вона відкушує нитку. «Спитайте його, що в нього у фляжці», каже вона. «І спитайте силача, чого він на мене не дивиться»." },
+          "bad": { "en": "“Not your business, and not the owner's either.” She takes her sewing into the wagon and bolts the door.", "uk": "«Не ваше діло, і не хазяїнове теж». Вона забирає шиття у віз і замикає двері на засув." }
+        },
+        { "label": { "en": "Wish the show luck and move on", "uk": "Побажати балаганові удачі й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the wagons the strongman bends horseshoes, much harder than anyone needs to. He is enormous and shy, and he blushes at the faintest hint of the knife thrower's wife. Seeing you, he straightens a shoe back out with his bare hands and says quietly: “Leave her be.”",
+        "uk": "За возами силач гне підкови, і гне куди завзятіше, ніж треба. Він величезний і сором'язливий, і червоніє від найменшого натяку на дружину метальника. Побачивши вас, він голими руками випрямляє підкову назад і тихо каже: «Лишіть її в спокої»."
+      },
+      "options": [
+        {
+          "label": { "en": "Arm-wrestle him for a straight answer", "uk": "Позмагатися з ним на руках за чесну відповідь" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You lose, of course, but last long enough to earn his respect. “I asked her not to stand,” he says, rubbing his elbow. “She listens to me, not to him.”", "uk": "Ви, звісно, програєте, але тримаєтеся досить довго, щоб він вас зауважив. «Я попросив її не ставати», каже він, розтираючи лікоть. «Вона слухає мене, а не його»." },
+          "bad": { "en": "Your knuckles meet the barrel top before anyone says go. He apologises three times and tells you nothing.", "uk": "Ваші кісточки зустрічаються з дном бочки ще до того, як хтось сказав «почали». Він тричі перепрошує й нічого не розповідає." }
+        },
+        {
+          "label": { "en": "Help him load the weights and listen", "uk": "Допомогти йому вантажити гирі й послухати" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He talks while you lift. For a long while now he has been pouring the knife thrower's flasks out in the grass; the thrower just buys more, and shakes more.", "uk": "Поки ви носите, він говорить. Він уже давно виливає метальникові фляги в траву, а той просто купує нові й труситься ще дужче." }
+        },
+        {
+          "label": { "en": "Stand him a mug at the tavern", "uk": "Почастувати його кухлем у корчмі" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "After the second mug he admits he loves her, has for years, and that it is no use: she would never leave a man who is going to pieces.", "uk": "Після другого кухля він зізнається, що кохає її, уже багато років, і що марно: вона ніколи не покине чоловіка, який от-от розсиплеться." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the knife thrower's wagon it smells of oil and of something stronger. He sits among his knives, cleaning them one by one, and his hands will not keep still. “Everyone thinks I'll hit her,” he says. “So do I. That's why I drink.”",
+        "uk": "У возі метальника пахне мастилом і ще чимось міцнішим. Він сидить серед своїх ножів, чистить їх один за одним, а руки ніяк не вгамуються. «Усі думають, що я в неї влучу», каже він. «Я теж так думаю. Тому й п'ю»."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the wagon for his flasks", "uk": "Пошукати у возі його фляги" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "suspected",
+          "good": { "en": "There are flasks everywhere: in his boots, in the costume chest, in the hollow handle of a show knife. Under them lies a letter from the strongman to the wife, never sent.", "uk": "Фляги всюди: у чоботях, у скрині з костюмами, у порожньому руків'ї показового ножа. Під ними лежить лист силача до дружини метальника, так і не відданий." },
+          "bad": { "en": "You cut your palm on a knife hidden among the flasks, and he takes the flask back from you with a wounded look.", "uk": "Ви ріжете долоню об ніж, захований поміж фляг, а він забирає в вас фляжку з ображеним виглядом." }
+        },
+        {
+          "label": { "en": "Sit with him and see him through the shakes", "uk": "Посидіти з ним, поки його не відпустить трусучка" },
+          "approach": "healing", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "Strong tea, a cold cloth, and talk of anything but knives. By the end his hands are nearly still, and he hands you the flask himself.", "uk": "Міцний чай, холодна ганчірка й розмови про що завгодно, тільки не про ножі. Під кінець руки в нього майже не тремтять, і він сам віддає вам фляжку." },
+          "bad": { "en": "The shakes get worse before they get better, and they have not got better yet. You come out worn through, and he keeps his flask.", "uk": "Трусучка спершу посилюється, а вже потім минає, і поки що не минула. Ви виходите виснажені, а фляжка лишається в нього." }
+        },
+        {
+          "label": { "en": "Tell him what his wife is afraid of", "uk": "Сказати йому, чого боїться дружина" },
+          "stake": "standing", "gives": "honest", "needs": "heard",
+          "good": { "en": "He hears you out and lays the knife down very carefully, as if it were hot. He had thought she was ashamed of him, not afraid.", "uk": "Він вислуховує вас і кладе ніж дуже обережно, наче той гарячий. Він думав, що вона його соромиться, а не боїться." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The crowd packs in around the ring, the drum rolls, the owner counts his takings in advance. The knife thrower stands at his mark and tries a knife: it trembles in his fingers. The wife stands by the wagon in her sequins and looks at the strongman. The strongman looks at the ground.",
+        "uk": "Публіка тісниться довкола кола, гуде барабан, власник наперед лічить виторг. Метальник стає на свою мітку й пробує ніж: той тремтить у пальцях. Дружина в блискітках стоїть біля воза й дивиться на силача. Силач дивиться в землю."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the crowd with a turn of your own", "uk": "Потримати публіку власним номером" },
+          "approach": "evasion", "stake": "standing", "gives": "opened", "risks": "noticed",
+          "good": { "en": "You walk along a wagon shaft, stumble on purpose and come up bowing. The crowd laughs and forgets about the knives for a while.", "uk": "Ви йдете по голоблі, навмисно спотикаєтеся й підводитеся з поклоном. Публіка сміється й на якийсь час забуває про ножі." },
+          "bad": { "en": "The stumble is not on purpose. The crowd laughs at you, not with you, and the owner adds it to his list of grievances.", "uk": "Спотикаєтеся ви не навмисно. Публіка сміється з вас, а не разом із вами, і власник додає це до своїх кривд." }
+        },
+        {
+          "label": { "en": "Push the strongman to speak up at last", "uk": "Підштовхнути силача нарешті заговорити" },
+          "approach": "leadership", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He walks up to her in front of everyone, says three words and forgets the rest. It is enough: she takes his hand. The knife thrower sees it and does not shout.", "uk": "Він підходить до неї при всіх, каже три слова й забуває решту. Цього досить: вона бере його за руку. Метальник це бачить і не кричить." },
+          "bad": { "en": "He turns crimson and bolts behind the wagons. The wife's face shuts like a door, and the knife thrower saw all of it.", "uk": "Він заливається багрянцем і тікає за вози. Обличчя дружини зачиняється, як двері, а метальник бачив усе." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The drum rolls again. Everyone waits at the board: the crowd, the owner with his cash box, the knife thrower with his trembling hand, the wife in her sequins, the strongman at the edge of the torchlight. Something has to happen at that board now, and it had better be good.",
+      "uk": "Барабан знову гуде. Усі чекають біля дошки: публіка, власник зі скринькою для грошей, метальник із тремтячою рукою, дружина в блискітках, силач на краю світла від смолоскипів. Біля тієї дошки зараз має щось статися, і краще, щоб гарне."
+    },
+    "options": [
+      { "label": { "en": "Stand at the board yourselves", "uk": "Стати до дошки самим" }, "kind": "risk", "approach": "evasion" },
+      { "label": { "en": "Steady his hand and let the act go on", "uk": "Вгамувати йому руку й дати номерові йти" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Change the act: the strongman lifts the knife thrower", "uk": "Змінити номер: хай силач піднімає метальника" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The knives go in where they should, a hand's width to spare, and the crowd roars. Afterwards the knife thrower pours his last flask into the grass himself. The wife and the strongman sit on the wagon steps rather close together, and he lets them. The owner pays you from the best takings he has had in a long while.", "uk": "Ножі встромляються туди, куди треба, з запасом у долоню, і публіка реве. Після вистави метальник сам виливає в траву останню фляжку. Дружина й силач сидять на сходах воза досить близько одне до одного, і він їм не заважає. Власник платить вам із найкращого виторгу за довгий час." },
+    "part": { "en": "The strongman lifts the knife thrower over his head, wife and all, and the crowd likes it well enough. No knives fly tonight. The owner pays you a little and mutters that a show without danger is a fair without beer.", "uk": "Силач піднімає метальника над головою, разом із дружиною, і публіці це загалом подобається. Сьогодні ножі не літають. Власник трохи вам платить і бурмоче, що балаган без небезпеки, як ярмарок без пива." },
+    "fail": { "en": "A knife goes wide and nicks what it should not: only a scrape, but in front of the whole crowd. People demand their money back, the owner pays you nothing, and the wife speaks to nobody, least of all to you.", "uk": "Ніж іде вбік і черкає те, чого не мав би: лише подряпина, але на очах у всієї публіки. Люди вимагають гроші назад, власник нічого вам не платить, а дружина ні з ким не розмовляє, а з вами й поготів." },
+    "refused": { "en": "You leave as the drum starts to roll. Behind you the crowd's noise rises and then drops all at once, and you do not turn round to learn why.", "uk": "Ви йдете, коли барабан починає гудіти. Позаду гамір публіки наростає, а тоді враз стихає, і ви не обертаєтеся, щоб дізнатися чому." }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "the-cat-of-three-houses",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The cat of three houses", "uk": "Кіт на три хати" },
+  "asker": { "en": "A weaver with a scratched nose", "uk": "Ткаля з подряпаним носом" },
+  "trouble": {
+    "en": "The grey cat is mine. The cooper's wife says it is hers, the baker says it is his, and a corn merchant offers good silver for a mouser. I tried to carry it home. Look at my nose.",
+    "uk": "Сірий кіт мій. Бондариха каже, що її, пекар каже, що його, а хлібний купець дає за мишолова добре срібло. Я хотіла віднести кота додому. Гляньте тепер на мій ніс."
+  },
+  "truth": {
+    "en": "The cat eats at three houses but sleeps in a fourth, on the feet of a bedridden old harness maker whom the three neighbours have forgotten to visit.",
+    "uk": "Харчується кіт у трьох хатах, а спить у четвертій, на ногах у лежачого старого лимаря, до якого всі троє сусідів забули навідуватися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Three saucers stand at three doors, all licked clean. The owners face one another with arms folded. The grey cat, very well fed, washes on the fence in the exact middle between them.",
+        "uk": "Біля трьох порогів три мисочки, всі вилизані. Господарі стоять одне проти одного, взявшись у боки. Сірий кіт, добре відгодований, умивається на паркані точнісінько посередині."
+      },
+      "options": [
+        {
+          "label": { "en": "Have all three call him at once", "uk": "Хай усі троє покличуть його разом" },
+          "approach": "bestiary", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He answers to none of three names, but pricks his ears at something far down the lane, a thin whistle.", "uk": "На жодну з трьох кличок не веде й вусом, зате нашорошується на тоненький свист десь у кінці вулиці." },
+          "bad": { "en": "Three shrill voices at once. The cat leaves, and the weaver says you frightened him on purpose.", "uk": "Три пискляві голоси разом. Кіт іде геть, а ткаля каже, що ви його навмисне сполохали." }
+        },
+        {
+          "label": { "en": "Watch where he goes after supper", "uk": "Простежити, куди він прямує по вечері" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Three suppers, one after another, and then up the woodshed with a bacon rind in his teeth. He does not eat it.", "uk": "Три вечері поспіль, а тоді гайда на дровник зі шкуркою сала в зубах. Сам її не їсть." }
+        },
+        { "label": { "en": "Say a cat belongs to nobody and go", "uk": "Сказати, що коти нічиї, і піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cat takes to the roofs at an unhurried walk. Below him the three owners trot with their aprons flapping, shouting advice. He stops to be admired and moves on.",
+        "uk": "Кіт іде дахами не кваплячись. Унизу підтюпцем біжать усі троє, лопочуть фартухами й роздають поради. Він спиняється, щоб ним помилувалися, і рушає далі."
+      },
+      "options": [
+        {
+          "label": { "en": "Stalk him over the tiles", "uk": "Скрадатися за ним по черепиці" },
+          "approach": "hunting", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "From above you see him thread a gap into a yard where grass grows on the path.", "uk": "Згори видно, як він шмигає в подвір'я, де стежка заросла травою по кісточки." },
+          "bad": { "en": "A tile slides, and you follow it into the baker's rain barrel.", "uk": "Черепиця з'їжджає, а ви за нею, просто в пекареву діжку з дощівкою." }
+        },
+        {
+          "label": { "en": "Post the neighbours at every gap", "uk": "Розставити сусідів біля кожної шпарки" },
+          "approach": "tactics", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "Only one way is left open to him, the one he meant to take anyway. Down a coal chute.", "uk": "Йому лишається один шлях, той самий, яким він і збирався: у вугільний лаз." },
+          "bad": { "en": "The cooper's wife deserts her post to insult the baker, and half the street comes to listen.", "uk": "Бондариха кидає свій пост, щоб облаяти пекаря, і на це сходиться пів вулиці." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The trail ends at a low house with one shutter that has not moved for a long while. A coal chute gapes under the wall. Somewhere inside a thin whistle calls, and a purr answers it.",
+        "uk": "Слід уривається біля присадкуватої хатини, де віконниця давно не рухалася. Під стіною чорніє лаз для вугілля. Усередині хтось тоненько свище, і у відповідь чути муркіт."
+      },
+      "options": [
+        {
+          "label": { "en": "Drop down the coal chute after him", "uk": "Пірнути за ним у вугільний лаз" },
+          "stake": "wound", "gives": "inside",
+          "good": { "en": "You rise black to the eyebrows beside a bed. The old man in it is delighted to have so much company.", "uk": "Ви виринаєте біля ліжка чорні по самі брови. Дідок у ліжку страшенно радий такому товариству." }
+        },
+        {
+          "label": { "en": "Knock at the door like proper guests", "uk": "Постукати в двері, як люди" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "A cracked voice says the latch is up, and asks whether the neighbours are alive.", "uk": "Деренчливий голос гукає, що не замкнено, і питає, чи живі ще сусіди." },
+          "bad": { "en": "No answer comes until you shout, and then he thinks you have come about the harness he never finished.", "uk": "Озивається він аж на крик і вирішує, що ви по хомут, якого він так і не дошив." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The old harness maker lies under a patched quilt with the cat on his feet. In the doorway stand three neighbours who used to bring him soup, once. The merchant's silver is still on offer.",
+      "uk": "Старий лимар лежить під латаною ковдрою, кіт гріє йому ноги. У дверях переминаються троє сусідів, які колись носили йому юшку. Купцеве срібло досі чекає."
+    },
+    "options": [
+      { "label": { "en": "Ask the three whose neighbour he is", "uk": "Спитати трьох, чий же це сусід" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Rule that the cat stays where he sleeps", "uk": "Присудити кота туди, де він спить" }, "kind": "safe" },
+      { "label": { "en": "Pocket the silver and hand over the cat", "uk": "Узяти срібло й віддати кота купцеві" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Nobody answers for a long while. Then the baker goes for bread, the cooper's wife for a clean sheet, and the weaver sits down by the bed, nose and all. They draw up a rota. The cat ignores it.",
+      "uk": "Довго всі мовчать. Потім пекар іде по хліб, бондариха по чисту простирадлину, а ткаля з усім своїм носом сідає біля ліжка. Складають чергу, кому коли. Кіт її не дотримується."
+    },
+    "part": {
+      "en": "The cat is declared to live where his warm spot is, and no silver changes hands. The three owners go on feeding him and, grumbling, send a bowl along for the old man now and then.",
+      "uk": "Кота приписано туди, де йому тепло, і торг скасовано. Троє й далі його годують, а разом із мискою час від часу, буркочучи, передають щось і дідові."
+    },
+    "fail": {
+      "en": "Each proves the old man is someone else's neighbour, by yards and by fence posts. The cat stays on his feet and hisses at all of them, which is the only visit he gets.",
+      "uk": "Кожен кроками й кілками доводить, що дід сусідить не з ним. Кіт лишається на ногах у старого й шипить на всіх: інших гостей той не матиме."
+    },
+    "dark": {
+      "en": "The merchant ties the sack and pays well. That evening there is a thin whistle from the low house, on and on, and three saucers stand full at three doors.",
+      "uk": "Купець зав'язує мішок і платить щедро. Увечері з низької хатини довго чути тоненький свист, а біля трьох порогів стоять три повні мисочки."
+    },
+    "refused": {
+      "en": "You leave them to their saucers. The cat strolls beside you to the end of the fence and turns off without a glance.",
+      "uk": "Ви лишаєте їх біля мисочок. Кіт проводжає вас парканом до самого краю й звертає вбік, навіть не озирнувшись."
+    }
+  }
+}

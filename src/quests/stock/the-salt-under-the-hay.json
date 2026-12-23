@@ -1,0 +1,176 @@
+{
+  "id": "the-salt-under-the-hay",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "Heavy hay", "uk": "Важке сіно" },
+  "asker": { "en": "A hay carter", "uk": "Візник із сіном" },
+  "trouble": {
+    "en": "My axle's gone, right here in the road, and the patrol comes round that bend any moment. Help me lift her and splint it, I beg you. Why the hurry? Well. They like to poke hay with pikes, and I hate to see good hay poked.",
+    "uk": "Вісь тріснула, просто посеред дороги, а з-за того повороту от-от вийде дозор. Допоможіть підважити воза й узяти вісь у лубки, благаю. Чого поспішаю? Та вони люблять штрикати сіно списами, а мені шкода доброго сіна."
+  },
+  "truth": {
+    "en": "Under the hay is salt, carried past the toll so the village can pay its debt to the steward in coin. The patrol's new officer is honest, and hungry for his first catch.",
+    "uk": "Під сіном сіль, яку везуть повз митницю, щоб село віддало управителеві борг грошима. Новий старший дозору чесний і дуже хоче впіймати когось уперше."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A hay cart stands slewed across the road on a cracked axle. The carter, a big man who sweats freely, keeps glancing at the bend. The cart sits oddly low for hay, and the horse looks as if it has been hauling millstones the whole way.",
+        "uk": "Віз із сіном стоїть упоперек дороги на тріснутій осі. Візник, здоровань, з якого піт так і тече, раз у раз зиркає на поворот. Як на сіно, віз сидить чомусь низько, а кінь має такий вигляд, наче всю дорогу тягав жорна."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl underneath and judge the axle", "uk": "Залізти під віз і оглянути вісь" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "The axle snapped under a weight no hay ever had. A splint will hold, if nobody looks at it too long.", "uk": "Вісь тріснула під вагою, якої жодне сіно зроду не мало. Лубки втримають, якщо ніхто довго не придивлятиметься." },
+          "bad": { "en": "A wheel shifts while you are under it and finds your fingers. You come out knowing only that it hurts.", "uk": "Поки ви під возом, колесо зсувається й знаходить ваші пальці. Ви вилазите, знаючи тільки, що болить." }
+        },
+        {
+          "label": { "en": "Ask the carter where he is bound", "uk": "Спитати візника, куди він їде" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "rift",
+          "good": { "en": "To market, with hay. Which market? The one with hay in it. He is very bad at this, and he knows it, and he likes you for not laughing.", "uk": "На торг, із сіном. На який? Та на той, де сіно. Брехати він не вміє й сам це знає, і йому до душі, що ви не смієтеся." },
+          "bad": { "en": "He decides you are from the toll and stops talking at all, which costs you both a good while.", "uk": "Він вирішує, що ви від митниці, і зовсім замовкає, а це вам обом коштує чимало часу." }
+        },
+        { "label": { "en": "Wish him a light load and walk on", "uk": "Побажати легкої дороги й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "To splint the axle you need a pole and somebody to hold the cart up. The carter puts his shoulder under it and groans. Under the hay something shifts with a dry hiss, like sand pouring. The carter starts telling you about his mother-in-law, very loudly.",
+        "uk": "Щоб узяти вісь у лубки, потрібна жердина й хтось, хто потримає віз. Візник підставляє плече й стогне. Під сіном щось сухо шелестить, ніби сиплеться пісок. Візник раптом починає дуже голосно розповідати вам про тещу."
+      },
+      "options": [
+        {
+          "label": { "en": "Brace the cart on your backs while he binds it", "uk": "Тримати віз на спинах, поки він в'яже" },
+          "approach": "tactics", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "You find the right places to push, the cart rises, and the carter binds the splint in silence. He looks at you differently now.", "uk": "Ви знаходите, де підперти, віз піднімається, і візник мовчки в'яже лубки. Тепер він дивиться на вас інакше." },
+          "bad": { "en": "The cart comes down a hand's breadth on you before it is caught. Your back will remember this cart.", "uk": "Віз осідає на вас на долоню, поки його перехоплюють. Ваша спина цей віз запам'ятає." }
+        },
+        {
+          "label": { "en": "Cut a pole from the hedge and splint it fast", "uk": "Вирізати жердину з живоплоту й швидко накласти лубки" },
+          "approach": "hunting", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "Ash, straight and green. The splint is on before the mother-in-law story reaches its worst part.", "uk": "Ясен, рівний і зелений. Лубки накладено ще до того, як історія про тещу дійшла до найгіршого." },
+          "bad": { "en": "The hedge is all hawthorn. You get a pole in the end, and a great many thorns with it.", "uk": "Живопліт суцільний глід. Жердину ви зрештою добуваєте, а з нею безліч колючок." }
+        },
+        {
+          "label": { "en": "Buy a spare axle from a passing wagon", "uk": "Купити запасну вісь у зустрічного воза" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The wagoner sells it with a knowing look at the low cart and drives on fast, whistling. The new axle groans but holds.", "uk": "Візник продає її, значуще глянувши на низький віз, і швидко їде собі, насвистуючи. Нова вісь рипить, але тримає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Round the bend comes the patrol: two old soldiers who regard the hay without the least interest, and a young officer whose new boots squeak. He has read the toll rules, every one, and he would very much like to catch somebody at something. He takes a pike from one of the old soldiers.",
+        "uk": "З-за повороту виходить дозор: двоє старих вояків, яким до сіна аніякого діла, і молодий старший у нових чоботях, що рипають. Він прочитав митні правила, усі до одного, і страшенно хоче когось на чомусь упіймати. Він бере спис у одного зі старих."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him earnestly about the toll rules", "uk": "Серйозно розпитати його про митні правила" },
+          "approach": "lore", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "He lights up. Nobody has ever asked. He explains the rule on wool, the rule on wax, and the rule on wool with wax in it, with the pike resting on his shoulder.", "uk": "Він аж сяє. Ніхто ніколи не питав. Він пояснює правило про вовну, про віск і про вовну з воском, тримаючи спис на плечі." },
+          "bad": { "en": "You get a rule wrong on purpose and he catches it, and then wonders aloud why you are so keen to talk.", "uk": "Ви навмисне плутаєте правило, він це помічає, а тоді вголос дивується, чого вам так кортить поговорити." }
+        },
+        {
+          "label": { "en": "Have a word aside with the old soldiers", "uk": "Перемовитися зі старими вояками на бічку" },
+          "approach": "haggling", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "They know the carter. Half their bread comes from his village, which pays them nothing extra and feeds them anyway. They will study the sky when it matters.", "uk": "Вони знають візника. Половина їхнього хліба з його села, яке їм нічого не доплачує, а годує однаково. Коли треба буде, вони роздивлятимуться небо." },
+          "bad": { "en": "They look at you, then at the officer, and step away as if you had a cough.", "uk": "Вони дивляться на вас, тоді на старшого, і відступають, наче ви кашляєте." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "The officer has decided you are worth watching. He walks round the cart, taps the wheels, and on the horse's collar finds a white crust. He wets his finger, tastes it and frowns, not yet sure what he has.",
+        "uk": "Старший вирішив, що за вами варто пильнувати. Він обходить віз, стукає по колесах і на кінському хомуті знаходить білий наліт. Слинить палець, куштує й хмуриться, ще не певен, що саме знайшов."
+      },
+      "options": [
+        {
+          "label": { "en": "Say the horse sweats salt, it's a breed thing", "uk": "Сказати, що кінь потіє сіллю, порода така" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "closed",
+          "good": { "en": "He has never heard of such a breed, and his pride will not let him admit it. He writes it down. The carter coughs into his sleeve for a long time.", "uk": "Про таку породу він ніколи не чув, а сказати не дозволяє гордість. Він записує. Візник довго кашляє в рукав." },
+          "bad": { "en": "He has a horse himself. He looks at you with something like pity, and keeps the pike.", "uk": "У нього самого є кінь. Він дивиться на вас майже з жалем і спис не відкладає." }
+        },
+        {
+          "label": { "en": "Tell him the truth before he finds it", "uk": "Сказати йому правду, поки сам не знайшов" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He listens, then says the rules are the rules. But he says it slowly, like a man who has just found a page he had not read.", "uk": "Він вислуховує й каже, що правила є правила. Але каже повільно, як людина, що натрапила на сторінку, якої ще не читала." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The officer prods the hay with the pike, here and there, carefully, the way one tests a cake. He has found nothing yet. The carter has gone the colour of whey, and every time the pike goes in he says “hay” under his breath, as if to remind it.",
+        "uk": "Старший штрикає сіно списом, то тут, то там, обережно, як перевіряють пиріг. Поки нічого не знайшов. Візник став блідий, як сироватка, і щоразу, коли спис заходить, шепоче «сіно», ніби нагадує йому."
+      },
+      "options": [
+        {
+          "label": { "en": "Steer his pike to where only hay is", "uk": "Направляти його спис туди, де саме сіно" },
+          "approach": "stealth", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "A word here, a nudge of the horse there, and the pike keeps finding hay. He is a little disappointed in the hay.", "uk": "Тут слово, там коня підштовхнути, і спис щоразу влучає в сіно. Сіном він трохи розчарований." },
+          "bad": { "en": "You lean on the cart at the wrong moment and the pike catches your sleeve and you. Now he is curious about you as well.", "uk": "Ви спираєтеся на віз не в ту мить, і спис зачіпає рукав разом із вами. Тепер ви теж йому цікаві." }
+        },
+        {
+          "label": { "en": "Start a loud quarrel over the price of hay", "uk": "Затіяти гучну суперечку про ціну сіна" },
+          "approach": "intimidation", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "The carter catches on and bellows back. The officer, who knows the price of hay to the copper, cannot help but join in.", "uk": "Візник підхоплює й реве у відповідь. А старший, який знає ціну сіна до мідяка, не може не втрутитися." },
+          "bad": { "en": "The carter is too frightened to play along and only stares. It is a very short quarrel, with yourselves.", "uk": "Візник надто наляканий, щоб підіграти, і тільки витріщається. Суперечка виходить дуже коротка, з самими собою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "While the officer is busy, the carter tells you, hardly moving his lips: the steward wants the village's debt in coin by next market, and salt is the one thing they can sell quickly. Every house put something in for it. He is no smuggler, he says. He is just the one with the cart.",
+        "uk": "Поки старший зайнятий, візник ледь ворушачи губами розповідає: управитель хоче, щоб село віддало борг грошима до наступного торгу, а сіль єдине, що можна швидко продати. Кожна хата щось на неї доклала. Він не контрабандист, каже. Просто в нього є віз."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what the steward charges for the debt", "uk": "Спитати, скільки управитель накручує на борг" },
+          "approach": "haggling", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Twice what was lent, and the rest in eggs. The young officer, standing closer than you thought, hears that too, and stops prodding.", "uk": "Удвічі більше, ніж позичав, а решту яйцями. Молодий старший, що стоїть ближче, ніж ви думали, теж це чує й перестає штрикати." },
+          "bad": { "en": "The carter loses count halfway and gets angry at his own sums. You learn only that it is a lot.", "uk": "Візник збивається на півдорозі й сердиться на власні підрахунки. Ви дізнаєтеся тільки, що багато." }
+        },
+        {
+          "label": { "en": "Move the horse so the low side faces away", "uk": "Переставити коня, щоб низький бік був позаду" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "The cart turns a little, the old soldiers step into the gap, and the corner where the salt lies deepest is out of the officer's sight.", "uk": "Віз трохи повертається, старі вояки стають у прогалину, і той куток, де солі найбільше, тепер у старшого за спиною." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The officer stands by the last corner of the hay with the pike raised. The old soldiers look at the sky. The carter looks at you. The young man wants his first catch very much, and a village wants its salt sold.",
+      "uk": "Старший стоїть біля останнього кутка воза з піднятим списом. Старі вояки дивляться в небо. Візник дивиться на вас. Молодикові дуже хочеться першої здобичі, а селу треба продати свою сіль."
+    },
+    "options": [
+      { "label": { "en": "Show him the steward's sums are the better catch", "uk": "Показати, що управителеві рахунки ласіша здобич" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Bluff the cart past him before he strikes", "uk": "Проскочити з возом, поки він не штрикнув" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Point him to the salt and share the reward", "uk": "Показати йому сіль і взяти частку нагороди" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The pike comes down, point first, into the road. The officer writes for a long time: not about salt, about a steward's sums, and asks the carter to sign as a witness. The cart goes on to market, splinted. The carter pays you from the first sale, and the old soldiers wave, still looking at the sky.",
+      "uk": "Спис опускається вістрям у дорогу. Старший довго пише: не про сіль, а про управителеві рахунки, і просить візника підписатися свідком. Віз їде далі на торг, у лубках. Візник платить вам із першого продажу, а старі вояки махають, і далі дивлячись у небо."
+    },
+    "part": {
+      "en": "The cart gets past, though the officer keeps a fistful of hay and a puzzled look, and you are sure he will think about it later. The carter scrapes together a few coins for you, not many: the salt is for the debt, every grain.",
+      "uk": "Віз проїжджає, хоча старший лишає собі жмут сіна й спантеличений погляд, і ви певні, що згодом він про це ще подумає. Візник платить, скільки може, а це небагато: сіль на борг, до зернини."
+    },
+    "fail": {
+      "en": "The pike goes in and comes out white. The officer has his first catch at last and is less glad than he expected. The salt is taken, the carter walks home beside his empty cart, and nobody pays you anything.",
+      "uk": "Спис заходить і виходить білий. Старший нарешті має першу здобич і тішиться менше, ніж думав. Сіль забирають, візник іде додому поряд із порожнім возом, і вам ніхто нічого не платить."
+    },
+    "dark": {
+      "en": "The officer is delighted and generous with the reward. The carter looks at you once, and then walks home beside his empty cart. The old soldiers stop looking at the sky and look at you instead, and they do not wave.",
+      "uk": "Старший у захваті й щедро ділиться нагородою. Візник раз дивиться на вас, а тоді йде додому поряд із порожнім возом. Старі вояки вже не дивляться в небо, а дивляться на вас, і не махають."
+    },
+    "refused": {
+      "en": "You walk on. Behind you a pike begins to tap at hay, patiently, and a big man starts talking very loudly about his mother-in-law.",
+      "uk": "Ви йдете далі. Позаду спис терпляче починає стукати по сіну, а здоровань дуже голосно заводить про тещу."
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "id": "the-painted-mare",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "A mare of another colour", "uk": "Кобила не тієї масті" },
+  "asker": { "en": "A widow with a bridle", "uk": "Вдова з вуздечкою" },
+  "trouble": {
+    "en": "My mare was stolen, and now she stands in a row at the horse market. Only mine was grey, and this one is bay. The dealer laughs. But she knew me and laid her head on my shoulder. Help me prove that it's her!",
+    "uk": "Мою кобилу вкрали, а тепер вона стоїть у ряду на кінському торзі. Тільки моя була сіра, а ця гніда. Баришник сміється. А вона мене впізнала й поклала голову мені на плече. Допоможіть довести, що то вона!"
+  },
+  "truth": {
+    "en": "The mare is painted with walnut husks and soot. The dealer bought her in good faith from the market warden's nephew.",
+    "uk": "Кобилу пофарбували горіховим лушпинням і сажею. Баришник купив її чесно, у небожа торгового наглядача."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The horse market: dust, neighing, and everyone swearing by their honour. A bay mare stretches her neck to the widow over the rail. “Grey, was she?” roars the dealer. “Maybe I sewed new ears on her as well?” The whole row laughs. The widow grips an empty bridle and waits for your word.",
+        "uk": "Кінський торг: порох, іржання, і всі божаться. Гніда кобила тягнеться до вдови через загорожу. «Сіра була?» регоче баришник. «То, може, я їй і вуха перешив?» Люди в ряду теж регочуть. Вдова стискає порожню вуздечку й чекає, що скажете ви."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the widow far off and have her call the mare", "uk": "Відвести вдову далі, і хай кличе кобилу звідти" },
+          "approach": "taming", "stake": "wound", "gives": "won",
+          "good": { "en": "The widow whistles: low, then high. The mare lifts the latch with her nose and walks to her across the whole market, as if going home. The laughter thins.", "uk": "Вдова свистить: низько, тоді високо. Кобила носом відсуває засув і йде до неї через увесь торг, як додому. Регіт рідшає." },
+          "bad": { "en": "Every horse in the row answers the whistle. When the dust settles you are sitting in the trough, and the mare is chewing hay with a guilty look.", "uk": "На свист відгукуються всі коні в ряду. Коли порох осідає, ви сидите в жолобі, а кобила винувато жує сіно." }
+        },
+        {
+          "label": { "en": "Play the buyers and look her over", "uk": "Удати покупців і оглянути її зблизька" },
+          "approach": "bestiary", "stake": "standing", "gives": "clue",
+          "good": { "en": "Teeth, hooves, back: a good mare. But her eyelashes are white. You have never seen a bay with white eyelashes.", "uk": "Зуби, копита, спина: добра кобила. А вії в неї білі. Гнідих із білими віями ви ще не бачили." },
+          "bad": { "en": "You praise her build, and the dealer politely remarks that what you are holding is a mule. Now they are laughing at you.", "uk": "Ви хвалите поставу, й баришник чемно зауважує, що ви тримаєте за вуздечку мула. Тепер регочуть уже з вас." }
+        },
+        { "label": { "en": "Tell the widow that horses do look alike", "uk": "Сказати вдові, що коні бувають схожі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The dealer stops joking and shows a bill of sale with the market seal: bay mare, bought three days ago, paid in full. “Forty years I've stood on this spot,” he says. “I don't take stolen goods.” He seems to believe it himself. Meanwhile two strangers are already asking the price of the mare.",
+        "uk": "Баришник перестає жартувати й показує купчу з печаткою торгової управи: кобила гніда, куплена три дні тому, гроші сплачено. «Я на цьому місці сорок років», каже він. «Краденого не беру». Схоже, він і сам у це вірить. А до кобили вже прицінюються двоє приїжджих."
+      },
+      "options": [
+        {
+          "label": { "en": "Put down a deposit so that she isn't sold", "uk": "Дати завдаток, щоб її не продали" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The coins ring on the bench and the strangers drift away. The dealer writes the deposit down honestly, to the last copper.", "uk": "Монети дзенькають об лаву, і приїжджі відходять. Баришник записує завдаток чесно, до мідяка." }
+        },
+        {
+          "label": { "en": "Spill a bucket of water on the mare, by accident", "uk": "Ненароком вилити на кобилу відро води" },
+          "approach": "tactics", "stake": "standing", "gives": "opened",
+          "good": { "en": "Brown soup runs down her side, and dappled grey comes up from under it. The dealer looks at the palm of his hand. It is bay as well.", "uk": "Боком стікає бура юшка, а з-під неї проступає сіра в яблуках шерсть. Баришник дивиться на свою долоню. Вона теж гніда." },
+          "bad": { "en": "The bucket lands on the dealer. He, unfortunately, stays the same colour.", "uk": "Відро дістається баришникові. Він, на жаль, лишається тієї самої масті." }
+        },
+        {
+          "label": { "en": "Rub her mane with a cloth and smell it", "uk": "Потерти гриву хусткою й понюхати" },
+          "approach": "herbalism", "stake": "time", "gives": "opened",
+          "good": { "en": "It smells not of horse but of walnut husks, and a little of chimney. The cloth in your hand turns bay. The dealer sees it too.", "uk": "Пахне не конем, а горіховим лушпинням і трохи комином. Хустка в руках робиться гнідою. Це бачить і баришник." },
+          "bad": { "en": "The mare sneezes first. While you wipe your face, you smell of horse more than she does.", "uk": "Кобила чхає перша. Поки ви витираєтеся, від вас пахне конем дужче, ніж від неї." }
+        }
+      ]
+    },
+    {
+      "only_if": "opened",
+      "scene": {
+        "en": "The dealer lowers himself on to the edge of the trough. “I paid full price for that paint,” he says quietly. “Shout about it if you like. Only once word gets round, nobody will come near me for the next forty years. And I bought her fairly. In the market office, in front of the warden.”",
+        "uk": "Баришник сідає на край жолоба. «Я за цю фарбу повну ціну віддав», каже він тихо. «Хочете, то кричіть. Тільки як піде поголос, до мене сорок років ніхто не підійде. А я ж купив чесно. В управі, при наглядачеві»."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to keep quiet if he helps", "uk": "Пообіцяти мовчати, якщо він допоможе" },
+          "approach": "haggling", "stake": "time", "gives": "ally",
+          "good": { "en": "He nods. The seller was young, polite, and never haggled at all. And he kept his gloves on, even to count the money.", "uk": "Він киває. Продавець був молодий, чемний, зовсім не торгувався. І рукавиць не зняв, навіть коли рахував гроші." },
+          "bad": { "en": "“They all promise,” he says, and starts taking down his rails. He makes peace only when you have put them up again.", "uk": "«Всі обіцяють», каже він і береться розбирати загорожу. Помиритися вдається аж тоді, як ви складаєте її назад." }
+        },
+        {
+          "label": { "en": "Read the bill again, line by line", "uk": "Прочитати купчу ще раз, рядок за рядком" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "The seal is real. But where the seller's name should be, the line has been smudged by a finger. A brown one.", "uk": "Печатка справжня. А там, де має бути продавець, рядок затерто пальцем. Бурим." },
+          "bad": { "en": "They write with many curls in the market office. Where the seller should be it says either “smith” or “smoke”, or else that is the price.", "uk": "Письмо в управі кучеряве. Там, де продавець, написано чи то «коваль», чи то «кавун», чи то взагалі ціну." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The dealer loses patience and sends for the market warden. He comes surprisingly fast, with his ruling ready: the mare is bay, the complaint is empty, the widow is to leave. He walks round the mare herself at a distance and keeps his hands behind his back.",
+        "uk": "Баришникові уривається терпець, і він кличе торгового наглядача. Той приходить напрочуд швидко, вже з готовим присудом: кобила гніда, скарга порожня, вдові йти звідси. Саму кобилу він обходить далеко й руки тримає за спиною."
+      },
+      "options": [
+        {
+          "label": { "en": "Demand that he stroke the mare in front of everyone", "uk": "Вимагати, щоб він погладив кобилу при всіх" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He touches her rump with two fingers, as if it were a hot stove, and hides the hand in his pocket. Too late: the fingers are brown, and even the dealer has seen it.", "uk": "Він торкається крупа двома пальцями, мов гарячої печі, і ховає руку в кишеню. Пізно: пальці бурі, і бачив це навіть баришник." },
+          "bad": { "en": "“I won't have this market slandered!” People nod. They are fonder of the market here than of you.", "uk": "«Не дозволю ганьбити торг!» Люди кивають. Торг тут люблять більше, ніж вас." }
+        },
+        {
+          "label": { "en": "Beg him for time until the market closes", "uk": "Випросити в нього час до закриття торгу" },
+          "approach": "oratory", "stake": "time", "gives": "deal",
+          "good": { "en": "He grants it. While he does, he looks not at you, for some reason, but at the smithy behind the rows.", "uk": "Він дає вам час. При цьому чомусь дивиться не на вас, а на кузню за рядами." },
+          "bad": { "en": "He grants you as long as it takes him to reach the gate. He is, sadly, a brisk walker.", "uk": "Він дає вам час, поки сам дійде до воріт. Ходить він, як на зло, хутко." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now to find the one who sold her. A market remembers everything if you ask it about horses and not about people. The dye-woman sits among her skeins, blue to the elbows. Behind the rows the smithy thumps. Along the path to it somebody has been dripping something brown.",
+        "uk": "Лишається знайти того, хто продав. На торзі пам'ятають усе, якщо питати не про людей, а про коней. Фарбарка сидить поміж мотків вовни, руки в неї сині по лікоть. За рядами гупає кузня. Уздовж стежки до неї хтось накрапав бурим."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the dye-woman who has been buying husks", "uk": "Спитати фарбарку, хто брав лушпиння" },
+          "approach": "oratory", "stake": "time", "gives": "lead",
+          "good": { "en": "“The warden's nephew,” she says. “Two sacks. To dye a tablecloth for his mother, he says. That's a big tablecloth his mother has.”", "uk": "«Небіж наглядача», каже вона. «Два мішки. Мамі, каже, на скатертину. Велика ж у мами скатертина»." },
+          "bad": { "en": "She tells you about each skein in turn. After the blue comes the green, and after the green you would agree to any of them.", "uk": "Вона розповідає про кожен моток окремо. Після синього йде зелений, після зеленого ви вже згодні на будь-який." }
+        },
+        {
+          "label": { "en": "Spread word that you have a grey horse to lose", "uk": "Пустити чутку, що маєте збути сірого коня" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "In no time a polite young man in gloves comes up. “The shed behind the smithy,” he says. “Knock twice. And don't feed the horse, or it fidgets under the brush.”", "uk": "За хвилину підходить чемний юнак у рукавицях. «Повітка за кузнею», каже він. «Постукайте двічі. І коня не годуйте, бо вередує під квачем»." },
+          "bad": { "en": "The word goes round the market and comes back to you slightly changed: now it is you who stole the horse.", "uk": "Чутка обходить торг і вертається до вас трохи іншою: тепер коня вкрали ви." }
+        },
+        {
+          "label": { "en": "Leaf through the book in the market office", "uk": "Погортати в управі торгову книгу" },
+          "approach": "lore", "stake": "time", "gives": "truth", "needs": "deal",
+          "good": { "en": "In one month four bays from the same seller. Instead of a name there is one word each time: “nephew”.", "uk": "За місяць четверо гнідих від того самого продавця. Замість імені щоразу одне слово: «небіж»." },
+          "bad": { "en": "It is a thick book. The clerk comes back from his dinner just as you have got to last year's goats.", "uk": "Книга товста. Писар вертається з обіду саме тоді, коли ви дійшли до минулорічних кіз." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the smithy, where the brown drips lead, stands a shed. Inside, a polite young man in an apron walks round a horse with a brush. The front of the horse is bay already, the back is still dappled grey. The horse looks round at itself and does not seem to agree. The young man has not seen you yet.",
+        "uk": "За кузнею, куди тягнуться бурі краплі, стоїть повітка. Усередині чемний юнак у фартусі ходить із квачем довкола коня. Перед у коня вже гнідий, зад іще сірий у яблуках. Кінь озирається на себе й, здається, не згоден. Вас юнак поки не бачить."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the door shut and call people over", "uk": "Підперти двері й скликати людей" },
+          "approach": "leadership", "stake": "wound", "gives": "won",
+          "good": { "en": "The young man bangs from inside, the horse neighs. Soon half the market stands round the shed discussing a horse that ran out of paint.", "uk": "Юнак грюкає зсередини, кінь ірже. Невдовзі пів торгу стоїть коло повітки й обговорює коня, якому не вистачило фарби." },
+          "bad": { "en": "The horse comes out through the door, and brings the door along. You happened to be leaning on it.", "uk": "Кінь виходить крізь двері разом із дверима. А ви саме їх підпирали." }
+        },
+        {
+          "label": { "en": "Slip in and pick up the second brush", "uk": "Тихо зайти й узяти другого квача" },
+          "approach": "stealth", "stake": "standing", "gives": "truth", "risks": "noticed",
+          "good": { "en": "“Mind the legs, uncle says they look at the legs first,” the young man mutters, painting away. Only then does he look round.", "uk": "«Ноги пильнуй, дядько каже, на ноги дивляться найперше», бурмоче юнак і мастить далі. Аж тоді озирається." },
+          "bad": { "en": "He looks round at once, and the brush flies at you. From then on you walk about the market half bay, and people draw conclusions.", "uk": "Він озирається відразу, і квач летить у вас. Далі ви ходите торгом наполовину гніді, і люди роблять висновки." }
+        },
+        {
+          "label": { "en": "Tell him that the paint burns the horse's skin", "uk": "Сказати йому, що коневі від фарби пече шкіру" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "He goes pale and grabs a bucket: he is fond of horses. He washes the grey side, muttering that uncle said it was no different from wool.", "uk": "Юнак блідне й хапає відро: коней він любить. Миє сірий бік і бурмоче, що дядько казав, ніби це все одно що вовна." },
+          "bad": { "en": "“Uncle knows best,” he says and shuts the door. Your nose gets clear just in time, your fingers do not.", "uk": "«Дядько краще знає», каже він і зачиняє двері. Ніс ви прибрати встигаєте, пальці ні." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The warden receives you standing. He listens as far as the word “shed”, and then puts a purse and a small glass on the table. The glass is for himself. “My sister's boy,” he says. “She asked me to find him some work. So I found him some.” He pushes the purse towards you, but keeps his hand on it.",
+        "uk": "Наглядач приймає вас стоячи. Слухає до слова «повітка», а тоді ставить на стіл гаманець і чарку. Чарку собі. «Сестрин син», каже він. «Вона просила: прилаштуй хлопця до діла. Я й прилаштував». Гаманець він підсуває до вас, але руку з нього не знімає."
+      },
+      "options": [
+        {
+          "label": { "en": "Push the purse back to him", "uk": "Відсунути гаманець назад" },
+          "approach": "oratory", "stake": "standing", "gives": "honest",
+          "good": { "en": "The warden looks at the purse with relief, as if it might have bitten him. “Let's go, then,” he says, and takes his hat off the peg himself.", "uk": "Наглядач дивиться на гаманець із полегшенням, наче той міг і вкусити. «Тоді ходімо», каже він і сам знімає з кілка шапку." },
+          "bad": { "en": "“Not enough for you?” he asks aloud, for the clerk is in the doorway. Now the clerk thinks what you would think in his place.", "uk": "«То вам мало?» питає він уголос, бо у дверях саме стоїть писар. Тепер писар думає те, що на його місці подумали б і ви." }
+        },
+        {
+          "label": { "en": "Ask how many more horses went through his hands", "uk": "Спитати, скільки ще коней пройшло через нього" },
+          "approach": "intimidation", "stake": "time", "gives": "clue", "risks": "sour",
+          "good": { "en": "He counts on his fingers, moves on to the other hand and sits down. “And I praised them, too,” he says. “A fine colour, I said.”", "uk": "Він загинає пальці, переходить на другу руку й сідає. «Я ж їх іще й хвалив», каже. «Казав, гарна масть»." },
+          "bad": { "en": "He counts in silence and then asks who you are, as a matter of fact. It is a fair question, and very badly timed.", "uk": "Він рахує мовчки, а тоді питає, хто ви, власне, такі. Питання слушне й дуже невчасне." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Now they are all at the rail: the widow with her bridle, the dealer with his bill, the nephew with his brown hands, and the warden, who looks at the nephew as if they had never met. “We could do this quietly,” says the warden. All around, the market is trying very hard not to listen.",
+      "uk": "Тепер біля загорожі зібралися всі: вдова з вуздечкою, баришник із купчею, небіж із бурими руками й наглядач, який дивиться на небожа, ніби бачить його вперше. «Можна ж по-тихому», каже наглядач. Торг довкола щосили вдає, що не слухає."
+    },
+    "options": [
+      { "label": { "en": "Make the warden judge his nephew out loud", "uk": "Змусити наглядача судити небожа вголос" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Shake the dealer's money out of the warden", "uk": "Витрусити з наглядача гроші для баришника" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Give the widow her mare and part quietly", "uk": "Віддати кобилу вдові й розійтися тихо" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Three people wash the mare, and there is more and more grey. The warden pays the dealer back to the last copper, out of his own pocket. The nephew cleans the market stables from now on, without gloves. The dealer shares with you the money he had already wept over, and asks you not to tell anyone that he wept.", "uk": "Кобилу миють утрьох, і сірого стає щораз більше. Наглядач повертає баришникові все до мідяка, зі своєї кишені. Небіж відтепер чистить на торзі стайні, без рукавиць. Баришник ділиться з вами грошима, за якими вже відплакав, і просить нікому не казати, що він плакав." },
+    "part": { "en": "The widow leads her mare home, half bay, half her own. The dealer gets some of his money back and puts the rest down to experience. Nobody sees the nephew again that day. For your trouble three people chip in: the widow, the dealer and, in deep silence, the warden.", "uk": "Вдова веде кобилу додому, наполовину гніду, наполовину свою. Баришникові вертають частину, решту він записує собі на науку. Небожа того дня більше ніхто не бачить. Вам за клопіт складаються втрьох: вдова, баришник і, дуже мовчки, наглядач." },
+    "fail": { "en": "The warden brings down his seal: the mare is bay, because it says so. The dealer sells her on the quiet to people from far away and does not look the widow in the eye. The widow leaves with an empty bridle. Her whistling comes back from the road for a long time, low, then high.", "uk": "Наглядач гупає печаткою: кобила гніда, бо так написано. Баришник тихцем продає її далеким людям і не дивиться вдові в очі. Вдова йде з порожньою вуздечкою. З дороги ще довго чути її свист, низько, тоді високо." },
+    "refused": { "en": "The widow thanks you as if you had helped, and goes back to the rail. The mare lays her head on her shoulder. The dealer laughs once more, but not so confidently.", "uk": "Вдова дякує, ніби ви допомогли, і вертається до загорожі. Кобила кладе їй голову на плече. Баришник сміється ще раз, але вже не так упевнено." }
+  }
+}

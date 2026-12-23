@@ -1,0 +1,110 @@
+{
+  "id": "an-apology-for-hire",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "An apology for hire", "uk": "Найняті перепросини" },
+  "asker": { "en": "A stubborn farmer in a clean shirt", "uk": "Упертий господар у чистій сорочці" },
+  "trouble": {
+    "en": "I want you to walk next door and apologise in my name. I've learned the words by heart and put on my good shirt. It's my legs. They get as far as the gate and turn me round. I'll pay, only say it properly.",
+    "uk": "Підіть до сусіда й перепросіть від мого імені. Слова я визубрив, сорочку вдяг святкову. Тільки ноги: дійдуть до хвіртки й завертають назад. Заплачу, аби сказали як слід."
+  },
+  "truth": {
+    "en": "The farmer no longer remembers what he did. Neither does the neighbour, who has been waiting for years to apologise himself.",
+    "uk": "Господар уже не пам'ятає, що накоїв. Сусід теж не пам'ятає і сам роками чекає нагоди попросити вибачення."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The farmer stands at his gate and runs through the speech for you with his eyes shut. “Neighbour, I was wrong, and I own it.” One fence away, a flock of geese patrols the other yard as if they had been told.",
+        "uk": "Господар стоїть біля хвіртки й із заплющеними очима проказує вам промову: «Сусіде, завинив, визнаю». За тином сусідським подвір'ям ходить гусяча варта, наче її про все попередили."
+      },
+      "options": [
+        {
+          "label": { "en": "Carry the speech over word for word", "uk": "Віднести промову слово в слово" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "You deliver it at the door with feeling, pauses and all. It is received in complete silence.", "uk": "Ви виголошуєте її на порозі з чуттям і паузами. Приймають у повній тиші." }
+        },
+        {
+          "label": { "en": "Slip past the geese to the back door", "uk": "Прошмигнути повз гусей із городу" },
+          "approach": "evasion", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "Behind the shed you pass a bench, freshly wiped, set facing the farmer's side, with two mugs on it.", "uk": "За хлівом ви минаєте свіжовитерту лавку, повернуту в бік господаря, а на ній два кухлі." },
+          "bad": { "en": "The gander knows that trick. You arrive at the door with less dignity and a sore calf.", "uk": "Гусак цей фокус знає. На поріг ви прибуваєте без жодної поважності й зі щипаною литкою." }
+        },
+        { "label": { "en": "Tell him to use his own legs", "uk": "Сказати, хай іде своїми ногами" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The neighbour, round and suspicious, comes to the fence in one slipper. “Sorry for what, exactly?” You take the question back. The farmer opens his mouth, shuts it and says that the neighbour knows very well.",
+        "uk": "Сусід, кругленький і недовірливий, виходить до тину в одному капці. «А перепрошує за що саме?» Ви несете питання назад. Господар відкриває рота, закриває й каже, що той і сам прекрасно знає."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the fence line for old damage", "uk": "Пошукати вздовж тину давню шкоду" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "A patched plank, a stump, a buried bucket. Any of them might be a crime, and none is worth a year of silence.", "uk": "Латана дошка, пеньок, закопане відро. Усе це могло бути злочином, і ніщо не варте років мовчанки." },
+          "bad": { "en": "Both men watch you crawl in the nettles and each decides that the other has hired spies.", "uk": "Обидва дивляться, як ви лазите в кропиві, і кожен вирішує, що другий найняв шпигів." }
+        },
+        {
+          "label": { "en": "Brew the neighbour a tea for the memory", "uk": "Заварити сусідові зілля для пам'яті" },
+          "approach": "herbalism", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He sips and remembers his wedding, his first calf and the price of salt. Of the quarrel, not one thing. He admits it.", "uk": "Він сьорбає й згадує весілля, першу телицю й ціну солі. Про сварку анічогісінько. І сам це визнає." },
+          "bad": { "en": "The mint was not quite mint. He remembers nothing new but runs to the back of the yard several times.", "uk": "М'ята виявилася не зовсім м'ятою. Нового він не згадує, зате кілька разів біжить за клуню." }
+        },
+        {
+          "label": { "en": "Invent a likely sin and carry it over", "uk": "Вигадати годящий гріх і віднести сусідові" },
+          "stake": "standing", "gives": "deal",
+          "good": { "en": "A borrowed sieve, you say, never returned. The neighbour brightens: finally, something a person can forgive.", "uk": "Кажете: за сито, позичене й не вернуте. Сусід світлішає: нарешті щось таке, що можна пробачити." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Then the neighbour's wife leans out of the window. “He has had his own apology ready since our youngest was in the cradle. He just can't think what for.” The neighbour turns crimson. So, across the fence, does the farmer.",
+        "uk": "Тут із вікна вихиляється сусідова жінка: «Та в нього власне вибачення готове, відколи найменший лежав у колисці. Тільки не згадає за що». Сусід буряковіє. За тином буряковіє й господар."
+      },
+      "options": [
+        {
+          "label": { "en": "March both of them up to the fence", "uk": "Підвести обох до самого тину" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "One by each elbow, and they stand nose to nose, studying a knot in the wood with enormous attention.", "uk": "Кожного під лікоть, і ось вони ніс до носа, пильно вивчають сучок у дошці." },
+          "bad": { "en": "They accuse each other of trying to get in first with the apology, and go off in opposite directions.", "uk": "Кожен закидає другому, що той лізе з вибаченням поперед нього, і розходяться по хатах." }
+        },
+        {
+          "label": { "en": "Ask the wife what she thinks it was", "uk": "Спитати жінку, що ж то було" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "A turnip, she believes. Or who greeted whom first. She has stopped asking, for the sake of her health.", "uk": "Здається, ріпа. Або хто з ким перший мав привітатися. Вона давно не питає, бо здоров'я дорожче." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Two clean shirts face each other over the fence, both wearers sweating. Each has a speech and neither has a reason. The geese have come to watch. It is now or some other decade.",
+      "uk": "Дві святкові сорочки стоять по обидва боки тину, обидва власники пріють. У кожного є промова, а приводу нема в жодного. Гуси прийшли подивитися. Або зараз, або ще років через десять."
+    },
+    "options": [
+      { "label": { "en": "Count three and have both say sorry at once", "uk": "Порахувати до трьох, хай кажуть разом" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Duck the “what for” and bring on the jug", "uk": "Оминути «за що» й виставити глечик" }, "kind": "risk", "approach": "evasion" },
+      { "label": { "en": "Say the learned words for him, as hired", "uk": "Проказати за нього, як і наймалися" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“Sorry,” they bellow together, and then “No, I am!” They are still disputing it over the jug at dusk, on a bench by the fence, very content. The farmer pays you without counting and the wife sends you off with a cheese.",
+      "uk": "«Пробач!» гукають вони разом, а тоді: «Ні, це ти пробач!» Про це сперечаються до смерку за глечиком на лавці, дуже задоволені. Господар платить не лічачи, а господиня дає на дорогу сиру."
+    },
+    "part": {
+      "en": "The words cross the fence. The neighbour nods, says it was nothing and hopes not to hear what. They part politely and nod again next morning, which is progress. You get the agreed coins and no cheese.",
+      "uk": "Слова долітають через тин. Сусід киває, каже, що дрібниці, і воліє не чути, які саме. Розходяться чемно й уранці знов кивають, а це вже поступ. Вам дістається умовлене, але без сиру."
+    },
+    "fail": {
+      "en": "Halfway through, somebody says “if you had not started it,” and the other asks started what. Both slam their doors. The farmer takes off the good shirt and sees no reason to pay for this.",
+      "uk": "Посередині хтось докидає: «Якби ти не почав», а другий: «Що не почав?» Обидва грюкають дверима. Господар скидає святкову сорочку й не бачить, за що тут платити."
+    },
+    "refused": {
+      "en": "You leave him at his gate, reciting. At the second line he stops, looks across at the other yard and begins again from the top.",
+      "uk": "Ви лишаєте його біля хвіртки з промовою. На другому рядку він затинається, дивиться на сусідське подвір'я й починає спочатку."
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "the-golden-carp",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The golden carp", "uk": "Золотий короп" },
+  "asker": { "en": "A pond owner, red with anger", "uk": "Ставковий господар, червоний від гніву" },
+  "trouble": {
+    "en": "My golden carp! The pride of my pond, fat as a piglet, gone! The thief is caught, a boy with a rod, and I want him birched on the dam with witnesses. You'll do for witnesses. Come along.",
+    "uk": "Мій золотий короп! Гордість ставка, гладкий, як порося, і нема! Злодія впіймали, малого з вудкою, і я хочу, щоб його відшмагали на греблі при свідках. Ви за свідків і будете. Ходімо."
+  },
+  "truth": {
+    "en": "An otter with cubs under the old sluice took the carp. The boy was only catching minnows for his grandmother's cat, on a hook too small for any carp. The pond's watchman knew about the otter and kept quiet.",
+    "uk": "Коропа вкрала видра, що має виводок під старим шлюзом. Хлопець ловив лише мальків для бабусиного кота, на гачок, замалий для будь-якого коропа. Ставковий сторож знав про видру й мовчав."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the dam a barefoot boy is tied to a willow, still clutching a rod no longer than his arm. A jar of minnows stands at his feet. The pond owner paces and lists what the carp was worth; his watchman holds the birch rod and looks at the water, not at the boy.",
+        "uk": "На греблі до верби прив'язаний босий хлопчик, у руці досі вудка, не довша за його руку. Під ногами слоїк із мальками. Ставковий господар ходить туди-сюди й перелічує, чого був вартий короп; його сторож тримає різку й дивиться на воду, а не на малого."
+      },
+      "options": [
+        {
+          "label": { "en": "Look into the jar and at the hook", "uk": "Зазирнути в слоїк і глянути на гачок" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "Minnows, and a hook you could barely hang a fly on. A carp like that would take the rod, the boy and the willow along with it.", "uk": "Мальки й гачок, на який і муху ледве почепиш. Такий короп забрав би з собою і вудку, і хлопця, і вербу." },
+          "bad": { "en": "You lean over the jar, and the boy, bored, nudges it with his foot. The minnows are back in the pond, and so is your evidence.", "uk": "Ви нахиляєтеся над слоїком, а малий знічев'я штовхає його ногою. Мальки знову в ставку, а з ними й ваш доказ." }
+        },
+        {
+          "label": { "en": "Speak up for the boy", "uk": "Заступитися за хлопця" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "The owner stops pacing to listen, which his watchman says is rare. “Prove it, then,” he says, and puts off the birching a little.", "uk": "Господар перестає ходити й слухає, а це, каже сторож, буває нечасто. «То доведіть», каже він і трохи відкладає шмагання." },
+          "bad": { "en": "“So you're his kin!” The owner adds you to the list of those who will watch the birching from very close.", "uk": "«То ви його рідня!» Господар записує вас до тих, хто дивитиметься на шмагання зовсім зблизька." }
+        },
+        { "label": { "en": "Say you saw nothing and keep walking", "uk": "Сказати, що нічого не бачили, і йти собі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Along the bank the reeds are pressed down in narrow lanes, and on the mud lie a few great golden scales, each as big as a coin. Further on there is a heap of fish bones, picked very neatly. The watchman follows you at a distance and keeps clearing his throat.",
+        "uk": "Уздовж берега очерет прим'ятий вузькими доріжками, а на мулі лежить кілька великих золотих лусок, кожна завбільшки з монету. Далі купка риб'ячих кісточок, обібраних дуже охайно. Сторож іде за вами віддалік і раз у раз прокашлюється."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the lanes through the reeds", "uk": "Піти очеретяними доріжками" },
+          "approach": "hunting", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "The lanes all run one way, to the old sluice under the mill race, and they are too low and too narrow for any boy.", "uk": "Усі доріжки ведуть в один бік, до старого шлюзу під млинівкою, і вони занизькі й завузькі для будь-якого хлопця." },
+          "bad": { "en": "The reeds hide a ditch, and the ditch hides a great deal of mud. You come out wet to the waist, with a leech for company.", "uk": "Очерет ховає рів, а рів ховає силу-силенну багнюки. Ви вилазите мокрі по пояс, і з п'явкою за компанію." }
+        },
+        {
+          "label": { "en": "Ask the watchman why he keeps coughing", "uk": "Спитати сторожа, чого він усе кашляє" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "He gives in at once: something has been taking fish by the sluice for a long while, and he was afraid to tell the master, who would ask what a watchman is for.", "uk": "Він здається відразу: щось давно таскає рибу біля шлюзу, а він боявся сказати господареві, бо той спитає, нащо тоді сторож." },
+          "bad": { "en": "He takes offence and goes to tell his master you are poking about the pond. The owner shouts across the water about trespassers.", "uk": "Він ображається й іде доповісти господареві, що ви нишпорите по ставку. Господар кричить через воду щось про непроханих гостей." }
+        },
+        {
+          "label": { "en": "Slip the watchman a coin to talk", "uk": "Тицьнути сторожеві монету, щоб розговорився" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "He pockets it and points with his chin at the old sluice. “Don't say it was me. I've been sleeping at that sluice for a year.”", "uk": "Він ховає монету й киває підборіддям на старий шлюз. «Тільки не кажіть, що це я. Я біля того шлюзу вже рік сплю»." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Under the old sluice the bank is hollowed out; from inside comes a smell of fish and a thin whistling. In the water by the entrance, half hidden, lies the tail of a very large golden carp, perfectly still.",
+        "uk": "Під старим шлюзом берег підмитий; звідти тхне рибою й долинає тоненьке посвистування. У воді біля самого входу, напівсхований, лежить хвіст дуже великого золотого коропа, зовсім нерухомий."
+      },
+      "options": [
+        {
+          "label": { "en": "Wade in and look into the den", "uk": "Зайти у воду й зазирнути в нору" },
+          "approach": "survival", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Three otter cubs blink at you from a nest of reeds, and beside them lies what is left of the golden carp. Their mother hisses from the water like a kettle.", "uk": "Із гнізда з очерету на вас кліпають троє видренят, а поруч лежить те, що лишилося від золотого коропа. Їхня мати сичить із води, як казанок." },
+          "bad": { "en": "The mother comes out first and makes her views clear on your ankle. You retreat to the bank with nothing but her views.", "uk": "Мати виходить першою й чітко висловлює свою думку на вашій кісточці. Ви відступаєте на берег, і з собою маєте тільки цю думку." }
+        },
+        {
+          "label": { "en": "Wait in the reeds until the otter shows", "uk": "Чекати в очереті, поки видра покажеться" },
+          "approach": "stealth", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "Soon a sleek head comes out, looks about and goes after another fish in plain sight. Now you know exactly where to bring the owner.", "uk": "Невдовзі виринає гладенька голова, озирається й просто в усіх на очах полює на ще одну рибину. Тепер ви точно знаєте, куди вести господаря." },
+          "bad": { "en": "You wait so long and so still that you doze off, which, the watchman says, is the custom at this sluice.", "uk": "Ви чекаєте так довго й так тихо, що засинаєте, а це, каже сторож, у цього шлюзу такий звичай." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The owner loses patience and sends for the village to come and see the birching. With the villagers comes the boy's grandmother, a tiny woman with a cat in her arms and a tongue much sharper than the birch. She wants to know who called her grandson a thief.",
+        "uk": "Господареві уривається терпець, і він кличе все село подивитися на шмагання. Разом із селянами приходить і бабуся хлопця, крихітна жіночка з котом на руках і язиком, гострішим за будь-яку різку. Вона хоче знати, хто назвав її онука злодієм."
+      },
+      "options": [
+        {
+          "label": { "en": "Let the grandmother have her say", "uk": "Дати бабусі висловитися" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She tells the owner what she thinks of his carp, his pond, his grandfather and his coat. The crowd enjoys it greatly; even the watchman hides a grin.", "uk": "Вона висловлює господареві все, що думає про його коропа, його ставок, його діда й його свиту. Людям дуже подобається; навіть сторож ховає усмішку." }
+        },
+        {
+          "label": { "en": "Spin a tale of a water spirit that steals carp", "uk": "Розповісти байку про водяника, що краде коропів" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "The crowd likes the tale. The owner does not believe in water spirits, but he does start asking what else might live in his pond.", "uk": "Байка людям до вподоби. Господар у водяників не вірить, але вже питає, хто ще може жити в його ставку." },
+          "bad": { "en": "An old fisherman in the crowd says water spirits don't eat carp, they eat liars. Everyone laughs, and the owner narrows his eyes at you.", "uk": "Старий рибалка з натовпу каже, що водяники коропів не їдять, вони їдять брехунів. Усі сміються, а господар мружиться на вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Just as the birch is raised, something splashes by the dam. A sleek brown head rises out of the pond with a fat carp in its teeth, an ordinary grey one, and looks at everybody with interest. The crowd gasps, the boy laughs out loud, and the owner's jaw drops.",
+        "uk": "Саме тоді, як піднімають різку, біля греблі щось хлюпає. Зі ставка виринає гладенька бура голова з товстим коропом у зубах, звичайним сірим, і з цікавістю роздивляється всіх. Люди ахають, малий голосно сміється, а в господаря відвисає щелепа."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay it all out for everyone", "uk": "Розтлумачити всім, що й до чого" },
+          "approach": "oratory", "stake": "standing", "gives": "clue",
+          "good": { "en": "In a few words you set it out: the hook, the scales, the bones, the sluice, and there is the thief. People nod; the owner looks from the otter to the boy.", "uk": "Кількома словами ви все викладаєте: гачок, луска, кісточки, шлюз, а ось і злодій. Люди кивають, а господар переводить погляд із видри на хлопця." },
+          "bad": { "en": "Nobody hears you over the gasping, and the otter dives before you finish. The owner says it was a log.", "uk": "Крізь ахи вас ніхто не чує, а видра пірнає, перш ніж ви доказали. Господар каже, що то була колода." }
+        },
+        {
+          "label": { "en": "Get between the otter and the men with sticks", "uk": "Стати між видрою й чоловіками з палицями" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Startled by the shouting, the otter comes ashore right at your feet, sees the sticks and slips back. The men lower them, and the owner says: “Leave it, I want to look.”", "uk": "Злякана криком, видра вилазить на берег просто вам під ноги, бачить палиці й шмигає назад. Чоловіки опускають їх, а господар каже: «Облиште, я хочу подивитися»." },
+          "bad": { "en": "The otter, the men and the sticks all arrive at once. You get a stick on the shoulder and a wet tail across the face.", "uk": "Видра, чоловіки й палиці прибувають одночасно. Вам дістається палицею по плечу й мокрим хвостом по обличчю." }
+        },
+        {
+          "label": { "en": "Show the owner the den by the sluice", "uk": "Показати господареві нору під шлюзом" },
+          "stake": "time", "gives": "deal", "needs": "lead",
+          "good": { "en": "The owner stares a long time at the cubs, then says gruffly that, as thieves go, they are not so ugly.", "uk": "Господар довго дивиться на видренят, а тоді буркотливо каже, що як на злодіїв, то вони не такі вже й бридкі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The boy is still tied to the willow. The owner holds the birch rod and no longer knows where to point it. Out on the water the otter swims in circles, and the whole dam waits to see whom the master will blame.",
+      "uk": "Хлопець досі прив'язаний до верби. Господар тримає різку й уже не знає, куди нею показувати. На воді колами плаває видра, а вся гребля чекає, на кого ж господар перекладе вину."
+    },
+    "options": [
+      { "label": { "en": "Show how to fence the sluice and keep the fish safe", "uk": "Показати, як загородити шлюз і вберегти рибу" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Untie the boy and let the owner shout at the otter", "uk": "Відв'язати малого, і хай господар кричить на видру" }, "kind": "safe" },
+      { "label": { "en": "Swear you saw the boy do it, and take the witness fee", "uk": "Присягтися, що бачили, як це зробив малий, і взяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "A wattle fence goes across the sluice that same day, with a gap the cubs can use and the carp cannot. The owner unties the boy himself and tells him he may fish for minnows whenever he likes. You are paid as witnesses after all, to the truth this time.", "uk": "Того ж дня через шлюз ставлять плетений тин, із лазом, крізь який пролізуть видренята, а короп ні. Господар сам відв'язує хлопця й дозволяє йому ловити мальків, коли заманеться. Вам таки платять як свідкам, цього разу за правду." },
+    "part": { "en": "The boy goes home with his grandmother, rubbing his wrists, and the birch is thrown into the pond. The owner is still angry, at the otter now, and pays you a little without saying what for.", "uk": "Хлопець іде додому з бабусею, розтираючи зап'ястки, а різку кидають у ставок. Господар і далі сердитий, тепер уже на видру, і трохи вам платить, не кажучи, за що." },
+    "fail": { "en": "Your fence collapses into the water with a crash, and the otter takes a fish from right under it. The owner decides you are all in it together, the boy, the otter and you. The boy gets off with a scolding, but you are chased off the dam with the birch.", "uk": "Ваш тин із гуркотом валиться у воду, а видра витягає рибину просто з-під нього. Господар вирішує, що ви всі заодно: хлопець, видра й ви. Малий відбувається лайкою, а вас женуть із греблі різкою." },
+    "dark": { "en": "You swear to what you never saw and take the fee. The boy is birched on the dam, and his grandmother does not say a word. The otter catches another carp while it is going on, but by then nobody is watching the water.", "uk": "Ви присягаєтеся в тому, чого не бачили, і берете плату. Хлопця шмагають на греблі, а бабуся не каже ні слова. Поки це триває, видра ловить ще одного коропа, але на воду вже ніхто не дивиться." },
+    "refused": { "en": "You walk on. Behind you the owner goes on counting what the carp was worth, and from the water comes a short, contented whistle.", "uk": "Ви йдете далі. Позаду господар усе перелічує, чого вартий був короп, а з води долинає коротке вдоволене посвистування." }
+  }
+}

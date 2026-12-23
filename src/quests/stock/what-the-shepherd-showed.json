@@ -1,0 +1,160 @@
+{
+  "id": "what-the-shepherd-showed",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "What the shepherd showed", "uk": "Що показав чабан" },
+  "asker": { "en": "A village elder", "uk": "Староста" },
+  "trouble": {
+    "en": "The box with our bridge money is stolen. Only a shepherd saw it, and he is deaf and talks with his hands. Three people offered to translate, and each says something else. Help us work it out, before people start beating anyone at hand.",
+    "uk": "Украли скриньку, у якій ми складали гроші на міст. Бачив це один чабан, а він глухий і говорить руками. Перекладачів знайшлося аж троє, і в кожного виходить інше. Поможіть розібрати, бо люди вже ладні бити всіх підряд."
+  },
+  "truth": {
+    "en": "The shepherd is showing that the box was taken by the clerk, one of the three translators. A finger moving over a palm means the man who writes.",
+    "uk": "Чабан показує, що скриньку взяв писар, один із трьох перекладачів. Пальцем по долоні водить той, хто пише."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The box with the bridge money is gone. A deaf shepherd saw who took it, and he shows it yet again: he bends under a load, looks round, moves a finger over his palm and points straight ahead. “The carter took the money away to count it,” the miller translates. “His sheep have the itch, I should have the flock,” says his sister-in-law. “Two strangers, long gone,” says the clerk.",
+        "uk": "Зникла скринька з грошима на міст. Глухий чабан бачив, хто її взяв, і показує вже вкотре: згинається під ношею, озирається, водить пальцем по долоні й тицяє рукою поперед себе. «Візник поніс гроші рахувати», перекладає мірошник. «В овець короста, хай віддасть отару мені», каже чабанова братова. «Двоє чужих, і вони вже далеко», каже писар."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask all three to translate it once more", "uk": "Попросити всіх трьох перекласти ще раз" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Now the miller's carter has a limp, the sister-in-law's itch has spread to the rams, and the clerk's strangers are three. The shepherd watches their lips and clenches his fists.", "uk": "Тепер у мірошника візник ще й кульгає, у братової короста перейшла на баранів, а чужих у писаря стало троє. Чабан дивиться на їхні губи й стискає кулаки." }
+        },
+        {
+          "label": { "en": "Go to the flock with him and watch his hands", "uk": "Піти з чабаном до отари й придивитися до рук" },
+          "approach": "taming", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "He talks to his dog the same way, and the dog understands it all: “friend”, “stranger”, “don't bite, he's only stupid”. That makes three signs you know.", "uk": "Із псом він говорить так само, і пес розуміє все: «свій», «чужий», «не кусай, це дурний». Три знаки ви вже знаєте." },
+          "bad": { "en": "You copy the shepherd's sign to send the dog away. It comes out as some other sign, and the dog takes you by the leg.", "uk": "Ви повторюєте чабанів знак, щоб пес відійшов. Виходить якийсь інший, і пес бере вас за литку." }
+        },
+        { "label": { "en": "Say that you can't read hands either", "uk": "Сказати, що рук ви теж не розумієте" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The box stood in the village storehouse, in a corner behind the brooms. Now there is a clean square in the dust. The door is whole, the window the size of a palm. The elder says he locked up himself, and the key is always round his neck. He shows you: there it is. Then he adds, lower, that in the bathhouse he does of course take it off.",
+        "uk": "Скринька стояла в громадській коморі, у кутку за мітлами. Тепер там чистий квадрат серед пороху. Двері цілі, віконце завбільшки з долоню. Староста каже, що замикав сам, а ключ завжди в нього на шиї. Показує: висить. Тоді тихіше додає, що в лазні він його, звісно, знімає."
+      },
+      "options": [
+        {
+          "label": { "en": "Examine the lock", "uk": "Перевірити замок" },
+          "approach": "thievery", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "The lock is whole, but there are crumbs of red wax in the keyhole. Somebody took a cast of the key and did not wipe it well afterwards.", "uk": "Замок цілий, а в шпарині крихти червоного воску. Хтось знімав із ключа зліпок, а потім погано його витер." },
+          "bad": { "en": "The lock sticks, then clicks, and you are shut in the storehouse with the elder. They take their time letting you out, and the fun is not yours.", "uk": "Замок заїдає, тоді клацає, і ви замкнені в коморі разом зі старостою. Випускають вас не одразу, і весело від цього не вам." }
+        },
+        {
+          "label": { "en": "Search the corner behind the brooms", "uk": "Облазити куток за мітлами" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "There is a drop of ink on the boards, still shiny. The elder is surprised: nobody ever wrote anything in here.", "uk": "На дошках крапля чорнила, ще блищить. Староста дивується: тут зроду ніхто нічого не писав." },
+          "bad": { "en": "The brooms fall on you in a row, and after them a rake. The elder counts them aloud, so that nothing goes missing this time.", "uk": "Мітли падають на вас рядком, а за ними граблі. Староста рахує їх уголос, щоб нічого не пропало й цього разу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The translators are waiting by the storehouse, and each wants a word with you apart from the others. The miller hints that his son-in-law could cart the flour instead of the carter. The sister-in-law has already tried the shepherd's crook for size. The clerk asks for nothing; he only advises you not to waste time, as strangers cannot be caught anyway.",
+        "uk": "Перекладачі чекають біля комори, і кожен хоче поговорити з вами окремо. Мірошник натякає, що замість візника муку возив би його зять. Братова вже приміряла чабанову ґирлиґу. Писар нічого не просить, тільки радить не гаяти часу, бо чужих однаково не наздогнати."
+      },
+      "options": [
+        {
+          "label": { "en": "Make up a sign and ask them to translate it", "uk": "Показати вигаданий знак і попросити перекласти" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "You wave a hand by your ear, as if at a fly. The miller sees a mill wheel, the sister-in-law an earring, the clerk a road to the east. Not one of them stops to think.", "uk": "Ви крутите рукою біля вуха, наче відганяєте муху. Мірошник бачить млинове колесо, братова сережку, писар дорогу на схід. Не замислився ніхто." },
+          "bad": { "en": "The clerk says politely that there is no such sign, and everybody laughs. So does the shepherd, and that hurts most.", "uk": "Писар чемно каже, що такого знака нема, і всі сміються. Чабан теж, і це найприкріше." }
+        },
+        {
+          "label": { "en": "Ask each what he gains by his translation", "uk": "Спитати кожного, що він матиме зі свого перекладу" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "Nothing, says the miller. Nothing but the sheep, says the sister-in-law. The clerk is offended, and for rather longer than he need be.", "uk": "Мірошник каже, що нічого. Братова каже, що нічого, крім овець. Писар ображається, і то довше, ніж треба." },
+          "bad": { "en": "Each offers you a share if you will go and ask the others. It turns into an auction, and the truth gets lost somewhere among the bids.", "uk": "Кожен пропонує вам частку, щоб ви краще спитали інших. Починаються торги, і де була правда, вже не згадати." }
+        }
+      ]
+    },
+    {
+      "only_if": "won",
+      "scene": {
+        "en": "Now the translators are at each other's throats for the whole street to hear. “You don't know two words of his!” the sister-in-law shouts at the miller. “And you don't know three!” A crowd gathers. Under cover of the noise the clerk is quietly packing his papers. The shepherd sees it and pulls at your sleeve.",
+        "uk": "Тепер перекладачі сваряться між собою на всю вулицю. «Ти двох слів його не знаєш!» кричить братова мірошникові. «А ти трьох!» Навколо збираються люди. Писар під цей гамір тихо складає папери в торбу. Чабан це бачить і смикає вас за рукав."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit all three on a bench and give him the floor", "uk": "Посадити всіх трьох на лаву й дати слово чабанові" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "It turns out that being silent on a shared bench is harder than talking. The clerk sits at the end and holds his bag on his knees with both hands.", "uk": "Виявляється, що мовчати втрьох на одній лаві важче, ніж говорити. Писар сидить скраю й тримає торбу на колінах обома руками." },
+          "bad": { "en": "The bench is short, and now they quarrel over seats. The sister-in-law wins with her elbow, and somehow it is you who gets it.", "uk": "Лава коротка, і сваряться тепер за місце. Братова перемагає ліктем, а дістається чомусь вам." }
+        },
+        {
+          "label": { "en": "Take the clerk's bag from him before everybody", "uk": "Відібрати в писаря торбу при всіх" },
+          "stake": "standing", "gives": "clue",
+          "good": { "en": "Paper, quills, a lump of red wax. “For seals,” says the clerk. People mutter: going through other folk's bags is not done here.", "uk": "Папір, пера, грудка червоного воску. «Для печаток», каже писар. Люди бурчать: порпатися в чужих торбах тут не заведено." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "While you were talking, people believed the miller and went for the carter. They have him by the collar at the well, and somebody is bringing a rope. He swears that he was asleep under his cart, and five men saw it, since they lay beside him. The shepherd walks round and waves his arms, but all eyes are on the rope and not on him.",
+        "uk": "Поки ви говорили, люди повірили мірошникові й пішли по візника. Його вже тримають за комір біля криниці, і хтось несе мотузку. Візник клянеться, що спав тоді під возом, і п'ятеро це бачили, бо лежали поруч. Чабан ходить навколо, махає руками, але дивляться на мотузку, а не на нього."
+      },
+      "options": [
+        {
+          "label": { "en": "Push the people back from the carter", "uk": "Відтіснити людей від візника" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "They go back a step, then another. The rope suddenly belongs to nobody. The carter asks for water, but not from the well.", "uk": "Вони відступають на крок, тоді ще на крок. Мотузка раптом нічия. Візник просить води, тільки не з криниці." },
+          "bad": { "en": "You get the fist that was meant for the carter. He thanks you. People look at their feet, and the rope disappears somewhere.", "uk": "Вам дістається кулак, призначений візникові. Він дякує. Люди ніяковіють, і мотузка кудись зникає." }
+        },
+        {
+          "label": { "en": "Question the five witnesses one by one", "uk": "Розпитати п'ятьох свідків по одному" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "They all say the same: he slept, and sang. And one recalls a light in the storehouse at the time: the clerk must have been writing something down.", "uk": "Усі кажуть те саме: спав і співав. А один згадує, що в коморі тоді світилося: видно, писар щось записував." },
+          "bad": { "en": "Each remembers the night in his own way, and two do not remember it at all. They argue for a long time over who was lying at the edge.", "uk": "Кожен пам'ятає ту ніч по-своєму, а двоє не пам'ятають узагалі. Довго сперечаються, хто з них лежав скраю." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The shepherd has had enough. He walks up to the clerk, takes the quill from behind his ear and moves it over his own palm. Once more he bends under a load. Then he pokes the clerk right in the chest. There is nothing left to translate. The clerk smiles round at the people: “You see? He wants me to write it all down.”",
+        "uk": "Чабанові уривається терпець. Він підходить до писаря, виймає в нього з-за вуха перо й водить ним по своїй долоні. Знову згинається під ношею. А тоді тицяє писареві просто в груди. Перекладати вже нема чого. Писар усміхається людям: «Бачите? Просить, щоб я все записав»."
+      },
+      "options": [
+        {
+          "label": { "en": "Check his records of the bridge money", "uk": "Перевірити його записи про гроші на міст" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "There is less in the book than the givers remember. They count it up together on their fingers, and the clerk does not like it at all.", "uk": "Записано менше, ніж пам'ятають ті, хто давав. Рахують гуртом, на пальцях, і писареві це дуже не подобається." },
+          "bad": { "en": "The clerk's handwriting can be read by nobody but the clerk. He kindly offers to help.", "uk": "Почерк у писаря такий, що прочитати може тільки писар. Він ласкаво пропонує допомогти." }
+        },
+        {
+          "label": { "en": "Say the shepherd's signs aloud, one by one", "uk": "Повторити чабанові знаки вголос, один за одним" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "The shepherd shows, and the people say it in chorus: carries, looks round, writes. At the word “writes” even the sister-in-law falls silent.", "uk": "Чабан показує, люди кажуть хором: несе, озирається, пише. На слові «пише» замовкає навіть братова." }
+        },
+        {
+          "label": { "en": "Compare the wax in the lock with the clerk's seal", "uk": "Порівняти віск із замка з писаревою печаткою" },
+          "stake": "time", "gives": "inside", "needs": "opened",
+          "good": { "en": "The wax is the same, red, with the same specks of dirt in it. The elder grabs the key at his neck and asks who was with him that day in the bathhouse.", "uk": "Віск той самий, червоний, із дрібним сміттям. Староста хапається за ключ на шиї й питає, хто був із ним того дня в лазні." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The clerk's smile is not what it was, but he stands up straight. “A deaf man's word against mine,” he says. “And there is no box, is there?” Indeed there is none. The elder looks at you, the shepherd at the clerk, and the clerk, for one moment, somewhere beyond the gardens.",
+      "uk": "Усмішка в писаря вже не та, але стоїть він рівно. «Слово глухого проти мого», каже він. «А скриньки ж нема». Скриньки й справді нема. Староста дивиться на вас, чабан на писаря, а писар на одну мить кудись за городи."
+    },
+    "options": [
+      { "label": { "en": "Say that the shepherd has also shown where the box is", "uk": "Сказати, що чабан показав і де скринька" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Leave the clerk to the elder and advise a new lock", "uk": "Віддати писаря старості й порадити новий замок" }, "kind": "safe" },
+      { "label": { "en": "Vouch for the strangers and take a share from him", "uk": "Підтвердити чужих і взяти в писаря частку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The clerk runs to move the box and leads everybody straight to his own garden. It is dug up from under the cabbages, nearly full. The elder thanks you out of money he had already said goodbye to. And the children follow the shepherd about and learn his signs, the rude ones first.", "uk": "Писар біжить переховати скриньку й приводить усіх просто до власних грядок. Її викопують з-під капусти, майже повну. Староста дякує вам із тих грошей, з якими вже попрощався. А діти ходять за чабаном назирці й учать знаки, починаючи з лайливих." },
+    "part": { "en": "The clerk is locked in that same storehouse, behind the brooms. In the end he gives up the box, but it has grown lighter, so the bridge will be a narrower one. The miller begs the carter's pardon, in a great hurry. The elder pays you modestly, and the shepherd shakes your hand.", "uk": "Писаря замикають у тій самій коморі, за мітлами. Скриньку він урешті віддає, та вона полегшала, тож міст буде вужчий. Мірошник просить у візника вибачення й дуже при цьому поспішає. Староста платить вам скромно, а чабан тисне руку." },
+    "fail": { "en": "The clerk takes such honest offence that people begin to feel awkward. He promises to put this whole disgrace on paper, word for word, goes for ink and does not come back. Nor does the box. The shepherd shows you one short sign, and it needs no translation.", "uk": "Писар ображається так щиро, що людям стає незручно. Він обіцяє записати всю цю ганьбу слово в слово, йде по чорнило й не вертається. Скриньки теж нема. Чабан показує вам один короткий знак, і перекладати його не треба." },
+    "dark": { "en": "The two strangers stay in the book for good, with a full description. The clerk pays you behind the storehouse, exactly half, and even asks for a receipt, which he burns at once. There will be no bridge. The shepherd shows nothing to anybody now, except his dog.", "uk": "Двоє чужих лишаються в книзі назавжди, з прикметами. Писар платить вам за коморою, рівно половину, і навіть просить розписку, яку одразу спалює. Моста не буде. Чабан більше нікому нічого не показує, хіба що псові." },
+    "refused": { "en": "The shepherd looks after you and shows something with both hands. Three people translate at once, and you get three different goodbyes.", "uk": "Чабан дивиться вам услід і щось показує обома руками. Троє перекладають одночасно, і прощань виходить теж три." }
+  }
+}

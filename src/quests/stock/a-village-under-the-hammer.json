@@ -1,0 +1,289 @@
+{
+  "id": "a-village-under-the-hammer",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "A village under the hammer", "uk": "Село з молотка" },
+  "asker": { "en": "A widow with an empty strongbox", "uk": "Вдова з порожньою скринькою" },
+  "trouble": {
+    "en": "Today they sell us: the houses, the fields, the mill. For years we put coins by to buy ourselves back. This morning the box is empty and the man who held the key is gone. Find him before the hammer falls.",
+    "uk": "Сьогодні нас продають: хати, поля, млин. Роками ми відкладали, щоб викупити себе самі. А вранці скринька порожня, і чоловіка, що тримав ключ, нема. Знайдіть його, поки не стукнув молоток."
+  },
+  "truth": {
+    "en": "The treasurer learned the auction is a sham with the price agreed in advance. He took the money to the stranger to buy a share in time, and told no one, for one of them informs.",
+    "uk": "Скарбник дізнався, що торги фальшиві, а ціну погоджено наперед. Він поніс гроші чужинцеві, щоб устигнути купити пай, і нікому не сказав, бо серед своїх є донощик."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The auctioneer is having a lovely day. He tests his little hammer on a pumpkin and wishes the bidders good appetite. The widow sets the open box on the barrel before you, so that everyone can see the bottom of it.",
+        "uk": "У розпорядника торгів чудовий настрій. Він пробує молоточок на гарбузі й бажає покупцям смачного. Вдова ставить перед вами на бочку відкриту скриньку, щоб усі бачили її денце."
+      },
+      "options": [
+        {
+          "label": { "en": "Lean on the auctioneer to start with the small lots", "uk": "Змусити розпорядника почати з дрібних лотів" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "He is delighted to oblige. First under the hammer goes a cracked trough, then the other trough, then a gate.", "uk": "Він радо погоджується. Першим під молоток іде тріснуте корито, потім друге корито, потім хвіртка." },
+          "bad": { "en": "He beams and asks your name, then writes it down with a flourish on the back of the list, where troublemakers go.", "uk": "Він сяє, питає, як вас звати, і з розчерком записує на звороті списку, де в нього бешкетники." }
+        },
+        {
+          "label": { "en": "Ask the widow what the treasurer did last night", "uk": "Спитати вдову, що вчора робив скарбник" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He ate three dumplings instead of his usual five, and kissed his old dog on the nose. The widow says that should have warned her.", "uk": "З'їв три вареники замість звичних п'яти й поцілував старого пса в ніс. Вдова каже, що вже тоді треба було насторожитися." }
+        },
+        { "label": { "en": "Tell them an auction is no quarrel for swords", "uk": "Сказати, що торги не справа для зброї" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The treasurer's house is swept and tidy. His bed is made, his best boots are gone, and in the yard a nanny goat is tied beside hay enough for a week. A thief does not leave a week of hay.",
+        "uk": "У скарбника в хаті підметено й прибрано. Ліжко застелене, парадних чобіт нема, а на подвір'ї прив'язана коза коло сіна на цілий тиждень. Злодій не лишає сіна на тиждень."
+      },
+      "options": [
+        {
+          "label": { "en": "Untie the goat and follow where she pulls", "uk": "Відв'язати козу й піти, куди вона тягне" },
+          "approach": "taming", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "She drags you past the pond to the inn road, sniffing at a familiar heel print, and there digs in.", "uk": "Вона волочить вас повз ставок до дороги на корчму, нюхає знайомий відбиток підбора й там упирається." },
+          "bad": { "en": "She wants the neighbour's cabbages and nothing else in this world, and drags you through all of them.", "uk": "Їй треба сусідської капусти й більше нічого на світі, і вона тягне вас через усю грядку." }
+        },
+        {
+          "label": { "en": "Sift the ash in his cold stove", "uk": "Пересіяти попіл у холодній печі" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "A scrap has survived the fire with half a line: “price settled beforehand, do not say where you heard it”.", "uk": "Уцілів клаптик із половиною рядка: «ціну домовлено заздалегідь, не кажи, від кого чув»." },
+          "bad": { "en": "The flue coughs a whole winter of soot over you. You find a spoon and nothing that reads.", "uk": "Димар викашлює на вас цілу зиму сажі. Знаходите ложку й нічого, що можна було б прочитати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back in the square, women and old men are coming up with coppers in their aprons and caps to make the purse again. The beekeeper, a broad, warm man with honey on his sleeve, helps count, and everyone lets him.",
+        "uk": "Тим часом на майдан ідуть баби й діди з мідяками у фартухах і шапках, щоб зібрати гаманець наново. Лічити помагає дебелий привітний пасічник із медом на рукаві, і всі йому охоче дозволяють."
+      },
+      "options": [
+        {
+          "label": { "en": "Add coins of your own to the heap", "uk": "Досипати в купу власних монет" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "A toothless old man shakes your hand and will not let go for a good while. The heap is still a third short.", "uk": "Беззубий дід тисне вам руку й довго не відпускає. Купі все одно бракує третини." }
+        },
+        {
+          "label": { "en": "Ask who saw him leave in the dark", "uk": "Спитати, хто бачив, як скарбник ішов уночі" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "A girl with a bad tooth saw a man in best boots going off with a sack on his back, looking over his shoulder.", "uk": "Дівчина, якій не давав спати зуб, бачила чоловіка в парадних чоботях із мішком за плечима. Він озирався." }
+        },
+        {
+          "label": { "en": "Watch quietly who slips out of the queue", "uk": "Непомітно стежити, хто вислизає з черги" },
+          "approach": "stealth", "stake": "time", "gives": "wary", "risks": "suspected",
+          "good": { "en": "The man with honey on his sleeve leaves twice for the auctioneer's tent, and comes back each time licking his lips.", "uk": "Пасічник із медовим рукавом двічі навідується в шатро розпорядника й щоразу вертається, облизуючись." },
+          "bad": { "en": "A grandmother catches you peering over her shoulder into her apron and tells the whole queue what you are after.", "uk": "Якась бабуся ловить вас на тому, що ви зазираєте їй через плече у фартух, і оголошує це всій черзі." }
+        }
+      ]
+    },
+    {
+      "only_if": "wary",
+      "scene": {
+        "en": "The beekeeper has ducked under the tent flap again. Inside, somebody is pouring something, and the auctioneer laughs with his mouth full. The canvas is thin.",
+        "uk": "Пасічник знову пірнув під полу шатра. Усередині щось ллють, а розпорядник регоче з повним ротом. Полотно тоненьке."
+      },
+      "options": [
+        {
+          "label": { "en": "Lie flat behind the canvas and listen", "uk": "Залягти за полотном і слухати" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "“The stranger pays what we said,” says the hammer man, “and you tell me who means to bid.” Spoons clink.", "uk": "З шатра чути: «Чужинець дає, скільки домовлено, а ти мені кажеш, хто збирається торгуватися». Дзенькають ложки." },
+          "bad": { "en": "A guy rope snaps under your elbow and the tent sags on the pair of them. They crawl out arguing about honey.", "uk": "Під вашим ліктем рветься розтяжка, і шатро сідає їм на голови. Вони вилазять, сперечаючись про мед." }
+        },
+        {
+          "label": { "en": "Walk in and ask what honey buys these days", "uk": "Увійти й спитати, що нині купують за мед" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "The beekeeper's ears go red to the roots. He says a man must keep on good terms with whoever owns the ground under his hives.", "uk": "У пасічника вуха червоніють аж до коренів. Каже, що треба ладити з тим, чия земля під вуликами." },
+          "bad": { "en": "He offers you a spoonful with such sincere hurt that half the market wants to know who has upset him.", "uk": "Він подає вам ложечку меду з такою щирою образою, що пів ярмарку хоче знати, хто його скривдив." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The beekeeper is leading a song to keep spirits up. Between verses he mentions, sorrowfully, that the treasurer always had a shifty look, and several heads nod along to the tune.",
+        "uk": "Щоб люди не падали духом, пасічник заводить пісню. Між куплетами він сумно зауважує, що у скарбника завжди бігали очі, і кілька голів кивають у такт."
+      },
+      "options": [
+        {
+          "label": { "en": "Agree eagerly and see what he adds", "uk": "Охоче підтакнути й дати йому розговоритися" },
+          "approach": "deceit", "stake": "time", "gives": "opened", "risks": "suspected",
+          "good": { "en": "He warms up and says the treasurer was seen near the inn, where a rich guest is staying. He has no reason to know of the guest.", "uk": "Він розходиться й каже, що скарбника бачили коло корчми, де стоїть багатий гість. Звідки йому знати про гостя?" },
+          "bad": { "en": "He thanks you for your confidence and sings the next verse louder, with your own words in it.", "uk": "Він дякує за довіру й співає наступний куплет гучніше, вставивши туди ваші слова." }
+        },
+        {
+          "label": { "en": "Start a rival song about honest keepers of keys", "uk": "Затягнути своє: про чесного ключника" },
+          "stake": "standing", "gives": "won",
+          "good": { "en": "The old women know more verses than anybody, and the shifty look is forgotten by the third.", "uk": "Баби знають більше куплетів за всіх, і на третьому вже ніхто не пам'ятає, як у кого бігали очі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk has nailed the list of bidders to the mill door. One line is scraped out so hard that the paper has a hole in it. The clerk blows on his inkpot and says it was a fly.",
+        "uk": "Писар прибив на двері млина список покупців. Один рядок вишкрябано так завзято, що в папері дірка. Писар дмухає в чорнильницю й каже, що то була муха."
+      },
+      "options": [
+        {
+          "label": { "en": "Raise the lost letters with charcoal", "uk": "Проявити стерті літери вуглиною" },
+          "approach": "lore", "stake": "time", "gives": "lead", "risks": "sour",
+          "good": { "en": "No name comes up, but a sign does: a little anvil, the mark a traveller at the inn paints on his bales.", "uk": "Імені не видно, зате проступає знак: маленьке ковадло, яким проїжджий із корчми мітить свої паки." },
+          "bad": { "en": "The paper tears from top to bottom. The clerk weeps over it as over a relative.", "uk": "Папір роздирається згори донизу. Писар оплакує його, мов родича." }
+        },
+        {
+          "label": { "en": "Make the clerk swear on his own inkpot", "uk": "Примусити писаря присягнути на чорнильниці" },
+          "approach": "rites", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Halfway through the oath he sweats and whispers that the line was struck out so that nobody would bid against it.", "uk": "Посеред присяги він упріває й шепоче: рядок викреслили, щоб ніхто проти нього не торгувався." },
+          "bad": { "en": "He swears fluently by the ink, the pot and the quill. The quill sprays you as far as the collar.", "uk": "Він бадьоро клянеться чорнилом, горщечком і пером. Перо забризкує вас аж до коміра." }
+        },
+        {
+          "label": { "en": "Fit the burnt scrap to the hole in the list", "uk": "Приміряти обгорілий клаптик до списку" },
+          "stake": "time", "gives": "deal", "needs": "clue",
+          "good": { "en": "The hand is the same. The clerk sees it, turns the colour of his paper and offers to show you where the man from that line sleeps.", "uk": "Рука одна й та сама. Писар бачить це, біліє, як його папір, і сам пропонує показати, де ночує той, кого там вишкрябано." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Every thread leads to the inn. There a stout stranger is haggling over an egg with great enjoyment. In the back room, behind a beaded curtain, sits the treasurer in his best boots, counting your village's money into stacks.",
+        "uk": "Хоч за яку нитку тягни, вона веде в корчму. Там гладкий чужинець із великою втіхою торгується за яйце. А в задній кімнаті, за шторою з намистин, сидить скарбник у парадних чоботях і складає сільські гроші в стовпчики."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep round the back and seize him by the coat", "uk": "Зайти ззаду й згребти його за свиту" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "He does not even struggle. He puts a finger to your lips, pulls you behind the flour bins and asks who followed.", "uk": "Він навіть не пручається. Прикладає палець вам до губ, тягне за скрині з борошном і питає, хто йшов слідом." },
+          "bad": { "en": "He swings the stool before he sees your faces, and you take it on the elbow. Then he begs pardon and bolts the door.", "uk": "Він махає дзиґликом, не роздивившись облич, і той влучає вам у лікоть. Тоді перепрошує й зачиняє двері на засув." }
+        },
+        {
+          "label": { "en": "Sit down by the stranger and stand him a jug", "uk": "Підсісти до чужинця й поставити йому глек" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The stranger talks of bargains as others talk of children. The treasurer hears your voices and puts his head through the beads.", "uk": "Чужинець говорить про вигідні оборудки, як інші про дітей. Скарбник чує ваші голоси й вистромляє голову крізь намистини." }
+        },
+        {
+          "label": { "en": "Burst in and demand the money back", "uk": "Увірватися й вимагати гроші назад" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "The treasurer spreads both arms over the stacks and says take them if you like, but hear him first, and quietly.", "uk": "Скарбник накриває стовпчики обома руками: забирайте, мовляв, коли хочете, але спершу вислухайте, і тихо." },
+          "bad": { "en": "He snatches up the poker and calls you the auctioneer's dogs. It takes a while to sort out who is whose.", "uk": "Він хапає кочергу й обзиває вас псами розпорядника. Доволі довго з'ясовуєте, хто чий." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The treasurer whispers. The auction is a puppet show: the price was fixed with the stranger before the hammer was cut. A share bought from the stranger now is all they can save. And someone at home carries tales.",
+        "uk": "Скарбник шепоче: торги тільки для годиться, ціну з чужинцем погодили ще до того, як вистругали молоток. Урятувати тепер можна хіба пай, куплений у нього зараз. А серед своїх хтось доносить."
+      },
+      "options": [
+        {
+          "label": { "en": "Swear a silence with him over bread and salt", "uk": "Скласти з ним обітницю мовчання на хлібі й солі" },
+          "approach": "rites", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "He breaks the loaf with shaking hands. It is the first thing he has shared with anybody since yesterday.", "uk": "Він ламає хлібину тремтячими руками. Це перше, чим він ділиться з людьми від учора." },
+          "bad": { "en": "He spills the salt, takes it for the worst of signs and clutches the money tighter than before.", "uk": "Він розсипає сіль, бачить у цьому найгіршу прикмету й тулить гроші ще міцніше." }
+        },
+        {
+          "label": { "en": "Ask to see what he has from the stranger", "uk": "Попросити показати, що він дістав від чужинця" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "A receipt on the back of an old almanac leaf, signed with a little anvil. The sum is written and the share is not.", "uk": "Розписка на листку зі старого календаря, підписана ковадликом. Суму вписано, а пай ще ні." }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "Since you are in it together, he says the name into your ear. It is the beekeeper, who mends every roof in the village for nothing and hears everything under each one.",
+        "uk": "Раз ви тепер разом, він шепоче на вухо ім'я. Це пасічник, який задурно лагодить усім дахи й чує все, що кажуть під кожним."
+      },
+      "options": [
+        {
+          "label": { "en": "Send him off after a swarm that is not there", "uk": "Відіслати його ловити рій, якого нема" },
+          "approach": "deceit", "stake": "time", "gives": "opened", "risks": "suspected",
+          "good": { "en": "He takes a sieve and a ladle and sets off at a trot towards the far orchard, beaming.", "uk": "Він хапає решето й ополоник і, сяючи, підтюпцем біжить у далекий садок." },
+          "bad": { "en": "He knows where every bee of his is this morning, and looks at you a long time over his sleeve.", "uk": "Він знає, де зранку кожна його бджола, і довго дивиться на вас з-понад рукава." }
+        },
+        {
+          "label": { "en": "Shut him in his own honey shed till noon", "uk": "Замкнути його до полудня в медовій коморі" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "He goes in quite politely and asks only for a spoon, since he will not be idle.", "uk": "Він заходить майже чемно й просить лише ложку, бо сидіти без діла не звик." },
+          "bad": { "en": "His wife arrives with the bread peel and you learn how far a peel can reach.", "uk": "Прибігає жінка з хлібною лопатою, і ви дізнаєтеся, як далеко та дістає." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "He will not give the name, not to people he met this morning. The door creaks: the beekeeper with a bowl of soup for his poor lost friend, and very curious ears.",
+        "uk": "Імені він не каже, бо знає вас тільки від ранку. Рипають двері, і заходить пасічник із мискою юшки для бідолашного загубленого приятеля та з дуже цікавими вухами."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch how the inn dog greets him", "uk": "Подивитися, як його зустрічає корчемний пес" },
+          "approach": "taming", "stake": "time", "gives": "lead", "risks": "shaken",
+          "good": { "en": "The dog runs to him as to an old friend who calls by the back door, then on to the auctioneer's cart outside. Everyone sees.", "uk": "Пес біжить до нього, як до свого з чорного ходу, а тоді надвір, до воза розпорядника. Бачать усі." },
+          "bad": { "en": "The dog is loyal only to soup. It gets the soup, and you get its paws down your front.", "uk": "Пес вірний тільки юшці. Юшка дістається йому, а вам дістаються його лапи на груди." }
+        },
+        {
+          "label": { "en": "Take the soup and close the door on him", "uk": "Взяти юшку й зачинити перед ним двері" },
+          "stake": "standing", "gives": "owed",
+          "good": { "en": "He stands on the step with empty hands. The soup is excellent, which somehow makes things worse.", "uk": "Він стоїть на порозі з порожніми руками. Юшка чудова, і від цього чомусь ще прикріше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The stranger pats his belly and admits he likes a bargain more than he likes land. His grandmother was born in this village, he says, and made a sour cherry dumpling he has not tasted since.",
+        "uk": "Чужинець поплескує себе по животу й признається, що вигоду любить більше за землю. Його бабуся, каже, родом із цього села й ліпила вареники з вишнями, яких він відтоді не куштував."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the widow to cook them the old way", "uk": "Попросити вдову зварити їх по-давньому" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "She pinches the edges with her thumb as her own mother did. The stranger eats in silence and undoes a button.", "uk": "Вона защипує краї великим пальцем, як колись її мати. Чужинець їсть мовчки й розстібає ґудзик." }
+        },
+        {
+          "label": { "en": "Take him to tidy his grandmother's grave", "uk": "Повести його прибрати бабусину могилу" },
+          "approach": "rites", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "He weeds it clumsily in his good cloak, then asks what will become of the churchyard after the sale.", "uk": "Він незграбно виполює бур'ян у своєму доброму плащі, а тоді питає, що після продажу буде з цвинтарем." },
+          "bad": { "en": "The grave turns out to be somebody else's grandfather. You find that out after the weeding.", "uk": "Могила виявляється чужого дідуся. З'ясовується це, коли весь бур'ян уже виполено." }
+        },
+        {
+          "label": { "en": "Lay the scraped list on his plate", "uk": "Покласти йому на тарілку вишкрябаний список" },
+          "stake": "standing", "gives": "honest", "needs": "lead",
+          "good": { "en": "He sees the hole where a line was and stops chewing. He was promised that nobody would ever learn his name had stood there.", "uk": "Він бачить дірку на місці рядка й перестає жувати. Йому ж обіцяли: ніхто не дізнається, що там стояло його ім'я." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hammer is up. The auctioneer calls the whole village as one lot and looks fondly at the stranger. The treasurer stands by you with the purse inside his shirt, the widow holds the empty box, and the crowd holds its breath.",
+      "uk": "Молоток угорі. Розпорядник виставляє все село одним лотом і лагідно позирає на чужинця. Скарбник стоїть коло вас із гаманцем за пазухою, вдова тримає порожню скриньку, юрба не дихає."
+    },
+    "options": [
+      { "label": { "en": "Shout the sham aloud and force honest bidding", "uk": "Викрити змову й домогтися чесних торгів" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Let it sell and settle a share with the stranger", "uk": "Дати продати й домовитися про пай" }, "kind": "safe" },
+      { "label": { "en": "Sell the treasurer's secret to the auctioneer", "uk": "Продати таємницю скарбника розпорядникові" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The auctioneer cannot go on with everyone knowing, and the stranger will not overpay on principle. The village bids its own heap of coppers and nobody raises it. Down comes the hammer on a pumpkin by mistake, then on the lot. The widow pays you out of what is left in her apron.",
+      "uk": "Коли всі знають, розпорядник далі не може, а чужинець із принципу не переплачує. Село ставить свою купу мідяків, і ніхто не перебиває. Молоток спершу помилково гупає по гарбузу, а тоді по лоту. Вдова платить вам із того, що лишилося у фартусі."
+    },
+    "part": {
+      "en": "The stranger gets the village on paper and the village gets the mill, the meadow and the right to stay put, written down in the treasurer's careful hand. It is half of what they wanted. They pay you and go to see whether the goat has eaten the gate.",
+      "uk": "На папері село дістається чужинцеві, а людям лишаються млин, лука та право жити, де жили, виведене старанною скарбниковою рукою. Це половина того, чого хотіли. Вам платять і йдуть дивитися, чи коза не з'їла хвіртку."
+    },
+    "fail": {
+      "en": "The hammer falls before anybody has finished a sentence. The stranger shrugs and counts his new roofs. The treasurer sits down on the ground with the purse in his lap, and your fee is the last thing on anybody's mind.",
+      "uk": "Молоток падає, перш ніж хоч хтось договорить. Чужинець знизує плечима й лічить нові дахи. Скарбник сідає на землю з гаманцем на колінах, а щодо плати вам ніхто й не заїкнеться."
+    },
+    "dark": {
+      "en": "The auctioneer pays handsomely and promptly. The treasurer is searched in front of everyone, and the sale goes exactly as arranged. As you leave, the widow closes the lid of her box without looking at you, and the square goes quiet until you are gone.",
+      "uk": "Розпорядник платить щедро й одразу. Скарбника обшукують перед усіма, і торги йдуть саме так, як домовлено. Коли ви рушаєте, вдова, не глянувши, зачиняє віко скриньки, і майдан мовчить, доки ви не зникнете."
+    },
+    "refused": {
+      "en": "Behind you the little hammer raps and a cheerful voice offers one trough, lightly cracked. The widow is still holding the box out to whoever comes down the road.",
+      "uk": "Позаду стукає молоточок, і веселий голос пропонує корито, ледь надтріснуте. Вдова все ще простягає скриньку назустріч кожному, хто йде дорогою."
+    }
+  }
+}

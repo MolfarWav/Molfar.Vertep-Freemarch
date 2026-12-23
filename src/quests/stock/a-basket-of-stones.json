@@ -1,0 +1,109 @@
+{
+  "id": "a-basket-of-stones",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A basket of field stones", "uk": "Кошик польового каміння" },
+  "asker": { "en": "An old woman with a heavy basket", "uk": "Бабуся з важким кошиком" },
+  "trouble": {
+    "en": "Carry it with me as far as the next wall, will you? It is only stones. My arms are not what they were, and the man up ahead says he will set his dog on me.",
+    "uk": "Поможіть донести кошика до тамтого муру, га? Там саме каміння. Руки в мене вже не ті, а он той господар нахваляється спустити на мене пса."
+  },
+  "truth": {
+    "en": "Her late husband built their hearth with stones pulled out of other people's walls. She is putting them back, one wall at a time.",
+    "uk": "Покійний чоловік склав їхню піч із каміння, повитягуваного з чужих мурів. Тепер вона вертає його назад, мур за муром."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A small old woman drags a basket of plain field stones along the track, a few paces at a time. Ahead a farmer stands by his dry wall with a big dog on a rope, shouting that he has had enough of stone thieves.",
+        "uk": "Дрібна бабуся волочить стежиною кошик звичайного польового каміння, по кілька кроків за раз. Попереду коло кам'яного муру господар із дебелим псом на мотузці гукає, що з нього досить тих, хто краде каміння."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the basket and carry it for her", "uk": "Узяти кошик і понести замість неї" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "It weighs as much as a calf. She walks beside you, patting one stone and calling it the flat one.", "uk": "Важить він, як добре теля. Вона дріботить поруч, гладить один камінь і каже, що оце в неї плаский." }
+        },
+        {
+          "label": { "en": "Stare down the farmer and his dog", "uk": "Осадити господаря разом із його псом" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "sour",
+          "good": { "en": "The dog lies down first. The man reels in the slack rope and says he is merely watching.", "uk": "Пес лягає перший. Господар намотує мотузку на кулак і каже, що тільки дивиться." },
+          "bad": { "en": "The dog is not a judge of character. It takes a piece of your hem home to its master.", "uk": "Пес у людях не тямить. Відносить господареві клапоть вашої поли." }
+        },
+        { "label": { "en": "Say you have loads enough of your own", "uk": "Сказати, що вам і своєї ноші досить" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "She walks along the wall with her nose almost on it, fitting one stone against hole after hole. The farmer follows on his side, counting out loud. He is certain she is choosing which one to take.",
+        "uk": "Вона бреде попід муром, мало не водить по ньому носом, і приміряє камінь то до однієї щербини, то до іншої. Господар іде з того боку й уголос лічить. Він певен, що вона вибирає, котрий поцупити."
+      },
+      "options": [
+        {
+          "label": { "en": "Find the hole the stone came out of", "uk": "Знайти діру, з якої цей камінь" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Old moss stops at an edge shaped just so. The stone slides home with a small click.", "uk": "Давній мох уривається якраз по його краю. Камінь сідає на місце й тихо клацає." },
+          "bad": { "en": "You try seven gaps and three of them collapse. The counting becomes much louder.", "uk": "Ви приміряєте камінь до семи дір, і три з них осипаються. Лічба стає куди гучнішою." }
+        },
+        {
+          "label": { "en": "Slip it in while he looks away", "uk": "Всунути камінь, поки він не бачить" },
+          "approach": "stealth", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "When he turns back his wall is one stone richer, and he cannot say why it looks better.", "uk": "Коли він обертається, мур уже на камінь багатший, а чому погарнішав, господар не второпає." },
+          "bad": { "en": "He sees your hand on the wall and draws the obvious and opposite conclusion.", "uk": "Він помічає вашу руку на мурі й робить очевидний і цілком хибний висновок." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Her cottage stands just beyond. In it is a cold hearth with half its front pulled away. She taps the broad slab at the bottom. My late husband, she says, brought this one home on his back from that very wall, and sang all the way.",
+        "uk": "Її хатина зовсім поруч. Піч давно холодна, перед наполовину розібраний. Вона стукає по широкій плиті під челюстями. Оцю, каже, покійний чоловік притяг на горбі з того самого муру й усю дорогу співав."
+      },
+      "options": [
+        {
+          "label": { "en": "Say the old words before you move a hearth", "uk": "Проказати, що належить, перш ніж рушити піч" },
+          "approach": "rites", "stake": "time", "gives": "honest", "risks": "shaken",
+          "good": { "en": "She says the words with you and adds a few of her own, about his snoring.", "uk": "Вона проказує разом із вами й докидає дещо від себе, про його хропіння." },
+          "bad": { "en": "Soot falls in the middle of the second line. She takes it as his comment and needs a sit-down.", "uk": "Посеред другого рядка сиплеться сажа. Вона має це за його відповідь і мусить присісти." }
+        },
+        {
+          "label": { "en": "Lever the slab out between you", "uk": "Підважити плиту разом із нею й виволокти" },
+          "stake": "wound", "gives": "won",
+          "good": { "en": "It comes out all at once. Underneath lie a few old coppers and a clay whistle, which she pockets.", "uk": "Плита виходить одним махом. Під нею кілька старих мідяків і глиняний свищик, його бабуся ховає в пазуху." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The great slab lies at the foot of the wall. The farmer looks from it to the long gap by his gate, which has been there since his father's day. He draws breath. So does the dog.",
+      "uk": "Здоровезна плита лежить під муром. Господар переводить погляд із неї на щербату прогалину коло воріт, що зяє ще з батькових часів. Він набирає повні груди повітря. Пес теж."
+    },
+    "options": [
+      { "label": { "en": "Set it back with the rite for a dead man's debt", "uk": "Вмурувати плиту з обрядом за борг покійного" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Leave the slab by the wall and take her home", "uk": "Лишити плиту під муром і відвести бабу додому" }, "kind": "safe" },
+      { "label": { "en": "Sell the farmer his own stone", "uk": "Продати господареві його ж камінь" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The slab drops into the gap as if it had only stepped out for a moment. The man takes off his cap and offers to build her a new hearth out of bricks he has bought. You are paid from her stocking, and he adds to it.",
+      "uk": "Плита лягає в прогалину, ніби тільки на хвильку відлучалася. Господар скидає шапку й береться змурувати бабі нову піч із купованої цегли. Вам платять із її панчохи, а він докладає від себе."
+    },
+    "part": {
+      "en": "The stone stays at the foot of the wall for the farmer to deal with. He grumbles that a returned thing should at least be put up. She does not care. One debt fewer, she says, and counts you out a little.",
+      "uk": "Камінь лишається під муром, хай господар сам дає йому раду. Той бурчить, що вернуте годилося б іще й поставити. Їй байдуже. Одним боргом менше, каже вона й відлічує вам дещицю."
+    },
+    "fail": {
+      "en": "He will not hear a word about dead men. The dog is let go, the slab cracks across, and you retreat up the track with her. She looks back at the two halves and says now she owes him two.",
+      "uk": "Про покійників господар і слухати не хоче. Пса спущено, плита тріскає навпіл, і ви з бабою задкуєте стежкою. Баба озирається на дві половинки й каже, що тепер винна йому дві."
+    },
+    "dark": {
+      "en": "He pays, sourly, for a stone he says is his. You keep the silver. The old woman stands with her empty basket and looks at you the way she must have looked at her husband.",
+      "uk": "Господар кривиться, але платить за камінь, який називає своїм. Срібло лишається у вас. Баба стоїть із порожнім кошиком і дивиться на вас так, як, мабуть, дивилася на чоловіка."
+    },
+    "refused": {
+      "en": "You pass her by. Far behind you the basket is set down, then picked up, then set down again, and the dog starts barking.",
+      "uk": "Ви минаєте її. Позаду кошик гупає об землю, тоді його знову піднімають, знову гупає, і заходиться гавкати пес."
+    }
+  }
+}

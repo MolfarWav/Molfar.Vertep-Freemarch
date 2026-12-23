@@ -326,7 +326,9 @@ const siteById = (st, id) => (st.sites || []).find((p) => p.id === id) || null;
 const wordsOf = (words, group, id) => (words && isObj(words[group]) && isObj(words[group][id]) ? words[group][id] : null);
 const personName = (words, p) => text((wordsOf(words, "people", p.id) || {}).name || p.name, 80);
 const placeName = (words, p) => text((wordsOf(words, "places", p.id) || {}).name || p.name, 80);
-const bandName = (st, words) => text((words && words.band && words.band.name) || (st.band && st.band.name), 80);
+// the model's band words name the start province's band; another province's goes by its own (as the page's)
+const startBand = (st) => { const pv = st.province || {}; return !(pv.id && pv.world && pv.id !== pv.world.start); };
+const bandName = (st, words) => text((startBand(st) && words && words.band && words.band.name) || (st.band && st.band.name), 80);
 const heroName = (st) => text(st.party && st.party.name, 40) || (langOf(st.lang) === "uk" ? "Герой" : "The hero");
 function nameOfId(st, words, id) {
   const p = personById(st, id);

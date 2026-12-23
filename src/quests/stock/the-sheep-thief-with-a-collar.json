@@ -1,0 +1,142 @@
+{
+  "id": "the-sheep-thief-with-a-collar",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "A wolf with a collar", "uk": "Вовк у нашийнику" },
+  "asker": { "en": "A shepherd with a torn cloak", "uk": "Вівчар у подертій свиті" },
+  "trouble": {
+    "en": "Every night my flock is one sheep fewer. The tracks are a wolf's, big as my palm, yet my dogs never bark. The huntsman the master hired chases the beast and finds nothing. Help me before the master counts.",
+    "uk": "Щоночі в отарі на одну вівцю менше. Сліди вовчі, завбільшки з долоню, а пси й не гавкнуть. Ловчий, якого найняв хазяїн, ганяє звіра й нічого не знаходить. Допоможіть, поки хазяїн не перелічив."
+  },
+  "truth": {
+    "en": "The huntsman trained his grey hound to steal sheep. The fold dogs are its littermates, given to the shepherd as pups, so they never bark. He sells the mutton and is paid to hunt the wolf besides.",
+    "uk": "Ловчий вивчив свого сірого хорта красти овець. Вівчарські пси з ним з одного виводку, їх дали вівчареві цуценятами, тож вони й не гавкають. Ловчий продає баранину, а за полювання на вовка йому ще й платять."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The fold at dusk. By the gate the shepherd shows you tracks in the soft earth: big, deep, claws pressed in. A tuft of grey hair hangs on the thorn hedge. His two dogs lie by the fire and wag in their sleep. “A wolf,” says the shepherd. “And my dogs like it.”",
+        "uk": "Кошара надвечір. Біля воріт вівчар показує вам сліди в м'якій землі: великі, глибокі, з вдавленими пазурами. На терновій огорожі висить жмут сірої шерсті. Два його пси лежать коло вогню й метляють хвостами уві сні. «Вовк», каже вівчар. «І він моїм псам подобається»."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the tracks out of the fold", "uk": "Піти слідами геть від кошари" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The tracks go straight and tidy, never wandering, never sniffing a bush. A wolf with a sheep zigzags. This beast walked like somebody who knows the way home.", "uk": "Сліди йдуть рівно й охайно, не петляють, не звертають понюхати кущ. Вовк з овечкою кидається навсібіч. А цей звір ішов, як той, хто знає дорогу додому." },
+          "bad": { "en": "The tracks vanish on a stony slope, and you vanish into a bramble patch looking for them.", "uk": "На кам'янистому схилі сліди зникають, а ви, шукаючи їх, зникаєте в ожині." }
+        },
+        {
+          "label": { "en": "Compare the prints with a wolf's", "uk": "Порівняти відбитки з вовчими" },
+          "approach": "bestiary", "stake": "clue", "gives": "lead", "risks": "shaken",
+          "good": { "en": "The pads are too round and the toes too close: a wolf's foot is long. This is a dog, a big one. One claw has a square nick, as from a kennel door.", "uk": "Подушечки надто круглі, а пальці надто близько: вовча лапа довга. Це пес, і великий. На одному пазурі квадратна щербина, ніби від дверцят будки." },
+          "bad": { "en": "You argue about toes until dark. The shepherd begins to look at you as if you might be wolves as well.", "uk": "Ви сперечаєтеся про пальці, аж поки не смеркне. Вівчар починає дивитися на вас так, ніби й ви можете виявитися вовками." }
+        },
+        { "label": { "en": "Wish him a better count tomorrow and go on", "uk": "Побажати йому завтра кращого ліку й іти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night. You lie behind the hurdles beside the shepherd, who whispers that he will not sleep a wink and is snoring soon after. The sheep shift and grumble. Out of the dark comes no howl and no growl, only a faint jingle of metal, like a purse in a pocket.",
+        "uk": "Ніч. Ви лежите за ліскою поруч із вівчарем, який шепоче, що й очей не зімкне, і невдовзі вже хропе. Вівці вовтузяться й бурчать. Із темряви не чути ні виття, ні гарчання, тільки ледь чутне дзеленчання металу, як гаманець у кишені."
+      },
+      "options": [
+        {
+          "label": { "en": "Lie still and watch the gate", "uk": "Лежати тихо й стежити за ворітьми" },
+          "approach": "stealth", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "A big grey shape flows over the hurdles. The fold dogs rise, wag and touch noses with it. It lifts a ewe by the neck without a sound and is gone. A collar glints.", "uk": "Через ліску перетікає велика сіра тінь. Вівчарські пси встають, махають хвостами й торкаються з нею носами. Вона беззвучно підхоплює вівцю за шию й зникає. Зблискує нашийник." },
+          "bad": { "en": "You watch until the stars blur, then blink once. When you open your eyes there is a gap in the flock and wet grass by the gate.", "uk": "Ви стежите, аж поки зорі не розпливаються, а тоді на мить кліпаєте. Розплющуєте очі, а в отарі вже прогалина й мокра трава коло воріт." }
+        },
+        {
+          "label": { "en": "Stretch a line hung with bells across the gap", "uk": "Натягнути через прохід шворку з дзвіночками" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The bells go off once, sharp, and something big swerves away into the dark. No sheep goes tonight. A tuft of grey hair hangs on the line.", "uk": "Дзвіночки раз різко дзеленькають, і щось велике шарахається геть у темряву. Цієї ночі жодна вівця не зникає. На шворці висить жмуток сірої шерсті." },
+          "bad": { "en": "The bells ring all night: at a hedgehog, at the wind, at the shepherd getting up to see. By morning a sheep is gone and nobody slept.", "uk": "Дзвіночки дзеленчать усю ніч: на їжака, на вітер, на вівчаря, що встає подивитися. До ранку вівці бракує, а ніхто й не спав." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The grey thief carried the ewe into the birch wood across its shoulders, steady as a porter. A line of pressed grass leads after it. The fold dogs whine at the gate, not with alarm but as if they would like to go along.",
+        "uk": "Сірий злодій поніс вівцю в березовий гай, закинувши на плечі, рівно, як носій. За ним тягнеться смуга прим'ятої трави. Вівчарські пси скавулять біля воріт, і не тривожно, а ніби теж хочуть піти."
+      },
+      "options": [
+        {
+          "label": { "en": "Track it through the birch wood", "uk": "Іти по сліду крізь березовий гай" },
+          "approach": "hunting", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "The trail ends at a hut with a smokehouse at the wood's edge. The grey hound drops the ewe at the door and is given a bone. Inside, somebody laughs, pleased.", "uk": "Слід кінчається біля хати з коптильнею на узліссі. Сірий хорт кладе вівцю під двері й дістає за це кістку. У хаті хтось задоволено сміється." },
+          "bad": { "en": "A branch whips your face in the dark, and ahead a dog begins to bark at you in earnest. The trail goes cold.", "uk": "Гілка шмагає вас по обличчю, а попереду якийсь пес починає гавкати на вас по-справжньому. Слід вистигає." }
+        },
+        {
+          "label": { "en": "Let the fold dogs lead you after their friend", "uk": "Пустити вівчарських псів слідом за їхнім приятелем" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "They trot happily, tails high, as to a game. At the edge of the wood they stop by a hut and sit down politely, as guests do.", "uk": "Вони біжать весело, хвости догори, як на гру. На узліссі спиняються коло хати й чемно сідають, як гості." },
+          "bad": { "en": "The dogs decide that the game is you. They knock you flat, lick your ears and go back to sleep.", "uk": "Пси вирішують, що гра це ви. Вони збивають вас із ніг, вилизують вуха й ідуть спати далі." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Morning. Whatever came in the night came without a sound from the dogs, and it left something behind: caught in the hurdle by the gate, a little brass stud torn from a collar, worn smooth by a big neck.",
+        "uk": "Ранок. Що б не приходило вночі, пси на нього не озвалися, але дещо воно лишило: у лісці біля воріт застряг мідний ґудзик, вирваний із нашийника, витертий об товсту шию."
+      },
+      "options": [
+        {
+          "label": { "en": "Show the stud to the village saddler", "uk": "Показати ґудзик сільському лимареві" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He knows his own work. He made that collar for the huntsman's grey hound, the finest dog he ever measured, from the same litter as the shepherd's two.", "uk": "Свою роботу він упізнає. Цей нашийник він робив для сірого хорта ловчого, найкращого пса, якого будь-коли міряв. З одного виводку з вівчаревими двома." }
+        },
+        {
+          "label": { "en": "Follow the dew where something was dragged", "uk": "Піти по росі, де щось волокли" },
+          "approach": "survival", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "The drag marks go into the birch wood, not to a den but along a path people use. They end at a hut with a smokehouse, where a grey hound sleeps on the step.", "uk": "Сліди волочіння ведуть у березовий гай, і не до лігва, а стежкою, якою ходять люди. Кінчаються вони біля хати з коптильнею, де на порозі спить сірий хорт." },
+          "bad": { "en": "Cows cross the trail, then sheep, then the shepherd himself, twice. By the time the dew is gone, so is the trail.", "uk": "Слід перетинають корови, тоді вівці, тоді двічі сам вівчар. Поки роса висихає, висихає й слід." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The huntsman's hut stands at the edge of the wood. Skins dry on the fence, and the smokehouse breathes out a smell of mutton, which is odd for a man who hunts deer. He greets you warmly, asks how the wolf is doing and offers stew. The grey hound lies across the threshold and never takes its eyes off you.",
+        "uk": "Хата ловчого стоїть на узліссі. На тину сохнуть шкури, а з коптильні тягне бараниною, що дивно для того, хто полює на оленів. Він тепло вас вітає, питає, як там вовк, і пригощає юшкою. Сірий хорт лежить упоперек порога й не зводить із вас очей."
+      },
+      "options": [
+        {
+          "label": { "en": "Eat his stew and talk about wolves", "uk": "Поїсти його юшки й побалакати про вовків" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He boasts that he is close to the beast, very close, and that the master pays him by the day. The stew is mutton. He does not notice that you noticed.", "uk": "Він хвалиться, що вже близько до звіра, зовсім близько, і що хазяїн платить йому поденно. Юшка з баранини. Він не помічає, що ви це помітили." },
+          "bad": { "en": "You praise the “venison” a shade too loudly. His spoon stops halfway to his mouth.", "uk": "Ви хвалите «оленину» трішки заголосно. Його ложка спиняється на півдорозі до рота." }
+        },
+        {
+          "label": { "en": "Slip into the smokehouse while he talks", "uk": "Шмигнути в коптильню, поки він балакає" },
+          "approach": "thievery", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Haunches hang in rows, and every ear left on them bears the shepherd's notch. Behind the door sits a sack of fleeces, tied up for market.", "uk": "Рядами висять стегна, а на кожному вусі, де воно лишилося, вівчарева мітка. За дверима стоїть мішок вовни, зав'язаний на торг." },
+          "bad": { "en": "The door creaks, the hound is at your heels in a blink, and you leave with its teeth in your hem.", "uk": "Двері рипають, хорт ураз опиняється коло ваших п'ят, і ви виходите з його зубами в холоші." }
+        },
+        {
+          "label": { "en": "Talk dogs with him, one dog lover to another", "uk": "Поговорити з ним про собак, як собачник із собачником" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He speaks of the grey hound with real love: clever, quiet, does anything for a word of praise. “Trained him myself,” he says, and looks at you a moment too long.", "uk": "Про сірого хорта він говорить із щирою любов'ю: розумний, тихий, усе зробить за добре слово. «Сам навчав», каже він і дивиться на вас на мить довше, ніж треба." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The huntsman understands. He stands in his doorway with a skinning knife in his hand, not raised, only held. The grey hound rises and its hackles go up. Down the path the shepherd comes puffing with his two dogs, who wag at the hound, unsure whose side to be on.",
+      "uk": "Ловчий усе розуміє. Він стоїть на порозі з ножем для білування в руці, не піднятим, просто в руці. Сірий хорт підводиться, і шерсть на ньому їжачиться. Стежкою, сапаючи, підходить вівчар зі своїми псами, і ті махають хортові хвостами, не знаючи, на чиєму вони боці."
+    },
+    "options": [
+      { "label": { "en": "Make him pay the shepherd for every sheep", "uk": "Змусити його заплатити вівчареві за кожну вівцю" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Call the grey hound away from its master", "uk": "Підкликати сірого хорта від хазяїна" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Take a share of the mutton money and keep quiet", "uk": "Узяти частку з баранячих грошей і змовчати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He counts out silver for every sheep while the shepherd counts along, aloud. The grey hound goes to the fold with its brothers and turns out to be a very good sheepdog, which surprises nobody but the huntsman. The shepherd pays you, and the huntsman leaves the district before the master can hear of it.", "uk": "Він відлічує срібло за кожну вівцю, а вівчар уголос лічить разом із ним. Сірий хорт іде до кошари до своїх братів і виявляється чудовим вівчарським псом, що дивує тільки ловчого. Вівчар вам платить, а ловчий забирається з округи, поки хазяїн не прочув." },
+    "part": { "en": "The huntsman pays for some of the sheep and swears that is all of them. The hound stays with him, on a rope now. The fold is left in peace, but the count will still be short when the master comes, and the shepherd pays you what he can spare.", "uk": "Ловчий платить за частину овець і клянеться, що то всі. Хорт лишається з ним, тепер на мотузку. Кошару більше не чіпають, але як прийде хазяїн, ліку однаково бракуватиме, і вівчар платить вам, скільки може." },
+    "fail": { "en": "The hound springs, the knife flashes, and you come away scraped and empty-handed. By the time you are up, man and dog are gone into the wood. The next night the tracks come again, and the shepherd watches alone.", "uk": "Хорт кидається, ніж зблискує, і ви лишаєтеся подряпані й ні з чим. Поки ви підводитеся, ловчий із псом уже зникли в лісі. Наступної ночі сліди з'являються знову, і вівчар вартує сам." },
+    "dark": { "en": "He counts coins into your hands, and you walk away. Sheep go on vanishing, more slowly now, and the shepherd will answer for them when the master counts. The fold dogs bark at you whenever you pass.", "uk": "Він насипає вам монет у долоні, і ви йдете геть. Вівці й далі зникають, тепер рідше, а відповідати за них вівчареві, коли хазяїн перелічить. Вівчарські пси гавкають на вас щоразу, як ви проходите мимо." },
+    "refused": { "en": "As you go the shepherd counts his flock again, lips moving. His dogs see you off, wagging, the friendliest dogs on the road.", "uk": "Коли ви рушаєте, вівчар знову лічить отару, ворушачи губами. Його пси проводжають вас, махаючи хвостами, найприязніші пси на всій дорозі." }
+  }
+}

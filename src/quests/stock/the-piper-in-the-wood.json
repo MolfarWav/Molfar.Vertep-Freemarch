@@ -1,0 +1,96 @@
+{
+  "id": "the-piper-in-the-wood",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The piper in the wood", "uk": "Сопілка в лісі" },
+  "asker": { "en": "A young shepherd", "uk": "Молодий вівчар" },
+  "trouble": {
+    "en": "Of an evening a pipe plays in the wood past our pasture, and there's nobody there to play it. The sheep won't graze that side, and the lads won't go after strays. Find out what it is before somebody's granny fetches a whisperer.",
+    "uk": "Надвечір у лісі за нашим пасовиськом грає сопілка, а грати там нікому. Вівці на той бік не йдуть, а хлопці не ходять по відбилих. З'ясуйте, що воно таке, поки чиясь баба не привела шептуху."
+  },
+  "truth": {
+    "en": "An old shepherd plays at his wife's grave in a clearing every evening, the tune they married to, so that she can hear. He tells nobody, because the lads would laugh.",
+    "uk": "Старий вівчар щовечора грає на могилі дружини на галявині ту пісню, під яку вони колись побралися, щоб вона чула. Нікому не каже, бо хлопці сміялися б."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The young shepherds sit close round their fire with their backs to the wood. A ewe has strayed in there and bleats now and then, and nobody moves. The pipe plays every evening, they tell you, always the same tune, slow and sweet, which is worse than any howling.",
+        "uk": "Молоді вівчарі сидять коло вогню щільним гуртом, спинами до лісу. Туди забрела вівця й час від часу мекає, а ніхто й не ворухнеться. Сопілка грає щовечора, розповідають вони, і щоразу те саме, повільне й солодке, а це гірше за будь-яке виття."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the old women what the tune is", "uk": "Розпитати старих жінок, що то за пісня" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The oldest hums along and stops short. It is a wedding tune, she says, from when she was a girl. Nobody plays it at weddings now; the young ones dance to other things.", "uk": "Найстарша підспівує й раптом замовкає. Це весільна, каже, ще з її дівоцтва. На весіллях її давно не грають, молодь танцює під інше." },
+          "bad": { "en": "Every old woman hums a different tune, and each is sure hers is the one. By the end the whole village is humming, and nobody is any the wiser.", "uk": "Кожна баба наспівує своєї й певна, що саме цю. Наприкінці мугикає вже все село, а мудрішим не став ніхто." }
+        },
+        {
+          "label": { "en": "Fetch the stray ewe from the edge of the wood", "uk": "Привести відбилу вівцю з узлісся" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The ewe stands on a path trodden smooth, as if somebody walks it every day. She follows you back without fuss, and the shepherds look at you as at heroes.", "uk": "Вівця стоїть на стежці, втоптаній до блиску, наче нею хтось ходить щодня. За вами вона йде слухняно, і вівчарі дивляться на вас, як на героїв." },
+          "bad": { "en": "The ewe leads you through every bramble in the wood and then trots back on her own. The shepherds make room at the fire for her, not for you.", "uk": "Вівця проводить вас крізь усю ожину в лісі, а тоді вертається сама. Вівчарі звільняють місце коло вогню для неї, а не для вас." }
+        },
+        { "label": { "en": "Tell them no pipe ever ate a sheep", "uk": "Сказати, що сопілка ще жодної вівці не з'їла" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "When the sun goes down, the pipe begins, and you go in after it. It plays and stops, plays and stops, as if whoever holds it has to catch his breath. Ahead, between the trunks, there is light: a clearing. A dry branch lies across the path right in front of your feet.",
+        "uk": "Коли сідає сонце, сопілка починає, і ви йдете на звук. Вона грає й замовкає, грає й замовкає, наче тому, хто її тримає, бракує дихання. Попереду між стовбурами світліє галявина. Просто вам під ноги впоперек стежки лежить суха гілка."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep closer while the tune lasts", "uk": "Підкрастися, поки грає" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "From the edge of the clearing you see a mound with a wooden marker and an old man on his coat beside it. He plays with his eyes shut and between tunes talks quietly to the mound.", "uk": "З краю галявини видно горбик із дерев'яним знаком і діда, що сидить поруч на своїй свиті. Він грає з заплющеними очима, а між піснями тихо щось розповідає горбикові." },
+          "bad": { "en": "The branch cracks after all. Right ahead the pipe gives one shrill shriek, and you are back at the fire before you have decided to run.", "uk": "Гілка таки тріскає. Сопілка просто попереду пронизливо скрикує, і ви вже коло вогню, ще не вирішивши тікати." }
+        },
+        {
+          "label": { "en": "Work out which beast could know a whole tune", "uk": "Помізкувати, який звір знав би цілу пісню" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "Birds repeat snatches; wind in a hollow gives one note. A tune with a beginning and an end, that stops to breathe, is a person. A person with weak lungs, at that.", "uk": "Птахи повторюють уривки, вітер у дуплі дає одну ноту. А пісня з початком і кінцем, що спиняється вдихнути, це людина. Та ще й зі слабкими грудьми." },
+          "bad": { "en": "You go through every bird you know and invent a few more. Meanwhile the tune ends, and all you have learnt is that it was not a cuckoo.", "uk": "Ви перебираєте всіх птахів, яких знаєте, і вигадуєте ще кількох. Тим часом пісня скінчилася, а ви з'ясували тільки, що то не зозуля." }
+        }
+      ]
+    },
+    {
+      "only_if": "shaken",
+      "scene": {
+        "en": "You come out of the wood faster than you went in, and the shepherds jump up with their crooks. If even strangers run from it, they say, nobody here will ever go in again. One of them is already counting what the whisperer will charge.",
+        "uk": "З лісу ви виходите швидше, ніж зайшли, і вівчарі схоплюються з ґирлигами. Коли вже й чужі звідти тікають, кажуть вони, то тут туди більше ніхто не піде. Хтось уже лічить, скільки візьме шептуха."
+      },
+      "options": [
+        {
+          "label": { "en": "Laugh at yourselves and lead them back in", "uk": "Посміятися з себе й повести їх назад" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "You tell how the branch cracked and how quick your legs turned out to be, and they laugh with you. Three of them pick up sticks and follow you in, keeping close.", "uk": "Ви розповідаєте, як тріснула гілка і які прудкі виявилися ноги, і вони сміються разом із вами. Троє беруть палиці й ідуть слідом, тримаючись упритул." },
+          "bad": { "en": "The laugh comes out thin. Half of them will not go, the other half will not leave the first half behind, and they argue about it in whispers.", "uk": "Сміх виходить тоненький. Половина йти не хоче, друга не хоче лишати першу саму, і сперечаються вони пошепки." }
+        },
+        {
+          "label": { "en": "Admit you bolted and ask who walks there", "uk": "Визнати, що дали драла, і спитати, хто туди ходить" },
+          "stake": "standing", "gives": "heard",
+          "good": { "en": "They like you the better for it. Then one remembers: the old man who keeps the far flock goes that way every evening. For firewood, he says. He has never brought any back.", "uk": "Від цього ви їм тільки миліші. А тоді хтось згадує: старий, що пасе дальню отару, щовечора ходить туди. По хмиз, каже. Хмизу ще ніколи не приносив." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the clearing an old shepherd sits by a grassy mound and plays. He sees you and does not stop until the tune is done. His wife was fond of it, he says, and the wood is quiet: she hears it better here than in the village. Behind you in the dark someone breathes hard; the young shepherds have crept after you after all.",
+      "uk": "На галявині біля трав'янистого горбика сидить старий вівчар і грає. Він бачить вас і не спиняється, доки не дограє. Дружина любила цю пісню, каже він, а в лісі тихо, тут їй краще чути, ніж у селі. Позаду в темряві хтось важко дихає: молоді вівчарі таки прокралися слідом."
+    },
+    "options": [
+      { "label": { "en": "Sit the lads down to listen, as at a wake", "uk": "Посадити хлопців послухати, як на поминках" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Keep his secret and blame a bird", "uk": "Зберегти його таємницю й звалити на птаха" }, "kind": "safe" },
+      { "label": { "en": "Sell the lads a charm against the wood spirit", "uk": "Продати хлопцям оберіг від лісового духа" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The lads sit in the grass and keep still through one tune, then another. When it ends, the youngest asks if the old man would show him the fingering. Now two pipes play in the wood of an evening, one of them badly, and the sheep graze right up to the trees. The shepherds pay you from their common purse.", "uk": "Хлопці сідають у траву й сидять тихо цілу пісню, а тоді ще одну. Коли вона кінчається, наймолодший питає, чи не покаже дід, як перебирати пальцями. Тепер надвечір у лісі грають дві сопілки, одна з них погано, а вівці пасуться аж під деревами. Вівчарі платять вам зі спільної каси." },
+    "part": { "en": "The young shepherds go back to their fire and still keep to the near side of the pasture, but they fetch the strays by daylight now. The pipe goes on playing of an evening. The old man nods to you as if you had done him a kindness, and the shepherds scrape together a few coins.", "uk": "Молоді вівчарі вертаються до вогню й досі тримаються ближчого краю пасовиська, але відбилих тепер забирають завидна. Сопілка й далі грає надвечір. Старий киває вам, наче ви зробили йому послугу, а вівчарі складаються на кілька монет." },
+    "fail": { "en": "The lads burst into the clearing with torches and shouting, see an old man with a pipe and roar with laughter. He puts the pipe away. The wood is silent of an evening now, and the sheep still keep away from it, for no reason anyone can name.", "uk": "Хлопці вриваються на галявину зі смолоскипами й криком, бачать діда з сопілкою й регочуть. Він ховає сопілку. Тепер надвечір у лісі тихо, а вівці однаково туди не йдуть, і чому, не скаже ніхто." },
+    "dark": { "en": "You sell the lads a charm of knotted thread, and tell the old man that the village is coming with torches. The pipe falls silent that same evening. The lads swear the charm works and pay you well. The old man still goes to the clearing, and sits there without playing.", "uk": "Ви продаєте хлопцям оберіг із вузликами, а дідові кажете, що село збирається зі смолоскипами. Того ж вечора сопілка замовкає. Хлопці божаться, що оберіг діє, і платять щедро. Старий і далі ходить на галявину, тільки сидить там мовчки." },
+    "refused": { "en": "Much later, far down the road, you hear a pipe somewhere behind you. It is a wedding tune, and somebody is playing it very slowly.", "uk": "Значно пізніше, вже далеко на дорозі, ви чуєте десь позаду сопілку. Це весільна пісня, і хтось грає її дуже повільно." }
+  }
+}

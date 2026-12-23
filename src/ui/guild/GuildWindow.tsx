@@ -2,7 +2,7 @@
 // work is taken and dropped only at the door of the hall, as before. The pictures are in art.ts.
 import { useEffect, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
-import { canTakeWork, closeGuild, dropContract, placeName, settleJob, takeContract, useGame } from "@/game/store";
+import { canTakeWork, closeGuild, dropContract, placeName, setOutEscort, settleJob, takeContract, useGame } from "@/game/store";
 import { currentLang, translate as t } from "@/lib/i18n";
 import { GameWindow } from "@/ui/GameWindow";
 import { Icon } from "@/ui/icons";
@@ -43,6 +43,9 @@ export function GuildWindow({ atDoor }: { atDoor: boolean }) {
     const lines = settleJob(c.id, choice);
     if (lines.length) setOutcome({ ...said, lines });
   };
+  // a caravan taken on waits in this town until the party says so
+  const leaving: any = chosen?.kind === "escort" && stateOf(chosen) === "taken" ? L.escortOffer(st, g.grid, chosen.id) : null;
+  const under = !!chosen && st.escort?.contract === chosen.id;
   const terms = chosen && stateOf(chosen) === "unpaid" ? L.settleTerms(st, chosen) : null;
   const shown = outcome || (chosen && { kind: chosen.kind, title: placeName(chosen.target) });
   const title = t("guild.title", { town: placeName(town.id) });
@@ -113,13 +116,16 @@ export function GuildWindow({ atDoor }: { atDoor: boolean }) {
                     <li>{t("guild.cRank", { rank: chosen.rank })}</li>
                     <li>{t("guild.pay", { what: pay(chosen) })}</li>
                     <li>{t("guild.left", { n: daysLeft(chosen) })}</li>
+                    {leaving && !leaving.error && <li>{t("escort.days", { n: leaving.days })}</li>}
                   </ul>
+                  {leaving?.error && <p className="gb-why">{t(`escort.err.${leaving.error}`)}</p>}
                   {stateOf(chosen) === "open" && canAct && full && <p className="gb-why">{t("guild.err.too_many")}</p>}
                 </>
               )}
               {!outcome && !canAct && <p className="gb-why">{t("guild.atDoor")}</p>}
               <div className="km-actions">
-                {!outcome && !terms && !chosen.done && (chosen.taken
+                {!outcome && leaving && !under && <button type="button" className="btn cta" disabled={!!leaving.error} onClick={() => setOutEscort(chosen.id)}>{t("escort.setOut")}</button>}
+                {!outcome && !terms && !chosen.done && !under && (chosen.taken
                   ? <button type="button" className="btn" disabled={!canAct} onClick={() => dropContract(chosen.id)}>{t("guild.drop")}</button>
                   : <button type="button" className="btn cta" disabled={!canAct || full} onClick={() => takeContract(chosen.id)}>{t("guild.take")}</button>)}
                 <button type="button" className="btn" onClick={rollUp}>{t("guild.back")}</button>

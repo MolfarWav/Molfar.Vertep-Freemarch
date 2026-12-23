@@ -1,0 +1,377 @@
+{
+  "id": "please-hold-me-up",
+  "size": "adventure",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "Rob me, if you please",
+    "uk": "Пограбуйте мене, будьте ласкаві"
+  },
+  "asker": {
+    "en": "A bailiff who walks very slowly",
+    "uk": "Дуже неквапливий пристав"
+  },
+  "trouble": {
+    "en": "Would you be so good as to rob me? Nothing serious. Tie me to a tree and leave me till sunset. I've brought a good soft rope, I'll show you the knots. Please. It really must be before sunset.",
+    "uk": "Чи не були б ви такі ласкаві мене пограбувати? Без лиха. Прив'яжіть до дерева й лишіть до заходу сонця. Мотузка в мене добра, м'яка, вузли я покажу. Дуже прошу. Конче треба до заходу."
+  },
+  "truth": {
+    "en": "He carries an order to turn a family out. Unserved by sunset, it lapses; and he cannot refuse to serve it without losing his post.",
+    "uk": "Він несе наказ виселити родину. Не вручений до заходу сонця, наказ втрачає силу, а відмовитися вручати пристав не може, бо лишиться без служби."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A bailiff limps up the road as if through porridge, both ankles bound in rag. He has sprained one this morning and, he says with some pride, the other after. Now he holds out a coil of rope and asks to be robbed.",
+        "uk": "Дорогою плентається пристав, наче бреде по каші, обидві щиколотки перемотані ганчір'ям. Одну він підвернув зранку, другу, каже не без гордості, трохи згодом. Тепер простягає вам моток мотузки й просить, щоб його пограбували."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Tie him to the tree with his own good rope",
+            "uk": "Прив'язати його до дерева його ж мотузкою"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "He corrects your knot twice, sighs with comfort against the bark and asks you to take his purse, for the look of it.",
+            "uk": "Він двічі виправляє вам вузол, блаженно припадає до кори й просить забрати гаман, щоб виглядало як слід."
+          }
+        },
+        {
+          "label": {
+            "en": "Demand to know what is in that satchel",
+            "uk": "Грізно спитати, що в нього в торбі"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "clue",
+          "risks": "sour",
+          "good": {
+            "en": "He is delighted to be threatened and opens it gladly. An order with a red seal: a family, their house, and today's date.",
+            "uk": "Він радий, що нарешті погрожують, і охоче розкриває торбу. Там наказ із червоною печаткою: родина, хата й сьогоднішнє число."
+          },
+          "bad": {
+            "en": "He says robbers never ask, they take, and he is rather disappointed in your manner.",
+            "uk": "Він зауважує, що грабіжники не питають, а беруть, і що ваші манери його засмутили."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him to find honest robbers further on",
+            "uk": "Послати його шукати справжніх розбійників"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Up trots his assistant, a fresh-faced youth who has never in his life been late. “Set upon!” he cries with joy. “Never fear, sir, I'm here now, we'll be at that door in no time.” The bailiff closes his eyes.",
+        "uk": "Підбігає помічник, рум'яний юнак, який зроду нікуди не спізнювався. «Напали!» радісно кричить він. «Не журіться, пане, я вже тут, і вмить будемо під тими дверима». Пристав заплющує очі."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Glower at the lad until he thinks again",
+            "uk": "Так глянути на хлопця, щоб задумався"
+          },
+          "approach": "intimidation",
+          "stake": "wound",
+          "gives": "wary",
+          "risks": "suspected",
+          "good": {
+            "en": "He backs off behind a hedge and stays there, peeping. For once he is in no hurry, though he has begun to take notes.",
+            "uk": "Він задкує за живопліт і там лишається, визираючи. Уперше нікуди не поспішає, зате щось собі записує."
+          },
+          "bad": {
+            "en": "He has been trained for this and hits you with the official inkwell.",
+            "uk": "Його цього вчили: він зацідив вам службовим каламарем."
+          }
+        },
+        {
+          "label": {
+            "en": "Turn his donkey loose down the slope",
+            "uk": "Пустити його віслюка з пагорба"
+          },
+          "approach": "taming",
+          "stake": "time",
+          "gives": "won",
+          "risks": "tired",
+          "good": {
+            "en": "A slap and a whisper, and the donkey leaves with all the forms on its back. The youth leaves after it.",
+            "uk": "Шепіт на вухо, ляск по крупу, і віслюк рушає геть з усіма бланками на спині. Юнак біжить слідом."
+          },
+          "bad": {
+            "en": "The donkey walks a few paces and stops to think. The youth thanks you for bringing it closer.",
+            "uk": "Віслюк робить кілька кроків і стає подумати. Юнак дякує, що підвели його ближче."
+          }
+        },
+        {
+          "label": {
+            "en": "Send him for a signed receipt for the rope",
+            "uk": "Послати його по розписку на мотузку"
+          },
+          "stake": "standing",
+          "gives": "heard",
+          "good": {
+            "en": "Forms are his weakness. Before going he remarks that the moneylender is riding up behind, to watch it done.",
+            "uk": "Перед папірцями він безсилий. Уже на ходу кидає, що слідом їде позикодавець, дивитися, як виселятимуть."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "wary",
+      "scene": {
+        "en": "The youth has not gone. From behind the hedge comes the scratch of a pen: he is drawing your faces for the authorities, very badly, and marking the hour beside each one. The bailiff watches him with real fear.",
+        "uk": "Юнак нікуди не подівся. З-за живоплоту шкрябає перо: він малює для начальства ваші обличчя, вельми кепсько, і біля кожного ставить годину. Пристав дивиться на це зі справжнім острахом."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Creep up and relieve him of the drawings",
+            "uk": "Підкрастися й забрати в нього малюнки"
+          },
+          "approach": "stealth",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "noticed",
+          "good": {
+            "en": "You leave him a blank sheet. The bailiff, seeing his own likeness with three ears, thanks you from the heart.",
+            "uk": "Ви лишаєте йому чистий аркуш. Пристав, уздрівши себе з трьома вухами, дякує вам від серця."
+          },
+          "bad": {
+            "en": "A twig snaps. He adds you to the drawing again, from a closer view.",
+            "uk": "Під ногою хрускає гілка. Він малює вас іще раз, уже зблизька."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit for him properly, and take your time",
+            "uk": "Позувати йому як слід і не квапитися"
+          },
+          "stake": "time",
+          "gives": "honest",
+          "good": {
+            "en": "He is flattered. Between noses he confides that he hates this job, only his mother was so proud of the hat.",
+            "uk": "Йому лестить. Між двома носами він признається, що служба йому гидка, тільки мама дуже тішиться його шапкою."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The youth is measuring a shadow with his thumb. Plenty of day left, he announces, and offers to carry his master there on his back. He is already crouching. The bailiff pretends to have fainted, without much talent.",
+        "uk": "Юнак міряє пальцем тінь. Дня ще вдосталь, оголошує він і пропонує донести начальника на спині. Уже навіть присів. Пристав удає, ніби зомлів, доволі бездарно."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Declare that a faint may not be moved",
+            "uk": "Оголосити, що зомлілого чіпати гріх"
+          },
+          "approach": "rites",
+          "stake": "standing",
+          "gives": "opened",
+          "risks": "suspected",
+          "good": {
+            "en": "You cite the custom of the swooned, with gestures. The youth removes his hat and stands guard at a respectful distance.",
+            "uk": "Ви пояснюєте давній звичай щодо зомлілих, із відповідними рухами. Юнак знімає шапку й шанобливо стає на варті."
+          },
+          "bad": {
+            "en": "The youth knows a surer custom, a bucket of water. The bailiff recovers at once and very wet.",
+            "uk": "Юнак знає певніший звичай, відро води. Пристав миттю приходить до тями, мокрий як хлющ."
+          }
+        },
+        {
+          "label": {
+            "en": "Gentle the lad like a colt that wants to run",
+            "uk": "Угамувати хлопця, як прудке лоша"
+          },
+          "stake": "wound",
+          "gives": "ally",
+          "good": {
+            "en": "A low voice, a hand on the neck, and pie. He lies back in the grass and says perhaps punctuality can be overdone.",
+            "uk": "Тихий голос, рука на карку, шмат пирога. Він лягає горілиць у траву й каже, що з тією точністю, мабуть, теж треба знати міру."
+          },
+          "approach": "taming",
+          "risks": "sour",
+          "bad": {
+            "en": "He is not a colt, he says, he is an officer in training, and he bites the hand to prove the difference.",
+            "uk": "Він не лоша, каже, а майбутній урядовець, і на доказ кусає вас за руку."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him the order must be served by the elder man",
+            "uk": "Нагадати, на кого виписано наказ"
+          },
+          "needs": "clue",
+          "stake": "time",
+          "gives": "inside",
+          "good": {
+            "en": "His master's name is on it, and only his. The youth reads it twice, much cast down, and sits.",
+            "uk": "На папері ім'я начальника, і тільки його. Юнак перечитує двічі, геть засмучений, і сідає."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The house is just past the bend, and the family is tying bedding into bundles. The mother sees the bailiff's hat, straightens up and, being the sort she is, asks everybody to stay to dinner. There is one pot.",
+        "uk": "Хата зразу за поворотом, родина в'яже постіль у клунки. Мати бачить приставову шапку, випростується і, така вже вдача, запрошує всіх обідати. Горщик у неї один."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Bless the table so nobody may rise from it",
+            "uk": "Освятити стіл, щоб з-за нього не вставали"
+          },
+          "approach": "rites",
+          "stake": "time",
+          "gives": "won",
+          "risks": "tired",
+          "good": {
+            "en": "A guest may serve no paper before the last spoon is washed. The youth checks the rule with his granny's memory and agrees.",
+            "uk": "Гість не вручає паперів, доки не вимито останню ложку. Юнак звіряє це з тим, що казала бабуся, і погоджується."
+          },
+          "bad": {
+            "en": "Your grace runs so long that the soup forms a skin and the father starts packing the benches.",
+            "uk": "Молитва тягнеться так довго, що юшка береться плівкою, а батько починає виносити лави."
+          }
+        },
+        {
+          "label": {
+            "en": "Eat very slowly and ask for the recipe",
+            "uk": "Їсти по крихті й випитувати, як варено"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "She explains the beans from the beginning, from the planting. The bailiff has never been so interested in anything.",
+            "uk": "Вона пояснює про квасолю від самого початку, від посадки. Пристав зроду нічим так не цікавився."
+          }
+        },
+        {
+          "label": {
+            "en": "Slip the order into the bedding bundle",
+            "uk": "Засунути наказ у клунок із постіллю"
+          },
+          "approach": "stealth",
+          "stake": "standing",
+          "gives": "inside",
+          "risks": "noticed",
+          "good": {
+            "en": "It goes between two pillows, and the child is put to sit on them. Nobody is going to move that child.",
+            "uk": "Папір лягає між двома подушками, а зверху садять малого. Зрушити цього малого не візьметься ніхто."
+          },
+          "bad": {
+            "en": "The child pulls it straight out and offers it to the youth, politely, seal first.",
+            "uk": "Малий одразу витягає папір і ґречно подає юнакові, печаткою вперед."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Hoofs. The creditor rides into the yard on a sleek horse and does not get down. He points his whip at the low sun, then at the bailiff. “You have legs,” he says. “Serve it. I came to see that door shut.”",
+        "uk": "Копита. У двір на гладкому коні в'їжджає позикодавець і з сідла не злазить. Тицяє нагайкою в низьке сонце, тоді в пристава. «Ноги маєш», каже. «Вручай. Я приїхав глянути, як ці двері зачиняться»."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Coax his horse to take him for a long walk",
+            "uk": "Підмовити коня прогулятися з паном"
+          },
+          "approach": "taming",
+          "stake": "wound",
+          "gives": "opened",
+          "risks": "shaken",
+          "good": {
+            "en": "A handful of sweet clover held just so, and the horse remembers a meadow. The rider's protests recede down the lane.",
+            "uk": "Жмуток конюшини, піднесений як треба, і кінь згадує про луг. Крики вершника віддаляються вулицею."
+          },
+          "bad": {
+            "en": "The horse takes the clover and then your shoulder. Its owner laughs for the first time.",
+            "uk": "Кінь бере конюшину, а тоді ваше плече. Господар уперше за день сміється."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him to his face he has no right indoors",
+            "uk": "Сказати в очі, що тут він не господар"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "rift",
+          "good": {
+            "en": "Until the paper is served it is their yard, and they have guests, armed ones. He moves the horse back to the gate.",
+            "uk": "Доки папір не вручено, двір їхній, а в них гості, та ще й при зброї. Він відводить коня за ворота."
+          },
+          "bad": {
+            "en": "He informs you who dines with the magistrate. The bailiff begins, miserably, to unbuckle his satchel.",
+            "uk": "Він повідомляє, з ким обідає суддя. Пристав безрадісно починає розстібати торбу."
+          }
+        },
+        {
+          "label": {
+            "en": "Say the bailiff is still robbed, by custom",
+            "uk": "Заявити, що пристав і досі пограбований"
+          },
+          "needs": "deal",
+          "stake": "time",
+          "gives": "truth",
+          "good": {
+            "en": "A robbed officer holds no office until untied properly, with a witness. You have his purse to prove it.",
+            "uk": "Пограбований урядник не при службі, доки його не поновлено при свідку. А доказ, його гаман, у вас."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The sun sits on the top of the fence. The bailiff has the satchel on his knees and is working at the buckle with the slowness of a great artist. The creditor is counting. The family holds its breath over the cold pot.",
+      "uk": "Сонце сіло на самий вершечок тину. Пристав тримає торбу на колінах і порає пряжку з повільністю великого митця. Позикодавець рахує вголос. Родина над захололим горщиком не дихає."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Stretch the thanks after the meal past sunset",
+          "uk": "Тягнути молитву по обіді, доки сяде сонце"
+        },
+        "kind": "risk",
+        "approach": "rites"
+      },
+      {
+        "label": {
+          "en": "Have the family pay something and ask for time",
+          "uk": "Хай родина щось сплатить і просить відстрочки"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The last amen lands as the light leaves the fence. The bailiff sighs, reads the dead order to himself and lights the stove with it. The creditor rides off without a word, and the family and the bailiff empty the savings jug to pay you.",
+      "uk": "Останнє «амінь» падає разом із останнім променем. Пристав зітхає, перечитує мертвий наказ і розпалює ним піч. Позикодавець їде мовчки, а родина удвох із приставом витрушує для вас глечик із заощадженнями."
+    },
+    "part": {
+      "en": "Coins go on the table, and the creditor, who likes coins, grants them a while longer. The bundles stay tied by the door just in case. The bailiff is scolded but keeps his hat, and slips you something from his own pocket.",
+      "uk": "Монети лягають на стіл, і позикодавець, охочий до монет, погоджується ще почекати. Клунки про всяк випадок стоять біля дверей нерозв'язані. Пристава вилаяли, та шапку лишили, і він тицяє вам дещо з власної кишені."
+    },
+    "fail": {
+      "en": "The buckle gives a moment too soon. The order is read, the door is shut and the bundles stand in the road. The bailiff limps away without looking at anybody, and it does not occur to anyone to pay you.",
+      "uk": "Пряжка піддається на мить зарано. Наказ прочитано, двері замкнено, клунки стоять серед дороги. Пристав шкутильгає геть, ні на кого не дивлячись, і про плату вам ніхто не згадує."
+    },
+    "refused": {
+      "en": "He thanks you all the same and limps on, stopping to examine every stone on the road with great attention.",
+      "uk": "Він усе одно дякує й шкандибає далі, спиняючись уважно роздивитися кожен камінчик на дорозі."
+    }
+  }
+}

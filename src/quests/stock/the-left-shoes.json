@@ -1,0 +1,101 @@
+{
+  "id": "the-left-shoes",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The left shoes", "uk": "Самі ліві чоботи" },
+  "asker": { "en": "A cobbler", "uk": "Швець" },
+  "trouble": {
+    "en": "Somebody is robbing my shop, and only of left shoes. A whole shelf of right ones stands there like widows. Who steals half a pair? Find him, or I shall never sleep again.",
+    "uk": "Хтось обкрадає мою майстерню, і бере тільки ліві чоботи. Праві стоять цілою полицею, як удови. Хто ж краде пів пари? Знайдіть його, бо я вже й спати не можу."
+  },
+  "truth": {
+    "en": "An old soldier who lost his right leg takes them: his one shoe wears out under the crutch, and the cobbler laughed when he asked for a single one. He sharpens the cobbler's awls at night to pay.",
+    "uk": "Їх бере старий вояк без правої ноги: чобіт під милицею в нього горить, а швець колись насміявся, коли він попросив один. Щоночі він гострить шевцеві шила, щоб не бути злодієм."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The cobbler leads you to a shelf of right shoes, neat as a parade, each without its fellow. The left ones vanish one a night, he says, never two, never a right one. In the corner his apprentice stands with red ears: he has been blamed twice already, and both times he was asleep.",
+        "uk": "Швець підводить вас до полиці з правими чоботами. Стоять рівно, як на огляді, і кожен без пари. Ліві зникають по одному за ніч, каже він, ніколи по два і ніколи правий. У кутку червоніє вухами учень: на нього вже двічі казали, і обидва рази він спав."
+      },
+      "options": [
+        {
+          "label": { "en": "Go over the floor by the window", "uk": "Обдивитися підлогу коло вікна" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "In the dust under the sill: one footprint, a left one, and a round dent beside it, as from a stick. Then another print, another dent. Whoever comes here hops on one foot.", "uk": "У поросі під вікном один слід, лівий, а поруч кругла ямка, наче від ціпка. Далі знов слід і знов ямка. Хто б сюди не ходив, він шкандибає на одній нозі." },
+          "bad": { "en": "You sweep the dust with your sleeves so thoroughly that the cobbler thanks you. Then he sees there is nothing left to read.", "uk": "Ви так старанно мете порох рукавами, що швець аж дякує. А тоді помічає, що читати вже нічого." }
+        },
+        {
+          "label": { "en": "Take the apprentice aside and press him", "uk": "Відвести учня набік і натиснути" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "The boy swears that if he stole, he would steal a pair, he isn't daft. Then he adds, hurt: and he doesn't sharpen the awls at night either, whatever the master thinks.", "uk": "Малий божиться, що якби крав, то пару, він же не дурний. А тоді ображено додає: і шила вночі він теж не гострить, хоч би що там думав майстер." },
+          "bad": { "en": "The boy bursts into tears, and the cobbler takes his side at once. Nobody but the cobbler may shout at his apprentice.", "uk": "Учень пускає сльозу, і швець одразу стає на його бік. Кричати на учня тут може тільки він сам." }
+        },
+        { "label": { "en": "Advise him to bar the door and go to bed", "uk": "Порадити замикати двері й лягати спати" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the bench lie the cobbler's awls, sharpened till they shine. That is the house spirit, he explains, a kind one: he leaves it a saucer of milk, and every morning his tools are better than new. The thief is another matter. One day, he hopes, the spirit will deal with the thief too.",
+        "uk": "На верстаті лежать шевські шила, нагострені аж до блиску. Це домовик, пояснює швець, добрий: він ставить йому мисочку молока, і щоранку інструмент кращий за новий. А злодій то вже інша річ. Колись, сподівається він, домовик дасть раду і злодієві."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit up all night in the dark shop", "uk": "Пересидіти ніч у темній майстерні" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Past midnight the shutter creaks. A thin old man swings in on a crutch, sharpens the awls by feel, takes a left shoe, leaves the milk and limps out. He even shuts the shutter.", "uk": "Опівночі рипить віконниця. Худий дід на милиці перевалюється всередину, навпомацки гострить шила, бере лівий чобіт, молока не чіпає й шкандибає геть. Навіть віконницю причиняє." },
+          "bad": { "en": "You doze off against the lasts and bring the whole row down on your shins. Outside the window someone swears like an old sergeant and is gone.", "uk": "Ви дрімаєте, прихилившись до колодок, і валите весь ряд собі на гомілки. Хтось за вікном лається по-солдатськи й зникає." }
+        },
+        {
+          "label": { "en": "Treat the old men of the street to a drink", "uk": "Почастувати стариганів із цієї вулиці" },
+          "stake": "coins", "gives": "lead",
+          "good": { "en": "Who sharpens knives round here? The old soldier at the end of the street, for a crust. Left a leg in some war and won't say which. Proud, they add, as a gander.", "uk": "Хто тут ножі гострить? Та старий вояк із краю вулиці, за скибку хліба. Ногу лишив на якійсь війні, а на якій, не каже. Гордий, додають, як гусак." }
+        },
+        {
+          "label": { "en": "Strew ashes on the sill for the night", "uk": "Посипати на ніч підвіконня попелом" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "In the morning the ash holds one sole and a round hole beside it. The cobbler stares a long while and decides that his house spirit must be lame.", "uk": "Уранці на попелі один відбиток підошви, а поруч кругла дірка. Швець довго дивиться й вирішує, що домовик у нього, мабуть, кульгавий." },
+          "bad": { "en": "The cat gets there first. In the morning the ash shows nothing but paws, and the cobbler sneezes until noon.", "uk": "Першим туди встигає кіт. Уранці на попелі самі лапки, а швець чхає до обіду." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the end of the street, in a hut that leans like its owner, an old soldier sits on a bench. His one foot wears a left shoe so new it creaks. Under the bench stand its elder brothers in a row, each worn through at the toe. He is sharpening a knife and does not look up.",
+        "uk": "На краю вулиці, в хаті, що похилилася, як її господар, сидить на лаві старий вояк. На його єдиній нозі лівий чобіт, такий новий, що аж рипить. Під лавою рядком стоять його старші брати, кожен протертий на носку. Дід гострить ніж і очей не підводить."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at how the old shoes are worn", "uk": "Роздивитися, як стоптані старі чоботи" },
+          "approach": "healing", "stake": "time", "gives": "won", "risks": "closed",
+          "good": { "en": "The crutch is a hand too short, so the toe drags at every step and a shoe lasts him a week. You say so. He grunts, measures the crutch against his armpit and grunts again, softer.", "uk": "Милиця на долоню закоротка, тож носок шкрябає землю на кожному кроці, і чобота стає на тиждень. Ви це кажете. Дід бурчить, прикладає милицю під пахву й бурчить знову, тихше." },
+          "bad": { "en": "You crouch to look at his foot, and he draws it back. “I'm not a horse at a fair.” The knife goes on scraping, louder.", "uk": "Ви присідаєте глянути на ногу, а він її підбирає. «Я вам не кінь на ярмарку». Ніж шкрябає далі, вже гучніше." }
+        },
+        {
+          "label": { "en": "Tell him plainly that you know", "uk": "Сказати просто, що ви знаєте" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He goes red to the ears. Once he asked that cobbler for one shoe and was laughed at: shoes go in pairs, like oxen. So he takes, and pays as he can. The awls, hadn't you noticed?", "uk": "Дід червоніє по самі вуха. Колись він попросив у шевця один чобіт, а той засміявся: чоботи ходять парами, як воли. Тож він бере, а платить, як уміє. Шила, хіба ви не помітили?" },
+          "bad": { "en": "“Out of my house.” He says it quietly, the way men used to giving orders do. The knife stays in his hand.", "uk": "«Геть із моєї хати». Він каже це тихо, як кажуть ті, хто звик командувати. Ніж лишається в руці." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cobbler comes puffing up the street after you and stops at the door. His eyes go to the shoe on the old man's foot. The old man looks at the wall. Both have plenty to say, and neither will start.",
+      "uk": "Слідом за вами вулицею, захекавшись, прибігає швець і стає на порозі. Він дивиться на чобіт на дідовій нозі. Дід дивиться в стіну. Обом є що сказати, і жоден не хоче першим."
+    },
+    "options": [
+      { "label": { "en": "Broker a bargain: shoes for sharpening", "uk": "Сторгувати їм угоду: чоботи за гостріння" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Pay for the shoe yourselves and hush it up", "uk": "Заплатити за чобіт самим і зам'яти" }, "kind": "safe" },
+      { "label": { "en": "Call the street and point out the thief", "uk": "Скликати вулицю й показати на злодія" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "They haggle like two horse dealers and shake on it: a new left shoe whenever the old one goes, and every blade in the shop kept sharp. The cobbler lengthens the crutch for nothing. A board goes up over his door: single shoes sold too. Both of them pay you, and each grumbles that the other got the better of it.", "uk": "Вони торгуються, як два конячі баришники, і б'ють по руках: новий лівий чобіт щоразу, як стопчеться старий, і всі леза в майстерні гострі. Милицю швець подовжує задарма. Над його дверима з'являється дошка: «Продаємо й по одному». Платять вам обидва, і кожен бурчить, що другий виграв більше." },
+    "part": { "en": "The old man keeps his shoe and, more or less, his pride. The cobbler is paid and stops counting his shelf. Nobody says the word thief, and nobody quite says sorry. The awls stay sharp. A few coins come your way for the bother.", "uk": "Дід лишається при чоботі й більш-менш при гордості. Шевцеві заплачено, і полицю він більше не лічить. Слова «злодій» ніхто не каже, «вибачте» теж не зовсім. Шила лишаються гострими. Вам за клопіт перепадає кілька монет." },
+    "fail": { "en": "Words grow sharper than the awls. The cobbler shouts thief, the old man shouts miser, and by evening the hut at the end of the street is empty. Next morning the awls are dull, and the cobbler cuts his thumb on the first sole.", "uk": "Слова стають гостріші за шила. Швець кричить «злодій», дід кричить «скупердяй», і надвечір хата на краю вулиці порожня. Уранці шила тупі, і на першій же підошві швець ріже палець." },
+    "dark": { "en": "The street gathers, and a watchman pulls the row of shoes from under the bench. The cobbler pays you the reward he promised and gets back his worn shoes, all of them left. From then on he sharpens his awls himself, badly, and the street looks at you sideways.", "uk": "Збирається вулиця, сторож витягає з-під лави ряд чобіт. Швець платить вам обіцяну винагороду й отримує назад свої стоптані чоботи, самі ліві. Відтоді шила він гострить сам, і погано, а вулиця дивиться на вас скоса." },
+    "refused": { "en": "On your way out of the street you pass an old man on a crutch. He nods to you politely. His one shoe creaks.", "uk": "Виходячи з вулиці, ви минаєте діда на милиці. Він чемно вам киває. Його єдиний чобіт рипить." }
+  }
+}

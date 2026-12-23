@@ -1,0 +1,204 @@
+{
+  "id": "the-short-miles",
+  "size": "trifle",
+  "doors": [
+    "road"
+  ],
+  "title": {
+    "en": "Twelve miles that are nine",
+    "uk": "Дванадцять верст, що тягнуть на дев'ять"
+  },
+  "asker": {
+    "en": "A courier who counts his steps",
+    "uk": "Гонець, що лічить власні кроки"
+  },
+  "trouble": {
+    "en": "By the stones I run twelve miles, by my feet nine. I am always early and nobody believes it. My master says I get off and ride. I have never ridden anything I did not fall from.",
+    "uk": "За каменями я пробігаю дванадцять верст, а ногами чую дев'ять. Приходжу зарано, і ніхто не йме віри. Хазяїн каже, що я під'їжджаю верхи. А я з усього, на чому їздив, падав."
+  },
+  "truth": {
+    "en": "The old road mender is paid by the mile, and his knees will not carry him so far any more. By night he has been moving the stones closer together.",
+    "uk": "Старому шляховикові платять від версти, а коліна вже так далеко не носять. Ночами він пересуває камені ближче один до одного."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A lean young man stands by a milestone, counting on his fingers, a sealed bag across his chest. He has run this road since boyhood and knows that something is off with it. The stones look perfectly innocent.",
+        "uk": "Жилавий парубок із запечатаною торбою через плече стоїть коло верстового каменя й загинає пальці. Він бігає цим шляхом змалку й нутром чує, що з ним щось негаразд. Камені мають цілком невинний вигляд."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Pace from stone to stone yourselves",
+            "uk": "Самим перемірити кроками між каменями"
+          },
+          "approach": "survival",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "tired",
+          "good": {
+            "en": "Short, every stretch, and by about the same amount. Weather does not do anything so tidy.",
+            "uk": "Кожен відтинок коротший, і на однаковий шмат. Негода так охайно не працює."
+          },
+          "bad": {
+            "en": "You lose count at a thistle, start over, lose it at a cow, and end the day with sore legs and three numbers.",
+            "uk": "Ви збиваєтеся на будяку, починаєте знову, збиваєтеся на корові й маєте ввечері гудіння в ногах і три різні числа."
+          }
+        },
+        {
+          "label": {
+            "en": "Look at the soil round one stone",
+            "uk": "Придивитися до землі довкола каменя"
+          },
+          "stake": "time",
+          "gives": "lead",
+          "good": {
+            "en": "Fresh clods trodden in with a bare heel, and the old hollow, grassed over badly, a good way back.",
+            "uk": "Свіжі грудки, притоптані босою п'ятою, а за добрий шмат позаду стара лунка, абияк прикрита дерном."
+          }
+        },
+        {
+          "label": {
+            "en": "Tell him to enjoy arriving early",
+            "uk": "Порадити тішитися, що встигає"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A rut runs along the verge from the stone, one wheel, wobbling as if the wheel were worn flat on a side. It stops at a lean-to where an old man snores at midday with his knees wrapped in flannel. A barrow leans by him.",
+        "uk": "Узбіччям від каменя тягнеться колія одного колеса, яке кульгає, бо стерлося з одного боку. Обривається вона коло куреня, де серед білого дня хропе дід із колінами у фланелі. Поряд тачка."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Wait in the ditch for night",
+            "uk": "Залягти в канаві й дочекатися ночі"
+          },
+          "approach": "tactics",
+          "stake": "wound",
+          "gives": "won",
+          "risks": "noticed",
+          "good": {
+            "en": "Under the stars he levers a stone out, rolls it a short way, sits down and cries a little over his knees.",
+            "uk": "Під зорями він виважує камінь, котить недалечко, сідає й тихенько скиглить над своїми колінами."
+          },
+          "bad": {
+            "en": "Frogs share your ditch and announce you. The old man sleeps innocently until morning and offers you tea.",
+            "uk": "Жаби, ваші сусідки по канаві, оголошують про вас на всю округу. Дід невинно спить до ранку й кличе на чай."
+          }
+        },
+        {
+          "label": {
+            "en": "Rub his knees and let him talk",
+            "uk": "Розтерти дідові коліна й розговорити"
+          },
+          "approach": "healing",
+          "stake": "time",
+          "gives": "heard",
+          "risks": "sour",
+          "good": {
+            "en": "Paid by the mile since he was young. “And a mile,” he says, “has got so very long lately.”",
+            "uk": "Від версти йому платять ще з молодості. «А верста», каже, «останнім часом така довга стала»."
+          },
+          "bad": {
+            "en": "You find the sore spot with great accuracy. He hops about, and the talk is all about you.",
+            "uk": "Ви влучаєте точнісінько в болюче. Дід скаче на одній нозі, і балачка точиться тільки про вас."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The courier has come up and seen the barrow. He is angry for the length of one breath, then looks at the flannel. “If you tell, he starves,” he says. “If you do not, I am a cheat.”",
+        "uk": "Гонець наздогнав і побачив тачку. Сердиться він рівно на один віддих, а тоді помічає фланель. «Скажете, дід піде з торбою», каже. «Не скажете, я лишуся шахраєм»."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Count the stones and sum what is lost",
+            "uk": "Перелічити камені й порахувати нестачу"
+          },
+          "approach": "bestiary",
+          "stake": "standing",
+          "gives": "truth",
+          "risks": "shaken",
+          "good": {
+            "en": "You count as herders count sheep, in fours with a notch. The missing length fits the courier's hours to a hair.",
+            "uk": "Лічите по-чабанськи, четвірками із зарубкою. Нестача сходиться з гінцевими годинами тютілька в тютільку."
+          },
+          "bad": {
+            "en": "A real sheep joins the sum. You arrive at more road than there was before anybody touched it.",
+            "uk": "У лік втручається справжня вівця. Виходить, що дороги тепер більше, ніж до всяких пересувань."
+          }
+        },
+        {
+          "label": {
+            "en": "Ask the old man what else he can do",
+            "uk": "Спитати діда, до чого він ще здатен"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "Sitting, anything. He can carve a number into stone so clean that the lower village still sends for him.",
+            "uk": "Сидячи, до чого завгодно. Цифру на камені витеше так чисто, що по нього й досі шлють із долішнього села."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The master of the post rides up, pleased with himself, to catch the courier on a horse. He finds a man on foot, an old man in flannel and you. “Well?” he says. “Who is cheating me?”",
+      "uk": "Під'їжджає хазяїн пошти, вдоволений, що зараз упіймає гінця верхи. А застає пішого парубка, діда у фланелі та вас. «Ну?» каже. «Хто тут мене дурить?»"
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Plan the stones back with the old man as overseer",
+          "uk": "Вернути камені на місця, а діда в наглядачі"
+        },
+        "kind": "risk",
+        "approach": "tactics"
+      },
+      {
+        "label": {
+          "en": "Give the courier a written measure",
+          "uk": "Дати гінцеві письмовий обмір дороги"
+        },
+        "kind": "safe"
+      },
+      {
+        "label": {
+          "en": "Charge the old man to hold your tongues",
+          "uk": "Узяти з діда плату за мовчання"
+        },
+        "kind": "dark"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The master sees that a mender who sits and measures is cheaper than a lawsuit. Young backs carry the stones home while the old man points with his pipe. The courier, cleared, pays you out of his late wages.",
+      "uk": "Хазяїн тямить, що шляховик, який сидить і міряє, дешевший за позов. Молоді спини тягнуть камені додому, а дід показує люлькою, куди. Обілений гонець платить вам із затриманої платні."
+    },
+    "part": {
+      "en": "The master reads the measure, frowns at the stones and says he will have them looked at some day. The courier keeps his place and his good name for the most part. He gives you what he can spare.",
+      "uk": "Хазяїн читає обмір, косить на камені й обіцяє колись їх перевірити. Гонець лишається при службі й майже при доброму імені. Віддає вам, скільки може відірвати від себе."
+    },
+    "fail": {
+      "en": "Your account of it gets longer than the road ever was. The master hears only that stones walk, calls it the tallest tale yet, and docks the courier for bringing friends.",
+      "uk": "Ваша оповідь виходить довшою за весь шлях. Хазяїн чує одне, що камені ходять, називає це найбільшою брехнею року й штрафує гінця за таких приятелів."
+    },
+    "dark": {
+      "en": "The old man unties a knotted rag and counts his burying money into your palm. The courier watches him do it, shoulders his bag and runs on without a goodbye, a liar in his master's eyes.",
+      "uk": "Дід розв'язує вузлик і відлічує вам у долоню гроші, відкладені на похорон. Гонець дивиться на це, закидає торбу й біжить не попрощавшись, брехуном у хазяйських очах."
+    },
+    "refused": {
+      "en": "He thanks you doubtfully and sets off. Far down the road you see him reach the next stone much too soon and stop to glare at it.",
+      "uk": "Він непевно дякує й рушає. Здалеку видно, як добігає до наступного каменя надто швидко й спиняється, щоб зміряти його лютим поглядом."
+    }
+  }
+}

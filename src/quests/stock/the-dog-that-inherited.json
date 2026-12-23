@@ -1,0 +1,340 @@
+{
+  "id": "the-dog-that-inherited",
+  "size": "adventure",
+  "doors": [
+    "board"
+  ],
+  "title": {
+    "en": "The heir with four paws",
+    "uk": "Спадкоємець на чотирьох лапах"
+  },
+  "asker": {
+    "en": "A housekeeper with a silver dish",
+    "uk": "Ключниця зі срібною мискою"
+  },
+  "trouble": {
+    "en": "My late mistress left the house to her old lapdog, for as long as it breathes. Now her kin have moved in with all their trunks, and they are so very kind to him. Stand by me before he dies of kindness.",
+    "uk": "Покійна пані відписала дім своєму старому песикові, поки той дихає. Тепер родина наїхала з усіма скринями, і всі такі до нього ласкаві. Постійте за мене, доки його не залюбили на смерть."
+  },
+  "truth": {
+    "en": "The old dog died a while ago. The housekeeper put a young one in his place, for with the dog gone the whole household would lose its roof.",
+    "uk": "Старий пес уже давно здох. Ключниця підклала на його місце молодого, бо без песика всі домашні лишилися б без даху над головою."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The lapdog lies on the best cushion and chews the fringe. Around him an aunt, two cousins and a nephew hold out sweets of doubtful make. The dog is supposed to be very old, deaf and grumpy. He has just caught a fly.",
+        "uk": "Песик розлігся на найкращій подушці й жує торочки. Довкола тітка, два кузени й племінник простягають йому ласощі підозрілого вигляду. Пес нібито прадавній, глухий і буркотливий. Щойно він упіймав муху."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Look over his teeth and paws",
+            "uk": "Оглянути йому зуби й лапи"
+          },
+          "approach": "hunting",
+          "stake": "wound",
+          "gives": "clue",
+          "risks": "noticed",
+          "good": {
+            "en": "White teeth, every one, and pads as soft as new dough. If this is a great age, it is wearing well.",
+            "uk": "Зуби білі, всі до одного, подушечки на лапах м'які, як свіже тісто. Як на таку старість, зберігся дід чудово."
+          },
+          "bad": {
+            "en": "He bites with great vigour. The aunt remarks loudly that strangers are being rough with the heir.",
+            "uk": "Він хапає вас зубами напрочуд жваво. Тітка гучно зауважує, що чужі люди шарпають спадкоємця."
+          }
+        },
+        {
+          "label": {
+            "en": "Frown the sweets away from his nose",
+            "uk": "Відігнати ласощі грізним поглядом"
+          },
+          "approach": "intimidation",
+          "stake": "standing",
+          "gives": "owed",
+          "risks": "sour",
+          "good": {
+            "en": "Three hands go behind three backs. The housekeeper carries off the plate and squeezes your sleeve in passing.",
+            "uk": "Три руки ховаються за три спини. Ключниця забирає таріль і мимохідь вдячно смикає вас за рукав."
+          },
+          "bad": {
+            "en": "The aunt has frowned down better than you. She feeds him a plum cake without blinking.",
+            "uk": "Тітка переглядала й не таких. Не кліпнувши, вона згодовує песикові пундик зі сливою."
+          }
+        },
+        {
+          "label": {
+            "en": "Say that wills are for the notary",
+            "uk": "Відказати, що заповіти то нотарський клопіт"
+          },
+          "refuse": true
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The nephew, a quiet one with a cold, catches you in the passage. His old habit was to call the dog by whistling two notes. This morning the dog did not stir, then ran to the sound of a spoon.",
+        "uk": "У сінях вас переймає племінник, тихий і шморгатий. Він змалку кликав песика свистом на два тони. Сьогодні той і вухом не повів, зате прожогом кинувся на брязкіт ложки."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Ask him what else does not fit",
+            "uk": "Спитати, що ще не сходиться"
+          },
+          "approach": "oratory",
+          "stake": "time",
+          "gives": "heard",
+          "risks": "suspected",
+          "good": {
+            "en": "The old one hated the stairs and would be carried. This one takes them in threes. He has said nothing, because where would the cook go?",
+            "uk": "Старий не терпів сходів і вимагав, щоб носили. Цей перестрибує по три приступки. Племінник мовчить, бо куди тоді кухарці?"
+          },
+          "bad": {
+            "en": "He thinks you mean to sell him to the aunt and remembers, all at once, that he has a cold.",
+            "uk": "Йому здається, що ви хочете видати його тітці, і він раптом згадує про свій нежить."
+          }
+        },
+        {
+          "label": {
+            "en": "Whistle the two notes yourself",
+            "uk": "Самим засвистати на два тони"
+          },
+          "stake": "time",
+          "gives": "wary",
+          "good": {
+            "en": "The dog stays busy with a slipper. The housekeeper, though, comes out white, holding her apron, and looks toward the garden.",
+            "uk": "Песик і далі воює з капцем. Зате ключниця вибігає біла, мне фартух і мимоволі зиркає в садок."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At night the house creaks with people not sleeping. A cousin in a nightcap tiptoes to the kitchen with a twist of paper. Upstairs the housekeeper's door opens too, and soft steps go down to the garden.",
+        "uk": "Уночі дім порипує від тих, кому не спиться. Кузен у нічному ковпаку навшпиньки суне на кухню з паперовим фунтиком. Нагорі рипають і двері ключниці, і тихі кроки спускаються в садок."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Catch the cousin over the dish",
+            "uk": "Заскочити кузена над мискою"
+          },
+          "approach": "stealth",
+          "stake": "standing",
+          "gives": "won",
+          "risks": "noticed",
+          "good": {
+            "en": "His paper holds sleeping herbs: he means the heir to nap through the notary. He signs a note of shame in a shaking hand.",
+            "uk": "У фунтику сонне зілля: хотів, щоб спадкоємець проспав увесь огляд. Тремтячою рукою він пише покаянну записку."
+          },
+          "bad": {
+            "en": "You meet the bread crock in the dark. The whole house comes down with candles, and the cousin is “fetching water”.",
+            "uk": "У пітьмі ви стрічаєте макітру. Збігається весь дім зі свічками, а кузен, виявляється, «ходив по воду»."
+          }
+        },
+        {
+          "label": {
+            "en": "Sit by the garden door till dawn",
+            "uk": "Просидіти коло дверей у садок до світанку"
+          },
+          "stake": "time",
+          "gives": "lead",
+          "good": {
+            "en": "All stays quiet. Near morning the housekeeper passes with earth on her hem and wishes you a very bright good day.",
+            "uk": "Усю ніч тихо. Під ранок повз вас проходить ключниця із землею на подолі й занадто весело бажає доброго дня."
+          }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Behind the garden shed there is a small mound with a ring of white pebbles, and on it an old collar worn thin. The housekeeper finds you there. “Seven people eat from that dish,” she says.",
+        "uk": "За повіткою невеликий горбик, обкладений білими камінцями, а на ньому витертий старий нашийник. Там вас і застає ключниця. «З тієї миски, вважайте, семеро душ їсть», каже вона."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Say the proper words over the grave",
+            "uk": "Проказати над горбиком належні слова"
+          },
+          "approach": "rites",
+          "stake": "time",
+          "gives": "honest",
+          "risks": "shaken",
+          "good": {
+            "en": "She weeps at last, having had nobody to do it with. Then she tells you which habits the new one still lacks.",
+            "uk": "Вона нарешті плаче, бо досі не мала з ким. А тоді перелічує, яких звичок новому ще бракує."
+          },
+          "bad": {
+            "en": "Out come the words meant for a grandfather. She stares, and then stares at the shed window, where a curtain moved.",
+            "uk": "У вас виходить поминання за дідом. Вона витріщається, а тоді переводить погляд на віконце, де гойднулася фіранка."
+          }
+        },
+        {
+          "label": {
+            "en": "Promise to teach the pup to be old",
+            "uk": "Пообіцяти навчити цуцика старіти"
+          },
+          "stake": "time",
+          "gives": "deal",
+          "good": {
+            "en": "Together you teach him to frown at the stairs and to sigh. He manages one sigh and eats the lesson's rusk.",
+            "uk": "Ви вдвох вчите його косо дивитися на сходи й тяжко зітхати. Зітхає він раз і з'їдає навчальний сухар."
+          }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Over breakfast the aunt announces that the dog looks younger every week. She says it smiling, over her glasses, to the housekeeper, who pours tea on the cloth and does not notice.",
+        "uk": "За сніданком тітка повідомляє, що песик щотижня молодшає. Каже це з усмішкою, поверх окулярів, просто до ключниці, а та ллє чай на скатертину й не помічає."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Credit the youth to good broth",
+            "uk": "Пояснити молодість добрим бульйоном"
+          },
+          "approach": "deceit",
+          "stake": "standing",
+          "gives": "deal",
+          "risks": "suspected",
+          "good": {
+            "en": "The aunt writes the recipe down for herself. The housekeeper mops the cloth and breathes again.",
+            "uk": "Тітка записує собі рецепт. Ключниця витирає скатертину й знову починає дихати."
+          },
+          "bad": {
+            "en": "“Then give me a bowl,” says the aunt, and there is no broth. There has not been any for days.",
+            "uk": "«То налийте й мені», каже тітка, а бульйону нема. І давненько не було."
+          }
+        },
+        {
+          "label": {
+            "en": "Have the nephew vouch for the dog",
+            "uk": "Умовити племінника поручитися за пса"
+          },
+          "needs": "heard",
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "Very red, he declares it is the same dear beast, sneezes, and will not look anyone in the face.",
+            "uk": "Геть буряковий, він заявляє, що це той самий любий звір, чхає і нікому не дивиться в очі."
+          }
+        },
+        {
+          "label": {
+            "en": "Change the subject to the silver spoons",
+            "uk": "Перевести мову на срібні ложки"
+          },
+          "stake": "time",
+          "gives": "wary",
+          "good": {
+            "en": "A count is demanded. One spoon turns up in a cousin's boot, and youth is forgotten for the morning.",
+            "uk": "Вимагають перелічити. Одна ложка знаходиться в кузеновому чоботі, і про молодість до обіду забуто."
+          }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The notary arrives with a leather case and a list from the late lady: the heir is to know his name, hate the postman and fear the broom. He sharpens a quill and asks for a broom.",
+        "uk": "Прибуває нотар зі шкіряною текою й переліком од покійниці: спадкоємець має озиватися на ім'я, ненавидіти листоношу й боятися віника. Він гострить перо й просить принести віник."
+      },
+      "options": [
+        {
+          "label": {
+            "en": "Stand behind the notary with a sausage",
+            "uk": "Стати за нотарем із ковбасою в рукаві"
+          },
+          "approach": "deceit",
+          "stake": "time",
+          "gives": "won",
+          "risks": "suspected",
+          "good": {
+            "en": "The heir answers to his name with a look of deep devotion. The notary ticks the first line and is moved.",
+            "uk": "Спадкоємець відгукується на ім'я палким, відданим поглядом. Нотар ставить першу позначку й розчулюється."
+          },
+          "bad": {
+            "en": "The sausage leaves your sleeve by itself, with the dog attached. The notary writes something long.",
+            "uk": "Ковбаса вислизає з рукава разом із песиком, що на ній повис. Нотар пише щось довге."
+          }
+        },
+        {
+          "label": {
+            "en": "Point out what the list leaves unsaid",
+            "uk": "Вказати, чого в переліку не сказано"
+          },
+          "approach": "lore",
+          "stake": "time",
+          "gives": "clue",
+          "risks": "sour",
+          "good": {
+            "en": "Nowhere does it ask for age. An heir must be her dog, and a dog is hers if she or her household names him so.",
+            "uk": "Про вік там ані слова. Спадкоємцем є пес покійної, а пес покійної той, кого цим ім'ям кличуть вона чи її домашні."
+          },
+          "bad": {
+            "en": "The notary has read more clauses than you have eaten dinners, and says so at dinner length.",
+            "uk": "Нотар прочитав більше пунктів, ніж ви з'їли обідів, і розповідає про це довго, як обідає."
+          }
+        },
+        {
+          "label": {
+            "en": "Set the nephew to hold the broom",
+            "uk": "Дати віник у руки племінникові"
+          },
+          "stake": "time",
+          "gives": "ally",
+          "good": {
+            "en": "The dog adores the nephew and charges the broom with joy. The notary debates whether joy counts as fear.",
+            "uk": "Пес обожнює племінника й радісно кидається на віник. Нотар сушить голову, чи радість зараховується за страх."
+          }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The notary puts down his quill and looks over the family. The aunt holds her plum cake, the cook holds the doorframe, and the dog rolls on his back in the middle of the carpet. Something must be said now.",
+      "uk": "Нотар відкладає перо й обводить очима родину. Тітка стискає пундик, кухарка тримається за одвірок, а пес качається на спині посеред килима. Саме час щось сказати."
+    },
+    "options": [
+      {
+        "label": {
+          "en": "Swear him in by the old custom of the house",
+          "uk": "Ввести пса в права за звичаєм дому"
+        },
+        "kind": "risk",
+        "approach": "rites"
+      },
+      {
+        "label": {
+          "en": "Own up and bargain for the servants' rooms",
+          "uk": "Признатися й виторгувати кутки для челяді"
+        },
+        "kind": "safe"
+      }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Each servant lays a hand on the little head and calls him by the old name. The notary cannot argue with a household and seals the paper. The aunt leaves with her trunks, and the housekeeper pays you out of the dish money.",
+      "uk": "Кожен із челяді кладе долоню на голівку й гукає його давньою кличкою. Проти всього дому нотареві нема чого сказати, і він ставить печатку. Тітка виїжджає зі скринями, а ключниця платить вам із мискових грошей."
+    },
+    "part": {
+      "en": "The house is shared out in a long, sour afternoon. The servants keep the back rooms and their places, the dog keeps the cushion, and the aunt takes the mirrors. The housekeeper gives you what the tea tin holds.",
+      "uk": "Дім ділять усе довге кисле пообіддя. Челяді лишають задні кімнати й службу, песикові подушку, а тітка забирає дзеркала. Ключниця витрушує вам усе з бляшанки з-під чаю."
+    },
+    "fail": {
+      "en": "Halfway through, the dog fetches the old collar from the garden and lays it at the notary's feet. Silence. By evening the trunks are unpacked for good and the servants' bundles stand by the gate.",
+      "uk": "Посеред урочистої хвилини пес притягає із садка старий нашийник і кладе нотареві під ноги. Тиша. До вечора родина розпаковує скрині вже назавжди, а біля хвіртки стоять клунки челяді."
+    },
+    "refused": {
+      "en": "As you go, the aunt is warming something in a little pan and calling the dear creature in a voice like syrup. He comes at a gallop.",
+      "uk": "Коли ви йдете, тітка щось підігріває в маленькому рондельку й медовим голосом кличе любе створіння. Те мчить навзаводи."
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "the-runaway-from-the-sisters",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The sisters' runaway", "uk": "Втікачка від сестер" },
+  "asker": { "en": "An old hospice sister on a mule", "uk": "Стара шпитальна сестра на мулі" },
+  "trouble": {
+    "en": "Our girl ran from the hospice before dawn. We raised her from a foundling. She has gone after a man who lied to us about who he is. Bring her back before she marries a lie.",
+    "uk": "Наша дівчина втекла зі шпиталю ще до світанку. Ми прийняли її підкидьком і виростили. Вона побігла за чоловіком, який збрехав нам, хто він такий. Поверніть її, поки вона не вийшла заміж за брехню."
+  },
+  "truth": {
+    "en": "The girl knows exactly who he is. He lied to the sisters, not to her: he called himself a cartwright with a workshop, being a poor carter's hand, since they would never give her to a poor man.",
+    "uk": "Дівчина добре знає, хто він. Збрехав він сестрам, а не їй: назвався стельмахом із власною майстернею, хоч насправді наймит у візника, бо за бідного сестри її не віддали б."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "An old sister in grey sits very straight on a mule in the road and stops you with a raised hand. Their girl ran off before dawn, she says. A foundling they raised and taught letters and bandaging. Gone after a man who told the sisters he was a cartwright with his own workshop. There is no such workshop: the sisters asked.",
+        "uk": "Посеред дороги на мулі дуже рівно сидить стара сестра в сірому й зупиняє вас піднятою рукою. Їхня дівчина втекла перед світанком, каже вона. Підкинута дитина, яку вони виростили й навчили грамоти та перев'язок. Побігла за чоловіком, що назвався сестрам стельмахом із власною майстернею. Нема ніякої майстерні: сестри питали."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what the girl took with her", "uk": "Спитати, що дівчина взяла з собою" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Her other dress, her bandage roll, and the sisters' old needle case, which the sister mentions twice. Not a single coin, though the box stood open.", "uk": "Другу сукню, сувій бинтів і стару сестринську голківницю, про яку сестра згадує двічі. Жодної монети, хоч скринька стояла відчинена." }
+        },
+        {
+          "label": { "en": "Track a girl on foot along the road", "uk": "Вистежити на дорозі пішу дівчину" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Small boots, a quick stride, no stumbling: she knew where she was going. At the crossroads the prints turn off towards the carters' inn.", "uk": "Маленькі чобітки, швидкий крок, ні разу не спіткнулася: знала, куди йде. На роздоріжжі сліди звертають до заїзду візників." },
+          "bad": { "en": "You track a girl for a long hour and catch up with a goose girl, who is very much offended.", "uk": "Цілу довгу годину ви вистежуєте дівчину й наздоганяєте гусятницю, яка дуже ображається." }
+        },
+        { "label": { "en": "Say the girl is grown and ride on", "uk": "Сказати, що дівчина доросла, і йти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The carters' inn is all wheels and shouting. The man is easy to find, and he is no cartwright: he is the lowest hand in the yard, greasing axles with his sleeves rolled up. He sees the grey sister on her mule and goes red to the roots of his hair. The girl is nowhere in sight.",
+        "uk": "У заїзді візників самі колеса й гамір. Чоловіка знайти легко, і він ніякий не стельмах: найменший наймит у дворі, змащує осі, закасавши рукави. Він бачить сестру в сірому на мулі й червоніє до коренів волосся. Дівчини ніде не видно."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him straight why he lied", "uk": "Прямо спитати, навіщо він брехав" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "“Because they'd have turned me away at the gate,” he says, and goes on greasing. “Two hands and a mule that isn't mine. Would you give a girl to that?”", "uk": "«Бо мене б від воріт завернули», каже він і мастить далі. «Двоє рук і чужий мул. Ви б за таке дівчину віддали?»" },
+          "bad": { "en": "He drops the grease pot and mutters about work, and the yard master tells you to stop bothering his people.", "uk": "Він упускає горщик із мастилом, бурмоче щось про роботу, а хазяїн двору велить вам не чіплятися до його людей." }
+        },
+        {
+          "label": { "en": "Get the carters talking about him", "uk": "Розговорити візників про нього" },
+          "approach": "oratory", "stake": "time", "gives": "clue",
+          "good": { "en": "The carters shrug: works hard, drinks little, sends half his pay to his mother. He once claimed he could read, and could not. He is learning now, from someone.", "uk": "Візники знизують плечима: роботящий, п'є мало, половину платні шле матері. Якось казав, що вміє читати, а не вмів. Тепер учиться, у когось." },
+          "bad": { "en": "They tell you a great deal about a great many people, none of it true. You come away knowing the carters better than the man.", "uk": "Вам розповідають силу всього про силу людей, і все неправда. Ви йдете, знаючи візників краще, ніж того чоловіка." }
+        },
+        {
+          "label": { "en": "Wait by the gate to see who comes", "uk": "Почекати біля воріт, хто прийде" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "You wait until you know every carter's horse by name. The young man keeps glancing at the gate as well, which tells you who he is waiting for.", "uk": "Ви чекаєте так довго, що знаєте вже на ім'я кожного візникового коня. Хлопець теж раз у раз поглядає на ворота, і стає ясно, кого він чекає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The girl comes in at the gate with a basket of bread for him, sees the mule, and stops. The sister on the mule, the young man with grease on his hands, the girl between: nobody moves. Then the girl says, quite calmly, that she knew all along. He told her the truth the first evening. It was the sisters he lied to, and she let him.",
+        "uk": "У ворота заходить дівчина з кошиком хліба для нього, бачить мула й завмирає. Сестра на мулі, хлопець із мастилом на руках, дівчина посередині: ніхто не рухається. А тоді дівчина зовсім спокійно каже, що знала все від початку. Він сказав їй правду першого ж вечора. Збрехав він сестрам, і вона йому дозволила."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the girl why she ran instead of asking", "uk": "Спитати дівчину, чому втекла, а не попросила" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "Because they would have said no, she says, kindly and terribly, the way they once said no to this very sister. On the mule the sister shuts her eyes.", "uk": "Бо вони сказали б «ні», каже вона, лагідно й страшно, так само, як колись сказали «ні» цій самій сестрі. На мулі сестра заплющує очі." }
+        },
+        {
+          "label": { "en": "Help the sister down and leave the two of them alone", "uk": "Допомогти сестрі злізти й лишити їх удвох" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "She takes your hand to climb down and walks with the girl to the well. You cannot hear them. You can see the girl's hands talking.", "uk": "Вона спирається на вашу руку, злазить і йде з дівчиною до криниці. Чути їх не можна. Видно тільки, як говорять дівочі руки." },
+          "bad": { "en": "The sister will not be managed, least of all off her mule. The girl takes the young man's arm instead, and the gap between them widens.", "uk": "Сестрою командувати не можна, а знімати її з мула й поготів. Дівчина бере під руку хлопця, і відстань між ними тільки більшає." }
+        }
+      ]
+    },
+    {
+      "only_if": "rift",
+      "scene": {
+        "en": "The sister has turned her mule for home and called the girl to follow, this instant. The girl does not move. The young man looks from one to the other as if he would rather be an axle. The mule, for its part, wants to go nowhere at all.",
+        "uk": "Сестра завернула мула додому й гукає дівчину йти за нею, негайно. Дівчина не рухається. Хлопець переводить очі з однієї на другу з таким виглядом, наче волів би бути віссю. А мул, зі свого боку, не хоче йти взагалі нікуди."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the mule's bridle and hold it", "uk": "Перехопити мула за вуздечку" },
+          "approach": "taming", "stake": "wound", "gives": "opened",
+          "good": { "en": "The mule leans its whole head on your shoulder and sighs. Since it has stopped, the sister has to stop as well.", "uk": "Мул кладе вам на плече всю голову й зітхає. Раз він спинився, то мусить спинитися й сестра." },
+          "bad": { "en": "The mule takes your fingers for something to eat. You let go, and it stands there all the same, out of spite.", "uk": "Мул вирішує, що ваші пальці то їжа. Ви відпускаєте, а він однаково стоїть, на зло всім." }
+        },
+        {
+          "label": { "en": "Let them have it out in the yard", "uk": "Дати їм висловитися просто у дворі" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "It is loud, and the carters listen without shame. When it is over, both women are hoarse, and neither has left.", "uk": "Виходить гучно, і візники слухають без жодного сорому. Коли все скінчилося, обидві охрипли, але жодна не пішла." }
+        },
+        {
+          "label": { "en": "Tell the sister what the carters say of him", "uk": "Переказати сестрі, що кажуть про нього візники" },
+          "stake": "time", "gives": "deal", "needs": "clue",
+          "good": { "en": "Hard work, little drink, half his pay to his mother. The sister listens with her lips pressed tight, and does not ride off.", "uk": "Роботящий, п'є мало, половину платні матері. Сестра слухає, стиснувши губи, і нікуди не їде." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last the sister says what she fears. Not poverty: she has lived on less. The lie. A man who lies to get a girl will lie to keep her, or to leave her. The young man hears it and stands very still. The girl looks at him and waits, as if she had always known this moment would come.",
+        "uk": "Нарешті сестра каже, чого боїться. Не бідності: вона й на меншому жила. Брехні. Хто бреше, щоб дівчину взяти, той брехатиме, щоб утримати чи покинути. Хлопець це чує й стоїть непорушно. Дівчина дивиться на нього й чекає, наче давно знала, що ця мить настане."
+      },
+      "options": [
+        {
+          "label": { "en": "Have him swear the truth by the old custom", "uk": "Хай поклянеться правдою за давнім звичаєм" },
+          "approach": "rites", "stake": "standing", "gives": "won", "risks": "shaken",
+          "good": { "en": "He kneels in the grease and says it all: his trade, his pay, his mother, the mule that is not his. The sister hears every word as if it were a confession.", "uk": "Він стає на коліна просто в мастило й каже все: яке в нього ремесло, яка платня, мати, мул, що не його. Сестра слухає кожне слово, мов сповідь." },
+          "bad": { "en": "He muddles the old words, and the sister corrects him, coldly. The carters watching it laugh out loud.", "uk": "Він плутає давні слова, і сестра холодно його виправляє. Візники, що дивляться, регочуть уголос." }
+        },
+        {
+          "label": { "en": "Buy him a clean shirt for the occasion", "uk": "Купити йому чисту сорочку з такої нагоди" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "In a clean shirt he looks like a man who might one day own a workshop. The sister notices, and pretends she has not.", "uk": "У чистій сорочці він схожий на чоловіка, що колись таки матиме майстерню. Сестра це помічає й удає, ніби ні." }
+        },
+        {
+          "label": { "en": "Tell the sister of the first lie you ever told", "uk": "Розповісти сестрі про свою першу брехню" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She listens, and her mouth softens at one corner. “Everybody lies once,” she says. “It is the second time I watch for.”", "uk": "Вона слухає, і кутик її рота м'якшає. «Раз бреше кожен», каже вона. «Я пильную, чи буде другий»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "It is getting late, the mule is restless, and the sister must ride back tonight, with the girl or without her. The young man has asked for her blessing, properly this time. In the yard every carter is pretending to grease something.",
+      "uk": "Уже пізно, мул нудьгує, а сестрі треба вертатися ще сьогодні, з дівчиною чи без неї. Хлопець попросив у неї благословення, цього разу як годиться. У дворі кожен візник удає, що щось змащує."
+    },
+    "options": [
+      { "label": { "en": "Win the sister's blessing for them", "uk": "Виблагати для них сестрине благословення" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Let the girl stay, with a promise to write", "uk": "Хай дівчина лишається, а писати обіцяє" }, "kind": "safe" },
+      { "label": { "en": "Take the sister's reward and haul the girl back", "uk": "Узяти в сестри винагороду й силоміць вернути дівчину" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "She gives it, gruffly, and makes him promise to learn his letters properly, from the girl. Then she tells the girl to keep the needle case, which was never taken, it seems, but a gift nobody had said aloud. She pays you from the hospice box, more than she meant to.", "uk": "Вона благословляє, бурчачи, і бере з хлопця слово, що він як слід вивчить грамоту, у дівчини. А тоді каже дівчині лишити собі голківницю: її, виявляється, ніхто не крав, це був дарунок, про який просто ніхто не сказав уголос. Вона платить вам зі шпитальної скриньки, більше, ніж збиралася." },
+    "part": { "en": "The girl stays, the sister rides home alone, and between them lies a promise of letters that may or may not be written. The sister pays you a little, for finding her at least. The young man waves after the mule for a long time.", "uk": "Дівчина лишається, сестра їде додому сама, і між ними обіцянка листів, які, може, напишуться, а може, й ні. Сестра дає вам небагато, бодай за те, що знайшли. Хлопець довго махає услід мулові." },
+    "fail": { "en": "Something is said that cannot be unsaid, by the sister or by the girl, it hardly matters which. The sister rides off without looking back. The girl weeps on the young man's greasy shoulder, and the carters stop pretending to work.", "uk": "Хтось каже те, чого вже не забереш, сестра чи дівчина, не так і важливо. Сестра їде геть, не озираючись. Дівчина плаче на замащеному плечі хлопця, а візники вже й не вдають, що працюють." },
+    "dark": { "en": "The sister pays well, and you lift the girl up behind her on the mule while the carters hold the young man back. The girl does not cry. She looks at you all the way out of the yard. Nobody at this inn will serve you again.", "uk": "Сестра платить добре, і ви садите дівчину на мула позад неї, поки візники тримають хлопця. Дівчина не плаче. Вона дивиться на вас, аж поки не виїжджає з двору. У цьому заїзді вас більше не обслужать." },
+    "refused": { "en": "For a while longer the sister sits on her mule in the road, very straight. Then she turns it towards the crossroads, alone.", "uk": "Сестра ще якийсь час сидить на мулі посеред дороги, дуже рівно. А тоді сама завертає його до роздоріжжя." }
+  }
+}

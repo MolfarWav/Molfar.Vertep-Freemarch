@@ -10,6 +10,7 @@ export type Bot = { emptyDays: number; maxEmptyDays: number; fights: number; pay
 function choose(st: any, style: BotStyle): string {
   if (st.pause.kind === "traveller") return "talk";
   if (st.pause.kind === "site") return "explore";
+  if (st.pause.kind === "guest") return "accept";
   if (st.pause.kind === "quest") return "pass"; // the bot plays no text quests
   if (style === "brawler") return st.pause.kind === "raid" ? "defend" : "fight";
   if (st.pause.kind === "raid") return st.party.hp >= 4 ? "defend" : "hide";
@@ -59,8 +60,14 @@ function errand(st: any, grid: any) {
   const town = L.placeById(st, st.guild.place);
   const atTown = p.at[0] === town.x && p.at[1] === town.y;
   const active = st.guild.board.filter((c: any) => c.taken);
+  if (st.escort) return; // the caravan leads
   if (active.length) {
     const c = active[0];
+    if (c.kind === "escort") {
+      if (!atTown) L.travelTo(st, grid, town.x, town.y);
+      else if (!(L.startEscort(st, grid, c.id) as any).ok) L.dropContract(st, c.id);
+      return;
+    }
     const target = L.placeById(st, c.target);
     // a lair is a spot of its own; a scout contract with a circle sends the bot to the circle's middle first, as a player
     // would, and on to the place once it stands there and has not seen it; a hidden place with no hint (an old save) is
@@ -95,7 +102,7 @@ function errand(st: any, grid: any) {
     if (best && L.travelTo(st, grid, best[0], best[1]).ok) return;
   }
   if (p.pts % 5 !== 0) p.wandered = false;
-  const rank: any = { scout: 0, carry: 1, tax: 1, clear: 2, remove: 3, quest: 4, hunt: 5 };
+  const rank: any = { scout: 0, carry: 1, tax: 1, clear: 2, remove: 3, quest: 4, hunt: 5, escort: 6 };
   if (process.env.BOT_FIRST && rank[process.env.BOT_FIRST] != null) rank[process.env.BOT_FIRST] = -1; // a check of one kind: the bot takes it before the others
   // the bot does not go underground and does not trade lots: dungeon contracts and hauls stay on the board for a person
   for (const c of st.guild.board.filter((x: any) => !x.taken && !x.done && !["survey", "delve", "haul"].includes(x.kind)).sort((x: any, y: any) => rank[x.kind] - rank[y.kind]).slice(0, 2)) L.takeContract(st, c.id);

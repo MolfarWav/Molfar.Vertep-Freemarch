@@ -1,0 +1,99 @@
+{
+  "id": "the-broken-plough",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The plough came back broken", "uk": "Плуг вернули зламаним" },
+  "asker": { "en": "A farmer with a bent ploughshare", "uk": "Хазяїн із погнутим лемешем" },
+  "trouble": {
+    "en": "I lent my plough to the neighbour, and it came back with the beam cracked and the share bent like a spoon. He swears it was like that already. I want it paid for, and I want him to say sorry.",
+    "uk": "Позичив сусідові плуг, а він вернув його з тріснутим грядилем і лемешем, зігнутим, як ложка. Божиться, що так і було. Хай заплатить, а ще хай перепросить."
+  },
+  "truth": {
+    "en": "The two farmers' sons raced the ploughs across the fallow at night, harnessed to the old mares, and struck a stone. Each boy keeps quiet, and each father blames the other.",
+    "uk": "Сини обох хазяїв уночі влаштували перегони плугами по толоці, запрягши старих кобил, і наскочили на камінь. Хлопці мовчать, а батьки звинувачують один одного."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The plough lies in the yard like a wounded beast. Over the fence the neighbour shrugs and goes on mending a basket, slowly, to show he is calm. The farmer's son sits on the woodpile, whittling a stick so hard that nothing is left of it.",
+        "uk": "Плуг лежить на подвір'ї, як поранена тварина. Через тин сусід знизує плечима й плете далі кошик, повільно, щоб усі бачили, який він спокійний. Хазяїнів син сидить на дровітні й так завзято стругає паличку, що від неї вже нічого не лишилося."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the plough over properly", "uk": "Як слід оглянути плуг" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The share is scraped bright by stone, and a rope has been tied to the beam where no rope belongs. Ploughs are not pulled like that. Sledges are.", "uk": "Леміш обдертий об камінь аж до блиску, а до грядиля прив'язано мотузку там, де її зроду не в'яжуть. Так плуг не тягнуть. Так тягнуть санчата." },
+          "bad": { "en": "You turn it this way and that until your back aches. A plough, broken. The farmer watches as if you had told him something new.", "uk": "Ви крутите його й так, і сяк, аж поки не заниє спина. Плуг. Зламаний. Хазяїн дивиться так, ніби ви сказали йому щось нове." }
+        },
+        {
+          "label": { "en": "Hear the neighbour out across the fence", "uk": "Вислухати сусіда через тин" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He never took it out of the shed, he says, he was waiting for the ground to dry. He swears it on his basket, and he does not swear lightly.", "uk": "Він, каже, навіть не виводив його з повітки, чекав, поки підсохне земля. І клянеться своїм кошиком, а для нього це неабищо." },
+          "bad": { "en": "He hears “you broke it” in every word and goes indoors. The basket stays on the fence, half done, like an insult.", "uk": "У кожному слові він чує «ти зламав» і йде до хати. Кошик лишається на тину недоплетений, як образа." }
+        },
+        { "label": { "en": "Say it is a matter for neighbours and leave", "uk": "Сказати, що це сусідська справа, й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the houses lies the fallow, and across it run two furrows side by side, straight as bowstrings, from the fences to an old pear tree and back. Halfway along, both swerve round a grey stone, and one does not quite make it. The neighbour's plough, it turns out, also has a fresh notch.",
+        "uk": "За хатами лежить толока, і по ній біжать дві борозни поруч, рівні, як тятиви, від тинів до старої груші й назад. Посередині обидві оминають сірий камінь, і одна не зовсім устигла. У сусідського плуга, як виявляється, теж свіжа щербина."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the furrows to where they start", "uk": "Пройти борознами до самого початку" },
+          "approach": "hunting", "stake": "wound", "gives": "truth", "risks": "tired",
+          "good": { "en": "By the fences the ground is churned by hooves and by two pairs of small bare feet. Somebody fell here and got up laughing; the print of an elbow says so.", "uk": "Біля тинів земля зрита копитами й двома парами малих босих ніг. Хтось тут упав і підвівся зі сміхом: так каже відбиток ліктя." },
+          "bad": { "en": "The stone that broke the plough tries for your toe as well. You find little else but a limp.", "uk": "Камінь, що зламав плуг, пробує й ваш палець на нозі. Нічого, крім кульгавості, ви тут не знаходите." }
+        },
+        {
+          "label": { "en": "Bet the boys that the neighbour's lad is faster", "uk": "Побитися з хлопцями об заклад, що сусідський швидший" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "noticed",
+          "good": { "en": "The farmer's son jumps off the woodpile. “Faster? I'd have had him by the pear tree, only the stone...” He shuts his mouth, but too late.", "uk": "Хазяїнів син зіскакує з дровітні. «Швидший? Та я б його обігнав коло груші, якби не камінь...» Він затуляє рота, але пізно." },
+          "bad": { "en": "The boy looks at you long and pityingly, as at grown-ups who are up to something. Then he goes off whistling.", "uk": "Хлопець довго й жалісно дивиться на вас, як на дорослих, що щось замишляють. Тоді йде собі, посвистуючи." }
+        },
+        {
+          "label": { "en": "Treat both boys to honey cakes and chat", "uk": "Почастувати обох хлопців медяниками й побалакати" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "With full mouths the boys argue about which mare is lazier. They are careful never to say why it matters.", "uk": "З повними ротами хлопці сперечаються, котра кобила лінивіша. І дуже пильнують, щоб не сказати, навіщо це знати." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The neighbour's son comes running, red to the ears. “You'd have had nobody! My mare was ahead from the start!” The two of them square up in the dust, then see both fathers at both fences, listening. Nobody breathes.",
+        "uk": "Прибігає сусідський син, червоний аж по вуха. «Ти б нікого не обігнав! Моя кобила від самого початку йшла попереду!» Обидва настовбурчуються в поросі, а тоді бачать обох батьків коло обох тинів. Ті слухають. Ніхто не дихає."
+      },
+      "options": [
+        {
+          "label": { "en": "Make the boys walk the race out for their fathers", "uk": "Звеліти хлопцям показати батькам свої перегони" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "They show it all, with whoops, up to the stone. One father snorts. The other turns away so that nobody sees him smile.", "uk": "Вони показують усе, з гиканням, аж до каменя. Один батько пирхає. Другий відвертається, щоб ніхто не бачив, як він усміхається." },
+          "bad": { "en": "Each boy tells it so that he won. Each father believes his own son. Now there are two quarrels instead of one.", "uk": "Кожен хлопець розповідає так, що переміг саме він. Кожен батько вірить своєму. Тепер сварок дві замість однієї." }
+        },
+        {
+          "label": { "en": "Promise the boys their fathers will not hear it from you", "uk": "Пообіцяти хлопцям, що батьки від вас нічого не почують" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "They look at each other and nod. Later, behind the shed, you hear them whisper about who should go first.", "uk": "Вони перезираються й кивають. Згодом за повіткою чути, як вони шепочуться, кому йти першим." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The farmer and the neighbour stand at the fence between them, each with an arm on the rails, as if the fence were the only thing holding them back. Behind them the boys have found something very interesting in the grass. The plough lies where it was.",
+      "uk": "Хазяїн і сусід стоять біля тину між подвір'ями, кожен сперся рукою на жердину, наче тільки тин їх і стримує. За їхніми спинами хлопці знайшли щось дуже цікаве в траві. Плуг лежить, де лежав."
+    },
+    "options": [
+      { "label": { "en": "Strike a bargain: the boys mend it with their own hands", "uk": "Домовитися: хлопці лагодять його власними руками" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Split the smith's bill between the two houses", "uk": "Поділити рахунок коваля між обома дворами" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The fathers look at their sons, then across the fence, and nobody shouts. The boys spend days at the smithy working the bellows, and the plough comes back straighter than before. The farmer pays you and adds that the neighbour may borrow it again, only with the old mares locked up.", "uk": "Батьки дивляться на синів, тоді один на одного, і вперше за день ніхто не кричить. Хлопці цілими днями дмуть міхи в кузні, і плуг вертається рівніший, ніж був. Хазяїн платить вам і додає, що сусід може знову позичити плуг, тільки кобил тепер замикатимуть." },
+    "part": { "en": "The smith gets his money from both yards, a little grudgingly from each. The fathers do not make it up, but they stop speaking through the fence. You are paid something for the trouble, and the boys look relieved for reasons of their own.", "uk": "Коваль дістає гроші з обох дворів, із кожного трохи неохоче. Батьки не миряться, але вже й не лаються через тин. Вам дещо платять за клопіт, а хлопці чомусь видихають із полегшею." },
+    "fail": { "en": "The bargain turns into a fight about whose boy started it, and the fence takes the worst of it. In the end the farmer pays the smith alone, the neighbour builds a higher fence, and nobody thanks you.", "uk": "Домовленість обертається бійкою за те, чий хлопець почав, і найбільше дістається тину. Зрештою хазяїн платить ковалеві сам, сусід ставить вищий паркан, а вам ніхто й не дякує." },
+    "refused": { "en": "As you go, the farmer starts telling the street what his neighbour is. The neighbour answers. The boys slip off to the fallow, as boys do.", "uk": "Поки ви йдете, хазяїн уже розповідає вулиці, хто такий його сусід. Сусід відповідає. Хлопці тим часом тихенько тікають на толоку, як і належить хлопцям." }
+  }
+}

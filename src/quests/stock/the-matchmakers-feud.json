@@ -1,0 +1,147 @@
+{
+  "id": "the-matchmakers-feud",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Two matchmakers at one door", "uk": "Двоє сватів під одними дверима" },
+  "asker": { "en": "A father hiding in the barn", "uk": "Батько, що сховався в клуні" },
+  "trouble": {
+    "en": "Two matchmakers promised my daughter to two families, and both came with bread and towels on the same morning. One lot sits on my porch, the other in my yard, and I am in the barn. Do something, I can't live in here.",
+    "uk": "Двоє сватів пообіцяли мою доньку двом родинам, і обидва прийшли з хлібом і рушниками того самого ранку. Одні сидять у мене на ґанку, другі посеред двору, а я в клуні. Зробіть щось, бо не жити ж мені тут."
+  },
+  "truth": {
+    "en": "The daughter arranged it herself: she sent word to both matchmakers so that both matches would collapse in shame. She means to marry the village herdsman, whom her family looks down on.",
+    "uk": "Донька все влаштувала сама: послала звістку обом сватам, щоб обидва сватання з ганьбою розвалилися. Вона хоче заміж за сільського пастуха, на якого її рідня дивиться згори."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two matchmakers with staffs, two loaves on two towels, two grooms. The miller's son wears a new hat and sweats under it. The rich farmer's nephew is counting the geese in the yard, perhaps as part of the dowry. A father's eye shines at a crack in the barn door. The daughter carries water round to everyone and seems the calmest person in the yard.",
+        "uk": "Двоє сватів із палицями, дві хлібини на двох рушниках, двоє женихів. Мельників син у новому капелюсі й пріє під ним. Небіж багатого хазяїна лічить гусей на подвір'ї, мабуть, як частину посагу. У щілині дверей клуні блищить батькове око. Донька розносить усім воду й здається найспокійнішою на цілому дворі."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask each matchmaker who sent for them", "uk": "Спитати кожного свата, хто їх кликав" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "Both say the same: a boy came running with word that the girl was willing and the family would not refuse. The same boy, the same words.", "uk": "Обидва кажуть те саме: прибіг хлопчак зі звісткою, що дівка згодна й родина не відмовить. Той самий хлопчак, ті самі слова." },
+          "bad": { "en": "Each takes the question as an insult to his staff. For a while the two matchmakers are united, against you.", "uk": "Кожен сприймає питання як образу своєї палиці. Якийсь час обидва свати заодно, проти вас." }
+        },
+        {
+          "label": { "en": "Count what each side has brought", "uk": "Порахувати, що принесла кожна сторона" },
+          "approach": "haggling", "stake": "time", "gives": "deal",
+          "good": { "en": "The bread and towels are equal to the last stitch. Neither side can claim it came better prepared, and both are quietly relieved.", "uk": "Хліб і рушники рівні до останнього стібка. Жодна сторона не може сказати, що прийшла краще готова, і обидві потай раді." },
+          "bad": { "en": "You count the nephew's geese twice and get two different numbers. The nephew corrects you, loudly, with a third.", "uk": "Ви двічі лічите гусей, і щоразу виходить інакше. Небіж голосно поправляє вас і називає третє число." }
+        },
+        { "label": { "en": "Leave the father in his barn", "uk": "Лишити батька в клуні" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The matchmakers argue whose word came first. One shows a ribbon the girl gave as a sign of yes. The other shows a kerchief given for the same. The girl says she gave nothing to anybody and smiles at her mother, who does not smile back. By the fence the messenger boy is eating something sticky.",
+        "uk": "Свати сперечаються, чиє слово було першим. Один показує стрічку, яку дівчина дала на знак згоди. Другий показує хустку, дану на те саме. Дівчина каже, що нікому нічого не давала, і всміхається до матері. Мати не всміхається. Коло тину хлопчак-посланець жує щось липке."
+      },
+      "options": [
+        {
+          "label": { "en": "Look closely at the ribbon and the kerchief", "uk": "Уважно роздивитися стрічку й хустку" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "Both smell faintly of sheep. The ribbon is the girl's and so is the kerchief, but both have hung for a good while in some sheepfold.", "uk": "Обидві пахнуть вівцями. І стрічка її, і хустка її, але обидві добряче повисіли десь у кошарі." },
+          "bad": { "en": "You sniff the kerchief at the wrong moment, and both matchmakers take it as a fresh insult.", "uk": "Ви нюхаєте хустку саме тоді, коли не слід, і обидва свати сприймають це як нову образу." }
+        },
+        {
+          "label": { "en": "Make the matchmakers swear on their staffs", "uk": "Змусити сватів присягнути на палицях" },
+          "approach": "rites", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "Both swear, and both mean it. Neither of them is lying: somebody lied to them both.", "uk": "Обидва присягають, і щиро. Жоден не бреше: збрехали обом." },
+          "bad": { "en": "One staff is older than the other, and that alone starts a new quarrel over whose custom is the proper one.", "uk": "Одна палиця старша за другу, і цього вистачає для нової сварки, чий звичай правильніший." }
+        },
+        {
+          "label": { "en": "Coax the messenger boy away from the fence", "uk": "Виманити хлопчака-посланця від тину" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "noticed",
+          "good": { "en": "Behind the woodpile he licks his fingers and whispers: the girl paid him in honey cakes to run to both matchmakers on the same day. Two cakes a run.", "uk": "За дровітнею він облизує пальці й шепоче: дівчина заплатила йому медяниками, щоб він збігав до обох сватів того самого дня. По два медяники за кожен раз." },
+          "bad": { "en": "The boy announces to the whole yard that the strangers are trying to lure him off. The mother takes him by the hand and keeps him.", "uk": "Хлопчак оголошує на весь двір, що чужі його кудись манять. Мати бере його за руку й більше не відпускає." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "Now that he has started, the boy would gladly go on: talking is almost as good as cake. The girl, he says, takes honey cakes to somebody else as well. Every day. He has watched it from the top of a haystack, and he knows where.",
+        "uk": "Хлопчак, як уже почав, охоче говорив би й далі: балачки майже такі ж солодкі, як медяник. Дівчина, каже, носить медяники ще комусь. Щодня. Він бачив це з копиці й знає куди."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him to show you where", "uk": "Попросити показати куди" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He points past the cowshed to the pasture, where a lanky man with a horn is mending a fence that needs no mending.", "uk": "Він показує за хлів, на пасовисько, де довготелесий чоловік із ріжком лагодить тин, який лагодити не треба." }
+        },
+        {
+          "label": { "en": "Promise him every cake at the wedding", "uk": "Пообіцяти йому всі медяники з весілля" },
+          "approach": "deceit", "stake": "standing", "gives": "ally", "risks": "suspected",
+          "good": { "en": "The boy weighs it up seriously and decides a wedding is worth more than a secret.", "uk": "Хлопчак серйозно зважує й вирішує, що весілля варте більше за таємницю." },
+          "bad": { "en": "“Whose wedding?” he asks. You cannot say, and he trots off to tell the matchmakers you are up to something.", "uk": "«А чиє весілля?» питає він. Ви не можете відповісти, і він біжить розповідати сватам, що ви щось замишляєте." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Meanwhile the grooms have found each other. The miller's son has taken off his hat, which is a bad sign, and the nephew has stopped counting geese, which is worse. Neither has ever said a word to the girl, but each is now ready to fight for her.",
+        "uk": "Тим часом женихи знайшли один одного. Мельників син зняв капелюха, а це поганий знак, а небіж перестав лічити гусей, і це ще гірше. Жоден із дівчиною зроду не перемовився й словом, але кожен уже готовий за неї битися."
+      },
+      "options": [
+        {
+          "label": { "en": "Get between them before hats fly", "uk": "Стати між ними, поки не полетіли капелюхи" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You take a shove from each and return none. By the time they notice, they are laughing at you and no longer want to fight each other.", "uk": "Ви приймаєте по штурханцю від кожного й жодного не повертаєте. Поки вони це помічають, уже сміються з вас і битися між собою перехотіли." },
+          "bad": { "en": "The hat flies anyway. So does the nephew's fist, and it is your ear that stops it.", "uk": "Капелюх таки летить. Летить і кулак небожа, і спиняє його ваше вухо." }
+        },
+        {
+          "label": { "en": "Get them talking about the girl", "uk": "Розговорити їх про дівчину" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Neither knows the colour of her eyes. Each thought the match was his mother's idea. Both are suddenly a good deal less eager.", "uk": "Жоден не знає, якого кольору в неї очі. Кожен думав, що сватання придумала його мати. Обидва раптом уже не так рвуться." },
+          "bad": { "en": "They decide you are after the girl yourselves, and for a moment you are the one thing they agree on.", "uk": "Вони вирішують, що ви самі задивилися на дівчину, і на мить ви єдине, в чому вони згодні." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Beyond the cowshed lies the pasture, and the herdsman is there: long, quiet, with a horn on a strap. He is mending a fence that is perfectly whole, as close to the house as a herdsman dares. When the girl's laugh carries over from the yard, he hits his own thumb.",
+        "uk": "За хлівом пасовисько, а там пастух, довгий і мовчазний, із ріжком на ремінці. Він лагодить зовсім цілий тин, якомога ближче до хати, наскільки пастух насмілюється. Коли з двору долинає дівочий сміх, він влучає молотком собі по пальцю."
+      },
+      "options": [
+        {
+          "label": { "en": "Help him drive the herd past the gate", "uk": "Допомогти йому прогнати череду повз ворота" },
+          "approach": "taming", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "The cows file past the gate slowly and with dignity, and every guest in the yard has to look at the herdsman for a while. He stands straighter than you expected.", "uk": "Корови проходять повз ворота повільно й поважно, і всі гості мусять якийсь час дивитися на пастуха. Він тримається рівніше, ніж ви думали." },
+          "bad": { "en": "One cow decides the yard is more interesting than the road. The matchmakers flee to the porch, loaves held high.", "uk": "Одна корова вирішує, що на подвір'ї цікавіше, ніж на дорозі. Свати тікають на ґанок, піднявши хлібини над головою." }
+        },
+        {
+          "label": { "en": "Hide by the fence and wait for the girl", "uk": "Сховатися біля тину й дочекатися дівчини" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "She comes with a cake in her apron and says only: “Not long now.” He says: “Your father will kill me.” She says: “He's in the barn.”", "uk": "Вона приходить із медяником у фартусі й каже тільки: «Уже недовго». Він каже: «Твій батько мене вб'є». Вона каже: «Він у клуні»." },
+          "bad": { "en": "A goose finds you before the girl does, and announces you to the whole pasture.", "uk": "Гуска знаходить вас раніше за дівчину й оголошує про вас на все пасовисько." }
+        },
+        {
+          "label": { "en": "Tell the herdsman that you know", "uk": "Сказати пастухові, що ви все знаєте" },
+          "stake": "standing", "gives": "deal", "needs": "truth",
+          "good": { "en": "He goes red, then white, then asks very seriously whether you think her father can be talked round.", "uk": "Він червоніє, тоді біліє, а тоді дуже серйозно питає, чи можна, на вашу думку, умовити її батька." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The father comes out of the barn at last, straw in his hair. On the porch sits a pumpkin, the old way of saying no, and nobody admits to putting it there. Two matchmakers, two loaves, two grooms, a herdsman at the fence and a daughter with an apron full of cakes. Everyone looks at the father, and the father looks at you.",
+      "uk": "Батько нарешті виходить із клуні, у волоссі солома. На ґанку стоїть гарбуз, по-старому знак відмови, і ніхто не признається, що його туди поставив. Двоє сватів, дві хлібини, двоє женихів, пастух коло тину й донька з повним фартухом медяників. Усі дивляться на батька, а батько на вас."
+    },
+    "options": [
+      { "label": { "en": "Talk the father round to the herdsman", "uk": "Умовити батька віддати її за пастуха" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Let her hand each a pumpkin, as custom has it", "uk": "Хай дасть гарбуза кожному, як велить звичай" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Send both matchmakers off and leave the rest to the family", "uk": "Спровадити обох сватів, а решту лишити родині" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The father looks long at the herdsman, and at his daughter, and last of all at the barn, where he has no wish to sit again. He says the herdsman may come to supper, which here means yes. The matchmakers leave with their loaves and their dignity. The father pays you as if you had arranged it all, and in a way you did.", "uk": "Батько довго дивиться на пастуха, тоді на доньку, тоді на клуню, де сидіти знову йому не хочеться. І каже, що пастух може прийти на вечерю, а тут це означає «так». Свати йдуть із хлібинами й гідністю. Батько платить вам так, наче це ви все влаштували, і почасти так воно й є." },
+    "part": { "en": "Both matchmakers leave, each telling the road it was the other's fault. The herdsman is not asked to supper, but the father nods to him over the fence. The girl gives you a honey cake and her father a little silver.", "uk": "Обидва свати йдуть, і кожен розповідає дорозі, що винен інший. Пастуха на вечерю не кличуть, але батько через тин йому киває. Дівчина дає вам медяника, а батько трохи срібла." },
+    "fail": { "en": "The quarrel rolls up the street and comes back with relatives. Before long both families are offended for good, the herdsman has been chased off and the girl has locked herself in the loft. The father goes back to his barn, and you go out of the gate unpaid.", "uk": "Сварка котиться вулицею й вертається з родичами. Невдовзі обидві родини ображені навіки, пастуха прогнали, а дівчина замкнулася на горищі. Батько повертається в клуню, а ви виходите з воріт без плати." },
+    "refused": { "en": "As you leave, a hand pulls the barn door shut from inside.", "uk": "Коли ви йдете, чиясь рука зсередини причиняє двері клуні." }
+  }
+}

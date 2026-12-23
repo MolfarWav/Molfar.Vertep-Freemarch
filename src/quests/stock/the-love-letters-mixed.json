@@ -1,0 +1,111 @@
+{
+  "id": "the-love-letters-mixed",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Three letters, one hand", "uk": "Три листи, одна рука" },
+  "asker": { "en": "A potter's shy apprentice", "uk": "Сором'язливий учень гончаря" },
+  "trouble": {
+    "en": "Would you carry this to the weaver's daughter in the next village? I'd go myself, but my legs stop at her gate. The scribe at the crossroads wrote it out fair. I only told him what to say. Mostly.",
+    "uk": "Віднесете це ткалевій доньці в сусіднє село? Я б і сам, але ноги стають якраз біля її воріт. Писар на роздоріжжі гарно все переписав. Я тільки казав йому, що писати. Ну, здебільшого."
+  },
+  "truth": {
+    "en": "The crossroads scribe wrote to the same girl for three lads in one evening and mixed up the letters. She thinks the potter's boy wrote all three and is fond of him for it.",
+    "uk": "Писар на роздоріжжі за один вечір писав тій самій дівчині від трьох хлопців і переплутав листи. Вона думає, що всі три написав гончарів учень, і він їй через це до вподоби."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The potter's apprentice holds out a folded letter as if it might bite. It is sealed with a thumbprint in clay, his own. It must go to the weaver's daughter in the next village, and he has a great many reasons why he cannot take it himself, every one of them about his knees.",
+        "uk": "Гончарів учень простягає складений лист так, ніби той кусається. Запечатаний він відбитком пальця в глині, його власним. Лист треба віднести ткалевій доньці в сусіднє село, і хлопець має купу причин, чому не може сам, і всі вони про його коліна."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him what he told the scribe to write", "uk": "Спитати, що саме він казав писарю" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "sour",
+          "good": { "en": "He goes red to the ears: about her laugh, which sounds like a jug being filled. And about nothing else, since the scribe charges by the line.", "uk": "Він червоніє до вух: про її сміх, схожий на те, як наливається глечик. І більше ні про що, бо писар бере за кожен рядок." },
+          "bad": { "en": "He forgets every word at once and tells you about kilns instead. You now know a great deal about kilns.", "uk": "Він одразу забуває всі слова й розповідає натомість про горни. Про горни ви тепер знаєте дуже багато." }
+        },
+        {
+          "label": { "en": "Lift the clay seal and read it on the way", "uk": "Підважити глиняну печатку й прочитати дорогою" },
+          "approach": "thievery", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The seal comes off whole. The letter is all about her braid and her mother's cabbage soup. Of a laugh, not a word.", "uk": "Печатка знімається ціла. У листі все про її косу та материн капусняк. Про сміх ані слова." },
+          "bad": { "en": "The clay crumbles in your fingers before you are out of sight. He watches you the way one looks at a cracked pot.", "uk": "Глина кришиться вам у пальцях, ще й за поворот не зайшли. Хлопець дивиться на вас, як на тріснутий горщик." }
+        },
+        { "label": { "en": "Tell him knees grow stronger with walking", "uk": "Сказати, що коліна від ходіння тільки міцнішають" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The weaver's daughter reads the letter at her gate and laughs. It really does sound like a jug. Then she takes two more from her apron: the same paper, the same curly hand. “He wrote me three,” she says, pleased. “Too shy to say it once, so he writes it thrice.” She means the potter's boy. The first one came with a clay bird.",
+        "uk": "Ткалева донька читає лист біля хвіртки й сміється. І справді, ніби глечик наливається. Тоді дістає з фартуха ще два: той самий папір, та сама кучерява рука. «Три мені написав», каже вона вдоволено. «Раз сказати соромиться, то пише тричі». Це вона про гончаревого учня. З першим листом прийшла глиняна пташка."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay the three letters side by side", "uk": "Розкласти всі три листи поруч" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "One letter smells of flour, one of iron filings, one of wet clay. Three lads, one scribe, and the scribe was in a hurry.", "uk": "Один лист пахне борошном, другий залізною ошурою, третій мокрою глиною. Троє хлопців, один писар, і писар поспішав." },
+          "bad": { "en": "Every curl of the hand is like the next, and soon so are the letters. She takes them back before you smudge them.", "uk": "Кожен завиток схожий на сусідній, а згодом і листи стають однакові. Вона забирає їх, поки ви не розмазали." }
+        },
+        {
+          "label": { "en": "Ask her which letter she likes best", "uk": "Спитати, який лист їй наймиліший" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "The one about the jug, she says, and she has read it till the fold went soft. That one, at least, is truly his.", "uk": "Той, що про глечик, каже вона, і перечитала його так, що аж згин розм'як. Хоч цей справді його." },
+          "bad": { "en": "“What are you, his matchmakers?” The gate shuts, and through it she says she likes the cabbage one best. Which is not his.", "uk": "«А ви що, свати?» Хвіртка зачиняється, і з-за неї чути, що найкращий той, де про капусняк. Який не його." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Two more lads come up the lane from opposite ends: the miller's son, white with flour, and the smith's apprentice with a burnt thumb. Each holds a letter in that same curly hand. They see each other, then the letters, then you. The potter's boy has followed you after all and hides behind a cart. At the crossroads the scribe is packing his ink very fast.",
+        "uk": "Провулком з обох кінців підходять ще двоє: мірошників син, білий від борошна, і ковалів учень з обпеченим пальцем. Кожен тримає лист тією самою кучерявою рукою. Вони бачать один одного, тоді листи, тоді вас. Гончарів учень таки пішов слідом і ховається за возом. А на роздоріжжі писар дуже швидко згортає чорнило."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch the scribe before he slips off", "uk": "Перехопити писаря, поки не втік" },
+          "approach": "evasion", "stake": "wound", "gives": "truth", "risks": "tired",
+          "good": { "en": "You catch him by the satchel. He owns up at once: three lads, one girl, one evening, and the letters went into the wrong pockets.", "uk": "Ви хапаєте його за торбу. Він кається одразу: троє хлопців, одна дівчина, один вечір, і листи потрапили не в ті кишені." },
+          "bad": { "en": "For a man with a satchel he runs suspiciously well. You trip over his stool, and he is gone.", "uk": "Як на чоловіка з торбою, бігає він підозріло добре. Ви перечіпаєтеся через його стільчик, а його вже й слід прохолов." }
+        },
+        {
+          "label": { "en": "Stand between the lads before fists come out", "uk": "Стати між хлопцями, поки не дійшло до кулаків" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "The miller's son decides a fist won't mend a letter. The smith's lad agrees, gloomily. They sit on a bench like two wet sparrows.", "uk": "Мірошників син вирішує, що кулак листа не виправить. Ковалів учень похмуро погоджується. Обидва сідають на лавку, як двоє мокрих горобців." },
+          "bad": { "en": "They make peace at once, over who should hit you first. Half the lane comes out to watch.", "uk": "Вони одразу миряться, бо треба ж вирішити, хто вдарить вас першим. Подивитися виходить пів провулка." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Three lads, three letters, and a girl at the gate who is beginning to count. The potter's boy is still behind the cart. The words that won her were partly his and partly not, and everyone is waiting for somebody to say so.",
+      "uk": "Троє хлопців, три листи і дівчина біля хвіртки, яка вже починає рахувати. Гончарів учень досі за возом. Слова, що її підкорили, почасти його, а почасти ні, і всі чекають, хто скаже це першим."
+    },
+    "options": [
+      { "label": { "en": "Get the potter's boy to say his one line himself", "uk": "Умовити гончаревого учня сказати свій рядок самому" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Sort the letters back to their senders", "uk": "Повернути листи тим, хто їх замовляв" }, "kind": "safe" },
+      { "label": { "en": "Charge each lad to swear the letters were his", "uk": "Взяти з кожного плату, щоб листи визнали його" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The potter's boy comes out from behind the cart, opens his mouth and says only that her laugh is like a jug being filled. She says that was the one she liked. The other two lads, oddly cheerful, go off to find the scribe and their money. The potter's boy gives you every coin he saved for ink.",
+      "uk": "Гончарів учень виходить з-за воза, роззявляє рота й каже тільки, що її сміх схожий на глечик, який наливають. Вона відповідає, що саме цей їй і сподобався. Двоє інших, на диво веселі, ідуть шукати писаря і свої гроші. А гончарів учень віддає вам усе, що відкладав на чорнило."
+    },
+    "part": {
+      "en": "Each lad gets his own letter back and reads it with surprise. The girl keeps the jug one and says she will think about the rest. Nobody is quite sure who has won. The potter's boy pays you a little and walks home by the long way, past her gate.",
+      "uk": "Кожен хлопець отримує свій лист і читає його з подивом. Дівчина лишає собі той, що про глечик, а про решту обіцяє подумати. Хто переміг, не певен ніхто. Гончарів учень трохи вам платить і йде додому довгою дорогою, повз її хвіртку."
+    },
+    "fail": {
+      "en": "The potter's boy cannot get a single word out, and the miller's son reads his own letter aloud, louder and better. The girl laughs like a jug filling, only not at the potter's boy. He walks home with his thumbprint seal in his pocket and does not look round.",
+      "uk": "Гончарів учень не може вимовити ані слова, а мірошників син читає свій лист уголос, гучніше й краще. Дівчина сміється, ніби глечик наливається, тільки вже не до гончаревого учня. Він іде додому з глиняною печаткою в кишені й не озирається."
+    },
+    "dark": {
+      "en": "All three pay you to be the one who wrote everything. When they meet at her gate, each armed with your word, it ends in a heap in the dust and a girl who wants nothing more to do with letters, or with lads.",
+      "uk": "Усі троє платять вам, щоб автором усього вважали саме його. Коли вони сходяться біля її хвіртки, кожен із вашим словом, усе кінчається купою в поросі й дівчиною, якій більше не треба ні листів, ні хлопців."
+    },
+    "refused": {
+      "en": "You leave him holding the letter out towards the road. When you look back he is still there, as if the letter might set off by itself.",
+      "uk": "Ви лишаєте його з листом, простягнутим у бік дороги. Коли озираєтеся, він так і стоїть, наче лист має от-от рушити сам."
+    }
+  }
+}

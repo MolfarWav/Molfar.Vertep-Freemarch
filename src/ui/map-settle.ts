@@ -23,6 +23,9 @@ const LAYOUT: Record<string, Slot[]> = {
   castle: [S("keep", 0, 0, 100), S("tower", -1.1, -1.1, 46), S("tower", 1.1, -1.1, 46), S("tower", -1.1, 1.1, 46), S("tower", 1.1, 1.1, 46), S("gatehouse", 0.1, 1.45, 60)],
   fortress: [S("keep", 0, -0.2, 70), S("tower", -0.9, 0.4, 42), S("tower", 0.9, 0.4, 42), S("gatehouse", 0, 0.95, 56)],
 };
+/** Where the party stands when it is in a settlement, from the place's middle (in cells): before the houses, left of the name,
+ *  so neither hides the other. */
+export const AT_GATE: [number, number] = [0.15, 1.65];
 /** The kinds of place drawn this way. */
 export const drawnKinds = Object.keys(LAYOUT);
 export const layoutOf = (kind: string): Slot[] => LAYOUT[kind] || [];
@@ -79,7 +82,7 @@ export async function settlementExtras(places: SettlementPlace[], at: (x: number
       const i = options[Math.floor(h * options.length)], s = art.pack.sprites[i];
       const mirrored = (hashId(`${p.id}:m${n}`) & 1) === 1;
       drawn.add(p.id);
-      extras.push({ depth: cx + slot.dx + cy + slot.dy, draw: (ctx, res) => {
+      extras.push({ depth: cx + slot.dx + cy + slot.dy, box: [cx + slot.dx, cy + slot.dy, slot.width], draw: (ctx, res) => {
         const [x, y] = at(cx + slot.dx, cy + slot.dy);
         ctx.save();
         ctx.scale(res, res);

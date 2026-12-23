@@ -1,0 +1,236 @@
+{
+  "id": "the-false-son",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "The son who came back", "uk": "Син, що повернувся" },
+  "asker": { "en": "A widow's foreman", "uk": "Вдовин прикажчик" },
+  "trouble": {
+    "en": "A young man turned up at the farm saying he is the widow's son, the one lost in the war years back. She took him in that evening. He works, but he sleeps in the barn and will not sit at her table. Find out who he is before he gets the farm.",
+    "uk": "На хутір прибився парубок і каже, що він вдовин син, той, що пропав на війні багато років тому. Вона прийняла його того ж вечора. Працює він добре, але спить у клуні й за її стіл не сідає. Дізнайтеся, хто він, поки хутір не дістався йому."
+  },
+  "truth": {
+    "en": "He is not her son. The son died in his arms on campaign; he came to tell her, could not when she called him by her son's name, and stayed. The foreman wants the farm for himself.",
+    "uk": "Він їй не син. Її син помер у нього на руках у поході. Парубок прийшов розповісти, але вона назвала його синовим ім'ям, і він не зміг, тож лишився. А прикажчик хоче хутір собі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The foreman meets you at the gate and talks low. The young man is splitting wood in the yard, steadily, as soldiers do everything. The widow stands at her window and watches him with a look you cannot read. He came back from the war, she says. The foreman says nobody comes back after so long, not with a face like that.",
+        "uk": "Прикажчик зустрічає вас біля воріт і говорить пошепки. Парубок рубає у дворі дрова, рівно, як солдати роблять усе. Вдова стоїть біля вікна й дивиться на нього так, що й не збагнеш, що в неї на думці. Він вернувся з війни, каже вона. Прикажчик каже, що через стільки років ніхто не вертається, та ще з таким обличчям."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch him at work for a while", "uk": "Якийсь час подивитися, як він працює" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "He works well and never once looks at the house. When the widow comes out with water, he thanks her like a hired man and drinks without lifting his eyes.", "uk": "Працює він добре й жодного разу не гляне на хату. Коли вдова виносить води, він дякує, як наймит, і п'є, не підводячи очей." },
+          "bad": { "en": "He feels your eyes and stops, axe on his shoulder, until you find something else to look at.", "uk": "Він відчуває ваш погляд і спиняється, сокиру на плече, аж поки ви не знайдете, на що інше дивитися." }
+        },
+        {
+          "label": { "en": "Speak with the widow herself", "uk": "Поговорити з самою вдовою" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "She talks about her son as a little boy, never as a grown one. About the young man in the yard she says only: “He came back,” and pours you more milk.", "uk": "Про сина вона розповідає як про малого, ніколи як про дорослого. А про парубка у дворі каже тільки: «Він вернувся», і доливає вам молока." },
+          "bad": { "en": "“The foreman sent you,” she says, not asking. After that the milk is cold and the talk is about the weather.", "uk": "«Вас прислав прикажчик», каже вона, не питаючи. Після цього молоко холодне, а розмова про погоду." }
+        },
+        { "label": { "en": "Tell the foreman a mother knows her own", "uk": "Сказати прикажчикові, що мати свого знає" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the bench by the gate an old neighbour woman is testing him, as the whole lane has done. What was the pear tree called? Where did he hide from his father? He answers every time, slowly, like a lesson learned by heart. The old dog lies at his feet. Nobody can say when it started doing that.",
+        "uk": "На лаві біля воріт стара сусідка його перевіряє, як уже перевіряла вся вулиця. Як звали грушу? Де він ховався від батька? Він щоразу відповідає, повільно, як завчений урок. Старий пес лежить у нього біля ніг. Ніхто не скаже, відколи це почалося."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him about something that never happened", "uk": "Спитати його про те, чого не було" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "He studies your face, then says he never fell into any well. Then, lower: “He never told me that one.” He hears his slip and goes white.", "uk": "Він довго дивиться на вас і каже, що ні в яку криницю не падав. А тоді тихіше: «Цього він мені не розповідав». І блідне, почувши, що вихопилося." },
+          "bad": { "en": "He says yes, he remembers the well, and smiles so sadly that you feel the cheat. The neighbour glares at you for tricking a soldier.", "uk": "Він каже, що так, пам'ятає криницю, і всміхається так сумно, що шахраєм почуваєтеся ви. Сусідка зиркає на вас, як на того, хто дурить солдата." }
+        },
+        {
+          "label": { "en": "Ask the neighbour how the dog took to him", "uk": "Розпитати сусідку, як пес його прийняв" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "The first days the dog would not go near him, she says. Then one night he sat in the barn and talked to it for hours, and since then it will not leave him.", "uk": "Перші дні пес до нього й не підходив, каже вона. А тоді якось уночі він цілими годинами щось говорив йому в клуні, і відтоді пес від нього ні на крок." }
+        },
+        {
+          "label": { "en": "Note what he knows and what he only says", "uk": "Помітити, що він знає, а що лише каже" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "He knows everything a son would say round a campfire, and nothing a son would know without saying: where the step creaks, which shelf the salt is on.", "uk": "Він знає все, що син розповідав би біля вогнища, і нічого з того, що син знав би без слів: де рипить приступка, на якій полиці сіль." },
+          "bad": { "en": "The answers are so many that you lose count of them, and of which ones you already thought were wrong.", "uk": "Відповідей так багато, що ви збиваєтеся з ліку, а заразом і з того, котрі вже вважали неправильними." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "His corner of the barn is a soldier's corner: a blanket folded square, boots side by side, a pack hung on a peg. Two tin cups stand on a beam, though only one man drinks here. The foreman, at your elbow, whispers that whatever proof there is, it is in that pack.",
+        "uk": "Його куток у клуні солдатський: ковдра складена рівненько, чоботи стоять пліч-о-пліч, ранець висить на кілку. На сволоку дві бляшані кварти, хоч п'є тут одна людина. Прикажчик у вас за плечем шепоче, що, якщо є якийсь доказ, то він у тому ранці."
+      },
+      "options": [
+        {
+          "label": { "en": "Go through the pack while he is in the field", "uk": "Перебрати ранець, поки він у полі" },
+          "approach": "thievery", "stake": "item_gained", "gives": "inside", "risks": "suspected",
+          "good": { "en": "Under a shirt lie two bundles of letters tied with the same string. One bundle is in a boyish hand, addressed to “Mother”. None of them was ever sent.", "uk": "Під сорочкою дві пачки листів, перев'язаних одним шнурком. Одна пачка написана хлоп'ячою рукою, і на кожному «Мамі». Жоден так і не відіслано." },
+          "bad": { "en": "The buckle sticks, the pack falls, and the farm boy sees you from the door. Within the hour the lane says you were robbing the soldier.", "uk": "Пряжка заїдає, ранець падає, і хутірський пастушок бачить вас із дверей. За годину вся вулиця каже, що ви обкрадали солдата." }
+        },
+        {
+          "label": { "en": "Offer to look at his old wound", "uk": "Запропонувати оглянути його стару рану" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "A spear scar on the shoulder, well healed, badly stitched. He tells you the man who stitched it died the next day, and does not say who.", "uk": "Шрам від списа на плечі, добре загоєний, погано зашитий. Він каже, що той, хто зашивав, помер наступного дня, і не каже, хто." },
+          "bad": { "en": "He lets you look, then pulls his shirt back on with a jerk. “It healed,” he says, and that is all you get.", "uk": "Він дає глянути, а тоді рвучко натягає сорочку. «Загоїлося», каже він, і більше ви нічого не почуєте." }
+        },
+        {
+          "label": { "en": "Ask him why there are two cups", "uk": "Спитати, чому кварт дві" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "“Habit,” he says. “We always set out two.” He does not say who “we” were, and you do not press him.", "uk": "«Звичка», каже він. «Ми завжди ставили дві». Хто такі «ми», він не каже, а ви не допитуєтеся." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "The second bundle is in another hand, older and careful, and every letter in it is begun and not finished. “Mother, I was with him when...” “Mother, I am not...” “Mother, forgive me, I should have said at the gate...” There are many of them. The last one stops after a single word.",
+        "uk": "Друга пачка іншою рукою, дорослішою й старанною, і кожен лист у ній розпочатий і не дописаний. «Мамо, я був із ним, коли...» «Мамо, я не...» «Мамо, простіть, треба було сказати ще біля воріт...» Їх багато. Останній уривається після одного слова."
+      },
+      "options": [
+        {
+          "label": { "en": "Put the letters back exactly as they lay", "uk": "Покласти листи назад точнісінько як були" },
+          "approach": "stealth", "stake": "time", "gives": "wary", "risks": "noticed",
+          "good": { "en": "The string goes back in the same knot, the shirt on top, the pack on its peg. Nobody will ever know you read them, except you.", "uk": "Шнурок зав'язано тим самим вузлом, сорочка зверху, ранець на кілку. Ніхто ніколи не дізнається, що ви читали, крім вас самих." },
+          "bad": { "en": "You tie the string in the wrong knot. That evening he turns the knot over in his fingers, then turns to you.", "uk": "Ви зав'язуєте шнурок не тим вузлом. Увечері він довго на нього дивиться, а тоді на вас." }
+        },
+        {
+          "label": { "en": "Keep the unfinished letters to show him", "uk": "Узяти недописані листи, щоб показати йому" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "You fold them into your coat. They weigh nothing, and still you feel them with every step.", "uk": "Ви складаєте їх за пазуху. Важать вони ніщо, а проте ви відчуваєте їх на кожному кроці." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The young man comes back early from the field and finds you in the barn. He does not shout. He sits down on his blanket and looks at the two cups for a long while, then asks whether the foreman is paying you well.",
+        "uk": "Парубок вертається з поля раніше й застає вас у клуні. Він не кричить. Сідає на ковдру, довго дивиться на дві кварти, а тоді питає, чи добре вам платить прикажчик."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him plainly who sent you and why", "uk": "Чесно сказати, хто вас прислав і навіщо" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "He nods, as if he had expected worse. “He wants the farm,” he says. “He's welcome to try. It is hers, not his, and not mine.”", "uk": "Він киває, ніби чекав гіршого. «Йому хутір потрібен», каже він. «Хай пробує. Хутір її, не його, і не мій»." }
+        },
+        {
+          "label": { "en": "Pass it off as looking for a lost tool", "uk": "Сказати, що шукали загублене знаряддя" },
+          "approach": "deceit", "stake": "time", "gives": "won", "risks": "rift",
+          "good": { "en": "He hands you a sickle from the wall without a word, and you take it with thanks. He knows, you know, and nobody says so.", "uk": "Він мовчки подає вам серп зі стіни, а ви дякуєте й берете. Обидві сторони все розуміють, і обидві вдають, що ні." },
+          "bad": { "en": "“There is no tool in my pack,” he says quietly. From then on he does not leave you alone in the barn.", "uk": "«У моєму ранці знаряддя нема», тихо каже він. Відтоді він не лишає вас у клуні самих." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The foreman has been busy. He has called on the bailiff, and he has called on the widow, in a clean shirt, with flowers. The farm girl says he has been counting the cows as if they were already his. The widow received the flowers, set them in a jug, and left them there to wilt.",
+        "uk": "Прикажчик не гаяв часу. Він сходив до війта і сходив до вдови, у чистій сорочці, з квітами. Наймичка каже, що він лічить корів, наче вони вже його. Вдова квіти взяла, поставила в глечик і лишила там в'янути."
+      },
+      "options": [
+        {
+          "label": { "en": "Find out what he told the bailiff", "uk": "Дізнатися, що він наговорив війтові" },
+          "approach": "haggling", "stake": "coins", "gives": "clue", "risks": "closed",
+          "good": { "en": "For a small coin the bailiff's clerk lets it slip: the foreman means to have the young man sworn a cheat at noon tomorrow, before the whole lane.", "uk": "За дрібну монету війтів писар пробовкується: завтра опівдні прикажчик хоче, щоб парубка при всій вулиці назвали ошуканцем." },
+          "bad": { "en": "The clerk takes your coin and tells the foreman you asked. By evening he is very polite to you, which is worse.", "uk": "Писар бере вашу монету й переказує прикажчикові, що ви питали. Увечері той із вами дуже чемний, і це ще гірше." }
+        },
+        {
+          "label": { "en": "Look over the farm's accounts", "uk": "Переглянути хутірські рахунки" },
+          "approach": "lore", "stake": "time", "gives": "opened",
+          "good": { "en": "The foreman keeps the books. A heifer here and a sack there have gone missing in them for years, and only since the young man came have they stopped.", "uk": "Книги веде прикажчик. Роками в них зникали то теличка, то мішок, і тільки відколи прийшов парубок, перестали." },
+          "bad": { "en": "The foreman's figures are tidy and tell you nothing, which is a kind of skill in itself.", "uk": "Цифри в прикажчика акуратні й нічого не кажуть, а це теж своєрідне вміння." }
+        },
+        {
+          "label": { "en": "Ask the farm girl what the widow says of him", "uk": "Спитати наймичку, що вдова каже про нього" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Nothing, says the girl. But every evening she sets two bowls, and every night she carries one out to the barn and leaves it at the door.", "uk": "Нічого, каже наймичка. Але щовечора ставить дві миски, а щоночі одну відносить до клуні й лишає під дверима." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Late at night the dog barks once. At the gate stands the young man with his pack on his back, the two cups tied to it. He was going to leave without a word, he says, before the noon business. Better a cheat who ran than a cheat who was named. The dog sits on his boot and will not get off.",
+        "uk": "Пізно вночі пес гавкає один раз. Біля воріт стоїть парубок із ранцем за плечима, дві кварти прив'язані до нього. Він хотів піти мовчки, каже він, ще до тієї полуденної мороки. Краще ошуканець, що втік, ніж ошуканець, якого назвали. Пес сидить у нього на чоботі й не злазить."
+      },
+      "options": [
+        {
+          "label": { "en": "Bar the gate and tell him to stay", "uk": "Заступити ворота й звеліти лишитися" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "He could push past, and he does not. He sets the pack down by the gatepost, and the dog lies on it at once, to be sure.", "uk": "Він міг би пройти, але не проходить. Ставить ранець біля стовпа, і пес одразу лягає на нього, про всяк випадок." },
+          "bad": { "en": "He stays, but not because of you: the dog will not move. He sits on the ground beside it with his back to you.", "uk": "Він лишається, та не через вас: пес не зрушить. Парубок сідає на землю поруч, спиною до вас." }
+        },
+        {
+          "label": { "en": "Let him go a little way and walk beside him", "uk": "Відпустити його трохи й піти поруч" },
+          "approach": "survival", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "You walk with him in the dark as far as the crossroads. There he stops, because that is as far as his feet will take him from her.", "uk": "Ви йдете з ним у темряві аж до роздоріжжя. Там він спиняється, бо далі від неї ноги його не несуть." },
+          "bad": { "en": "He walks fast, and you lose him twice in the dark. You find him at last sitting in a ditch, which seems to be where he meant to go.", "uk": "Він іде швидко, і ви двічі губите його в темряві. Нарешті знаходите в рові, і схоже, саме туди він і прямував." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Sitting on the ground, he tells it. Her son was his friend in the ranks. He died of a fever on the march, in his arms, talking of pears and of his mother. He came to bring her that. At the gate she ran out, held him, and called him by her son's name, and the words he had carried all that way went out of him.",
+        "uk": "Сидячи на землі, він розповідає. Її син був його товаришем у війську. Помер він у поході від гарячки, у нього на руках, говорячи про груші й про матір. Він прийшов, щоб принести їй це. Біля воріт вона вибігла, обійняла його й назвала синовим ім'ям, і слова, які він ніс таку далеку дорогу, кудись поділися."
+      },
+      "options": [
+        {
+          "label": { "en": "Say the old words for the dead with him", "uk": "Проказати з ним давні слова за померлим" },
+          "approach": "rites", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "He knows them only halfway, and you finish them for him. When it is done he breathes like a man who has set down a load.", "uk": "Він знає їх лише до половини, і ви договорюєте за нього. Коли все сказано, він дихає, як людина, що скинула ношу." },
+          "bad": { "en": "You falter in the middle, and he falters with you. The silence after is heavier than before.", "uk": "Ви збиваєтеся посередині, і він збивається разом із вами. Мовчання після цього важче, ніж було." }
+        },
+        {
+          "label": { "en": "Help him find the first words to tell her", "uk": "Допомогти йому знайти перші слова для неї" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "You try it a dozen ways. In the end it is the simplest: “I was with him. He was not alone.” He says it over until his voice holds.", "uk": "Ви пробуєте на десяток ладів. Зрештою найпростіше: «Я був із ним. Він був не сам». Він повторює, поки голос не перестає тремтіти." },
+          "bad": { "en": "Every way you try sounds like a speech. He shakes his head: she will hear a speech and stop listening.", "uk": "Хоч як пробуєте, виходить промова. Він хитає головою: вона почує промову й перестане слухати." }
+        },
+        {
+          "label": { "en": "Just sit with him till the sky pales", "uk": "Просто посидіти з ним до сірого світанку" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "Nobody says anything more. Near dawn he gets up, shoulders his pack, and walks back towards the farm, not away from it.", "uk": "Ніхто більше нічого не каже. Перед світанком він підводиться, закидає ранець і йде назад до хутора, а не від нього." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Noon. The foreman has brought the bailiff and half the lane into the yard, and stands in his clean shirt beside the wilting flowers in their jug. The young man stands by the woodpile. The widow comes out onto her step, wiping her hands, and looks at no one but him.",
+        "uk": "Полудень. Прикажчик привів до двору війта й пів вулиці та стоїть у чистій сорочці біля зів'ялих квітів у глечику. Парубок стоїть біля дровітні. Вдова виходить на поріг, витираючи руки, і дивиться тільки на нього."
+      },
+      "options": [
+        {
+          "label": { "en": "Get to the bailiff before the foreman does", "uk": "Перехопити війта раніше за прикажчика" },
+          "approach": "tactics", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "A word in the bailiff's ear about the farm's accounts, and he grows thoughtful, and begins to look at the foreman's shirt instead.", "uk": "Одне слово війтові на вухо про хутірські рахунки, і той замислюється й починає придивлятися до прикажчикової сорочки." },
+          "bad": { "en": "The foreman sees you whispering and says loudly that the hired strangers are coaching the bailiff now.", "uk": "Прикажчик бачить, як ви шепочетеся, і голосно каже, що тепер наймані чужинці ще й війта навчають." }
+        },
+        {
+          "label": { "en": "Stare the foreman down before the lane", "uk": "Пересилити прикажчика поглядом при всій вулиці" },
+          "approach": "intimidation", "stake": "wound", "gives": "won",
+          "good": { "en": "He holds your eyes a breath too short, and the lane sees it. A murmur goes round: maybe the cheat is not the one by the woodpile.", "uk": "Він не витримує вашого погляду на мить раніше, і вулиця це бачить. Пробігає шепіт: а може, ошуканець не той, що біля дровітні." },
+          "bad": { "en": "He steps up and shoves first, and you go back against the fence. The lane is entertained.", "uk": "Він підступає й штовхає першим, і ви відлітаєте до тину. Вулиці весело." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bailiff clears his throat and asks the young man, before them all, whose son he is. The foreman smiles. The widow on her step has stopped wiping her hands. The young man looks at you, then at her. Words spoken here will not be taken back.",
+      "uk": "Війт прокашлюється й при всіх питає парубка, чий він син. Прикажчик усміхається. Вдова на порозі перестала витирати руки. Парубок дивиться на вас, а тоді на неї. Що скажуть зараз, те вже й буде назавжди."
+    },
+    "options": [
+      { "label": { "en": "Stand by him while he tells her everything", "uk": "Стати поруч, поки він розповідає їй усе" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Turn the charge of cheating on the foreman", "uk": "Обернути звинувачення в ошуканстві на прикажчика" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Swear to the foreman's charge for a share of the farm", "uk": "Підтвердити прикажчикове звинувачення за частку з хутора" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "By the end the foreman's charge lies in pieces and the truth is out before the whole yard: the son's last day, and the stranger who held him. The widow crosses the yard and takes the young man's face in her hands. “I know,” she says. “I knew the first night. Stay anyway.” She pays you from the farm chest, and the foreman goes off down the road alone.", "uk": "Під кінець від прикажчикового звинувачення лишаються самі уламки, а правда звучить на весь двір: останній синів день і чужий парубок, що тримав його. Вдова переходить двір і бере парубка за обличчя обома руками. «Я знаю», каже вона. «Знала ще першого вечора. Лишайся все одно». Вона платить вам із хутірської скрині, а прикажчик іде дорогою сам." },
+    "part": { "en": "The bailiff finds nothing he can write down, and goes. The young man stays, still in the barn, still not at the table. The widow pays you a little and thanks you for the quiet. Whether the truth is ever said aloud in that house is up to the two of them now.", "uk": "Війт не знаходить нічого, що можна записати, і йде. Парубок лишається, так само в клуні й так само не за столом. Вдова платить вам небагато й дякує за тишу. Чи скаже хтось у тій хаті правду вголос, тепер вирішувати їм двом." },
+    "fail": { "en": "The foreman's charge sticks. The bailiff writes the young man down as a cheat, and by evening he has gone, pack on his back, the dog trailing him to the crossroads. The widow sits at her table with two bowls and eats from neither.", "uk": "Прикажчикове звинувачення пристає. Війт записує парубка ошуканцем, і до вечора той іде з ранцем за плечима, а пес проводжає його аж до роздоріжжя. Вдова сидить за столом над двома мисками й не їсть із жодної." },
+    "dark": { "en": "You swear to what the foreman tells you to, and he pays you out of what will soon be his. By evening the young man is put off the farm. The widow watches from her step and says one word to you, which you will not forget.", "uk": "Ви присягаєте в тому, що велить прикажчик, і він платить вам із того, що скоро стане його. До вечора парубка виставляють із хутора. Вдова дивиться з порога й каже вам одне слово, якого ви вже не забудете." },
+    "refused": { "en": "Going down the lane you look back once. The young man is splitting wood, and at the window the widow is watching him, the way she must once have watched someone else.", "uk": "Ідучи вулицею, ви раз озираєтеся. Парубок рубає дрова, а вдова біля вікна дивиться на нього так, як колись, мабуть, дивилася на іншого." }
+  }
+}

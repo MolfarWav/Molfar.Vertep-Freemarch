@@ -1,0 +1,185 @@
+{
+  "id": "the-seer-wants-to-sleep",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The seer wants to sleep", "uk": "Віщунка хоче виспатися" },
+  "asker": { "en": "A seer behind a curtain", "uk": "Віщунка за завісою" },
+  "trouble": {
+    "en": "Forty years I have told them what is coming. I want to shut the door and sleep past milking time. But look out there: tents, a soup kettle, a man with a sick-looking hen. Make them go home.",
+    "uk": "Сорок років я кажу людям, що на них чекає. Тепер хочу зачинити двері й проспати хоч одне доїння. А ви гляньте надвір: намети, казан із юшкою, дядько з кволою куркою. Спровадьте їх додому."
+  },
+  "truth": {
+    "en": "She never saw anything at all. The washerwomen told her the village news, and she handed people plain good sense in a deep voice.",
+    "uk": "Нічого вона ніколи не бачила. Сільські новини їй носили прачки, а людям вона видавала звичайний здоровий глузд низьким голосом."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The queue winds round the well. They have numbers chalked on their sleeves and a headman for the tents. Behind the curtain a voice as low as a bull's says it is retiring. The queue takes this for an omen and sits down more firmly.",
+        "uk": "Черга в'ється довкола криниці. На рукавах крейдою номери, над наметами свій отаман. Із-за завіси голос, низький, як у бугая, оголошує, що йде на спочинок. Черга сприймає це за знамення й усідається міцніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the front of the queue packing", "uk": "Гримнути на перших, щоб розходилися" },
+          "approach": "intimidation", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "A dozen sleeves move off. The headman stays, and draws your faces on a shingle.", "uk": "З десяток людей забираються геть. Отаман лишається й малює на дранці ваші пики." },
+          "bad": { "en": "They have slept on stones for her. One stern voice more is nothing, and a turnip flies.", "uk": "Вони заради неї спали на камінні. Ще один грізний голос їм байдужий, і в повітрі вже свище ріпа." }
+        },
+        {
+          "label": { "en": "Slip round the back and in", "uk": "Прослизнути всередину з городу" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "You find a small woman in wool socks eating cold dumplings. She swallows and goes on in an ordinary voice.", "uk": "Усередині маленька жіночка у вовняних шкарпетках доїдає холодні вареники. Ковтає й говорить уже звичайним голосом." },
+          "bad": { "en": "The back fence collapses with you on it, and twenty people ask whether you have a number.", "uk": "Задній тин лягає разом із вами, і два десятки людей питають, чи маєте номерок." }
+        },
+        { "label": { "en": "Say a seer cannot retire and move on", "uk": "Сказати, що віщунки на спочинок не йдуть" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Indoors the old woman takes off the tall headscarf and there is very little head under it. At the back door a washerwoman sets down a basket of linen, although the seer owns two shirts. The washerwoman stays a remarkably long time.",
+        "uk": "У хаті стара знімає високий завій, і голови під ним виявляється зовсім трохи. У задні двері прачка вносить кошик білизни, хоч сорочок у віщунки дві. Сидить та прачка напрочуд довго."
+      },
+      "options": [
+        {
+          "label": { "en": "Hide among the wet sheets and listen", "uk": "Сховатися в мокрих простирадлах і слухати" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Whose cow is dry, whose son writes, who counts coins at night. By evening this will come out in the voice of fate.", "uk": "У кого корова перегоріла, чий син пише, хто поночі лічить гроші. Надвечір усе це вийде голосом долі." },
+          "bad": { "en": "A sheet slides off the line and takes you into the blueing tub.", "uk": "Простирадло з'їжджає з мотузки й тягне вас за собою в цебер із синькою." }
+        },
+        {
+          "label": { "en": "Hold out your palm and ask for a reading", "uk": "Підсунути долоню й попросити поворожити" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She looks at your boots, not your palm, and says you have walked too far on an empty stomach. Then she laughs at herself.", "uk": "Дивиться вона не на долоню, а на чоботи, і каже, що натще стільки не ходять. Тоді сама з себе сміється." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the washing planks the trade is plain to see. The visitors bring dirty linen, sleep a week and bring more. If the seer closes her door, seven women will beat nothing but their own aprons.",
+        "uk": "Біля пральних кладок усе як на долоні. Прочани везуть брудну білизну, ночують тиждень і бруднять знову. Зачинить віщунка двері, і семеро жінок лишаться з праниками та власними фартухами."
+      },
+      "options": [
+        {
+          "label": { "en": "Take a beetle and work beside them", "uk": "Узяти праника й прати з ними поряд" },
+          "approach": "survival", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "Your third shirt comes out whiter than its owner deserves. The eldest moves along to make room for you.", "uk": "Третя сорочка виходить біліша, ніж заслуговує її хазяїн. Старша прачка посувається, звільняючи вам місце." },
+          "bad": { "en": "You beat a button into splinters and your own thumb into something purple.", "uk": "Ґудзик під вашим праником розлітається на друзки, а палець синіє, як слива." }
+        },
+        {
+          "label": { "en": "Hint that the tax man counts tents", "uk": "Натякнути, що митар уже лічить намети" },
+          "approach": "intimidation", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "They start arguing who earns most from the queue. The winner, it appears, is the woman with the soup.", "uk": "Вони заходяться сперечатися, кому з них із черги перепадає найбільше. Виявляється, тій, що з юшкою." },
+          "bad": { "en": "They have scrubbed the tax man's drawers for years and laugh until somebody has to sit down.", "uk": "Вони роками перуть митареві підштаники й регочуть так, що одна мусить присісти." }
+        },
+        {
+          "label": { "en": "Pay them to tell the queue she is ill", "uk": "Заплатити, щоб пустили чутку про хворобу" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The rumour sets off at once. It comes back as gout, then as twins.", "uk": "Чутка вирушає негайно. Вертається вона спершу грижею, а згодом двійнятами." }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "The eldest wrings a sheet and tells you about the young widow in the third tent. Her childless sister has offered to take the boy and raise him in a tiled house. She has waited twelve days to hear what to do.",
+        "uk": "Старша прачка викручує простирадло й розповідає про молоду вдову з третього намету. Бездітна сестра кличе її хлопця до себе, в хату під черепицею. Жінка дванадцятий день чекає, що їй скажуть."
+      },
+      "options": [
+        {
+          "label": { "en": "Carry her supper and let her talk", "uk": "Віднести їй вечерю й дати виговоритися" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She talks about how the boy puts his shoes by the door, toes out, and cannot get past it.", "uk": "Вона розповідає, як малий ставить черевики носками до порога, і далі цього рушити не може." }
+        },
+        {
+          "label": { "en": "Calm the boy's frightened puppy", "uk": "Заспокоїти хлопцевого наляканого цуцика" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The pup sleeps in your lap, and the boy tells you gravely that in his aunt's house dogs stay outside.", "uk": "Цуцик засинає у вас на колінах, а хлопчик поважно повідомляє, що в тітки пси в хату не ходять." },
+          "bad": { "en": "The puppy has teeth like needles and a great many opinions.", "uk": "Зуби в цуцика мов голки, а характеру на трьох вовкодавів." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A young widow ducks under the curtain out of turn. Her rich sister wants to take her little boy and bring him up. She cannot wait another night, she says, and nobody else will tell her the right of it.",
+        "uk": "Молода вдова пірнає під завісу без черги. Заможна сестра хоче забрати її синочка на виховання. Ще однієї ночі, каже, не витримає, а правди їй більше ніхто не скаже."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her what she is afraid of", "uk": "Дізнатися, чого вона насправді боїться" },
+          "approach": "rites", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "Not of hunger. That in a year he will call her auntie.", "uk": "Не голоду. А того, що за рік він назве її тіткою." },
+          "bad": { "en": "She answers with a list of things, from fever to wolves, and it has no end.", "uk": "Вона перелічує все підряд, від гарячки до вовків, і краю тому не видно." }
+        },
+        {
+          "label": { "en": "Let her hear the seer without the bass", "uk": "Дати їй почути віщунку без баса" },
+          "needs": "inside", "stake": "standing", "gives": "honest",
+          "good": { "en": "Hearing a tired neighbour instead of fate, she sits down and asks what that neighbour would do.", "uk": "Почувши замість долі втомлену сусідку, вона сідає й питає, як би та сусідка сама вчинила." }
+        },
+        {
+          "label": { "en": "Seat her by the stove with hot milk", "uk": "Посадити її біля печі з гарячим молоком" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "Half a mug in, she stops shaking and agrees that morning will do.", "uk": "На півдорозі до денця вона перестає тремтіти й згоджується почекати ранку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "How does a seer stop? The old woman counts on her fingers. A last great prophecy, an heir to the headscarf, a scandal, or the bare truth. She likes the first three and yawns at the fourth.",
+        "uk": "Як віщунки кидають ремесло? Стара загинає пальці. Останнє велике пророцтво, спадкоємиця завою, гучна ганьба або гола правда. Перші три їй подобаються, на четвертому позіхає."
+      },
+      "options": [
+        {
+          "label": { "en": "Rehearse a grand farewell prophecy", "uk": "Прорепетирувати пишне прощальне пророцтво" },
+          "approach": "rites", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "Smoke, a sieve, three knocks. She gets through it twice without coughing.", "uk": "Дим, решето, три удари в підлогу. Двічі поспіль вона доходить кінця без кашлю." },
+          "bad": { "en": "The juniper smoke fills the hut and you both go out on all fours.", "uk": "Ялівцевий дим забиває хату, і надвір ви виповзаєте разом, рачки." }
+        },
+        {
+          "label": { "en": "Name the eldest washerwoman her heir", "uk": "Віддати завій старшій прачці" },
+          "needs": "truth", "stake": "standing", "gives": "owed",
+          "good": { "en": "She already knows everything first. The headscarf fits, and her bass is frightening.", "uk": "Вона й так дізнається все першою. Завій якраз по ній, а бас такий, що страшно." }
+        },
+        {
+          "label": { "en": "Loose her gander among the tents", "uk": "Випустити її гусака на намети" },
+          "approach": "taming", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "A gander driving out pilgrims is surely a sign. Several people begin rolling up their blankets.", "uk": "Гусак, що жене прочан, це явно неспроста. Дехто вже скручує рядна." },
+          "bad": { "en": "The gander knows who opened the pen and pursues nobody but you.", "uk": "Гусак пам'ятає, хто відчинив загородку, і ганяє тільки вас." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening, and the whole camp is at the curtain. The widow stands first with the boy by the hand. The old woman has the headscarf on crooked and whispers that she has one voice left in her, so what is it to say?",
+      "uk": "Надвечір увесь табір скупчився під завісою. Першою стоїть вдова з малим за руку. Стара натягла завій набакир і шепоче, що баса в неї лишилося на один раз, то що ним казати?"
+    },
+    "options": [
+      { "label": { "en": "Give her a prophecy made of good sense", "uk": "Підказати пророцтво зі здорового глузду" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Hang out a board: the seer is asleep", "uk": "Вивісити дошку: віщунка спить" }, "kind": "safe" },
+      { "label": { "en": "Wear the headscarf and sell fates yourselves", "uk": "Самим надіти завій і торгувати долею" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "“Let him go to his aunt for the school days and come home for every rest day,” booms fate, “and ask your neighbours the rest.” The widow weeps and agrees. The queue, hearing that fate has passed to the neighbours, packs up. The seer sleeps two days and then pays you well.",
+      "uk": "«Хай учиться в тітки й на кожне свято вертається додому, а решту питай у сусідів», гуде доля. Вдова плаче й киває. Черга, почувши, що доля перейшла до сусідів, складає намети. Віщунка спить дві доби, а тоді щедро платить вам."
+    },
+    "part": {
+      "en": "The board goes up. Half the camp leaves, half decides to wait until she wakes. She draws the curtain, puts wool in her ears and lies down. The washerwomen keep some of their trade and bring her broth in thanks. The old woman counts you out some coppers.",
+      "uk": "Дошку прибито. Половина табору їде, половина вирішує дочекатися, поки прокинеться. Стара запинає завісу, затикає вуха вовною й лягає. Частина прання в прачок лишається, і вони з вдячності носять їй юшку. Вам стара відсипає жменьку мідяків."
+    },
+    "fail": {
+      "en": "The great voice cracks on the second word and comes out as a squeak. The crowd decides that a demon has got into her and must be driven out with pot lids, all night. She shouts at you from under the bed.",
+      "uk": "Великий голос ламається на другому слові й переходить у писк. Натовп вирішує, що в бабу вселився біс, і до ранку виганяє його гуркотом покришок. Вона лає вас з-під ліжка."
+    },
+    "dark": {
+      "en": "Your deep voice sells husbands, harvests and lucky days to anyone with silver. The widow is told to give up the boy, because it was the quickest thing to say. By the time the washerwomen find you out, you are a day down the road.",
+      "uk": "Ваш бас за срібло роздає чоловіків, урожаї та щасливі дні. Вдові ви велите віддати сина, бо так було найкоротше. Коли прачки вас розкушують, ви вже за день дороги звідти."
+    },
+    "refused": {
+      "en": "The queue closes behind you without noticing you were ever there. A very deep voice follows you down the road, asking somebody, anybody, to take a number off the door.",
+      "uk": "Черга змикається за спиною, наче вас тут і не було. Ще довго навздогін гуде бас і просить хоч когось зняти з дверей список."
+    }
+  }
+}

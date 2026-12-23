@@ -1,0 +1,90 @@
+{
+  "id": "the-price-of-shade",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Shade, by the hour", "uk": "Тінь за плату" },
+  "asker": { "en": "A merchant with a burnt neck", "uk": "Купець із обгорілою шиєю" },
+  "trouble": {
+    "en": "One tree on this whole road, and a child is charging for its shade! I paid to sit, then he fined me for leaving one leg over the line. I am a grown man of business. Please go and reason with him.",
+    "uk": "Одне дерево на всю дорогу, а якийсь шмаркач бере гроші за тінь! Я заплатив, щоб посидіти, а він оштрафував мене за ногу поза мотузкою. Я ж поважний торговий чоловік. Втлумачте йому, прошу."
+  },
+  "truth": {
+    "en": "The tree is to be felled and sold for timber. The boy is trying to earn the same sum before the woodcutter gets to it.",
+    "uk": "Дерево мають зрубати на продаж. Хлопчик намагається заробити стільки ж, доки дроворуб не взявся до нього."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Under the only tree lies a rope, laid round the shade. A boy with a slate guards it. The tariff is chalked on the trunk: sitting, lying, one head, whole person. As the shade creeps, he gets up and drags the rope after it.",
+        "uk": "Під єдиним деревом довкола тіні розкладена мотузка. Її стереже хлопчик із грифельною дощечкою. На стовбурі крейдою ціни: сидячи, лежачи, сама голова, людина цілком. Тінь суне, і він перетягує мотузку слідом."
+      },
+      "options": [
+        {
+          "label": { "en": "Dispute the fine under his own rules", "uk": "Оскаржити штраф за його ж правилами" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "sour",
+          "good": { "en": "He consults the slate and grants that a leg is a tenth of a merchant. He needs every copper, he says, and soon.", "uk": "Він радиться з дощечкою й визнає, що нога то десята частина купця. Та кожен мідяк, каже, йому конче потрібен, і то швидко." },
+          "bad": { "en": "There is a rule about arguing. It costs extra, and it is already written down against you.", "uk": "Є окреме правило про суперечки. Вони платні, і борг уже записано на вас." }
+        },
+        {
+          "label": { "en": "Wait just outside, where shade will come", "uk": "Сісти там, куди тінь іще не дійшла" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Sitting in the sun you notice a cross hacked into the bark, at the height a saw would start.", "uk": "Смажачись на сонці, ви помічаєте на корі зарубку хрестом, якраз там, де починають пиляти." }
+        },
+        { "label": { "en": "Walk on and leave the trade to them", "uk": "Піти далі, хай торгуються самі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the hedge, in the best of the shade and paying nothing, sits a woodcutter drawing a stone along his axe. The boy counts his takings for the third time, finds the same, and tries not to look at him.",
+        "uk": "За живоплотом, у найгустішому холодку й задарма, сидить дроворуб і водить бруском по сокирі. Хлопчик утретє перелічує виторг, виходить те саме, а в той бік він старається не дивитися."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the woodcutter what the tree fetches", "uk": "Спитати дроворуба, скільки дають за дерево" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Thirty coppers as planks, he says, and the landholder cares not who pays them. The boy has twelve.", "uk": "Тридцять мідяків дошками, каже той, а хазяїнові байдуже, хто їх віддасть. У хлопчика дванадцять." }
+        },
+        {
+          "label": { "en": "Arrange the rope to catch more customers", "uk": "Повернути мотузку лицем до дороги" },
+          "approach": "tactics", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "The rope now opens toward the road like a fish trap, and two carters wander in. The boy is your friend for life.", "uk": "Тепер мотузка відкрита до дороги, мов ятір, і двоє візників самі заходять. Хлопчик ваш друг довіку." },
+          "bad": { "en": "A cow walks through your new gateway, lies down and refuses the tariff.", "uk": "У ваш новий вхід заходить корова, лягає й платити за тарифом відмовляється." }
+        },
+        {
+          "label": { "en": "Show the woodcutter a wasps' nest above", "uk": "Показати дроворубові осяче гніздо" },
+          "approach": "bestiary", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You explain what wasps do when a trunk shakes. He moves his seat and squints upward for a long while. He is in less of a hurry now.", "uk": "Ви пояснюєте, що роблять оси, коли трясти стовбур. Він пересідає подалі й довго косує вгору. Поспішати йому вже не так кортить." },
+          "bad": { "en": "The wasps overhear. They try you first, as the nearer party, and the woodcutter keeps sharpening.", "uk": "Оси все чують. Починають вони з вас, бо ви ближче, а дроворуб гострить далі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The woodcutter gets up and spits on his palms. The boy stands against the trunk, slate held in front of him. The merchant, who has followed to complain further, finds he has nothing to say for once.",
+      "uk": "Дроворуб підводиться й плює на долоні. Хлопчик стає спиною до стовбура, затулившись дощечкою. Купець, що причвалав поскаржитися ще, вперше не знає, що сказати."
+    },
+    "options": [
+      { "label": { "en": "Bill the woodcutter for all his free shade", "uk": "Виставити дроворубові борг за холодок" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Pass a hat round for the rest of the price", "uk": "Пустити шапку, щоб добрати ціну" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Reckoned by the slate, the man owes for more noons than he has fingers. He would rather spare the tree than pay, and carries the news to the landholder himself. The boy refunds the merchant's leg, and the merchant pays you handsomely.",
+      "uk": "За дощечкою виходить, що дроворуб заборгував за кожен свій перепочинок. Йому дешевше лишити дерево, ніж платити, і він сам несе цю вість хазяїнові. Хлопчик вертає купцеві штраф, а купець на радощах щедро платить вам."
+    },
+    "part": {
+      "en": "The hat goes round, the merchant drops in something with a groan, and the sum is made up. The tree stays. The boy adds a line to his slate, friends half price, and pays your trouble out of the next carters.",
+      "uk": "Шапка йде по колу, купець, стогнучи, теж щось кидає, і сума набирається. Дерево лишається. Хлопчик дописує: друзям за півціни, а за клопіт розраховується з вами з наступних візників."
+    },
+    "fail": {
+      "en": "The woodcutter reads no slates. Down comes the tree, and the shade with it. The boy rolls up his rope without a word, and everybody stands in the glare with nothing to charge or to pay.",
+      "uk": "Дроворуб чужих дощечок не читає. Дерево падає разом із тінню. Хлопчик мовчки змотує мотузку, і всі смажаться на голому місці, де нема ні за що брати, ні платити."
+    },
+    "refused": {
+      "en": "You walk on into the glare. Behind you a small voice informs the merchant that shouting inside the rope is charged double.",
+      "uk": "Ви йдете далі під палюче сонце. За спиною тоненький голос повідомляє купцеві, що кричати всередині мотузки вдвічі дорожче."
+    }
+  }
+}

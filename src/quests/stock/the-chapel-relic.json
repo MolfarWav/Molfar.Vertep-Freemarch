@@ -1,0 +1,161 @@
+{
+  "id": "the-chapel-relic",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "A bone for the pilgrims", "uk": "Кістка для прочан" },
+  "asker": { "en": "The keeper of a wayside chapel", "uk": "Сторож придорожньої каплиці" },
+  "trouble": {
+    "en": "The holy bone is gone from its glass box! Pilgrims are on the road and will be here before the bell. Find it, quietly, please, quietly. No watch, no fuss. Just find it.",
+    "uk": "Із засклененої скриньки зникла свята кістка! Прочани вже в дорозі й будуть тут раніше, ніж задзвонять. Знайдіть її, тихенько, прошу, тихенько. Без варти, без галасу. Просто знайдіть."
+  },
+  "truth": {
+    "en": "Years ago the keeper sold the real relic to pay a healer for his wife and carved a copy from a calf's bone. A small boy saw the copy, took it for a fine dog's bone, and gave it to his dog.",
+    "uk": "Багато років тому сторож продав справжню реліквію, щоб заплатити знахареві за жінку, а натомість вирізьбив копію з телячої кістки. Малий хлопець побачив її, вирішив, що то гарна кістка для собаки, і віддав псові."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The chapel is small and smells of wax. On the altar stands a glass box with a velvet cushion and a dent in it where something lay. The keeper, a thin man with ink on his fingers, keeps straightening the cushion as if that would help. Every so often he goes to the door and looks down the road.",
+        "uk": "Каплиця маленька й пахне воском. На престолі стоїть засклена скринька з оксамитовою подушечкою, на ній ямка, де щось лежало. Сторож, худий чоловік із чорнильними пальцями, раз у раз поправляє подушечку, ніби це допоможе. Час від часу він іде до дверей і дивиться на дорогу."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the box and its little lock", "uk": "Оглянути скриньку та її замочок" },
+          "approach": "thievery", "stake": "time", "gives": "clue",
+          "good": { "en": "Nobody picked the lock. Somebody small simply lifted the glass, which was never fixed on. On it are fingerprints, low down and sticky with honey.", "uk": "Замочка ніхто не чіпав. Хтось малий просто підняв скло, яке ніколи й не було закріплене. На склі відбитки пальців, низенько, ще й липкі від меду." },
+          "bad": { "en": "The glass slides off and you catch it just in time. The keeper makes a sound like a kettle and holds his heart for a while.", "uk": "Скло з'їжджає, і ви ледь устигаєте його впіймати. Сторож видає звук, як чайник, і ще довго тримається за серце." }
+        },
+        {
+          "label": { "en": "Ask the keeper sharply why there must be no watch", "uk": "Суворо спитати сторожа, чому без варти" },
+          "approach": "intimidation", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "“The watch is clumsy,” he says, and looks at the floor. A man who wants a thief caught does not usually mind clumsiness.", "uk": "«Варта незграбна», каже він і дивиться в підлогу. Хто хоче, щоб злодія спіймали, зазвичай незграбності не боїться." },
+          "bad": { "en": "He bursts into tears and runs to ring the bell, then remembers why he must not, and comes back. Now he does not trust you.", "uk": "Він ударяється в сльози й біжить дзвонити, тоді згадує, що не можна, і вертається. Тепер він вам не довіряє." }
+        },
+        { "label": { "en": "Leave relics to those who keep them", "uk": "Лишити реліквії тим, хто їх стереже" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the altar is a cupboard of old account books, and a bench where the keeper sleeps. He follows you about, saying that everything is in order, so often that it begins to sound like a prayer. Through the window you see children playing in the yard, and a dog asleep by the well with mud on its nose.",
+        "uk": "За престолом шафа зі старими книгами рахунків і лава, на якій сторож спить. Він ходить за вами й твердить, що все гаразд, так часто, що це вже звучить як молитва. Крізь вікно видно дітей, що граються на подвір'ї, і пса, який спить біля криниці із замазаним носом."
+      },
+      "options": [
+        {
+          "label": { "en": "Leaf through the old account books", "uk": "Погортати старі книги рахунків" },
+          "approach": "lore", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "One year a great sum came in “for the roof”. The same page lists the healer's fees for the keeper's wife. The roof, you notice, still leaks.", "uk": "Одного року надійшла велика сума «на дах». На тій самій сторінці записано, скільки взяв знахар за лікування сторожевої жінки. Дах, як ви помічаєте, досі протікає." },
+          "bad": { "en": "The keeper catches you at it and snatches the book away. “Those are the chapel's,” he says, white as the cushion's lace.", "uk": "Сторож ловить вас на цьому й вихоплює книгу. «Це каплична», каже він, білий, як мереживо на подушечці." }
+        },
+        {
+          "label": { "en": "Go out and ask who plays here at noon", "uk": "Вийти й розпитати, хто тут грається опівдні" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Everybody, it turns out, but mostly the bell-ringer's little boy, who is never seen without that dog and is not seen anywhere at the moment.", "uk": "Виявляється, усі, а найбільше менший син дзвонаря, якого без того пса ніхто не бачив і якого саме зараз ніде не видно." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "You show the keeper the page. He sits down on his bench and is quiet for a long time. Then he says it: the healer cost more than a roof, his wife lived three more years, and he carved the new bone himself, from a calf, by candlelight. “It was a good copy,” he adds, with a little pride.",
+        "uk": "Ви показуєте сторожеві сторінку. Він сідає на лаву й довго мовчить. Тоді розповідає: знахар коштував більше, ніж дах, жінка прожила ще три роки, а нову кістку він вирізьбив сам, із телячої, при свічці. «Добра вийшла копія», додає він не без гордості."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise him the pilgrims will hear nothing of it", "uk": "Пообіцяти, що прочани нічого не почують" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He grips your hand with both of his. “Just find it,” he says again, and now you know why it has to be quiet.", "uk": "Він хапає вашу руку обома своїми. «Тільки знайдіть», каже він знову, і тепер ви знаєте, чому тихенько." }
+        },
+        {
+          "label": { "en": "Ask exactly what a calf's bone looks like when carved", "uk": "Розпитати, який вигляд має різьблена теляча кістка" },
+          "approach": "bestiary", "stake": "wound", "gives": "lead",
+          "good": { "en": "A shin bone, the knobs filed, a little hole at one end for a ribbon. To a dog, you think, it would look like the best day of its life.", "uk": "Гомілкова, суглоби підпиляні, на одному кінці дірочка для стрічки. Для пса, думаєте ви, це виглядало б як найкращий день у житті." },
+          "bad": { "en": "He shows you with his own penknife on a stick, gets carried away and cuts your thumb along with the stick.", "uk": "Він показує власним ножиком на патичку, захоплюється й разом із патичком різоне вам великий палець." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The keeper cannot stand still any longer. He climbs the little tower to watch the road and, from nerves, pulls the bell rope. The bell clangs, and people come running from every yard to see what has burned down. Now the whole village is at the chapel door, asking questions.",
+        "uk": "Сторож більше не може встояти на місці. Він вилазить на дзвіничку виглядати дорогу й від хвилювання смикає мотузку. Дзвін бамкає, і з усіх дворів збігаються люди подивитися, що згоріло. Тепер усе село під дверима каплиці й розпитує."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the crowd home before they see the box", "uk": "Розігнати людей, поки не побачили скриньки" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "You say the bell rope slipped and the keeper is unwell. Both are true. The crowd goes off to its dinners, and only the children stay behind.", "uk": "Ви кажете, що мотузка зісковзнула, а сторожеві зле. І те, і те правда. Люди розходяться обідати, лишаються тільки діти." },
+          "bad": { "en": "Somebody looks past you at the altar. By the time you have shut the door, three villages away people already know the bone is gone.", "uk": "Хтось зазирає вам за спину, на престол. Поки ви зачиняєте двері, за три села вже знають, що кістки нема." }
+        },
+        {
+          "label": { "en": "Climb up after the keeper and talk him down", "uk": "Вилізти до сторожа й умовити злізти" },
+          "approach": "evasion", "stake": "wound", "gives": "honest",
+          "good": { "en": "Up among the pigeons he tells you everything at once: his wife, the healer, the calf. He seems glad to have said it to somebody before he dies of fright.", "uk": "Нагорі серед голубів він розповідає все одразу: жінку, знахаря, теля. Здається, він радий, що встиг комусь сказати, поки не вмер від переляку." },
+          "bad": { "en": "The ladder has one rung fewer than you think. You reach him with a skinned shin, and he is too busy helping you to say a thing.", "uk": "У драбині на один щабель менше, ніж здається. До нього ви дістаєтеся з обдертою гомілкою, і він так клопочеться коло вас, що нічого не каже." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the yard you find the bell-ringer's boy, no taller than a fence post, and with him the dog with the muddy nose. The boy explains seriously that he found a very good bone in a glass box, that nobody was using it, and that the dog has been good all week. The dog thumps its tail and does not meet your eyes.",
+        "uk": "На подвір'ї ви знаходите дзвонаревого малого, не вищого за стовпчик у тину, а з ним пса із замазаним носом. Малий поважно пояснює, що знайшов дуже гарну кістку в скляній скриньці, що нею ніхто не користувався, а пес цілий тиждень був чемний. Пес стукає хвостом і в очі вам не дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Buy a ham bone from the butcher for a fair swap", "uk": "Купити в різника кістку з окосту для чесного обміну" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The boy weighs the ham bone in his hand and finds it more than fair. Now he only has to remember where the dog put the other one.", "uk": "Малий зважує кістку з окосту в руці й визнає обмін більш ніж чесним. Тепер треба тільки згадати, куди пес подів ту." }
+        },
+        {
+          "label": { "en": "Follow the dog quietly and see where it goes", "uk": "Тихенько піти за псом і глянути, куди він іде" },
+          "approach": "stealth", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The dog trots, with many backward glances, to the vegetable patch behind the bell-ringer's house and lies down on it like a guard.", "uk": "Пес, раз у раз озираючись, трюхикає до городу за дзвонаревою хатою й лягає на ньому, як вартовий." },
+          "bad": { "en": "The dog knows exactly what you are doing. It leads you round the chapel twice and then lies down at your feet, looking pleased.", "uk": "Пес чудово знає, що ви робите. Він двічі водить вас довкола каплиці, а тоді лягає вам до ніг, дуже вдоволений." }
+        },
+        {
+          "label": { "en": "Ask the boy whether the dog digs", "uk": "Спитати малого, чи пес копає" },
+          "approach": "oratory", "stake": "standing", "gives": "heard",
+          "good": { "en": "“Everywhere,” says the boy proudly. “Mother says the garden is more hole than garden.” He points at a patch of fresh earth the size of a table.", "uk": "«Скрізь», гордо каже малий. «Мама каже, що в нас на городі більше ям, ніж городу». І показує на латку свіжої землі завбільшки зі стіл." },
+          "bad": { "en": "The boy takes it as a charge against his dog and runs off to his mother. His mother comes out with a ladle.", "uk": "Малий сприймає це як звинувачення свого пса й біжить до мами. Мама виходить із черпаком." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the bell-ringer's house there is a vegetable patch, or what is left of one. The dog has buried things here all its life, and the earth is all mounds and hollows. From the road comes faint singing. The keeper stands at the gate, wringing his hands, and counts the mounds under his breath.",
+        "uk": "За дзвонаревою хатою город, точніше, те, що від нього лишилося. Пес закопував тут усе своє життя, і земля сама горбики та ямки. З дороги ледь чути спів. Сторож стоїть біля хвіртки, ламає руки й пошепки лічить горбики."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig where the earth is freshest", "uk": "Копати там, де земля найсвіжіша" },
+          "approach": "survival", "stake": "item_gained", "gives": "clue",
+          "good": { "en": "You turn up a spoon, a sock, half a sausage and a fine old buckle. The ground under them is fresher still.", "uk": "Ви викопуєте ложку, шкарпетку, пів ковбаси й гарну стару пряжку. Під ними земля ще свіжіша." },
+          "bad": { "en": "The bell-ringer's wife comes out to see who is digging up her onions. You spend some time apologising and some time nursing an ear.", "uk": "Дзвонариха виходить глянути, хто копає її цибулю. Якийсь час ви перепрошуєте, а якийсь час тримаєтеся за вухо." }
+        },
+        {
+          "label": { "en": "Wave the keeper away from the gate", "uk": "Відіслати сторожа від хвіртки" },
+          "approach": "tactics", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "You send him to meet the pilgrims with water. Without him counting aloud, the dog stops guarding and starts to show off.", "uk": "Ви посилаєте його зустрічати прочан із водою. Коли ніхто вголос не лічить, пес перестає стерегти й починає хизуватися." },
+          "bad": { "en": "He goes, comes back, goes again. Every time he comes back the dog lies down on a different mound.", "uk": "Він іде, вертається, знову йде. Щоразу, як він вертається, пес лягає на інший горбик." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The singing is at the bend of the road now. The glass box is still empty, the keeper is the colour of whitewash, and the dog sits on a mound of earth with the calm of one who knows a great deal and is saying nothing.",
+      "uk": "Спів уже на повороті дороги. Скринька досі порожня, сторож кольору вапна, а пес сидить на горбику землі зі спокоєм того, хто знає багато й мовчить."
+    },
+    "options": [
+      { "label": { "en": "Coax the dog into digging up its treasure", "uk": "Умовити пса самого відкопати свій скарб" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Put a candle in the empty box and let them pray", "uk": "Поставити в порожню скриньку свічку, хай моляться" }, "kind": "safe" },
+      { "label": { "en": "Tell the keeper your silence has a price", "uk": "Сказати сторожеві, що ваше мовчання має ціну" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The dog digs, sneezes and lays the bone at the boy's feet, a little chewed at one end. It is back on its cushion, polished with a sleeve, as the first pilgrim kneels. The keeper pays you twice over and does not let go of your hand.", "uk": "Пес копає, чхає й кладе кістку малому до ніг, трохи погризену з одного кінця. Коли перший прочанин стає навколішки, вона вже на подушечці, начищена рукавом. Сторож платить вам удвічі й довго не відпускає вашої руки." },
+    "part": { "en": "The pilgrims come and kneel before the box all the same, and few of them look closely at what is inside. The keeper sweats through the whole service, pays you a little and whispers that it will do.", "uk": "Прочани приходять і однаково стають навколішки перед скринькою, і мало хто придивляється, що там усередині. Сторож пітніє всю відправу, трохи платить вам і шепоче, що й так зійде." },
+    "fail": { "en": "The dog digs up the wrong bone, very old and very smelly, just as the pilgrims reach the door. There is screaming. The keeper confesses everything to the whole crowd, and nobody pays anyone.", "uk": "Пес відкопує не ту кістку, дуже стару й дуже смердючу, саме тоді, як прочани підходять до дверей. Зчиняється вереск. Сторож признається в усьому при всіх, і ніхто нікому не платить." },
+    "dark": { "en": "The keeper pays, everything he has put by, and the pilgrims pray before an empty cushion. He will keep the chapel, but people here soon learn who left him with nothing, and they do not forget.", "uk": "Сторож платить, усе, що відклав, і прочани моляться перед порожньою подушечкою. Каплицю він збереже, але люди тут швидко дізнаються, хто лишив його ні з чим, і не забудуть." },
+    "refused": { "en": "On the road you pass the pilgrims, singing, with a banner. Somewhere behind you a dog is burying something with great care.", "uk": "Дорогою ви минаєте прочан, що співають і несуть хоругву. Десь позаду пес дуже старанно щось закопує." }
+  }
+}

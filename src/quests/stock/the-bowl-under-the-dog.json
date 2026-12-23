@@ -1,0 +1,90 @@
+{
+  "id": "the-bowl-under-the-dog",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The bowl under the dog", "uk": "Миска під псом" },
+  "asker": { "en": "A collector of old things", "uk": "Збирач старовини" },
+  "trouble": {
+    "en": "That woman feeds her cur from a bowl by a master dead these hundred years! She has no notion of it. Help me get it, and for pity's sake don't let slip why.",
+    "uk": "Та баба годує шавку з миски роботи майстра, який уже сто літ у землі! Вона й гадки не має. Поможіть добути, і, ради всього святого, не прохопіться навіщо."
+  },
+  "truth": {
+    "en": "She knows exactly what the bowl is. With it she has already sold nineteen dogs, each at a splendid price.",
+    "uk": "Ціну мисці вона знає до мідяка. З нею вже продано дев'ятнадцять собак, і кожен за пречудову суму."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A collector with a magnifying glass lurks behind a bush near a small house. On the step a dog eats from a shallow blue bowl with an elegant rim. An old woman shells beans beside it and does not look up.",
+        "uk": "Збирач зі збільшувальним скельцем причаївся за кущем біля хатки. На порозі пес їсть із неглибокої синьої мисочки з тонким обідком. Поруч стара лущить квасолю й не підводить очей."
+      },
+      "options": [
+        {
+          "label": { "en": "Peer at the mark under the rim", "uk": "Придивитися до клейма під обідком" },
+          "approach": "arcana", "stake": "wound", "gives": "clue",
+          "good": { "en": "A little crowned crane, sharp and deep. The master himself. The dog also has a fine opinion of you.", "uk": "Маленький журавлик у короні, чіткий і глибокий. Сам майстер. Пес, здається, теж про вас доброї думки." },
+          "bad": { "en": "The dog growls with its mouth full, and the old woman, without turning, says: not before he finishes.", "uk": "Пес гарчить із повним ротом, а стара, не повертаючи голови, каже: хай спершу доїсть." }
+        },
+        {
+          "label": { "en": "Stop to admire the dog", "uk": "Спинитися помилуватися псом" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Everybody likes this one, says the woman, brightening. She has had so many good ones. They go so quickly.", "uk": "Цього всі люблять, оживає стара. Стільки гарних у неї було. І так швидко розходяться." }
+        },
+        { "label": { "en": "Leave the man to his bush", "uk": "Лишити чоловіка під кущем" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the house a wide basket stirs and squeaks. Five pups with the same ears as the dog are climbing over one another, and on a shelf by the window stands an old leather purse that is very full.",
+        "uk": "За хатою ворушиться й пищить широкий кошик. П'ятеро цуценят з тими самими вухами, що й у пса, лізуть одне на одне, а на полиці біля вікна стоїть тугенький шкіряний гаманець."
+      },
+      "options": [
+        {
+          "label": { "en": "Lift the lid of the old woman's chest", "uk": "Підняти віко старенької скрині" },
+          "approach": "thievery", "stake": "standing", "gives": "truth",
+          "good": { "en": "A thick notebook: nineteen dogs, nineteen buyers, nineteen prices, each one larger, and the same bowl beside every line.", "uk": "Товстий зошит: дев'ятнадцять псів, дев'ятнадцять покупців, ціни щоразу вищі, і біля кожного рядка та сама миска." },
+          "bad": { "en": "The lid creaks like a gate. She asks, kindly, whether you have lost something in there.", "uk": "Віко скрипить, як ворота. Вона лагідно питає, чи не загубили ви там чогось." }
+        },
+        {
+          "label": { "en": "Check the pups and the dog's neck", "uk": "Оглянути цуценят і псову шию" },
+          "approach": "healing", "stake": "time", "gives": "lead",
+          "good": { "en": "All sound and fat. The dog has a worn patch on its neck from a great many different collars.", "uk": "Усі здорові й товстенькі. А в пса на шиї витерта смуга від цілої купи різних нашийників." },
+          "bad": { "en": "A pup sleeps in your sleeve, and you only notice when your arm starts to squeak.", "uk": "Цуценя засинає у вашому рукаві, і ви помічаєте це, аж коли рука починає пищати." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The collector has crept out of the bush with his purse open. The old woman ties the dog to a string and gets ready to talk money, while the bowl stays on the step, licked quite clean.",
+      "uk": "Збирач виліз із-під куща з розкритим гаманцем. Стара прив'язує пса на мотузочку й лаштується говорити про гроші, а миска стоїть собі на порозі, вилизана до блиску."
+    },
+    "options": [
+      { "label": { "en": "Buy the dog and ask for the bowl thrown in", "uk": "Купити пса, а миску вициганити на додачу" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Tell him to count the pups before paying", "uk": "Порадити йому спершу перелічити цуценят" }, "kind": "safe" },
+      { "label": { "en": "Swap the bowls while her back is turned", "uk": "Підмінити миски, поки вона відвернеться" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You talk so warmly of the dog that she throws in the bowl just to make you stop. The collector goes off glowing with it, and you get your fee. Behind the house somebody takes a plain pottery dish down from a nail.",
+      "uk": "Ви так щиро співаєте про пса, що стара віддає миску, аби ви тільки замовкли. Збирач несе її, сяючи, і платить вам. За хатою тим часом хтось знімає з кілочка просту глиняну миску."
+    },
+    "part": {
+      "en": "He takes the dog at a fair price and no bowl, though he sighs at it for a long while. The woman counts the coins twice. Still, he has a fine dog, and something comes your way for your trouble.",
+      "uk": "Пса він бере за чесну ціну, а миску ні, хоч довго на неї зітхає. Стара двічі перелічує монети. Зате собака добра, і вам за клопіт теж дещо перепадає."
+    },
+    "fail": {
+      "en": "He buys the dog for a fortune, she says the bowl is sentimental, and the deal is closed. On the road the dog slips its collar and trots home. The collector pays you nothing at all.",
+      "uk": "Він викладає за пса цілий статок, стара каже, що миска пам'ятна, і справу скінчено. На шляху пес висмикується з нашийника й трюхикає додому. Вам збирач не платить ані шеляга."
+    },
+    "dark": {
+      "en": "You leave her a common bowl and go off with the master's, and the collector's silver. She picks up the plain one, weighs it and looks down the road for a long time. The dog will not eat from it.",
+      "uk": "Ви лишаєте їй просту миску й несете майстрову разом із грішми збирача. Стара зважує підміну на долоні й довго дивиться на шлях. Пес їсти з неї відмовляється."
+    },
+    "refused": {
+      "en": "You walk on. Behind you the collector rustles in the bush, and on the step somebody laps the bowl with enormous satisfaction.",
+      "uk": "Ви йдете далі. Позаду збирач шелестить у кущах, а на порозі хтось із величезним смаком хлебче з миски."
+    }
+  }
+}

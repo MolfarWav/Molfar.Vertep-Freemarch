@@ -1,0 +1,101 @@
+{
+  "id": "two-wedding-carts",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Two carts, one wedding", "uk": "Два вози, одне весілля" },
+  "asker": { "en": "The bride's brother", "uk": "Брат нареченої" },
+  "trouble": {
+    "en": "I'm driving my sister's dowry. I stopped to see if the mirror was whole, opened the chest, and it's full of pots. All with holes in them! I've been robbed, and they put old iron in so I wouldn't notice by the weight.",
+    "uk": "Везу сестрине придане. Став глянути, чи ціле дзеркало, відчиняю скриню, а там самі казани. І всі діряві! Обікрали мене, ще й залізяччя наклали, щоб я по вазі не помітив."
+  },
+  "truth": {
+    "en": "Two carts that look alike were mixed up at an inn. The tinker noticed long ago and is racing after them in a panic, sure he will be called a thief.",
+    "uk": "На заїзді переплутали два схожі вози. Лудильник давно це помітив і в паніці женеться слідом: певен, що його назвуть злодієм."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A cart with a painted chest stands in the middle of the road. The bride's brother takes out pot after pot and sets them in a row. He clearly hopes that there is a featherbed at the bottom after all. At the bottom there is a hammer. “It was all there at the inn!” he says, and begs you to find the dowry, for without it he had better not show his face to his sister.",
+        "uk": "Посеред дороги стоїть віз із розмальованою скринею. Брат нареченої виймає з неї казан за казаном і ставить рядком. Він, видно, сподівається, що на дні таки лежить перина. На дні лежить молоток. «На заїзді все було!» каже він і просить знайти придане, бо без нього краще не потрапляти сестрі на очі."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the pots over and find out whose they are", "uk": "Роздивитися казани: чиї вони" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "On the bottom of each pot is chalked whose it is and where it needs a patch. Thieves don't write such things. A tinker does, when he is afraid of forgetting.", "uk": "На кожному денці крейдою написано, чий казан і де латати. Злодії такого не пишуть. Так пише лудильник, який боїться щось забути." },
+          "bad": { "en": "The soot on the pots is old, honest, and now on your face. They have nothing more to tell.", "uk": "Сажа на казанах давня, чесна й тепер уже на вашому обличчі. Більше вони нічого не розповідають." }
+        },
+        {
+          "label": { "en": "Look over the cart itself", "uk": "Оглянути сам віз" },
+          "approach": "scouting", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "The horse is his but the cart is not: a little kettle is burnt into the shaft. The brother recalls that he harnessed up in the dark, and in a great hurry.", "uk": "Кінь його, а віз ні: на дишлі випалено казанок. Брат згадує, що запрягав напотемки й дуже поспішав." },
+          "bad": { "en": "You look under the wheels, and that is when the horse takes a step. Only one, but it is on your foot.", "uk": "Ви зазираєте під колеса, і саме тоді кінь ступає крок. Один, але на вашу ногу." }
+        },
+        { "label": { "en": "Suggest that he give his sister the pots", "uk": "Порадити подарувати сестрі казани" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The brother is choosing: go back to the inn and thrash everybody there, or drive on and be thrashed by his sister. While he thinks, a terrible clatter rises behind you. Somebody is driving a cart at full tilt, straight at you, and shouting. “Robbers!” the brother decides, and grabs a cudgel.",
+        "uk": "Брат вибирає: вертатися на заїзд і всіх там побити чи їхати далі, і тоді сестра поб'є його. Поки він думає, позаду здіймається страшний гуркіт. Хтось жене возом щодуху, просто на вас, і щось кричить. «Розбійники!» вирішує брат і хапає дрючок."
+      },
+      "options": [
+        {
+          "label": { "en": "Turn the cart across the road", "uk": "Поставити віз упоперек дороги" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The driver hauls on the reins and stops a step away from you. The horses sniff each other like old friends.", "uk": "Той, хто женеться, натягує віжки й стає за крок від вас. Коні обнюхуються, як давні знайомі." },
+          "bad": { "en": "The cart goes across, but the horse objects. While you settle which of you is more stubborn, you get well squeezed against a wheel.", "uk": "Віз стає впоперек, а кінь проти. Поки ви з'ясовуєте, хто впертіший, вас добряче притискає до колеса." }
+        },
+        {
+          "label": { "en": "Take the brother's cudgel and tell him to stand still", "uk": "Забрати в брата дрючок і звеліти стояти тихо" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "You have the cudgel, and the brother is behind your back. He looks relieved: it turns out he doesn't know how to fight.", "uk": "Дрючок у вас, брат у вас за спиною. Йому наче аж полегшало: битися він, як виявилося, не вміє." },
+          "bad": { "en": "You pull the cudgel one way, the brother pulls it the other. The cudgel wins. Now the brother is rubbing his forehead and is cross with you.", "uk": "Ви тягнете дрючок до себе, брат до себе. Перемагає дрючок. Брат тепер розтирає лоба й сердиться на вас." }
+        },
+        {
+          "label": { "en": "Run out to meet the cart and wave a pot", "uk": "Вибігти назустріч і помахати казаном" },
+          "stake": "time", "gives": "won", "needs": "clue",
+          "good": { "en": "The driver sees the pot and nearly weeps for joy. He goes on shouting, only more tenderly.", "uk": "Візник бачить казан і мало не плаче з радощів. Кричить він і далі, але вже лагідніше." }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "As the clatter draws nearer, the brother tugs at your sleeve. The beer at that inn was good, he says, and there was plenty of it. He did the harnessing himself, by touch, and may just have taken whichever cart was nearer. “Only don't tell my sister,” he begs. “Let it be robbers.”",
+        "uk": "Поки гуркіт ближчає, брат смикає вас за рукав. На заїзді, каже він, було добре пиво, і багато. Запрягав він сам, навпомацки, і, здається, віз узяв, який був ближче. «Тільки сестрі не кажіть», просить він. «Хай краще будуть розбійники»."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk him into saying it to whoever is coming", "uk": "Умовити його сказати це вголос тому, хто їде" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "He practises in a whisper: “I mixed them up.” By the third try he manages it without a “but”.", "uk": "Він репетирує пошепки: «Я переплутав». На третій раз виходить уже без «але»." },
+          "bad": { "en": "He agrees that somebody should own up, only not today, not here, and not him.", "uk": "Він згоден признатися, тільки не сьогодні, не тут і не він." }
+        },
+        {
+          "label": { "en": "Promise that his sister won't hear of it", "uk": "Пообіцяти, що сестра цього не почує" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He thanks you and straightens his collar. He now looks almost sober.", "uk": "Він дякує й поправляє комір. На вигляд він тепер майже тверезий." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On the cart sits a tinker, with a painted chest just like the brother's behind him. “I took nothing!” he cries, climbing down. “I only put a towel round the mirror so it wouldn't break!” He saw it was the wrong cart just past the inn and has been driving hard ever since, for who believes a tinker? The brother gives him an ugly look, and under it the tinker's hands shake exactly like a thief's.",
+      "uk": "На возі сидить лудильник, а за ним така сама скриня. «Я не брав!» кричить він, злазячи. «Я тільки дзеркало рушником прикрив, щоб не побилося!» Чужий віз він помітив зразу за заїздом і відтоді жене, бо хто ж повірить лудильникові. Брат дивиться недобре, і від цього погляду в лудильника трусяться руки, геть як у злодія."
+    },
+    "options": [
+      { "label": { "en": "Go through the dowry aloud, towel by towel", "uk": "Перелічити придане вголос, рушник за рушником" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Roar at the pair of them to shake hands", "uk": "Гримнути на обох, щоб потисли руки" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Whisper to the tinker what your silence costs", "uk": "Шепнути лудильникові, скільки коштує ваше мовчання" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The dowry is all there, and folded better than before: the tinker was so frightened that he did the towels over twice. The brother roars with laughter and invites him to the wedding. He counts you out some silver from the musicians' money. The tinker will do instead, he says: he makes no less noise.", "uk": "Придане ціле, ще й складене рівніше, ніж було: лудильник зі страху перескладав рушники двічі. Брат регоче й кличе його на весілля. Вам він відраховує срібла з того, що взяв на музик. Обійдуться, каже, лудильником: гуркоту від нього не менше." },
+    "part": { "en": "The chests go back to their owners. The brother counts the towels twice, the tinker counts his pots three times, and nothing is missing. They don't shake hands, but they don't fight either. Each of them gives you a little silver and advises you to keep an eye on the other.", "uk": "Скрині вертаються до своїх господарів. Брат двічі лічить рушники, лудильник тричі казани, і все сходиться. Рук вони не тиснуть, але й не б'ються. Вам дають трохи срібла, і кожен радить приглядати за другим." },
+    "fail": { "en": "The brother does go for the tinker, the tinker does run, and he runs with the dowry, there being no other cart at hand. The two carts clatter out of sight round the bend. You are left on the road with one leaky little pot.", "uk": "Брат таки кидається на лудильника, лудильник таки тікає, і тікає з приданим, бо іншого воза під рукою нема. Два вози з гуркотом зникають за поворотом. На дорозі лишаєтеся ви й один дірявий казанок." },
+    "dark": { "en": "The tinker pays without even asking what for: clearly it is not the first time. The chests are swapped, the brother is none the wiser, and you move on heavier by a handful of silver. Behind you the pots rattle softly. Their owner is no longer in any hurry.", "uk": "Лудильник платить і навіть не питає за що: видно, не вперше. Скрині міняють, брат так нічого й не зрозумів, а ви рушаєте далі важчі на жменю срібла. Позаду тихо торохтять казани. Господар їх більше не підганяє." },
+    "refused": { "en": "Behind you the brother packs the pots away again, biggest first. Before long a cart comes flying towards you with a pale man on it. “You haven't seen any pots, have you?” he shouts, and rushes on without waiting for an answer.", "uk": "Брат за вашою спиною складає казани назад, від більшого до меншого. Невдовзі назустріч вилітає віз, а на ньому блідий чоловік. «Ви часом не бачили казанів?» кричить він і мчить далі, не дочекавшись відповіді." }
+  }
+}

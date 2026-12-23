@@ -1,0 +1,178 @@
+{
+  "id": "the-singing-stones",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The singing stones", "uk": "Камені, що співають" },
+  "asker": { "en": "The head herdswoman", "uk": "Старша над чередою" },
+  "trouble": {
+    "en": "The ring of old stones ahead has taken to singing. Every evening at dusk, and always out of tune. The herdsmen won't go on, the cows won't go without them, and our buyer won't wait for ever. Go and see what it is!",
+    "uk": "Попереду коло старих каменів, і воно завело співати. Щовечора, як смеркне, і завжди фальшиво. Пастухи далі не йдуть, а корови без пастухів. І покупець на торзі довго не чекатиме. Гляньте, що там таке!"
+  },
+  "truth": {
+    "en": "A bell-founder's apprentice has hidden test bells and clay pipes among the stones. He is trying out a new alloy in secret from his master.",
+    "uk": "Підмайстер дзвоноливарника сховав між каменями пробні дзвони й глиняні дудки. Він шукає новий сплав потай від майстра."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The cows are standing in a narrow gully, all forty of them, chewing. Ahead, on a hill, is a ring of stone pillars, grey, leaning and silent for now. The herdsmen sit with their backs to it. “They're pretending,” explains the oldest. “When it gets dark they'll strike up, like my grandad at a wedding.”",
+        "uk": "Сорок корів стоять у вузькій балці й ремиґають. Попереду на горбі коло кам'яних стовпів, сірих, похилених і поки що мовчазних. Пастухи сидять до них спинами. «Прикидаються», пояснює найстарший. «А смеркне, то й заведуть, як мій дід на весіллі»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the herdsmen what is told about the ring", "uk": "Розпитати пастухів, що кажуть про це коло" },
+          "approach": "lore", "stake": "standing", "gives": "clue",
+          "good": { "en": "There are seven tales, all different. They agree on one thing: for a hundred years the stones kept quiet. They began to sing a month ago.", "uk": "Казок сім, і всі різні. Одне в них спільне: сто років камені мовчали. Заспівали місяць тому." },
+          "bad": { "en": "By the third tale the herdsmen are moving closer together. By the fifth they are uneasy about you as well.", "uk": "На третій казці пастухи присуваються ближче один до одного. На п'ятій вони вже побоюються й вас." }
+        },
+        {
+          "label": { "en": "Lead one cow up the hill", "uk": "Повести на горб одну корову" },
+          "approach": "taming", "stake": "wound", "gives": "ally",
+          "good": { "en": "A spotted cow walks up to a stone, scratches herself on it and comes back. The herdsmen look at her with respect and at each other with reproach.", "uk": "Ряба корова доходить до каменя, чухається об нього й вертається. Пастухи дивляться на неї з повагою, на себе з докором." },
+          "bad": { "en": "Halfway up the hill the cow is obedient. From there she goes home, and you go after her at the end of the rope.", "uk": "До половини горба корова йде слухняно. Далі вона йде додому, а ви на мотузці за нею." }
+        },
+        { "label": { "en": "Advise them to drive the cattle round", "uk": "Порадити гнати худобу в обхід" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "It is quiet inside the ring. The grass is well trodden for a place where everyone is afraid to go. A cord is stretched between two pillars. Behind the outermost stone somebody has had a fire. On one pillar a yellow drop has set hard; on another, in dried clay, there is the print of a thumb.",
+        "uk": "У колі тихо. Трава там витоптана, як на місце, куди всі бояться ходити. Між двома стовпами напнуто шворку. За крайнім каменем хтось палив вогонь. На одному стовпі застигла жовта крапля, на другому, в засохлій глині, відбиток великого пальця."
+      },
+      "options": [
+        {
+          "label": { "en": "Test the place for magic", "uk": "Перевірити, чи нема тут чарів" },
+          "approach": "arcana", "stake": "wound", "gives": "truth",
+          "good": { "en": "There is no more magic here than in a kitchen stool. But the drop on the stone is bronze, and it set quite lately.", "uk": "Чарів тут не більше, ніж у табуретці. А крапля на камені бронзова, і застигла вона зовсім недавно." },
+          "bad": { "en": "You pass your palms over the ground, and your fingers really do begin to tingle. It is nettles.", "uk": "Ви водите долонями над землею, і в пальцях справді починає колоти. Це кропива." }
+        },
+        {
+          "label": { "en": "Follow the cord", "uk": "Пройти вздовж шворки" },
+          "approach": "scouting", "stake": "time", "gives": "opened",
+          "good": { "en": "The cord leads to a hollow behind a stone. A bell the size of an apple hangs there, wrapped in wool so as not to ring for nothing.", "uk": "Шворка веде в ямку за каменем. Там висить дзвіночок, завбільшки з яблуко, обмотаний вовною, щоб не дзеленчав даремно." },
+          "bad": { "en": "You catch the cord, and the whole hill says “bong”. Below, forty cows say what they think about it.", "uk": "Ви зачіпаєте шворку, і весь горб каже «бом». Унизу сорок корів кажуть, що вони про це думають." }
+        },
+        {
+          "label": { "en": "Rake through the dead fire behind the stone", "uk": "Розгребти згаслий вогонь за каменем" },
+          "approach": "survival", "stake": "wound", "gives": "lead",
+          "good": { "en": "It was a small fire, yet so hot that the earth has baked into brick. In the ashes lie bits of a clay pipe and some copper shavings.", "uk": "Вогнище маленьке, а жар був такий, що земля спеклася на цеглу. У попелі черепки глиняної дудки й мідна стружка." },
+          "bad": { "en": "It is dead only on top. For some time afterwards you carry your fingers apart from the rest of your hand.", "uk": "Згаслий він тільки зверху. Пальці ви потім довго носите окремо від решти руки." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Dusk falls. First something low lets out a sigh, as if somebody had blown into an empty jug. Then the pipes join in, thin and out of tune, and over them comes one clear stroke. Down in the gully the cows bellow. Among the stones moves a light, half hidden by the skirt of a coat.",
+        "uk": "Смеркає. Спершу зітхає щось низьке, наче дмухнули в порожній глек. Потім озиваються дудки, тоненько й не в лад, а поверх них лягає один чистий удар. Унизу ревуть корови. Між каменями ворушиться світло, прикрите полою."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep up to the light", "uk": "Підкрастися до світла" },
+          "approach": "stealth", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "A lad in a scorched apron stands with his eyes shut, listening to a bell and moving his lips. He is counting how long it will sound.", "uk": "Хлопець у пропаленому фартусі стоїть із заплющеними очима, слухає дзвін і ворушить губами. Він рахує, скільки той звучатиме." },
+          "bad": { "en": "A clay pipe cracks under your foot. The light goes out, somebody runs and falls, and you fall over the same thing.", "uk": "Під ногою тріскає глиняна дудка. Світло гасне, хтось біжить і падає, а за ним падаєте й ви." }
+        },
+        {
+          "label": { "en": "Howl from behind a stone in a voice from the grave", "uk": "Завити з-за каменя замогильним голосом" },
+          "approach": "deceit", "stake": "standing", "gives": "inside",
+          "good": { "en": "The light jumps. “I'm just going!” cries somebody young. “I'll only strike it once more, and that's all!”", "uk": "Світло підскакує. «Я вже йду!» кричить хтось молодий. «Я тільки ще раз ударю, і все!»" },
+          "bad": { "en": "It is a splendid howl. The herdsmen hear it too, and now the stones sing in two voices.", "uk": "Виття вдається на славу. Пастухи внизу теж чують, і тепер камені співають уже на два голоси." }
+        },
+        {
+          "label": { "en": "Block the path down the hill", "uk": "Перекрити стежку з горба" },
+          "approach": "tactics", "stake": "time", "gives": "deal",
+          "good": { "en": "A lad runs straight into your arms with a bell under his elbow. The bell greets you with a very pure note.", "uk": "Хлопець збігає просто вам у руки, з дзвоном під пахвою. Дзвін при зустрічі видає дуже чисту ноту." },
+          "bad": { "en": "There turn out to be two paths. On the other one a shoe is left standing in a puddle.", "uk": "Стежок, виявляється, дві. На другій, у калюжі, лишається стояти черевик." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lad would never have run far: all he has is here. He sits down on a fallen stone and takes a bell on his knees like a kitten. He is an apprentice at the bell foundry over the hill. The bells there keep cracking. “I told the master there was too much tin,” he says. “He gave me a broom. So I try things out here. The pipes are to keep people away.”",
+        "uk": "Далеко хлопець не втік би: тут усе його добро. Він сідає на повалений камінь і бере дзвін на коліна, як кошеня. Він підмайстер у дзвоноливарні за горбом. Дзвони там тріскаються. «Я сказав майстрові, що забагато олова», каже він. «Він дав мені мітлу. То я пробую тут. А дудки, щоб ніхто не ходив»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him to strike it once more", "uk": "Попросити його вдарити ще раз" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He strikes. The sound goes down the hill and is slow to end. Even the cows fall silent. “That's the one,” whispers the lad. “The seventh.”", "uk": "Він ударяє. Звук сходить з горба й довго не хоче кінчатися. Навіть корови замовкають. «Оце він», шепоче хлопець. «Сьомий»." }
+        },
+        {
+          "label": { "en": "Ask him whose bronze it is", "uk": "Спитати, чия це бронза" },
+          "approach": "intimidation", "stake": "standing", "gives": "owed", "risks": "noticed",
+          "good": { "en": "He takes out a knotted rag with a scrap of parchment in it: how much he took, when, how much he owes. By now he owes half a cauldron.", "uk": "Він дістає вузлик, а в ньому клаптик: скільки взяв, коли, скільки винен. Винен він уже пів казана." },
+          "bad": { "en": "“I'm no thief!” he shouts, loud enough for the whole gully. The echo here is an honest one, but it repeats only the last word.", "uk": "«Я не злодій!» кричить він так, що чути в балці. Луна тут чесна, але повторює тільки останнє слово." }
+        },
+        {
+          "label": { "en": "Try all the bells, from the first to the seventh", "uk": "Перебрати всі дзвони, від першого до сьомого" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The first one rattles, the third is hoarse, the sixth is nearly good. Inside each is scratched how much of what. He is not guessing, he is searching.", "uk": "Перший деренчить, третій хрипить, шостий майже добрий. На кожному зсередини видряпано, скільки чого. Він не гадає, він шукає." },
+          "bad": { "en": "After the fourth all the bells sound the same. So do your ears. And somebody below is shouting to know what is going on.", "uk": "Після четвертого всі дзвони звучать однаково. Ваші вуха теж. А внизу хтось гукає, що там таке." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "The noise has brought the herdsmen up: three men with pitchforks, and a cow, since there was nobody to leave her with. They see the light, the lad and the bell. “So it's him tormenting the stones?” asks the oldest, and the pitchforks stop shaking. It felt safer while they shook.",
+        "uk": "На шум піднялися пастухи: троє з рогачами й корова, бо не було на кого лишити. Вони бачать світло, хлопця й дзвін. «То це він камені мучить?» питає найстарший, і рогачі перестають тремтіти. Поки тремтіли, було спокійніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Step in front of the forks and let the men ring it", "uk": "Стати перед рогачами й дати їм подзвонити" },
+          "approach": "leadership", "stake": "wound", "gives": "ally",
+          "good": { "en": "The oldest taps the bell with a fingernail. Then again. Then he hands his fork to his neighbour, for one finger is not enough.", "uk": "Найстарший стукає по дзвону нігтем. Потім іще раз. Потім передає рогача сусідові, бо одним пальцем незручно." },
+          "bad": { "en": "The forks go down, but one of them not very quickly. The sleeve will need sewing; what is under it will heal by itself.", "uk": "Рогачі опускаються, тільки один не дуже швидко. Рукав доведеться зашивати, під рукавом саме загоїться." }
+        },
+        {
+          "label": { "en": "Tell them that the bell keeps spirits away", "uk": "Сказати, що дзвін відганяє духів" },
+          "approach": "deceit", "stake": "time", "gives": "won", "risks": "suspected",
+          "good": { "en": "The herdsmen look at one another. Then they ask how much such a thing costs, and whether one could have one for each cow.", "uk": "Пастухи перезираються. Потім питають, скільки такий коштує й чи можна по одному на корову." },
+          "bad": { "en": "“So there are spirits!” concludes the oldest. Everything has to be explained from the beginning.", "uk": "«То духи таки є!» доходить висновку найстарший. Усе доводиться пояснювати від початку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Up the hill comes a man with a lantern and a broom. It is the master. He turns out to be a light sleeper, and there is copper missing from his store. “So this is where my bronze does its singing,” he says. His voice is even, yet the lad shrinks from it more than from a shout.",
+        "uk": "Горбом піднімається чоловік із ліхтарем і мітлою. Це майстер. Сон у нього, виявляється, чуткий, а в коморі бракує міді. «Он де моя бронза співає», каже він. Голос рівний, але хлопець від нього щулиться дужче, ніж від крику."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the master why his bells crack", "uk": "Спитати майстра, чому тріскаються його дзвони" },
+          "approach": "oratory", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "He takes his time over it. “Father cast them like that, and so did grandfather,” he says. “Theirs didn't crack.” And then, lower: “The copper was different then.”", "uk": "Він довго мовчить. «Батько так лив, і дід так лив», каже. «У них не тріскалися». І вже тихіше: «Мідь тоді була інша»." },
+          "bad": { "en": "“Because nobody knows how to ring!” From his look, you broke every one of them in person.", "uk": "«Бо дзвонити ніхто не вміє!» Він дивиться так, ніби всі ті дзвони розбили особисто ви." }
+        },
+        {
+          "label": { "en": "Sit the old man down to get his breath back", "uk": "Посадити старого на камінь віддихатися" },
+          "approach": "healing", "stake": "time", "gives": "ally",
+          "good": { "en": "The hill is steep, and the master is not young. Once he is down, the first thing he does is put the broom aside. He no longer scowls at the bell.", "uk": "Горб крутий, а майстрові чимало літ. Сівши, він насамперед відставляє мітлу. На дзвін дивиться вже не спідлоба." },
+          "bad": { "en": "“I'm not a cripple yet!” he says, and goes on standing, on principle, breathing hard.", "uk": "«Я ще не каліка!» каже він і далі стоїть, з принципу, важко дихаючи." }
+        },
+        {
+          "label": { "en": "Hand him the lad's rag with the accounts", "uk": "Дати йому хлопцевий вузлик із записами" },
+          "stake": "time", "gives": "deal", "needs": "owed",
+          "good": { "en": "The master reads slowly, moving his lips. He gets to the word “owe”, grunts, and goes back to the first line.", "uk": "Майстер читає довго, ворушачи губами. Доходить до слова «винен», хмикає й вертається очима до першого рядка." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The seventh bell stands on a stone in the middle of the ring. The master holds the little hammer and does not strike. The apprentice looks at the ground. Below wait the cows, the herdsmen and the dark. “If it rattles, it goes into the pot,” says the master. “And the lad goes home.”",
+      "uk": "Сьомий дзвін стоїть на камені посеред кола. Майстер тримає молоточок і не б'є. Підмайстер дивиться в землю. Унизу чекають корови, пастухи й темрява. «Як деренчатиме, піде в казан», каже майстер. «А хлопець додому»."
+    },
+    "options": [
+      { "label": { "en": "Get the master to strike it himself, and listen", "uk": "Умовити майстра вдарити самому й послухати" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Hang the bell on the lead cow and set off", "uk": "Повісити дзвін на передню корову й рушити" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Clear the stones and take the lad back to the foundry", "uk": "Зняти все з каменів і відвести хлопця в ливарню" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The bell takes its note and holds it until the master has to sit down. “Less tin,” he tells the stone, since he cannot yet say it to the lad. From now on they take turns with the broom. The herd walks through the ring to the sound of the bell without breaking step, and the herdswoman pays you for each day she did not have to wait.", "uk": "Дзвін бере ноту й тримає її, доки майстер не сідає. «Менше олова», каже він каменеві, бо сказати це хлопцеві ще не може. Мітлу вони відтепер беруть по черзі. Череда проходить крізь коло під дзвін, не збиваючи ходи, і старша платить вам за кожен день, якого не довелося чекати." },
+    "part": { "en": "The pipes come down, the bells are wrapped in wool, and the stones are silent again, like decent stones. The herd goes through. The apprentice follows his master home carrying the broom, but the seventh bell the master carries himself. The herdswoman gives you a handful of coins and, just in case, bows to the outermost stone.", "uk": "Дудки знімають, дзвони замотують у вовну, і камені знов мовчать, як порядні. Череда проходить. Підмайстер іде додому за майстром і несе мітлу, але сьомий дзвін майстер несе сам. Старша дає вам жменю монет і про всяк випадок кланяється крайньому каменеві." },
+    "fail": { "en": "The bell slips, hits a stone, and the note is a very short one. The cows scatter, the herdsmen after them. The master walks down the hill without looking back. The lad gathers the pieces into his apron. Until morning everybody is catching cattle, and nobody has time for you.", "uk": "Дзвін зривається, б'ється об камінь, і нота виходить дуже коротка. Корови кидаються врізнобіч, пастухи за ними. Майстер спускається з горба, не озираючись. Хлопець збирає уламки в полу. До ранку всі ловлять худобу, і нікому не до вас." },
+    "refused": { "en": "You leave the gully behind. At dusk a distant sound catches up with you, thin and a little out of tune, and forty cows answer it in chorus.", "uk": "Балка лишається позаду. У сутінках вас наздоганяє далекий звук, тонкий і трохи не в лад, і сорок корів відповідають йому хором." }
+  }
+}

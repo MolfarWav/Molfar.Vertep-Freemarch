@@ -1,0 +1,99 @@
+{
+  "id": "the-spilled-wine",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The wine on the bend", "uk": "Вино на повороті" },
+  "asker": { "en": "A young carter", "uk": "Молодий візник" },
+  "trouble": {
+    "en": "Stop them! Stop those people with buckets! It is not theirs to scoop, it is my master's loss, and it has to be lost properly. Oh, why did it have to be this bend.",
+    "uk": "Спиніть їх! Спиніть оцих людей із відрами! Не їм черпати, це хазяйська втрата, і пропасти вона мусить як слід. Ох, і чого саме на цьому повороті."
+  },
+  "truth": {
+    "en": "The merchant sold the sour wine as vinegar to a pickle-maker, then had his nephew tip the cart, to claim it from his partner as a lost load of good red.",
+    "uk": "Купець продав кисле вино квасильниці як оцет, а тоді звелів небожеві перекинути воза, щоб стягти з компаньйона, наче пропав віз доброго червоного."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A cart lies on its side at the bend, the barrels have burst, and a red pond spreads across the road. Half a village is already here with buckets, pails and one cradle. The carter, a lad with a whip, runs from one to the next and begs them not to drink it. Nobody listens. A woman fills her pail and wrinkles her nose.",
+        "uk": "На повороті лежить перекинутий віз, діжки полопали, і через дорогу розтікається червоне озерце. Пів села вже тут, із відрами, цебрами й однією колискою. Візник, хлопчина з батогом, бігає від одного до другого й благає не пити. Ніхто не слухає. Якась жінка набирає цебро й морщить носа."
+      },
+      "options": [
+        {
+          "label": { "en": "Dip a finger and taste it", "uk": "Вмочити палець і скуштувати" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "It bites the tongue like a nettle. Not wine, or not any more: good vinegar, the kind for cucumbers. The woman with the pail nods to you gravely.", "uk": "Язик щипле, як кропива. Це не вино, принаймні вже не вино: добрий оцет, якраз на огірки. Жінка з цебром поважно вам киває." }
+        },
+        {
+          "label": { "en": "Help the lad heave the cart back on its wheels", "uk": "Допомогти хлопцеві поставити воза на колеса" },
+          "approach": "tactics", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "With a pole for a lever the cart rights itself on the third heave. The lad sits on the shaft and says, mostly to himself, that it was meant to lie here.", "uk": "З жердиною замість важеля віз стає на колеса з третього разу. Хлопець сідає на голоблю й каже, більше сам собі, що тут він і мав лежати." },
+          "bad": { "en": "The pole slips, the cart settles back where it was, and your fingers learn what a wheel rim weighs.", "uk": "Жердина зісковзує, віз лягає туди ж, де лежав, а ваші пальці дізнаються, скільки важить обід колеса." }
+        },
+        { "label": { "en": "Step round the puddle and ride on", "uk": "Обійти калюжу й рушати далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The villagers keep scooping, though they make faces: vinegar is useful in a house too. The lad sits down on a barrel and keeps looking back along the road, as if something is about to come down it. His satchel is bursting with papers. When the barrels are mentioned he says “the best red” too quickly, like a lesson learned by heart.",
+        "uk": "Селяни черпають далі, хоч і кривляться: оцет у хаті теж знадобиться. Хлопець сідає на діжку й озирається на дорогу так, ніби звідти от-от щось надійде. Торба в нього аж тріщить від паперів. Коли мова заходить про діжки, він надто швидко каже «найкраще червоне», як завчений урок."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him who told him to say that", "uk": "Спитати, хто звелів йому так казати" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "His uncle the merchant. The cart was to tip at this bend, where the verge is soft, and the lad was to cry a lot. He has cried; he is good at that part.", "uk": "Дядько, купець. Віз мав перекинутися саме тут, де узбіччя м'яке, а хлопець мав багато плакати. Плакав, це в нього якраз виходить." },
+          "bad": { "en": "He takes offence on his uncle's behalf so loudly that the villagers turn round and stare at you, still holding their buckets.", "uk": "Він так голосно ображається за дядька, що селяни обертаються й дивляться на вас, не випускаючи відер." }
+        },
+        {
+          "label": { "en": "Read the waybill in his satchel", "uk": "Прочитати накладну з його торби" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "One paper says “a load of red, for the cellars”. Another, tucked behind it, says “a load of vinegar, paid for, to the pickle-maker”. Same barrels, same seal.", "uk": "В одному папері написано «віз червоного, до льохів». У другому, захованому за першим, «віз оцту, сплачено, квасильниці». Діжки ті самі, печатка та сама." },
+          "bad": { "en": "The lad snatches the satchel back and sits on it. Whatever is written there, you will not read it with him on top.", "uk": "Хлопець вихоплює торбу й сідає на неї. Хай що там написано, поки він на ній сидить, ви цього не прочитаєте." }
+        },
+        {
+          "label": { "en": "Buy a jug of it back from a villager", "uk": "Викупити в селянина глечик цього добра" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "The villager sells it gladly and warns you not to drink it on an empty stomach. Now you carry the whole matter in a jug.", "uk": "Селянин продає охоче й радить не пити натщесерце. Тепер уся справа у вас у глечику." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A rider in a clean coat comes round the bend, a scribe trotting at his stirrup with ink and a board. “Write it down,” says the merchant without dismounting, “the best red, the whole load, lost by the carter's fault.” The lad goes grey. Then a broad woman pushes through from the village, waving a paper: she has paid for this vinegar and wants it.",
+        "uk": "З-за повороту виїжджає вершник у чистому каптані, а біля стремена дріботить писар із чорнильницею й дощечкою. «Пиши», каже купець, не злазячи з коня, «найкраще червоне, цілий віз, пропало з вини візника». Хлопець сіріє. Аж тут від села пропихається огрядна жінка й махає папером: вона заплатила за цей оцет і хоче його."
+      },
+      "options": [
+        {
+          "label": { "en": "Put the pickle-maker's paper under the scribe's nose", "uk": "Підсунути писареві папір квасильниці" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "The scribe reads it, reads it again, and slowly lifts his pen from the board. He is paid to write, not to write the same load twice.", "uk": "Писар читає раз, тоді вдруге й поволі відводить перо від дощечки. Йому платять за те, щоб писати, а не щоб записувати той самий віз двічі." }
+        },
+        {
+          "label": { "en": "Get the villagers to say aloud what they scooped", "uk": "Підбити селян сказати вголос, що вони начерпали" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "noticed",
+          "good": { "en": "“Vinegar!” shouts the woman with the pail, and the rest take it up, lifting their buckets like proof. The scribe writes that down too, out of habit.", "uk": "«Оцет!» гукає жінка з цебром, і решта підхоплює, піднімаючи відра, мов доказ. Писар записує й це, за звичкою." },
+          "bad": { "en": "The villagers decide it is not their quarrel and drift off with their buckets. The merchant looks at you for the first time, and he is a man who remembers faces.", "uk": "Селяни вирішують, що це не їхня сварка, і розходяться з відрами. Купець уперше дивиться на вас, а обличчя він запам'ятовує." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The merchant takes a coin from his purse and turns it in his fingers. “Witnesses from the road are worth a lot,” he says. “Sign that the load was good, and the matter is closed.” The scribe holds out the pen, the pickle-maker holds out her paper, and the lad holds his breath.",
+      "uk": "Купець дістає з гаманця монету й крутить її в пальцях. «Свідки з дороги дорого важать», каже він. «Підпишіть, що вино було добре, та й по всьому». Писар простягає перо, квасильниця простягає свій папір, а хлопець затамовує подих."
+    },
+    "options": [
+      { "label": { "en": "Shame the merchant in front of his own scribe", "uk": "Присоромити купця перед його ж писарем" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Sign nothing and help gather the barrels", "uk": "Нічого не підписувати й допомогти зібрати діжки" }, "kind": "safe" },
+      { "label": { "en": "Sign, and take his coin", "uk": "Підписати й узяти монету" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The scribe writes “vinegar, paid for” in a large hand, and the merchant rides off without a word. The pickle-maker gets what is left in the barrels, the villagers keep their buckets. The lad, it turns out, has his wages sewn into his coat, and some of them end up with you.", "uk": "Писар великими літерами виводить «оцет, сплачено», і купець мовчки їде геть. Квасильниці дістається те, що лишилося в діжках, а селянам їхні відра. Платню хлопець, виявляється, носить зашитою в каптан, і частина її перепадає вам." },
+    "part": { "en": "No paper is signed, so no paper lies. The barrels are stacked by the road, the pickle-maker counts them twice, and the lad says he will walk home rather than ride with his uncle. Someone presses a little silver on you for the trouble.", "uk": "Ніхто нічого не підписав, тож і брехні на папері нема. Діжки складено край дороги, квасильниця лічить їх двічі, а хлопець каже, що вертатиметься додому пішки, аби не з дядьком. Хтось тицяє вам трохи срібла за клопіт." },
+    "fail": { "en": "The merchant talks longer and louder than you, and the scribe writes what the louder man says. The lad is led off to explain the lost load, and the villagers, unsure whom to blame, settle on you.", "uk": "Купець говорить довше й голосніше за вас, а писар пише те, що каже голосніший. Хлопця ведуть пояснювати, куди подівся товар, а селяни, не знаючи, кого винити, вибирають вас." },
+    "dark": { "en": "Your marks go on the paper beside the merchant's seal, and the coin is still warm from his hand. The pickle-maker spits at your feet. The lad does not look at you at all.", "uk": "Ваші підписи лягають поряд із купцевою печаткою, а монета ще тепла від його руки. Квасильниця спльовує вам під ноги. Хлопець на вас навіть не дивиться." },
+    "refused": { "en": "Behind you the shouting goes on for a while and then sinks into the clatter of buckets. The road smells of pickles for a long way.", "uk": "Позаду ще якийсь час кричать, а тоді все тоне в брязкоті відер. Дорога ще довго пахне соліннями." }
+  }
+}

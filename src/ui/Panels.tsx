@@ -5,7 +5,7 @@ import { LotMarket, Stakes, SettlementPlate } from "@/ui/econ/Province";
 import * as L from "@/shared/land.js";
 import { enterTown, settlementKind } from "@/game/town";
 import { enterDungeon } from "@/game/dungeon";
-import { PARTY_TALK, askTogether, endTogether, giveGift, setPetName, flirtInfo, setFlirt, togetherInfo, bandName, camp, canTalk, closeTalk, eventLine, goToPlace, innHere, editMemory, loadMemory, lodge, mateByPerson, openPeople, openSheet, openTalk, personCard, personName, persuadeInfo, placeName, placeWords, select, sendTalk, setPersuade, setSeek, linesLeft, talkDone, takeTalkJob, handInTalk, useGame } from "@/game/store";
+import { PARTY_TALK, askTogether, endTogether, giveGift, setPetName, flirtInfo, setFlirt, togetherInfo, bandName, camp, canTalk, closeTalk, eventLine, goToPlace, innHere, editMemory, loadMemory, lodge, mateByPerson, openPeople, openSheet, openTalk, personCard, personName, intentInfo, asksNow, setAsk, vowInfo, vowText, payVow, type TalkIntent, placeName, placeWords, select, sendTalk, setIntent, setSeek, linesLeft, talkDone, takeTalkJob, handInTalk, useGame } from "@/game/store";
 import { hasOwnPicture, usePictures } from "@/game/pictures";
 import { mateCard } from "@/game/party";
 import { peopleOf } from "@/ui/faces";
@@ -247,20 +247,60 @@ const openers = (role: string): [string, "talk.askWork" | "talk.askRoad" | "talk
 type TalkTab = "talk" | "trade" | "about" | "deeds";
 const TAB_ICON = { talk: "talk", trade: "coin", about: "about", deeds: "help" } as const;
 
-// The persuade check: armed before the line is sent, with the chance of a yes; code rolls on send. A toggle
-// button in the row under the line to send, lit while armed.
-function PersuadeToggle({ armed, busy }: { armed: boolean; busy: boolean }) {
-  const { block, tenths } = persuadeInfo();
-  const why = block ? t(`talk.persuade.err.${block}` as "talk.persuade.err.today") : t("talk.persuadeHint");
+// The social checks (threats and lies, passes B13 and B49): one is armed before the line is sent, with the
+// chance of a yes; code rolls on send. One row of three under the line to send, lit while armed; the armed one says below
+// what it risks and what weighs in the odds. One try a person a day, whichever it is, so one reason covers the row.
+const INTENTS: TalkIntent[] = ["persuade", "intimidate", "deceive"];
+function IntentRow({ armed, ask, busy }: { armed?: TalkIntent; ask?: string; busy: boolean }) {
+  const wants = asksNow();
+  const all = INTENTS.map((k) => ({ k, ...intentInfo(k) })).filter((x) => x.block !== "minor"); // a child is never threatened: no button
+  const block = all[0]?.block;
+  const on = all.find((x) => x.k === armed);
   return (
-    <button type="button" className={`tk-toggle${armed ? " on" : ""}${block ? " off" : ""}`} aria-pressed={armed} title={why} disabled={busy || !!block} onClick={() => setPersuade(!armed)}>
-      <span className="tk-toggle-dot" aria-hidden="true" />
-      <span className="tk-toggle-name">{t("talk.persuade")}</span>
-      <span className="tk-toggle-note">{block ? why : t("talk.persuadeOdds", { n: tenths })}</span>
-    </button>
+    <div className="tk-intents">
+      <div className="tk-intent-row" role="group" aria-label={t("talk.intents")}>
+        {all.map((x) => (
+          <button key={x.k} type="button" className={`tk-toggle${armed === x.k ? " on" : ""}${x.block ? " off" : ""}`} aria-pressed={armed === x.k} title={t(`talk.${x.k}Hint` as "talk.persuadeHint")} disabled={busy || !!x.block} onClick={() => setIntent(armed === x.k ? undefined : x.k)}>
+            <span className="tk-toggle-name">{t(`talk.${x.k}` as "talk.persuade")}</span>
+            {!x.block && <span className="tk-toggle-note">{t("talk.intentOdds", { n: x.tenths })}</span>}
+          </button>
+        ))}
+      </div>
+      {block && <p className="tk-intent-note">{t(`talk.persuade.err.${block}` as "talk.persuade.err.today")}</p>}
+      {on && wants.length > 0 && (
+        <div className="tk-asks" role="group" aria-label={t("talk.asks")}>
+          <button type="button" className={`tk-ask${ask ? "" : " on"}`} aria-pressed={!ask} disabled={busy} onClick={() => setAsk(undefined)}>{t("talk.ask.none")}</button>
+          {wants.map((x) => (
+            <button key={x.k} type="button" className={`tk-ask${ask === x.k ? " on" : ""}`} aria-pressed={ask === x.k} disabled={busy} onClick={() => setAsk(ask === x.k ? undefined : x.k)}>
+              {t(`talk.ask.${x.k}` as "talk.ask.item", { n: x.n || 0, what: x.base ? L.itemName(x.base, currentLang()).toLowerCase() : "" })}
+            </button>
+          ))}
+        </div>
+      )}
+      {on && (
+        <p className="tk-intent-note">
+          {t(`talk.${on.k}Hint` as "talk.persuadeHint")}
+          {on.parts.length > 0 && <> <span className="tk-intent-parts">{on.parts.map((x) => `${t(`talk.part.${x.k === "skill" ? on.k : x.k}` as "talk.part.vibe")} ${x.n > 0 ? "+" : "−"}${Math.abs(x.n)}`).join(" · ")}</span></>}
+        </p>
+      )}
+    </div>
   );
 }
 
+// What the hero promised this person (pass A4): said in the talk, with a button when it can be handed over here.
+function VowRow({ id, busy }: { id: string; busy: boolean }) {
+  const g = useGame();
+  const x = vowInfo(id);
+  if (!x) return null;
+  const left = t("vow.left", { n: Math.max(1, Math.ceil((x.v.due - g.st.clock.t) / 1440)) });
+  if (x.v.k === "back") return <p className="tk-vow">{t("vow.owe", { what: vowText(x.v) })} · {left}</p>;
+  return (
+    <button className="btn tk-help" disabled={busy || !!x.block} title={x.block ? t(`vow.err.${x.block}` as "vow.err.no_item") : undefined} onClick={() => payVow(id)}>
+      <Icon name={x.v.k === "pay" ? "coin" : "bag"} size={18} line />
+      <span>{t("vow.give", { what: vowText(x.v) })} · {x.block ? t(`vow.err.${x.block}` as "vow.err.no_item") : left}</span>
+    </button>
+  );
+}
 // Flirt: a toggle like persuade, armed before the line; code rolls on send and the person may turn it
 // aside. Shown for anyone, a companion and a traveller on the road too.
 function FlirtToggle({ armed, busy }: { armed: boolean; busy: boolean }) {
@@ -446,6 +486,7 @@ export function TalkView({ inEncounter = false, onBack }: { inEncounter?: boolea
                   <span>{t("talk.handIn", { what: g.st.job.title })}</span>
                 </button>
               )}
+              {!inEncounter && !mate && <VowRow id={p.id} busy={tk.busy} />}
               {tk.job && !tk.busy && !L.jobBlock(g.st, p.id) && (
                 <button className="btn tk-help" onClick={takeTalkJob}>
                   <Icon name="help" size={18} line />
@@ -467,6 +508,7 @@ export function TalkView({ inEncounter = false, onBack }: { inEncounter?: boolea
               {card && <><dt>{t("talk.about.manner")}</dt><dd className="km-cardline">{card.manner}</dd></>}
               <HeartRow id={p.id} />
               <GiftRow id={p.id} />
+              {g.st.words?.[p.id]?.q && <><dt>{t("vow.words")}</dt><dd className="km-cardline">«{g.st.words[p.id].q}»</dd></>}
               <PetRow id={p.id} />
               <dt />
               <dd><button className="btn" onClick={() => setHeld(true)}>{t("talk.remembers")}</button></dd>
@@ -507,8 +549,8 @@ export function TalkView({ inEncounter = false, onBack }: { inEncounter?: boolea
               />
               <button className="btn cta" disabled={tk.busy || !text.trim()} type="submit" aria-label={t("talk.send")}><Icon name="send" size={18} line /><span>{t("talk.send")}</span></button>
             </form>
+            {!inEncounter && !mate && <IntentRow armed={tk.intent} ask={tk.ask} busy={tk.busy} />}
             <div className="tk-toggles">
-              {!inEncounter && !mate && <PersuadeToggle armed={!!tk.persuade} busy={tk.busy} />}
               <FlirtToggle armed={!!tk.flirt} busy={tk.busy} />
               {!inEncounter && !mate && L.givesJobs(p) && <SeekToggle on={!!tk.seek} busy={tk.busy} note={seekNote()} />}
             </div>

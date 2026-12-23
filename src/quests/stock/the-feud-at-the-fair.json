@@ -1,0 +1,199 @@
+{
+  "id": "the-feud-at-the-fair",
+  "size": "matter",
+  "doors": ["road", "board"],
+  "title": { "en": "Whose banner is it", "uk": "Чия це корогва" },
+  "asker": { "en": "A fair warden with a cudgel", "uk": "Ярмарковий наглядач із києм" },
+  "trouble": {
+    "en": "The lads of the upper and lower villages will fight behind the horse pens the moment trading ends. Someone took the upper lot's banner from their tent, and they swear the lower lot did it. Stop it, or my fair ends in broken stalls.",
+    "uk": "Парубки з верхнього й нижнього сіл битимуться за кінськими загонами, щойно скінчиться торг. Хтось поцупив корогву верхніх із їхнього намету, і вони божаться, що то нижні. Спиніть це, бо мій ярмарок скінчиться потрощеними ятками."
+  },
+  "truth": {
+    "en": "A girl of the upper village took the banner herself and hid it in a lower village hay cart, so that one boy of the lower village would have to come for it. Their families have not spoken in years.",
+    "uk": "Корогву взяла дівчина з верхнього села й сховала у возі з сіном нижніх, щоб по неї мусив прийти один хлопець із нижнього. Їхні родини вже багато років не розмовляють."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The fair is loud and cheerful at the front and quiet at the back, by the horse pens, where two crowds of young men are whittling sticks and not looking at each other. The upper lot have a bare pole where their banner was. The lower lot keep saying they never touched it, which only makes things worse.",
+        "uk": "Ярмарок попереду гамірний і веселий, а позаду, біля кінських загонів, тихий: там два гурти парубків стругають палиці й не дивляться один на одного. У верхніх на місці корогви стирчить голе ратище. Нижні раз у раз повторюють, що й пальцем її не торкалися, і від цього тільки гірше."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the bare banner pole", "uk": "Оглянути голе ратище" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The cords were untied, not cut, by someone patient with knots. On the pole, at about the height of a short person's shoulder, is a smear of blackberry juice.", "uk": "Шнури не перерізали, а розв'язали, хтось терплячий до вузлів. На ратищі, десь на висоті плеча невисокої людини, мазок ожинового соку." },
+          "bad": { "en": "Someone has already pulled the pole half out to use as a club. The cords are in the mud, and soon so are your knees.", "uk": "Хтось уже наполовину висмикнув ратище, щоб мати за кийок. Шнури в болоті, а невдовзі там і ваші коліна." }
+        },
+        {
+          "label": { "en": "Ask the warden who gains from a fight", "uk": "Спитати наглядача, кому вигідна бійка" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Nobody, says the warden, except the bonesetter and the stall that sells sticks. The two villages share one pasture and have quarrelled about it peacefully for years. Until now.", "uk": "Нікому, каже наглядач, хіба що костоправові та ятці, де продають палиці. Обидва села ділять одне пасовисько й роками мирно через нього сваряться. Аж досі." }
+        },
+        { "label": { "en": "Let the young bucks fight if they want", "uk": "Хай парубки б'ються, коли кортить" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The upper lads' leader is a broad youth who speaks as if reading out a challenge. The lower lads' leader is thin and quiet and keeps glancing towards the ribbon stalls. Both say they would rather not fight, and both keep their sticks close.",
+        "uk": "Ватажок верхніх кремезний, говорить так, ніби зачитує виклик на герць. Ватажок нижніх худий, тихий і раз у раз позирає в бік яток зі стрічками. Обидва кажуть, що битися не хочуть, і обидва тримають палиці під рукою."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the two leaders talking in a corner", "uk": "Відвести обох ватажків у куток поговорити" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "They talk, stiffly. The broad one says it is his grandfather's banner, not a rag. The thin one says he knows; he has sat under it at weddings. They are both surprised.", "uk": "Говорять вони скуто. Кремезний каже, що то корогва його діда, а не ганчірка. Худий каже, що знає, бо сидів під нею на весіллях. Обидва дивуються." },
+          "bad": { "en": "They talk, then shove, then are dragged apart by their friends, and each crowd now has a fresh grievance to add to the old one.", "uk": "Вони говорять, тоді штовхаються, тоді друзі розтягують їх, і тепер кожен гурт має свіжу кривду на додачу до старої." }
+        },
+        {
+          "label": { "en": "Follow where the thin one keeps looking", "uk": "Простежити, куди весь час дивиться худий" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "At the ribbon stall stands a girl in an upper village apron, pretending to choose a ribbon. She has been pretending for some time; the stallkeeper is losing patience.", "uk": "Біля ятки зі стрічками стоїть дівчина у фартусі верхнього села й удає, що вибирає стрічку. Удає вже давно, і крамарка втрачає терпець." },
+          "bad": { "en": "He catches you watching and blushes, and from then on looks only at his boots, which tell you nothing.", "uk": "Він помічає, що ви стежите, червоніє й відтоді дивиться тільки на свої чоботи, а вони вам нічого не скажуть." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Trading is winding down. Stallkeepers pack their pots, and the warden counts his men: four, one of them asleep. The upper lot are binding rags round their fists. Someone has rolled a barrel of beer behind the pens, which is the worst thing that could happen.",
+        "uk": "Торг стихає. Крамарі пакують горщики, а наглядач лічить своїх людей: четверо, один із них спить. Верхні обмотують кулаки ганчір'ям. А хтось прикотив за загони барило пива, і гіршого годі вигадати."
+      },
+      "options": [
+        {
+          "label": { "en": "Roll the barrel away before it is broached", "uk": "Відкотити барило, поки його не почали" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "You roll it round two stalls and under a cart, and nobody notices until the tap is wanted. Thirst makes them crosser, but slower.", "uk": "Ви котите його повз дві ятки й заганяєте під віз, і ніхто нічого не помічає, аж поки не схочеться пити. Від спраги вони злішають, але й млявішають." },
+          "bad": { "en": "Six lads see the barrel leaving and run after it. You let go, and it rolls over your foot on its way back to them.", "uk": "Шестеро парубків бачать, як барило від'їжджає, і біжать слідом. Ви відпускаєте, і воно, вертаючись до них, переїжджає вам ногу." }
+        },
+        {
+          "label": { "en": "Buy the barrel and hold it as a prize", "uk": "Купити барило й оголосити його нагородою" },
+          "stake": "coins", "gives": "won",
+          "good": { "en": "The barrel is yours, and you announce that it goes to whichever village is not in a fight. Both crowds look at it with longing.", "uk": "Барило ваше, і ви оголошуєте, що воно дістанеться тому селу, яке не битиметься. Обидва гурти дивляться на нього з тугою." }
+        },
+        {
+          "label": { "en": "Put the warden's men between the crowds", "uk": "Поставити наглядачевих людей між гуртами" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "Four men, three of them awake, stand in a line with cudgels, and you with them. It is not much, but it is a line, and the crowds stop at it.", "uk": "Четверо, з них троє притомних, стають у ряд із киями, а з ними й ви. Небагато, зате ряд, і гурти перед ним спиняються." },
+          "bad": { "en": "The warden's men stand where you put them for a moment, then drift towards the beer. The line is you and the sleeping one.", "uk": "Наглядачеві люди хвилину стоять, де ви їх поставили, а тоді сунуть до пива. Ряд тепер це ви й той, що спить." }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "With the warden's men at your back you can walk among the lower village's carts without being knocked down. In one hay cart the hay is fresh and badly heaped, as if someone had stuffed something into it in a hurry and then sat on it.",
+        "uk": "Із наглядачевими людьми за спиною можна ходити між возами нижніх, і ніхто вас не зіб'є з ніг. В одному возі сіно свіже й абияк накидане, наче хтось нашвидку щось у нього запхав, а тоді ще й посидів зверху."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig into the hay", "uk": "Порити в сіні" },
+          "approach": "scouting", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Rolled tight in the hay is the banner, wrapped carefully in an apron so as not to be scratched. An upper village apron.", "uk": "У сіні туго згорнута корогва, дбайливо обмотана фартухом, щоб не подряпалася. Фартухом верхнього села." },
+          "bad": { "en": "The cart's owner comes back and wants to know what you are doing in his hay. He likes none of your answers.", "uk": "Вертається хазяїн воза й хоче знати, що ви робите в його сіні. Жодна ваша відповідь йому не подобається." }
+        },
+        {
+          "label": { "en": "Ask the lower lot whose cart it is", "uk": "Спитати нижніх, чий це віз" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "The thin lad's father's. The thin lad goes pale and swears he has not been near it. You believe him, which makes it stranger.", "uk": "Батька того худого. Худий блідне й божиться, що до воза й не підходив. Ви йому вірите, і від цього все ще дивніше." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "With nobody to back you, you are shoved from one crowd to the other like a ball. In the shoving you fall against a lower village hay cart, and the hay gives under you with a crackle that is not hay. Something is hidden in it, wrapped in cloth.",
+        "uk": "Підтримати вас нікому, і вас штурхають від гурту до гурту, як м'яча. У штовханині ви падаєте на віз нижніх із сіном, і сіно під вами хрускотить зовсім не по-сінному. У ньому щось сховане, загорнуте в полотно."
+      },
+      "options": [
+        {
+          "label": { "en": "Hold the crowds off the cart while you look", "uk": "Відтіснити гурти від воза й подивитися" },
+          "approach": "intimidation", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "You hold them back with voice and elbows and pull out the banner, wrapped in an upper village apron. Both crowds go silent, for different reasons.", "uk": "Ви стримуєте їх голосом і ліктями й витягаєте корогву, обмотану фартухом верхнього села. Обидва гурти замовкають, кожен із власної причини." },
+          "bad": { "en": "They come over you like a wave, and the cart tips. When it is righted, the bundle is gone, and so is part of your sleeve.", "uk": "Вони накочуються на вас, як хвиля, і віз перекидається. Коли його ставлять на колеса, згортка вже нема, як і частини вашого рукава." }
+        },
+        {
+          "label": { "en": "Cover it up again and say nothing yet", "uk": "Знову прикрити й поки мовчати" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "You push the hay back and sit on it, as the last person did. From there you see the girl at the ribbon stall watching you, frightened.", "uk": "Ви засовуєте сіно назад і сідаєте зверху, як і той, хто був перед вами. Звідси видно дівчину біля ятки зі стрічками, яка перелякано на вас дивиться." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The girl from the ribbon stall comes to you before you can go to her. She is small and fierce and talks fast: yes, she took it, and she would do it again. His family and hers have not spoken in years over the pasture, and this was the only way he would have to come to her village's tent and ask.",
+        "uk": "Дівчина від ятки зі стрічками підходить до вас сама, перш ніж ви встигаєте піти до неї. Невеличка, запальна, говорить швидко: так, це вона взяла, і взяла б іще раз. Її родина і його роками не розмовляють через пасовисько, і тільки так він мусив би прийти до намету її села й попросити."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to keep her secret", "uk": "Пообіцяти берегти її таємницю" },
+          "stake": "standing", "gives": "owed",
+          "good": { "en": "She squeezes your hand hard. “He has to come for it himself. Not his friends. Him.” Then she runs back to the ribbons, and the stallkeeper sighs.", "uk": "Вона міцно тисне вам руку. «Він мусить прийти по неї сам. Не друзі. Він». І біжить назад до стрічок, а крамарка зітхає." }
+        },
+        {
+          "label": { "en": "Make her see what the fight will cost", "uk": "Показати їй, чого коштуватиме бійка" },
+          "approach": "oratory", "stake": "standing", "gives": "inside", "risks": "rift",
+          "good": { "en": "She looks at the sticks and the ragged fists and stops being fierce. “I didn't think they'd all come,” she says. “I only wanted the one.”", "uk": "Вона дивиться на палиці й на обмотані кулаки, і вся її запальність кудись дівається. «Я не думала, що прийдуть усі», каже вона. «Я хотіла тільки одного»." },
+          "bad": { "en": "She says that if they fight, they fight, and a fight is better than another year of silence. She turns her back on you.", "uk": "Вона каже, що як поб'ються, то й поб'ються, і краще бійка, ніж ще рік мовчанки. І повертається до вас спиною." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The thin lad of the lower village is fetched, or comes by himself, it is hard to tell. He stands before the girl with his ears burning and does not know what to do with his hands. Behind the pens somebody shouts that the lower lot are hiding the banner, and the crowds start to move.",
+        "uk": "Худого хлопця з нижнього села чи то приводять, чи то він приходить сам, не розбереш. Стоїть перед дівчиною, вуха палають, і не знає, куди подіти руки. За загонами хтось кричить, що нижні ховають корогву, і гурти починають сунути."
+      },
+      "options": [
+        {
+          "label": { "en": "Push the lad to go for the banner himself", "uk": "Підштовхнути хлопця самому піти по корогву" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "shaken",
+          "good": { "en": "White and stiff, he walks into the shouting empty-handed and says he will bring their banner back to their tent himself. Nobody hits him, out of sheer surprise.", "uk": "Він іде, блідий і задерев'янілий, просто в гущу крику з порожніми руками й каже, що сам принесе їхню корогву до їхнього намету. Ніхто його не б'є, з самого подиву." },
+          "bad": { "en": "He takes one step, then another, then sees the sticks and stops. The girl's look tells you that you pushed him down a well.", "uk": "Він робить крок, тоді ще один, тоді бачить палиці й спиняється. Дівчина дивиться на вас так, ніби ви штовхнули його в криницю." }
+        },
+        {
+          "label": { "en": "Hold the crowds back with a tale about the beer", "uk": "Затримати гурти байкою про пиво" },
+          "approach": "deceit", "stake": "time", "gives": "deal", "risks": "suspected",
+          "good": { "en": "You tell the upper lot that the lower lot have drunk all the beer, and the lower lot the same of the upper. Both go to check. It buys you a slow walk's worth of time.", "uk": "Ви кажете верхнім, що нижні випили все пиво, а нижнім те саме про верхніх. Обидва гурти йдуть перевірити. Це дає вам часу на повільну прогулянку." },
+          "bad": { "en": "Both crowds go to check the beer, find it untouched, and now know that you lie as well.", "uk": "Обидва гурти йдуть перевірити пиво, знаходять його неторканим і тепер знають, що ви ще й брешете." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Before anyone can say more, the girl's father arrives from the upper village's tent, and behind him the thin lad's father from the lower village's carts. They have not spoken for years. Now they stand a stick's length apart, each looking at his own child and then, unwillingly, at the other's.",
+        "uk": "Не встигає ніхто й слова сказати, як від намету верхніх надходить батько дівчини, а за ним від возів нижніх батько худого хлопця. Вони роками не розмовляли. Тепер стоять на відстані палиці, і кожен дивиться на свою дитину, а тоді, неохоче, на чужу."
+      },
+      "options": [
+        {
+          "label": { "en": "Broker a word between the fathers over the pasture", "uk": "Виторгувати в батьків хоч слово про пасовисько" },
+          "approach": "haggling", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Each will give an inch of grass if the other gives an inch of pride. In the end one passes the other his tobacco, because his hands need something to do.", "uk": "Кожен поступиться клаптиком трави, якщо другий поступиться клаптиком гонору. Зрештою один простягає другому тютюн, бо рукам треба щось робити." },
+          "bad": { "en": "Every inch of pasture turns out to be sacred. You leave them with a third grievance between the villages: you.", "uk": "Кожен клаптик пасовиська виявляється святим. Ви лишаєте між селами третю кривду: себе." }
+        },
+        {
+          "label": { "en": "Remind them how the pasture was first shared", "uk": "Нагадати, як пасовисько ділили вперше" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Their grandfathers split it with a ploughed line and a jug of beer. Both fathers know the story and each tells it differently, but they tell it to each other.", "uk": "Їхні діди розділили його борозною й глеком пива. Обидва батьки знають цю історію й розповідають її кожен по-своєму, але розповідають один одному." },
+          "bad": { "en": "Each remembers the story perfectly well, and each remembers the pasture as his. You have made things worse in a historical way.", "uk": "Кожен чудово пам'ятає ту історію, і кожен пам'ятає пасовисько своїм. Ви все погіршили, ще й з історичним розмахом." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The fair has gone quiet. The broad youth asks a second time, louder, who took the banner. Every stick behind the horse pens waits for the answer, and so does the girl, chin up, looking at nobody.",
+      "uk": "Ярмарок притих. Кремезний парубок удруге, гучніше, питає, хто взяв корогву. Кожна палиця за кінськими загонами чекає на відповідь, і дівчина теж, задерши підборіддя й ні на кого не дивлячись."
+    },
+    "options": [
+      { "label": { "en": "Let the lad carry the banner back and tell it as courtship", "uk": "Дати хлопцеві віднести корогву, наче на сватання" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Return the banner quietly and send everyone home", "uk": "Тихо повернути корогву й розігнати всіх по домах" }, "kind": "safe" },
+      { "label": { "en": "Sell the broad youth the banner's hiding place", "uk": "Продати кремезному, де сховано корогву" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The thin lad carries the banner into the upper village's tent with the whole fair behind him and gives it to the girl, who gives it to her father. The broad youth laughs first. By the time the stalls are packed, both crowds are drinking the one barrel, and the warden pays you with the relief of a man whose stalls still stand.", "uk": "Худий хлопець під поглядом цілого ярмарку вносить корогву в намет верхніх і віддає дівчині, а вона батькові. Першим регоче кремезний. Поки згортають ятки, обидва гурти вже п'ють з одного барила, а наглядач платить вам з полегкістю людини, в якої всі ятки цілі." },
+    "part": { "en": "The banner turns up in the upper tent as if it had never left, and nobody asks how. The crowds drift home with sticks unused and grudges intact. The warden pays you, and the girl and the lad go home by different roads, but slowly.", "uk": "Корогва з'являється в наметі верхніх, наче нікуди й не зникала, і ніхто не питає як. Гурти розходяться з невикористаними палицями й цілими образами. Наглядач вам платить, а дівчина й хлопець ідуть додому різними дорогами, але повільно." },
+    "fail": { "en": "The answer comes too late or comes wrong, and the sticks come out. It is a short fight and a stupid one: two stalls go down and the banner is torn in half. The warden says he could have had that without you, and pays nobody.", "uk": "Відповідь запізнюється чи виходить не та, і палиці йдуть у хід. Бійка коротка й дурна: дві ятки лежать, а корогву розірвано навпіл. Наглядач каже, що такого й без вас мав би досхочу, і не платить нікому." },
+    "dark": { "en": "The broad youth pays well to know where the banner is. He finds it in the lower village's hay, just as you said, and the fight that follows now has a reason. The girl looks at you once across the pens, and never again.", "uk": "Кремезний добре платить, щоб дізнатися, де корогва. Він знаходить її в сіні нижніх, як ви й сказали, і бійка, що зчиняється, тепер має причину. Дівчина один раз дивиться на вас через загони, і більше ніколи." },
+    "refused": { "en": "Behind you the fair goes on being loud at the front. At the back, by the horse pens, it is starting to be loud as well.", "uk": "Позаду ярмарок і далі гамірний попереду. А позаду, біля кінських загонів, гамір тільки починається." }
+  }
+}

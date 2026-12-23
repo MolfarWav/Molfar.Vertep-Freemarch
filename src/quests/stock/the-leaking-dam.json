@@ -1,0 +1,152 @@
+{
+  "id": "the-leaking-dam",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The dam is weeping", "uk": "Гребля плаче" },
+  "asker": { "en": "A washerwoman", "uk": "Праля" },
+  "trouble": {
+    "en": "The dam is weeping. I wash clothes, I know water, and mine has turned brown in the tub. The miller swears it will stand another hundred years, and won't lift the sluice, for that floods his new mill. He won't hear us. Maybe he'll hear you.",
+    "uk": "Гребля плаче. Я праля, я воду знаю: у мене в кориті стала руда. Мельник божиться, що простоїть іще сто років, а заслінки не підіймає, бо затопить свій новий млин. Нас він не слухає. Може, вас послухає."
+  },
+  "truth": {
+    "en": "Muskrats have dug right through the dam. The miller found the burrows, stuffed them with straw in secret, and told nobody.",
+    "uk": "Греблю наскрізь прорили ондатри. Мельник знайшов нори, потай позатикав їх соломою й нікому не сказав."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The dam stands above the village, high and grassy. At its foot, where it should be dry, the ground squelches. “First it was the size of a kerchief,” says the washerwoman, “and now it's a bed sheet.” She wants the miller to lift the sluice before the dam gives way: the lower houses will go first, and hers first of all.",
+        "uk": "Гребля стоїть над селом, висока, поросла травою. Унизу, де мало б бути сухо, земля хлюпає під ногами. «Спершу було з хустку», каже праля, «а тепер із простирадло». Вона хоче, щоб мельник підняв заслінку, поки не прорвало: нижні хати змиє першими, а її найперша."
+      },
+      "options": [
+        {
+          "label": { "en": "Scoop water from the patch and let it settle", "uk": "Набрати води з плями й дати їй відстоятися" },
+          "approach": "survival", "stake": "time", "gives": "clue",
+          "good": { "en": "A finger of clay settles in the jug. This water is not just passing through the dam, it is carrying the dam away with it.", "uk": "На дні глечика лягає глина, на палець. Ця вода не просто тече крізь греблю, вона потроху виносить її з собою." },
+          "bad": { "en": "A goose knocks the jug over. You fill it again, and the goose comes back with friends.", "uk": "Глечик перекидає гуска. Ви набираєте вдруге, і гуска вертається з подругами." }
+        },
+        {
+          "label": { "en": "Walk along the dam and sound it with a pole", "uk": "Пройти греблею й простукати її жердиною" },
+          "approach": "scouting", "stake": "wound", "gives": "opened",
+          "good": { "en": "In one place the pole goes in right up to your hand. Under the grass there is nothing.", "uk": "В одному місці жердина провалюється по саму руку. Під травою порожньо." },
+          "bad": { "en": "You find the hollow place with your foot. The foot comes back scratched, and the boot somewhat later.", "uk": "Порожнє місце ви знаходите ногою. Нога повертається подряпана, а чобіт трохи згодом." }
+        },
+        { "label": { "en": "Decline: their water, their miller", "uk": "Відмовитися: їхня вода, їхній мельник" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The new mill smells of fresh wood. The miller meets you on the doorstep with flour on his eyebrows and starts talking about the dam himself: his grandfather raised it, his father topped it up, it stands and it will stand. His boots are clay to the knee, and there is straw sticking to his breeches.",
+        "uk": "Новий млин пахне свіжим деревом. Мельник зустрічає вас на порозі, з борошном на бровах, і сам заводить мову про греблю: дід насипав, батько підсипав, стоїть і стоятиме. Чоботи в нього в глині по самі коліна, а до штанів начіплялося соломи."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask where he got so deep into clay", "uk": "Спитати, де це він так угруз у глину" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "“In the garden,” says the miller. “Your garden is all sand,” says the washerwoman behind you. The miller suddenly remembers that he has grain in the stones.", "uk": "«На городі», каже мельник. «Город у тебе на піску», озивається з-за вас праля. Мельник раптом згадує, що в нього меле." },
+          "bad": { "en": "“In my own yard!” he says, no longer smiling. “I'll step in clay if I like, and in dough if I like.” The people by the carts look at you askance.", "uk": "«У себе в дворі!» каже він уже без усмішки. «Хочу, в глину лізу, хочу, в тісто». Люди коло возів дивляться на вас косо." }
+        },
+        {
+          "label": { "en": "Slip off to the sluice and see whether it moves", "uk": "Прослизнути до заслінки й глянути, чи вона ходить" },
+          "approach": "thievery", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The lock is new, but cheap. The sluice is greased and moves lightly. Somebody has come here more than once and not dared.", "uk": "Замок новий, але дешевий. Заслінка змащена й ходить легко. Хтось уже не раз приходив сюди й не наважувався." },
+          "bad": { "en": "The lock will not give, however long you fiddle with it. Then it clicks for the whole dam to hear, and there are footsteps.", "uk": "Замок не піддається, хоч скільки ви з ним морочитеся. А тоді клацає на всю греблю, і чути кроки." }
+        },
+        {
+          "label": { "en": "Chat with him about what the mill has cost", "uk": "Побалакати про те, у скільки йому став млин" },
+          "approach": "haggling", "stake": "coins", "gives": "deal",
+          "good": { "en": "He names the sum and is frightened by it himself. Two daughters' dowries are in it, and a loan from the innkeeper.", "uk": "Він називає суму і сам її лякається. Там і придане двох доньок, і позика від шинкаря." },
+          "bad": { "en": "He talks so well about millstones that before you know it you have bought a sack of bran.", "uk": "Він так гарно розповідає про жорна, що ви незчуваєтеся, як купили мішок висівок." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "“Strangers don't come here,” says the miller. He stands by the sluice with a spade and does not shout. He sounds like a man who has not slept for a long time. There is fresh clay on the spade, and you notice it at the same moment, he and you.",
+        "uk": "«Чужі тут не ходять», каже мельник. Він стоїть коло заслінки з лопатою і не кричить. Голос у нього такий, ніби він давно не спав. Лопата в свіжій глині, і помічаєте ви це одночасно, він і ви."
+      },
+      "options": [
+        {
+          "label": { "en": "Say that you were looking for a place to get water", "uk": "Сказати, що шукали, де набрати води" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "“Water,” he repeats with an ugly laugh. “There's plenty of water here.” But he lowers the spade.", "uk": "«Води», повторює він і негарно сміється. «Води тут скільки хочеш». Але лопату опускає." },
+          "bad": { "en": "“By my lock?” he asks. You have no answer, and soon the whole village will know it.", "uk": "«Коло мого замка?» питає він. Відповіді у вас нема, і скоро це знатиме все село." }
+        },
+        {
+          "label": { "en": "Say outright that you fear for the lower houses", "uk": "Сказати прямо, що ви боїтеся за нижні хати" },
+          "approach": "oratory", "stake": "time", "gives": "honest",
+          "good": { "en": "It takes him a while to answer. “So do I,” he says at last, unlocks the sluice and walks off without looking round.", "uk": "Він довго мовчить. «Я теж», каже він нарешті, відмикає замок і йде, не озираючись." },
+          "bad": { "en": "“That woman is afraid of everything,” says the miller and goes through the list. Meanwhile the water runs.", "uk": "«Боїться вона всього», каже мельник про пралю й довго перелічує, чого саме. А вода тим часом тече." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A piece of the dam slides down, grass and all. Out of the hole swims a muskrat with a reed in its teeth, in no hurry, like a housewife leaving her own yard. Behind it you see another burrow, and another. All are stuffed with straw and clay, neatly, with a spade. Muskrats cannot do that.",
+        "uk": "Шматок греблі з'їжджає вниз разом із травою. З діри, яка відкрилася, випливає ондатра з очеретиною в зубах, без поспіху, як господиня зі свого двору. За нею видно ще нору, і ще одну. Усі забиті соломою та глиною, рівненько, лопатою. Ондатри так не вміють."
+      },
+      "options": [
+        {
+          "label": { "en": "Trace where the burrows lead", "uk": "Вистежити, куди ведуть нори" },
+          "approach": "bestiary", "stake": "time", "gives": "truth",
+          "good": { "en": "A muskrat always digs a second way out. You find four, and the longest burrow runs right under the floor of the new mill.", "uk": "Ондатра завжди риє другий вихід. Ви знаходите чотири, і найдовша нора йде просто під підлогу нового млина." },
+          "bad": { "en": "The muskrat dives here and comes up elsewhere. You count the burrows and get now seven, now forty.", "uk": "Ондатра пірнає тут, а виринає деінде. Ви лічите нори, і виходить то сім, то сорок." }
+        },
+        {
+          "label": { "en": "Block the worst burrow with stones and turf", "uk": "Забити найгіршу нору камінням і дерном" },
+          "approach": "survival", "stake": "wound", "gives": "won",
+          "good": { "en": "Stone, turf, another stone. The trickle thins until it is a thread.", "uk": "Камінь, дерн, ще камінь. Струмок тоншає, поки не стає як нитка." },
+          "bad": { "en": "Somebody is at home in the burrow, and has teeth. The stone stays in, the finger you do get back.", "uk": "У норі хтось удома, і в нього зуби. Камінь лишається там, палець ви таки забираєте." }
+        },
+        {
+          "label": { "en": "Call the village to the dam to see for itself", "uk": "Скликати людей на греблю, хай бачать самі" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Everyone comes, with spades and children. The children are sent back, the spades stay.", "uk": "Приходять усі, з лопатами й дітьми. Дітей відсилають назад, лопати лишаються." },
+          "bad": { "en": "Everyone comes and begins to settle who said what last year. The spades stand idle, the water runs, and the strangers get the blame.", "uk": "Приходять усі й починають з'ясовувати, хто що казав ще торік. Лопати стоять, вода тече, а винні чомусь виходять чужі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The miller comes by himself and sits down on the grass. “I found them back when I was laying the floor. I thought I'd stop them up on the quiet and nobody would know.” He looks at the mill. “If I lift the sluice, it will stand in water to the windows. And all we have is in there.” Something gurgles dully underneath you.",
+        "uk": "Мельник приходить сам і сідає на траву. «Я їх знайшов, іще як підлогу клав. Думав, позатикаю потихеньку, ніхто й не знатиме». Він дивиться на млин. «Підніму заслінку, і він стоятиме у воді по вікна. А там усе, що ми маємо». Під вами щось глухо булькає."
+      },
+      "options": [
+        {
+          "label": { "en": "Strike a deal: he opens, the village mends the mill", "uk": "Домовитися: він відкриває, а село потім лагодить млин" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "“I'll give a week's work,” says the washerwoman. Others name theirs after her. The miller counts on his fingers, loses track and nods.", "uk": "«Тиждень відроблю», каже праля. За нею називаються інші. Мельник лічить на пальцях, збивається й киває." },
+          "bad": { "en": "“And did he ever help us?” asks somebody. They begin to remember, and it gets worse and worse for the miller. And for you, since you spoke for him.", "uk": "«А він нам помагав?» питає хтось. Починають пригадувати, і чим далі, то гірше для мельника. І для вас, бо ви за нього." }
+        },
+        {
+          "label": { "en": "Bring the people of the lower houses up the hill", "uk": "Вивести людей із нижніх хат на горб" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "One drives a cow, another drags a feather bed, and one granny has taken her door off its hinges and will not go without it. It takes long, but they are all out.", "uk": "Хто жене корову, хто тягне перину, а одна бабуся зняла з завіс двері й без них не йде. Довго, але вийшли всі." }
+        },
+        {
+          "label": { "en": "Show the miller that the burrows run under his mill", "uk": "Показати мельникові, що нори вже під його млином" },
+          "stake": "time", "gives": "opened", "needs": "truth",
+          "good": { "en": "He lies down on the new floor, puts his ear to the boards and stays there so long that you think of waking him. Then he gets up and goes for the key.", "uk": "Він лягає на нову підлогу, притуляє вухо до дощок і лежить так довго, що ви вже думаєте його будити. Тоді встає й іде по ключ." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The water no longer seeps, it shoots out of the dam in a jet as thick as an arm. The miller stands by the sluice and holds on to it with both hands. He is either lifting it or keeping it down.",
+      "uk": "Вода вже не сочиться, а б'є з греблі струменем завтовшки з руку. Мельник стоїть коло заслінки й тримається за неї обома руками. Чи то підіймає, чи то не дає."
+    },
+    "options": [
+      { "label": { "en": "Raise the sluice little by little, so that all may stand", "uk": "Підіймати заслінку потроху, щоб устояло все" }, "kind": "risk", "approach": "survival" },
+      { "label": { "en": "Put the village in a chain: sacks, clay, turf", "uk": "Поставити село ланцюгом: мішки, глина, дерн" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Knock the sluice wide open and let the mill take its chance", "uk": "Вибити заслінку навстіж, а млин як буде, так буде" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The water goes down, angrily at first and then lazily. The mill stands in a puddle up to its doorstep, but it stands. The muskrats move to the other bank with an air of having long meant to. The miller carries clay with the rest, wherever the washerwoman points. You are paid from the money put by for a new dam: this one will serve yet.", "uk": "Вода сходить, спершу сердито, далі ліниво. Млин стоїть у калюжі по поріг, але стоїть. Ондатри перебираються на той берег з таким виглядом, ніби давно збиралися. Мельник носить глину разом з усіма, куди покаже праля. Вам платять із грошей, відкладених на нову греблю: ця ще послужить." },
+    "part": { "en": "The dam has held, the houses are dry, and the new mill stands in water to its windows. The miller sits on the roof and listens to the tubs knocking about inside. The washerwoman hands him up some soup, on a spade, and says nothing. They collect for you from door to door, and the lower houses give the most.", "uk": "Гребля вистояла, хати сухі, а новий млин стоїть у воді по вікна. Мельник сидить на даху й слухає, як усередині стукаються діжі. Праля подає йому нагору юшку, на лопаті, і нічого не каже. Вам збирають по хатах, і найбільше дають унизу." },
+    "fail": { "en": "The dam sinks in the middle, quietly, like a tired cow, and the water goes through the gardens and the mill. The people reach the hill in time. Afterwards they stand wet above the mud where the cabbages were and try to recall whose advice it was. They recall you.", "uk": "Гребля осідає посередині, тихо, наче стомлена корова, і вода йде через городи й млин. Люди встигають на горб. Потім вони стоять мокрі над мулом, де була капуста, і згадують, хто ж радив, як краще. Згадують вас." },
+    "refused": { "en": "For a while the road runs along the stream. The water in it is brown.", "uk": "Дорога якийсь час іде понад струмком. Вода в ньому руда." }
+  }
+}

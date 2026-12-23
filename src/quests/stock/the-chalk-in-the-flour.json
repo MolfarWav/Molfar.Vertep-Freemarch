@@ -1,0 +1,105 @@
+{
+  "id": "the-chalk-in-the-flour",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Chalk in the flour", "uk": "Крейда в борошні" },
+  "asker": { "en": "A baker with floury fists", "uk": "Пекар із борошняними кулаками" },
+  "trouble": {
+    "en": "My bread crunches like a garden path. The miller cuts his flour with chalk, I'd bet my oven on it, and he swears by his millstones he doesn't. I want proof, or a new miller. Preferably both.",
+    "uk": "Мій хліб хрумтить, як садова доріжка. Мірошник підмішує в борошно крейду, ставлю на це свою піч, а він божиться жорнами, що ні. Мені треба доказ або новий мірошник. Краще і те, і те."
+  },
+  "truth": {
+    "en": "The miller is honest. His apprentice sells flour on the side and makes up the sacks with chalk to pay a dice debt, and the debt is owed to the baker's own son.",
+    "uk": "Мірошник чесний. Його учень продає борошно на бік і досипає мішки крейдою, щоб віддати борг у кості. А виграв той борг син самого пекаря."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The baker breaks a loaf in front of you, and a little white dust rises from it. He grinds a crumb between his teeth so you can hear. At the trough his son, a lanky lad, is kneading with surprising cheer and whistling, which, the baker says, he has never once done at the trough in his life.",
+        "uk": "Пекар ламає перед вами хлібину, і з неї здіймається білий пил. Він розтирає крихту на зубах, щоб ви почули. Біля діжі місить тісто його син, довготелесий парубок, місить напрочуд весело й насвистує. Такого, каже пекар, за ним біля діжі зроду не водилося."
+      },
+      "options": [
+        {
+          "label": { "en": "Taste the flour, carefully", "uk": "Обережно скуштувати борошно" },
+          "approach": "herbalism", "stake": "wound", "gives": "clue",
+          "good": { "en": "Chalk, and not even good chalk: the coarse kind used to whitewash walls. There is even a fleck of old paint in it.", "uk": "Крейда, і то не найкраща: груба, якою білять стіни. У ній навіть трапляється лусочка старої фарби." },
+          "bad": { "en": "You cough for a long while. The baker nods with satisfaction: now you know what his customers say.", "uk": "Ви довго кашляєте. Пекар задоволено киває: тепер ви знаєте, що кажуть його покупці." }
+        },
+        {
+          "label": { "en": "Weigh a sack against its mark", "uk": "Зважити мішок і звірити з міткою" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "The sack is heavier than its mark, which no cheating miller would want. And the seam is sewn twice: once neatly, once by somebody in a hurry.", "uk": "Мішок важчий, ніж на мітці, а мірошникові-ошуканцеві це ні до чого. І шов прошитий двічі: раз акуратно, а раз кимось, хто поспішав." },
+          "bad": { "en": "The scales are as old as the bakery and argue with every weight. The son offers to help, and whistles at your back.", "uk": "Терези старі, як сама пекарня, і з кожною гирею сперечаються. Син пропонує допомогти, а тоді насвистує вам у спину." }
+        },
+        { "label": { "en": "Advise him to bake flatbread", "uk": "Порадити йому пекти коржі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The mill. The miller is white from his eyebrows to his boots and furious from the inside out. He drags you to the stones and swears on each of them in turn. His apprentice, a thin boy with bitten nails, carries sacks past you and drops one at the word chalk.",
+        "uk": "Млин. Мірошник білий від брів до чобіт і лютий зсередини. Він тягне вас до жорен і божиться на кожному по черзі. Його учень, худий хлопчина з обгризеними нігтями, носить повз вас мішки й упускає одного, почувши слово «крейда»."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the apprentice at his work", "uk": "Понаглядати за учнем при роботі" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Behind the mill the whitewash on the wall is scraped off in fresh patches, exactly as high as a boy can reach.", "uk": "За млином побілка на стіні свіжо обдерта латками, саме на висоту, куди дістане хлопець." },
+          "bad": { "en": "The boy sees you watching and for the rest of the day carries every sack as if it held his grandmother.", "uk": "Хлопець помічає, що ви стежите, і до кінця дня носить кожен мішок так, наче в ньому його бабуся." }
+        },
+        {
+          "label": { "en": "Accuse the miller to his face", "uk": "Звинуватити мірошника просто в очі" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He goes whiter still, which you would not have thought possible, and offers to grind a sack in front of you. A cheat would bluster. He only looks hurt.", "uk": "Він біліє ще дужче, хоч, здавалося, вже нікуди, і пропонує змолоти мішок при вас. Ошуканець би кричав. А він тільки ображений." },
+          "bad": { "en": "He throws you out and a sack of flour after you. Excellent flour, he shouts, without a speck of chalk.", "uk": "Він виганяє вас і жбурляє слідом мішок борошна. Чудове борошно, кричить він, і без жодної крейди." }
+        },
+        {
+          "label": { "en": "Buy a sack straight from the stones", "uk": "Купити мішок просто з-під жорен" },
+          "stake": "coins", "gives": "clue",
+          "good": { "en": "Straight from the stones the flour is clean. So the chalk gets in somewhere between the mill and the bakery.", "uk": "Просто з-під жорен борошно чисте. Отже, крейда потрапляє кудись між млином і пекарнею." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the corner of the tavern the baker's son rattles dice in a cup, a small heap of coins before him. The miller's apprentice comes in, white to the elbows, adds a few coins to the heap without a word and turns to go. The son does not even look up. Only his whistle gets a little louder.",
+        "uk": "У кутку корчми пекарів син трусить кості в кухлику, а перед ним купка монет. Заходить мірошників учень, білий до ліктів, мовчки докладає до купки ще кілька монет і обертається йти. Син навіть не підводить очей. Тільки свище трохи голосніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the apprentice aside", "uk": "Відвести учня вбік" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He lost at dice, a lot, more than he earns in a year. He sells a sack at a time on the side and fills the gaps with chalk from the wall. Whose son he owed, he learned too late.", "uk": "Він програвся в кості, і багато, більше, ніж заробляє за рік. Продає на бік по мішку, а прогалини засипає крейдою зі стіни. Чий це син, він довідався, коли вже було пізно." },
+          "bad": { "en": "He bolts out of the door, and later you find him on the roof of the mill, refusing to come down.", "uk": "Він кидається за двері, і згодом ви знаходите його на даху млина. Злазити він відмовляється." }
+        },
+        {
+          "label": { "en": "Sit down to dice with the son", "uk": "Сісти грати в кості із сином" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "You lose a little, then win a lot, and the son stops whistling. Asked where his own luck comes from, he glances at the door the apprentice went out by.", "uk": "Ви трохи програєте, тоді виграєте багато, і син перестає насвистувати. Коли ви питаєте, звідки в нього таке щастя, він зиркає на двері, якими вийшов учень." },
+          "bad": { "en": "The son's dice are luckier than yours, and the whole tavern watches you lose to a boy.", "uk": "Кості в сина щасливіші за ваші, і вся корчма бачить, як ви програєте хлопчиськові." }
+        },
+        {
+          "label": { "en": "Show the son the chalk you found", "uk": "Показати синові знайдену крейду" },
+          "stake": "standing", "gives": "deal", "needs": "clue",
+          "good": { "en": "The son looks at the chalk, then at the bread on the table, and slowly goes grey. “That's our bread,” he says. “I've been eating it.”", "uk": "Син дивиться на крейду, тоді на хліб на столі, і поволі сіріє. «Це ж наш хліб», каже він. «Я ж його їв»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the end everyone is in the bakery: the baker, his son, the miller and the apprentice, with the chalky loaf on the table between them. Each waits for someone else to explain. The baker looks at his son. The son looks at the dough. The miller looks at his apprentice as if seeing him for the first time.",
+      "uk": "Усі зрештою опиняються в пекарні: пекар, його син, мірошник і учень, а між ними на столі крейдяна хлібина. Кожен чекає, що пояснить хтось інший. Пекар дивиться на сина. Син дивиться в тісто. Мірошник дивиться на учня, наче вперше його бачить."
+    },
+    "options": [
+      { "label": { "en": "Have the son wipe out the debt before his father", "uk": "Хай син при батькові скасує борг" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Set both lads to work the debt off at the mill", "uk": "Поставити обох хлопців відробляти борг на млині" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Let the miller deal with his own apprentice", "uk": "Хай мірошник сам розбирається з учнем" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The son tears up his tally, and the baker cuffs him, lightly, for form's sake. The apprentice will carry honest sacks for a long while to repay the miller, and the son will carry them beside him. The bread stops crunching. The baker pays you in coin and a loaf, and makes you bite it in front of him.", "uk": "Син рве записи боргу, а пекар дає йому потиличника, легенького, для порядку. Учень ще довго носитиме чесні мішки, щоб відробити мірошникові, а син носитиме поруч. Хліб більше не хрумтить. Пекар платить вам монетами й хлібиною і змушує при ньому відкусити." },
+    "part": { "en": "The miller takes his apprentice home by the ear, and that is the end of the chalk. Whatever passes between the baker and his son happens behind the oven door. Your fee shrinks somewhere between his purse and your hand, and the baker will not say why.", "uk": "Мірошник веде учня додому за вухо, і крейді кінець. Що відбувається між пекарем і сином, лишається за дверцятами печі. Вам платять менше, ніж обіцяли, і пекар не каже чому." },
+    "fail": { "en": "Everyone shouts at once, and in the end each blames whoever he likes least. The apprentice runs off, the son goes on whistling and the bread goes on crunching. The baker decides that the whole thing is somehow your fault.", "uk": "Усі кричать разом, і врешті кожен звинувачує того, кого найменше любить. Учень утікає, син і далі насвистує, а хліб і далі хрумтить. Пекар вирішує, що в усьому чомусь винні ви." },
+    "refused": { "en": "The baker slaps a crunching loaf down on the counter. The sound follows you halfway down the street.", "uk": "Пекар гупає хрумкою хлібиною об прилавок. Цей звук наздоганяє вас аж посеред вулиці." }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "id": "the-wall-that-falls",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The wall that falls every night", "uk": "Стіна, що падає щоночі" },
+  "asker": { "en": "A master mason", "uk": "Старший муляр" },
+  "trouble": {
+    "en": "Three weeks I've been building one garden wall. In the evening it stands, in the morning it lies. My lads whisper about a curse, the owner whispers to himself about money. Watch it for a night, we are about to fall down ourselves.",
+    "uk": "Третій тиждень мурую одну садову стіну. Увечері стоїть, уранці лежить. Хлопці шепочуться про прокляття, хазяїн шепочеться сам із собою про гроші. Попильнуйте її вночі, бо ми вже падаємо разом із нею."
+  },
+  "truth": {
+    "en": "The youngest mason takes one stone out every evening. Once the wall is finished the masons will move on, and he will not see the owner's cook again.",
+    "uk": "Наймолодший муляр щовечора виймає з неї один камінь. Щойно стіну закінчать, артіль піде далі, і він більше не побачить хазяйської кухарки."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The wall is down again, a whole stretch of it, laid out neatly like a tired cow. One mason is hanging garlic on a stake. Another argues that it ought to have been a cockerel. The master mixes mortar without a word, and his shovel is getting angrier. Only the youngest is whistling and finishing a pie.",
+        "uk": "Стіна знову лежить, увесь проліт, рівненько, як утомлена корова. Один муляр вішає на кілок часник. Другий доводить, що треба було півня. Старший мовчки місить розчин, і лопата в нього ходить дедалі зліше. Лише наймолодший насвистує й доїдає пиріг."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the fallen stones", "uk": "Оглянути завал" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Good mortar, good stone. It always goes from the same spot, low down, by the kitchen gate. One stone is missing there, and it is nowhere to be found.", "uk": "Розчин добрий, камінь добрий. Валиться щоразу з того самого місця, знизу, біля хвіртки на кухню. Одного каменя там бракує, і ніде його немає." },
+          "bad": { "en": "You spend a long time moving stones from one heap to another. The master thanks you: that is just the heap he wanted them in.", "uk": "Ви довго перекладаєте каміння з купи на купу. Старший дякує: саме в ту купу воно й було потрібне." }
+        },
+        {
+          "label": { "en": "Lift the curse with all due ceremony", "uk": "Зняти прокляття за всіма правилами" },
+          "approach": "rites", "stake": "standing", "gives": "ally",
+          "good": { "en": "Salt, water, three times round. The masons cheer up and get to work. Only the youngest asks, rather anxiously, if the wall will really stand now.", "uk": "Сіль, вода, три кола довкруж. Муляри веселішають і беруться до роботи. Тільки наймолодший стривожено питає, чи стіна тепер справді стоятиме." },
+          "bad": { "en": "On the second round the words come out in the wrong order, and the garlic drops off its stake. Now even the master believes in the curse.", "uk": "На другому колі ви плутаєте слова, і часник падає з кілка. Тепер у прокляття вірить навіть старший." }
+        },
+        { "label": { "en": "Advise them to build it lying down", "uk": "Порадити їм відразу мурувати лежачу" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By evening the wall is up again. The masons wash their trowels, and there is a smell of roast from the kitchen. The cook brings out their supper: a bowl for everyone, and for the youngest, somehow, two. After that comes the night, an empty garden and a wall with a bad habit.",
+        "uk": "До вечора стіна знов стоїть. Муляри миють кельми, з кухні пахне печенею. Кухарка виносить артілі вечерю: усім по мисці, а наймолодшому чомусь дві. Далі буде ніч, порожній сад і стіна з поганою звичкою."
+      },
+      "options": [
+        {
+          "label": { "en": "Hide in the currant bushes and wait", "uk": "Засісти в смородині й чекати" },
+          "approach": "stealth", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "At midnight there is a rustle. Somebody squats down, strokes the wall, tells it “sorry” and pulls out one stone.", "uk": "Опівночі шурхіт. Хтось навпочіпки гладить стіну, каже їй «вибач» і виймає один камінь." },
+          "bad": { "en": "The currants turn out to be gooseberries. While you are getting out of them, the wall says “crunch” and lies down.", "uk": "Смородина виявляється аґрусом. Поки ви з неї виплутуєтеся, стіна каже «хрусь» і лягає." }
+        },
+        {
+          "label": { "en": "Go off loudly to guard the gate, come back quietly", "uk": "Голосно піти стерегти ворота, а тихо вернутися" },
+          "approach": "deceit", "stake": "time", "gives": "won",
+          "good": { "en": "As soon as all is quiet at the gate, somebody comes straight up to the wall, not hiding at all, with an empty bag.", "uk": "Щойно біля воріт усе стихло, хтось іде до стіни навпростець, не криючись, із порожньою торбою." },
+          "bad": { "en": "Something really does creak at the gate, and you step away for a moment to look. A moment is all the wall needs.", "uk": "Біля воріт справді щось скрипить, і ви на хвильку відходите глянути. Стіні цієї хвильки досить." }
+        },
+        {
+          "label": { "en": "Mark every stone with chalk", "uk": "Помітити кожен камінь крейдою" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "The chalk is gone, your back aches and it is getting light. But each stone has its own mark, and you will know the missing one anywhere.", "uk": "Крейда кінчається, спина болить, уже й світає. Зате кожен камінь має свій значок, і зниклий ви впізнаєте де завгодно." }
+        }
+      ]
+    },
+    {
+      "only_if": "won",
+      "scene": {
+        "en": "It is the youngest mason, with a stone in his arms. Behind his back the wall is gently lying down. “When we finish, we'll be off to another village,” he whispers. “And the cook will stay. I haven't told her anything yet. I only bring her stones. To press the cabbage.”",
+        "uk": "Перед вами наймолодший муляр із каменем в обіймах. Стіна за його спиною потроху лягає. «Домуруємо, і поїдемо в інше село», шепоче він. «А кухарка лишиться. Я їй ще нічого не сказав. Тільки камені ношу, на гніт для капусти»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him what the cook says to that", "uk": "Спитати, що ж на те кухарка" },
+          "approach": "oratory", "stake": "standing", "gives": "truth",
+          "good": { "en": "“She says thank you,” he sighs. “Eighteen times so far.”", "uk": "«Дякує», зітхає він. «Уже вісімнадцять разів дякувала»." },
+          "bad": { "en": "He blushes, stammers and drops the stone on his foot. The yell reaches the owner's bedroom.", "uk": "Він червоніє, затинається й упускає камінь собі на ногу. Крик чути аж у хазяйській спальні." }
+        },
+        {
+          "label": { "en": "Set him to building it all up again", "uk": "Поставити його мурувати все назад" },
+          "approach": "leadership", "stake": "time", "gives": "deal",
+          "good": { "en": "Alone he builds faster than all the masons together. At dawn the wall is up, and it is plain that it could have stood like this from the first day.", "uk": "Сам він мурує швидше, ніж уся артіль разом. На світанку стіна стоїть, і видно, що так вона могла стояти від першого дня." },
+          "bad": { "en": "He builds and tells you about her. By dawn you have two courses of stone and all her family back to the great-grandparents.", "uk": "Він мурує й розповідає, яка вона. До світанку готові два ряди та вся її рідня до третього коліна." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the morning the wall is down and one stone is gone again. It turns up in a corner of the kitchen. There are eighteen of them there in a neat row, all washed clean. “The youngest brings them, to press the cabbage,” says the cook. “I haven't got that much cabbage.”",
+        "uk": "Уранці стіна лежить, і одного каменя знову немає. Знаходиться він на кухні, в кутку. Там їх складено рядочком вісімнадцять, і всі чисто вимиті. «Це наймолодший носить, на гніт для капусти», каже кухарка. «У мене й капусти стільки нема»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her why she washes them, then", "uk": "Спитати, навіщо ж вона їх миє" },
+          "approach": "oratory", "stake": "time", "gives": "truth",
+          "good": { "en": "She spends some time wiping a dry table. “Well, somebody carried them,” she says at last. And she would very much like to know when the wall will be finished.", "uk": "Вона довго витирає суху стільницю. «Людина ж несла», каже нарешті. І дуже цікавиться, коли закінчать стіну." },
+          "bad": { "en": "“Should I keep them dirty?” You are put out of the kitchen, together with one stone.", "uk": "«А що, брудні тримати?» Вас виставляють з кухні разом з одним каменем." }
+        },
+        {
+          "label": { "en": "Put the stone in front of the lad and say nothing", "uk": "Поставити камінь перед хлопцем і мовчати" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal",
+          "good": { "en": "He looks at the stone, at you, at the kitchen window. “When we finish, we leave,” he says. “And I haven't told her anything yet.”", "uk": "Він дивиться на камінь, на вас, на кухонне вікно. «Домуруємо, і поїдемо звідси», каже. «А я їй ще нічого не сказав»." },
+          "bad": { "en": "He knows nothing about it so loudly that all the masons come running.", "uk": "Він так голосно нічого не знає, що збігається вся артіль." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The owner is coming through the garden with the master mason behind him, both short of sleep and both with sticks. The youngest stands by the kitchen gate, holding the last stone. On the other side somebody is stirring a pot very quietly, so as not to miss a word.",
+      "uk": "Садом іде хазяїн, за ним старший муляр, обидва невиспані й обидва з палицями. Наймолодший стоїть біля хвіртки на кухню й тримає останній камінь. За хвірткою хтось помішує борщ дуже тихо, щоб нічого не пропустити."
+    },
+    "options": [
+      { "label": { "en": "Push the lad through the gate to tell her himself", "uk": "Виштовхати хлопця за хвіртку, хай скаже їй сам" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Persuade the owner that the kitchen needs a new oven", "uk": "Переконати хазяїна, що кухні потрібна нова піч" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Tell the master and see the wall finished yourselves", "uk": "Розповісти все старшому й домурувати при вас" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The wall stands. The masons move on, and the youngest stays behind to build the cook a new oven and is in no hurry at all. The cook says that flowers would have been lighter. The owner, who has slept at last, pays you with what he had been saving for the curse.", "uk": "Стіна стоїть. Артіль їде далі, а наймолодший лишається класти кухарці нову піч і зовсім не поспішає. Кухарка каже, що квіти були б легші. Хазяїн, який нарешті виспався, платить вам із грошей, відкладених на прокляття." },
+    "part": { "en": "The last stone goes in, and the wall stands. The masons load their cart. The cook comes out to the road with a pie and gives it to the right person; what she says nobody hears. The master pays you for the night and vows to hire only married men from now on.", "uk": "Останній камінь сідає на місце, і стіна стоїть. Артіль вантажиться на воза. Кухарка виносить на дорогу пиріг і віддає його кому слід, а що каже, не чути. Старший платить вам за ніч і обіцяє, що далі братиме тільки одружених." },
+    "fail": { "en": "One word leads to another, and the owner throws the masons out. The wall is down. The cook does not come out. Nobody needs the garlic on the stake any more. The youngest takes one stone away with him. Better not to ask about your pay.", "uk": "Слово за слово, і хазяїн виганяє всю артіль. Стіна лежить. Кухарка не виходить. Часник на кілку вже нікому не потрібен. Один камінь наймолодший забирає з собою. Про платню вам краще не питати." },
+    "refused": { "en": "You leave, and the trowels tap behind you. Then silence. Then a long rumble, and somebody's weary “there we are”.", "uk": "Ви йдете, а позаду стукають кельми. Потім тиша. Потім довгий гуркіт і чиєсь утомлене «ну от»." }
+  }
+}

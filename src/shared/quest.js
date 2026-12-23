@@ -1477,6 +1477,7 @@ function buildNode(block, kind, id, ctx, minFree = 2) {
     const coins = spec.coinShare ? Math.max(1, Math.round(ctx.e.M * spec.coinShare)) : 0;
     if (minutes || coins) act.cost = { ...(coins ? { coins } : {}), ...(minutes ? { minutes } : {}) };
     if (spec.skill) act.skill = spec.skill;
+    if (spec.after) act.after = { ...spec.after };
     let mod = num(spec.mod);
     if (ctx.mods.includes("night") && spec.skill === "stealth") mod += 1;
     if (ctx.mods.includes("night") && spec.skill === "scouting") mod -= 1;
@@ -1767,7 +1768,7 @@ export const APPROACHES = ["scouting", "survival", "hunting", "taming", "healing
 export const GIVES = [...Object.keys(BOONS), "heard", "lead", "wary", "honest", "owed"];
 export const RISKS = Object.keys(PENALTIES);
 export const FINAL_KINDS = ["risk", "safe", "dark"];
-export const LAYERED = { layersMax: 12, options: 3, sceneMax: 500, premiseMax: 300, endMax: 400, rawMax: 24576 };
+export const LAYERED = { layersMax: 12, options: 3, sceneMax: 500, premiseMax: 300, endMax: 400, afterMax: 220, rawMax: 24576 };
 const LOSS_OF_STAKE = { coins: "coins", wound: "hp", mate_wound: "mateHp", giver_trust: "giver", standing: "standing", item_lost: "item" };
 const WHAT_NOW = L("What now?", "Що робити далі?");
 
@@ -1787,6 +1788,9 @@ function cleanOptions(list, first) {
       risks: pick(o.risks, RISKS),
       needs: pick(o.needs, GIVES),
       ...(o.refuse === true && first ? { refuse: true } : {}),
+      // a quest written in advance (`src/quests`) says itself what came of the option: read before the next scene
+      ...(cleanText(o.good, LAYERED.afterMax) ? { good: cleanText(o.good, LAYERED.afterMax) } : {}),
+      ...(cleanText(o.bad, LAYERED.afterMax) ? { bad: cleanText(o.bad, LAYERED.afterMax) } : {}),
     };
   }).filter(Boolean);
 }
@@ -1871,6 +1875,7 @@ function optionSpec(o, n, plain, order = SOFT_LOSS) {
   const intent = `${o.label}${o.approach ? ` (${o.approach})` : ""}`;
   if (o.refuse) return C(kind, "done", o.label, o.label, "refuse and leave", { optOut: true });
   const more = {};
+  if (o.good || o.bad) more.after = { ...(o.good ? { good: o.good } : {}), ...(o.bad ? { bad: o.bad } : {}) };
   if (o.needs && !plain) more.needs = { any: [o.needs] };
   const stake = plain && o.stake === "coins" ? "time" : o.stake;
   const loss = LOSS_OF_STAKE[stake] ? [LOSS_OF_STAKE[stake]] : null;
@@ -1909,6 +1914,12 @@ function softOrder(r) {
     [list[i], list[j]] = [list[j], list[i]];
   }
   return list;
+}
+/** What a quest written in advance says of an outcome before the next scene: `good` for a sure step, a yes-but or a full
+ *  success, `bad` for a miss or a no-but; "" when it says nothing. */
+export function afterLine(act, outcome) {
+  const a = act && act.after;
+  return (a && (outcome === "miss" || outcome === "nobut" ? a.bad : a.good)) || "";
 }
 const layerBlock = (lay, plain, orderOf = () => SOFT_LOSS) => ({ family: "story", facts: lay.scene, text: L(lay.scene, lay.scene), choices: lay.options.map((o, n) => optionSpec(o, n, plain, orderOf(n))) });
 
