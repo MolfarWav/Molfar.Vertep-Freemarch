@@ -5,9 +5,14 @@ import { useState } from "react";
 import * as L from "@/shared/land.js";
 import { tradeBuy, tradeHaggle, tradeRepair, tradeSell, tradeTreat, tradeWhetstone, useGame } from "@/game/store";
 import { itemFacts } from "@/game/hero";
-import { currentLang, translate as t } from "@/lib/i18n";
+import { currentLang, translate as t, refusal } from "@/lib/i18n";
+import { haggleOdds, inTen } from "@/game/stakes";
 import { Icon } from "@/ui/icons";
-import { ItemArt } from "@/ui/hero/art";
+import { CampIcon } from "@/ui/camp/CampIcon";
+import { Costs, Why } from "@/ui/Price";
+import { ItemArt, SheetIcon } from "@/ui/hero/art";
+import { compareItem } from "@/game/compare";
+import { DiffLine } from "@/ui/hero/Compare";
 
 type Side = "buy" | "sell" | "repair" | "treat";
 interface Row { key: string; item: { id: string; base: string; q: number; known: boolean; look?: string; hp?: number }; price: number; gone?: boolean; resale?: boolean; run: () => void; blocked: string | null }
@@ -26,6 +31,29 @@ function facts(item: Row["item"]): string {
   return out.join(" · ");
 }
 
+// what the item does; one that is worn stands against what the hero wears in its place now
+function Facts({ st, row, side }: { st: any; row: Row; side: Side }) {
+  const c = side === "repair" || row.gone ? null : compareItem(st, "hero", row.item as any);
+  const from = row.resale ? `${t("trade.resale")} · ` : "";
+  if (!c || c.hidden) return <span className="km-sub">{from}{facts(row.item)}</span>;
+  const f = itemFacts(row.item as any);
+  return (
+    <span className="km-sub">
+      {from}<DiffLine c={c} />{f.broken ? ` · ${t("trade.broken")}` : f.cond < 100 ? ` · ${t("trade.cond", { n: f.cond })}` : ""}
+    </span>
+  );
+}
+
+// a price, and under it how much is missing when the purse (or the trader's box) does not cover it
+function Price({ n, purse, theirs }: { n: number; purse: number; theirs?: boolean }) {
+  return (
+    <span className="tk-price">
+      <span><Icon name="coin" size={16} line />{n}</span>
+      {purse < n && <Why>{t(theirs ? "trade.theirShort" : "price.short", { n: n - purse })}</Why>}
+    </span>
+  );
+}
+
 export function Trade({ id, say }: { id: string; say?: string }) {
   const g = useGame();
   const st = g.st;
@@ -36,6 +64,7 @@ export function Trade({ id, say }: { id: string; say?: string }) {
   const heals = (L.RULES.healer.trades as string[]).includes(kind);
   const block = L.shopBlock(st, id);
   const mul = L.shopMul(st, id);
+  const haggle = haggleOdds(st);
   const purse: number = st.party.purse;
   const cash: number = L.shopCash(st, id);
   const mendRows = mends ? (L.repairList(st, id) as any[]) : [];
@@ -74,13 +103,21 @@ export function Trade({ id, say }: { id: string; say?: string }) {
       <div className="tk-trade-bar">
         <span className="tk-purse"><Icon name="coin" size={18} line />{t("trade.purse", { n: purse })}</span>
         <span className="tk-purse tk-theirs" title={t("trade.theirsHint")}>{t("trade.theirs", { n: cash })}</span>
-        <button className="btn" disabled={!!block || mul.haggled} onClick={tradeHaggle} title={t("trade.haggleHint")} aria-label={t("trade.haggle")}>
-          {t("trade.haggle")}
-        </button>
+        {/* the roll and what a lost one costs, on the button itself; once tried, the line below says how it went */}
+        {!mul.haggled && (
+          <button className="btn tk-haggle" disabled={!!block} onClick={tradeHaggle}>
+            <Icon name="dice" size={20} line />
+            <span className="btn-price">
+              <b>{t("trade.haggle")}</b>
+              <Costs list={[{ icon: "dice", text: t("price.chance", { n: inTen(haggle.chance) }) }]} />
+              <Costs lead={t("price.ifNot")} list={[{ icon: "coin", text: t("trade.haggleRisk", { n: haggle.worse, days: haggle.days }) }]} />
+            </span>
+          </button>
+        )}
       </div>
       {mul.haggled && <p className={`tk-haggled${mul.won ? " won" : ""}`}>{t(mul.won ? "trade.haggleWon" : "trade.haggleLost", { days: L.RULES.shop.haggleDays })}</p>}
       {say && <p className="tk-say">{say}</p>}
-      {block && <p className="km-note">{t(`trade.err.${block}`)}</p>}
+      {block && <p className="km-note">{refusal("trade.err", block)}</p>}
       <div className="km-seg tk-trade-seg" role="group" aria-label={t("trade.side")}>
         <button className={`btn${side === "buy" ? " on" : ""}`} aria-pressed={side === "buy"} onClick={() => setSide("buy")}>{t("trade.buy")}</button>
         <button className={`btn${side === "sell" ? " on" : ""}`} aria-pressed={side === "sell"} onClick={() => setSide("sell")}>{t("trade.sell")}</button>
@@ -90,14 +127,15 @@ export function Trade({ id, say }: { id: string; say?: string }) {
       {side === "repair" && sellsWheel && (
         <ul className="tk-goods">
           <li>
+            <span className="tk-good-pic"><CampIcon id="whetstone" size={40} /></span>
             <span className="tk-good-name">
               <strong>{t("trade.whetstone")}</strong>
               <span className="km-sub">{st.party.whetstone ? t("trade.whetstoneHave") : t("trade.whetstoneHint", { cap: W.cap })}</span>
             </span>
-            {!st.party.whetstone && <span className="tk-price"><Icon name="coin" size={16} line />{W.price}</span>}
+            {!st.party.whetstone && <Price n={W.price} purse={purse} />}
             {!st.party.whetstone && (
-              <button className="btn" disabled={!!block || purse < W.price} title={purse < W.price ? t("trade.err.no_coins") : undefined} onClick={tradeWhetstone}>
-                {t("trade.whetstoneBuy", { n: W.price })}
+              <button className="btn" disabled={!!block || purse < W.price} onClick={tradeWhetstone}>
+                {t("trade.buy")}
               </button>
             )}
           </li>
@@ -111,10 +149,11 @@ export function Trade({ id, say }: { id: string; say?: string }) {
           <ul className="tk-goods">
             {hurt.map((x) => (
               <li key={`h${x.id}`}>
+                <span className="tk-good-pic"><SheetIcon id={x.attr} size={40} /></span>
                 <span className="tk-good-name">
                   <strong>{t("trade.injury", { who: x.who === "hero" ? st.party.name || t("enc.you") : L.personById(st, x.name)?.name || "?", sev: t(`hero.injury.${x.sev}`), attr: t(`hero.attr.${x.attr}`) })}</strong>
                 </span>
-                <span className="tk-price"><Icon name="coin" size={16} line />{x.price}</span>
+                <Price n={x.price} purse={purse} />
               </li>
             ))}
           </ul>
@@ -129,10 +168,10 @@ export function Trade({ id, say }: { id: string; say?: string }) {
             <span className="tk-good-pic"><ItemArt item={r.item} /></span>
             <span className="tk-good-name">
               <strong>{L.itemTitle(r.item.base, r.item.q, lang, r.item.look)}</strong>
-              <span className="km-sub">{r.resale ? `${t("trade.resale")} · ` : ""}{facts(r.item)}</span>
+              <Facts st={st} row={r} side={side} />
             </span>
-            <span className="tk-price"><Icon name="coin" size={16} line />{r.price}</span>
-            <button className={`btn${side === "buy" && !r.blocked ? " cta" : ""}`} disabled={!!block || !!r.blocked} title={r.blocked && !r.gone ? t(`trade.err.${r.blocked}`) : undefined} onClick={r.run} aria-label={t(side === "buy" ? "trade.buyOne" : side === "repair" ? "trade.repairOne" : "trade.sellOne", { name: L.itemTitle(r.item.base, r.item.q, lang, r.item.look) })}>
+            {r.blocked === "no_cash" ? <Price n={r.price} purse={cash} theirs /> : <Price n={r.price} purse={side === "sell" || r.gone ? Infinity : purse} />}
+            <button className={`btn${side === "buy" && !r.blocked ? " cta" : ""}`} disabled={!!block || !!r.blocked} onClick={r.run} aria-label={t(side === "buy" ? "trade.buyOne" : side === "repair" ? "trade.repairOne" : "trade.sellOne", { name: L.itemTitle(r.item.base, r.item.q, lang, r.item.look) })}>
               {r.gone ? t("trade.gone") : t(side === "buy" ? "trade.buy" : side === "repair" ? "trade.repair" : "trade.sell")}
             </button>
           </li>

@@ -1,0 +1,247 @@
+{
+  "id": "the-guild-votes",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "Stones for the dyers' master", "uk": "Камінці для цехмістра фарбарів" },
+  "asker": { "en": "A guild master stepping down", "uk": "Цехмістер, що йде на спочинок" },
+  "trouble": {
+    "en": "After many years I am stepping down, and tomorrow our dyers' guild chooses my successor with stones in jugs. Three stand. I want strangers to keep order and count, people who owe nobody here. Do it honestly, and I pay well.",
+    "uk": "Я йду на спочинок, і завтра наш цех фарбарів обирає мені наступника: камінцями в глеки. Висунулися троє. Мені треба чужих людей, щоб пильнували порядок і лічили, бо вони тут нікому не винні. Зробіть усе чесно, і я добре заплачу."
+  },
+  "truth": {
+    "en": "He is not stepping down: he staged it to see who would cheat, and all three do. The one he wants in his chair is the guild's clerk, who keeps the books and the peace and would never put her own name forward.",
+    "uk": "Ні на який спочинок він не йде: усе це вигадав, щоб побачити, хто шахруватиме, і шахрують усі троє. А у своєму кріслі він хоче бачити цехову писарку, яка веде книги, мирить усіх і сама ніколи б не висунулася."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the dyers' hall stand three jugs behind a curtain, one for each candidate. You can tell the candidates by their hands: one blue to the wrist, one red, one yellow. The old master, who is stepping down, gives you a basket of pebbles, one for each member, and the key to the hall. The clerk, whose hands are clean, writes it all down.",
+        "uk": "У залі фарбарів за запоною стоять три глеки, по одному на кожного кандидата. Кандидатів легко впізнати за руками: в одного сині по зап'ястя, у другого червоні, у третього жовті. Старий цехмістер, що йде на спочинок, дає вам кошик камінців, по одному на кожного члена цеху, і ключ від зали. Писарка, в якої руки чисті, усе записує."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the jugs and the pebbles", "uk": "Оглянути глеки й камінці" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Plain river pebbles, the kind any child can pick up by the dye vats. Whoever wants more stones in a jug need only bend down.", "uk": "Звичайна річкова галька, яку будь-яка дитина назбирає біля фарбувальних чанів. Кому треба більше камінців у глеку, тому досить нахилитися." },
+          "bad": { "en": "You tip a jug to look inside and it tips you. The clerk writes that down too.", "uk": "Ви нахиляєте глек, щоб зазирнути, і падаєте разом із ним. Писарка записує й це." }
+        },
+        {
+          "label": { "en": "Watch the three candidates", "uk": "Придивитися до трьох кандидатів" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Blue shakes every hand and smells of beer. Red wears sleeves too big for him. Yellow keeps the apprentices' work rota and reminds them of it.", "uk": "Синій тисне всім руки й тхне пивом. Червоний ходить у завеликих рукавах. Жовтий складає підмайстрам розклад робіт і раз у раз про це нагадує." },
+          "bad": { "en": "Each of them takes you for the others' hirelings, and each tells you so in a different colour.", "uk": "Кожен вирішує, що вас найняли двоє інших, і кожен каже вам це на свій колір." }
+        },
+        { "label": { "en": "Say dyers can count their own stones", "uk": "Сказати, що фарбарі й самі вміють лічити" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "That evening the tavern is full of dyers, and all three candidates are buying. The blue master hands out little blue chits that the innkeeper takes as payment. The red master laughs a lot and keeps his arms folded. The yellow master sits by the door and greets every apprentice by the job he will give them.",
+        "uk": "Увечері шинок повен фарбарів, і всі троє кандидатів пригощають. Синій майстер роздає маленькі сині квиточки, які шинкар приймає як плату. Червоний багато сміється й тримає руки схрещеними. Жовтий сидить біля дверей і вітається з кожним підмайстром, згадуючи, яку роботу йому дасть."
+      },
+      "options": [
+        {
+          "label": { "en": "Drink with the apprentices and listen", "uk": "Випити з підмайстрами й послухати" },
+          "approach": "haggling", "stake": "coins", "gives": "lead", "risks": "tired",
+          "good": { "en": "A blue chit for a mug, and three for a stone in the right jug. The apprentices think it a fine joke; half of them mean to take the beer and vote as they like.", "uk": "Синій квиточок за кухоль, а три за камінець у потрібний глек. Підмайстрам це здається добрим жартом, і половина збирається пиво випити, а голосувати як заманеться." },
+          "bad": { "en": "They drink your round and the blue master's after it, and remember nothing of either.", "uk": "Вони випивають ваше частування, а за ним і частування синього майстра, і не пам'ятають ні того, ні іншого." }
+        },
+        {
+          "label": { "en": "Get a look up the red master's sleeves", "uk": "Зазирнути червоному майстрові в рукави" },
+          "approach": "thievery", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "When he reaches for his mug, something rattles. Pebbles, a pocketful in each cuff, the same river grey as yours.", "uk": "Коли він тягнеться по кухоль, щось торохтить. Галька, повні манжети, така сама сіра річкова, як ваша." },
+          "bad": { "en": "He catches your wrist with a red hand. Now you have a red wrist too, and he has a grievance.", "uk": "Він хапає вас за зап'ястя червоною рукою. Тепер і у вас червоне зап'ястя, а в нього образа." }
+        },
+        {
+          "label": { "en": "Ask the clerk what the rules say", "uk": "Спитати писарку, що кажуть правила" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "Any member may be chosen, she says, whether they stood or not. Nobody remembers that rule but her, and she says it as if it bored her.", "uk": "Обрати можна будь-кого з цеху, каже вона, висувався той чи ні. Ніхто, крім неї, цього правила не пам'ятає, і вона каже це так, ніби їй нудно." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Late at night you look in on the locked hall. Somebody has been at the back shutter: fresh scratches, and a red thumbprint on the sill. A little later a yellow-handed apprentice is seen hanging about the front door with nothing to do. The jugs are still behind their curtain.",
+        "uk": "Пізно вночі ви навідуєтеся до замкненої зали. Хтось уже вовтузився біля задньої віконниці: свіжі подряпини й червоний відбиток пальця на підвіконні. Трохи згодом біля передніх дверей помічають підмайстра з жовтими руками, який тиняється без діла. Глеки досі стоять за запоною."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit up inside the hall in the dark", "uk": "Пересидіти ніч у темній залі" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "Near dawn the front door opens with a key. It is the old master, alone, who stands looking at the jugs, nods to himself and goes out again.", "uk": "Перед світанком передні двері відмикають ключем. Це старий цехмістер, сам, він стоїть, дивиться на глеки, киває сам собі й виходить." },
+          "bad": { "en": "You doze off on a bench, and your neck pays for it. Nothing has changed, as far as you can tell.", "uk": "Ви дрімаєте на лаві й прокидаєтеся із затерплою шиєю. Наскільки ви можете судити, нічого не змінилося." }
+        },
+        {
+          "label": { "en": "Chase off the yellow apprentice", "uk": "Прогнати жовторукого підмайстра" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "He was told to count who goes in, he confesses, and to stand by the curtain tomorrow looking stern. He goes home looking frightened instead.", "uk": "Йому наказали лічити, хто заходить, зізнається він, а завтра стояти біля запони з суворим виглядом. Додому він іде з наляканим виглядом." },
+          "bad": { "en": "He runs into you in the dark and you both go over a dye tub. Your elbow comes up yellow.", "uk": "Він налітає на вас у темряві, і ви обоє перекидаєтеся через чан. Лікоть у вас тепер жовтий." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The vote. Dyers file in one by one behind the curtain and drop a pebble into one of the three jugs. The yellow master has planted himself beside the curtain and looks hard at every apprentice. The blue master's apprentices smell strongly of beer. The red master goes in to vote and takes a long time.",
+        "uk": "Голосування. Фарбарі по одному заходять за запону й кидають камінець в один із трьох глеків. Жовтий майстер став біля самої запони й пильно дивиться на кожного підмайстра. Від синіх підмайстрів міцно тхне пивом. Червоний майстер заходить голосувати й бариться там довго."
+      },
+      "options": [
+        {
+          "label": { "en": "Move the yellow master away from the curtain", "uk": "Відсунути жовтого майстра від запони" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "You find him a seat at the far end of the hall, with a view of the wall. The apprentices go in looking less like prisoners.", "uk": "Ви знаходите йому місце в дальньому кінці зали, з видом на стіну. Підмайстри заходять уже не з виглядом в'язнів." },
+          "bad": { "en": "He says the rules let him stand where he likes. The clerk, asked, says they do. He stands even closer.", "uk": "Він каже, що за правилами може стояти, де хоче. Писарка, коли її питають, підтверджує. Він стає ще ближче." }
+        },
+        {
+          "label": { "en": "Watch the red master's hands at the jugs", "uk": "Простежити за руками червоного майстра біля глеків" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "One pebble from the hand, and then a long shake of each sleeve over the red jug, like a man getting rid of crumbs.", "uk": "Один камінець із руки, а тоді довге витрушування кожного рукава над червоним глеком, як ото обтрушують крихти." },
+          "bad": { "en": "He sees you peering round the curtain and says loudly that the counters are spying on the vote.", "uk": "Він помічає, як ви визираєте з-за запони, і голосно каже, що лічильники підглядають за голосуванням." }
+        },
+        {
+          "label": { "en": "Keep the line orderly and moving", "uk": "Тримати чергу в порядку й не давати їй стояти" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "tired",
+          "good": { "en": "One in, one out, no talking. The old hands nod approvingly. The clerk gives you the first smile you have seen from her.", "uk": "Один зайшов, один вийшов, без розмов. Старі майстри схвально кивають. Писарка вперше вам усміхається." },
+          "bad": { "en": "The line bunches, somebody treads on somebody, and two apprentices vote twice in the confusion.", "uk": "Черга збивається в купу, хтось комусь наступає на ногу, і двоє підмайстрів у метушні голосують двічі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The old master watches it all from the gallery and writes in a little book. For a man stepping down he is very interested. His chair on the dais still has his cushion on it, and the cook, asked about the farewell supper, says this is the first she has heard of any.",
+        "uk": "Старий цехмістер стежить за всім із галереї й щось занотовує в маленьку книжечку. Як на людину, що йде на спочинок, він аж надто зацікавлений. На його кріслі на підвищенні досі лежить його подушечка, а кухарка, коли її питають про прощальну вечерю, каже, що вперше про таку чує."
+      },
+      "options": [
+        {
+          "label": { "en": "Look into the clerk's book while she votes", "uk": "Зазирнути в книгу писарки, поки вона голосує" },
+          "approach": "stealth", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "Between the lists of members, one page is headed “for the master”. You have time to see it is full before she comes back.", "uk": "Між списками членів цеху одна сторінка з заголовком «для цехмістра». Ви встигаєте побачити, що вона списана вщерть, поки писарка не вернулася." },
+          "bad": { "en": "She comes back sooner than you hoped and closes the book on your fingers, quite gently.", "uk": "Вона вертається раніше, ніж ви сподівалися, і затискає вам пальці книгою, цілком лагідно." }
+        },
+        {
+          "label": { "en": "Ask the old master what he is writing", "uk": "Спитати цехмістра, що він записує" },
+          "approach": "oratory", "stake": "standing", "gives": "wary", "risks": "closed",
+          "good": { "en": "Memories, he says, for his old age. Then he asks, far too eagerly, whether you saw anything up the red master's sleeves.", "uk": "Спогади, каже він, на старість. А тоді аж надто жваво питає, чи не бачили ви чогось у червоного майстра в рукавах." },
+          "bad": { "en": "He snaps the little book shut and says counters should count. You go back to counting.", "uk": "Він із ляском закриває книжечку й каже, що лічильникам належить лічити. Ви вертаєтеся до лічби." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Later the clerk catches you alone and opens the book at that page herself. In her small clean hand: blue chits and beer, red sleeves, yellow rota, each with a time against it. The master asked her to note it all, she says. He is not stepping down. He never meant to.",
+        "uk": "Згодом писарка застає вас самих і сама розгортає книгу на тій сторінці. Її дрібним чистим почерком: сині квиточки й пиво, червоні рукави, жовтий розклад, і біля кожного час. Цехмістер попросив усе занотувати, каже вона. Він нікуди не йде. І ніколи не збирався."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her why she agreed to it", "uk": "Спитати, чому вона на це погодилася" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Because the guild deserves better than these three, she says, and goes pink. She does not say whom she thinks it deserves.", "uk": "Бо цех заслуговує на краще, ніж ці троє, каже вона й рожевіє. На кого саме, не каже." },
+          "bad": { "en": "She says she is paid to write, not to have opinions, and goes back to her lists.", "uk": "Вона каже, що їй платять за те, щоб писала, а не мала думку, і вертається до своїх списків." }
+        },
+        {
+          "label": { "en": "Thank her and keep it to yourselves", "uk": "Подякувати й нікому не казати" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "She nods. You are the first people in years, she says, who did not want something from her book.", "uk": "Вона киває. Ви перші за багато років, каже вона, кому нічого не треба з її книги." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The clerk sees you puzzling over the cushion and the supper nobody ordered. She comes and stands beside you and says, very quietly, that the master is not going anywhere. He wanted to see who would cheat. He asked her to write it all down, and she has.",
+        "uk": "Писарка бачить, як ви сушите голову над подушечкою й вечерею, якої ніхто не замовляв. Вона підходить, стає поруч і зовсім тихо каже, що цехмістер нікуди не йде. Він хотів побачити, хто шахруватиме. Попросив її все записати, і вона записала."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask to see what she wrote", "uk": "Попросити показати, що вона записала" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "closed",
+          "good": { "en": "Blue chits and beer, red sleeves, yellow rota, each with a time against it, in a small clean hand. She has missed nothing.", "uk": "Сині квиточки й пиво, червоні рукави, жовтий розклад, біля кожного час, дрібним чистим почерком. Вона нічого не пропустила." },
+          "bad": { "en": "That is for the master, she says, and holds the book against her chest like a shield.", "uk": "Це для цехмістра, каже вона, і притискає книгу до грудей, як щит." }
+        },
+        {
+          "label": { "en": "Ask her why she told you", "uk": "Спитати, чому вона вам це сказала" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "Because you are counting honestly, she says, and somebody ought to know what for. And by the rules, she adds, the guild may choose any member, standing or not.", "uk": "Бо ви лічите чесно, каже вона, і хтось має знати, заради чого. А за правилами, додає вона, цех може обрати будь-кого, хоч би той і не висувався." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The count. You tip out the three jugs on the long table in front of everybody. The red heap alone holds more pebbles than the guild has members. The three candidates begin shouting at each other at once, in three colours, each one quite sure the other two cheated.",
+        "uk": "Лічба. Ви висипаєте всі три глеки на довгий стіл перед усіма. У самій лише червоній купці камінців більше, ніж членів у цеху. Троє кандидатів починають кричати одне на одного всі разом, на три кольори, і кожен цілком певен, що шахрували двоє інших."
+      },
+      "options": [
+        {
+          "label": { "en": "Count every heap aloud, pebble by pebble", "uk": "Перелічити кожну купку вголос, по камінцю" },
+          "approach": "lore", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "By the end of the first heap the hall is quiet. By the third, the candidates are looking at their own hands.", "uk": "Після першої купки в залі тиша. На третій кандидати вже дивляться на власні руки." },
+          "bad": { "en": "Somebody sneezes at the wrong moment and you lose your place in the red heap twice.", "uk": "Хтось не вчасно чхає, і ви двічі збиваєтеся в червоній купці." }
+        },
+        {
+          "label": { "en": "Stop the shouting before it turns to dye", "uk": "Припинити крик, поки не дійшло до фарби" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You bang a jug on the table. Three coloured fists come down slowly, and three mouths close.", "uk": "Ви гупаєте глеком об стіл. Три кольорові кулаки повільно опускаються, і три роти закриваються." },
+          "bad": { "en": "A pot of blue goes over in the scuffle. You are on the right side of the table and the wrong side of the pot.", "uk": "У штовханині перекидається горщик синьої фарби. Ви з правильного боку столу й з неправильного боку горщика." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "When it is quiet the old master comes down from the gallery, takes his cushion and sits in his chair. He was never going anywhere, he tells the hall cheerfully. He wanted to see. Then he says, to you, not to them, that there is only one person fit for the chair, and she is writing this down and will not even look up.",
+        "uk": "Коли стихає, старий цехмістер спускається з галереї, бере свою подушечку й сідає у крісло. Він нікуди й не збирався, весело повідомляє він залі. Хотів побачити. А тоді каже вже вам, а не їм, що на це крісло годиться лише одна людина, і вона зараз усе це записує й навіть голови не підводить."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk to the clerk about the chair", "uk": "Поговорити з писаркою про крісло" },
+          "approach": "healing", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "She cannot dye, she says, she would ruin a vat. You point out that she has run this guild for years without touching one.", "uk": "Вона не вміє фарбувати, каже, зіпсує будь-який чан. Ви нагадуєте, що вона роками веде цей цех і ні до якого чана не торкається." },
+          "bad": { "en": "She says she is quite happy with her book and her clean hands, thank you, and turns a page firmly.", "uk": "Вона каже, що їй цілком добре з її книгою й чистими руками, дякую, і рішуче перегортає сторінку." }
+        },
+        {
+          "label": { "en": "Get the candidates to admit what they did", "uk": "Змусити кандидатів визнати, що вони накоїли" },
+          "approach": "deceit", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "You tell each that the others have owned up already. Each owns up at once, to beat them to it.", "uk": "Ви кажете кожному, що двоє інших уже зізналися. І кожен зізнається негайно, щоб не відстати." },
+          "bad": { "en": "They all three deny it, and for once they deny it together, which they seem to enjoy.", "uk": "Усі троє заперечують, і вперше заперечують разом, що їм, схоже, навіть подобається." }
+        },
+        {
+          "label": { "en": "Remind the hall that any member may be chosen", "uk": "Нагадати залі правило, що обрати можна будь-кого" },
+          "needs": "honest", "stake": "time", "gives": "truth",
+          "good": { "en": "The oldest dyer looks it up and reads it out. Heads turn, one after another, to the clerk's table.", "uk": "Найстаріший фарбар знаходить це правило й зачитує. Голови одна за одною повертаються до писарчиного столу." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Three heaps of stones lie on the table, the red one bigger than the whole guild. The three candidates stand with their coloured hands behind their backs. The old master sits in his chair and waits for the counters to say what the count was. The clerk keeps writing beside her page of tricks, and her ears have gone red.",
+      "uk": "На столі три купки камінців, і червона сама більша за весь цех. Троє кандидатів стоять, сховавши кольорові руки за спину. Старий цехмістер сидить у кріслі й чекає, що скажуть лічильники. Писарка й далі пише поруч зі своєю сторінкою хитрощів, а вуха в неї почервоніли."
+    },
+    "options": [
+      { "label": { "en": "Name every cheat and put the clerk forward", "uk": "Назвати кожне шахрайство й запропонувати писарку" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Call the vote spoiled and leave the master in his chair", "uk": "Визнати вибори зіпсованими, а цехмістра лишити в кріслі" }, "kind": "safe" },
+      { "label": { "en": "Sell the count to the richest candidate", "uk": "Продати лічбу найбагатшому кандидатові" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You name each trick in turn, and the hall laughs at each. Then you name the clerk. She refuses twice and accepts the third time, on condition that all three candidates wash their hands before meetings. The old master gives her his cushion and pays you very well indeed.",
+      "uk": "Ви по черзі називаєте кожну хитрість, і зала з кожної сміється. А тоді називаєте писарку. Вона двічі відмовляється, а втретє погоджується, за умови, що всі троє кандидатів митимуть руки перед зборами. Старий цехмістер віддає їй свою подушечку й платить вам дуже щедро."
+    },
+    "part": {
+      "en": "The vote is spoiled and everybody knows it. The old master stays in his chair for another year, he says, and then really, and winks at the clerk. The candidates sulk in three colours. You are paid for the counting, though not quite what was promised.",
+      "uk": "Вибори зіпсовано, і всі це знають. Старий цехмістер лишається в кріслі ще на рік, каже він, а тоді вже точно, і підморгує писарці. Кандидати дуються на три кольори. Вам платять за лічбу, хоч і не все, що обіцяли."
+    },
+    "fail": {
+      "en": "Somebody throws the first pebble, and soon all three heaps are in the air. By the time it is over half the guild is speckled blue, red and yellow, the clerk has hidden under her table with the book, and nobody pays the counters.",
+      "uk": "Хтось кидає перший камінець, і скоро всі три купки злітають у повітря. Коли все скінчилося, пів цеху вкрите синіми, червоними й жовтими цятками, писарка сховалася з книгою під стіл, а лічильникам ніхто не платить."
+    },
+    "dark": {
+      "en": "The blue master's purse is the fattest, so the blue heap wins. The old master watches you announce it with the face of a man writing a name in a little book. The guild will remember who counted, and how.",
+      "uk": "Гаманець у синього майстра найтовщий, тож перемагає синя купка. Старий цехмістер дивиться, як ви це оголошуєте, з обличчям людини, яка вписує ім'я в маленьку книжечку. Цех пам'ятатиме, хто лічив і як."
+    },
+    "refused": {
+      "en": "You hand back the basket of pebbles. As you leave, the old master is already asking somebody else to count, and the clerk is writing your refusal down.",
+      "uk": "Ви повертаєте кошик із камінцями. Коли ви виходите, старий цехмістер уже просить лічити когось іншого, а писарка записує вашу відмову."
+    }
+  }
+}

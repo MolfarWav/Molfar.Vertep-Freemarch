@@ -1,0 +1,254 @@
+{
+  "id": "the-barrow-with-two-contracts",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "One barrow, two contracts", "uk": "Один курган, два підряди" },
+  "asker": { "en": "A digging crew's foreman", "uk": "Старшина артілі землекопів" },
+  "trouble": {
+    "en": "I took a guild contract to clear the old barrow past the village: dig out the fallen passage, cart off the earth. This morning another crew came with the same paper, same words, same pay. Help us sort it out before the spades do.",
+    "uk": "Я взяв у гільдії підряд розчистити старий курган за селом: відкопати завалений хід і вивезти землю. А зранку прийшла інша артіль із таким самим папером, слово в слово, і плата та сама. Розсудіть нас, поки не взялися за лопати."
+  },
+  "truth": {
+    "en": "The barrow was robbed long ago. The old beekeeper posted both contracts: in his robbing days the passage fell in behind him and his takings stayed there. He wants it dug out fast, by people who will not ask why.",
+    "uk": "Курган пограбували давним-давно. Обидва підряди виставив старий пасічник: колись, коли він ще розбивав могили, хід завалився в нього за спиною, і здобич там лишилася. Він хоче, щоб її відкопали швидко й без зайвих питань."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two crews stand on either side of the old barrow with spades and barrows, and neither has started work. The foreman waves his paper; the other crew's forewoman, a broad woman with a pick, waves hers. Both say: clear the fallen passage to its end. Both were paid half in advance.",
+        "uk": "Дві артілі стоять обабіч старого кургану з лопатами й тачками, і жодна до роботи не взялася. Старшина махає своїм папером, а старша другої артілі, кремезна жінка з кайлом, своїм. В обох написано: розчистити завалений хід до кінця. Обом заплатили половину наперед."
+      },
+      "options": [
+        {
+          "label": { "en": "Lay the two contracts side by side", "uk": "Покласти обидва підряди поруч" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "One shaky hand wrote both, and pressed down hard on the words “to its end”. There is no signature, only a smudge of wax that smells of honey.", "uk": "Обидва писала одна тремтлива рука, і слова «до кінця» натиснуто дуже сильно. Підпису нема, тільки мазок воску, що пахне медом." },
+          "bad": { "en": "You hold them up to the light and one slips from your fingers into the bushes. Both crews go after it, and you nearly have a fight in the brambles.", "uk": "Ви підносите їх до світла, а один вислизає з пальців у кущі. Обидві артілі кидаються навздогін, і бійка ледь не починається в ожині." }
+        },
+        {
+          "label": { "en": "Keep the two crews apart", "uk": "Розвести обидві артілі" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "sour",
+          "good": { "en": "You plant yourselves in the middle and look as if you dig graves for a living. The spades go back onto shoulders.", "uk": "Ви стаєте посередині з таким виглядом, наче копаєте могили за ремеслом. Лопати вертаються на плечі." },
+          "bad": { "en": "A spade handle swung at somebody else finds your shin. Both crews decide you started it.", "uk": "Держак лопати, яким замахнулися на когось іншого, знаходить вашу гомілку. Обидві артілі вирішують, що почали ви." }
+        },
+        { "label": { "en": "Say a barrow can wait another hundred years", "uk": "Сказати, що курган зачекає ще сто років" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the village the innkeeper, who keeps the guild board, says both papers were found pinned up one morning, each with its advance tied on in a little bag. Nobody saw who. The coins are old and worn thin, of a stamp nobody has used in years. The innkeeper took them anyway.",
+        "uk": "У селі шинкар, який доглядає гільдійську дошку, каже, що обидва папери одного ранку просто знайшлися на дошці, і до кожного була прив'язана торбинка із завдатком. Хто приніс, ніхто не бачив. Монети старі, витерті, такого карбу давно вже не трапляється. Шинкар їх однаково взяв."
+      },
+      "options": [
+        {
+          "label": { "en": "Look closely at the old coins", "uk": "Уважно роздивитися старі монети" },
+          "approach": "haggling", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "They are the kind your grandfather spent, and a few have earth in the rim that never washed out. Somebody has kept them buried a long time.", "uk": "Такими розплачувався ще ваш дід, а в кількох у рантику земля, яку так і не відмили. Хтось довго тримав їх закопаними." },
+          "bad": { "en": "You bite one to test it and nearly chip a tooth on the earth in its rim. The innkeeper says he could have told you that.", "uk": "Ви надкушуєте одну, щоб перевірити, і мало не щербите зуба об землю в рантику. Шинкар каже, що міг би вас попередити." }
+        },
+        {
+          "label": { "en": "Ask who is up early near the board", "uk": "Розпитати, хто рано буває біля дошки" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "Only the old beekeeper, says the innkeeper's wife, up before his bees. His hives stand right by the barrow, he never leaves them for long.", "uk": "Хіба що старий пасічник, каже шинкарка, він устає раніше за своїх бджіл. Його вулики стоять біля самого кургану, він від них надовго не відходить." },
+          "bad": { "en": "Everyone is up early, they say, in a village. The question makes them wonder why you are asking it.", "uk": "У селі, кажуть, усі рано встають. А від питання їм стає цікаво, чого це ви розпитуєте." }
+        },
+        {
+          "label": { "en": "Pay for a jug and let the tavern talk", "uk": "Заплатити за глек і дати шинку поговорити" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The barrow, they say, was robbed in their grandfathers' day, and the robbers never caught. There is nothing in it but stones and the wind.", "uk": "Курган, кажуть, пограбували ще за їхніх дідів, а грабіжників так і не спіймали. Там нема нічого, крім каміння й вітру." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the barrow's side gapes an old robbers' hole, grassed over at the lip. The chamber inside is bare and swept clean long ago. The true passage runs off from it into the dark and stops in a wall of fallen earth and stones. That fall is what both crews were paid to clear.",
+        "uk": "Збоку в кургані зяє стара грабіжницька дірка, поросла травою по краях. Камера всередині порожня, її вимели дочиста давним-давно. Від неї в темряву йде справжній хід і впирається в стіну обваленої землі й каміння. Саме цей завал обом артілям і заплатили розчистити."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl up to the fall and look it over", "uk": "Доповзти до завалу й оглянути його" },
+          "approach": "evasion", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "Under the earth there is a rotten prop and an old iron hook for a lamp. Somebody was working in here when it came down, and got out.", "uk": "Під землею трухлява підпора й старий залізний гак для каганця. Хтось тут працював, коли все завалилося, і встиг вибратися." },
+          "bad": { "en": "A shower of grit comes down your collar, then a stone the size of a loaf. You back out a good deal faster than you went in.", "uk": "За комір сиплеться пісок, а тоді камінь завбільшки з хлібину. Назад ви вилазите куди швидше, ніж залізли." }
+        },
+        {
+          "label": { "en": "Read the old marks by the entrance", "uk": "Прочитати старі знаки біля входу" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Under the moss, scratched much later than the stones were laid: two straight lines and a bend. A robber's reckoning of the way in.", "uk": "Під мохом видряпано, значно пізніше, ніж клали камені: дві прямі риски й поворот. Грабіжницька позначка, як іти всередину." },
+          "bad": { "en": "Moss, lichen and a snail that does not appreciate being read. You learn nothing about the barrow and a good deal about snails.", "uk": "Мох, лишайник і слимак, який не любить, щоб його читали. Про курган ви не дізнаєтеся нічого, зате про слимаків чимало." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Both crews start on the fall at once from the same narrow passage, each trying to dig faster than the other. Spades clash, barrows jam in the entrance, and the old props overhead begin to creak in a way that makes everyone stop and listen. Then they start again, faster.",
+        "uk": "Обидві артілі беруться за завал разом, в одному вузькому ході, і кожна намагається копати швидше за іншу. Лопати дзенькають одна об одну, тачки застрягають у вході, а старі підпори вгорі починають рипіти так, що всі завмирають і слухають. А тоді копають далі, ще швидше."
+      },
+      "options": [
+        {
+          "label": { "en": "Set one crew to dig and the other to cart", "uk": "Поставити одну артіль копати, а другу возити" },
+          "approach": "tactics", "stake": "time", "gives": "deal", "risks": "rift",
+          "good": { "en": "Turn and turn about, by the hour. Both crew leaders agree to it, to their own surprise, and the earth starts to move.", "uk": "По черзі, щогодини. Це перше, на чому зійшлися старшина й старша, і земля нарешті рушає." },
+          "bad": { "en": "Each crew wants to dig and neither to cart. They agree only that your plan is stupid.", "uk": "Кожна артіль хоче копати, а возити ніхто. Зійшлися вони лише на тому, що ваш задум дурний." }
+        },
+        {
+          "label": { "en": "Shore up the roof before it comes down", "uk": "Підперти склепіння, поки не впало" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Fresh props, wedged tight. The creaking stops, and the crews look at you with something like respect.", "uk": "Нові підпори, туго заклинені. Рипіння вщухає, і землекопи дивляться на вас майже з повагою." },
+          "bad": { "en": "The props go in, but a handful of the roof comes down on you while you fit the last one.", "uk": "Підпори стали, але поки ви ставили останню, вам на голову сповзла жменя склепіння." }
+        },
+        {
+          "label": { "en": "Call a halt and feed everybody", "uk": "Оголосити перерву й нагодувати всіх" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "Bread and sausage on a spade blade. The two crew leaders end up sharing a jug and complaining about the same things.", "uk": "Хліб і ковбаса на лопаті замість таці. Старшина й старша зрештою п'ють з одного глека й нарікають на одне й те саме." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "From among his hives on the slope the old beekeeper watches the digging, as he has every day. He leans on a stick, limps a little, and keeps calling out advice nobody asked for: mind the second bend, go left, not right, the roof is soft there. He sounds as if he had walked it yesterday.",
+        "uk": "З-поміж вуликів на схилі за роботою стежить старий пасічник, як і щодня. Спирається на ціпок, трохи накульгує й раз у раз гукає поради, яких ніхто не просив: обережно на другому повороті, беріть ліворуч, а не праворуч, там склепіння м'яке. Наче він учора там ходив."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him how he knows the passage", "uk": "Спитати, звідки він знає той хід" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "closed",
+          "good": { "en": "His grandfather told him, he says. Then he forgets himself and adds that it was wetter in his day.", "uk": "Дід розповідав, каже він. А тоді забувається й додає, що за його часів там було вогкіше." },
+          "bad": { "en": "He says bees tell him things, and you would do well to listen to bees. Then he goes deaf.", "uk": "Він каже, що йому бджоли розповідають, і вам би теж не завадило їх послухати. І глухне." }
+        },
+        {
+          "label": { "en": "Help him with his hives and talk bees", "uk": "Допомогти йому з вуликами й поговорити про бджіл" },
+          "approach": "bestiary", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "He is pleased and a little sad. He has kept bees here for many years, he says, waiting. He does not say for what.", "uk": "Він радий і трохи сумний. Бджіл він тут тримає вже багато років, каже, і чекає. Чого саме, не каже." },
+          "bad": { "en": "The bees decide you are a bear. The beekeeper waves them off with his hat, laughing until he coughs.", "uk": "Бджоли вирішують, що ви ведмідь. Пасічник відганяє їх капелюхом і сміється, аж поки не закашлюється." }
+        },
+        {
+          "label": { "en": "Keep watch on him after dark", "uk": "Постерегти його, коли стемніє" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Long after the crews have gone, a lamp moves down the slope from the hives and into the robbers' hole.", "uk": "Коли артілі вже давно пішли, від вуликів униз схилом рушає вогник каганця й зникає в грабіжницькій дірці." },
+          "bad": { "en": "You fall asleep in the heather and wake to find a blanket over you and nobody about.", "uk": "Ви засинаєте у вересі, а прокинувшись, бачите, що вас хтось укрив ковдрою, а довкола нікого." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "Down in the passage, by lamplight, the old man kneels at the fall and taps the stones with his stick, counting under his breath. “Not yet,” he tells them. “Not yet, my lovely.” He has tied a rag round his good knee for the kneeling. He has done this before.",
+        "uk": "Унизу, у ході, при світлі каганця старий стоїть навколішки біля завалу й постукує ціпком по камінню, лічачи щось собі під ніс. «Ще ні», каже він каменям. «Ще трошки, золотенькі». На здорове коліно він підв'язав ганчірку. Робить він це не вперше."
+      },
+      "options": [
+        {
+          "label": { "en": "Speak to him there, quietly", "uk": "Тихо озватися до нього просто там" },
+          "approach": "healing", "stake": "standing", "gives": "honest", "risks": "shaken",
+          "good": { "en": "He does not run; he cannot. He sits down on the earth and says he was young once, and quick, and the roof was quicker.", "uk": "Він не тікає, бо не може. Сідає просто на землю й каже, що колись був молодий і спритний, а склепіння спритніше." },
+          "bad": { "en": "Your voice in the dark makes him drop the lamp. You spend a while getting him out, and he says nothing.", "uk": "Від вашого голосу в темряві він упускає каганця. Ви довго виводите його назовні, а він мовчить." }
+        },
+        {
+          "label": { "en": "Leave him to it and note where he taps", "uk": "Не заважати й запам'ятати, де він стукає" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Low on the left, under a flat stone. He taps there longest, and pats it before he goes.", "uk": "Унизу ліворуч, під пласким каменем. Там він стукає найдовше, а перед тим, як піти, ще й погладжує." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Next day, whenever the crews turn to the right-hand side of the fall, the old beekeeper has a turn of his own: he clutches his chest, sits down, needs water. The moment they go back to the left, he feels much better and asks for honey cake.",
+        "uk": "Наступного дня, щойно артілі повертають до правого боку завалу, старому пасічникові стає зле: хапається за груди, сідає, просить води. Щойно вертаються ліворуч, йому значно краще, і він питає, чи нема в когось медяника."
+      },
+      "options": [
+        {
+          "label": { "en": "See to him and feel his pulse", "uk": "Подбати про нього й помацати пульс" },
+          "approach": "healing", "stake": "time", "gives": "honest", "risks": "sour",
+          "good": { "en": "His heart beats like a young man's, only very fast, and it slows each time the spades swing left. He sees you notice.", "uk": "Серце в нього б'ється, як у молодого, тільки дуже швидко, і щоразу заспокоюється, коли лопати повертають ліворуч. Він бачить, що ви це помітили." },
+          "bad": { "en": "He swats your hand away and tells you to dig if you want to be useful.", "uk": "Він відштовхує вашу руку й радить узятися за лопату, якщо хочете бути корисними." }
+        },
+        {
+          "label": { "en": "Steer the crews to the right on purpose", "uk": "Навмисне повернути артілі праворуч" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Each time, the old man nearly faints. You learn the left side by heart: low down, under a flat stone.", "uk": "Щоразу старий мало не мліє. Лівий бік ви вивчаєте напам'ять: унизу, під пласким каменем." },
+          "bad": { "en": "The forewoman catches on and asks what game you are playing with a sick man. Both crews look at you sideways.", "uk": "Старша здогадується й питає, у яку гру ви граєтеся з хворою людиною. Обидві артілі дивляться на вас скоса." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The fall is nearly through. Behind the last stones there is a hollow, and both crews have heard it ring. Now both crew leaders are sure there is treasure, and each wants to dig the last of it alone and see the other crew sent off the job. The forewoman has her pick in both hands.",
+        "uk": "Завал майже пройдено. За останніми каменями порожнина, і обидві артілі чули, як вона гуде. Тепер і старшина, і старша певні, що там скарб, і кожне хоче докопати саме, а чужу артіль прогнати. Старша тримає кайло обома руками."
+      },
+      "options": [
+        {
+          "label": { "en": "Make them swear to share whatever is there", "uk": "Змусити їх присягнути, що поділять усе, що знайдуть" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Spit, palms, a handshake over a barrow. Neither believes the other, but both believe you are watching.", "uk": "Плювок на долоню, рукостискання над тачкою. Жоден не вірить іншому, зате обидва вірять, що ви пильнуєте." },
+          "bad": { "en": "They swear, and each crosses fingers behind their back so plainly that the other sees. It nearly comes to picks.", "uk": "Вони присягають, і кожне так помітно крутить дулю за спиною, що інше бачить. Мало не доходить до кайл." }
+        },
+        {
+          "label": { "en": "Tell them the barrow was robbed long ago", "uk": "Нагадати, що курган пограбували давно" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "Whatever is in there, you say, is not the dead's. Both crew leaders go quiet and look up the slope at the hives.", "uk": "Що б там не було, кажете ви, воно не небіжчикове. Старшина й старша затихають і зводять очі на вулики на схилі." }
+        },
+        {
+          "label": { "en": "Dig the last stones out yourselves", "uk": "Самим вибрати останні камені" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "needs": "clue",
+          "good": { "en": "You go for the spot the old man kept steering everyone towards. The stones come away, and a rotten sack slides out after them, chinking like a dropped purse.", "uk": "Ви беретеся саме там, куди старий весь час усіх спрямовував. Камені піддаються, а за ними вислизає трухлявий мішок і дзенькає, як упущений гаманець." },
+          "bad": { "en": "The stones come away, and so does a lump of roof. You come out grey from head to foot, with the sack in your arms.", "uk": "Камені піддаються, а з ними й шмат склепіння. Ви вилазите сірі з голови до п'ят, із мішком в обіймах." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The way is open, and the rotten sack is out in the lamplight: silver cups gone black, buckles, a handful of old coins and one very old boot. The beekeeper has come down from the slope without his stick and stands at the entrance, looking at the boot. “I lost that,” he says, “getting out.”",
+        "uk": "Хід відкрито, і трухлявий мішок уже на світлі каганця: почорнілі срібні чарки, пряжки, жменя старих монет і один дуже старий чобіт. Пасічник зійшов зі схилу без ціпка й стоїть біля входу, дивлячись на чобіт. «Це я його згубив», каже він, «коли вибирався»."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the whole story out of him", "uk": "Витягти з нього всю історію" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "He robbed the barrow when he was young, the passage fell, his partner ran. He kept bees here ever since, waiting to be old enough not to care who knew.", "uk": "Замолоду він пограбував курган, хід обвалився, напарник утік. Відтоді він тримав тут бджіл і чекав, поки постаріє настільки, що йому стане байдуже, хто знає." },
+          "bad": { "en": "He tells it three ways and in each he is a little braver. You get the bones of it, and the bones are bad enough.", "uk": "Він розповідає на три лади, і щоразу він трохи хоробріший. Вам дістається суть, а суть і так недобра." }
+        },
+        {
+          "label": { "en": "Keep both crews' hands off the sack", "uk": "Не підпустити обидві артілі до мішка" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Nobody touches it while you stand over it. The forewoman lowers her pick first, then the foreman his spade.", "uk": "Поки ви стоїте над мішком, ніхто його не торкається. Старша перша опускає кайло, за нею старшина лопату." },
+          "bad": { "en": "Six hands reach for the sack at once. You keep it, and keep a bruise from somebody's elbow as well.", "uk": "До мішка тягнуться відразу шість рук. Ви його відстоюєте, а заразом заробляєте синця від чийогось ліктя." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The sack lies in the daylight between the two crews: black silver, old coin and a boot. The beekeeper stands with his hat in his hands. He paid both crews half and cannot pay the rest without what is in the sack. Everyone is waiting to hear whose it is now.",
+      "uk": "Мішок лежить на денному світлі між двома артілями: почорніле срібло, старі монети й чобіт. Пасічник стоїть із капелюхом у руках. Обом артілям він заплатив половину, а решту без того, що в мішку, заплатити не може. Усі чекають, чиє це тепер."
+    },
+    "options": [
+      { "label": { "en": "Get him to pay both crews and give the village the rest", "uk": "Умовити його заплатити обом артілям, а решту віддати селу" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Carry it all to the village elder to judge", "uk": "Віднести все старості, хай розсудить" }, "kind": "safe" },
+      { "label": { "en": "Walk off with the sack while they argue", "uk": "Піти з мішком, поки вони сперечаються" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The old man pays both crews in full from the sack, and they make him count it out twice. The rest goes to the village elder, cups and all. He keeps only the boot. The foreman pays you, the forewoman adds a little, and the beekeeper gives you a look of plain relief.",
+      "uk": "Старий сповна розплачується з обома артілями з мішка, і його двічі змушують перелічити. Решта йде старості, разом із чарками. Собі він лишає тільки чобіт. Старшина вам платить, старша докидає трохи, а пасічник дивиться на вас із неприхованим полегшенням."
+    },
+    "part": {
+      "en": "Everything goes to the elder in a barrow, the beekeeper shuffling behind it. The village will argue over it for a long time. The crews are paid for the digging and not a copper more, and your share is paid out of theirs.",
+      "uk": "Усе везуть старості на тачці, а пасічник шкандибає слідом. Село ще довго сперечатиметься. Артілям платять за копання і ні мідяка більше, а ваша частка йде з їхньої."
+    },
+    "fail": {
+      "en": "The talk turns to shouting and the shouting to shoving, right under the old props. One of them gives. When the dust settles everyone is out and only scraped, and the sack is under the earth again, deeper than before. Nobody pays anybody.",
+      "uk": "Розмова переходить у крик, а крик у штовханину, просто під старими підпорами. Одна з них не витримує. Коли пил осідає, усі вже надворі й тільки подряпані, а мішок знову під землею, глибше, ніж був. Ніхто нікому не платить."
+    },
+    "dark": {
+      "en": "While the crews and the old man argue, you shoulder the sack and are gone. Both crews come looking for you along the road with their spades, and the village will remember who dug up its barrow and kept what was in it.",
+      "uk": "Поки артілі зі старим сперечаються, ви закидаєте мішок на плече й зникаєте. Обидві артілі шукають вас по дорогах із лопатами, а село пам'ятатиме, хто розкопав його курган і забрав, що там було."
+    },
+    "refused": {
+      "en": "You leave the two crews glaring across the barrow. On the slope above, among the hives, an old man sighs and goes back to his bees.",
+      "uk": "Ви лишаєте дві артілі зиркати одна на одну через курган. На схилі над ними, між вуликами, старий зітхає й вертається до своїх бджіл."
+    }
+  }
+}

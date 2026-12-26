@@ -1,0 +1,161 @@
+{
+  "id": "the-borrowed-armour",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The knight who danced all night", "uk": "Лицар, що протанцював до ранку" },
+  "asker": { "en": "A rider with an empty armour stand", "uk": "Вершник із порожньою стійкою для лат" },
+  "trouble": {
+    "en": "The guild lent me armour for the tourney, signed for in my own hand, and this morning it is gone from my tent. I am called to ride soon. Without it I do not ride, and the guild will take its price out of my father's hide.",
+    "uk": "Гільдія позичила мені лати на турнір, я розписався власною рукою, а сьогодні вранці їх у наметі нема. Мене от-от викличуть. Без лат я не виїду, а гільдія здере їхню ціну з батькової шкури."
+  },
+  "truth": {
+    "en": "His farm-lad servant wore the armour to the village dance last night to impress a girl. Now he cannot get the helmet off alone, and he hides in a hay barn, too ashamed to come back.",
+    "uk": "Його слуга, сільський хлопець, учора ввечері вбрався в ті лати на танці, щоб сподобатися дівчині. Тепер сам не може зняти шолома й ховається в клуні з сіном, бо соромиться повертатися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the edge of the tourney field stands a small tent with an empty armour stand in it. The young rider sits in his shirt, pale. His farm lad, who should be polishing, is nowhere to be seen. In the next tent the squires of a rival smirk over their breakfast and make sure he hears it.",
+        "uk": "На краю турнірного поля невеличкий намет, а в ньому порожня стійка для лат. Молодий вершник сидить у самій сорочці й блідне. Його слуги, який мав би чистити лати, ніде не видно. У сусідньому наметі джури суперника шкіряться над сніданком і стараються, щоб він це чув."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the tent", "uk": "Обшукати намет" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Nothing was knocked over: every strap was unbuckled properly, one by one. There is hay on the floor, though the horse's hay is outside. The lad's boots lie under his blanket.", "uk": "Стійку не перекидали: кожен ремінець розстібнуто як слід, один за одним. На долівці стебельця сіна, хоч кінське сіно лежить надворі. Чоботи слуги валяються під його ковдрою." },
+          "bad": { "en": "You knock over a lance with a clatter that the whole row hears. The rival's squires applaud.", "uk": "Ви перекидаєте списа з таким гуркотом, що чує весь ряд наметів. Джури суперника аплодують." }
+        },
+        {
+          "label": { "en": "Lean on the rival's squires", "uk": "Натиснути на джур суперника" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "One of them laughs: last night he saw a knight in full plate dancing on the village green, very badly, and trying to kiss somebody through his visor.", "uk": "Один із них регоче: учора ввечері він бачив на сільському майдані лицаря в повних латах, той танцював, дуже погано, і силкувався когось поцілувати крізь забрало." },
+          "bad": { "en": "They jeer, and a passing herald writes you down as quarrelsome. That will not help anybody.", "uk": "Вони глузують, а херольд, що проходить повз, записує вас у задираки. Нікому це не допоможе." }
+        },
+        { "label": { "en": "Tell him to ride in his shirt", "uk": "Порадити йому виїхати в сорочці" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the village the green is trampled from last night's dance. The musicians sleep on a cart with their fiddles in their arms. A girl is sweeping up the ribbons, and when you say the word “armour” she goes pink to the ears and sweeps a good deal harder.",
+        "uk": "У селі майдан витоптаний після вчорашніх танців. Музики сплять на возі, пригорнувши скрипки. Дівчина замітає стрічки, і коли ви кажете слово «лати», вона рожевіє аж до вух і мете вже значно завзятіше."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the girl about her dancing partner", "uk": "Розпитати дівчину про її партнера в танцях" },
+          "approach": "oratory", "stake": "time", "gives": "lead", "risks": "shaken",
+          "good": { "en": "A knight danced with her all night and never raised his visor. He swore he would ride for her. When the cocks crowed he ran off, clanking, towards the hay barns.", "uk": "Цілу ніч із нею танцював лицар і жодного разу не підняв забрала. Божився, що виїде на турнір заради неї. А як заспівали півні, кинувся бігти, брязкаючи, до клунь." },
+          "bad": { "en": "She says she danced with nobody, and that her mother is coming, and her mother is.", "uk": "Вона каже, що ні з ким не танцювала й що сюди йде мати. І мати справді йде." }
+        },
+        {
+          "label": { "en": "Follow the scrapes in the dust", "uk": "Піти за подряпинами в поросі" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Iron heels have dragged two wobbly lines across the green, past the well and towards the hay barns, wobbling as if the wearer were drunk or in love.", "uk": "Залізні закаблуки протягли через майдан дві хиткі смуги, повз криницю, аж до клунь. Хитає їх так, наче той, хто йшов, був п'яний або закоханий." },
+          "bad": { "en": "You follow a harrow's marks with great care, all the way into a pigsty. The pig is not the knight.", "uk": "Ви дуже уважно йдете слідами борони аж до самого хліва. Свиня виявляється не лицарем." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Behind the village stand three hay barns in a row, doors half open. From one of them, now and then, comes a soft clank, and then a sound that might be a sniff, and then nothing, as if somebody had remembered to keep still.",
+        "uk": "За селом рядком стоять три клуні з прочиненими дверима. З однієї раз у раз долинає тихе брязкання, тоді звук, схожий на шморгання носом, а тоді тиша, наче хтось згадав, що треба не ворушитися."
+      },
+      "options": [
+        {
+          "label": { "en": "Call that the girl is asking for her knight", "uk": "Гукнути, що дівчина питає за свого лицаря" },
+          "approach": "deceit", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "The hay in the middle barn heaves, and a helmet rises out of it and says hopefully, in a cracked voice, “She is?”", "uk": "Сіно в середній клуні здіймається, з нього виринає шолом і з надією питає надтріснутим голосом: «Справді питає?»" },
+          "bad": { "en": "The whole street hears you, and every barn goes as silent as a cellar. Two women come out to see who is courting whom.", "uk": "Вас чує вся вулиця, і клуні замовкають, як льохи. Дві жінки виходять глянути, хто тут до кого залицяється." }
+        },
+        {
+          "label": { "en": "Go through the barns one by one", "uk": "Обійти клуні одну за одною" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "In the third barn the hay has a dent in it the shape of a knight, and the dent is snoring.", "uk": "У третій клуні в сіні вм'ятина завбільшки з лицаря, і вм'ятина хропе." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Back at the tent time is running short. A stout woman arrives with a basket on her arm, asking for her boy: he did not come home, and the neighbour says his hay barn was snoring all morning in a voice like a bucket. She is the farm lad's mother, and she is angry already.",
+        "uk": "Біля намету час уже підтискає. Приходить огрядна жінка з кошиком на руці й питає за свого сина: додому не вернувся, а сусід каже, що в нього в клуні цілий ранок хтось хропе, наче у відро. Це мати слуги, і вона вже сердита."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her plainly where to look", "uk": "Прямо спитати її, де шукати" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "She sighs. Her boy has been sweet on a girl in the village for months, and he would do anything foolish to be looked at. She knows which barn, and leads the way.", "uk": "Вона зітхає. Її хлопець давно залицяється до однієї дівчини з села й заради того, щоб вона на нього глянула, утне будь-яку дурницю. Яка клуня, вона знає й веде вас туди." },
+          "bad": { "en": "She hears that her son is a thief and gives you the whole of her opinion. Then she marches off and you have to follow at a distance.", "uk": "Вона чує, що її син злодій, і викладає вам усе, що про це думає. Тоді рушає геть, і вам доводиться йти слідом на відстані." }
+        },
+        {
+          "label": { "en": "Walk her home and listen as she talks", "uk": "Провести її додому й послухати, що говорить" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She talks the whole way, about the boy, the girl, the boy's father, and at the neighbour's barn she stops and says, “Well, there's my bucket.”", "uk": "Вона говорить усю дорогу: про сина, про дівчину, про батька свого сина. Біля сусідської клуні зупиняється й каже: «Ну, ось і моє відро»." }
+        },
+        {
+          "label": { "en": "Pay her for the morning's trouble", "uk": "Заплатити їй за ранковий клопіт" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "The coin goes into her basket and her anger goes down by half. She will help you, she says, and then she will deal with him herself.", "uk": "Монета зникає в кошику, а гнів її меншає наполовину. Вона вам допоможе, каже, а з ним уже сама розбереться." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the hay sits a whole suit of armour with a farm lad inside it, weeping into the helmet. He bumped his nose on the barn door in the dark, it swelled, and now the helmet will not come off. Every time he tries, it pulls his ears. From the field, far off, comes the herald's horn.",
+        "uk": "У сіні сидять цілі лати, а в них сільський хлопець, який плаче в шолом. Уночі він ударився носом об двері клуні, ніс розпух, і тепер шолом не знімається. Щойно він пробує, той тягне його за вуха. Здалеку, з поля, лунає ріжок херольда."
+      },
+      "options": [
+        {
+          "label": { "en": "Ease the helmet off with lard", "uk": "Зняти шолом, змастивши смальцем" },
+          "approach": "healing", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Lard round the edges, a gentle twist, and two red ears pop out one after the other. The lad breathes as if he had been under water all night.", "uk": "Смалець по краях, обережний поворот, і одне за одним вискакують двоє червоних вух. Хлопець дихає так, наче цілу ніч просидів під водою." },
+          "bad": { "en": "It comes off in the end, taking skin from his nose and from your knuckles. He howls, and the helmet has a fresh dent from the beam you both hit.", "uk": "Зрештою шолом таки злазить, а з ним шкіра з його носа й з ваших кісточок. Хлопець виє, а на шоломі свіжа вм'ятина від сволока, об який ви обоє вдарилися." }
+        },
+        {
+          "label": { "en": "Calm him and hear him out", "uk": "Заспокоїти й вислухати його" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "He wanted to be a knight for her just once. He meant to have it back on the stand before dawn. When he stops shaking, the helmet slides off by itself.", "uk": "Йому хотілося лише раз побути для неї лицарем. Він збирався повісити лати назад на стійку ще до світанку. Коли перестає тремтіти, шолом сам зісковзує." },
+          "bad": { "en": "He sobs and thrashes, and in the end you wrench the helmet off with a jerk and a dent. He will not say one word to you after that.", "uk": "Він ридає й смикається, і врешті ви здираєте шолом ривком і з вм'ятиною. Після цього він не каже вам ані слова." }
+        },
+        {
+          "label": { "en": "Pay the village smith to prise it off", "uk": "Заплатити сільському ковалеві, щоб підважив" },
+          "stake": "coins", "gives": "opened",
+          "good": { "en": "The smith comes with a bar, laughs the whole time, and gets the helmet off without a scratch. He charges you for the laughing as well.", "uk": "Коваль приходить із ломиком, увесь час регоче й знімає шолом без жодної подряпини. За регіт теж бере." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The armour is back on its stand at the tent, smelling of hay. The herald is calling the young rider's name. Down the line of tents comes the guild clerk with his ledger, checking the lent armour piece by piece. The farm lad stands red to the ears, and the girl from the dance watches from the rope.",
+      "uk": "Лати знову на стійці в наметі й пахнуть сіном. Херольд викликає молодого вершника. Уздовж ряду наметів іде гільдійський писар із книгою й перевіряє позичені лати, частину за частиною. Слуга стоїть червоний по самі вуха, а дівчина з танців дивиться з-за мотузки."
+    },
+    "options": [
+      { "label": { "en": "Get him armed and in the saddle in time", "uk": "Устигнути вбрати його й посадити в сідло" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Own up to the clerk and ask for patience", "uk": "Чесно все сказати писареві й попросити зачекати" }, "kind": "safe" },
+      { "label": { "en": "Hand the lad to the clerk as the thief", "uk": "Віддати слугу писареві як злодія" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You buckle him in at a run while the lad holds the stirrup. He rides, does not win, but stays in the saddle, which is more than he hoped. The clerk ticks his ledger. The rider pays you well, and the girl at the rope is looking at the lad who holds the horse.",
+      "uk": "Ви застібаєте на ньому лати бігцем, а слуга тримає стремено. Він виїжджає, не перемагає, зате втримується в сідлі, а це більше, ніж він сподівався. Писар ставить у книзі позначку. Вершник щедро вам платить, а дівчина за мотузкою дивиться на хлопця, що тримає коня."
+    },
+    "part": {
+      "en": "He gets into the lists late, with a note against his name in the clerk's ledger, and is unhorsed at the first pass. Later he laughs about it. He pays you a little, and gives the lad a long talk and no beating.",
+      "uk": "На ристалище він потрапляє із запізненням і з приміткою біля свого імені в писаревій книзі, а з коня падає на першому ж заїзді. Згодом він із цього сміється. Вам платить небагато, а слузі читає довгу науку, але не б'є."
+    },
+    "fail": {
+      "en": "The herald calls a third time while he still has one leg in the greaves, and the place goes to a rival. The clerk writes a fine against his father's name. Nobody pays anybody, and the lad hides behind the tent.",
+      "uk": "Херольд кличе втретє, а він іще не встиг засунути ногу в наголінник, і його місце дістається суперникові. Писар записує штраф на батькове ім'я. Ніхто нікому не платить, а слуга ховається за наметом."
+    },
+    "dark": {
+      "en": "The clerk's men take the lad away by the elbows. The rider rides with a clear name, and the guild pays you a finder's fee. At the rope the girl turns her back and goes home.",
+      "uk": "Люди писаря забирають слугу попід руки. Вершник виїжджає з чистим іменем, а гільдія платить вам за знахідку. Дівчина за мотузкою відвертається й іде додому."
+    },
+    "refused": {
+      "en": "As you leave the field, the herald calls the young rider's name for the first time, and nobody comes.",
+      "uk": "Коли ви йдете з поля, херольд уперше викликає молодого вершника, і ніхто не виходить."
+    }
+  }
+}

@@ -1,7 +1,7 @@
 // The spell book of the figure whose turn it is: it lies over the battle, a bookmark per school, and
 // a spell picked from it is aimed on the board (or cast at once, when it needs no target).
 import { useState } from "react";
-import { active, closeBook, myTurn, nameOf, orderSkill, perkLine, perkName, spellTargets, type BattleUi } from "@/game/battle";
+import { active, closeBook, myTurn, nameOf, orderSkill, perkName, spellDamage, spellLine, spellTargets, type BattleUi } from "@/game/battle";
 import { spellPages } from "@/game/spellbook";
 import { currentLang, translate as t } from "@/lib/i18n";
 import * as L from "@/shared/land.js";
@@ -35,6 +35,7 @@ export function SpellBook({ ui }: { ui: BattleUi }) {
           {page.spells.map((s) => {
             const left: number = a.skills[s.id];
             const targets = spellTargets(s.id);
+            const dmg = spellDamage(s.id);
             const off = left <= 0 || targets === 0;
             return (
               <li key={s.id}>
@@ -42,10 +43,11 @@ export function SpellBook({ ui }: { ui: BattleUi }) {
                   <SheetIcon id={s.id} size={48} />
                   <span className="txt">
                     <b>{perkName(s.id)}</b>
-                    <span>{perkLine(s.id)}</span>
+                    <span>{spellLine(s.id)}</span>
+                    {dmg && <span className="dmg">{t("battle.book.damage", { lo: dmg.lo, hi: dmg.hi })}</span>}
                     {off && <em>{t(left <= 0 ? "battle.book.spent" : "battle.book.noTarget")}</em>}
                   </span>
-                  <span className="uses">×{left}</span>
+                  <span className="uses" title={t("battle.book.uses", { n: left })} aria-label={t("battle.book.uses", { n: left })}>×{left}</span>
                 </button>
               </li>
             );

@@ -4,7 +4,7 @@
 // Nothing here decides a rule: the numbers are the land plugin's `bond` and `soul`, read as they are.
 import { useEffect } from "react";
 import * as L from "@/shared/land.js";
-import { FILL_ORDER, askFill, dropFill, emptyCardFields, fillAsking, fillDraft, loadFills, takeFill, type FillField } from "@/game/fill";
+import { FILL_ORDER, askFill, askTemper, dropFill, dropTemper, emptyCardFields, fillAsking, fillDraft, loadFills, takeFill, takeTemper, temperAsking, temperDraft, temperOpen, type FillField } from "@/game/fill";
 import { BOND_STATS, bondOf, bondsOf, personOf, type Bond, type BondStat, type Kind } from "@/game/hero";
 import { mateCard } from "@/game/party";
 import { openSheet, personCard, personName, placeName, setHeroProfile, useGame } from "@/game/store";
@@ -60,7 +60,8 @@ function Written({ field }: { field: (typeof FIELDS)[number] }) {
 
 const FILL_LABEL: Record<FillField, string> = { look: "look", manner: "manner", wants: "wants", fears: "fears", speech: "speech", backstory: "story" };
 
-/** Fill empty: the model proposes the blank fields of a person's card as a draft; the card changes only on "Take". */
+/** Fill empty: the model proposes the blank fields of a card (a person's, a companion's, the hero's) as a
+ *  draft; the card changes only on "Take". */
 function FillEmpty({ id }: { id: string }) {
   const t = useT();
   useGame();
@@ -120,6 +121,7 @@ export function ProfileTab({ who, kind }: { who: string; kind: Kind }) {
         )}
         {FIELDS.map((f) => <Written key={f} field={f} />)}
         <p className="km-note">{t("profile.hint")}</p>
+        <FillEmpty id="hero" />
       </>
     );
   }
@@ -158,7 +160,7 @@ export function ProfileTab({ who, kind }: { who: string; kind: Kind }) {
       {prof.background?.affiliations && <Section id="circles">{prof.background.affiliations.map((a: string) => <Row key={a} label="">{a}</Row>)}</Section>}
       {prof.relationships && <Section id="relationships">{prof.relationships.map((r: { name: string; relation: string }) => <Row key={`${r.name}${r.relation}`} label={r.relation} world>{r.name}</Row>)}</Section>}
       {!card && <p className="km-note">{t("profile.unmet")}</p>}
-      {kind === "person" && <FillEmpty id={p.id} />}
+      <FillEmpty id={p.id} />
     </>
   );
 }
@@ -182,6 +184,43 @@ function Meter({ value, color }: { value: number; color: string }) {
     <span className="hs-meter" aria-hidden="true">
       <i style={{ left: value >= 0 ? "50%" : `${50 - half}%`, width: `${half}%`, background: color }} />
     </span>
+  );
+}
+
+/** The temperament read from a companion's story: a draft of words, taken once. */
+function TemperDraft({ id }: { id: string }) {
+  const t = useT();
+  useGame();
+  const all = temperDraft(id);
+  // the middle word (2) says the story is silent on it: the number stays, so the line is not shown
+  const draft = all && Object.entries(all).filter(([, n]) => n !== 2);
+  const busy = temperAsking(id);
+  if (!temperOpen(id)) return null;
+  // a spectrum has a name at each end ("Introvert|Extrovert"), a trait one name and a height
+  const ends = (k: string): string[] | null => { const s = t(`soul.spec.${k}`); return s.includes("|") ? s.split("|") : null; };
+  const spectra = (draft || []).flatMap(([k, n]) => { const e = ends(k); return e ? [`${e[n < 2 ? 0 : 1]}${n === 0 || n === 4 ? ` (${t("temper.very")})` : ""}`] : []; });
+  return (
+    <section className="hs-blk hs-fill">
+      <h3>{t("temper.title")}</h3>
+      {!draft ? (
+        <>
+          <p className="km-note">{t("temper.hint")}</p>
+          <div className="km-actions"><button type="button" className="btn" disabled={busy} onClick={() => void askTemper(id)}>{busy ? t("temper.asking") : t("temper.ask")}</button></div>
+        </>
+      ) : (
+        <>
+          {!draft.length && <p>{t("temper.none")}</p>}
+          {draft.filter(([k]) => !ends(k)).map(([k, n]) => <div key={k} className="hs-row"><span className="hs-rl">{t(`soul.trait.${k}`)}</span><span className="hs-rv">{t(`temper.level.${n}`)}</span></div>)}
+          {spectra.length > 0 && <div className="hs-row"><span className="hs-rl">{t("soul.temper")}</span><span className="hs-rv">{spectra.join(", ")}</span></div>}
+          <p className="km-note">{t("temper.draft")}</p>
+          <div className="km-actions">
+            <button type="button" className="btn cta" disabled={!draft.length} onClick={() => takeTemper(id)}>{t("fill.take")}</button>
+            <button type="button" className="btn" disabled={busy} onClick={() => void askTemper(id)}>{busy ? t("temper.asking") : t("temper.again")}</button>
+            <button type="button" className="link" onClick={() => dropTemper(id)}>{t("fill.drop")}</button>
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -240,6 +279,7 @@ export function SoulTab({ who, kind }: { who: string; kind: Kind }) {
           </>
         )}
       </section>
+      {known && <TemperDraft id={p.id} />}
       {known && (soul.triggers.length > 0 || soul.values.length > 0) && (
         <section className="hs-blk">
           {soul.triggers.length > 0 && <Row label={t("soul.hits")}>{soul.triggers.map(cue).join("; ")}</Row>}

@@ -1,0 +1,206 @@
+{
+  "id": "the-hostage-exchange",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "A swap across a chalk line", "uk": "Обмін через крейдяну лінію" },
+  "asker": { "en": "A go-between with a white sash", "uk": "Посередник із білою перев'яззю" },
+  "trouble": {
+    "en": "Two lords' men meet here to swap hostages, a son for a niece, so that their peace will hold. Each side trusts the other less than a snake. I need guards who belong to neither, to keep the swords sheathed until it's done.",
+    "uk": "Тут зустрічаються люди двох панів, щоб обміняти заручників, сина на небогу, аби мир між ними протримався. Одні одним вірять менше, ніж гадюці. Мені потрібна варта, що не належить нікому, щоб мечі лишалися в піхвах, доки все не скінчиться."
+  },
+  "truth": {
+    "en": "Each side sent a servant in place of its real hostage, and each fears the other has done the same. The two servants are old friends from one hiring fair and knew each other at a glance.",
+    "uk": "Кожна сторона замість справжнього заручника прислала слугу й боїться, що інша зробила так само. Ці двоє слуг давні приятелі з одного ярмарку найму й упізнали одне одного з першого погляду."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "An inn yard split down the middle by a chalk line. On one side a captain in green with five riders, on the other a captain in blue with as many. Each has a hooded hostage. The go-between stands on the line, sweating, and points at you: here are the neutral guards, he says, and the swap is at first light.",
+        "uk": "Подвір'я заїзду розділене навпіл крейдяною лінією. По один бік капітан у зеленому з півдесятком вершників, по другий капітан у синьому з такою самою вартою. У кожного заручник із каптуром на голові. Посередник стоїть на лінії, спітнілий, і показує на вас: оце нейтральна варта, а обмін на світанку."
+      },
+      "options": [
+        {
+          "label": { "en": "Set the rules: both sides' blades on the wall", "uk": "Встановити правила: зброя обох сторін на стіну" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "It takes a lot of glaring, but the swords go up on the pegs, green on the left, blue on the right. Each captain watches the other's sword more than his own.", "uk": "Доводиться добряче позиркати, та мечі зрештою висять на кілках, зелені ліворуч, сині праворуч. Кожен капітан стежить за чужим мечем пильніше, ніж за своїм." },
+          "bad": { "en": "Each captain agrees, as soon as the other goes first. Nobody goes first.", "uk": "Кожен капітан згоден, щойно почне інший. Ніхто не починає." }
+        },
+        {
+          "label": { "en": "Look over the two hostages", "uk": "Роздивитися обох заручників" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The lord's son has a servant's hands, calloused and nicked. The lord's niece stands like someone who has carried water all her life. Neither is what the hood says.", "uk": "У панського сина руки слуги, мозолисті й порізані. А панська небога стоїть так, як стоїть той, хто все життя носив воду. Ні той, ні та не ті, за кого їх видають." },
+          "bad": { "en": "Both captains step in front of their hostages at once, and that is the only thing they agree on all evening.", "uk": "Обидва капітани водночас заступають своїх заручників, і більше ні в чому за весь вечір вони не погоджуються." }
+        },
+        { "label": { "en": "Tell the go-between to find other guards", "uk": "Сказати посередникові шукати іншу варту" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At supper the two sides eat at two tables, back to back, with the chalk line running between the benches. Someone keeps sharpening a knife a little too loudly. The innkeeper serves both tables at the same moment, so that nobody can accuse him of anything.",
+        "uk": "За вечерею обидві сторони сидять за двома столами спинами одна до одної, і крейдяна лінія пролягає між лавами. Хтось надто голосно гострить ножа. Шинкар подає на обидва столи водночас, аби ніхто ні в чому його не звинуватив."
+      },
+      "options": [
+        {
+          "label": { "en": "Post a watch where both sides can see it", "uk": "Поставити варту так, щоб її бачили обидві сторони" },
+          "approach": "tactics", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "You sit on the line yourselves, in turns. The knife goes quiet. Late on, both captains come by to check on you and pretend they came for water.", "uk": "Ви по черзі сидите просто на лінії. Ніж затихає. Пізно ввечері обидва капітани навідуються до вас і вдають, що вийшли по воду." },
+          "bad": { "en": "You doze in turns too often. Someone scuffs the chalk line, and each side says the other did it.", "uk": "Чергуючи, ви надто часто куняєте. Хтось затирає крейдяну лінію, і кожна сторона каже, що то інша." }
+        },
+        {
+          "label": { "en": "Buy both tables the same jug", "uk": "Поставити обом столам по однаковому глеку" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Two jugs, the same size, poured at the same moment. A rider in green lifts his cup a little towards the blue table, and after a while someone in blue does the same.", "uk": "Два глеки, однакові, налиті в одну мить. Вершник у зеленому ледь-ледь підносить кухоль у бік синього столу, і за якийсь час хтось у синьому робить те саме." }
+        },
+        {
+          "label": { "en": "Ask the innkeeper what he makes of them", "uk": "Спитати шинкаря, що він про них думає" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Both captains asked him, separately, whether the other side's hostage looked well born to him. He told each of them yes.", "uk": "Обидва капітани окремо питали його, чи схожий заручник іншої сторони на шляхетного. Обом він відповів, що так." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By the rules the two hostages share one locked room, so that both sides can watch the same door. Late in the night quiet laughter comes from behind it: not the laughter of strangers, but of two people with a lot to catch up on.",
+        "uk": "За правилами заручники ночують в одній замкненій кімнаті, щоб обидві сторони пильнували ті самі двері. Пізно вночі з-за них чути тихий сміх: не так сміються чужі, а так, як двоє, яким є що одне одному розповісти."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen at the door", "uk": "Послухати під дверима" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "“You, a lord's son!” “You, a lord's niece!” As children they hired out at the same fair and swore to meet again. They giggle the way they must have then.", "uk": "«Ти, панський син!» «А ти, панська небога!» Малими вони наймалися на одному ярмарку й присягалися ще зустрітися. І хихочуть так само, як, певно, тоді." },
+          "bad": { "en": "A floorboard gives you away. The laughter stops dead, and both captains come up the stairs to ask what you are doing at their hostages' door.", "uk": "Вас видає мостина. Сміх одразу стихає, а обидва капітани піднімаються сходами й питають, що ви робите під дверима їхніх заручників." }
+        },
+        {
+          "label": { "en": "Knock and ask if they need anything", "uk": "Постукати й спитати, чи їм чогось треба" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "closed",
+          "good": { "en": "The door opens a crack on two faces, one red, one pale. “We're servants,” the girl says quickly. “Both of us. Please don't tell them we know.”", "uk": "Двері прочиняються, за ними двоє облич, одне червоне, друге бліде. «Ми слуги», швидко каже дівчина. «Обоє. Тільки не кажіть їм, що ми знаємо»." },
+          "bad": { "en": "“Nothing,” say two voices, too fast and together. After that there is only silence behind the door.", "uk": "«Нічого», відповідають два голоси, надто швидко й разом. Далі за дверима тільки тиша." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Now you know what the door hides, and sooner or later the two of them will have to know that you know. In the yard below, the captain in green paces by the well and the captain in blue by the gate. Neither has slept.",
+        "uk": "Тепер ви знаєте, що ховають двері, а отже, рано чи пізно ті двоє мусять дізнатися, що ви знаєте. Унизу на подвір'ї капітан у зеленому ходить біля криниці, капітан у синьому біля воріт. Жоден не спав."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the two servants quietly what you heard", "uk": "Тихо сказати слугам, що ви чули" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "They go very still. Then the lad asks, very seriously, whether you would be kind enough not to get them hanged.", "uk": "Вони завмирають. Тоді хлопець дуже серйозно питає, чи не будете ви такі ласкаві, щоб їх не повісили." }
+        },
+        {
+          "label": { "en": "Go down and sound out the captain in green", "uk": "Спуститися й розпитати капітана в зеленому" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "You talk about hostages in general. He talks about his lord's son in particular, and gets the colour of the boy's eyes wrong.", "uk": "Ви говорите про заручників загалом. Він про панського сина зокрема, і плутає, якого кольору в хлопця очі." },
+          "bad": { "en": "He asks why you want to know, and then asks the captain in blue the same question about you.", "uk": "Він питає, навіщо вам це знати, а тоді те саме питає про вас у синього капітана." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Whatever is behind that door, it has gone quiet. In the yard the captain in green paces by the well and the captain in blue by the gate. Each in turn comes over to ask you, as neutral guards, whether the other side's hostage seems quite right to you.",
+        "uk": "Що б там не було за дверима, тепер там тихо. На подвір'ї капітан у зеленому ходить біля криниці, капітан у синьому біля воріт. Кожен по черзі підходить і питає вас, нейтральну варту, чи все гаразд, на вашу думку, з чужим заручником."
+      },
+      "options": [
+        {
+          "label": { "en": "Answer each captain with a question back", "uk": "Відповісти кожному капітанові зустрічним питанням" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "“Would yours seem right to them?” Each captain goes red the same way, at the same word. Neither of them sent the real one.", "uk": "«А ваш їм видався б гаразд?» Обидва капітани червоніють однаково й на тому самому слові. Жоден не прислав справжнього." },
+          "bad": { "en": "Each hears an insult and complains about you to the go-between, who wrings his sash.", "uk": "Кожен чує в цьому образу й скаржиться на вас посередникові, а той аж мне свою перев'язь." }
+        },
+        {
+          "label": { "en": "Say it will be clearer at first light", "uk": "Сказати, що на світанку буде видніше" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "They accept it, because they have to. Each goes back to his pacing, a little faster.", "uk": "Вони приймають це, бо мусять. І знову ходять, тільки швидше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Before first light a rider gallops into the yard with a letter for the captain in green. He reads it, folds it small and tucks it into his boot. Then he looks at the captain in blue for a long moment, and his hand drifts to his belt.",
+        "uk": "Ще до світанку в подвір'я влітає вершник із листом для капітана в зеленому. Той читає, згортає лист маленьким і ховає в халяву. Тоді довго дивиться на синього капітана, і рука його сама сповзає до пояса."
+      },
+      "options": [
+        {
+          "label": { "en": "Get a look at the letter", "uk": "Побачити, що в листі" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "You ease it out of his boot top while he leans over the well. His lord writes that the other lord's niece lies sick at home, so the girl here is false, and he is to act on it.", "uk": "Ви тягнете його з халяви, поки капітан схилився над криницею. Пан пише, що справжня небога іншого пана хвора вдома, тож дівчина тут підставна, і щоб він діяв відповідно." },
+          "bad": { "en": "He catches your wrist and squeezes until it hurts. Then he lets go and says nothing, which is worse.", "uk": "Він перехоплює вашу руку й тисне так, що аж болить. Тоді відпускає й мовчить, а це ще гірше." }
+        },
+        {
+          "label": { "en": "Stand on the chalk line between the captains", "uk": "Стати на крейдяну лінію між капітанами" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "shaken",
+          "good": { "en": "You stand there and don't move. Two captains, two hands at two belts, and the neutral guards in between, who would have to be gone round. Nobody goes round.", "uk": "Ви стаєте й не рухаєтеся. Два капітани, дві руки при двох поясах, а посередині нейтральна варта, яку довелося б обходити. Ніхто не обходить." },
+          "bad": { "en": "The captain in blue mutters that you're with green, since you stand nearer the well. It is nonsense, and it spreads.", "uk": "Синій капітан бурмоче, що ви за зелених, бо стоїте ближче до криниці. Дурниця, але вона розходиться." }
+        },
+        {
+          "label": { "en": "Tell the captain in green his own hostage is false too", "uk": "Сказати зеленому капітанові, що його заручник теж підставний" },
+          "approach": "leadership", "stake": "standing", "gives": "honest", "risks": "rift", "needs": "clue",
+          "good": { "en": "He looks at you, then away. “So,” he says. “And theirs?” You say nothing, which is answer enough. He laughs, short and bitter.", "uk": "Він дивиться на вас, тоді вбік. «Отже», каже. «А в них?» Ви мовчите, і це досить красномовна відповідь. Він коротко й гірко сміється." },
+          "bad": { "en": "He says you are no neutral guards at all, and calls the go-between over to complain.", "uk": "Він каже, що ніяка ви не нейтральна варта, і кличе посередника скаржитися." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The go-between finds you in the stable, as white as his sash. If the swap fails, he says, the peace fails, and both sides will blame him first. He doesn't care who is under the hoods. He wants hands shaken and riders gone.",
+        "uk": "Посередник знаходить вас у стайні, білий, як його перев'язь. Якщо обмін зірветься, каже він, зірветься й мир, а винуватим обидві сторони зроблять його. Йому байдуже, хто під каптурами. Йому треба, щоб потисли руки й роз'їхалися."
+      },
+      "options": [
+        {
+          "label": { "en": "Work out a swap both captains can say yes to", "uk": "Придумати з ним обмін, на який погодяться обидва" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "Hostage for hostage, no questions asked, and the lords' word in place of blood. The go-between writes it on the back of a bill for oats.", "uk": "Заручник за заручника, без запитань, і панське слово замість крові. Посередник записує це на звороті рахунку за овес." },
+          "bad": { "en": "However you put it, one captain wins and the other loses face. The go-between tears up one oat bill after another.", "uk": "Хоч як ви це повертаєте, один капітан виграє, а другий утрачає лице. Посередник рве рахунки за овес один за одним." }
+        },
+        {
+          "label": { "en": "Ask what happens to servants caught posing as gentry", "uk": "Спитати, що буває зі слугами, які вдають панство" },
+          "approach": "lore", "stake": "time", "gives": "heard", "risks": "shaken",
+          "good": { "en": "The gallows, in law. In practice, whatever the lords find least embarrassing. He gives you a sharp look: why do you ask?", "uk": "Шибениця, якщо за законом. А насправді те, що панам буде найменш соромно. Він гостро на вас зиркає: а чого це ви питаєте?" },
+          "bad": { "en": "He doesn't know and doesn't want to, and begs you not to say such things in a stable full of ears.", "uk": "Він не знає й знати не хоче, і благає не говорити таких речей у стайні, де повно вух." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "While the yard is swept for the swap, the two hostages are brought down the stairs, hooded again. On the last step the girl's hand finds the lad's for a moment and lets go. Only you stood close enough to see it, and both captains were looking at you.",
+        "uk": "Поки подвір'я замітають до обміну, заручників зводять сходами, знову в каптурах. На останній сходинці рука дівчини на мить знаходить руку хлопця й відпускає. Побачити це могли тільки ви, бо стояли найближче, а обидва капітани дивилися саме на вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Whisper to the hostages to hold their nerve", "uk": "Шепнути заручникам, щоб трималися" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "shaken",
+          "good": { "en": "Under the hoods, two nods. The lad straightens, the girl lifts her chin. They will play their lords' children a little longer.", "uk": "Під каптурами два кивки. Хлопець випростовується, дівчина задирає підборіддя. Ще трохи вони побудуть панськими дітьми." },
+          "bad": { "en": "The lad starts to shake, and the captain in green sees it and smiles a small, nasty smile.", "uk": "Хлопця починає трусити, і зелений капітан це помічає й ледь помітно, недобре всміхається." }
+        },
+        {
+          "label": { "en": "Draw both captains' eyes to yourselves", "uk": "Відволікти погляди капітанів на себе" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "You make a fuss about the order of the swap: who steps first, whose foot goes on which side. Both captains argue with you and forget to watch the stairs.", "uk": "Ви влаштовуєте метушню через порядок обміну: хто ступає першим, чия нога з якого боку. Обидва капітани сперечаються з вами й забувають дивитися на сходи." },
+          "bad": { "en": "The fuss goes on too long. Now both captains suspect you of stalling for the other side.", "uk": "Метушня затягується. Тепер обидва капітани підозрюють, що ви тягнете час на користь інших." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The yard goes quiet. Both sides stand at the chalk line with their hooded hostages, each captain knowing one thing and suspecting another. At dawn each of them asked the go-between, separately, whether a swap still counts if nobody looks under the hoods. The go-between raises his white sash and looks at you, because whatever has to be said now, the neutral guards will have to say it.",
+      "uk": "На подвір'ї западає тиша. Обидві сторони стоять біля крейдяної лінії із заручниками в каптурах, і кожен капітан одне знає, а друге підозрює. Удосвіта обидва, кожен окремо, питали посередника, чи вважається обмін, якщо під каптури ніхто не зазиратиме. Посередник здіймає білу перев'язь і дивиться на вас, бо хоч що доведеться сказати зараз, казати це нейтральній варті."
+    },
+    "options": [
+      { "label": { "en": "Make both captains own up together, and swap anyway", "uk": "Змусити обох капітанів зізнатися разом і все одно обміняти" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Let the swap go ahead and say nothing", "uk": "Дати обмінові відбутися й промовчати" }, "kind": "safe" },
+      { "label": { "en": "Sell the captain in green the truth about the other hostage", "uk": "Продати зеленому капітанові правду про чужого заручника" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You say it once, for both: two lords, two servants, two captains with the same secret. There is a terrible silence, then the captain in blue begins to laugh, and the one in green can't help it. The servants are swapped as solemnly as if they were gold, hands are shaken, and the go-between pays you, still shaking.", "uk": "Ви кажете це один раз, для обох: два пани, двоє слуг, два капітани з однаковою таємницею. Запановує страшна тиша, а тоді синій капітан починає сміятися, і зелений не може втриматися. Слуг обмінюють так урочисто, ніби вони золоті, руки потиснуто, а посередник, ще тремтячи, вам платить." },
+    "part": { "en": "Hood is swapped for hood, hands are shaken and the riders go their ways. For now the two servants will live in each other's houses, and perhaps write to each other. The go-between pays you a little and leans on the gate for a long time.", "uk": "Каптур міняють на каптур, руки потиснуто, вершники роз'їжджаються. Поки що кожен зі слуг житиме в чужому панському домі, і, може, вони листуватимуться. Посередник дає вам трохи грошей і довго стоїть, прихилившись до воріт." },
+    "fail": { "en": "Someone says “false” too early. Swords come off the pegs or out of belts, and the chalk line is gone in a heartbeat. In the scuffle the two servants slip away together, which is the one good thing in it. Nobody pays the neutral guards.", "uk": "Хтось надто рано вимовляє «підставні». Мечі злітають із кілків чи з-за поясів, і крейдяна лінія зникає за мить. У колотнечі двоє слуг разом вислизають, і це єдине добре, що з того вийшло. Нейтральній варті ніхто не платить." },
+    "dark": { "en": "The captain in green pays you well in the stable, then walks out and calls the blue side cheats in front of everyone. The peace is over before breakfast. The go-between sits down on the chalk line and won't look at you.", "uk": "Зелений капітан щедро платить вам у стайні, тоді виходить і при всіх називає синіх ошуканцями. Миру кінець ще до сніданку. Посередник сідає просто на крейдяну лінію й на вас не дивиться." },
+    "refused": { "en": "The go-between calls after you that neutral guards are hard to find. Behind you, somebody starts sharpening a knife.", "uk": "Посередник гукає вслід, що нейтральну варту знайти важко. Позаду хтось береться гострити ножа." }
+  }
+}

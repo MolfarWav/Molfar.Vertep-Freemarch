@@ -1,0 +1,78 @@
+{
+  "id": "the-girl-who-follows",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Someone in the hedge", "uk": "Хтось у кущах" },
+  "asker": { "en": "A seller of besoms", "uk": "Продавець віників" },
+  "trouble": {
+    "en": "Ever since the last village somebody has been following me along the hedges. I stop, it stops. I hurry, it hurries. I've nothing on the cart but brooms, but who knows what a thief wants with brooms. See who it is, please.",
+    "uk": "Від самого останнього села за мною хтось іде попід кущами. Я стану, і воно стане. Я пришвидшусь, і воно теж. У мене на возі самі віники, та хто зна, на що злодієві віники. Гляньте, хто то, будь ласка."
+  },
+  "truth": {
+    "en": "A farm girl who wants to join the adventurers' guild practises tracking on travellers. She means no harm, and more than anything she wants to be told whether she is any good.",
+    "uk": "Сільська дівчина, що хоче вступити до гільдії шукачів пригод, вчиться вистежувати на подорожніх. Лихого вона не замислює і понад усе хоче почути, чи буде з неї пуття."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A cart piled high with brooms, a tired mule and a seller who keeps looking over his shoulder. Behind you the hedge rustles when you walk and goes still when you stop. Whoever it is, they are good at stopping.",
+        "uk": "Віз, накладений віниками, втомлений мул і продавець, що раз у раз озирається. Позаду кущі шелестять, коли ви йдете, і стихають, коли ви спиняєтеся. Хто б то не був, спинятися він уміє."
+      },
+      "options": [
+        {
+          "label": { "en": "Double back through the bushes", "uk": "Обійти кущами й зайти ззаду" },
+          "approach": "hunting", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "You come round behind on a farm girl flat in the nettles, with a notch on her stick for every traveller. Very cross to be caught, she is off through the hedge before you can speak.", "uk": "Ззаду, у кропиві, лежить пластом дівчина з палицею, на якій зарубка за кожного подорожнього. Страшенно сердита, що її впіймали, вона пірнає в кущі, перш ніж ви встигаєте озватися." },
+          "bad": { "en": "Brambles take their share of your skin. At the spot there's only a flattened patch and a dropped crust, and the rustling starts again further back.", "uk": "Ожина бере свою данину шкірою. На тому місці тільки прим'ята трава й надкушена скоринка, а шелест чути вже далі позаду." }
+        },
+        {
+          "label": { "en": "Call out to the hedge", "uk": "Гукнути в кущі" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "There is a long pause. Then a voice from the hedge asks, rather hurt: “How did you know?”", "uk": "Довга тиша. Тоді з кущів ображено питають: «А як ви взнали?»" },
+          "bad": { "en": "Nothing answers. The besom seller is now quite sure it is a ghost and walks between you.", "uk": "Ніхто не озивається. Продавець тепер певен, що то мара, і йде між вами." }
+        },
+        { "label": { "en": "Tell him nobody steals brooms", "uk": "Сказати, що на віники ніхто не позазіхає" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the next bend a farm girl sits on a stump with a notched stick across her knees, as if she had been there all along. Her knees are green and there are burrs in her hair. Before anyone can speak she asks how long you knew she was there, and how.",
+        "uk": "За наступним поворотом на пеньку сидить сільська дівчина з карбованою палицею на колінах, ніби вона тут від самого початку. Коліна в неї зелені від трави, у волоссі реп'яхи. Ще ніхто й рота не розтулив, а вона вже питає, відколи ви знали, що вона там, і як."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell her plainly what gave her away", "uk": "Чесно сказати, що її видало" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The birds, the dust, the stopping a heartbeat too late. She listens as if it were a lesson and cuts a new notch, a deep one, for you.", "uk": "Птахи, курява, і що вона спинялася на мить пізніше. Вона слухає, як на уроці, і робить нову зарубку, глибоку, на вас." }
+        },
+        {
+          "label": { "en": "Let her track you to the next bend, in earnest", "uk": "Дати їй вистежити вас до наступного повороту, по-справжньому" },
+          "approach": "evasion", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "She loses you twice and finds you twice. The third time she is sitting in your path before you get there, eating an apple and trying not to look pleased.", "uk": "Двічі вона вас губить і двічі знаходить. Утретє вже сидить у вас на дорозі раніше, ніж ви туди доходите, гризе яблуко й намагається не показати, як тішиться." },
+          "bad": { "en": "You run yourselves ragged through the ditches. She keeps up easily and tells you, kindly, where you went wrong.", "uk": "Ви вибиваєтеся з сил по ровах. Вона без зусиль не відстає й лагідно пояснює, де ви схибили." }
+        },
+        {
+          "label": { "en": "Show her the trick you caught her with", "uk": "Показати їй, як ви її впіймали" },
+          "stake": "time", "gives": "deal", "needs": "won",
+          "good": { "en": "You show her how to circle back with the wind. She makes you show it again, then does it herself, twice, without a sound.", "uk": "Ви показуєте, як обходити по вітру. Вона просить ще раз, а тоді повторює сама, двічі, без жодного звуку." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "She stands up and asks straight out: is she good enough for the guild, or should she go home to the cows? The besom seller, quite calm now, says she may follow him any time she likes, as long as she says hello.",
+      "uk": "Вона встає й питає навпростець: чи досить вона вправна для гільдії, чи краще їй вертатися до корів? Продавець віників, уже зовсім спокійний, каже, що вона може йти за ним коли завгодно, аби тільки віталася."
+    },
+    "options": [
+      { "label": { "en": "Lay her a real trail and judge it fairly", "uk": "Прокласти їй справжній слід і чесно оцінити" }, "kind": "risk", "approach": "scouting" },
+      { "label": { "en": "Tell her she is good, and leave it there", "uk": "Сказати, що вона молодець, і на тому все" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You lay a trail through ditch and field and wait. She follows it to the end and finds even the bit you hoped she'd miss. You tell her what to work on, she marks it on her stick in notches, and the besom seller, glad to be rid of his ghost, pays you.", "uk": "Ви прокладаєте слід через рів і поле й чекаєте. Вона проходить його до кінця й знаходить навіть те, що ви сподівалися сховати. Ви кажете, над чим їй ще попрацювати, вона позначає це зарубками на палиці, а продавець віників, радий, що позбувся мари, платить вам." },
+    "part": { "en": "She goes home pleased, but none the wiser about what she still lacks. The besom seller stops looking over his shoulder and pays you a little, for that alone.", "uk": "Вона йде додому задоволена, але так і не знає, чого їй ще бракує. Продавець перестає озиратися й дає вам трохи грошей, саме за це." },
+    "fail": { "en": "She loses the trail at the first ditch, sits down on the bank and says she'll go back to the cows. The besom seller decides that none of this was worth paying for.", "uk": "Вона губить слід на першому ж рові, сідає на край і каже, що вертається до корів. Продавець вирішує, що за таке платити нема за що." },
+    "refused": { "en": "The cart creaks on. Behind it the hedge rustles politely, keeping its distance.", "uk": "Віз рипить далі. Позаду чемно шелестять кущі, тримаючись на відстані." }
+  }
+}

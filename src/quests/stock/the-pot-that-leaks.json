@@ -1,0 +1,106 @@
+{
+  "id": "the-pot-that-leaks",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The pot that leaks", "uk": "Казан, що тече" },
+  "asker": { "en": "A housewife with a copper pot", "uk": "Господиня з мідним казаном" },
+  "trouble": {
+    "en": "The tinker patched my soup pot, and now it leaks worse than before: three new holes in a week. He swears his work is sound and won't give my coins back. I need somebody with eyes in their head to settle it.",
+    "uk": "Лудильник залатав мені казан, а тепер він тече гірше, ніж до того: за тиждень три нові дірки. Він божиться, що робота добра, і грошей не вертає. Потрібен хтось, у кого очі на місці, щоб розсудив."
+  },
+  "truth": {
+    "en": "Her husband punches the holes at night with an awl. For twenty years he has hated her cabbage soup and has never had the heart to tell her.",
+    "uk": "Дірки щоночі проколює шилом її чоловік. Двадцять років він терпіти не може її капусняку й так і не наважився їй про це сказати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The housewife sets the pot on the table like evidence in court: big, copper, a neat patch on its side, and next to the patch three fresh holes the size of peas. The tinker stands by the door with his bag and his pride. Her husband sits in the corner chewing dry bread and looks at nobody.",
+        "uk": "Господиня ставить казан на стіл, мов доказ на суді: великий, мідний, на боці акуратна латка, а поруч із нею три свіжі дірки завбільшки з горошину. Лудильник стоїть біля дверей зі своєю торбою і своєю гордістю. Її чоловік сидить у кутку, жує сухий хліб і ні на кого не дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the holes up close", "uk": "Роздивитися дірки зблизька" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The patch holds like a nail. The holes are round and clean, with their edges pushed outward: somebody made them from inside the pot, with something thin and sharp.", "uk": "Латка тримається намертво. Дірки круглі й рівні, а краї вигнуті назовні: хтось проколов їх зсередини казана чимось тонким і гострим." },
+          "bad": { "en": "You squint until your eyes water. A hole is a hole, the housewife says, and you have just spent a long while proving it.", "uk": "Ви мружитеся, аж сльози виступають. Дірка є дірка, каже господиня, і ви щойно довго це доводили." }
+        },
+        {
+          "label": { "en": "Have the tinker patch it again while you watch", "uk": "Попросити лудильника залатати ще раз при вас" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He works fast and grumbles. The new patch is good, and he says, not very quietly, that pots don't leak by themselves, but some kitchens keep mice with iron teeth.", "uk": "Він працює швидко й бурчить. Нова латка добра, і він каже, не надто тихо, що казани самі не течуть, а от у деяких кухнях водяться миші із залізними зубами." }
+        },
+        { "label": { "en": "Leave the pot to the two of them", "uk": "Лишити казан їм двом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Supper is cabbage soup, as every evening in this house, the housewife says proudly. She cooks it in the patched pot with a bowl beneath for the drips. The tinker stays to see his patch hold. The husband eats slowly, the tinker quickly, and neither lifts his eyes from his spoon. The soup is very sour.",
+        "uk": "На вечерю капусняк, як і щовечора в цій хаті, з гордістю каже господиня. Варить вона в залатаному казані, підставивши миску під краплі. Лудильник лишився подивитися, як тримає його латка. Чоловік їсть повільно, лудильник швидко, і жоден не підводить очей від ложки. Капусняк дуже кислий."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep watch on the pot once the house is asleep", "uk": "Постерегти казан, коли хата засне" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Past midnight the husband creeps in barefoot with an awl. He listens at the bedroom door, then makes a fourth hole, carefully, like a man with practice.", "uk": "Уже по півночі чоловік прокрадається босоніж із шилом. Прислухається під дверима спальні, а тоді робить четверту дірку, обережно, як людина, що вже набила руку." },
+          "bad": { "en": "You doze off on the bench. In the morning there is a fourth hole in the pot and a blanket over you that somebody kindly brought.", "uk": "Ви задрімали на лаві. Уранці в казані четверта дірка, а на вас ковдра, яку хтось дбайливо приніс." }
+        },
+        {
+          "label": { "en": "Praise the soup and ask for more", "uk": "Похвалити капусняк і попросити добавки" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "The housewife glows. The husband stares: you might have walked into a fire for him, and when she turns away he mouths: “How can you?”", "uk": "Господиня аж сяє. Чоловік дивиться на вас, ніби ви за нього в огонь пішли, а коли вона відвертається, беззвучно питає: «Як ви можете?»" },
+          "bad": { "en": "Your face gives you away on the second spoonful. The housewife takes your bowl and asks, very sweetly, what exactly you don't like.", "uk": "На другій ложці вас видає обличчя. Господиня забирає миску й дуже солодко питає, що саме вам не до смаку." }
+        },
+        {
+          "label": { "en": "Take the husband out to the porch for a word", "uk": "Вивести чоловіка на ґанок поговорити" },
+          "approach": "oratory", "stake": "time", "gives": "honest", "risks": "sour", "needs": "heard",
+          "good": { "en": "On the porch he is quiet a long time. Then: “Twenty years,” he says. “And on our wedding day I told her I love cabbage.”", "uk": "На ґанку він довго мовчить. Тоді каже: «Двадцять років. А на весіллі я їй сказав, що люблю капусту»." },
+          "bad": { "en": "He says the porch is cold, goes back in and sits closer to his wife than before.", "uk": "Він каже, що на ґанку холодно, вертається в хату й сідає ближче до дружини, ніж сидів." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the housewife wants her answer: either the tinker pays back her coins, or his name comes off every board in the village. The tinker wants an apology. The husband offers to fetch water and takes a very long time to find the bucket.",
+        "uk": "Уранці господиня вимагає відповіді: або лудильник вертає гроші, або його ім'я зникне з усіх дощок у селі. Лудильник хоче, щоб перед ним вибачилися. Чоловік зголошується принести води й дуже довго шукає відро."
+      },
+      "options": [
+        {
+          "label": { "en": "Show the housewife which way the edges bend", "uk": "Показати господині, куди вигнуті краї дірок" },
+          "stake": "time", "gives": "opened", "needs": "clue",
+          "good": { "en": "She runs a finger round a hole, then round another, and frowns at the inside of her own pot as if it had lied to her.", "uk": "Вона обводить пальцем одну дірку, тоді другу й хмуриться на нутро власного казана, наче той її обдурив." }
+        },
+        {
+          "label": { "en": "Talk the tinker into one free patch for peace", "uk": "Умовити лудильника на одну латку задарма, для миру" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "One patch, he says, and not a dot more, and only because the soup was hot. He shakes on it with the air of a man doing charity.", "uk": "Одна латка, каже він, і ні цятки більше, і то лише тому, що капусняк був гарячий. Тисне руку з виглядом людини, що подає милостиню." },
+          "bad": { "en": "He hears “free” and nothing after it. Now he is offended twice, and says so to the whole street.", "uk": "Він чує «задарма», а далі вже нічого. Тепер він ображений удвічі й повідомляє про це всю вулицю." }
+        },
+        {
+          "label": { "en": "Search the husband's things for something sharp", "uk": "Пошукати в речах чоловіка щось гостре" },
+          "approach": "thievery", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "In his boot, wrapped in a rag: an awl with copper dust on its point.", "uk": "У його чоботі, загорнуте в ганчірку: шило з мідним пилом на вістрі." },
+          "bad": { "en": "The housewife catches you with her husband's boot in your hands. It needs a lot of explaining, and you explain it badly.", "uk": "Господиня застає вас із чоботом її чоловіка в руках. Це вимагає довгих пояснень, і пояснюєте ви кепсько." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The pot drips into its bowl between the three of them. The tinker won't pay for holes he didn't make, the housewife won't pay for a patch that leaks, and the husband stares at yesterday's soup as if it might speak up for him.",
+      "uk": "Казан капає в миску між ними трьома. Лудильник не платитиме за дірки, яких не робив, господиня не платитиме за латку, яка тече, а чоловік дивиться на вчорашній капусняк, ніби той може за нього заступитися."
+    },
+    "options": [
+      { "label": { "en": "Cook supper yourselves and let his face do the talking", "uk": "Зварити вечерю самим, і хай за нього скаже обличчя" }, "kind": "risk", "approach": "herbalism" },
+      { "label": { "en": "Split the tinker's price between them and go", "uk": "Поділити плату лудильникові навпіл і піти" }, "kind": "safe" },
+      { "label": { "en": "Swear the tinker cheated and take a cut of the refund", "uk": "Присягтися, що лудильник шахрує, і взяти частку з поверненого" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Your herb broth goes down in silence, and then the husband asks for a third bowl and bursts into tears. It all comes out: twenty years, the sourness, the awl. The housewife laughs until she has to sit, and admits she cooked it only because his mother did. The tinker gets his apology, and you are paid from the same purse.", "uk": "Вашу юшку з травами їдять мовчки, а тоді чоловік просить третю миску й пускає сльозу. І все виходить назовні: двадцять років, кислятина, шило. Господиня сміється, аж мусить сісти, і зізнається, що варила капусняк лише тому, що так варила його мати. Лудильник дістає свої вибачення, а вам платять із того самого гаманця." },
+    "part": { "en": "The tinker gets half his price and the housewife keeps half her pride. Nobody says aloud why the pot leaked, though the husband looks oddly relieved. You leave with a few coins and the smell of cabbage in your clothes.", "uk": "Лудильник дістає половину плати, а господиня зберігає половину гордості. Чому казан тік, уголос ніхто не каже, хоч чоловік виглядає дивно полегшеним. Ви йдете з кількома монетами й запахом капусти в одязі." },
+    "fail": { "en": "Your broth turns out worse than hers, and the husband seizes his chance: he swears he loves only her soup, and to prove it eats two bowls of it in front of everyone. The housewife is moved. The tinker is shown the door, and you with him, and the next night there is a fifth hole.", "uk": "Ваша юшка вдається гіршою за її капусняк, і чоловік хапається за нагоду: божиться, що любить тільки її страву, і на доказ з'їдає дві миски капусняку при всіх. Господиня зворушена. Лудильникові показують на двері, а з ним і вам, і наступної ночі в казані з'являється п'ята дірка." },
+    "dark": { "en": "The tinker pays back every coin, cursing, and you keep a share for your trouble. The housewife is triumphant. In the corner the husband quietly sharpens his awl, and the tinker tells the whole street what kind of strangers swore him a cheat.", "uk": "Лудильник, лаючись, вертає все до монети, а ви лишаєте собі частку за клопіт. Господиня тріумфує. У кутку чоловік тихо гострить шило, а лудильник розповідає всій вулиці, що то за чужинці зробили з нього шахрая." },
+    "refused": { "en": "Behind you the argument goes on. Somebody drops the pot, and by the sound of it no tinker will help it now.", "uk": "За вашою спиною сварка триває. Хтось упускає казан, і, судячи з гуркоту, йому вже жоден лудильник не зарадить." }
+  }
+}

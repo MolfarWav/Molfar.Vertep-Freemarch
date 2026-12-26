@@ -1,0 +1,96 @@
+{
+  "id": "the-horn-at-the-tower",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The horn blows by itself", "uk": "Ріг сурмить сам" },
+  "asker": { "en": "An old tower watchman", "uk": "Старий вартовий на вежі" },
+  "trouble": {
+    "en": "Three times now the alarm horn at the old tower has sounded with nobody near it. The village came running with flails, found me at my soup, and swears I blow it in my sleep. One more false alarm and they take the post from me.",
+    "uk": "Уже втретє тривожний ріг на старій вежі сурмить, хоч коло нього ні душі. Село збігається з ціпами, застає мене над юшкою й божиться, що я сурмлю вві сні. Ще одна марна тривога, і посаду в мене заберуть."
+  },
+  "truth": {
+    "en": "His shoulder no longer lifts, so he hung the horn on a low peg by the door. The herd's old cow comes for the salt his hands leave on the mouthpiece, and when she snorts into it, it sounds.",
+    "uk": "Плече в нього вже не підіймається, тож ріг він перевісив на низький кілок біля дверей. Стара корова з череди ходить злизувати сіль, яку лишають на мундштуці його руки, і коли пирхне в нього, ріг сурмить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The old watchtower rises beyond the last houses, its top floor long given to jackdaws. The horn hangs inside by the door, on a peg at the height of a belt, “to be quicker to hand,” says the watchman. A few villagers lean on the fence nearby and say nothing kind.",
+        "uk": "Стара сторожова вежа стоїть на краю села, верхній ярус у ній давно віддано галкам. Ріг висить усередині біля дверей, на кілку на висоті пояса, «щоб швидше вхопити», пояснює вартовий. Кілька селян спираються на тин неподалік і нічого доброго не кажуть."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the ground around the tower door", "uk": "Обдивитися землю біля дверей вежі" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "No boot prints but his. There are cloven ones, though, big and deep, right up to the threshold, and a cowpat that nobody has been brave enough to mention.", "uk": "Відбитків чобіт нема, крім його власних. Зате є сліди роздвоєних копит, великі й глибокі, аж до порога, і коров'ячий корж, про який ніхто не наважився згадати." },
+          "bad": { "en": "You crawl about until the villagers at the fence begin to laugh. Whatever was there, the village's own feet trampled it running in.", "uk": "Ви повзаєте, аж поки селяни біля тину не починають сміятися. Що б тут не було, село саме все витоптало, коли збігалося." }
+        },
+        {
+          "label": { "en": "Ask the villagers when it sounds", "uk": "Розпитати селян, коли саме сурмить" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Always towards evening, when the herd comes home. And short, they say, and wet, like a horn with a cold. Nobody has thought about the herd.", "uk": "Завжди надвечір, як череда вертається. І коротко, кажуть, і мокро, наче ріг застудився. Про череду ніхто й не подумав." },
+          "bad": { "en": "They say it sounds whenever the old fool sleeps, and that strangers who stand up for him are probably sleeping too.", "uk": "Кажуть, сурмить тоді, коли старий дурень спить, а чужі, що за нього заступаються, мабуть, теж сплять." }
+        },
+        { "label": { "en": "Leave the village to its horn", "uk": "Лишити село з його рогом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The watchman offers you soup and passes the bowl with his left hand only. The right one stays close to his side. On the horn's mouthpiece there is a white crust and a long, shining smear that no watchman's lips would leave.",
+        "uk": "Вартовий пригощає вас юшкою й подає миску тільки лівою рукою. Права весь час притиснута до боку. На мундштуці рогу біліє кірочка, а поруч тягнеться довгий блискучий слід, якого не лишили б вуста жодного вартового."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at his right shoulder", "uk": "Оглянути його праве плече" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "An old fall, and the joint grinds. He cannot lift that arm above his chest, so the horn came down to where he can reach it. He begs you not to tell anyone.", "uk": "Давнє падіння, суглоб аж скрипить. Вище грудей ту руку він не підніме, от ріг і опустився туди, де він його дістане. Старий просить нікому не казати." },
+          "bad": { "en": "He says he is as fit as a boy, and to prove it slaps you on the back with that hand. You both wince, and he will not speak of it again.", "uk": "Він заявляє, що міцний, як парубок, і на доказ ляскає вас по спині саме тією рукою. Кривитеся ви обоє, і більше він про це й слухати не хоче." }
+        },
+        {
+          "label": { "en": "Taste the crust on the mouthpiece", "uk": "Покуштувати кірочку на мундштуці" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Salt, from the sweat of his hands: he grips the horn hard when his shoulder aches. Something with a large tongue has been licking it clean.", "uk": "Сіль, із поту його долонь: коли плече болить, він міцно стискає ріг. А щось із великим язиком цю сіль старанно злизує." }
+        },
+        {
+          "label": { "en": "Wait in the doorway at herd time", "uk": "Засісти у дверях, як череда йтиме" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "An old brown cow leaves the herd, puts her nose to the peg and licks the horn. Then she snorts. The horn gives a short wet blast, and she looks very pleased.", "uk": "Стара бура корова відбивається від череди, тицяє носа до кілка й лиже ріг. Тоді пирхає. Ріг видає короткий мокрий звук, і корова вельми задоволена." },
+          "bad": { "en": "The cow finds you instead of the horn and licks your hands for a long while. At least nothing sounds, and nobody comes running.", "uk": "Корова знаходить замість рогу вас і довго лиже вам руки. Добре хоч, що нічого не сурмить і ніхто не збігається." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The herd is coming home, and the old brown cow turns out of it and heads straight for the tower door and the horn on its low peg. The villagers at the fence take up their flails. The watchman stands beside you, his right arm pressed to his side. Whatever is said now, he keeps or loses the post by it.",
+      "uk": "Череда вертається, і стара бура корова звертає з неї просто до дверей вежі, до рогу на низькому кілку. Селяни біля тину беруться за ціпи. Вартовий стоїть поруч із вами, притиснувши праву руку до боку. Що зараз буде сказано, від того й залежить, чи лишиться в нього посада."
+    },
+    "options": [
+      { "label": { "en": "Let the cow blow the horn before everyone", "uk": "Дати корові засурмити в усіх на очах" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Drive the cow off and say no more", "uk": "Відігнати корову й більше нічого не казати" }, "kind": "safe" },
+      { "label": { "en": "Tell the village his arm is no good", "uk": "Розповісти селу, що рука в нього нікудишня" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The cow licks, snorts, and the horn blares right under the village's noses. The fence laughs until it holds its sides. A boy is told off to hang the horn back up each evening, and to carry the old man's soup while he is at it. The watchman pays you from his own pay, and the village adds a little.",
+      "uk": "Корова лиже, пирхає, і ріг реве просто під носом у села. Біля тину регочуть, аж за боки беруться. Віднині щовечора якийсь хлопчак вішатиме ріг на місце, а заразом носитиме старому юшку. Вартовий платить вам зі своєї платні, і село щось докидає."
+    },
+    "part": {
+      "en": "The village goes home grumbling, half sure it was a cow and half sure it was the old man. Nothing is settled beyond tonight, but the watchman still has his post, and he presses a few coins on you at the door.",
+      "uk": "Село розходиться, бурчить, наполовину певне, що то корова, а наполовину, що старий. Далі сьогоднішнього вечора нічого не вирішено, але посада поки за вартовим, і він тицяє вам на порозі кілька монет."
+    },
+    "fail": {
+      "en": "The cow will not be led and bolts back to the herd, and in the scramble somebody knocks the horn and it sounds. The village runs at the tower with flails. The watchman sits down on the step and takes off his belt with the post's badge on it.",
+      "uk": "Корова не дається й дає драла до череди, а в метушні хтось зачіпає ріг, і він сурмить. Село біжить на вежу з ціпами. Вартовий сідає на поріг і знімає пояс із бляхою вартового."
+    },
+    "dark": {
+      "en": "The elder thanks you for the honest word and pays you for it. By evening the post belongs to his nephew, who hangs the horn high and never once blows it. The old man keeps his eyes on the ground while you leave.",
+      "uk": "Староста дякує вам за чесне слово й платить за нього. До вечора посада вже в його небожа, який вішає ріг високо й жодного разу в нього не сурмить. Старий навіть не дивиться вам услід."
+    },
+    "refused": {
+      "en": "You have nearly reached the road when the horn sounds behind you, short and wet. Then comes the noise of many feet, and a long shout of “Him again!”",
+      "uk": "Ви вже далеченько, коли позаду сурмить ріг, коротко й мокро. Тоді чути тупіт багатьох ніг і довгий крик: «Знову він!»"
+    }
+  }
+}

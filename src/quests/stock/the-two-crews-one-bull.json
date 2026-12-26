@@ -1,0 +1,119 @@
+{
+  "id": "the-two-crews-one-bull",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Slay the beast in the oak wood", "uk": "Убити звіра в дубовому лісі" },
+  "asker": { "en": "A cattle breeder in his best shirt", "uk": "Скотар у святковій сорочці" },
+  "trouble": {
+    "en": "I went to the guild and paid good silver to have it brought back from the oak wood. Now two crews have my notice and are racing each other into the trees with spears. I trust neither of them. Go after them and see it done right.",
+    "uk": "Я ходив до гільдії й заплатив добрим сріблом, щоб його привели з дубового лісу. А тепер мій папірець у двох ватаг, і вони наввипередки біжать у ліс зі списами. Не довіряю ні тим, ні тим. Ідіть за ними й простежте, щоб усе зробили як слід."
+  },
+  "truth": {
+    "en": "The “beast” is the breeder's own prize bull, which broke its fence and ran off. He wanted it caught alive. The guild clerk, who never asked, wrote “slay the beast in the oak wood”.",
+    "uk": "«Звір» то власний скотарів призовий бугай, що виламав огорожу й утік. Скотар хотів, щоб його впіймали живим. А гільдійський писар, нічого не розпитавши, написав «убити звіра в дубовому лісі»."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the edge of the oak wood two crews are quarrelling over one notice nailed to a tree. Three brothers with boar spears say they saw it first; two sisters with a net and a crossbow say they signed first. Behind them, in the soft ground, are hoof prints as big as plates.",
+        "uk": "На узліссі дубового лісу дві ватаги сваряться через один папірець, прибитий до дерева. Троє братів зі списами на вепра кажуть, що першими його побачили, а дві сестри із сіткою й самострілом кажуть, що першими підписалися. За ними, у м'якій землі, сліди копит завбільшки з тарілку."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the notice for yourselves", "uk": "Самим прочитати папірець" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "“Slay the beast in the oak wood.” In the corner, in another hand and very small, are the breeder's mark and the word “prize”. The clerk wrote the rest.", "uk": "«Убити звіра в дубовому лісі». А в кутку іншою рукою, дрібно, скотарева позначка й слово «призовий». Решту дописав писар." },
+          "bad": { "en": "The brothers tear it down before you have read past “slay”, and the sisters snatch it back. It rips in half.", "uk": "Брати зривають його, щойно ви дочитали до «убити», а сестри вихоплюють назад. Папірець розривається навпіл." }
+        },
+        {
+          "label": { "en": "Stop the quarrel before the spears come up", "uk": "Спинити сварку, поки не взялися за списи" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "rift",
+          "good": { "en": "You stand between them and say the beast won't wait for the guild to decide. Grudgingly, both crews agree to go in together and keep an eye on each other.", "uk": "Ви стаєте між ними й кажете, що звір не чекатиме, поки вирішить гільдія. Неохоче обидві ватаги погоджуються йти разом і пильнувати одні одних." },
+          "bad": { "en": "A spear butt catches you in the ribs, by nobody's intent. Both crews run into the wood, each sure you are with the other.", "uk": "Держак списа влучає вам у ребра, ненавмисно. Обидві ватаги кидаються в ліс, і кожна певна, що ви за інших." }
+        },
+        { "label": { "en": "Leave the crews to their race", "uk": "Лишити ватаги з їхніми перегонами" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside the wood the trail is easy to follow: broken saplings, a gnawed fence rail dragged along, and a brass bell on a strap caught on a branch. The brothers say it is a trophy from the beast's last victim. The sisters say nothing and load the crossbow.",
+        "uk": "У лісі слід легко читати: поламані деревця, обгризена жердина від огорожі, яку звір тягнув за собою, і мідний дзвоник на ремінці, що зачепився за гілку. Брати кажуть, що це трофей від останньої жертви. Сестри мовчать і заряджають самостріл."
+      },
+      "options": [
+        {
+          "label": { "en": "Look closely at the tracks and the bell", "uk": "Добре роздивитися сліди й дзвоник" },
+          "approach": "bestiary", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "Cloven hooves, a heavy body, and the scrape of a nose ring on the bark. The bell carries a breeder's brand. Whatever the notice says, this beast was somebody's pride.", "uk": "Роздвоєні копита, важке тіло, і на корі подряпина від кільця в носі. На дзвонику тавро скотаря. Хоч що там написано, а цей звір був чиєюсь гордістю." },
+          "bad": { "en": "You find out plenty about the oak wood's mud and nothing about what made the tracks.", "uk": "Ви дізнаєтеся багато про лісову багнюку й нічого про те, хто лишив сліди." }
+        },
+        {
+          "label": { "en": "Get ahead of both crews", "uk": "Обігнати обидві ватаги" },
+          "approach": "survival", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "You cut through the thicket and come out ahead of them all. In the clearing beyond, something huge and dark is eating a bush with great dignity.", "uk": "Ви продираєтеся навпростець і виходите поперед усіх. На галявині попереду щось велике й темне з величезною гідністю об'їдає кущ." },
+          "bad": { "en": "The thicket wins. You come out behind both crews with half the wood in your hair.", "uk": "Хащі перемагають. Ви вибираєтеся позаду обох ватаг із половиною лісу у волоссі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A cowherd boy comes running up behind you, out of breath, with a rope and a bucket of feed. The breeder's wife sent him when she heard about the notice. “Don't let them hurt him,” he gasps. “He won the fair. Twice.”",
+        "uk": "Позаду, засапавшись, прибігає підпасок із мотузком і цебром дерті. Його послала скотарева жінка, коли почула про папірець. «Не дайте їм його скривдити», хапає він повітря. «Він на ярмарку двічі переміг»."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the brothers what they are hunting", "uk": "Сказати братам, на кого вони полюють" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "The eldest brother lowers his spear and laughs until he coughs. A bull! He has some of his own at home. He'll help, he says, for a share.", "uk": "Старший брат опускає списа й регоче, аж кашляє. Бугай! У нього вдома й свої є. Він допоможе, каже, за частку." },
+          "bad": { "en": "They decide it is a trick to win the reward for yourselves, and only go faster.", "uk": "Вони вирішують, що ви хочете виграти винагороду собі, і тільки прискорюються." }
+        },
+        {
+          "label": { "en": "Show the sisters the brass bell", "uk": "Показати сестрам мідний дзвоник" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "The younger sister turns it over and sighs. They'll take the bull alive, she says, if somebody still pays them for it. Their net is made for that.", "uk": "Молодша сестра крутить його в руках і зітхає. Вони візьмуть бугая живим, каже, якщо їм за це хтось заплатить. Сітка в них саме для такого." }
+        },
+        {
+          "label": { "en": "Take the cowherd's rope and bucket", "uk": "Узяти в підпаска мотузок і цебро" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "The bucket smells of sweet bran, and the rope already has a loop tied in it. The boy says the bull comes to the bucket, mostly.", "uk": "Із цебра пахне солодкими висівками, а на мотузку вже зав'язано петлю. Хлопець каже, що бугай на цебро зазвичай іде." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the clearing the bull stands with its back to an oak, huge and black, with a strand of ivy round one horn and a temper to match. Both crews spread out around it. It paws the ground. Nobody here, not even the bull, is sure what happens next.",
+        "uk": "На галявині бугай, величезний і чорний, став спиною до дуба, на розі в нього намотався плющ, а вдачу він має відповідну. Обидві ватаги розходяться довкола. Він риє землю копитом. Ніхто тут, навіть бугай, не знає, що буде далі."
+      },
+      "options": [
+        {
+          "label": { "en": "Calm the bull the way the cowherd does", "uk": "Заспокоїти бугая так, як це робить підпасок" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You hum the way the boy showed you, low and dull, and the bull's ears turn. It stops pawing and looks at the bucket.", "uk": "Ви мугикаєте, як показав підпасок, низько й одноманітно, і бугай повертає вуха. Перестає рити землю й дивиться на цебро." },
+          "bad": { "en": "The bull hears you and charges you in particular. You reach the far side of the oak a breath ahead of it.", "uk": "Бугай вас чує й кидається саме на вас. До дуба з того боку ви добігаєте на подих раніше за нього." }
+        },
+        {
+          "label": { "en": "Place the crews so nobody blocks its way home", "uk": "Розставити ватаги, щоб ніхто не заступав йому дороги додому" },
+          "approach": "tactics", "stake": "time", "gives": "inside", "risks": "rift",
+          "good": { "en": "You leave it one open path, towards home: the brothers on one side, the sisters with the net on the other. The bull begins to think about leaving.", "uk": "Ви лишаєте йому одну відкриту стежку, в бік дому: брати з одного боку, сестри із сіткою з другого. Бугай починає подумувати, чи не піти." },
+          "bad": { "en": "The brothers won't stand where the sisters tell them, and the sisters won't stand where you tell them.", "uk": "Брати не стають туди, куди кажуть сестри, а сестри туди, куди кажете ви." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bull lowers its head. On one side of the clearing a spear point lifts; on the other, a net is shaken out. The cowherd holds out the bucket in both hands, and they are trembling. In a moment it will go one way or the other.",
+      "uk": "Бугай нахиляє голову. З одного боку галявини піднімається вістря списа, з другого розгортають сітку. Підпасок обома руками простягає цебро, і руки в нього трусяться. За мить усе вирішиться так чи інак."
+    },
+    "options": [
+      { "label": { "en": "Lead it home on the cowherd's rope", "uk": "Повести його додому на підпасковому мотузку" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Net it and hold it down with both crews", "uk": "Накинути сітку й притримати силами обох ватаг" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Call everyone back and run for the breeder", "uk": "Відкликати всіх і бігти по скотаря" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The bull comes out of the oak wood on a rope, with a crew on either side pretending they meant it this way all along. The breeder very nearly kisses it. He pays you, pays both crews out of shame, and goes off to the guild to have a word with the clerk.", "uk": "Бугай виходить із дубового лісу на мотузку, а обабіч ідуть ватаги й удають, що так і задумували. Скотар мало не цілує його. Він платить вам, від сорому платить обом ватагам і йде до гільдії сказати писареві кілька слів." },
+    "part": { "en": "The bull goes home alive, though not tidily: a fence is down, one brother is limping and the sisters' net is in pieces. The breeder gives you something for keeping the spears off it and argues with both crews about the rest.", "uk": "Бугай вертається додому живий, хоч і не без пригод: повалено тин, один із братів кульгає, а сітка сестер на шматки. Скотар дає вам дещо за те, що вберегли бугая від списів, а з ватагами ще довго сперечається про решту." },
+    "fail": { "en": "The bull goes through the net and past the spears and away into the trees, bellowing. By the time anyone finds it again it is three villages off, and the breeder isn't paying anyone.", "uk": "Бугай проривається крізь сітку, повз списи, і ревучи зникає між деревами. Коли його нарешті знаходять, він уже за три села звідси, а скотар не платить нікому." },
+    "refused": { "en": "Behind you the two crews run into the oak wood, swearing at each other, and somewhere ahead a large animal sighs.", "uk": "Позаду обидві ватаги біжать у дубовий ліс, перегукуючись лайкою, а десь попереду важко зітхає якийсь великий звір." }
+  }
+}

@@ -8,6 +8,7 @@ import "@/ui/model-settings.css";
 import "@/ui/dex/dex.css";
 import "@/ui/hero/hero.css";
 import "@/ui/plates.css";
+import "@/ui/wood.css";
 import "@/ui/camp/camp.css";
 import "@/ui/people.css";
 import "@/ui/talk/talk.css";
@@ -19,8 +20,10 @@ import { App } from "@/ui/App";
 import { boot } from "@/game/store";
 import { followShellLanguage } from "@/lib/i18n";
 import { applyTheme, followShell, initialTheme } from "@/lib/theme";
+import { applyTextSize } from "@/lib/text-size";
 
 applyTheme(initialTheme());
+applyTextSize();
 followShell();
 followShellLanguage();
 void boot();

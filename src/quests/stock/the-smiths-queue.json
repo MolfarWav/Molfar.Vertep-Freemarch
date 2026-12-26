@@ -1,0 +1,96 @@
+{
+  "id": "the-smiths-queue",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "The riders go first", "uk": "Вершники без черги" },
+  "asker": { "en": "A carter last in the queue", "uk": "Візник у самому хвості черги" },
+  "trouble": {
+    "en": "We have waited here for hours with cast shoes, and whenever the lord's riders come by, the smith drops us and shoes them first, for nothing! My horse stands on three legs. Make him take us in turn, or find out what they have on him.",
+    "uk": "Ми вже годинами стоїмо коло цієї кузні з загубленими підковами, а щойно під'їдуть панські вершники, коваль кидає нас і кує їх першими, ще й задарма! Мій кінь стоїть на трьох ногах. Хай кує по черзі, або дізнайтеся, чим вони його тримають."
+  },
+  "truth": {
+    "en": "He hurries the riders off before they look round. His son, who ran from the levy, works the bellows behind a curtain at the back. Free shoes keep the lord's men from lingering.",
+    "uk": "Він спроваджує вершників, поки ті не роззирнулися. За запиналом у глибині кузні міхом працює його син, що втік від набору до війська. Дармові підкови не дають панським людям засиджуватися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A smithy by the road, and a queue of carts in front of it, your carter's at the very end. Two riders in the lord's colours are just leaving on new shoes. The smith waves them off with both arms, in a way that looks more like shooing hens than seeing off customers, and then wipes his face.",
+        "uk": "При дорозі кузня, а перед нею черга возів, у самому кінці віз вашого візника. Двоє вершників у панських барвах саме від'їжджають на нових підковах. Коваль проводжає їх обома руками, і це більше скидається на те, як женуть курей, ніж як прощаються з замовниками. Тоді витирає обличчя."
+      },
+      "options": [
+        {
+          "label": { "en": "Press the smith about his queue", "uk": "Натиснути на коваля через чергу" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He snaps that the lord's men get it quick and free, and that is how he likes them: gone. Then he looks as if he has said a word too many.", "uk": "Він гарикає, що панським людям усе швидко й задарма, і так йому найкраще: щоб їх тут не було. І тоді має такий вигляд, наче бовкнув зайве." },
+          "bad": { "en": "He answers with the hammer, on the anvil, at length. The queue decides that you have made him slower.", "uk": "Він відповідає молотом по ковадлу, і довго. Черга вирішує, що через вас він тепер кує ще повільніше." }
+        },
+        {
+          "label": { "en": "Watch the forge for a while", "uk": "Якийсь час подивитися на кузню" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The bellows go on breathing while the smith works at the anvil with both hands. Below the leather curtain at the back you can see the toes of a pair of boots.", "uk": "Міх і далі дихає, хоч коваль обома руками працює коло ковадла. З-під шкіряного запинала в глибині видно носаки чобіт." },
+          "bad": { "en": "The smith steps into your way and asks, very civilly, whether you are buying or only looking.", "uk": "Коваль стає вам на дорозі й дуже чемно питає, чи ви купуєте, чи тільки дивитеся." }
+        },
+        { "label": { "en": "Find another smith down the road", "uk": "Пошукати іншого коваля далі дорогою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A carter at the front has had enough. He says he will go round the back and work the bellows himself to hurry things up, since the smith has no apprentice. The smith stops with the hammer in the air and does not bring it down.",
+        "uk": "Візникові на початку черги уривається терпець. Він каже, що обійде кузню ззаду й сам подме міхом, аби швидше було, бо підмайстра в коваля нема. Коваль завмирає з піднятим молотом і не опускає його."
+      },
+      "options": [
+        {
+          "label": { "en": "Head the carter off yourselves", "uk": "Самим перепинити візника" },
+          "approach": "leadership", "stake": "time", "gives": "won", "risks": "rift",
+          "good": { "en": "You send him back with a job: holding his own horse's hoof. The smith gives you the look of a man pulled out of a well.", "uk": "Ви повертаєте його з дорученням: тримати копито власному коневі. Коваль дивиться на вас так, наче ви витягли його з криниці." },
+          "bad": { "en": "The carter shoves you aside, but the smith fills the back door with his shoulders, and now the queue grumbles at all of you.", "uk": "Візник відпихає вас, але коваль затуляє задні двері плечима, і тепер черга бурчить на всіх вас разом." }
+        },
+        {
+          "label": { "en": "Slip behind the curtain before he does", "uk": "Прослизнути за запинало раніше за нього" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "A young man with the smith's jaw and a levy crop grown out pumps the bellows. He begs you with his eyes. His father keeps the riders happy so they never come round the back.", "uk": "Міхом орудує молодик із ковалевою щелепою й відрослою вояцькою стрижкою. Він благає вас поглядом. Батько догоджає вершникам, щоб вони ніколи не заходили за кузню." },
+          "bad": { "en": "You kick over the quenching bucket and scald your shin. Behind the curtain somebody holds his breath, and the bellows stop.", "uk": "Ви перекидаєте відро для гартування й ошпарюєте гомілку. За запиналом хтось затамовує подих, і міх замовкає." }
+        },
+        {
+          "label": { "en": "Lend a hand at the anvil", "uk": "Допомогти коло ковадла" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "You hold hooves and pass nails, and the queue begins to move. The carter forgets the bellows. The smith mutters his thanks into his beard.", "uk": "Ви тримаєте копита й подаєте цвяхи, і черга зрушує. Візник забуває про міх. Коваль бурмоче в бороду подяку." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Dust on the road: the riders are coming back, four this time, and their leader calls out that they will water the horses at the trough round the back. Behind the curtain the bellows have stopped, and below it a pair of boots shifts. The smith looks at you with the hammer hanging from his hand, and the whole queue is watching.",
+      "uk": "На дорозі курява: вершники вертаються, цього разу вчотирьох, і старший гукає, що коней напуватимуть біля корита за кузнею. За запиналом міх затих, а з-під нього видно, як переступають чоботи. Коваль дивиться на вас, молот звисає в його руці, і вся черга дивиться теж."
+    },
+    "options": [
+      { "label": { "en": "Keep the riders busy at the front", "uk": "Затримати вершників перед кузнею" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Pack the yard with carts so no one gets round", "uk": "Заставити подвір'я возами, щоб ніхто не пройшов" }, "kind": "safe" },
+      { "label": { "en": "Point the riders to the curtain", "uk": "Показати вершникам на запинало" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You bring the trough's water to the front in buckets and tell the riders a long, bad story about their lord's horse. They leave shod and laughing and never see the back. After that the smith works the queue in turn, faster than ever. The carter pays you, and the smith pays you more.",
+      "uk": "Ви носите воду з корита відрами наперед і розповідаєте вершникам довгу й погану байку про панського коня. Вони їдуть підковані, регочуть і за кузню так і не заглядають. Відтак коваль кує всіх по черзі, й швидше, ніж будь-коли. Візник вам платить, а коваль платить більше."
+    },
+    "part": {
+      "en": "The riders water their horses and go, but one of them looks at the back door a moment too long. The smith will send somebody away tonight, and does not say whom. The carter gets his shoe at last and gives you a little.",
+      "uk": "Вершники напувають коней і їдуть, але один задивляється на задні двері на мить довше, ніж треба. Сьогодні вночі коваль когось кудись відішле, а кого, не каже. Візник нарешті має підкову й дає вам дещицю."
+    },
+    "fail": {
+      "en": "A bored rider strolls round the back to relieve himself and comes back holding a young man by the collar. The smith sits down on his anvil. Nobody in the queue says anything, and nobody pays you.",
+      "uk": "Знуджений вершник іде за кузню справити потребу й повертається, тримаючи за комір молодика. Коваль сідає на ковадло. Ніхто в черзі не каже ні слова, і ніхто вам не платить."
+    },
+    "dark": {
+      "en": "The riders pay you a deserter's bounty and take the young man away between two horses. The smith puts out his fire and shoes nobody else that day. The queue looks at you all the way down the road.",
+      "uk": "Вершники платять вам винагороду за втікача й ведуть молодика між двома кіньми. Коваль гасить горно й того дня більше нікого не кує. Черга дивиться вам услід аж до повороту."
+    },
+    "refused": {
+      "en": "You drive on to look for another smith. Behind you the bellows wheeze on, though nobody can be seen at them.",
+      "uk": "Ви їдете шукати іншого коваля. Позаду міх і далі сопе, хоч коло нього нікого не видно."
+    }
+  }
+}

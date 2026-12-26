@@ -1,0 +1,80 @@
+{
+  "id": "the-weathercock-dares",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The ladder that goes visiting", "uk": "Драбина ходить у гості" },
+  "asker": { "en": "A roofer", "uk": "Покрівельник" },
+  "trouble": {
+    "en": "My long ladder walks off every night. In the morning it leans on somebody else's house, nothing taken, nothing broken. But a ladder is my bread, and the street has started asking whose windows I visit at night.",
+    "uk": "Моя довга драбина щоночі кудись іде. Уранці вона стоїть, приперта до чужої хати, нічого не взято й не зламано. Але драбина мій хліб, а вулиця вже питає, до чиїх це вікон я ночами ходжу."
+  },
+  "truth": {
+    "en": "The street's apprentices dare each other to touch every weathercock. Only the steepest roof is left, and it falls to the youngest. Scared, he leaves the ladder out each morning on purpose, so that they get caught first.",
+    "uk": "Учні з вулиці підбивають одне одного торкнутися кожного флюгера. Лишився найкрутіший дах, і черга випала наймолодшому. Він боїться і щоранку навмисне лишає драбину на видноті, щоб їх спіймали раніше."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The roofer's ladder is long enough for a belfry, lashed and patched, and this morning it was leaning on the cooper's house, right under his weathercock. Every ridge on the street has one: a cock, a fish, a horse. The roofer chains the ladder to his fence now, he says, and this morning the chain lay open in the grass.",
+        "uk": "Драбина в покрівельника така довга, що хоч на дзвіницю, уся перев'язана й латана, і сьогодні вранці вона стояла під хатою бондаря, якраз під його флюгером. На кожному гребені тут свій флюгер: півень, риба, кінь. Тепер покрівельник припинає драбину ланцюгом до тину, каже він, а вранці ланцюг лежав у траві розімкнений."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the weathercocks along the street", "uk": "Роздивитися флюгери вздовж вулиці" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Every weathercock on the street has a fresh smudge on its tail, as if a sooty hand had patted it. Only the one on the tanner's roof, the steepest of all, is clean.", "uk": "На кожному флюгері вулиці свіжа пляма на хвості, ніби його поплескала закіптюжена рука. Чистий тільки флюгер на даху кожум'яки, найкрутішому з усіх." },
+          "bad": { "en": "You stare up at roofs until your necks creak, and a housewife asks whether you mean to buy her house or rob it.", "uk": "Ви задираєте голови на дахи, аж шия рипить, і якась господиня питає, чи ви її хату купувати зібралися, чи грабувати." }
+        },
+        {
+          "label": { "en": "Ask the neighbours who sleeps badly", "uk": "Розпитати сусідів, хто погано спить" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The baker says every apprentice on the street goes about half asleep; his own yawns into the dough. The worst is the tanner's youngest, who looks a week without sleep.", "uk": "Пекар каже, що всі учні на вулиці тепер ходять сонні, а його власний позіхає просто в тісто. Найгірше виглядає наймолодший у кожум'яки: наче тиждень не спав." },
+          "bad": { "en": "The neighbours wonder aloud why the roofer needs strangers to explain where he spends his nights. The roofer goes red.", "uk": "Сусіди вголос дивуються, навіщо покрівельникові чужі люди, щоб пояснювати, де він ночує. Покрівельник червоніє." }
+        },
+        { "label": { "en": "Let the ladder walk where it likes", "uk": "Хай драбина ходить, куди хоче" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At dusk the street's apprentices gather by the trough as they do every evening: the baker's lad, the smith's, the cooper's, the weaver's, and the tanner's youngest, small and pale. The others joke and shove. The youngest keeps looking up at the tanner's roof, whose ridge is as sharp as a blade.",
+        "uk": "Надвечір учні з вулиці збираються біля корита, як щовечора: учні пекаря, коваля, бондаря й ткача, а ще наймолодший у кожум'яки, малий і блідий. Решта жартують і штовхаються. А наймолодший раз у раз зиркає на дах кожум'яки, на гребінь, гострий, як лезо."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the youngest when he leaves", "uk": "Піти назирці за наймолодшим, коли він рушить додому" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "He stops at the roofer's fence and looks at the chain for a long time. At home he tells his mother he has a bellyache, loud enough for half the street to hear.", "uk": "Він зупиняється біля тину покрівельника й довго дивиться на ланцюг. А вдома каже матері, що в нього болить живіт, так голосно, що чує пів вулиці." },
+          "bad": { "en": "A dog behind a gate decides you are thieves and tears off a bit of trouser leg to prove it. The lads at the trough watch you with great interest.", "uk": "Дворовий пес вирішує, що ви злодії, і на доказ видирає клапоть холоші. Хлопці біля корита дивляться на вас із превеликою цікавістю." }
+        },
+        {
+          "label": { "en": "Lean on the eldest apprentice", "uk": "Притиснути найстаршого учня" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The smith's lad gives in: it is a dare, every weathercock on the street, a roof a night. Only the tanner's is left, and it is the youngest's turn. “He'll go up,” he mutters.", "uk": "Учень коваля здається: це заклад на сміливість, кожен флюгер на вулиці, по даху за ніч. Лишився тільки дах кожум'яки, і черга наймолодшого. «Полізе, куди дінеться», бурчить він." },
+          "bad": { "en": "The lads close ranks by the trough and look at you the way only a street looks at strangers. Nobody knows anything about any ladder.", "uk": "Хлопці стають стіною біля корита й дивляться на вас так, як на чужих уміє дивитися тільки вулиця. Про жодну драбину ніхто нічого не знає." }
+        },
+        {
+          "label": { "en": "Take the tanner's youngest aside", "uk": "Відвести наймолодшого в кожум'яки вбік" },
+          "stake": "time", "gives": "ally", "needs": "heard",
+          "good": { "en": "He looks at his boots and says it all at once: he leaves the ladder out every morning, so that somebody catches them before his turn comes. Nobody has yet.", "uk": "Він дивиться собі під ноги й випалює все одразу: це він щоранку лишає драбину на видноті, щоб їх хтось спіймав, поки не дійшла його черга. Досі не спіймав ніхто." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Past midnight the lads carry the roofer's ladder to the tanner's house and set it against the steepest roof on the street. Every other weathercock has been touched. The youngest stands at the foot with his hands in his sleeves while the others whisper at him to go. The roofer, beside you, breathes like a bellows.",
+      "uk": "Уже по півночі хлопці несуть драбину покрівельника до хати кожум'яки й ставлять під найкрутіший дах на вулиці. Усіх інших флюгерів уже торкнулися. Наймолодший стоїть унизу, сховавши руки в рукави, а решта шепочуть йому, щоб ліз. Покрівельник поруч із вами сопе, як ковальський міх."
+    },
+    "options": [
+      { "label": { "en": "Have the roofer call the dare won and offer a roof by day", "uk": "Хай покрівельник визнає заклад виграним і покличе на дах удень" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Step out and talk the lads out of it", "uk": "Вийти й відмовити хлопців від цієї затії" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Wake the tanner and let the masters deal with it", "uk": "Розбудити кожум'яку, хай розбираються майстри" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Nobody climbs the tanner's roof tonight. The lads carry the ladder back themselves and stand it in the roofer's yard, the youngest at the front, as if it were his idea. The roofer pays you, and says he could use a few lads who like heights, by day and on a rope.", "uk": "Цієї ночі на дах кожум'яки ніхто не лізе. Хлопці самі відносять драбину й ставлять у дворі покрівельника, наймолодший попереду, ніби це він усе придумав. Покрівельник платить вам і каже, що йому знадобилися б хлопці, які люблять висоту, тільки вдень і з мотузкою." },
+    "part": { "en": "One way or another the whole street wakes, and the lads are taken home by their ears. Nobody climbs the steep roof, the ladder goes back on its chain, and the roofer, cleared but grumbling about the noise, pays you a little.", "uk": "Так чи інак прокидається вся вулиця, і хлопців розводять по домівках за вуха. На крутий дах ніхто не лізе, драбина вертається на ланцюг, а покрівельник, тепер чистий перед людьми, хоч і бурчить через галас, дає вам трохи грошей." },
+    "fail": { "en": "While you talk, the youngest grits his teeth and goes up. Halfway he freezes, and the street spends the rest of the night getting him down with sheets and the roofer. In the morning everybody blames the roofer's ladder, and nobody pays you.", "uk": "Поки ви говорите, наймолодший стискає зуби й лізе. На півдорозі він завмирає, і вулиця до ранку знімає його простирадлами й самим покрівельником. Уранці всі винуватять покрівельникову драбину, а вам ніхто не платить." },
+    "refused": { "en": "At the corner you can still hear the roofer, explaining to a neighbour that a ladder can too walk by itself, he has seen it.", "uk": "На розі ви ще чуєте, як покрівельник пояснює сусідові, що драбина таки може ходити сама, він бачив." }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "the-goose-on-the-bridge",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A goose holds the bridge", "uk": "Гуска тримає міст" },
+  "asker": { "en": "A carter stuck in the queue", "uk": "Візник у хвості черги" },
+  "trouble": {
+    "en": "A goose has taken the plank bridge. She hisses at every wheel and goes for the horses' legs, and the carts are backed up to the bend. I have a load to deliver, and I will not be beaten by a goose. Mostly not.",
+    "uk": "Гуска захопила дощаний міст. Сичить на кожне колесо, кидається коням під ноги, і вози вже стоять аж до повороту. Мені треба довезти вантаж, і я не дам себе побити якійсь гусці. Ну, майже не дам."
+  },
+  "truth": {
+    "en": "She nests under the bridge, in the crossbeams. The planks right above her nest are rotten through, and she has kept every cart off the one spot that would give under a wheel.",
+    "uk": "Вона гніздиться під мостом, між перекладинами. Дошки якраз над гніздом прогнили наскрізь, і гуска не пускає жоден віз на єдине місце, що провалилося б під колесом."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A narrow plank bridge crosses a stream, and in the middle of it stands a big grey goose with her wings half open, like a toll keeper with no change. Behind the carter the road is full of carts, drivers on their boxes, everyone shouting advice. The first horse in line will not even look at her.",
+        "uk": "Через потік перекинуто вузький дощаний міст, а посеред нього стоїть велика сіра гуска з напіврозкритими крилами, мов митник, у якого нема решти. За візником уся дорога в возах, візники на передках, і кожен гукає свою пораду. Перший кінь у черзі навіть не дивиться в її бік."
+      },
+      "options": [
+        {
+          "label": { "en": "Shoo her off the bridge", "uk": "Прогнати гуску з мосту" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "The goose gives way step by step, then stops by the rail at one spot and will go no further. She lowers her neck to the planks and hisses at them, not at you.", "uk": "Гуска крок за кроком відступає, а тоді спиняється біля поруччя на одному місці й далі ні руш. Вона схиляє шию до дощок і сичить на них, а не на вас." },
+          "bad": { "en": "The goose takes your measure and then your shin. On the carts behind, the drivers cheer, and not for you.", "uk": "Гуска міряє вас поглядом, а тоді щипає за литку. На возах позаду візники радісно гукають, і не вам." }
+        },
+        {
+          "label": { "en": "Climb down the bank and look under the bridge", "uk": "Спуститися з берега й зазирнути під міст" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "In the crossbeams under the middle is a nest of down with eggs in it, still warm. Above it the planks are dark and soft; a finger goes into one as into bread.", "uk": "Під серединою мосту, між перекладинами, гніздо з пуху, а в ньому яйця, ще теплі. Дошки над ним темні й м'які: палець входить у них, як у хліб." },
+          "bad": { "en": "The bank is slick with mud and you go down it faster than planned, into the shallows. You come up with weed in your sleeves and nothing else.", "uk": "Берег слизький від мулу, і ви з'їжджаєте ним швидше, ніж хотіли, просто на мілину. Вилазите з водоростями в рукавах і більше ні з чим." }
+        },
+        { "label": { "en": "Find another way round", "uk": "Шукати іншої дороги в обхід" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The carters run out of patience. The first in line, a broad man with a load of barrels, climbs back on his box and shakes out his whip: goose or no goose, he is going over. The goose stands her ground in the middle, by the rail, at exactly the same spot as before.",
+        "uk": "Візникам уривається терпець. Перший у черзі, кремезний дядько з повним возом бочок, вилазить назад на передок і розпускає батіг: гуска чи не гуска, а він проїде. Гуска стоїть посеред мосту, біля поруччя, на тому самому місці, що й раніше."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand in front of the barrel cart", "uk": "Стати перед возом із бочками" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "He lowers the whip, grumbling, and says he will wait while you think of something better. Not one breath longer.", "uk": "Він опускає батіг, бурчить і каже, що почекає, поки ви вигадаєте щось краще. Але ані хвилини довше." },
+          "bad": { "en": "He laughs and cracks the whip over your heads. The horses lurch forward, the goose hisses, and only the goose stops them.", "uk": "Він регоче й ляскає батогом над вашими головами. Коні смикаються вперед, гуска сичить, і зупиняє їх тільки вона." }
+        },
+        {
+          "label": { "en": "Walk out on the planks past the goose", "uk": "Пройти дошками повз гуску" },
+          "approach": "evasion", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "The plank beside her bends under your boot like a wet leaf, and you jump back. Through a crack you see eggs below. She was not guarding the bridge from you, but you from it.", "uk": "Дошка біля неї прогинається під чоботом, як мокрий лист, і ви відскакуєте. Крізь шпарину видно яйця внизу. Гуска стерегла не міст від вас, а вас від мосту." },
+          "bad": { "en": "The goose decides where you are walking, and you finish the walk in the stream. The water is shallow and very cold.", "uk": "Куди вам іти, вирішує гуска, і закінчуєте ви свою прогулянку в потоці. Вода мілка й дуже холодна." }
+        },
+        {
+          "label": { "en": "Show the carters the nest and the soft planks", "uk": "Показати візникам гніздо й гнилі дошки" },
+          "stake": "time", "gives": "ally", "needs": "clue",
+          "good": { "en": "Grown men lie on their bellies on the bank to look. The barrel man goes quiet: his load alone would have gone through to the axles.", "uk": "Дорослі чоловіки лягають на березі животами, щоб роздивитися. Дядько з бочками замовкає: його віз провалився б по самі осі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The carts have to cross, and the goose will not move. Now that she has backed up a step, anyone can see it: by the rail, under her feet, two planks are dark and soft, and through the crack between them shows a nest. On the last cart lie spare boards and a coil of rope, and every driver on the road is looking at you.",
+      "uk": "Возам треба на той бік, а гуска не зрушить. Тепер, коли вона відступила на крок, це видно кожному: біля поруччя, під її лапами, дві дошки темні й м'які, а крізь шпарину між ними видно гніздо. На останньому возі лежать запасні дошки й моток мотузки, і всі візники на дорозі дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Lay new boards over the rotten ones, around the nest", "uk": "Покласти нові дошки поверх гнилих, не зачепивши гнізда" }, "kind": "risk", "approach": "survival" },
+      { "label": { "en": "Unload the carts and carry the loads across by hand", "uk": "Розвантажити вози й перенести вантаж на руках" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Lead the carts over one by one along the far rail", "uk": "Провести вози по одному попід дальнім поруччям" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "By the end every cart is on the far bank and not one wheel has gone through. The goose settles back under the bridge and gives each of you a last opinion. The carters pass round a hat for you, and the barrel man puts in twice.", "uk": "Зрештою всі вози вже на тому березі, і жодне колесо не провалилося. Гуска знову вмощується під мостом і кожному з вас наостанок висловлює свою думку. Візники пускають по колу шапку для вас, а дядько з бочками кидає двічі." },
+    "part": { "en": "The carts creep over one by one, with a lot of shouting and one wheel that sinks a finger deep and comes out again. The goose loses a few feathers and keeps her eggs. The carters pay you a little and swear somebody will mend that bridge.", "uk": "Вози по одному повзуть через міст, із криком і з одним колесом, яке провалюється на палець і вискакує назад. Гуска втрачає кілька пір'їн, але яйця вберігає. Візники дають вам трохи грошей і божаться, що хтось той міст полатає." },
+    "fail": { "en": "The barrel cart goes on too heavy and too soon. A plank snaps, a wheel drops through to the hub, and the whole road spends a long while lifting it out. The goose watches from the bank. Nobody has a coin left for you.", "uk": "Віз із бочками вкочується на міст заважкий і зарано. Дошка тріскає, колесо провалюється по маточину, і вся дорога довго його витягає. Гуска дивиться з берега. На вас ні в кого не лишається й монети." },
+    "refused": { "en": "Behind you the carters argue whether a goose counts as a toll. The goose takes no part in the argument. She only holds the bridge.", "uk": "Позаду візники сперечаються, чи вважається гуска митом. Гуска в суперечці участі не бере. Вона просто тримає міст." }
+  }
+}

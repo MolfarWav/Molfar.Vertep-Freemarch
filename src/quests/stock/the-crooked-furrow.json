@@ -1,0 +1,80 @@
+{
+  "id": "the-crooked-furrow",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The furrows that bend", "uk": "Борозни, що гнуться" },
+  "asker": { "en": "A village elder", "uk": "Сільський староста" },
+  "trouble": {
+    "en": "Our new ploughman draws furrows on the common field like a snake crossing a road. The whole village laughs at him, and the children follow him singing. He is a good lad and works hard. Teach him to plough straight, or find out why he won't.",
+    "uk": "Наш новий орач на громадському полі веде борозни, як гадюка через дорогу повзе. Усе село з нього сміється, а діти ходять слідом і співають. Хлопець він добрий і робочий. Навчіть його орати рівно або дізнайтеся, чому він не хоче."
+  },
+  "truth": {
+    "en": "He follows the line of an old stone drain his grandfather laid under the field. Straight furrows would cross it and flood the low end, as they did once, before anyone now living can remember.",
+    "uk": "Він веде борозни вздовж старого кам'яного стоку, який його дід проклав під полем. Рівні борозни перетнули б стік і затопили б нижній край, як уже колись було, ще до пам'яті всіх, хто тепер живе."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the common field the new ploughman walks behind his horse in a long, easy curve, and every furrow beside it bends the same way, at the same places. Children trail behind him singing a song about a drunk snake. The old men at the field's edge shake their heads in time. The lad does not look round.",
+        "uk": "На громадському полі новий орач іде за конем довгою плавною дугою, і кожна борозна поруч гнеться так само, в тих самих місцях. Позаду дітлахи співають пісеньку про п'яну гадюку. Старі на краю поля в такт хитають головами. Хлопець не озирається."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the bends and see where they lead", "uk": "Пройтися вигинами й подивитися, куди вони ведуть" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The bends are not careless. They follow one line across the field, and on that line the soil is a shade darker, as if something under it kept the ground damp.", "uk": "Вигини зовсім не абиякі. Вони тягнуться однією лінією через усе поле, і на ній земля трохи темніша, ніби щось під нею тримає вологу." },
+          "bad": { "en": "You stare until every furrow looks crooked, even the straight ones in the next field, and you have to sit down.", "uk": "Ви дивитеся, аж поки кожна борозна не здається кривою, навіть рівні на сусідньому полі, і доводиться сісти." }
+        },
+        {
+          "label": { "en": "Ask the ploughman why he bends", "uk": "Спитати орача, чому він кривить" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He goes red to the ears. His grandfather ploughed this field this way, he says, and walked him along the line as a boy, step by step. That is all he will say.", "uk": "Він червоніє до вух. Його дід орав це поле саме так, каже він, і ще малим водив його цією лінією, крок за кроком. Більше він нічого не скаже." },
+          "bad": { "en": "He turns as red as a beet and says nothing, and the children sing louder.", "uk": "Він червоніє до вух і мовчить, а діти співають іще голосніше." }
+        },
+        { "label": { "en": "Leave the field to its singers", "uk": "Лишити поле співакам" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder walks you down to the low end of the field, where the hedge is thick with reeds and the ground gives a little underfoot. Out of the bank sticks a lip of old stone, mossy, like the mouth of something buried. It has always been there, the elder says, and nobody ever wondered why.",
+        "uk": "Староста веде вас до нижнього краю поля, де в живоплоті густо очерету, а земля трохи пружинить під ногою. Із берега стирчить край старого каменю, порослий мохом, наче паща чогось закопаного. Він там був завжди, каже староста, і ніхто ніколи не питав чому."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig in behind the stone lip", "uk": "Прокопати за кам'яним краєм" },
+          "approach": "survival", "stake": "wound", "gives": "truth", "risks": "tired",
+          "good": { "en": "Under the turf lies a channel of laid stones, a hand deep, running up into the field. As near as you can tell, it keeps to the lad's bends, curve for curve.", "uk": "Під дерном лежить жолоб із покладеного каменю, завглибшки з долоню, і веде вгору, у поле. Наскільки можна судити, він повторює хлопцеві вигини, дугу за дугою." },
+          "bad": { "en": "You dig a deep hole and find a frog and a blister. The frog seems the happier of the two.", "uk": "Ви викопуєте глибоку яму й знаходите жабу та мозолі. Жаба з усіх найвдоволеніша." }
+        },
+        {
+          "label": { "en": "Look through the old field rolls in the village chest", "uk": "Переглянути старі польові записи в громадській скрині" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "An old roll calls the low end “the frog meadow”, let off its tithe in wet years, until a line in another hand: “drain laid”. After that it paid like the rest.", "uk": "У старому записі нижній край зветься «жаб'ячим лугом» і в мокрі роки звільнений від десятини, аж поки іншою рукою не дописано: «стік прокладено». Відтоді й він платив, як усі." },
+          "bad": { "en": "You find a mouse's nest made out of somebody's grandfather's receipts, and the mouse.", "uk": "Ви знаходите мишаче гніздо, звите з чиїхось дідових розписок, а заразом і саму мишу." }
+        },
+        {
+          "label": { "en": "Ask the lad to show you his grandfather's line", "uk": "Попросити хлопця показати дідову лінію" },
+          "stake": "time", "gives": "ally", "needs": "heard",
+          "good": { "en": "He walks it for you, counting steps under his breath like a prayer: the old man made him learn it by heart. At the low end he stops by the stone and touches it.", "uk": "Він проходить її для вас, лічачи кроки впівголоса, ніби молитву: дід змусив його вивчити все напам'ять. На нижньому краю він спиняється біля каменю й торкається його." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The elder has gathered the village at the edge of the field to settle it. Some want a new ploughman, some want straight furrows, the children want to keep their song. Down at the low end, plain to anyone who walks there, an old stone drain runs out of the bank, and the lad's bends follow its line up the field.",
+      "uk": "Староста зібрав село на краю поля, щоб розсудити. Одні хочуть нового орача, інші рівних борозен, а діти хочуть лишити собі пісеньку. А внизу, на нижньому краю, кожен, хто туди дійде, побачить старий кам'яний стік, що виходить із берега, і хлопцеві вигини йдуть його лінією вгору полем."
+    },
+    "options": [
+      { "label": { "en": "Get the village to open one stretch of the old drain", "uk": "Підбити село розкопати шматок старого стоку" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Tell them the field's story so that they stop laughing", "uk": "Розповісти людям історію поля, щоб перестали сміятися" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Ask the elder to leave the lad alone for now", "uk": "Попросити старосту поки що дати хлопцеві спокій" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "By the end the village knows what runs under its field, and the laughing stops. The children make up a new verse, about a grandfather and a stone snake. The elder pays you, and the lad goes back to his bends with the old men nodding at the edge.", "uk": "Зрештою село знає, що тече під його полем, і сміх ущухає. Діти складають новий куплет, про діда й кам'яну гадюку. Староста платить вам, а хлопець вертається до своїх вигинів, і старі на краю поля тепер схвально кивають." },
+    "part": { "en": "The elder tells the village to leave the lad be, and they do, mostly. The children keep their song and the old men keep shaking their heads, but the furrows go on bending where they should. The elder thanks you with a few coins.", "uk": "Староста велить селу дати хлопцеві спокій, і воно, здебільшого, дає. Діти й далі співають свою пісеньку, старі й далі хитають головами, але борозни гнуться там, де треба. Староста дякує вам кількома монетами." },
+    "fail": { "en": "The village votes for straight furrows, and the lad ploughs them with his jaw set like a gatepost. The low end stays dry for now. Nobody pays you, and under the field the old drain waits.", "uk": "Село голосує за рівні борозни, і хлопець оре їх з обличчям, як зачинена брама. Нижній край поки що сухий. Вам ніхто не платить, а під полем чекає старий стік." },
+    "refused": { "en": "The children's song about the drunk snake follows you down the road. It has gained a verse about you.", "uk": "З дороги ще чути дитячу пісеньку про п'яну гадюку. У ній уже з'явився куплет і про вас." }
+  }
+}

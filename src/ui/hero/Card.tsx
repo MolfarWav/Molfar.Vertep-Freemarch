@@ -14,9 +14,11 @@ import { miniChoices } from "@/ui/battle/art";
 import { Icon } from "@/ui/icons";
 import { ItemArt, SheetIcon, Glyph, SLOT_GLYPH } from "@/ui/hero/art";
 import { itemTitle, type Sel } from "@/ui/hero/Doll";
+import { compareItem } from "@/game/compare";
+import { VsTable } from "@/ui/hero/Compare";
 
 interface Action { label: string; run: () => void; tone?: "cta" | "danger"; sure?: string; stay?: boolean }
-interface Content { pic: ReactNode; title: string; sub?: string; lines: { text: string; tone?: "good" | "warn" | "faint" }[]; actions: Action[]; body?: ReactNode }
+interface Content { pic: ReactNode; title: string; sub?: string; lines: { text: string; tone?: "good" | "warn" | "faint" }[]; actions: Action[]; body?: ReactNode; table?: ReactNode }
 
 function useContent(sel: Sel, who: string, kind: Kind, close: () => void): Content | null {
   const t = useT();
@@ -30,7 +32,8 @@ function useContent(sel: Sel, who: string, kind: Kind, close: () => void): Conte
   const failed = () => toast(t("battle.picture.failed"));
   const save = (change: { data?: string | null; mini?: string | null }) => void putPicture(SAVE_ID, who, change).catch(failed);
 
-  const itemRow = (item: Item): Content["lines"] => {
+  // `beside`: the numbers stand in the table with the worn piece, so the lines keep only the rest
+  const itemRow = (item: Item, beside = false): Content["lines"] => {
     const f = itemFacts(item);
     // the condition shows even before the piece is known: a notch on a blade is plain to see
     const cond: Content["lines"] = !L.wears(item.base) ? []
@@ -39,13 +42,13 @@ function useContent(sel: Sel, who: string, kind: Kind, close: () => void): Conte
       : [{ text: t("hero.fx.whole") }];
     if (!item.known) return [{ text: t("hero.item.unknownHint") }, ...cond, { text: t("hero.fx.weight", { w: f.weight }), tone: "faint" }];
     const out: Content["lines"] = [];
-    if (f.atk) out.push({ text: t("hero.fx.atk", { n: f.atk.toFixed(2) }), tone: "good" });
+    if (f.atk && !beside) out.push({ text: t("hero.fx.atk", { n: f.atk.toFixed(2) }), tone: "good" });
     if (f.hands === 2) out.push({ text: t("hero.fx.hands") });
     else if (f.slot === "weapon") out.push({ text: t("hero.fx.offhand"), tone: "faint" });
-    if (f.skill) out.push({ text: t("hero.fx.skill", { skill: (L.SKILL_NAMES as any)[f.skill][lang] }) });
-    if (f.armour !== null) out.push({ text: t("hero.fx.armour", { n: f.armour }), tone: "good" });
+    if (f.skill && !beside) out.push({ text: t("hero.fx.skill", { skill: (L.SKILL_NAMES as any)[f.skill][lang] }) });
+    if (f.armour !== null && !beside) out.push({ text: t("hero.fx.armour", { n: f.armour }), tone: "good" });
     if (f.cls) out.push({ text: (L.ARMOUR_CLASS as any)[f.cls][lang] });
-    for (const a of f.attrs) out.push({ text: t("hero.fx.attr", { attr: t(`hero.attr.${a.attr}`), n: a.n }), tone: "good" });
+    if (!beside) for (const a of f.attrs) out.push({ text: t("hero.fx.attr", { attr: t(`hero.attr.${a.attr}`), n: a.n }), tone: "good" });
     if (f.heal !== null) out.push({ text: t("hero.fx.heal", { n: f.heal }), tone: "good" });
     out.push(...cond);
     out.push({ text: t("hero.fx.cost", { w: f.weight, v: f.value }), tone: "faint" });
@@ -69,7 +72,12 @@ function useContent(sel: Sel, who: string, kind: Kind, close: () => void): Conte
       if (found.where === "bag") actions.push({ label: t("hero.act.discard"), tone: "danger", sure: t("hero.act.discardSure"), run: () => kitMove({ kind: "discard", item: item.id }) });
     }
     const extra: Content["lines"] = forSale ? [{ text: t("hero.sellHint"), tone: "faint" }] : [];
-    return { pic: art(item), title: itemTitle(item), sub: item.known ? t(`hero.q.${item.q}`) : t("hero.item.notYet"), lines: [...itemRow(item), ...extra], actions };
+    // beside what is worn in its place now; an empty place is only named
+    const c = found.where === "bag" ? compareItem(st, who, item) : null;
+    const beside = !!c && c.worn.length > 0 && !c.hidden;
+    if (c?.blocked) extra.push({ text: t("hero.offhandBlocked"), tone: "warn" });
+    else if (c && !c.worn.length) extra.push({ text: t("cmp.empty", { slot: t(`hero.slot.${c.slot}`) }), tone: "faint" });
+    return { table: beside ? <VsTable item={item} c={c!} /> : undefined, pic: art(item), title: itemTitle(item), sub: item.known ? t(`hero.q.${item.q}`) : t("hero.item.notYet"), lines: [...itemRow(item, beside), ...extra], actions };
   }
 
   if (sel.k === "slot") {
@@ -126,11 +134,23 @@ function useContent(sel: Sel, who: string, kind: Kind, close: () => void): Conte
     return { pic: <SheetIcon id={sel.id} />, title: t(`hero.attr.${sel.id}`), sub: row.value === null ? "?" : String(row.value), lines, actions };
   }
 
+  // every injury and scar at once, from the sheet's chip
+  if (sel.k === "wounds") {
+    const w = woundsOf(st, who);
+    const lines: Content["lines"] = w.injuries.map((x) => {
+      const what = `${t(`hero.attr.${x.attr}`)}. ${t(`hero.injury.${x.sev}`)}`;
+      return { text: x.left == null ? t("hero.injury.untreated", { what, n: x.n }) : t("hero.injury.heals", { what, n: x.n, d: Math.max(1, Math.ceil(x.left)) }) + (x.treated ? t("hero.injury.treated") : ""), tone: "warn" as const };
+    });
+    if (w.scars.length) lines.push({ text: `${w.scars.map((x) => t(`hero.attr.${x.attr}`)).join(", ")}. ${t("hero.scar", { n: 1 })}`, tone: "warn" });
+    lines.push({ text: t("hero.wounds.help"), tone: "faint" });
+    return { pic: <SheetIcon id="healing" />, title: t("hero.wounds"), lines, actions: [] };
+  }
+
   if (sel.k === "derived") {
     const d = derivedOf(st, who);
     const lines: Content["lines"] = [{ text: t(`hero.derWhat.${sel.id}`) }];
     if (sel.id === "armour" && d.armour) lines.push({ text: t("hero.cut", { n: d.cut }), tone: "good" });
-    return { pic: <SheetIcon id={sel.id} />, title: t(`hero.der.${sel.id}`), lines, actions: [] };
+    return { pic: <SheetIcon id={sel.id === "fight" ? "hp" : sel.id} />, title: t(`hero.der.${sel.id}`), lines, actions: [] };
   }
 
   if (sel.k === "skill") {
@@ -323,6 +343,7 @@ export function Card({ sel, who, kind, onClose }: { sel: Sel; who: string; kind:
           {content.sub && <span className="km-sub">{content.sub}</span>}
         </span>
       </div>
+      {content.table}
       <ul className="hs-lines">
         {content.lines.map((l, i) => <li key={i} className={l.tone || ""}>{l.text}</li>)}
       </ul>

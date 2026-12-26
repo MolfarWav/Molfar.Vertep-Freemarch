@@ -1,0 +1,127 @@
+{
+  "id": "the-boomer-in-the-reeds",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The bog bull", "uk": "Бугай в очереті" },
+  "asker": { "en": "A reed cutter's wife", "uk": "Жінка очеретяра" },
+  "trouble": {
+    "en": "Every evening something bellows in the reeds, deep, like a bull down a well. Three sheep are gone. A pedlar sells charms against it, and half the village wears them. My husband won't cut reed any more, and our roof leaks.",
+    "uk": "Щовечора в очереті щось реве, глухо, як бугай у криниці. Троє овець уже пропало. Заїжджий торговець продає від нього обереги, і півсела їх носить. Чоловік більше не ріже очерету, а дах у нас протікає."
+  },
+  "truth": {
+    "en": "It is a bittern, a shy brown marsh bird that booms. The pedlar knows it and sells charms anyway; he has also stolen the sheep himself and let the beast take the blame.",
+    "uk": "Це бугай, сором'язливий бурий болотяний птах, який так гуде. Торговець це знає й однак продає обереги, а овець покрав сам і звалив усе на звіра."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On every gate in the village hangs a knot of red wool round a pig's tooth. The pedlar who sells them has set up his tray by the well, two for the price of one. The reed cutter's wife tells you about the sheep and the leaking roof, and then from the reeds comes a deep, hollow boom. The dogs crawl under the porches.",
+        "uk": "На кожній брамі в селі висить вузлик червоної вовни зі свинячим зубом. Торговець, що їх продає, розклав свій лоток біля криниці: два за ціною одного. Жінка очеретяра розповідає вам про овець і дірявий дах, і тут з очерету долинає глухе, порожнє гудіння. Собаки залазять під ґанки."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen at the edge of the reeds", "uk": "Послухати на краю очерету" },
+          "approach": "bestiary", "stake": "time", "gives": "clue", "risks": "shaken",
+          "good": { "en": "It comes from one spot, low over the water, and before each boom something gulps air like a man about to shout. Whatever it is, it isn't big.", "uk": "Звук іде з одного місця, низько над водою, і перед кожним гудінням щось ковтає повітря, як людина перед криком. Хоч що воно таке, воно невелике." },
+          "bad": { "en": "The next boom comes so close that you sit down in the mud. Over by the well, the pedlar sells three charms at once.", "uk": "Наступне гудіння лунає так близько, що ви сідаєте просто в багно. Біля криниці торговець продає три обереги за раз." }
+        },
+        {
+          "label": { "en": "Ask the pedlar what the beast looks like", "uk": "Спитати торговця, який той звір на вигляд" },
+          "approach": "haggling", "stake": "coins", "gives": "heard",
+          "good": { "en": "He tells you gladly: horns, a tail, eyes like lamps. When the wife asks again, it has grown a second head. He has a charm for each.", "uk": "Він охоче розповідає: роги, хвіст, очі як каганці. Коли перепитує жінка, у звіра вже дві голови. На кожну в торговця є оберіг." },
+          "bad": { "en": "You walk away with a charm round your neck, a lighter purse, and nothing learned but its price.", "uk": "Ви відходите з оберегом на шиї, легшим гаманцем і знанням хіба що його ціни." }
+        },
+        { "label": { "en": "Leave the village to its charms", "uk": "Лишити село з його оберегами" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The shepherd shows you his fold. Three sheep gone on three nights, and each time the hurdle was untied neatly and tied up again after. He swears he heard the boom on every one of those nights. His dog, he adds, barked itself hoarse, but towards the road, not the reeds.",
+        "uk": "Вівчар показує вам кошару. Три вівці за три ночі, і щоразу ворітця розв'язували акуратно, а потім знову зав'язували. Він божиться, що кожної з тих ночей чув гудіння. А пес, додає він, гавкав до хрипу, тільки в бік дороги, а не очерету."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the ground round the fold", "uk": "Роздивитися землю довкола кошари" },
+          "approach": "hunting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Boot prints with nailed heels, and the narrow ruts of a handcart going to the road, not to the reeds. Beasts don't untie knots or push carts.", "uk": "Сліди чобіт із підбитими цвяхами підборами й вузькі колії ручного візка, що ведуть до дороги, а не до очерету. Звірі вузлів не розв'язують і візків не штовхають." },
+          "bad": { "en": "Half the village has been here to look since, and the ground says only that half the village has been here.", "uk": "Відтоді тут побувало півсела, і земля каже тільки те, що тут побувало півсела." }
+        },
+        {
+          "label": { "en": "Ask which nights the sheep went", "uk": "Розпитати, котрих ночей пропадали вівці" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "closed",
+          "good": { "en": "It booms every evening, everyone agrees. The sheep went on three nights only, and on each of them, somebody remembers, the pedlar slept at the inn.", "uk": "Гуде щовечора, тут усі згодні. А вівці пропадали лише три ночі, і хтось пригадує, що саме тих ночей торговець спав у корчмі." },
+          "bad": { "en": "Everyone remembers a different night, and the shepherd starts to doubt his own count.", "uk": "Кожен пам'ятає іншу ніч, і вівчар уже й сам сумнівається, чи правильно рахував." }
+        },
+        {
+          "label": { "en": "Sit up by the fold through the night", "uk": "Пересидіти ніч біля кошари" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "Nobody comes for the sheep tonight. At dawn there are fresh boot prints by the far hurdle, turning back just where your fire could be seen.", "uk": "Цієї ночі по овець ніхто не приходить. А на світанку біля дальніх ворітець свіжі сліди чобіт, що повернули назад саме там, звідки видно ваше вогнище." },
+          "bad": { "en": "The cold gets into your bones, a ram butts you at dawn, and the boom goes on all night as if it were laughing.", "uk": "Холод пробирає до кісток, на світанку вас буцає баран, а гудіння триває всю ніч, ніби з вас кепкує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The reed cutter, who hasn't cut a sheaf since the booming began, agrees to pole you into the reeds in his flat boat, as long as you sit still and he need go no further than the old willow. The boom comes from just beyond it. The reed tops close over your heads.",
+        "uk": "Очеретяр, який відтоді, як почалося гудіння, не зрізав жодного снопа, погоджується повезти вас у плоскодонці, якщо сидітимете тихо й не доведеться пливти далі старої верби. Гудіння лунає просто за нею. Верхівки очерету змикаються над головами."
+      },
+      "options": [
+        {
+          "label": { "en": "Wade past the willow towards the sound", "uk": "Перебрести за вербу, на звук" },
+          "approach": "stealth", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "A brown bird no bigger than a hen stands stretched up among the stalks, beak to the sky, and swells its throat. Boom. Then it sees you and pretends to be a reed.", "uk": "Серед стебел стоїть, витягнувшись, бурий птах, не більший за курку, дзьобом у небо, і роздуває горло. Бу-у. Тоді помічає вас і вдає з себе очеретину." },
+          "bad": { "en": "You step into a hole up to the chest. The boom stops, and for a long while nobody in the boat breathes.", "uk": "Ви ступаєте в яму по груди. Гудіння уривається, і довго ніхто в човні не дихає." }
+        },
+        {
+          "label": { "en": "Ask what lived here in his father's day", "uk": "Спитати, що тут водилося за його батька" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Herons, ducks, and a brown bird his father called the bog bull, which boomed in the reeds and never harmed a soul. He goes red: he had quite forgotten.", "uk": "Чаплі, качки й бурий птах, якого батько звав бугаєм: гудів в очереті й нікого зроду не скривдив. Очеретяр червоніє: він геть про це забув." },
+          "bad": { "en": "He has no idea, and the question makes him pole back a good deal faster.", "uk": "Він гадки не має, і від запитання жене човна назад куди швидше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Towards evening the reed cutter's boy runs up to the well with a brown bird tangled in a fish net. In front of the whole village it swells its throat and booms, a little weakly from fright. People look at the bird, at the charms on their gates, and at the pedlar, who has quietly begun to pack his tray.",
+        "uk": "Надвечір до криниці прибігає син очеретяра з бурим птахом, заплутаним у рибальську сітку. Перед усім селом птах роздуває горло й гуде, трохи кволо з переляку. Люди дивляться на птаха, на обереги на своїх брамах і на торговця, який тихенько почав складати лоток."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the village what the bird is", "uk": "Пояснити селу, що це за птах" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "You hold the bird up and let it boom once more. People laugh, then stop laughing and take the charms off their gates.", "uk": "Ви тримаєте птаха вгорі, і він гуде ще раз. Люди сміються, тоді перестають сміятися й знімають обереги з брам." },
+          "bad": { "en": "It won't boom for you, and a beast nobody has seen is still more frightening than a wet bird in a net.", "uk": "При вас він гудіти не хоче, а звір, якого ніхто не бачив, однак страшніший за мокрого птаха в сітці." }
+        },
+        {
+          "label": { "en": "Look into the pedlar's handcart while they gape", "uk": "Поки всі роззявили роти, зазирнути у візок торговця" },
+          "approach": "thievery", "stake": "item_gained", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Under the charms lies a fleece rolled up tight, still greasy, and a sheep bell stuffed with wool so that it cannot ring. A charm or two sticks to your fingers on the way out.", "uk": "Під оберегами лежить туго скручене руно, ще масне, і овечий дзвіночок, напханий вовною, щоб не дзеленчав. Дорогою назад до ваших пальців прилипає ще й оберіг чи два." },
+          "bad": { "en": "The lid of the handcart squeaks, and the pedlar turns round with his friendliest smile.", "uk": "Кришка візка рипить, і торговець обертається до вас із найщирішою усмішкою." }
+        },
+        {
+          "label": { "en": "Let the boy carry the bird back to the reeds", "uk": "Хай хлопець віднесе птаха назад в очерет" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The boy wades out and lets it go. On its way it booms once more, this time for nobody's money.", "uk": "Хлопець забрідає у воду й відпускає птаха. Відлітаючи, той гуде ще раз, цього разу ні за чиї гроші." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The pedlar has loaded his handcart and is pushing it up the lane to the road, all smiles, saying the beast will be back once he's gone and they'll want charms again. His heels ring on the stones: they are nailed. The shepherd stands by his fold counting on his fingers, and the reed cutter has picked up his sickle.",
+      "uk": "Торговець уже навантажив візок і штовхає його провулком до дороги, весь у посмішках, і каже, що звір повернеться, щойно він поїде, і тоді обереги знову знадобляться. Підбори в нього дзвенять по камінню: вони підбиті цвяхами. Вівчар стоїть біля кошари й рахує на пальцях, а очеретяр узяв до рук серп."
+    },
+    "options": [
+      { "label": { "en": "Stop the pedlar and turn out his handcart", "uk": "Зупинити торговця й перетрусити його візок" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Let him go and tell the village it was only a bird", "uk": "Відпустити його й сказати селу, що то був лише птах" }, "kind": "safe" },
+      { "label": { "en": "Shake his money out of him and keep it", "uk": "Витрусити з нього гроші й лишити собі" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Under the charms is a rolled fleece, and under the fleece a purse that would pay for three sheep and a roof. The pedlar leaves without his tray and without his smile. By evening the reed cutter is back in the reeds, and his wife pays you out of that purse, generously, since it isn't hers.", "uk": "Під оберегами скручене руно, а під руном гаманець, якого стане на трьох овець і на дах. Торговець іде без лотка й без усмішки. Надвечір очеретяр уже в очереті, а його жінка платить вам із того гаманця, щедро, бо він не її." },
+    "part": { "en": "The village stops buying charms, and the reed cutter goes back to his reeds. The sheep are not found, the pedlar is off down the road with whatever was in his handcart, and the wife presses a few coins on you for a roof that will soon stop leaking.", "uk": "Обереги в селі більше ніхто не купує, і очеретяр вертається до свого очерету. Овець не знайшли, торговець подався дорогою з усім, що було у візку, а жінка тицяє вам кілька монет за дах, який скоро перестане протікати." },
+    "fail": { "en": "He swings the handcart into you and runs. By the time you're up he's gone, and the village, which saw only you knocking a man down, is no longer sure whom to believe. Nobody pays you, and a few charms go back up on the gates.", "uk": "Він штовхає візок на вас і тікає. Поки ви підводитеся, його вже нема, а село, яке бачило тільки, як ви напали на людину, вже не знає, кому вірити. Ніхто вам не платить, і дехто знову чіпляє обереги на браму." },
+    "dark": { "en": "He pays to be let go, and pays well. You leave the village with a heavier purse, and the shepherd, who saw it all from his fold, keeps quiet, and that is worse.", "uk": "Він платить, щоб його відпустили, і платить добре. Ви йдете з села з важчим гаманцем, а вівчар, який усе бачив від кошари, не каже ні слова, і це гірше." },
+    "refused": { "en": "Behind you the boom rolls out over the reeds again, and somebody buys another charm.", "uk": "За спиною над очеретом знову котиться гудіння, і хтось купує ще один оберіг." }
+  }
+}

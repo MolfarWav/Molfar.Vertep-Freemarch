@@ -1,0 +1,25 @@
+/* The first steps (src/ui/FirstSteps.tsx): the parchment tag with ink, as the notices have it. */
+.km-first { position: absolute; left: 80px; top: calc(var(--hud) + 10px); z-index: 6; width: 370px; max-width: calc(100% - 96px); padding: 16px 18px; color: #3b2616; font-family: var(--serif);
+  border: 0 solid transparent; border-image: url("./art/dock-ui/tag.webp") 36 fill / 14px; filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.6)); }
+.km-first h2 { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 var(--fs-l) var(--serif); color: inherit; }
+.km-first small { font: 600 var(--fs-s) var(--sans, Inter, system-ui, sans-serif); color: #6e5030; }
+.km-first h2 small { margin-left: auto; }
+.km-first ol { list-style: none; margin: 8px 0 0; padding: 0; }
+.km-first li { display: flex; align-items: center; gap: 10px; min-height: 44px; border-top: 1px dashed #5a3c1440; font-size: var(--fs-l); }
+.km-first li i { flex: none; display: grid; place-items: center; width: 20px; height: 20px; border: 1.5px solid #8a5412; border-radius: 50%; font: 700 var(--fs-s) sans-serif; }
+.km-first li span { flex: 1; }
+.km-first li.later, .km-first li.done { color: #6e5030; }
+.km-first li.done > span { text-decoration: line-through; }
+.km-first li.done i { background: #8a5412; color: #fbf0d4; }
+.km-first .km-first-go { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; min-height: 0; padding: 0 14px; color: #fbf0d4; font: 700 var(--fs-m) var(--sans, Inter, system-ui, sans-serif); background: none; border: 0 solid transparent; border-image: url("./art/dock-ui/button.webp") 32 fill / 12px; text-shadow: 0 1px 2px #000c; }
+.km-first .km-first-go span { color: inherit; }
+.km-first .km-first-go svg { color: #f3c677; }
+.km-first .km-first-go:hover { border-image-source: url("./art/dock-ui/button-on.webp"); }
+.km-first.one { display: flex; align-items: center; gap: 10px; padding: 10px 20px 10px 14px; font-size: var(--fs-l); font-weight: 700; line-height: 1.25; }
+.km-first.one p { flex: 1; min-width: 0; margin: 0; }
+.km-first.one small { display: block; }
+.km-first.one.in-town { left: 12px; top: auto; bottom: calc(var(--dock) + 8px); }
+.km-mid.phone .km-first { left: 8px; right: 8px; width: auto; max-width: none; top: auto; bottom: calc(var(--dock) + 8px); }
+.km-mid.phone .km-first.in-town { bottom: calc(var(--dock) + 58px); }
+.km-mid.phone .km-first-go { height: 44px; padding: 0 10px; }
+.km-mid.phone .km-first.one { padding: 10px 12px; gap: 8px; }

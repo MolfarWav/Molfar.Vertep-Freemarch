@@ -1,0 +1,115 @@
+{
+  "id": "the-rooster-at-midnight",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A rooster that crows at midnight", "uk": "Півень, що співає опівночі" },
+  "asker": { "en": "An innkeeper counting empty rooms", "uk": "Корчмар, що лічить порожні кімнати" },
+  "trouble": {
+    "en": "My rooster crows at midnight. Not at dawn: at midnight, every night, fit to curdle milk. The guests leap up, think they have overslept, and leave in a temper without paying. Stop that bird, or he goes in the soup, and he's a good bird.",
+    "uk": "Мій півень співає опівночі. Не на світанку, а опівночі, щоночі, так, що молоко кисне. Гості схоплюються, думають, що проспали, і їдуть розлючені, не заплативши. Угамуйте цього птаха, бо піде в юшку, а птах він добрий."
+  },
+  "truth": {
+    "en": "The cook hangs a lamp in the coop at midnight to tell the night carter she is courting that she is still awake. The light wakes the rooster, who takes it for dawn.",
+    "uk": "Опівночі куховарка вішає в курнику ліхтар, щоб нічний візник, з яким вона гуляє, знав, що вона ще не спить. Світло будить півня, і той думає, що вже світанок."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The inn has a yard, a coop and a rooster with a red comb and a very high opinion of himself. The rooms upstairs stand empty. The cook, a round, cheerful woman, swears the bird is jinxed and offers to make soup of him today, while the pot is on.",
+        "uk": "У корчми є подвір'я, курник і півень із червоним гребенем і дуже високою думкою про себе. Кімнати нагорі стоять порожні. Куховарка, кругленька й весела, божиться, що птаха зурочили, і пропонує зварити з нього юшку сьогодні ж, поки горщик на вогні."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the coop over", "uk": "Оглянути курник" },
+          "approach": "scouting", "stake": "wound", "gives": "clue",
+          "good": { "en": "Over the perch there is a nail, freshly driven, with a ring of soot on the beam above it. Something has hung there and burned, at night, where no coop needs a light.", "uk": "Над сідалом свіжо забитий цвях, а на балці над ним кільце кіптяви. Щось там висіло й горіло вночі, хоча курнику світло ні до чого." },
+          "bad": { "en": "The rooster takes your head for a rival. You leave the coop with a pecked ear and nothing else.", "uk": "Півень вирішує, що ваша голова йому суперниця. Ви виходите з курника з подзьобаним вухом, і тільки." }
+        },
+        {
+          "label": { "en": "Ask the last guests what woke them", "uk": "Спитати останніх гостей, що їх розбудило" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "A merchant packing his bags says the bird crowed, and when he looked out, a light in the coop went out. “The bird has a lamp,” he says. “This whole place is mad.”", "uk": "Купець, що пакує торби, каже: півень заспівав, а коли він виглянув, світло в курнику погасло. «У птаха є ліхтар», каже він, «тут усі з глузду з'їхали»." }
+        },
+        { "label": { "en": "Say the soup is a fine idea and go", "uk": "Сказати, що юшка непогана думка, і піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night. You sit up in the dark yard. Near midnight the back door opens softly, and the cook comes out with a lamp, hangs it in the coop and stands at the fence, looking down the road. The rooster wakes, sees the light and fills his chest.",
+        "uk": "Ніч. Ви сидите в темному подвір'ї. Близько півночі тихо відчиняються задні двері, і куховарка з ліхтарем виходить, вішає його в курнику й стає біля тину, вдивляючись у дорогу. Півень прокидається, бачить світло й набирає повні груди повітря."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the road from the dark", "uk": "Стежити з темряви за дорогою" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Down the road a cart's lamp blinks twice. The cook waves her apron, laughing softly. A big carter jumps down, and they stand at the fence talking about nothing, very happily.", "uk": "Далеко на дорозі двічі блимає ліхтар воза. Куховарка махає фартухом і тихо сміється. З воза зіскакує кремезний візник, і вони стоять біля тину й щасливо говорять ні про що." },
+          "bad": { "en": "Gravel crunches under you. The cook snatches the lamp and runs inside, and the rooster, robbed of his dawn, sulks in silence for the rest of the night.", "uk": "Під вами хрускає жорства. Куховарка хапає ліхтар і тікає в хату, а півень, у якого вкрали світанок, мовчки дметься до ранку." }
+        },
+        {
+          "label": { "en": "Hush the rooster before he crows", "uk": "Угамувати півня, поки не заспівав" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You get a hand over the bird and a sack over the coop. He grumbles and gives up. In the quiet you hear what he drowned out: a cart on the road and soft laughter at the fence.", "uk": "Ви накриваєте птаха долонею, а курник мішком. Він бурчить і здається. У тиші чутно те, що він заглушав: віз на дорозі й чийсь тихий сміх біля тину." },
+          "bad": { "en": "He crows straight into your face, louder than ever. Upstairs a shutter bangs, and a guest announces that he is leaving.", "uk": "Він співає вам просто в обличчя, гучніше, ніж будь-коли. Нагорі грюкає віконниця, і хтось із гостей оголошує, що їде." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "In the morning the cook catches you at the well, red in the face. She knows you saw her lamp, and she begs you, wiping floury hands, not to tell the innkeeper: he would turn her out, and the night carter would find another inn to drive past.",
+        "uk": "Уранці куховарка перестріває вас біля криниці, червона як рак. Вона знає, що ви бачили її ліхтар, і, витираючи борошняні руки, просить не казати корчмареві: він її вижене, а нічний візник знайде собі іншу корчму, повз яку їздити."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to keep quiet for now", "uk": "Пообіцяти поки що мовчати" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She breathes out and tells it all: the carter passes every night, and the lamp is their sign. The rooster was never meant to be part of it.", "uk": "Вона видихає й розповідає все: візник проїжджає щоночі, а ліхтар їхній знак. Півня в цьому задумі не було." }
+        },
+        {
+          "label": { "en": "Tell her the rooster gives her away anyway", "uk": "Сказати, що півень однаково її видає" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "She laughs in spite of herself. All right: if there is a way to keep the lamp and lose the crowing, she will hear it.", "uk": "Вона мимоволі сміється. Гаразд: якщо є спосіб лишити ліхтар і позбутися співу, вона послухає." },
+          "bad": { "en": "She hears a threat in it, turns on her heel and bangs every pot in the kitchen till noon.", "uk": "Вона чує в цьому погрозу, круто обертається й до обіду гримить у кухні всіма горщиками." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the morning the cook sits on the kitchen step, humming and sharpening a long knife, with an eye on the coop. Soup tonight, she says, the bird is bad for business. Between strokes she keeps glancing down the road, as if she expected someone.",
+        "uk": "Уранці куховарка сидить на кухонному порозі, мугикає й гострить довгого ножа, позираючи на курник. Сьогодні буде юшка, каже вона, птах шкодить справі. І раз у раз поглядає на дорогу, ніби когось чекає."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask whom she watches the road for", "uk": "Спитати, кого вона виглядає на дорозі" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "She goes pink and puts the knife down. A carter, a big one, who passes every night. The lamp tells him she is still up. She never once thought about the bird.", "uk": "Вона рожевіє й відкладає ножа. Візника, кремезного, що проїжджає щоночі. Ліхтар каже йому, що вона ще не спить. Про півня вона ані разу не подумала." },
+          "bad": { "en": "“Nobody,” she says, and sharpens harder. The knife sings, and the rooster, very wisely, hides behind the hens.", "uk": "«Нікого», каже вона й гострить завзятіше. Ніж аж дзвенить, а півень дуже розважливо ховається за курей." }
+        },
+        {
+          "label": { "en": "Ask her to cook something else tonight", "uk": "Попросити її зварити сьогодні щось інше" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She shrugs and agrees to a stew. She will be up late tonight anyway, she adds, and then bites her lip as if she had said too much.", "uk": "Вона знизує плечима й погоджується на печеню. Однаково, додає вона, сьогодні вона допізна не спатиме, і прикушує губу, ніби бовкнула зайве." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening. The innkeeper stands in the yard with the soup pot ready and the rooster under his arm. The cook stands by the coop holding her lamp, not yet lit, and down the road a cart's lamp is coming, as it does every night about now.",
+      "uk": "Вечір. Корчмар стоїть у дворі з готовим горщиком і півнем під пахвою. Куховарка біля курника тримає ліхтар, ще не запалений, а дорогою наближається ліхтар воза, як і щоночі о цій порі."
+    },
+    "options": [
+      { "label": { "en": "Tell the innkeeper everything and plead for both", "uk": "Розповісти корчмареві все й заступитися за обох" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Move the lamp to the gate and say nothing", "uk": "Перевісити ліхтар на ворота й нічого не казати" }, "kind": "safe" },
+      { "label": { "en": "Let the bird go in the pot and take the fee", "uk": "Віддати птаха в юшку й узяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The innkeeper hears it all, goes purple, then laughs so hard he sinks onto the soup pot. The carter is asked in for supper, the lamp moves to the gate, and the rooster is let off with a warning. The guests stay the night, the innkeeper pays you, and the cook sees you off with a wink.", "uk": "Корчмар вислуховує все, буряковіє, а тоді регоче так, що мусить сісти на горщик. Візника кличуть на вечерю, ліхтар переїжджає на ворота, а півня відпускають із попередженням. Гості лишаються ночувати, корчмар вам платить, а куховарка, проводжаючи, вам підморгує." },
+    "part": { "en": "One way or another, the lamp moves to the gate, where the rooster cannot see it. He crows at dawn like a decent bird, the guests sleep, and the innkeeper understands exactly as much as he wants to. He pays you a little, with the soup pot still handy.", "uk": "Так чи інак, ліхтар переїжджає на ворота, де півень його не бачить. Тепер той співає на світанку, як порядний птах, гості сплять, а корчмар розуміє рівно стільки, скільки хоче. Він дає вам трохи грошей і тримає горщик напоготові." },
+    "fail": { "en": "The innkeeper hears “carter” and nothing more. He chases the cart down the road with a ladle, the cook weeps in the kitchen, and in all the noise the rooster crows twice. Nobody pays for an evening like that.", "uk": "Корчмар чує «візник» і більше нічого. Він жене воза дорогою з ополоником, куховарка плаче в кухні, а півень серед цього гармидеру двічі співає. За такий вечір ніхто не платить." },
+    "dark": { "en": "The rooster goes into the soup, and the innkeeper pays you for the quiet. At midnight the lamp burns in an empty coop and nothing crows. The cook looks at you across the yard and says nothing, and the soup is very salty.", "uk": "Півень іде в юшку, а корчмар платить вам за тишу. Опівночі в порожньому курнику горить ліхтар, і ніхто не співає. Куховарка дивиться на вас через двір і мовчить, а юшка дуже солона." },
+    "refused": { "en": "At midnight, far behind you down the road, a rooster crows over a lit coop, and somewhere a shutter bangs.", "uk": "Опівночі, далеко позаду, над освітленим курником співає півень, і десь грюкає віконниця." }
+  }
+}

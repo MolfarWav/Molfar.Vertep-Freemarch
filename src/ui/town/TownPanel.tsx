@@ -3,18 +3,20 @@
 // mock (the design mock); the inn, the guild board and the residents are the game's own.
 import { useEffect } from "react";
 import * as L from "@/shared/land.js";
-import { campOutside, goThrough, goToDoor, hearRumours, leaveTown, showCard, showInfo, useTown, type Town } from "@/game/town";
+import { campOutside, goThrough, goToDoor, goToPlace, hearRumours, leaveTown, showCard, showInfo, useTown, type Town } from "@/game/town";
 import { bathe, buyRations, doWork, innHere, isWorking, lodge, openGuild, personName, placeName, rationsInfo, useGame, workErr } from "@/game/store";
-import { currentLang, translate as t } from "@/lib/i18n";
+import { currentLang, refusal, translate as t } from "@/lib/i18n";
 import { Icon } from "@/ui/icons";
 import { GameFact } from "@/ui/GameFact";
 import { TraitChips } from "@/ui/PersonBits";
 import { PlateButton } from "@/ui/PlateButton";
 import { PersonRow } from "@/ui/Panels";
 import { GuestAsk } from "@/ui/Guest";
-import { buildingLine, buildingName, gateName } from "./TownBoard";
+import { buildingLine, buildingName, gateName } from "./names";
+import { Places } from "./Places";
 import { Recruits } from "@/ui/party/Mates";
-import { HOMES, KEEPERS, extortHere, knock, talkToFolk, talkToKeeper } from "@/game/folk";
+import { extortHere, knock, talkToFolk, talkToKeeper } from "@/game/folk";
+import { HOMES, KEEPERS } from "@/game/keepers";
 import { FolkActions } from "./FolkActions";
 import { LotMarket, Stakes, SettlementPlate } from "@/ui/econ/Province";
 import portraits from "@/ui/art/town-portraits.json";
@@ -145,6 +147,7 @@ export function TownPanel() {
   if (!town || !g.st) return null;
   const st = g.st;
   const card = town.card;
+  if (town.places) return <Places />;
   const resting = !!st.party.rest || !!st.pause;
 
   if (card && "gate" in card) {
@@ -190,17 +193,17 @@ export function TownPanel() {
         <Head title={buildingName(b.kind)} line={people.length ? t("town.inside", { who: people.map((p: any) => personName(p.id)).join(", ") }) : buildingLine(b.kind)} />
         {/* the building's day: a daily state picked by code and worded by the model, later */}
         <div className="town-day" />
-        {!here && (
+        {!here && b.kind !== "guild" && (
           <div className="km-actions">
             <PlateButton icon="next" label={t(walking ? "town.walkingDoor" : "town.goDoor")} cta disabled={resting || walking} title={resting && !walking ? t("town.noWalk") : undefined} onClick={() => goToDoor(b.id)} />
           </div>
         )}
         {b.kind === "guild" && (
-          <button type="button" className="tw-board" onClick={openGuild}>
+          <button type="button" className="tw-board" disabled={walking} onClick={() => (here || resting ? openGuild() : goToPlace(town.quarter, b.id, "board"))}>
             <Icon name="quests" size={44} />
             <span>
               <strong>{t("guild.open")}</strong>
-              <span className="km-sub">{t("guild.waiting", { n: st.guild.board.filter((c: any) => !c.taken && !c.done).length })}</span>
+              <span className="km-sub">{walking ? t("town.walkingDoor") : t("guild.waiting", { n: st.guild.board.filter((c: any) => !c.taken && !c.done).length })}</span>
             </span>
             {unpaid > 0 && <span className="town-unpaid">{t("guild.unpaidCount", { n: unpaid })}</span>}
           </button>
@@ -262,7 +265,7 @@ export function TownPanel() {
       <ul className="town-heard">{town.rumours.map((line, i) => <li key={i}>{line}</li>)}</ul>
       <div className="km-actions">
         <PlateButton icon="leave" label={t("town.leave")} cta onClick={leaveTown} />
-        {p.kind === "village" && <PlateButton icon="coin" label={t("folk.extortVillage")} disabled={!!L.extortBlock(st, p.id)} title={t(L.extortBlock(st, p.id) ? `folk.err.${L.extortBlock(st, p.id)}` : "folk.extortNote")} onClick={() => extortHere(p.id)} />}
+        {p.kind === "village" && <PlateButton icon="coin" label={t("folk.extortVillage")} disabled={!!L.extortBlock(st, p.id)} title={L.extortBlock(st, p.id) ? refusal("folk.err", L.extortBlock(st, p.id)) : t("folk.extortNote")} onClick={() => extortHere(p.id)} />}
       </div>
     </div>
   );

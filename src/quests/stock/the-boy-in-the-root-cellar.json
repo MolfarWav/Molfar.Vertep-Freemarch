@@ -1,0 +1,127 @@
+{
+  "id": "the-boy-in-the-root-cellar",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The boy in the root cellar", "uk": "Хлопець у погребі" },
+  "asker": { "en": "A mother with a broken spade", "uk": "Мати зі зламаною лопатою" },
+  "trouble": {
+    "en": "My boy went down for turnips and the cellar fell in on him. He answers, he's whole, but every spade we put in brings more earth down. The only safe side to dig from is the neighbour's garden, and he won't allow it.",
+    "uk": "Мій хлопець поліз по ріпу, і погріб завалився просто на нього. Він озивається, цілий, але від кожного заступу сиплеться ще більше землі. Безпечно копати можна тільки з сусідового городу, а сусід не дозволяє."
+  },
+  "truth": {
+    "en": "The cellar was dug long ago under the neighbour's land, and digging from his side would show it. He wants the boy out, but fears his wife's brothers, who want that land and would use the proof.",
+    "uk": "Погріб колись давно викопали під сусідовою землею, і якщо копати з його боку, це випливе. Він хоче, щоб хлопця витягли, але боїться жінчиних братів, які зазіхають на ту землю й скористаються доказом."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A yard, and the mouth of a root cellar slumped into a heap of earth. Through a gap a boy's voice says he is sitting on the turnip barrel, it is dark, and he is hungry. An hour ago his mother's spade brought more earth down. Over the wattle fence the neighbour stands with his arms crossed. In his bean rows the ground sags in a long line.",
+        "uk": "Двір, а вхід до погреба осів у купу землі. Крізь щілину хлоп'ячий голос каже, що сидить на діжці з ріпою, що темно і що він їсти хоче. Годину тому від материного заступу зсунулося ще більше землі. За тином, схрестивши руки, стоїть сусід. На його грядках із квасолею земля просіла довгою смугою."
+      },
+      "options": [
+        {
+          "label": { "en": "Shore up the cellar mouth with boards", "uk": "Підперти вхід до погреба дошками" },
+          "approach": "tactics", "stake": "time", "gives": "opened",
+          "good": { "en": "Two boards and a prop, and the trickling stops. You can see a hand's width of the dark inside and a very dirty face.", "uk": "Дві дошки й підпора, і земля перестає сипатися. Тепер видно на долоню темряви всередині й дуже замурзане лице." },
+          "bad": { "en": "The first board goes in and a bucket of earth comes out over your boots. The mother shrieks. The boy says he is fine, but louder.", "uk": "Перша дошка входить, а вам на чоботи висипається відро землі. Мати скрикує. Хлопець каже, що з ним усе гаразд, але вже голосніше." }
+        },
+        {
+          "label": { "en": "Talk to the boy through the gap and keep him calm", "uk": "Говорити з хлопцем крізь щілину, щоб не боявся" },
+          "approach": "healing", "stake": "standing", "gives": "ally",
+          "good": { "en": "He tells you about every turnip by feel. He has picked the best one and is saving it. His breathing is steady now.", "uk": "Він розповідає вам про кожну ріпину на дотик. Найкращу вибрав і береже. Дихає він уже рівно." },
+          "bad": { "en": "You ask if he can feel his legs. He had not thought to wonder until now, and starts crying.", "uk": "Ви питаєте, чи відчуває він ноги. Досі він про це не думав, а тепер заходиться плачем." }
+        },
+        { "label": { "en": "Leave it to the two households", "uk": "Хай два двори самі розбираються" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The neighbour will let nobody over the fence. His own garden will cave in too, he says, his beans, his fence. But he keeps glancing at his porch, where his wife's brothers sit on the bench shelling peas and watching. Then he lowers a heel of bread to the boy on a string, through the gap, himself.",
+        "uk": "Сусід нікого не пускає через тин. І його город, каже, обвалиться, і квасоля, і тин. Але раз у раз зиркає на свій ґанок, де на лаві сидять жінчині брати, лущать горох і дивляться. А тоді сам спускає хлопцеві на мотузку окраєць хліба крізь щілину."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him behind the woodshed what he really fears", "uk": "Спитати за дровітнею, чого він насправді боїться" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He looks round at the porch before he speaks. “It's not my beans,” he mutters. “It's what they'll find under them.”", "uk": "Перш ніж заговорити, він озирається на ґанок. «Не в квасолі річ», бурмоче. «А в тому, що під нею знайдуть»." },
+          "bad": { "en": "He thinks you mean to shame him in front of his wife's family, and goes back to his porch without a word.", "uk": "Він думає, що ви хочете осоромити його перед жінчиною ріднею, і мовчки вертається на ґанок." }
+        },
+        {
+          "label": { "en": "Pace out where the cellar must run", "uk": "Відміряти кроками, куди має тягтися погріб" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "From the mouth, the cellar's length, a turn: the back of it lies two paces past the fence, right under the sagging line in his beans.", "uk": "Від входу, на довжину погреба, поворот: задня стіна лежить на два кроки за тином, якраз під тією просілою смугою в квасолі." },
+          "bad": { "en": "The brothers stop shelling and watch you pace up and down. One of them laughs and says something to the other about surveyors.", "uk": "Брати перестають лущити й дивляться, як ви міряєте туди й назад. Один сміється й каже щось другому про землемірів." }
+        },
+        {
+          "label": { "en": "Send the brothers to the tavern on your coin", "uk": "Відправити братів до корчми за ваш кошт" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "They take the coin with great dignity and go. The neighbour watches them out of the gate and loosens his arms.", "uk": "Вони дуже поважно беруть гроші й ідуть. Сусід проводжає їх поглядом до воріт і опускає руки." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside, the earth shifts again. The boy shouts that water is coming through the wall. His mother wails. The wife's brothers, back from wherever they were, come to the fence: dig from the garden by all means, they say, once the neighbour signs that the strip with the cellar is the family's. The elder brother already has the paper.",
+        "uk": "Усередині знову зсувається земля. Хлопець кричить, що крізь стіну тече вода. Мати голосить. Жінчині брати, уже знову тут, підходять до тину: копайте з городу, будь ласка, тільки нехай сусід підпише, що смуга з погребом належить родині. У старшого й папір уже напоготові."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the brothers the boy comes before any paper", "uk": "Сказати братам, що хлопець важливіший за будь-який папір" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "By now half the street has gathered, and all of it hears you. The brothers find their paper less easy to wave about.", "uk": "Тут уже зібралося пів вулиці, і всі вас чують. Братам стає незручно розмахувати своїм папером." },
+          "bad": { "en": "The elder brother says nobody is stopping you digging; it is the neighbour who won't sign. The street nods along with him.", "uk": "Старший брат каже, що копати вам ніхто не забороняє, це ж сусід не хоче підписати. Вулиця йому підтакує." }
+        },
+        {
+          "label": { "en": "Ask to read their paper first", "uk": "Попросити спершу прочитати їхній папір" },
+          "approach": "lore", "stake": "time", "gives": "truth",
+          "good": { "en": "It does not stop at the strip. It runs the line to the mother's own doorstep, cellar, yard and well together.", "uk": "Там не тільки смуга. Межа йде аж до материного порога, разом із погребом, двором і криницею." },
+          "bad": { "en": "The elder brother holds it so that you see only the bottom, where the neighbour is to sign, and folds it again.", "uk": "Старший тримає папір так, що видно тільки низ, де має підписатися сусід, і знову згортає." }
+        },
+        {
+          "label": { "en": "Start a side shaft from the mother's own yard", "uk": "Почати бічний лаз із материного ж двору" },
+          "approach": "survival", "stake": "wound", "gives": "inside",
+          "good": { "en": "Slow, narrow, with boards behind you. You get close enough to touch the boy's fingers through the earth before it starts to slip.", "uk": "Повільно, вузько, з дошками за спиною. Ви підбираєтеся так близько, що крізь землю торкаєтеся хлопцевих пальців, і тут вона починає сповзати." },
+          "bad": { "en": "The shaft gives and buries you to the waist. The neighbour is over the fence and pulling you out before he remembers not to be.", "uk": "Лаз осідає й засипає вас по пояс. Сусід перескакує тин і витягає вас раніше, ніж згадує, що не мав би." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The neighbour and the mother face each other across the fence. “Dig from my side,” he says, “and everyone sees your cellar is under my beans. They'll have your yard by the next court day.” The mother says: “Then dig. I'll give the strip myself.” He shakes his head. He does not want her yard. He wants his beans and his peace.",
+        "uk": "Сусід і мати стоять одне проти одного через тин. «Копатимете з мого боку», каже він, «і всі побачать, що ваш погріб під моєю квасолею. До наступного суду вони заберуть ваш двір». Мати каже: «Тоді копайте. Я сама віддам ту смугу». Він хитає головою. Її двору він не хоче. Він хоче своєї квасолі й спокою."
+      },
+      "options": [
+        {
+          "label": { "en": "Propose to dig fast and fill it in the same hour", "uk": "Запропонувати копати швидко й засипати тієї ж години" },
+          "approach": "tactics", "stake": "time", "gives": "deal",
+          "good": { "en": "He chews on it. A hole that is there and gone before anyone fetches a witness. He nods once, not looking at the porch.", "uk": "Він це обмірковує. Яма, яка з'явиться й зникне, поки хтось збігає по свідка. Він раз киває, не дивлячись на ґанок." },
+          "bad": { "en": "“They'll have counted the spades,” he says. You suspect he is right; the brothers are counting something.", "uk": "«Вони вже й заступи перелічили», каже він. Ви підозрюєте, що він має рацію: брати таки щось рахують." }
+        },
+        {
+          "label": { "en": "Offer to witness the old line as it stands by custom", "uk": "Запропонувати засвідчити стару межу, як велить звичай" },
+          "approach": "rites", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "You walk the fence with both of them, hand on the stakes, as the old folk do. Whatever lies under it, the line above is the line.", "uk": "Ви обходите тин із ними обома, тримаючи руку на кілках, як заведено в старих. Хай що там під землею, межа нагорі лишається межею." },
+          "bad": { "en": "The mother thinks you are siding with the neighbour, and will not walk the fence with you.", "uk": "Мати думає, що ви стали на бік сусіда, і не хоче обходити з вами тин." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The boy's voice is weaker now, and he says the water has reached the barrel's lowest hoop. The back of the cellar lies under the neighbour's beans, two paces past the fence; any spade there will show it. The brothers stand at the fence with their paper, which claims the mother's whole yard. Spades wait on both sides.",
+      "uk": "Хлоп'ячий голос уже тихіший, і він каже, що вода дійшла до нижнього обруча діжки. Задня стіна погреба лежить під сусідовою квасолею, за два кроки від тину, і перший же заступ там це покаже. Брати стоять біля тину зі своїм папером, у якому записано весь материн двір. З обох боків чекають заступи."
+    },
+    "options": [
+      { "label": { "en": "Dig through from the beans at a run", "uk": "Прокопатися з квасолі якнайшвидше" }, "kind": "risk", "approach": "survival" },
+      { "label": { "en": "Dig on slowly from the mother's side", "uk": "Копати й далі, поволі, з материного боку" }, "kind": "safe" },
+      { "label": { "en": "Witness the brothers' paper so digging can start", "uk": "Засвідчити братам папір, щоб можна було копати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You go through the beans like moles and are into the cellar before the brothers finish shouting. The boy comes out muddy to the ears with his best turnip in his fist. The neighbour fills the hole himself and stamps it flat. “I saw a boy,” he tells the brothers, “and nothing else.” The mother pays you.", "uk": "Ви проходите крізь квасолю, як кроти, і опиняєтеся в погребі раніше, ніж брати встигають накричатися. Хлопець вилазить заляпаний по самі вуха, з найкращою ріпиною в кулаці. Сусід сам засипає яму й утоптує її. «Я бачив хлопця», каже він братам, «і більш нічого». Мати вам платить." },
+    "part": { "en": "The boy comes out at last, blue with cold and very proud of the turnip he kept. It took far longer than it should have, and the brothers heard enough to talk about at the next court day. The mother scrapes together a little for you.", "uk": "Хлопець таки вилазить, синій від холоду й дуже гордий своєю ріпою. Тривало це куди довше, ніж мало б, і брати почули досить, щоб було що розповісти на найближчому суді. Мати платить вам, скільки може." },
+    "fail": { "en": "The wall goes before you are through. In the end the neighbour drags the boy out by the collar with his bare hands, both of them black with mud, and in the confusion the brothers get their paper signed. The mother is too busy weeping to pay anyone, and the neighbour will not look at you.", "uk": "Стіна обвалюється раніше, ніж ви прокопуєтеся. Зрештою сусід голими руками витягає хлопця за комір, обидва чорні від болота, а брати під шумок таки дістають підпис. Мати так плаче, що їй не до плати, а сусід на вас і не дивиться." },
+    "dark": { "en": "You put your mark on the paper as witnesses, and the brothers pay you for it. Then they dig, cheerfully, and the boy is out by noon. The paper goes into the elder brother's shirt. The mother does not thank you, and nor does the neighbour.", "uk": "Ви ставите на папері свій знак як свідки, і брати вам за це платять. Тоді весело копають, і до обіду хлопець уже нагорі. Папір старший ховає за пазуху. Мати вам не дякує, сусід теж." },
+    "refused": { "en": "You leave them with their fence. Behind you two spades go on scraping, one on each side of it.", "uk": "Ви лишаєте їх із їхнім тином. Позаду шкребуть два заступи, по один бік і по другий." }
+  }
+}

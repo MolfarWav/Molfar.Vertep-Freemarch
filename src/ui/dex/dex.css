@@ -5,27 +5,27 @@
 .dx-head h2 { margin: 0; }
 .dx-sub { margin: 0; }
 .dx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.dx-note { font-size: 13px; color: var(--ink-2, var(--ink)); }
+.dx-note { font-size: var(--fs-m); color: var(--ink-2, var(--ink)); }
 .dx-body { display: grid; grid-template-columns: 150px 240px 1fr; gap: 10px; min-height: 0; flex: 1; overflow: hidden; }
 .dx-kinds { display: flex; flex-direction: column; gap: 4px; overflow: auto; }
-.dx-kinds button { display: flex; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.dx-kinds button { display: flex; justify-content: space-between; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); font: inherit; font-size: var(--fs-m); cursor: pointer; text-align: left; }
 .dx-kinds button.on, .dx-list button.on { border-color: var(--accent, #e8b65a); background: var(--hover); }
 .dx-list { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
 .dx-list ul { list-style: none; margin: 0; padding: 0; overflow: auto; display: flex; flex-direction: column; gap: 3px; }
-.dx-list button { width: 100%; display: flex; justify-content: space-between; gap: 6px; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
+.dx-list button { width: 100%; display: flex; justify-content: space-between; gap: 6px; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: var(--fs-m); cursor: pointer; text-align: left; }
 .dx-list button:hover { background: var(--hover); }
-.dx-list em { font-style: normal; font-size: 11px; opacity: 0.75; }
+.dx-list em { font-style: normal; font-size: var(--fs-s); opacity: 0.75; }
 .dx-entry { overflow: auto; padding-right: 4px; }
 .dx-entry h3 { margin: 0 0 2px; }
-.dx-fields { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 8px 0; font-size: 13px; }
+.dx-fields { display: grid; grid-template-columns: max-content 1fr; gap: 3px 12px; margin: 8px 0; font-size: var(--fs-m); }
 .dx-fields > div { display: contents; }
 .dx-fields dt { font-family: ui-monospace, monospace; opacity: 0.75; }
 .dx-fields dd { margin: 0; overflow-wrap: anywhere; }
 .dx-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .dx-form { display: flex; flex-direction: column; gap: 8px; }
-.dx-form label, .dx-form fieldset { display: flex; flex-direction: column; gap: 4px; font-size: 13px; border: 0; padding: 0; margin: 0; }
+.dx-form label, .dx-form fieldset { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-m); border: 0; padding: 0; margin: 0; }
 .dx-form input, .dx-form textarea { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); font: inherit; }
-.dx-json { font-family: ui-monospace, monospace; font-size: 12px; }
+.dx-json { font-family: ui-monospace, monospace; font-size: var(--fs-s); }
 .dx-bad { color: var(--danger, #c0392b); margin: 0; }
 @media (max-width: 760px) {
   .dx { width: 100%; max-height: none; }

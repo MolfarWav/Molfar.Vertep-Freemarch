@@ -1,0 +1,159 @@
+{
+  "id": "the-ploughshares-missing",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Ploughs without shares", "uk": "Плуги без лемешів" },
+  "asker": { "en": "A farmer with a useless plough", "uk": "Хлібороб із пустим плугом" },
+  "trouble": {
+    "en": "In one night every ploughshare in the village was taken off its plough, mine too, from under my own porch. The fields will not wait. Find who took them and bring them back, or next year we eat bark.",
+    "uk": "За одну ніч із кожного плуга в селі зняли леміш, і з мого теж, просто з-під власного ґанку. А поле не чекатиме. Знайдіть, хто взяв, і поверніть, бо наступного року їстимемо кору."
+  },
+  "truth": {
+    "en": "The young men took the shares to the smith, who forged them into spearheads for a raid on the next village over an old quarrel about a meadow. The smith did it for drink and is sick about it now.",
+    "uk": "Леміші забрали молоді хлопці й віднесли ковалеві, а той за випивку перекував їх на списи для набігу на сусіднє село через давню сварку за луку. Тепер коваля від того аж верне."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In every yard a plough stands with its nose cut off: the share unbolted neatly, by someone who knew how. No cart tracks, no strangers seen. The farmer shows you the bolts, laid in a tidy heap on each plough's beam, as if the thief had been taught manners.",
+        "uk": "У кожному дворі стоїть плуг без носа: леміш акуратно відкручено, і робив це хтось, хто знав як. Ні слідів воза, ні чужих людей. Хлібороб показує вам болти, складені охайною купкою на гряділі кожного плуга, ніби злодія вчили чемності."
+      },
+      "options": [
+        {
+          "label": { "en": "Go round the yards and see what is gone", "uk": "Обійти двори й подивитися, чого бракує" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Every share in the village and nothing else: not a sickle, not a hen. And in the yards with grown sons, the bolts are stacked in exactly the same way.", "uk": "Усі леміші в селі, і більш нічого: ні серпа, ні курки. А в дворах, де є дорослі сини, болти складено геть однаково." },
+          "bad": { "en": "By the tenth yard every dog in the village knows you and has an opinion about your ankles.", "uk": "На десятому дворі вже кожен пес у селі вас знає й має свою думку про ваші литки." }
+        },
+        {
+          "label": { "en": "Ask the smith whether new shares can be made", "uk": "Спитати коваля, чи можна викувати нові леміші" },
+          "approach": "haggling", "stake": "standing", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Not for weeks, says the smith, he has no iron. He says it too fast, and his forge is warmer than an idle forge has any right to be.", "uk": "Хіба за кілька тижнів, каже коваль, заліза нема. Каже це надто швидко, а горно в нього тепліше, ніж годилося б горну без роботи." },
+          "bad": { "en": "He names a price for new shares that makes the farmer sit down on the anvil block.", "uk": "Він називає за нові леміші таку ціну, що хлібороб сідає просто на ковадельний пень." }
+        },
+        { "label": { "en": "Tell them to borrow ploughs elsewhere", "uk": "Порадити позичити плуги деінде" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "You come back to the smithy when the smith has stepped out. The forge is banked but not cold. Under a heap of charcoal something long shows a curved edge that a ploughman would know anywhere.",
+        "uk": "Ви повертаєтеся до кузні, коли коваль кудись вийшов. Горно пригасле, але не холодне. З-під купи вугілля стирчить щось довге, і на ньому вигнутий край, який кожен орач упізнав би де завгодно."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig through the charcoal quietly", "uk": "Тихенько розгорнути вугілля" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Wrapped in sacking under the charcoal: a dozen spearheads, new and ugly, and every one still showing the curve of a ploughshare.", "uk": "Під вугіллям, у мішковині: з дюжину наконечників для списів, нових і грубих, і на кожному ще видно вигин лемеша." },
+          "bad": { "en": "You knock over the quench tub, and the hiss brings the smith's wife running with a poker.", "uk": "Ви перекидаєте діжку з водою, і на сичання прибігає ковалиха з кочергою." }
+        },
+        {
+          "label": { "en": "Wait for the smith and ask him outright", "uk": "Дочекатися коваля й спитати прямо" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "closed",
+          "good": { "en": "He does not even pretend. He sits on his own anvil and says he was drunk, and they paid in drink, and he has not slept since.", "uk": "Він навіть не викручується. Сідає на власне ковадло й каже, що був п'яний, що платили йому випивкою і що відтоді він не спить." },
+          "bad": { "en": "He says a smith's forge is a smith's business and shows you the door with a pair of tongs.", "uk": "Він каже, що кузня то ковалева справа, і показує вам на двері кліщами." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "At the tavern the young men of the village sit at one table and go quiet as you come in. The old men sit at another and talk loudly about the next village over, and a meadow by the willows it took from them in their grandfathers' day.",
+        "uk": "У корчмі молоді хлопці з села сидять за одним столом і замовкають, щойно ви заходите. Старі сидять за другим і голосно говорять про сусіднє село та луку біля верб, яку те село відібрало в них іще за дідів."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand the young men a round", "uk": "Почастувати хлопців" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "They drink your beer and say nothing about shares. But the loudest one asks, too casually, how far you reckon it is to the willows.", "uk": "Вони п'ють ваше пиво й про леміші ні пари з вуст. Але найгучніший надто байдуже питає, як ви гадаєте, чи далеко звідси до верб." }
+        },
+        {
+          "label": { "en": "Ask the old men about the meadow", "uk": "Розпитати старих про луку" },
+          "approach": "lore", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "Taken by a lawsuit nobody won fairly. Every few years the young men here swear to take it back. This year, the old men notice, they have been very quiet about it.", "uk": "Відсудили її нечесно, це всі знають. Що кілька років тутешні хлопці клянуться її повернути. А цього року, помічають старі, щось вони дуже мовчать." },
+          "bad": { "en": "The old men tell you the whole lawsuit, witness by witness, and the young men slip out during the third witness.", "uk": "Старі розповідають вам увесь позов, свідка за свідком, і на третьому свідкові хлопці тихенько виходять." }
+        },
+        {
+          "label": { "en": "Watch who slips out first", "uk": "Простежити, хто вийде першим" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The loudest one, and straight to the smithy, where the forge is lit though the smith is said to have no iron.", "uk": "Найгучніший, і просто до кузні, де горить горно, хоч у коваля, кажуть, і заліза нема." },
+          "bad": { "en": "You slip out after him, and find the whole table waiting outside to ask where you are going.", "uk": "Ви виходите слідом і бачите, що весь стіл чекає надворі й питає, куди це ви." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The herd boy comes running: the young men are gathering behind the threshing floor with poles and sacks, and they are not heading for the fields. The farmer sits down heavily. His own son is among them.",
+        "uk": "Прибігає підпасок: хлопці збираються за токовищем із жердинами й мішками, і йдуть вони не в поле. Хлібороб важко сідає. Його син серед них."
+      },
+      "options": [
+        {
+          "label": { "en": "Get there before they set off", "uk": "Устигнути туди, поки вони не рушили" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You cut across the gardens and come out in front of them, between the poles and the road. They stop, because you are in the way.", "uk": "Ви йдете навпростець городами й виходите просто перед ними, між жердинами й дорогою. Вони зупиняються, бо ви на заваді." },
+          "bad": { "en": "A garden fence goes over with you on it. By the time you are up, they are mustering and have seen you coming.", "uk": "Тин на городі валиться разом із вами. Поки ви підводитеся, вони вже шикуються й бачили, як ви бігли." }
+        },
+        {
+          "label": { "en": "Take the farmer's son aside", "uk": "Відвести хліборобового сина вбік" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "He listens with his jaw set. But when you ask who ploughs his father's field if he comes back without an arm, he stops setting it.", "uk": "Він слухає, зціпивши зуби. Та коли ви питаєте, хто оратиме батькове поле, як він повернеться без руки, зуби в нього розтискаються." },
+          "bad": { "en": "He says you are not from here and do not know about the meadow, and goes back to his friends louder than before.", "uk": "Він каже, що ви не тутешні й про луку не знаєте, і вертається до своїх, гомонячи ще гучніше." }
+        },
+        {
+          "label": { "en": "Tell the farmer what you found", "uk": "Розповісти хліборобові, що ви знайшли" },
+          "needs": "truth", "stake": "time", "gives": "deal",
+          "good": { "en": "He listens, takes off his cap, puts it back, and says he will stand with you. A father in front is harder to walk past than a stranger.", "uk": "Він слухає, знімає шапку, надіває назад і каже, що стане поруч із вами. Повз батька пройти важче, ніж повз чужих." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Behind the threshing floor stand a dozen young men with poles, and on the poles, new spearheads. The smith hangs about at the back, sober and miserable. The loudest of them says the meadow is theirs by right and the ploughs can wait one more day.",
+        "uk": "За токовищем стоїть з дюжину хлопців із жердинами, а на жердинах нові наконечники. Коваль тиняється позаду, тверезий і нещасний. Найгучніший каже, що лука їхня по праву, а плуги почекають ще день."
+      },
+      "options": [
+        {
+          "label": { "en": "Call on the smith, in front of them all", "uk": "Звернутися до коваля при всіх" },
+          "approach": "leadership", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "The smith says it aloud: those were their fathers' shares, and he can beat them back if they let him. Two of the young men lower their poles.", "uk": "Коваль каже вголос: то були леміші їхніх батьків, і він може перекувати їх назад, якщо дадуть. Двоє хлопців опускають жердини." },
+          "bad": { "en": "The smith looks at his boots, and the loudest one laughs at him, and at you.", "uk": "Коваль дивиться собі на чоботи, а найгучніший сміється з нього, і з вас теж." }
+        },
+        {
+          "label": { "en": "Stand in the gap with arms folded", "uk": "Стати в проході, склавши руки" },
+          "approach": "intimidation", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Nobody wants to be first to push past. The longer they stand, the heavier the poles get, and you can see them feel it.", "uk": "Ніхто не хоче першим протискатися повз вас. Що довше вони стоять, то важчі жердини, і видно, що вони це відчувають." },
+          "bad": { "en": "One of them is less patient. A pole butt catches you in the ribs, and they laugh, though not all of them.", "uk": "Одному з них терпцю бракує. Кінець жердини б'є вас під ребра, і вони сміються, хоч і не всі." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The young men waver, poles in hand, and look at one another. The smith has gone back to stoke his forge, and its glow shows between the barns. The meadow is a long walk away; the fields are right here, and so are their fathers.",
+      "uk": "Хлопці вагаються з жердинами в руках і переглядаються. Коваль пішов розпалювати горно, і між клунями видно його відсвіт. До луки далеко йти, а поле ось воно, і батьки теж тут."
+    },
+    "options": [
+      { "label": { "en": "Talk them into the forge, not the meadow", "uk": "Умовити їх іти до кузні, а не на луку" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Take the poles off them one by one", "uk": "Забрати в них жердини по одній" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Strike a deal: half the iron back now", "uk": "Домовитися: половину заліза віддати зараз" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The spearheads go back into the fire one by one and come out as ploughshares, a little thinner than before. The young men work the bellows themselves, which is punishment enough. The village pays you, and the next village never learns how close it came.",
+      "uk": "Наконечники один за одним повертаються у вогонь і виходять звідти лемешами, трохи тоншими, ніж були. Міхи хлопці роздмухують самі, і це вже досить кари. Село вам платить, а сусіднє так ніколи й не дізнається, як близько воно було до біди."
+    },
+    "part": {
+      "en": "Some of the iron comes back as shares, and some stays hidden in somebody's thatch for another year. Most of the ploughs go out. The village pays you what it can and keeps a nervous eye on its young men.",
+      "uk": "Частина заліза повертається лемешами, а частина лишається захована в чиїйсь стрісі ще на рік. Більшість плугів таки виходить у поле. Село платить вам, скільки може, і нервово наглядає за своїми хлопцями."
+    },
+    "fail": {
+      "en": "They go anyway, across the fields with their poles, and come back with bloody noses, no meadow and fewer spearheads than they took. The shares are lost for good, and the village has nothing for you but blame.",
+      "uk": "Вони таки йдуть полями зі своїми жердинами й вертаються з розбитими носами, без луки й без половини наконечників. Леміші пропали навіки, а в села для вас нічого, крім докорів."
+    },
+    "refused": {
+      "en": "The farmer goes from yard to yard to borrow a spade. Somewhere behind the threshing floor, somebody is sharpening something.",
+      "uk": "Хлібороб іде від двору до двору позичати заступ. А десь за токовищем хтось щось гострить."
+    }
+  }
+}

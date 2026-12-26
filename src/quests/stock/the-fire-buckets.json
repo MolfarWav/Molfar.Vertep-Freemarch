@@ -1,0 +1,81 @@
+{
+  "id": "the-fire-buckets",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "Fire buckets at first light", "uk": "Пожежні відра вдосвіта" },
+  "asker": { "en": "A new well keeper", "uk": "Новий доглядач криниці" },
+  "trouble": {
+    "en": "Every morning at first light the fire buckets are gone from the rack by the well. By noon they hang there again, wet. Tomorrow at first light the lord's man comes to count them, and an empty rack is a fine out of my pay.",
+    "uk": "Щоранку вдосвіта пожежні відра зникають зі стійки біля криниці. До полудня вони знову висять на місці, мокрі. А завтра вдосвіта прийде панський прикажчик їх лічити, і за порожню стійку штраф вирахують із моєї платні."
+  },
+  "truth": {
+    "en": "By old custom the fishwives borrow the buckets at first light to keep the night's catch alive, and bring them back by noon. The old keeper allowed it and never told the new one, who counts at dawn.",
+    "uk": "За давнім звичаєм рибні перекупки вдосвіта позичають відра, щоб нічний улов не поснув, і до полудня приносять їх назад. Старий доглядач це дозволяв і не сказав новому, а той лічить саме вдосвіта."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "By the well stands a long red rack with a peg for every fire bucket, and every bucket hangs in its place, a little damp. The young keeper counts them for you twice. Last night he sat up to watch, fell asleep, and woke to an empty rack. The old keeper, he says, lives down the lane and only laughs at him.",
+        "uk": "Біля криниці стоїть довга червона стійка з кілком для кожного пожежного відра, і всі відра висять на своїх місцях, трохи вогкі. Молодий доглядач двічі перелічує їх для вас. Минулої ночі він сів чатувати, заснув і прокинувся перед порожньою стійкою. А старий доглядач, каже, живе в кінці провулка й тільки з нього сміється."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the buckets over", "uk": "Оглянути відра" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "A few silver scales are stuck to the bottom of one bucket, and two more smell of river weed. Whatever the buckets do at dawn, it is wet work.", "uk": "До дна одного відра прилипло кілька сріблястих лусочок, а ще два пахнуть річковою травою. Хоч що там відра роблять удосвіта, робота ця мокра." },
+          "bad": { "en": "You find damp, a spider and a dent from some old fire. The keeper looks at you hopefully, then less so.", "uk": "Ви знаходите вогкість, павука й вм'ятину з якоїсь давньої пожежі. Доглядач дивиться на вас із надією, а тоді вже не дуже." }
+        },
+        {
+          "label": { "en": "Call on the old keeper down the lane", "uk": "Навідати старого доглядача в кінці провулка" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The old man sees nothing strange in it. He mutters: “Of course they are gone at dawn. Where else would a bucket be at dawn?” Then he falls asleep in his chair.", "uk": "Старий не бачить у цьому нічого дивного. Він бурмоче: «Звісно, вдосвіта їх нема. А де ж іще бути відру вдосвіта?» І засинає у своєму кріслі." },
+          "bad": { "en": "He takes you for the lord's men, come about his old accounts, and shuts the door. Through it he shouts that in his day every bucket was in place.", "uk": "Він вважає вас панськими людьми, що прийшли по його старі рахунки, і зачиняє двері. Уже з-за них кричить, що за нього всі відра були на місці." }
+        },
+        { "label": { "en": "Leave the keeper to his counting", "uk": "Лишити доглядача з його лічбою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You keep watch by the well with the keeper until first light. Out of the lane that runs down to the river come women with baskets on their hips, quick and quiet. Each one lifts two buckets off the rack as if from her own shelf, and none of them looks round.",
+        "uk": "Ви чатуєте біля криниці разом із доглядачем аж до світанку. З провулка, що збігає до річки, виходять жінки з кошиками на боці, швидко й тихо. Кожна знімає зі стійки два відра, ніби з власної полиці, і жодна не озирається."
+      },
+      "options": [
+        {
+          "label": { "en": "Step out and ask what they think they are doing", "uk": "Вийти й спитати, що це вони роблять" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The eldest puts her fists on her hips. Buckets for the fish since the well was dug: the catch keeps alive in them till market, back by noon. “The old one knew,” she says.", "uk": "Найстарша впирає руки в боки. Відра під рибу, відколи стоїть криниця: улов живе в них до торгу, а до полудня вони вже на місці. «Старий знав», каже вона." },
+          "bad": { "en": "The women scatter down the lane with the buckets, like geese from a dog. From somewhere a voice calls after you that you are the lord's sniffers.", "uk": "Жінки з відрами розбігаються провулком, як гуси від собаки. Звідкілясь вам услід гукають, що ви панські нюхачі." }
+        },
+        {
+          "label": { "en": "Follow them down to the river", "uk": "Піти за ними до річки" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "At the landing the boats are in, and the night's catch goes splashing from the nets into the buckets, under fresh water. Lined up on the planks, the buckets wait for the market.", "uk": "Біля пристані вже стоять човни, і нічний улов із хлюпотом летить із сітей у відра, під свіжу воду. Відра вишикувалися на кладці й чекають на торг." },
+          "bad": { "en": "The landing planks are slimy: you bark a shin and go into the river up to the knee. The women hear the splash, laugh and hurry on.", "uk": "Кладка біля пристані слизька: ви обдираєте гомілку й зісковзуєте в річку по коліна. Жінки чують плюскіт, сміються й поспішають далі." }
+        },
+        {
+          "label": { "en": "Tell the women the old keeper sent you", "uk": "Сказати жінкам, що вас прислав старий доглядач" },
+          "stake": "time", "gives": "ally", "needs": "heard",
+          "good": { "en": "The women soften at once. The old man never minded, they say, and got a fish now and then for it. They are sorry for the new one: nobody thought to tell him.", "uk": "Жінки одразу м'якшають. Старий, кажуть, ніколи не перечив, а за це мав часом рибину. Новенького їм шкода: ніхто й не подумав йому сказати." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Up the road comes the lord's man with his tally stick, early and pleased with himself, and the red rack stands empty. The buckets are down at the river with fish in them and the fishwives beside them, and the keeper looks at you as white as a fresh wall.",
+      "uk": "Дорогою вже йде панський прикажчик із биркою, ранній і вдоволений собою, а червона стійка стоїть порожня. Відра з рибою внизу на річці, перекупки біля них, а доглядач дивиться на вас білий, як свіжопобілена стіна."
+    },
+    "options": [
+      { "label": { "en": "Get the fishwives to run the buckets back before the count", "uk": "Умовити перекупок бігцем принести відра до лічби" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Ask the lord's man to count at noon instead", "uk": "Попросити прикажчика полічити опівдні" }, "kind": "safe" },
+      { "label": { "en": "Tell the lord's man who takes the buckets", "uk": "Сказати прикажчикові, хто бере відра" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The lord's man counts every bucket on its peg, all of them full, and from some of them a fish looks back at him. He writes “in order” and leaves puzzled. The fishwives agree to borrow after the count from now on, and the keeper pays you out of his first wages.", "uk": "Прикажчик лічить усі відра на кілках, повні по вінця, а з деяких на нього ще й дивиться риба. Він пише «гаразд» і йде спантеличений. Перекупки погоджуються відтепер позичати відра після лічби, а доглядач платить вам із першої платні." },
+    "part": { "en": "The count does happen, late and sour. The buckets come back one by one, the last one dented, and the lord's man docks the keeper a few coins for it. The fishwives promise to mind the hour, and the keeper pays you a little from what is left.", "uk": "Лічба таки відбувається, пізно й кисло. Відра вертаються по одному, останнє з вм'ятиною, і прикажчик вираховує за нього з доглядача кілька монет. Перекупки обіцяють пильнувати годину, а доглядач дає вам трохи з того, що лишилося." },
+    "fail": { "en": "The lord's man finds an empty rack and writes a fine. In the shouting the fishwives and the keeper call each other thieves across the square, and at noon the buckets come back to nobody's thanks. Nobody pays you.", "uk": "Прикажчик бачить порожню стійку й записує штраф. У гаморі перекупки й доглядач через увесь майдан обзивають одне одного злодіями, а опівдні відра вертаються, і ніхто їм не радий. Вам ніхто не платить." },
+    "dark": { "en": "The lord's man fines the fishwives instead and gives you a coin for the word. The keeper keeps his pay. From now on nobody in the fish lane will sell you even a tail, and the keeper will not look at you either.", "uk": "Прикажчик штрафує перекупок замість доглядача й дає вам монету за підказку. Доглядач зберігає платню. Відтепер у рибному провулку вам не продадуть і хвоста, а доглядач на вас навіть не гляне." },
+    "refused": { "en": "Behind you the keeper settles by the rack with a lantern, sure that this time he will stay awake. By the look of him, he will not.", "uk": "За вашими спинами доглядач умощується біля стійки з ліхтарем, певний, що цього разу не засне. Судячи з вигляду, таки засне." }
+  }
+}

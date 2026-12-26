@@ -1,0 +1,79 @@
+{
+  "id": "the-stork-on-the-chimney",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "A nest on the chimney", "uk": "Гніздо на димарі" },
+  "asker": { "en": "A housewife with smoke-red eyes", "uk": "Господиня з червоними від диму очима" },
+  "trouble": {
+    "en": "A stork's nest sits right on our chimney, and the smoke comes back into the house. I cook in tears. My husband won't let anyone touch it: bad luck, he says. Come and talk sense into one of us.",
+    "uk": "Просто на нашому димарі лелече гніздо, і дим іде назад у хату. Я варю й плачу. Чоловік не дає його чіпати: каже, на біду. Прийдіть і втовкмачте розуму комусь із нас."
+  },
+  "truth": {
+    "en": "The husband built the nest's base himself, an old wheel on the chimney, to call storks, because storks are said to bring children. They have none, and he cannot bring himself to say it to her.",
+    "uk": "Основу гнізда чоловік змайстрував сам, старе колесо на димарі, щоб приманити лелек, бо кажуть, що лелеки приносять дітей. Дітей у них нема, а сказати їй про це він не наважується."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Smoke curls out of the windows and the door, everywhere but the chimney. On top of the chimney lies a heap of twigs as wide as a cart wheel, and nobody has seen a stork sit in it yet. The housewife wants it gone. Her husband, a cooper, planes a stave on the bench outside and does not look up.",
+        "uk": "Дим виходить із вікон і з дверей, звідусіль, тільки не з димаря. На димарі лежить купа хмизу завширшки з колесо від воза, і лелеки в ній поки ніхто не бачив. Господиня хоче, щоб гнізда не було. Її чоловік, бондар, сидить на лаві під хатою, стругає клепку й на дах не дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb up and look at the nest", "uk": "Вилізти на дах і роздивитися гніздо" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "Under the twigs lies an old cart wheel, fixed to the chimney with bright new nails. Storks are clever birds, but they don't use a hammer.", "uk": "Під хмизом лежить старе колесо від воза, прибите до димаря новенькими цвяхами. Лелеки птахи тямущі, але молотком не орудують." },
+          "bad": { "en": "The thatch gives under your foot. You come down a lot faster than you went up, with your arms full of twigs.", "uk": "Стріха провалюється під ногою. Униз ви спускаєтеся куди швидше, ніж лізли вгору, і з повними оберемками хмизу." }
+        },
+        {
+          "label": { "en": "Ask the cooper what kind of bad luck", "uk": "Спитати бондаря, яка ж то біда" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "A house with a stork on it is a lucky house, he says, and everyone knows what storks bring. Then he goes red and planes the stave much too hard.", "uk": "Хата, на якій лелека, щаслива хата, каже він, а що лелеки приносять, усі знають. Тоді червоніє й так налягає на рубанок, що клепка аж тріщить." },
+          "bad": { "en": "“Luck is not for talking about,” he says, and takes his stave into the barn. The door shuts with a bang.", "uk": "«Про долю не базікають», каже він і забирає клепку в клуню. Двері грюкають." }
+        },
+        { "label": { "en": "Leave them to their smoke", "uk": "Лишити їх із їхнім димом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside, the housewife opens every shutter and fans the smoke out with her apron. The house is tidy and quiet. Across the lane the neighbours' yard is full of children and noise. She watches them for a moment, then says she only wants a chimney that draws, nothing more.",
+        "uk": "У хаті господиня відчиняє всі віконниці й вимахує дим фартухом. Хата чепурна й тиха. Через вулицю в сусідському дворі повно дітей і галасу. Вона якусь хвилю дивиться туди, тоді каже, що хоче тільки, аби димар тягнув, і більше нічого."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her what the old wives say about storks", "uk": "Спитати, що старі баби кажуть про лелек" },
+          "approach": "rites", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "“That they bring children,” she says, and stops fanning. She looks up at the roof, then at the barn door, then at you, and sits down on the bench.", "uk": "«Що вони дітей приносять», каже вона й перестає махати фартухом. Дивиться на дах, тоді на двері клуні, тоді на вас, і сідає на лаву." },
+          "bad": { "en": "“Old nonsense,” she says, so sharply that you drop the subject and help with the shutters instead.", "uk": "«Бабські дурниці», відрубує вона так, що ви мовчки беретеся допомагати з віконницями." }
+        },
+        {
+          "label": { "en": "Shift the nest to the edge of the chimney", "uk": "Зсунути гніздо на край димаря, не скидаючи" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "You set the wheel on pegs at the edge of the chimney. The smoke finds its way up, and the nest stays. The cooper watches from below and says nothing, which from him is thanks.", "uk": "Ви ставите колесо на два кілки з краю димаря. Дим знаходить дорогу вгору, а гніздо лишається. Бондар дивиться знизу й мовчить, а від нього це вже подяка." }
+        },
+        {
+          "label": { "en": "Show the cooper the new nails", "uk": "Показати бондареві новенькі цвяхи" },
+          "approach": "oratory", "stake": "time", "gives": "honest", "risks": "rift", "needs": "clue",
+          "good": { "en": "He turns a nail over in his fingers for a long time. “Storks don't come to a bare chimney,” he says at last. “You have to ask them.” He doesn't say what for.", "uk": "Він довго крутить цвях у пальцях. «На голий димар лелека не сяде», каже нарешті. «Її треба покликати». Навіщо кликав, він не каже." },
+          "bad": { "en": "He says the nails were always there, and his ears go red and say otherwise. He won't talk to you any more today.", "uk": "Він каже, що цвяхи там були завжди, а вуха в нього червоніють і кажуть інше. Більше він сьогодні з вами не розмовляє." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cooper puts down his plane, the housewife comes out of the house, and they stand in the yard a few steps apart, both looking at the roof instead of each other. There is something to be said here, and neither of them is going to start.",
+      "uk": "Бондар відкладає рубанок, господиня виходить із хати, і обоє стоять посеред двору за кілька кроків одне від одного й дивляться на дах, а не одне на одного. Тут є що сказати, але ніхто з них першим не почне."
+    },
+    "options": [
+      { "label": { "en": "Get him to tell her why the nest matters", "uk": "Домогтися, щоб він сам сказав їй, чого так тримається гнізда" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Raise the flue with a clay pipe and let them be", "uk": "Надставити димар глиняною трубою й дати їм спокій" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He says it to his boots, badly, in a few words. She laughs, then cries a little, then sends him up the ladder to make the nest so it doesn't smoke. They pay you at the gate, both at once, and argue over who gives more.", "uk": "Він каже це, дивлячись у свої чоботи, незграбно, кількома словами. Вона сміється, тоді трохи плаче, тоді жене його драбиною на дах, щоб переробив гніздо й воно не диміло. Біля воріт вам платять обоє водночас і ще сперечаються, хто дасть більше." },
+    "part": { "en": "The chimney draws again and the nest stays where it is. Whatever the cooper wanted from it, he keeps to himself. The housewife pays you a little and leaves the shutters open all the same.", "uk": "Димар знову тягне, а гніздо лишається на місці. Чого бондар від нього хотів, він так і тримає при собі. Господиня трохи вам платить і віконниці все одно не зачиняє." },
+    "fail": { "en": "The words come out wrong. He shouts that it is his house and his luck, she shouts that it is her kitchen, and you walk away with smoke in your clothes and nothing in your purse.", "uk": "Слова виходять не ті. Він кричить, що це його хата і його доля, вона кричить, що це її піч, а ви йдете геть із димом в одежі й порожнім гаманцем." },
+    "refused": { "en": "Behind you somebody coughs, somebody bangs a barn door, and the twigs on the chimney go on smoking quietly.", "uk": "Позаду хтось кашляє, хтось грюкає дверима клуні, а хмиз на димарі собі тихенько димить." }
+  }
+}

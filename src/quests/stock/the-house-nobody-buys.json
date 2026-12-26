@@ -1,0 +1,154 @@
+{
+  "id": "the-house-nobody-buys",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The house nobody buys", "uk": "Хата, яку ніхто не купує" },
+  "asker": { "en": "A cooper with four children", "uk": "Бондар із чотирма дітьми" },
+  "trouble": {
+    "en": "There is a fine house for sale here for next to nothing, because they say it is cursed: doors slam, someone sobs at night, buyers run off. I have four children and little money. Find out if it is a curse or a cheat. I pay either way.",
+    "uk": "Тут продають добру хату майже задарма, бо, кажуть, вона проклята: двері гупають, хтось уночі ридає, покупці тікають. У мене четверо дітей і мало грошей. Дізнайтеся, прокляття то чи ошуканство. Заплачу так і так."
+  },
+  "truth": {
+    "en": "The dead owners' old nurse lives hidden in the attic and frightens buyers away. She raised their children and buried them both; the heirs in the town have forgotten she exists, and she has nowhere else to go.",
+    "uk": "На горищі потай живе стара нянька покійних господарів і лякає покупців. Вона виростила їхніх дітей і поховала обох хазяїв, а спадкоємці в місті про неї забули, і подітися їй нікуди."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The house stands at the end of the street: sound roof, sound walls, shutters closed. The neighbours cross the road rather than walk past it. The cooper turns over in his hands the key the heirs' agent left with the elder, as if it might bite.",
+        "uk": "Хата стоїть у кінці вулиці: дах цілий, стіни цілі, віконниці зачинені. Сусіди переходять на другий бік, аби тільки не йти повз неї. Бондар крутить у руках ключа, якого повірений спадкоємців лишив у старости, так, наче той може вкусити."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the neighbours what they have heard", "uk": "Розпитати сусідів, що вони чули" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "Doors banging with no wind, sobbing, a candle moving behind the shutters. One old man says he once heard a lullaby, the one the old nurse used to sing, and spits over his shoulder.", "uk": "Двері грюкають без вітру, хтось схлипує, за віконницями блукає свічка. Один дід каже, що якось чув колискову, ту, яку колись співала стара нянька, і спльовує через плече." },
+          "bad": { "en": "Each neighbour tells you a worse story than the last, and none of them has been closer than the gate.", "uk": "Кожен сусід розповідає страшнішу історію, ніж попередній, і жоден не підходив ближче за хвіртку." }
+        },
+        {
+          "label": { "en": "Walk all the way round the house", "uk": "Обійти хату довкола" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The weeds by the back door are trodden into a path. Under the attic window somebody empties a pot, and not long ago.", "uk": "Бур'ян біля задніх дверей утоптаний у стежку. Під горищним віконцем хтось виливає нічного горщика, і то недавно." },
+          "bad": { "en": "The nettles behind the house are taller than you are and fond of company.", "uk": "Кропива за хатою вища за вас і дуже любить товариство." }
+        },
+        { "label": { "en": "Tell him to buy a house with no stories", "uk": "Порадити купити хату без історій" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside, the house is cleaner than an empty house should be: no dust on the table, no cobwebs on the stair rail. The kitchen hearth is cold, but someone has burned a little in it lately and swept round it.",
+        "uk": "Усередині чистіше, ніж буває в порожній хаті: на столі ні порошинки, на поруччі сходів ні павутинки. Піч у кухні холодна, але в ній недавно щось палили, і довкола хтось підмів."
+      },
+      "options": [
+        {
+          "label": { "en": "Track whoever walks here", "uk": "Вистежити, хто тут ходить" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Small feet in old felt slippers, always the same path: kitchen, stairs, landing, and up to a hatch in the ceiling with the ladder pulled up behind it.", "uk": "Маленькі ноги в старих повстяних капцях, і щоразу та сама стежка: кухня, сходи, сходовий майданчик і вгору, до ляди в стелі, а драбину втягнуто за собою." },
+          "bad": { "en": "Whoever it is sweeps behind them. You find a great many broom marks and nothing else.", "uk": "Хоч хто то, а замітає за собою. Ви знаходите безліч слідів віника, і більш нічого." }
+        },
+        {
+          "label": { "en": "Leave bread and salt for the house spirit", "uk": "Лишити хліб і сіль для домовика" },
+          "approach": "rites", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "The bread is gone when you look again; the salt is not, and the crumbs lead up the stairs. House spirits, as everyone knows, do not leave crumbs.", "uk": "Коли ви знову зазираєте, хліба нема, сіль лишилася, а крихти ведуть сходами нагору. Домовики, як відомо, крихт не лишають." },
+          "bad": { "en": "Nobody touches the bread. But something upstairs gives a long, thin, very human sniff.", "uk": "Хліба ніхто не чіпає. Але нагорі щось довго, тонко й дуже по-людськи шморгає носом." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Upstairs a door slams, hard enough to shake the cups on the shelf, and from somewhere above the ceiling comes a long, wavering wail. Out in the yard the cooper backs away all the way to the gate.",
+        "uk": "Нагорі гупають двері, аж чашки на полиці дзенькають, а десь над стелею здіймається довге, тремтливе виття. Надворі бондар задкує аж до самої хвіртки."
+      },
+      "options": [
+        {
+          "label": { "en": "Call up that you mean no harm", "uk": "Гукнути вгору, що ви не зі злом" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "The wail stops in the middle. A long silence, and then a voice, old and cracked: “Then go away and mean it somewhere else.”", "uk": "Виття уривається на півслові. Довга тиша, а тоді голос, старий і надтріснутий: «То й несіть своє добро деінде»." },
+          "bad": { "en": "The wail doubles, and a second door slams, as if the house had heard you and disagreed.", "uk": "Виття стає вдвічі гучнішим, і гупають ще одні двері, наче хата вас почула й не погодилася." }
+        },
+        {
+          "label": { "en": "Wail back, louder", "uk": "Завити у відповідь, ще гучніше" },
+          "approach": "intimidation", "stake": "wound", "gives": "opened", "risks": "closed",
+          "good": { "en": "Silence. Then, very small, from above the ceiling: “That is not how it goes.”", "uk": "Тиша. А тоді зовсім тихенько, з-над стелі: «Воно не так робиться»." },
+          "bad": { "en": "Something comes clattering down the stairs at your heads. It is a chamber pot, and luckily an empty one.", "uk": "Сходами вам на голови з гуркотом летить щось. Це нічний горщик, і, на щастя, порожній." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the landing a hatch in the ceiling is bolted from above. Up there someone breathes, quick and frightened, and will not answer any more.",
+        "uk": "На сходовому майданчику ляда в стелі засунута згори. Там, нагорі, хтось дихає, часто й налякано, і більше не озивається."
+      },
+      "options": [
+        {
+          "label": { "en": "Work the bolt open without breaking it", "uk": "Відсунути засув, нічого не зламавши" },
+          "approach": "thievery", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "A knife blade through the crack and the bolt slides. Above, a gasp, and an old woman in a shawl staring down at you with a rolling pin.", "uk": "Лезо ножа в шпарину, і засув відсувається. Нагорі хтось ахає, і на вас згори витріщається стара в хустці, з качалкою в руці." },
+          "bad": { "en": "The blade snaps. From above comes a muffled, satisfied snort.", "uk": "Лезо ламається. Згори чути приглушене, вдоволене пирхання." }
+        },
+        {
+          "label": { "en": "Sit on the stairs and wait it out", "uk": "Сісти на сходах і перечекати" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "It takes a long time. At last the bolt slides, and an old woman in a shawl looks down, with a candle in one hand and a rolling pin in the other.", "uk": "Чекати доводиться довго. Нарешті засув відсувається, і згори виглядає стара в хустці, зі свічкою в одній руці й качалкою в другій." }
+        },
+        {
+          "label": { "en": "Hum the old nurse's lullaby", "uk": "Замугикати нянину колискову" },
+          "needs": "heard", "stake": "time", "gives": "truth",
+          "good": { "en": "Halfway through the second verse the hatch opens, and an old voice finishes the song for you, weeping, and with the right words.", "uk": "На середині другого куплету ляда відчиняється, і старий голос доспівує за вас, плачучи, і вже з правильними словами." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end she comes down, because her candle is the last one she has. An old woman in a shawl, tiny, fierce. She nursed the owners' children, then the owners, and buried them; the heirs sold the cow and forgot the nurse. She looks at the cooper as at a bailiff.",
+        "uk": "Зрештою вона таки спускається, бо свічка в неї остання. Стара в хустці, маленька й люта. Вона виняньчила хазяйських дітей, потім доглядала самих хазяїв і поховала їх, а спадкоємці продали корову й забули про няньку. На бондаря вона дивиться, як на пристава."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the cooper and the nurse talking", "uk": "Розговорити бондаря з нянькою" },
+          "approach": "leadership", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "The cooper says his youngest still wets the bed and the eldest bites. The old woman says she has seen worse, much worse, and asks their names.", "uk": "Бондар каже, що найменше ще мочиться в ліжко, а найстарше кусається. Стара каже, що бачила й гірше, куди гірше, і питає, як їх звати." },
+          "bad": { "en": "The cooper says he cannot feed four children and a stranger. The old woman says nobody asked him to, and climbs halfway back up.", "uk": "Бондар каже, що не прогодує чотирьох дітей і ще й чужу людину. Стара відказує, що ніхто його не просить, і видирається назад до половини драбини." }
+        },
+        {
+          "label": { "en": "Read through the heirs' sale papers", "uk": "Переглянути папери спадкоємців про продаж" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "House, yard, cow shed and “contents”. Not a word about a nurse. The heirs, it seems, forgot her before they forgot the cow.", "uk": "Хата, двір, корівник і «все, що всередині». Про няньку ані слова. Спадкоємці, видно, забули про неї ще раніше, ніж про корову." },
+          "bad": { "en": "The agent writes so badly that you spend a long while on one word, which turns out to be “cow shed”.", "uk": "Повірений пише так кострубато, що ви довго мучитеся над одним словом, а воно врешті виявляється «корівником»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The cooper needs a house, and this one is cheap only while it is cursed. The old woman needs a corner, and this is the only corner she knows. The agent will come to the elder for an answer, and whatever you say will be what he hears.",
+      "uk": "Бондареві потрібна хата, а ця дешева, тільки поки проклята. Старій потрібен куток, а іншого кутка вона не знає. Повірений прийде до старости по відповідь, і що скажете ви, те він і почує."
+    },
+    "options": [
+      { "label": { "en": "Make them one household, nurse included", "uk": "Зробити з них одну родину, разом із нянькою" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Sell the agent the truth about his squatter", "uk": "Продати повіреному правду про непрохану жилицю" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The cooper buys the house cheap, curse and all, and the curse moves into the attic room with a proper bed and the children's mending. The neighbours still slow down at the gate, now to hear the lullaby. The cooper pays you as promised, and the old woman makes you eat a slice of pie she swears is not cursed.",
+      "uk": "Бондар купує хату дешево, разом із прокляттям, а прокляття перебирається в горищну кімнатку, де тепер справжнє ліжко й купа дитячого латання. Сусіди й далі спиняються біля хвіртки, але тепер щоб послухати колискову. Бондар платить вам, як обіцяв, а стара змушує вас з'їсти по шматку пирога й божиться, що він не проклятий."
+    },
+    "part": {
+      "en": "The cooper buys the house, and the old woman stays on in the attic on sufferance. They eat at separate tables and quarrel about the stove. It will do. The cooper pays you, though not all he meant to, since he is getting a nurse he did not ask for.",
+      "uk": "Бондар купує хату, а стара лишається на горищі, бо куди ж її подіти. Їдять вони за різними столами й сваряться за піч. Якось воно буде. Бондар платить вам трохи менше, ніж збирався, бо дістає ще й няньку, якої не просив."
+    },
+    "fail": {
+      "en": "The cooper takes fright after all, or the old woman does, and the house keeps its curse and loses its buyer. The cooper keeps his money and pays you none of it.",
+      "uk": "Зрештою злякався чи то бондар, чи то стара, і хата лишається з прокляттям, але без покупця. Бондар лишає свої гроші при собі й вам із них не дає нічого."
+    },
+    "dark": {
+      "en": "You tell the agent there is no curse, only an old squatter, and he pays you well for the word. The old woman is put out on the road with her shawl and her candle. The house sells within the week, and on that street you will not be sold so much as a cup of water.",
+      "uk": "Ви кажете повіреному, що ніякого прокляття нема, тільки стара, що живе там без дозволу, і він щедро платить за таку новину. Стару виставляють на шлях із хусткою й свічкою. Хату продають за тиждень, а на тій вулиці вам ніхто не продасть і кухля води."
+    },
+    "refused": {
+      "en": "The cooper puts the key in his pocket and stands looking at the house. Upstairs a shutter closes by itself.",
+      "uk": "Бондар ховає ключа в кишеню й стоїть, дивлячись на хату. Нагорі сама собою зачиняється віконниця."
+    }
+  }
+}

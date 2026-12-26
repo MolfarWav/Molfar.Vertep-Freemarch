@@ -1,0 +1,176 @@
+{
+  "id": "the-old-warhorse",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The old grey", "uk": "Старий сірий" },
+  "asker": { "en": "A stable lad's mother", "uk": "Мати стайничого" },
+  "trouble": {
+    "en": "My boy hid the lord's old warhorse, the one the steward ordered put down. Now the lord's men are turning the village upside down looking for it. If they find it, my boy loses his place and his back. Help us before they reach our shed.",
+    "uk": "Мій хлопець сховав панського старого бойового коня, якого управитель звелів забити. Тепер панські люди перевертають усе село догори дриґом. Знайдуть, то хлопець утратить і місце, і шкуру на спині. Поможіть, поки до нашої повітки не дійшли."
+  },
+  "truth": {
+    "en": "The steward ordered the old horse killed to sell its hide and shoes; it is old, not lame. The lord, away, loves that horse. His last letter, asking after it, lies unread with the old groom, who cannot read.",
+    "uk": "Управитель звелів забити старого коня, щоб продати шкуру й підкови, а кінь старий, але не кульгавий. Пан у від'їзді й коня любить. Його останній лист, де він питає про коня, лежить непрочитаний у старого конюха, бо той неписьменний."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The lord's men go from yard to yard poking haystacks with pikes. The stable lad's mother pulls you into her kitchen and whispers: her boy led the old warhorse away when the steward sent for the knacker. Where it is now, he will not tell even her.",
+        "uk": "Панські люди ходять від двору до двору й штрикають списами стоги. Мати стайничого затягає вас до себе на кухню й шепоче: її хлопець вивів старого бойового коня, щойно управитель послав по живодера. Де той кінь тепер, син не каже навіть їй."
+      },
+      "options": [
+        {
+          "label": { "en": "Find the boy before the lord's men do", "uk": "Знайти хлопця раніше за панських людей" },
+          "approach": "hunting", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Straw on the path, a boy's bare prints and a big shod hoof beside them, heading for the wood. You find the boy coming back alone, with an empty nosebag.", "uk": "Солома на стежці, босі хлоп'ячі сліди, а поруч велике підковане копито, і все до лісу. Хлопця ви перестрічаєте, коли він вертається сам, із порожньою торбою для вівса." },
+          "bad": { "en": "You track a trail very carefully across half the village and arrive at a cow, who is not the horse and does not know where it is.", "uk": "Ви старанно йдете по сліду через півсела й натрапляєте на корову, яка не кінь і де кінь, не знає." }
+        },
+        {
+          "label": { "en": "Ask the lord's men, idly, what they seek", "uk": "Знічев'я спитати панських людей, що шукають" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "An old horse gone lame and mad, they say, to be put down by the steward's order. The older one adds, quietly, that the lord rode it in two wars.", "uk": "Старого коня, що окульгав і сказився, кажуть, і управитель звелів його забити. Старший додає стиха, що пан на ньому дві війни проїздив." },
+          "bad": { "en": "The older one asks why strangers are so curious about a horse, and makes a point of remembering your faces.", "uk": "Старший питає, чого це чужі так цікавляться конем, і показово запам'ятовує ваші обличчя." }
+        },
+        { "label": { "en": "Say the lord's horse is the lord's business", "uk": "Сказати, що панський кінь то панська справа" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boy slips in by the back door with straw in his hair. He still will not say where the horse is, but he says why he took it: the steward wants its hide for the tanner and its shoes for the smith, and the old grey is not lame at all, only old.",
+        "uk": "Хлопець прослизає в задні двері, у волоссі солома. Де кінь, і далі не каже, зате каже, чого забрав: управителеві треба шкура для чинбаря й підкови для коваля, а старий сірий зовсім не кульгавий, просто старий."
+      },
+      "options": [
+        {
+          "label": { "en": "Swear to him you will not give it up", "uk": "Поклястися йому, що не видасте коня" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He looks at you a long time, the way the young look at grown people who promise things. Then he nods, once.", "uk": "Він довго дивиться на вас, як молоді дивляться на дорослих, коли ті щось обіцяють. А тоді киває, один раз." }
+        },
+        {
+          "label": { "en": "Have him take you to the horse", "uk": "Попросити, щоб повів вас до коня" },
+          "approach": "taming", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "In an old charcoal pit in the wood, a tall grey with a white face eats from the boy's hand and lets you run a palm down each leg. Old, yes. Lame, no.", "uk": "У старій вуглярській ямі в лісі високий сірий кінь із білою мордою їсть у хлопця з руки й дозволяє вам обмацати кожну ногу. Старий, так. Кульгавий, ні." },
+          "bad": { "en": "The old grey has been to war and does not like strangers at his flank. He tells you so with a hind hoof.", "uk": "Старий сірий бував на війні й не любить чужих біля боку. І каже вам про це задньою ногою." }
+        }
+      ]
+    },
+    {
+      "only_if": "clue",
+      "scene": {
+        "en": "On the way out of the wood the boy remembers something. The old groom at the manor cried when the order came. And a letter came from the lord after it, which the groom keeps under his pillow because nobody has read it to him.",
+        "uk": "Дорогою з лісу хлопець дещо згадує. Старий конюх у панському дворі плакав, коли прийшов той наказ. А потім прийшов лист від пана, і конюх тримає його під подушкою, бо ніхто йому того листа не прочитав."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip into the manor stables to the groom", "uk": "Пробратися на панську стайню до конюха" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "The groom will not let the letter out of his shaking hands, but lets you read it to him. The lord will be home soon, and asks first of all how the old grey is.", "uk": "Листа конюх із тремтячих рук не випускає, але дозволяє прочитати його вголос. Пан скоро буде вдома й першим ділом питає, як там старий сірий." },
+          "bad": { "en": "A yard dog takes you for thieves, and so does the cook, who has a ladle.", "uk": "Дворовий пес вважає вас злодіями, і куховарка теж, а в куховарки ополоник." }
+        },
+        {
+          "label": { "en": "Send the boy to fetch the letter", "uk": "Послати хлопця по листа" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He is back before long with the letter, sealed with the lord's seal and smelling of the groom's pipe. Nobody has opened it.", "uk": "Невдовзі він вертається з листом під панською печаткою, що тхне конюховою люлькою. Ніхто його не розпечатував." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lord's men reach the mother's yard. Their sergeant, a tired man, prods the shed with his pike and looks at the mother, at the boy, at you. Behind him rides the steward, fat and pleased, with the knacker on a mule.",
+        "uk": "Панські люди доходять до материного двору. Їхній десятник, утомлений чоловік, штрикає списом повітку й дивиться на матір, на хлопця, на вас. Слідом їде управитель, гладкий і вдоволений, а за ним живодер на мулі."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the search off the other way", "uk": "Спрямувати пошуки в інший бік" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "A grey horse by the ford at dawn, you say, heading downstream. The sergeant, who has no wish to find it, takes his men to the ford gladly.", "uk": "Сірого коня бачили на світанку біля броду, кажете ви, ішов униз за течією. Десятник, якому й самому не хочеться його знаходити, охоче веде людей до броду." },
+          "bad": { "en": "The steward has heard better lies from his own cook. He looks at you the way a man looks at a stain.", "uk": "Управитель чув кращу брехню від власної куховарки. Він дивиться на вас, як дивляться на пляму." }
+        },
+        {
+          "label": { "en": "Hand the sergeant the lord's letter", "uk": "Дати десятникові панського листа" },
+          "needs": "lead", "stake": "time", "gives": "truth",
+          "good": { "en": "The sergeant reads it slowly, moving his lips. The lord asks after the old grey first of all. The steward reaches for the letter a moment too late.", "uk": "Десятник читає поволі, ворушачи губами. Пан першим ділом питає про старого сірого. Управитель тягнеться по листа, але на мить запізно." }
+        },
+        {
+          "label": { "en": "Stand between the pike and the shed", "uk": "Стати між списом і повіткою" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "The sergeant would have to move you to search it, and he does not want to that badly. He writes the shed down as searched.", "uk": "Щоб обшукати повітку, десятникові довелося б вас посунути, а аж так йому не хочеться. Він записує повітку як обшукану." },
+          "bad": { "en": "The pike butt moves you anyway, and the shed turns out to hold only firewood and your dignity.", "uk": "Держак списа таки вас посуває, а в повітці виявляються тільки дрова й ваша гідність." }
+        }
+      ]
+    },
+    {
+      "only_if": "suspected",
+      "scene": {
+        "en": "The steward has not believed a word. He tells the sergeant to search your packs and then keep two men on your heels wherever you go, and the sergeant, sighing, does.",
+        "uk": "Управитель не повірив ані слову. Він велить десятникові обшукати ваші торби, а тоді приставити до вас двох людей, хоч куди ви підете, і десятник, зітхнувши, слухається."
+      },
+      "options": [
+        {
+          "label": { "en": "Lead your shadows on a long walk", "uk": "Поводити своїх тіней якнайдовше" },
+          "approach": "evasion", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Round the pond twice, through the nettles once, and back to the tavern, where your two shadows sit down and refuse to get up again.", "uk": "Двічі довкола ставка, раз через кропиву й назад до корчми, де ваші тіні сідають і більше вставати не хочуть." },
+          "bad": { "en": "They are better walkers than you, and sit on your bench when you stop, looking fresh.", "uk": "Ходять вони краще за вас, а коли ви зупиняєтеся, сідають поруч на лаву свіжі, як огірочки." }
+        },
+        {
+          "label": { "en": "Let them search, and complain loudly", "uk": "Дати обшукати й голосно обуритися" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "Half the village watches the lord's men go through your packs and find nothing. The steward's name gets no better for it.", "uk": "Півсела дивиться, як панські люди перетрушують ваші торби й нічого не знаходять. Управителеві слави від того не додається." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The steward leaves the sergeant to finish the search and rides back to the manor in a hurry, saying the knacker's time costs money and his patience costs more.",
+        "uk": "Управитель лишає десятника докінчувати пошуки, а сам квапливо їде назад до двору, бо, каже, живодерів час коштує грошей, а його терпіння ще дорожче."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the steward to the manor", "uk": "Піти слідом за управителем до двору" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "At the manor he goes not to the knacker but to a tanner, and haggles over the price of a grey hide he does not have yet.", "uk": "У дворі він іде не до живодера, а до чинбаря, і торгується за ціну сірої шкури, якої ще не має." },
+          "bad": { "en": "The manor geese take a dislike to you, and geese are louder than any watchman.", "uk": "Панські гуси вас не злюбили, а гуси гучніші за будь-якого сторожа." }
+        },
+        {
+          "label": { "en": "Have a quiet word with the sergeant", "uk": "Тихенько поговорити з десятником" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "He served under the lord too. He would sooner find a dead goose than that horse, he says, and tells his men to search slowly.", "uk": "Він теж служив під паном. Краще вже знайти здохлого гусака, ніж того коня, каже він, і велить своїм шукати неквапом." },
+          "bad": { "en": "He says orders are orders, and a man with a family does not argue with a steward.", "uk": "Він каже, що наказ є наказ, а чоловік із родиною з управителем не сперечається." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Word comes up the road: the lord is on his way home and will be here before long. The lord's men are tired, the steward is angry, and in a charcoal pit in the wood an old grey horse is eating the boy's bread. Whatever happens to it, happens before the lord arrives.",
+      "uk": "Шляхом приходить звістка: пан вертається додому й незабаром буде тут. Панські люди потомлені, управитель лютий, а у вуглярській ямі в лісі старий сірий кінь їсть хлопцевий хліб. Хоч що з ним станеться, станеться до панового приїзду."
+    },
+    "options": [
+      { "label": { "en": "Bring the grey out to face the steward", "uk": "Вивести сірого й стати з ним проти управителя" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Keep it hidden till the lord is home", "uk": "Ховати його, доки пан не вернеться" }, "kind": "safe" },
+      { "label": { "en": "Sell the steward the hiding place", "uk": "Продати управителеві схованку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The old grey walks into the manor yard on four sound legs, the boy at its head, as the lord rides in. The lord's face says all that is needed; the steward's says the rest. The boy keeps his place, his mother pays you, and the old groom presses a coin on you too.",
+      "uk": "Старий сірий заходить у панський двір на чотирьох здорових ногах, хлопець веде його за вуздечку, якраз коли в'їжджає пан. Панове обличчя каже все, що треба, а управителеве решту. Хлопець лишається при стайні, мати вам платить, і старий конюх теж тицяє монету."
+    },
+    "part": {
+      "en": "The grey lives, and the steward has to pretend he never gave the order. But he knows who crossed him, and the boy will be mucking out the worst stalls for a year. The mother pays you what she can.",
+      "uk": "Сірий живе, а управителеві доводиться вдавати, що ніякого наказу він не давав. Та він знає, хто пішов йому впоперек, і хлопець рік вигрібатиме найгірші стійла. Мати платить вам, скільки може."
+    },
+    "fail": {
+      "en": "The steward gets to the grey before the lord gets to the yard. He has his way, the boy is turned out of the stables, and the mother has nothing to pay you with but a closed door.",
+      "uk": "Управитель дістається до сірого раніше, ніж пан до двору. Він робить по-своєму, хлопця виганяють зі стайні, а матері нічим вам заплатити, хіба зачиненими дверима."
+    },
+    "dark": {
+      "en": "You show the steward the pit and take your fee out of his own purse. The knacker gets the grey. When the lord comes home, the village will tell him who showed the way, and it will not be the steward's name they say.",
+      "uk": "Ви показуєте управителеві яму й берете свою плату з його ж гаманця. Сірий дістається живодерові. Коли пан вернеться, село розповість йому, хто показав дорогу, і назве воно не управителя."
+    },
+    "refused": {
+      "en": "The mother shuts the kitchen door behind you. Through the window you see the lord's men starting on her shed.",
+      "uk": "Мати зачиняє за вами кухонні двері. У вікно видно, як панські люди беруться за її повітку."
+    }
+  }
+}

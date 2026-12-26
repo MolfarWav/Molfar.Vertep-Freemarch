@@ -1,0 +1,148 @@
+{
+  "id": "the-bell-in-the-pond",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The bell in the mill pond", "uk": "Дзвін у млинському ставку" },
+  "asker": { "en": "The carpenter who built the tower", "uk": "Тесля, що поставив дзвіницю" },
+  "trouble": {
+    "en": "I built the chapel a new tower: oak, pegs, not one nail. It stands empty. The old folk swear the old bell lies in the mill pond, sunk in their grandfathers' day. Raise it and I'll have my tower ringing.",
+    "uk": "Я поставив каплиці нову дзвіницю: дуб, кілочки, жодного цвяха. А вона стоїть порожня. Старі божаться, що давній дзвін лежить у млинському ставку, затоплений ще за їхніх дідів. Дістаньте його, і моя дзвіниця заговорить."
+  },
+  "truth": {
+    "en": "The grandfathers sank the bell so the lord of their day could not melt it for bronze. Only the old miller knows where: by the sluice, where the dam was later built over its lip. He fears the dam goes with it.",
+    "uk": "Діди затопили дзвін, щоб тодішній пан не переплавив його на бронзу. Де саме, знає тільки старий мірошник: біля шлюзу, де згодом на його вінця наклали греблю. Він боїться, що гребля піде слідом за дзвоном."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A green mill pond, a wheel turning slowly, a dam of logs and stones. On the hill above it stands the new tower, its empty frame full of sky. Three old women tell you three places where the bell lies: the middle, the willows, under the wheel. The miller watches from his door and does not come down.",
+        "uk": "Зелений млинський став, повільно крутиться колесо, гребля з колод і каміння. На пагорбі над ним стоїть нова дзвіниця, у порожньому зрубі видно небо. Три бабусі називають вам три місця, де лежить дзвін: посередині, під вербами, під колесом. Мірошник дивиться зі своїх дверей і не спускається."
+      },
+      "options": [
+        {
+          "label": { "en": "Sound the pond from a punt with a long pole", "uk": "Промацати став довгою жердиною з плоскодонки" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Soft mud in the middle, an old cart wheel by the willows, nothing under the mill wheel. The one spot you cannot reach is by the sluice, behind the miller's nets.", "uk": "Посередині м'який мул, під вербами старе колесо від воза, під млинським колесом нічого. Не дістати тільки біля шлюзу, за мірошниковими сітями." },
+          "bad": { "en": "The punt has its own opinion about where you go. You come ashore wet to the waist, and the miller laughs from his door.", "uk": "Плоскодонка має власну думку, куди вам плисти. Ви вибираєтеся на берег мокрі по пояс, а мірошник регоче зі своїх дверей." }
+        },
+        {
+          "label": { "en": "Ask the oldest woman what her grandmother said", "uk": "Спитати найстаршу бабусю, що казала її бабуся" },
+          "approach": "lore", "stake": "standing", "gives": "heard",
+          "good": { "en": "The lord of those days wanted the bronze. The men took the bell down by night, and in the morning not one of them knew anything. Only the miller of that day had not slept.", "uk": "Тодішній пан хотів бронзи. Чоловіки зняли дзвін уночі, а зранку жоден нічого не знав. Тільки тодішній мірошник тієї ночі не спав." },
+          "bad": { "en": "She tells you about her own wedding instead, at length, with the names of every guest. The bell does not come into it.", "uk": "Натомість вона довго розповідає про своє весілля, з іменами всіх гостей. Про дзвін там ані слова." }
+        },
+        { "label": { "en": "Tell the carpenter a tower can wait", "uk": "Сказати теслі, що дзвіниця почекає" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The miller is a broad old man with flour in his eyebrows. The bell is a tale, he says, and the pond has no bottom. His nets are out by the sluice; leave them be. Then he asks you all to supper, a little too quickly, and goes to see to his wheel.",
+        "uk": "Мірошник виявляється кремезним дідом із борошном у бровах. Дзвін, каже, то казка, а ставок без дна. Біля шлюзу його сіті, їх не чіпати. А тоді, трохи заквапно, кличе вас усіх на вечерю й іде до колеса."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the supper and let him talk", "uk": "Прийти на вечерю й дати йому виговоритися" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Over the second mug he stops saying “tale” and starts saying “if”. If there were a bell. If someone pulled it. Then he goes quiet.", "uk": "За другим кухлем він уже не каже «казка», а каже «якби». Якби був дзвін. Якби хтось його витяг. І замовкає." }
+        },
+        {
+          "label": { "en": "Swim by the sluice when nobody is watching", "uk": "Підпливти до шлюзу, поки ніхто не дивиться" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The water by the sluice is cold and deep. Your foot meets a curve of metal, green and huge, running in under the dam's bottom logs.", "uk": "Біля шлюзу вода холодна й глибока. Нога натрапляє на вигин металу, зелений і величезний, що заходить під нижні колоди греблі." },
+          "bad": { "en": "The current drags you against the sluice boards. You come out scraped down one side, to the miller's shouting.", "uk": "Течія тягне вас на дошки шлюзу. Ви вилазите з обдертим боком, а мірошник кричить на весь став." }
+        },
+        {
+          "label": { "en": "Ask him straight what he is afraid of", "uk": "Прямо спитати, чого він боїться" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“Of fools with ropes,” he snaps, and then, quieter: “It's my dam. My grandfather's dam. Things are built on things.”", "uk": "«Дурнів із мотузками», огризається він, а тоді тихіше: «Це моя гребля. Дідова гребля. Одне на одному тримається»." },
+          "bad": { "en": "He shuts the door on you so hard the flour jumps off the lintel.", "uk": "Він так грюкає дверима перед вами, що з одвірка сиплеться борошно." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "After supper the miller takes a lantern and walks you out onto the dam. He points down at the sluice without a word. Then he says his grandfather sank it there to cheat a lord, and his father built the dam higher over it, and now it holds up a corner of the whole thing.",
+        "uk": "Після вечері мірошник бере ліхтар і виводить вас на греблю. Мовчки показує вниз, на шлюз. А тоді розповідає: дід утопив дзвін тут, щоб обдурити пана, батько надбудував над ним греблю, і тепер дзвін тримає один її ріг."
+      },
+      "options": [
+        {
+          "label": { "en": "Study the dam's footing by lantern light", "uk": "Роздивитися підвалини греблі при ліхтарі" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Only the bell's lip is under the logs. Shore the corner with a crib of timber first, and it could come out without the dam following.", "uk": "Під колодами тільки вінця дзвона. Якщо спершу підперти ріг дерев'яним зрубом, його можна витягти так, що гребля за ним не піде." },
+          "bad": { "en": "The lantern shows you a great deal of wet wood and nothing you understand. The miller sighs.", "uk": "Ліхтар показує вам купу мокрого дерева, і нічого з того ви не тямите. Мірошник зітхає." }
+        },
+        {
+          "label": { "en": "Promise him the mill comes first", "uk": "Пообіцяти йому, що млин буде на першому місці" },
+          "approach": "haggling", "stake": "standing", "gives": "deal",
+          "good": { "en": "He spits in his hand and offers it. If the dam creaks, everyone stops. That is his whole price.", "uk": "Він плює в долоню й простягає руку. Якщо гребля рипне, усі зупиняються. Оце й уся його ціна." },
+          "bad": { "en": "“Promises float,” he says, and walks back to the mill with the lantern, leaving you in the dark.", "uk": "«Обіцянки вилами по воді писані», каже він і йде з ліхтарем назад до млина, а ви лишаєтеся в темряві." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The miller bars his door early. Later you see his lantern go out onto the dam. He checks the sluice boards one by one, the way a man checks a sleeping child, and stands a long while looking down at the water by the sluice.",
+        "uk": "Мірошник рано замикає двері. Згодом ви бачите, як його ліхтар виходить на греблю. Він перевіряє дошки шлюзу одну за одною, як перевіряють, чи спить дитина, і довго стоїть, дивлячись на воду біля шлюзу."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow him out and ask him there", "uk": "Вийти за ним і спитати там, на греблі" },
+          "approach": "oratory", "stake": "time", "gives": "truth",
+          "good": { "en": "He does not turn round. “Under there,” he says. “My father built over it. Pull it and you pull my mill into the stream.”", "uk": "Він не обертається. «Отам, під низом», каже. «Батько над ним надбудував. Потягнете його, то й мій млин потягнете в річку»." },
+          "bad": { "en": "He hears your step, blows out the lantern and walks past you in the dark without a word.", "uk": "Він чує ваші кроки, гасить ліхтар і мовчки проходить повз вас у темряві." }
+        },
+        {
+          "label": { "en": "Look at the dam from below by daylight", "uk": "Удень роздивитися греблю знизу" },
+          "approach": "tactics", "stake": "wound", "gives": "clue",
+          "good": { "en": "One corner by the sluice sits on something that is not stone. Green stains run down the logs from it, the colour of old bronze.", "uk": "Один ріг біля шлюзу стоїть на чомусь, що не камінь. Від нього по колодах тягнуться зелені патьоки, кольору старої бронзи." },
+          "bad": { "en": "You slip on the slimy stones under the dam and spend the morning nursing a knee instead.", "uk": "Ви ковзаєтеся на слизькому камінні під греблею, і замість роботи весь ранок бережете коліно." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The carpenter arrives with half the village, ropes, a cart and a pair of oxen. They mean to open the sluice and let the pond down to find the bell. The miller stands on his dam with his arms spread. The carpenter shouts that the bell belongs to everyone. The miller shouts that so does the flour.",
+        "uk": "Тесля приводить пів села, мотузки, віз і пару волів. Вони хочуть відкрити шлюз і спустити став, щоб знайти дзвін. Мірошник стоїть на греблі, розкинувши руки. Тесля кричить, що дзвін спільний. Мірошник кричить, що борошно теж."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand on the dam between the two of them", "uk": "Стати на греблі між ними двома" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "Both stop shouting to tell you to get off the dam. That is a start. In a while they are shouting at each other a little more quietly.", "uk": "Обидва перестають кричати, щоб наказати вам зійти з греблі. Уже щось. За якийсь час вони знову сваряться, але вже тихіше." },
+          "bad": { "en": "Each of them decides you are on the other's side. The village splits along the bank, muttering.", "uk": "Кожен вирішує, що ви за іншого. Село розходиться двома гуртами по березі й бурмоче." }
+        },
+        {
+          "label": { "en": "Let the pond down only a hand's width first", "uk": "Спершу спустити став лише на долоню" },
+          "approach": "tactics", "stake": "time", "gives": "opened",
+          "good": { "en": "The water drops a little and the miller watches his dam like a hawk. Nothing creaks. Even he admits it.", "uk": "Вода трохи спадає, а мірошник стежить за греблею, як шуліка. Ніщо не рипить. Це визнає навіть він." },
+          "bad": { "en": "The sluice jams half open and you lose the morning hammering at it, the whole village giving advice.", "uk": "Шлюз застрягає напіввідкритим, і ви цілий ранок гатите по ньому, а все село дає поради." }
+        },
+        {
+          "label": { "en": "Pay the ox driver to wait till noon", "uk": "Заплатити погоничеві, щоб почекав до обіду" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "He unyokes the oxen and sits down in the shade. Nothing pulls on anything for a while.", "uk": "Він випрягає волів і сідає в холодок. Якийсь час ніхто ні за що не тягне." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On the dam the miller says it at last, for everyone: the bell lies by the sluice, its lip wedged under the dam's bottom logs, sunk there by grandfathers who feared a lord's furnace. Pull it and the dam may go with it; leave it and the tower stays empty. The miller and the carpenter both look at you.",
+      "uk": "На греблі мірошник нарешті каже це для всіх: дзвін лежить біля шлюзу, вінця затиснуті під нижніми колодами греблі, а затопили його діди, що боялися панської печі. Потягнеш, і гребля може піти слідом, а лишиш, то дзвіниця стоятиме порожня. Мірошник і тесля обидва дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Shore the dam with a timber crib, then pull", "uk": "Підперти греблю дерев'яним зрубом і тоді тягти" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Get them to agree to shore it first and pull later", "uk": "Умовити їх спершу підперти, а тягти згодом" }, "kind": "safe" },
+      { "label": { "en": "Yoke the oxen and pull it out now", "uk": "Запрягти волів і витягти його негайно" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The carpenter builds the crib faster than anyone thought he could. The oxen pull, the dam groans and holds, and the bell comes up green and streaming, with a frog in its mouth. By evening it hangs in the oak tower, and the miller, wet to the waist, rings it first. The carpenter pays you with both hands.", "uk": "Тесля ставить зруб швидше, ніж хтось від нього чекав. Воли тягнуть, гребля стогне, але тримає, і дзвін виходить зелений, у потоках води, з жабою всередині. Надвечір він уже висить у дубовій дзвіниці, і першим у нього б'є мокрий по пояс мірошник. Тесля платить вам щедро, обома руками." },
+    "part": { "en": "The bell stays in the pond a while yet. The carpenter and the miller agree, without love, to shore the dam first and pull later, and they argue over whose timber it will be. The tower keeps its sky. The carpenter pays you for the work done so far.", "uk": "Дзвін поки що лишається в ставку. Тесля й мірошник без великої любові домовляються спершу підперти греблю, а тягти згодом, і вже сперечаються, чиє буде дерево. Дзвіниця й далі повна неба. Тесля платить вам за те, що вже зроблено." },
+    "fail": { "en": "The crib slips as the oxen pull. The bell only rolls over in the mud and sinks deeper, the sluice spouts water, and everyone runs to stop it with sacks and coats. By dark the dam holds again and nobody wants to see you near it. Nobody pays.", "uk": "Коли воли тягнуть, зруб з'їжджає. Дзвін лише перевертається в мулі й осідає глибше, шлюз пирскає водою, і всі біжать затикати його мішками й свитками. До темряви гребля знову тримає, але бачити вас біля неї ніхто не хоче. Ніхто не платить." },
+    "dark": { "en": "The oxen pull, the bell comes out with a groan, and a corner of the dam comes with it. The pond runs off down the stream with the miller's nets. The carpenter pays you and hangs his bell. Every time it rings, the miller shuts his window.", "uk": "Воли тягнуть, дзвін виходить зі стогоном, а з ним і ріг греблі. Став стікає в річку разом із мірошниковими сітями. Тесля платить вам і вішає свій дзвін. Щоразу, як він дзвонить, мірошник зачиняє вікно." },
+    "refused": { "en": "You leave the tower standing empty on its hill. Behind you the mill wheel turns, slow and steady, and the pond keeps what it keeps.", "uk": "Ви лишаєте дзвіницю порожньою на пагорбі. За вами повільно й рівно крутиться млинове колесо, а став мовчить про своє." }
+  }
+}

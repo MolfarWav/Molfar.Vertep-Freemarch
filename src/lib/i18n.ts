@@ -64,6 +64,13 @@ export function translate(key: string, vars?: Record<string, string | number>): 
   const s = skin?.[lang]?.[key] ?? strings[lang][key] ?? strings.en[key] ?? key;
   return vars ? fill(s, vars) : s;
 }
+/** The words of a refusal: `kind` is the family ("guild.err"), `code` what the rules answered. A code nobody has worded gets
+ *  a plain line, never its raw key. */
+export function refusal(kind: string, code: unknown): string {
+  const key = `${kind}.${String(code)}`;
+  const s = translate(key);
+  return s === key ? translate("err.other") : s;
+}
 const subscribe = (cb: () => void) => {
   listeners.add(cb);
   return () => listeners.delete(cb);

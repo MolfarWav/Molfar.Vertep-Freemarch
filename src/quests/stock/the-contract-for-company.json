@@ -1,0 +1,131 @@
+{
+  "id": "the-contract-for-company",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Stay the night and catch the beast", "uk": "Заночуйте й зловіть звіра" },
+  "asker": { "en": "A retired cooper", "uk": "Старий бондар на спочинку" },
+  "trouble": {
+    "en": "Something scratches in my cellar after dark, right under where I sleep, and wails like a lost soul. I have not slept properly for a week. Come for supper, stay the night, find the beast. I pay, and I feed you well.",
+    "uk": "Щось шкребеться в мене в погребі, як стемніє, просто під тим місцем, де я сплю, і виє, як неприкаяна душа. Тиждень уже не сплю як слід. Приходьте на вечерю, лишайтеся на ніч, знайдіть звіра. Плачу й годую добре."
+  },
+  "truth": {
+    "en": "There is no beast: it is his late wife's old cat, which he lets into the cellar himself. He has lived alone since she died and posted the contract to have guests at his table.",
+    "uk": "Ніякого звіра нема: то старий кіт його покійної дружини, якого він сам пускає в погріб. Відколи вона померла, бондар живе сам і вивісив замовлення, щоб за столом у нього були гості."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The old cooper meets you at the gate with a lantern and both hands out. Inside, the table is laid for more people than you are: three kinds of pickles, a pie, a jug. The cellar hatch is in the kitchen floor, bolted. The beast comes later, he says; first, supper. It would be rude otherwise.",
+        "uk": "Старий бондар зустрічає вас біля хвіртки з ліхтарем і простягає обидві руки. У хаті стіл накрито на більше людей, ніж вас прийшло: три сорти соління, пиріг, глечик. Ляда в погріб посеред кухні, засунута на засув. Звір прийде пізніше, каже він, а спершу вечеря. Інакше не по-людськи."
+      },
+      "options": [
+        {
+          "label": { "en": "Go down into the cellar at once", "uk": "Одразу спуститися в погріб" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Barrels, cobwebs, a cracked churn. Low on the door post, small scratches a cat's width apart, and in the corner a saucer of milk, poured today.", "uk": "Бочки, павутиння, тріснута маслянка. Низько на одвірку дрібні подряпини завширшки з котячу лапу, а в кутку блюдечко з молоком, налитим сьогодні." },
+          "bad": { "en": "The stairs are one step short of what you expected, and you count the rest with your knees.", "uk": "На сходах однієї сходинки бракує, і решту ви рахуєте колінами." }
+        },
+        {
+          "label": { "en": "Sit down to supper first", "uk": "Спершу сісти вечеряти" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He talks about barrels, about his late wife's pickles, about the old days. Twice he forgets the beast entirely and has to be reminded.", "uk": "Він розповідає про бочки, про соління покійної дружини, про давнину. Двічі зовсім забуває про звіра, і йому доводиться нагадувати." }
+        },
+        { "label": { "en": "Say the guild sent you by mistake", "uk": "Сказати, що гільдія прислала вас помилково" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "When the house is dark and the candle low, it starts: a scratching under the floor, a thump, a long, rising wail. The old man grips the edge of the table. His eyes shine oddly, though, as if he were not entirely sorry to have company for it.",
+        "uk": "Коли хата поринає в темряву, а свічка догоряє, починається: шкрябання під підлогою, гуп, довге виття, що здіймається вище й вище. Старий хапається за край столу. Тільки очі в нього блищать якось чудно, ніби він не так уже й шкодує, що є з ким це послухати."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen at the hatch and read the sound", "uk": "Прислухатися біля ляди й розібрати звук" },
+          "approach": "bestiary", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Four soft feet, a tail knocking a barrel, a voice that wants out and wants it now. A cat, a big and very offended one.", "uk": "Чотири м'які лапи, хвіст стукає об бочку, голос, що хоче назовні, і то негайно. Кіт, великий і дуже ображений." },
+          "bad": { "en": "You lean in too close; the wail stops, and something hits the hatch from below right under your ear. It rings for a while.", "uk": "Ви нахиляєтеся надто близько, виття уривається, і щось б'є в ляду знизу просто під вашим вухом. Дзвенить у ньому ще довго." }
+        },
+        {
+          "label": { "en": "Watch the old man, not the floor", "uk": "Дивитися на старого, а не на підлогу" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "When the scratching starts, he does not look at the hatch. He looks at you, and at the empty chairs, and puts more pie on your plates.", "uk": "Коли починається шкрябання, на ляду він не дивиться. Він дивиться на вас, на порожні стільці й підкладає вам іще пирога." }
+        },
+        {
+          "label": { "en": "Throw the hatch open, cudgel ready", "uk": "Рвонути ляду з кийком напоготові" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "A huge tabby stalks out, sits on the warm stove and starts washing, as if it paid rent. The old man says very quickly that he has never seen it before.", "uk": "Звідти поважно виходить величезний смугастий кіт, сідає на теплу піч і береться вмиватися, наче платить тут за постій. Старий дуже швидко каже, що бачить його вперше." },
+          "bad": { "en": "The hatch flies up into the pickle shelf. Two jars break, the scratching stops, and the old man sweeps glass without looking at you.", "uk": "Ляда злітає й б'є в полицю з соліннями. Два слоїки розбиваються, шкрябання стихає, а старий мовчки змітає скло й не дивиться на вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "When the candle is down to a stub, the old man brings out a second pie and asks, almost shyly, whether you might stay another night: the beast is cunning, it may come back. By the stove stand a bowl and a basket lined with an old shawl gone grey with cat hair, both too small for any man.",
+        "uk": "Коли від свічки лишається недогарок, старий виносить другий пиріг і майже соромливо питає, чи не могли б ви заночувати ще раз: звір хитрий, може й повернутися. Біля печі стоять мисочка й кошик, вистелений старою хусткою, сірою від котячої шерсті, і те, і те замале для людини."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him whose bowl that is", "uk": "Спитати, чия то мисочка" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "He looks at the bowl a long time. His wife's cat, he says. It is old and bored at night, and the house is so quiet that he hears it like a bear.", "uk": "Він довго дивиться на мисочку. Дружинин кіт, каже. Старий, нудьгує вночі, а в хаті так тихо, що чути його, наче ведмедя." },
+          "bad": { "en": "He says the bowl is for the mice, which do not exist, and talks about nothing but barrels after that.", "uk": "Він каже, що мисочка для мишей, яких нема, і далі говорить уже тільки про бочки." }
+        },
+        {
+          "label": { "en": "Look round the house while he clears up", "uk": "Роздивитися хату, поки він прибирає" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "Every room swept, every bed made up for guests who never come. On a nail, an old guild notice just like yours, gone yellow: he has posted one before.", "uk": "Кожна кімната виметена, кожне ліжко застелене для гостей, які не приходять. На цвяху стара гільдійська об'ява, така сама, як ваша, вже пожовкла: він таке вже вивішував." },
+          "bad": { "en": "A board creaks, and he finds you in his late wife's room. He says nothing, which is worse.", "uk": "Рипить мостина, і він застає вас у кімнаті покійної дружини. Нічого не каже, і від того ще гірше." }
+        }
+      ]
+    },
+    {
+      "only_if": "deal",
+      "scene": {
+        "en": "Having said it, he cannot stop. There is no beast and never was. He only wanted the chairs filled, once, the way they used to be. He asks you not to tell the guild he lied, or they will never send anyone again.",
+        "uk": "Раз уже сказав, то не може спинитися. Нема ніякого звіра й не було. Йому тільки хотілося, щоб хоч раз стільці були зайняті, як колись. Він просить не казати гільдії, що збрехав, бо тоді вже ніхто ніколи не прийде."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to look in when your road passes", "uk": "Пообіцяти заходити, коли ваш шлях ляже повз" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "He writes it down, slowly, on the back of the guild notice, so that he will not think he dreamed it.", "uk": "Він повільно записує це на звороті гільдійської об'яви, щоб потім не думати, що наснилося." }
+        },
+        {
+          "label": { "en": "Find him a neighbour to eat with", "uk": "Знайти йому товариство до столу" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "The widow over the fence has been eating alone too. She comes round with her own pickles, to compare, and stays to argue about them.", "uk": "Удова через тин теж вечеряє сама. Вона приходить зі своїми соліннями, щоб порівняти, і лишається про них сперечатися." },
+          "bad": { "en": "The neighbour says she has heard enough about barrels for one life, and shuts her shutters.", "uk": "Сусідка каже, що наслухалася про бочки на все життя, і зачиняє віконниці." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The guild's paper lies on the table between the plates. It must go back marked: beast found, beast killed, or no beast at all. Wherever the beast is now, it is quiet. The old man waits for what you will write as if it were a verdict on him.",
+      "uk": "Гільдійський папір лежить на столі між тарілками. Повернути його треба з позначкою: звіра знайдено, звіра вбито або звіра нема. Хоч де тепер той звір, а сидить він тихо. Старий чекає, що ви напишете, наче це вирок йому самому."
+    },
+    "options": [
+      { "label": { "en": "Write the plain truth so it sounds kind", "uk": "Написати щиру правду, але по-доброму" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Hold a proper hunt for the cat, with him", "uk": "Влаштувати з ним справжнє полювання на кота" }, "kind": "risk", "approach": "hunting" },
+      { "label": { "en": "Mark it done and say nothing", "uk": "Позначити виконаним і промовчати" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Whatever is written, it makes him laugh, and he has not laughed in a long while. He pays the guild's fee in full and will not let you go without one more slice of pie. The cat sees you to the gate and sits down there, as if it had hired you.",
+      "uk": "Хоч що там написано, а старий сміється, і сміється вперше за довгий час. Він сповна платить, скільки гільдія призначила, і не відпускає вас без іще одного шматка пирога. Кіт проводжає вас до хвіртки й сідає там, наче це він вас найняв."
+    },
+    "part": {
+      "en": "The paper goes back with a mark that says as little as it can, and you leave before the next pie. He pays what was promised, a little slowly, and stands at the gate long after you are out of sight.",
+      "uk": "Папір іде назад із позначкою, яка каже якнайменше, а ви йдете, не чекаючи наступного пирога. Він платить обіцяне, трохи забарно, і ще довго стоїть біля хвіртки, коли вас уже не видно."
+    },
+    "fail": {
+      "en": "Somewhere along the way he hears, or thinks he hears, that you take him for a silly old man. He pays nothing, shuts the door behind you, and the cellar starts scratching again.",
+      "uk": "Десь між словами він чує, чи йому вчувається, що ви маєте його за старого дурня. Не платить нічого, зачиняє за вами двері, і в погребі знову починає шкребтися."
+    },
+    "refused": {
+      "en": "He nods, not surprised, and starts putting the extra plates back on the shelf, one at a time.",
+      "uk": "Він киває, наче так і думав, і починає ставити зайві тарілки назад на полицю, по одній."
+    }
+  }
+}

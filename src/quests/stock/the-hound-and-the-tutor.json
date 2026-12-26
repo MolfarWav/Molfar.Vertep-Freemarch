@@ -1,0 +1,140 @@
+{
+  "id": "the-hound-and-the-tutor",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The hound and the tutor", "uk": "Гончак і наставник" },
+  "asker": { "en": "A beater from the lord's hunt", "uk": "Загонич із панського полювання" },
+  "trouble": {
+    "en": "Since the hunt the lord's young son is gone, and his tutor with him. We comb the wood with torches, the lord roars at the edge of it, and the men say the tutor took the boy for ransom. Help us find them before the clubs do.",
+    "uk": "Після полювання зник панів малий син, а з ним і його наставник. Ми прочісуємо ліс зі смолоскипами, пан реве на узліссі, а люди кажуть, що наставник викрав хлопця заради викупу. Допоможіть знайти їх раніше, ніж кийки."
+  },
+  "truth": {
+    "en": "With his first bow the boy shot the lord's best hound by mistake. It lives. Boy and tutor hide in a charcoal burner's hut nursing it, afraid of the lord's temper.",
+    "uk": "Зі свого першого лука хлопець ненароком підстрелив найкращого панського гончака. Пес живий. Хлопець і наставник ховаються в хатині вуглярів і доглядають його, бо бояться панського гніву."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Torches between the trees, men calling the boy's name, horses stamping. The lord paces by them with a whip in his fist. In the pack one leash hangs empty: his best hound did not come back either. The beater shows you where the boy's pony was found, cropping grass, its saddle empty.",
+        "uk": "Між деревами смолоскипи, люди гукають хлопця, коні тупцюють. Пан ходить біля них туди й сюди з батогом у кулаці. У зграї один повідець висить порожній: найкращий гончак теж не повернувся. Загонич показує, де знайшли хлопцевого поні, той пасся з порожнім сідлом."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the ground around the pony", "uk": "Роздивитися землю довкола поні" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Two on foot, one small, one with long strides, going deeper in. Between them something heavy was carried, and it dripped.", "uk": "Двоє пішки, один малий, другий широко ступає, ідуть у глиб лісу. Між ними несли щось важке, і з нього капало." },
+          "bad": { "en": "The searchers have trampled it like a market square. You find a great many boots and one lost glove.", "uk": "Шукачі витоптали все, як торговий майдан. Ви знаходите сліди безлічі чобіт і одну загублену рукавицю." }
+        },
+        {
+          "label": { "en": "Ask the huntsmen about the boy and the tutor", "uk": "Розпитати ловчих про хлопця й наставника" },
+          "approach": "oratory", "stake": "standing", "gives": "heard",
+          "good": { "en": "The tutor is quiet and bookish, they say; he would not rob a hen house. The boy was given his first bow this week and would not put it down.", "uk": "Наставник, кажуть, тихий, усе з книжкою, такий і курника не обікраде. А хлопцеві цього тижня подарували першого лука, і він із ним не розлучався." },
+          "bad": { "en": "Strangers asking questions while the lord's son is missing. The huntsmen close ranks, and somebody says “ransom” again, louder.", "uk": "Чужі розпитують, поки панського сина нема. Ловчі гуртуються, і хтось знову, ще голосніше, каже «викуп»." }
+        },
+        { "label": { "en": "Leave the lord to his own wood", "uk": "Лишити пана з його лісом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Deeper in, by a bramble, lies a broken arrow with bright fletching, a child's arrow, and tufts of dog hair hang on the thorns, stiff with blood. Behind you the lord's voice carries: a purse for whoever brings the tutor. He does not say alive. The searchers spread out with clubs.",
+        "uk": "Далі в лісі, біля ожини, лежить зламана стріла з яскравим пір'ям, дитяча, а на колючках висять клаптики собачої шерсті, злиплі від крові. Ззаду долинає панський голос: гаманець тому, хто приведе наставника. Чи живого, він не каже. Шукачі розходяться з кийками."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the hair and the blood away from the torches", "uk": "Іти за шерстю й кров'ю геть від смолоскипів" },
+          "approach": "hunting", "stake": "wound", "gives": "opened",
+          "good": { "en": "Drops on the leaves, a rest stop by a log, then a path worn by carts of charcoal. Whoever carried the weight took turns.", "uk": "Краплі на листі, місце, де відпочивали біля колоди, а далі стежка, вибита возами з вугіллям. Ті, хто ніс, мінялися." },
+          "bad": { "en": "The trail runs through a thicket that does not want you. You come out scratched to the elbows and only roughly the right way.", "uk": "Слід веде крізь хащі, які вас не пускають. Ви вибираєтеся подряпані по лікті й лише приблизно туди, куди треба." }
+        },
+        {
+          "label": { "en": "Shout that you saw a fire on the far side", "uk": "Гукнути, що бачили вогонь на тому боці" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "Most of the torches swing off the other way, crashing through the undergrowth. The wood around you goes quiet.", "uk": "Більшість смолоскипів повертає в інший бік, із тріском ломлячись крізь кущі. Ліс довкола вас затихає." },
+          "bad": { "en": "The old huntsman does not believe a word, and from now on he walks at your heels with his club.", "uk": "Старий ловчий не вірить жодному слову й відтепер іде за вами по п'ятах із кийком." }
+        },
+        {
+          "label": { "en": "Whistle the hunt's call and listen", "uk": "Свиснути мисливський поклик і прислухатися" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Far off, a hound answers, weak and hoarse, and then a man's voice hushes it at once.", "uk": "Десь далеко озивається гончак, слабко й хрипко, а тоді чоловічий голос його одразу втихомирює." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By luck or by the smell of smoke you come to a clearing: a cold charcoal kiln and a hut of turf with a thin smoke from its roof. From inside, a dog whimpers. Then a man's voice, low: “Hush now.” The door is barred from within.",
+        "uk": "Чи то з удачі, чи то на запах диму ви виходите на галявину: холодна вуглярська яма й хатина з дерну, з даху ледь курить. Зсередини скавучить пес. Тоді тихий чоловічий голос: «Цить, цить». Двері заперті зсередини."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock and say plainly you are not the lord's men", "uk": "Постукати й прямо сказати, що ви не панські люди" },
+          "approach": "oratory", "stake": "time", "gives": "ally",
+          "good": { "en": "A long silence, then a whispered argument, a boy's voice and a man's. The bar scrapes back.", "uk": "Довга тиша, тоді суперечка пошепки, хлоп'ячий голос і чоловічий. Засув зі скрипом відсувається." },
+          "bad": { "en": "The silence inside gets even quieter. Then the bar scrapes back after all, as if they had given up hiding.", "uk": "Тиша всередині стає ще тихішою. А тоді засув таки відсувається, наче вони вже махнули рукою на схованку." }
+        },
+        {
+          "label": { "en": "Look through a gap in the turf wall", "uk": "Зазирнути крізь щілину в дерновій стіні" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "A boy kneels by a big hound lying on a sack, a shirt tied round its flank. A thin man holds a bowl of water to its muzzle.", "uk": "Хлопець стоїть навколішках біля великого гончака: той лежить на мішку, а бік у нього обв'язаний сорочкою. Худий чоловік підносить йому до морди миску з водою." },
+          "bad": { "en": "The turf gives under your hand and you put your face in the wall. Inside a poker clatters; the door opens with it raised.", "uk": "Дерен під рукою провалюється, і ви тицяєтеся обличчям у стіну. Усередині брязкає кочерга, і двері відчиняються вже з нею напоготові." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The tutor stands in the doorway, thin, ink on his fingers, holding the poker like a pen. Behind him the hound lies on a sack, an arrow wound in its flank bound with a shirt. The boy says, very fast: “I shot him. I didn't mean to. Father kills hounds that go lame.” The tutor says he would rather be called a thief of children today.",
+        "uk": "У дверях стоїть наставник, худий, з чорнилом на пальцях, і тримає кочергу, як перо. За ним на мішку лежить гончак, рана від стріли на боці перев'язана сорочкою. Хлопець швидко-швидко каже: «Це я його підстрелив. Я не хотів. Батько вбиває гончаків, що кульгають». Наставник каже, що сьогодні волів би, щоб його вважали викрадачем дітей."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the hound's wound", "uk": "Оглянути рану гончака" },
+          "approach": "healing", "stake": "wound", "gives": "clue",
+          "good": { "en": "Clean, through the meat, nothing deep cut. He will limp for a while and hunt again. The boy bursts into tears of relief.", "uk": "Рана чиста, крізь м'ясо, нічого важливого не зачеплено. Покульгає трохи й знову полюватиме. Хлопець аж плаче з полегкості." },
+          "bad": { "en": "The hound snaps at your hand and gets it. You cannot tell how bad the wound is, only how good his teeth are.", "uk": "Гончак хапає вас за руку, і влучно. Яка в нього рана, ви так і не роздивилися, а от які зуби, тепер знаєте." }
+        },
+        {
+          "label": { "en": "Talk to the boy, not the tutor", "uk": "Говорити з хлопцем, а не з наставником" },
+          "approach": "leadership", "stake": "standing", "gives": "honest", "risks": "shaken",
+          "good": { "en": "He stops crying long enough to listen. A hunter, you tell him, owns up to his arrows. He sets his jaw like a much older boy.", "uk": "Він перестає плакати й слухає. Мисливець, кажете ви, відповідає за свої стріли. Хлопець стискає щелепи, як значно старший." },
+          "bad": { "en": "You say “your father” once too often. The boy hides behind the tutor and will not come out.", "uk": "Ви кажете «твій батько» на один раз більше, ніж треба. Хлопець ховається за наставника й не виходить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Torches through the trees: someone has seen the smoke. The beater's voice, then the lord's, coming himself. The boy goes white. The tutor puts down the poker and straightens his collar. On the sack the hound lifts his head at his master's voice and thumps his tail on the floor.",
+        "uk": "Між деревами смолоскипи: хтось помітив дим. Голос загонича, а за ним панський, він іде сам. Хлопець біліє. Наставник кладе кочергу й поправляє комір. На мішку гончак підводить голову на голос хазяїна й стукає хвостом об долівку."
+      },
+      "options": [
+        {
+          "label": { "en": "Step out first and meet the lord yourselves", "uk": "Вийти першими й самим зустріти пана" },
+          "approach": "tactics", "stake": "standing", "gives": "deal",
+          "good": { "en": "You stand in the doorway so the lord sees his son alive before he sees the tutor. The whip comes down to his side.", "uk": "Ви стаєте у дверях так, щоб пан побачив живого сина раніше, ніж наставника. Батіг опускається." },
+          "bad": { "en": "The men with clubs get there before the lord does, and you spend a moment holding a door shut against them.", "uk": "Люди з кийками добігають раніше за пана, і якусь хвилю ви тримаєте від них двері." }
+        },
+        {
+          "label": { "en": "Carry the hound out into the light", "uk": "Винести гончака на світло" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "The hound is heavy and smells of wet dog and blood. The searchers stop where they are when they see him wagging.", "uk": "Гончак важкий і пахне мокрим псом і кров'ю. Шукачі завмирають, побачивши, що він метляє хвостом." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The lord stands in the clearing, sweating, his men behind him. He sees his son alive, then his best hound bound in a shirt, then the tutor. The arrows in the boy's quiver have the same bright fletching as the broken one by the bramble. The boy starts to speak, and stops. The whip in the lord's fist twitches.",
+      "uk": "Пан стоїть на галявині, спітнілий, за ним його люди. Він бачить живого сина, тоді найкращого гончака, перев'язаного сорочкою, тоді наставника. У хлопцевому сагайдаку стріли з таким самим яскравим пір'ям, як та зламана біля ожини. Хлопець розтуляє рота й стуляє знову. Батіг у панському кулаці смикається."
+    },
+    "options": [
+      { "label": { "en": "Stand beside the boy while he tells it himself", "uk": "Стати поруч із хлопцем, поки він сам усе розповідає" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Say a stray arrow from the hunt did it", "uk": "Сказати, що то була шальна стріла з полювання" }, "kind": "safe" },
+      { "label": { "en": "Point at the tutor and claim the purse", "uk": "Показати на наставника й попросити гаманець" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The boy tells it with his voice cracking, and does not look away. The whip hangs. The lord kneels by the hound, who licks his ear, and then, very awkwardly, puts a hand on his son's head. Nobody mentions ransom again. The beater presses the promised purse on you and grins all the way back.", "uk": "Хлопець розповідає, голос у нього зривається, але очей він не відводить. Батіг обвисає. Пан опускається на коліно біля гончака, той лиже йому вухо, а тоді пан дуже незграбно кладе руку синові на голову. Про викуп більше ніхто не згадує. Загонич тицяє вам обіцяний гаманець і всю дорогу назад шкірить зуби." },
+    "part": { "en": "The lord lifts the hound onto his own saddle and takes his son home. How the arrow came to be in the hound stays half said, and the lord's face promises he will ask again at home. The tutor walks behind the horses not knowing if he still has a post. The beater gives you part of the purse.", "uk": "Пан кладе гончака на своє сідло й везе сина додому. Як стріла опинилася в собаці, лишається недоговореним, і з панового обличчя видно, що вдома він ще спитає. Наставник іде за кіньми, не знаючи, чи має ще місце. Загонич віддає вам частину гаманця." },
+    "fail": { "en": "The words come out wrong and too late. The whip comes down across the tutor's shoulders, the boy screams, the hound growls at his own master. In the uproar the lord orders you off his land, and the men with clubs see that you go. Nobody pays.", "uk": "Слова виходять не ті й запізно. Батіг опускається наставникові на плечі, хлопець кричить, гончак гарчить на власного хазяїна. Серед того гармидеру пан велить вам забиратися з його землі, і люди з кийками дивляться, щоб ви послухалися. Ніхто нічого не платить." },
+    "dark": { "en": "You point at the tutor. The men drag him off by the collar, and the lord counts the purse into your hand without looking at you. The boy does look at you, until the trees hide you.", "uk": "Ви показуєте на наставника. Люди тягнуть його за комір, а пан відлічує вам гаманець, навіть не глянувши. Зате хлопець дивиться на вас, аж поки ви не зникаєте з очей." },
+    "refused": { "en": "You turn your back on the torches. Somewhere deep in the wood a hound howls once and is hushed.", "uk": "Ви повертаєтеся спиною до смолоскипів. Десь глибоко в лісі раз завиває гончак, і його втихомирюють." }
+  }
+}

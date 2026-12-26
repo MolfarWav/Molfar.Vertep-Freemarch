@@ -1,0 +1,144 @@
+{
+  "id": "the-white-stag",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The stag nobody has seen", "uk": "Олень, якого ніхто не бачив" },
+  "asker": { "en": "A lord's huntsman", "uk": "Панський ловчий" },
+  "trouble": {
+    "en": "My lord wants a white stag on his table for the feast, and they say one walks these woods. My hounds lose the scent at the village fence every time. Help me find it, because without it I have nothing to go back to.",
+    "uk": "Пан хоче на бенкет білого оленя, а кажуть, що такий ходить у цих лісах. Мої собаки щоразу гублять слід біля сільського тину. Допоможіть знайти його, бо без нього мені вертатися нема до чого."
+  },
+  "truth": {
+    "en": "The white stag is real, and very old. The village believes it prospers while the stag lives, so it sweeps away the tracks. The huntsman will lose his post if he goes back empty-handed.",
+    "uk": "Білий олень справжній і дуже старий. Село вірить, що добре живе, доки живий олень, тож замітає його сліди. Ловчий утратить місце, якщо повернеться ні з чим."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The huntsman, two lean hounds and a village at the edge of the wood. At the fence the hounds cast about, whine and sit down. The huntsman curses them softly, the way you curse an old friend. Every track he has found ends here, by the first gardens, as if the stag had gone home for supper.",
+        "uk": "Ловчий, двоє худих гончаків і село на узліссі. Біля тину собаки кидаються туди-сюди, скавучать і сідають. Ловчий тихо їх лає, як лають давнього друга. Кожен слід, який він знайшов, уривається тут, біля перших городів, ніби олень пішов додому вечеряти."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the ground where the tracks end", "uk": "Роздивитися землю там, де уриваються сліди" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The tracks don't end. They have been swept: you can see the marks of a broom, and someone has scattered pepper for the dogs.", "uk": "Сліди не уриваються. Їх замели: видно смуги від віника, а для собак ще й перцю насипано." },
+          "bad": { "en": "You crawl along the fence until a dog in a yard decides that you are the stag. Half the village comes out to watch.", "uk": "Ви повзете вздовж тину, аж поки собака в чиємусь дворі не вирішує, що олень це ви. Півсела виходить подивитися." }
+        },
+        {
+          "label": { "en": "Ask in the village about a white stag", "uk": "Розпитати в селі про білого оленя" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "Everyone is very kind and nobody has seen it. A small boy says it eats from his gran's hand, and is promptly carried indoors.", "uk": "Усі дуже привітні, і ніхто нічого не бачив. Малий хлопчик каже, що олень їсть із бабусиної руки, і його мерщій заносять до хати." },
+          "bad": { "en": "Doors close one after another, politely. By the last house you are being shown the way out of the village.", "uk": "Двері зачиняються одні за одними, чемно. Біля останньої хати вам уже показують дорогу з села." }
+        },
+        { "label": { "en": "Wish the huntsman luck and move on", "uk": "Побажати ловчому щастя й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The village elder brings the huntsman bread and salt, as to an honoured guest, and asks how long he means to stay. Behind her a girl hurries off towards the wood with a sack of turnips, and the elder talks a little louder to cover it.",
+        "uk": "Сільська старійшина виносить ловчому хліб-сіль, як шанованому гостеві, і питає, чи довго він збирається гостювати. За її спиною дівчина з мішком ріпи поспішає до лісу, і старійшина трохи підвищує голос, щоб того не помітили."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the girl with the turnips", "uk": "Піти за дівчиною з ріпою" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "She tips the turnips out by a salt lick in a clearing, bows to the trees and runs back. The ground round the lick is trodden often, by one big beast.", "uk": "Вона висипає ріпу біля солонцю на галявині, кланяється деревам і біжить назад. Землю довкола солонцю часто топче один великий звір." },
+          "bad": { "en": "She drops the sack the moment she sees you and swears she was taking turnips to her aunt. In the wood.", "uk": "Щойно побачивши вас, вона кидає мішок і божиться, що несла ріпу тітці. У ліс." }
+        },
+        {
+          "label": { "en": "Pretend you are only passing and ask for a bed", "uk": "Удати, що ви тут проїздом, і попроситися на ніч" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "You are put up in the elder's own loft. Through the boards you hear her tell her sons to sweep the far path again, and not to forget the pepper.", "uk": "Вас кладуть спати на горищі в самої старійшини. Крізь дошки чути, як вона велить синам знову замести дальню стежку й не забути перцю." },
+          "bad": { "en": "She looks at your boots, then at the huntsman's hounds, and says the loft is full of apples.", "uk": "Вона дивиться на ваші чоботи, тоді на гончаків ловчого й каже, що горище повне яблук." }
+        },
+        {
+          "label": { "en": "Stand the elder's sons a drink and let them talk", "uk": "Почастувати синів старійшини й дати їм розговоритися" },
+          "stake": "coins", "gives": "truth",
+          "good": { "en": "After the second mug they tell you: the stag is the village's luck. While it lives the hens lay and the wells stay sweet. Their grandfather believed it, and so do they, mostly.", "uk": "Після другого кухля вони розповідають: олень то сільська доля. Доки він живий, кури несуться, а вода в криницях солодка. Дід у це вірив, і вони теж, здебільшого." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By his fire the huntsman shows you the lord's letter: a white stag for the feast, or there will be another huntsman. His family lives at the lord's lodge. The only other beast here fit for that table, he says, is a boar by the old dam, too big for one man and two hounds. He gives the hounds the last of the bread.",
+        "uk": "Біля вогнища ловчий показує вам панового листа: білий олень на бенкет, або буде інший ловчий. Його родина живе при панській садибі. Єдиний інший звір, гідний того столу, каже він, це вепр біля старої греблі, завеликий для одного чоловіка й двох собак. Останній хліб він віддає гончакам."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what the lord would take instead", "uk": "Спитати, що пан прийняв би натомість" },
+          "approach": "lore", "stake": "time", "gives": "deal", "risks": "shaken",
+          "good": { "en": "Something to make his guests gape, the huntsman says. A white stag would. So would that boar, if it could ever be brought in.", "uk": "Щось, від чого гості роззявлять роти, каже ловчий. Білий олень підійшов би. І той вепр теж, якби його хтось колись здобув." },
+          "bad": { "en": "Nothing, he says flatly. You can see he has thought about it longer than you have.", "uk": "Нічого, каже він глухо. Видно, що він думав про це довше за вас." }
+        },
+        {
+          "label": { "en": "Promise to help him whatever comes", "uk": "Пообіцяти допомогти, хоч би що" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He looks at you across the fire for a while, then nods. With help, he says, even the boar by the dam might be done.", "uk": "Він довго дивиться на вас через вогонь, тоді киває. З підмогою, каже, можна взяти навіть того вепра біля греблі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end the stag finds you. It walks out of the trees by the fire, white as bleached linen, old and slow, with one eye clouded. It is not afraid of people at all: it looks at you with its good eye and noses for the hounds' crusts in the grass. The hounds lie down without being told.",
+        "uk": "Зрештою олень знаходить вас сам. Виходить із-поміж дерев біля вогнища, білий, як вибілене полотно, старий і повільний, одне око затягнуте більмом. Людей він зовсім не боїться: дивиться на вас здоровим оком і шукає в траві шкуринки, що лишилися від гончаків. Собаки лягають, хоч їм ніхто не велів."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the stag over", "uk": "Оглянути оленя" },
+          "approach": "bestiary", "stake": "time", "gives": "opened", "risks": "shaken",
+          "good": { "en": "It is very old. Its teeth are worn to the gums, and it won't last long whatever anyone does. There isn't enough meat on it for a feast.", "uk": "Він дуже старий. Зуби стерті до ясен, і довго він не протягне, хоч би що хто робив. М'яса на ньому на бенкет не набереться." },
+          "bad": { "en": "It lets you come close, then sneezes on you and walks off into the trees, unhurried.", "uk": "Він підпускає вас близько, тоді чхає на вас і неквапно йде між дерева." }
+        },
+        {
+          "label": { "en": "Search the clearing for an antler it has shed", "uk": "Пошукати на галявині скинутий ріг" },
+          "approach": "scouting", "stake": "item_gained", "gives": "clue", "risks": "tired",
+          "good": { "en": "Under the hazel lies a whole white antler, worn smooth with age. No feast has ever seen one like it.", "uk": "Під ліщиною лежить цілий білий ріг, вигладжений роками. Такого жоден бенкет не бачив." },
+          "bad": { "en": "You find every stick in the wood that looks like an antler, and not one that is.", "uk": "Ви знаходите в лісі кожну гілку, схожу на ріг, і жодного рогу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The elder steps out of the trees, her sons behind her with a broom, and stops dead. She looks at the stag, at the huntsman, at you. “If it dies,” she says, “the village goes with it. Ask anyone.” The huntsman says nothing and does not reach for his bow.",
+        "uk": "З-поміж дерев виходить старійшина, за нею сини з віником, і вона завмирає. Дивиться на оленя, на ловчого, на вас. «Як він загине», каже вона, «то й селу кінець. Спитайте кого хочете». Ловчий мовчить і до лука не тягнеться."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the elder what the huntsman stands to lose", "uk": "Розповісти старійшині, що втрачає ловчий" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "She listens with her mouth tight. Then she says the village has beaters, and boys who know the old dam, and that no one ever got luck from a boar.", "uk": "Вона слухає, стиснувши губи. Тоді каже, що в селі є загоничі й хлопці, які знають стару греблю, а від вепра ще нікому щастя не було." },
+          "bad": { "en": "She says the lord has many huntsmen and the village only one stag, and walks back into the trees.", "uk": "Вона каже, що в пана ловчих багато, а в села олень один, і йде назад у ліс." }
+        },
+        {
+          "label": { "en": "Remind her the stag is too old to last", "uk": "Нагадати, що олень і так довго не протягне" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "She knows. Everyone knows. “Then let it die here, of its own accord,” she says, more quietly. That much, at least, she can live with.", "uk": "Вона знає. Усі знають. «То хай собі помре тут, своєю смертю», каже вона вже тихше. З цим принаймні вона може жити." }
+        },
+        {
+          "label": { "en": "Offer the village a share in a boar hunt", "uk": "Запропонувати селу частку в полюванні на вепра" },
+          "stake": "time", "gives": "won", "needs": "deal",
+          "good": { "en": "The sons look at each other. A boar hunt with the lord's huntsman is a story for years. The elder sighs and says they'll send beaters.", "uk": "Сини переглядаються. Полювати на вепра з панським ловчим, про таке розповідатимуть роками. Старійшина зітхає й каже, що загоничів дадуть." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The stag has gone back into the trees. The huntsman waits at his fire with his hounds and the lord's letter, and the elder and her sons wait a little way off. Whatever goes back to the lord's table, it has to go soon.",
+      "uk": "Олень повернувся між дерева. Ловчий чекає біля вогнища з гончаками й пановим листом, а старійшина з синами стоять трохи осторонь. Хоч що поїде на панський стіл, їхати треба скоро."
+    },
+    "options": [
+      { "label": { "en": "Drive the great boar out by the old dam", "uk": "Вигнати великого вепра біля старої греблі" }, "kind": "risk", "approach": "hunting" },
+      { "label": { "en": "Send the huntsman back with an honest tale of an old stag", "uk": "Відправити ловчого з чесною розповіддю про старого оленя" }, "kind": "safe" },
+      { "label": { "en": "Kill the stag yourselves and sell it to the huntsman", "uk": "Самим убити оленя й продати ловчому" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You beat the reeds by the old dam, the hounds find their voices at last, and the boar comes out as big as promised. The huntsman goes home with a feast on a cart and his post safe. He pays you from his own purse, and out of habit the elder sends the boys to sweep your tracks behind you.", "uk": "Ви прочісуєте очерет біля старої греблі, гончаки нарешті подають голос, і вепр виходить такий, як обіцяли. Ловчий їде додому з бенкетом на возі й при своїй посаді. Він платить вам із власного гаманця, а старійшина за звичкою посилає хлопців замітати за вами сліди." },
+    "part": { "en": "The huntsman goes back with less than his lord wanted and more than nothing, and he doesn't know yet whether it will be enough. The stag lives. The huntsman pays you a little, and the elder a little more.", "uk": "Ловчий повертається з меншим, ніж хотів пан, але не з порожніми руками, і ще не знає, чи цього вистачить. Олень живий. Ловчий дає вам трохи грошей, а старійшина трохи більше." },
+    "fail": { "en": "The boar breaks through your line and away, a village boy who came to watch is knocked into the mud, and the village blames the huntsman for all of it. He rides home empty, and nobody pays anyone.", "uk": "Вепр проривається крізь вашу лаву й зникає, сільського хлопця, що прибіг подивитися, збиває в багнюку, і село звалює все на ловчого. Він їде додому ні з чим, і ніхто нікому не платить." },
+    "dark": { "en": "The old stag doesn't even run. The huntsman pays you well and loads it on his horse without looking at it. The village watches you go from behind its fences, and nobody sweeps your tracks.", "uk": "Старий олень навіть не тікає. Ловчий щедро вам платить і вантажить його на коня, не дивлячись. Село проводжає вас поглядами з-за тинів, і ваших слідів ніхто не замітає." },
+    "refused": { "en": "The huntsman sits down on the stile with his hounds. Somewhere behind the gardens, somebody starts sweeping.", "uk": "Ловчий сідає на перелаз поруч із гончаками. Десь за городами хтось береться замітати." }
+  }
+}

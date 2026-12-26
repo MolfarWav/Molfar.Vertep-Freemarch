@@ -5,6 +5,8 @@
 // A world of many provinces adds the World panel: the number of provinces and kingdoms, climates,
 // peoples, a background and figures, and the start province picked on the world map. The province panel then draws the
 // start province from its record (`makeWorld`, `drawSpecOf`), as the server will.
+// Two steps: the hero first, the world and the province behind a second tab, already filled in; Begin
+// stays at the foot of the screen in both.
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
 import { createWorld, deleteWorld, draftHero, openWorld, showStart, useGame, type HeroSpec, type WorldEntry } from "@/game/store";
@@ -192,21 +194,30 @@ function Stepper({ label, value, drawn, min, max, onChange, disabled }: { label:
   );
 }
 
-function ProvincePanel({ prov, setProv, seed, setSeed, lang, terms, making, direction, world }: { prov: ProvForm; setProv: (f: ProvForm) => void; seed: string; setSeed: (s: string) => void; lang: string; terms: unknown; making: boolean; direction: string; world: any | null }) {
-  const tr = useT();
+/** The start province the form would make, drawn again a moment after the last change. */
+function usePreview(prov: ProvForm, seed: string, lang: string, terms: unknown, world: any | null): Preview | null {
   const spec = world ? worldOver(prov) : provSpec(prov);
-  const canvas = useRef<HTMLCanvasElement>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
   const key = JSON.stringify([seed, lang, spec, terms ?? null, world ? [world.seed, world.provinces.length, world.start] : null]);
   useEffect(() => {
     const timer = setTimeout(() => setPreview(world ? previewStart(world, seed, lang, spec as Record<string, unknown>, terms) : previewWorld(seed, lang, spec, terms)), 200);
     return () => clearTimeout(timer);
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
-  const rec = world ? world.provinces.find((p: any) => p.id === world.start) : null;
-  const kinds = world ? ["world", ...KINDS] : KINDS;
+  return preview;
+}
+function PreviewMap({ preview }: { preview: Preview | null }) {
+  const tr = useT();
+  const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     if (preview && canvas.current) drawPreview(canvas.current, preview);
   }, [preview]);
+  return <canvas ref={canvas} aria-label={tr("start.mapLabel")} />;
+}
+
+function ProvincePanel({ prov, setProv, setSeed, making, direction, world, preview }: { prov: ProvForm; setProv: (f: ProvForm) => void; setSeed: (s: string) => void; making: boolean; direction: string; world: any | null; preview: Preview | null }) {
+  const tr = useT();
+  const rec = world ? world.provinces.find((p: any) => p.id === world.start) : null;
+  const kinds = world ? ["world", ...KINDS] : KINDS;
   const drawn = preview ? previewCounts(preview.st) : null;
   const P = L.RULES.prov;
   const setCount = (k: CountKey, v: number | null) => setProv({ ...prov, counts: { ...prov.counts, [k]: v } });
@@ -215,7 +226,7 @@ function ProvincePanel({ prov, setProv, seed, setSeed, lang, terms, making, dire
     <section className="km-start-panel km-glass">
       <h2>{tr("start.province")}</h2>
       <div className="km-prev">
-        <canvas ref={canvas} aria-label={tr("start.mapLabel")} />
+        <PreviewMap preview={preview} />
         <button type="button" className="btn km-prev-roll" onClick={() => setSeed(randomSeed())} disabled={making} title={tr("start.reroll")}>
           <Icon name="dice" size={18} line />
           <span>{tr("start.reroll")}</span>
@@ -276,6 +287,28 @@ function ProvincePanel({ prov, setProv, seed, setSeed, lang, terms, making, dire
           <input value={prov.name} maxLength={60} placeholder={tr("start.auto")} disabled={making} onChange={(e) => setProv({ ...prov, name: e.target.value })} />
         </label>
       </div>
+    </section>
+  );
+}
+
+/** The hero step's word on where the game starts: the province as drawn, and the way to change it. */
+function PlaceCard({ preview, world, making, onChange }: { preview: Preview | null; world: any | null; making: boolean; onChange: () => void }) {
+  const tr = useT();
+  const rec = world ? world.provinces.find((p: any) => p.id === world.start) : null;
+  const king = rec ? world.kingdoms.find((k: any) => k.id === rec.kingdom) : null;
+  return (
+    <section className="km-start-panel km-glass km-start-place">
+      <div className="km-start-panelhead">
+        <h2>{tr("start.where")}</h2>
+        <button type="button" className="btn" disabled={making} onClick={onChange}>{tr("start.change")}</button>
+      </div>
+      <div className="km-prev"><PreviewMap preview={preview} /></div>
+      {preview && (
+        <p>
+          <strong>{preview.st.province.name}</strong>
+          {king && <span className="km-note">{king.name}</span>}
+        </p>
+      )}
     </section>
   );
 }
@@ -537,6 +570,12 @@ function NewWorldForm() {
     if (!on && prov.kind === "world") setProv({ ...prov, kind: "classic" });
   };
   const making = g.phase === "making";
+  const [step, setStep] = useState<"hero" | "world">("hero");
+  const form = useRef<HTMLFormElement>(null);
+  const goStep = (to: "hero" | "world") => {
+    setStep(to);
+    form.current?.closest(".km-start")?.scrollTo(0, 0);
+  };
   const terms = useMemo(() => {
     try {
       return words.trim() ? JSON.parse(words) : undefined;
@@ -544,19 +583,51 @@ function NewWorldForm() {
       return undefined;
     }
   }, [words]);
+  const shownWorld = wf.on ? world : null;
+  const preview = usePreview(prov, shownSeed, lang, terms, shownWorld);
+  const begin = (h: HeroForm) => {
+    if (making) return;
+    if (!validJson(words)) {
+      // a broken words file makes no world: its field is on the world step, under Advanced
+      goStep("world");
+      return void setTimeout(() => {
+        const field = form.current?.querySelector<HTMLTextAreaElement>("textarea[aria-invalid=true]");
+        field?.closest("details")?.setAttribute("open", "");
+        field?.focus();
+      });
+    }
+    void createWorld({ direction: direction.trim(), lang, seed: seed.trim(), terms, hero: heroSpec(h), ...(wspec ? { world: wspec, province: worldOver(prov) } : { province: provSpec(prov) }) });
+  };
+  const beginRandom = () => {
+    const h = randomHero(lang, hero);
+    setHero(h);
+    begin(h);
+  };
+  const place = preview?.st.province.name;
   return (
     <form
+      ref={form}
       className="km-start-form"
       onSubmit={(e) => {
         e.preventDefault();
-        if (making || !validJson(words)) return; // a broken words file makes no world; the field is marked
-        void createWorld({ direction: direction.trim(), lang, seed: seed.trim(), terms, hero: heroSpec(hero), ...(wspec ? { world: wspec, province: worldOver(prov) } : { province: provSpec(prov) }) });
+        begin(hero);
       }}
     >
-      <WorldPanel wf={wf} setWf={setWf} world={world} making={making} onMode={setMode} />
-      <div className="km-start-grid">
-        <ProvincePanel prov={prov} setProv={setProv} seed={shownSeed} setSeed={setSeed} lang={lang} terms={terms} making={making} direction={direction} world={wf.on ? world : null} />
+      <p className="km-words">{tr(step === "hero" ? "start.introHero" : "start.introWorld")}</p>
+      <div className="km-seg km-start-steps">
+        <button type="button" className={`btn${step === "hero" ? " on" : ""}`} aria-pressed={step === "hero"} onClick={() => goStep("hero")}>{tr("start.stepHero")}</button>
+        <button type="button" className={`btn${step === "world" ? " on" : ""}`} aria-pressed={step === "world"} onClick={() => goStep("world")}>{tr("start.stepWorld")}</button>
+      </div>
+      {/* the hero step stays mounted: the model may still be writing the profile */}
+      <div className="km-start-grid hero" hidden={step !== "hero"}>
         <HeroPanel hero={hero} setHero={setHero} lang={lang} making={making} direction={direction} />
+        <PlaceCard preview={preview} world={shownWorld} making={making} onChange={() => goStep("world")} />
+      </div>
+      {step === "world" && (
+      <>
+      <div className="km-start-grid">
+        <WorldPanel wf={wf} setWf={setWf} world={world} making={making} onMode={setMode} />
+        <ProvincePanel prov={prov} setProv={setProv} setSeed={setSeed} making={making} direction={direction} world={shownWorld} preview={preview} />
       </div>
       <section className="km-start-panel km-glass">
         <label className="km-field">
@@ -581,10 +652,23 @@ function NewWorldForm() {
             <textarea value={words} onChange={(e) => setWords(e.target.value)} rows={3} placeholder={tr("new.termsHint")} disabled={making} aria-invalid={!validJson(words)} />
           </label>
         </details>
-      </section>
-      <div className="km-start-go">
         <p className="km-note">{tr("new.note")}</p>
-        <button className="btn cta" type="submit" disabled={making || !validJson(words)}>{making ? tr("new.making") : tr("new.begin")}</button>
+      </section>
+      </>
+      )}
+      <div className="km-start-go">
+        <p className="km-note">{place ? (shownWorld ? tr("start.ready", { name: place, p: shownWorld.provinces.length }) : tr("start.readyOne", { name: place })) : ""}</p>
+        {step === "hero" && (
+          <button type="button" className="btn" disabled={making} onClick={beginRandom}>
+            <Icon name="dice" size={18} line />
+            <span className="wide">{tr("start.beginRandom")}</span>
+            <span className="narrow">{tr("start.beginRandomShort")}</span>
+          </button>
+        )}
+        <button className="btn cta" type="submit" disabled={making}>
+          {!making && <Icon name="play" size={18} line />}
+          <span>{making ? tr("new.making") : tr("new.begin")}</span>
+        </button>
       </div>
     </form>
   );
@@ -692,10 +776,9 @@ export function NewWorld() {
   const making = g.phase === "making";
   if (page === "list") return <TitleScreen />;
   return (
-    <main className="km-start">
+    <main className="km-start new">
       <header className="km-start-head">
         <h1>{tr("new.title")}</h1>
-        <p className="km-words">{tr("start.introNew")}</p>
         <div className="km-start-tabs">
           {g.back && (
             <button type="button" className="btn" disabled={making} onClick={() => void openWorld(g.back)}>

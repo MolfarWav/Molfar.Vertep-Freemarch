@@ -13,6 +13,7 @@ export type Sel =
   | { k: "beltSlot"; at: number }
   | { k: "attr"; id: string }
   | { k: "derived"; id: string }
+  | { k: "wounds" }
   | { k: "skill"; id: string }
   | { k: "perk"; id: string }
   | { k: "pick"; skill: string; rank: number }

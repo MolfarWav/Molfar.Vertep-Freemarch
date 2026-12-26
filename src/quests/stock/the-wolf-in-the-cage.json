@@ -1,0 +1,125 @@
+{
+  "id": "the-wolf-in-the-cage",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "A wolf for the lord's menagerie", "uk": "Вовк для панського звіринця" },
+  "asker": { "en": "A trapper with a cage on his cart", "uk": "Ловець із кліткою на возі" },
+  "trouble": {
+    "en": "I'm taking a live wolf to the lord's menagerie in the next town. The wood ahead is full of folk who'd sell their mothers for a wolfskin, and the beast frets. See the cart to the gate and keep it whole. I pay from the lord's money.",
+    "uk": "Везу живого вовка до панського звіринця в сусіднє місто. У лісі попереду повно люду, що за вовчу шкуру й рідну матір продасть, а звір нервується. Проведіть віз до брами й довезіть його цілим. Плачу з панських грошей."
+  },
+  "truth": {
+    "en": "In the cage is a big grey dog, a mill's watchdog bought for a few coins. The trapper took the lord's money for a wolf and never caught one. The lord's huntsman, who knows wolves, waits at the gate.",
+    "uk": "У клітці великий сірий пес, млиновий сторож, куплений за кілька монет. Ловець узяв панські гроші за вовка, а вовка так і не впіймав. Біля брами чекає панський ловчий, який на вовках знається."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The trapper's cart creaks along with a cage on the back under a tarpaulin. Something heavy shifts in it and growls whenever a wheel drops into a rut. Nobody may lift the tarp: the light drives it mad, he says. He wants you along as far as the town gate, through the wood where wolfskins have a price.",
+        "uk": "Віз ловця риплячи котиться, а ззаду на ньому клітка під рядниною. Щось важке в ній перевалюється й гарчить, щойно колесо вскочить у вибоїну. Піднімати рядно нікому не можна: від світла, каже ловець, звір шаленіє. Йому треба, щоб ви провели віз до міської брами через ліс, де вовчі шкури мають ціну."
+      },
+      "options": [
+        {
+          "label": { "en": "Peek under the tarp at a halt", "uk": "На привалі зазирнути під рядно" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "Big, grey, yellow-eyed. Then it smells your bread, and its tail starts thumping the boards. A wolf could learn many things, but not that.", "uk": "Великий, сірий, з жовтими очима. А тоді він чує ваш хліб, і хвіст починає гупати по дошках. Вовк багато чого може навчитися, але не цього." },
+          "bad": { "en": "Teeth meet your fingers through the bars, briefly. The trapper says he did warn you, and seems pleased.", "uk": "Крізь ґрати зуби на мить хапають вас за пальці. Ловець каже, що попереджав, і, здається, задоволений." }
+        },
+        {
+          "label": { "en": "Ask the trapper how he caught it", "uk": "Спитати ловця, як він його впіймав" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "suspected",
+          "good": { "en": "In a pit, he says. Then it was a net. By the next milestone it was with his bare hands, at night, in a bog.", "uk": "У яму, каже він. Потім уже в сітку. А біля наступного стовпа вже голими руками, вночі, на болоті." },
+          "bad": { "en": "He says a trapper never tells, and drives on in a silence that lasts all the way to the trees.", "uk": "Він каже, що ловці таких речей не розповідають, і далі їде мовчки аж до самого лісу." }
+        },
+        { "label": { "en": "Let the trapper drive on alone", "uk": "Хай ловець їде сам" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the wood two charcoal burners step out onto the road, black to the elbows, and ask to see the wolf. They make an offer for the skin, then a bigger one, and when the trapper whips up the mule they fall in behind the cart and keep pace, smiling.",
+        "uk": "У лісі на дорогу виходять двоє вуглярів, чорні по лікті, і просять показати вовка. Пропонують ціну за шкуру, потім більшу, а коли ловець підганяє мула, йдуть слідом за возом, не відстаючи, й усміхаються."
+      },
+      "options": [
+        {
+          "label": { "en": "Turn and face them on the road", "uk": "Обернутися й стати до них лицем" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "You stop dead in the road. The charcoal burners look at you, then at each other, and remember a kiln they left burning.", "uk": "Ви зупиняєтеся посеред дороги. Вуглярі дивляться на вас, тоді один на одного й згадують, що лишили піч без нагляду." },
+          "bad": { "en": "One of them has a cudgel and a long arm. You drive them off with a bruise to show for it, and they follow at a distance.", "uk": "В одного з них кийок і довга рука. Ви їх відганяєте, але з синцем на згадку, і вони йдуть слідом трохи віддалік." }
+        },
+        {
+          "label": { "en": "Take the cart round by a timber track", "uk": "Повести віз лісовою колією в обхід" },
+          "approach": "scouting", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "An old timber track, overgrown but firm, comes out by the stream beyond the wood. The charcoal burners are left on the road, shouting after you.", "uk": "Стара колія лісорубів, заросла, але тверда, виводить до струмка за лісом. Вуглярі лишаються на дорозі й гукають услід." },
+          "bad": { "en": "The track ends at a fallen oak. By the time you have dragged the cart back, the charcoal burners are waiting there, still smiling.", "uk": "Колія впирається у звалений дуб. Поки ви тягнете віз назад, вуглярі вже чекають на дорозі й так само всміхаються." }
+        },
+        {
+          "label": { "en": "Pay them to drink the wolf's health elsewhere", "uk": "Заплатити, щоб випили за вовче здоров'я деінде" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "They take the coin, bow to the cage and go. One of them winks at you over his shoulder: “Some wolf.”", "uk": "Вони беруть монету, кланяються клітці й ідуть. Один через плече підморгує вам: «Ото вовк»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Beyond the wood a barefoot boy comes running up the road behind you, red in the face. He has run all the way from the last mill. He puts two fingers in his mouth and whistles, and from under the tarp comes a whine and a thump. The trapper lays the whip on the mule.",
+        "uk": "За лісом дорогою за вами біжить босий хлопчак, червоний як буряк. Він біг аж від останнього млина. Закладає два пальці в рот і свище, і з-під рядна долинає скавуління й гупання. Ловець періщить мула батогом."
+      },
+      "options": [
+        {
+          "label": { "en": "Stop the cart and let the boy come", "uk": "Спинити віз і підпустити хлопця" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "The boy pushes his arm through the bars, and the wolf licks it to the elbow. It is the mill's dog. His father sold it to the trapper after it ate a goose, and nobody asked the boy.", "uk": "Хлопець просовує руку крізь ґрати, і вовк облизує її до ліктя. Це пес із млина. Батько продав його ловцеві, коли пес з'їв гуску, а хлопця ніхто не питав." }
+        },
+        {
+          "label": { "en": "Ask the trapper straight what he is carrying", "uk": "Спитати ловця прямо, що він везе" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He gives in at once, almost glad to. He took the lord's money for a wolf long ago and never caught one. Then the mill had a dog for sale.", "uk": "Він здається одразу, майже з полегкістю. Колись давно взяв панські гроші за вовка, а вовка так і не впіймав. А тут на млині якраз продавали пса." },
+          "bad": { "en": "He swears on his mother that it is a wolf, then on his mule, then on the lord. The boy keeps whistling.", "uk": "Він божиться матір'ю, що це вовк, тоді мулом, тоді паном. Хлопчак свище далі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The town wall is in sight, and the boy has climbed onto the tailboard and won't get off, and the beast under the tarp keeps its nose pressed to his hand. A carter coming the other way calls out that the lord's huntsman himself is waiting at the gate for the wolf: an old man who has hunted wolves all his life. The trapper turns the colour of the road.",
+        "uk": "Уже видно міський мур, а хлопчак видерся на задок воза й злазити не збирається, а звір під рядном тицяється носом йому в долоню. Зустрічний візник гукає, що біля брами вовка чекає сам панський ловчий, старий, який усе життя полює на вовків. Ловець стає кольору дорожньої куряви."
+      },
+      "options": [
+        {
+          "label": { "en": "Teach the dog to sit and come to a whistle", "uk": "Навчити пса сидіти й бігти на свист" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "With the boy's help and the last of your bread, it sits, waits and comes when whistled. For a goose thief it has lovely manners.", "uk": "З хлопчиковою допомогою та рештою вашого хліба пес сідає, чекає й біжить на свист. Як на гусячого злодія, манери в нього чудові." },
+          "bad": { "en": "The dog learns only that your sleeve is food. The boy laughs so hard he nearly falls off the tailboard.", "uk": "Пес засвоює тільки те, що ваш рукав їстівний. Хлопчак так регоче, що ледь не падає з воза." }
+        },
+        {
+          "label": { "en": "Reckon up with the trapper what he owes the lord", "uk": "Порахувати з ловцем, скільки він винен панові" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "The lord's coin, less the mule's hay, less the dog. He could pay most of it back if he sold the cage, and he looks at the cage with sudden love.", "uk": "Панські гроші, мінус сіно для мула, мінус пес. Більшу частину він міг би повернути, якби продав клітку, і раптом дивиться на неї з неабиякою ніжністю." },
+          "bad": { "en": "Every sum comes out different, and every one of them is the lord's fault.", "uk": "Щоразу виходить інша сума, і в кожній винен пан." }
+        },
+        {
+          "label": { "en": "Give the boy your word the dog goes home", "uk": "Пообіцяти хлопцеві, що пес вернеться додому" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "The boy looks at you hard, the way only boys and old women can, and then nods and wipes his nose on his wrist.", "uk": "Хлопчак пильно на вас дивиться, як уміють лише діти й старенькі, тоді киває й витирає носа рукою." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "At the gate an old man with a hound on a leash walks once round the cart, sniffs the air and raises an eyebrow at the trapper: the lord's huntsman. Under the tarp the big grey dog that was sold as a wolf thumps its tail, and the boy holds his breath on the tailboard. “Well,” says the huntsman, “show me your wolf.”",
+      "uk": "Біля брами старий із гончаком на повідку обходить віз, нюхає повітря й підводить брову на ловця. Це панський ловчий. Під рядном гупає хвостом великий сірий пес, якого продали за вовка, а хлопчак на задку затамовує подих. «Ну», каже ловчий, «показуй свого вовка»."
+    },
+    "options": [
+      { "label": { "en": "Lift the tarp and tell the huntsman the whole tale", "uk": "Підняти рядно й розповісти ловчому все як є" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Turn the cart back and let the boy have his dog", "uk": "Завернути віз і віддати хлопцеві його пса" }, "kind": "safe" },
+      { "label": { "en": "Hand the trapper over for a share of the lord's coin", "uk": "Видати ловця за частку панських грошей" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The huntsman laughs until he has to lean on the cart. The lord's last wolf, he says, was a goat with a dyed coat. He takes the trapper's coin back without a beating, lets the boy lead his dog home, and pays your fee himself for the best story he has heard in years.", "uk": "Ловчий регоче так, що мусить спертися на віз. Останній панський вовк, каже він, був козою з фарбованою шерстю. Він забирає в ловця гроші без жодних побоїв, відпускає хлопця з псом додому й сам платить вам за найкращу історію, яку чув за багато років." },
+    "part": { "en": "The boy walks off down the road with his dog, both of them very pleased with themselves. The trapper is left with an empty cage and a debt to the lord that hasn't gone anywhere, and he gives you a little of what he has.", "uk": "Хлопчак іде дорогою зі своїм псом, і обидва страшенно задоволені. У ловця лишається порожня клітка й борг перед паном, який нікуди не подівся, і він дає вам трохи з того, що має." },
+    "fail": { "en": "Up comes the tarp, the dog sees the hound, and both go off down the street in a storm of barking with the boy after them. The trapper runs the other way. The huntsman looks at you as at accomplices, and nobody pays anybody.", "uk": "Рядно злітає, пес бачить гончака, і обидва з гавкотом мчать вулицею, а хлопчак за ними. Ловець тікає в другий бік. Ловчий дивиться на вас, як на спільників, і ніхто нікому не платить." },
+    "dark": { "en": "The huntsman pays you a share for the trapper and his story, and the trapper is led off by the collar. The dog goes to the lord's kennels. The boy sits down by the gate and will not look at you.", "uk": "Ловчий платить вам частку за ловця та його історію, і ловця ведуть геть за комір. Пес іде на панську псарню. Хлопчак сідає під брамою й не хоче на вас дивитися." },
+    "refused": { "en": "The cart creaks off without you. Long after, you hear it on the road behind: a growl, and then, quite clearly, a bark.", "uk": "Віз риплячи їде без вас. Ще довго позаду на дорозі чути гарчання, а тоді, цілком виразно, гавкіт." }
+  }
+}

@@ -1,13 +1,14 @@
 // Companions on screen: the fighters waiting at the guild town (shown in the guild and the tavern), what
 // each one with the party costs and may be asked, and the parting after the first fight. The rules are land's; this
 // only shows them.
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import * as L from "@/shared/land.js";
 import { askJoin, haggleMate, hireMate, keepFirst, partWays, takeMate } from "@/game/mates";
 import { openParty, openTalk, pauseGame, personName, play, useGame } from "@/game/store";
 import { getChatter, setChatter, useBarks, type Chatter } from "@/game/party";
+import { useDialog } from "@/lib/use-dialog";
 import { Icon } from "@/ui/icons";
-import { currentLang, translate as t } from "@/lib/i18n";
+import { currentLang, translate as t, refusal } from "@/lib/i18n";
 import { Avatar, Chip, RankSeal, TraitChips, WeaponChip } from "@/ui/PersonBits";
 import { PlateButton } from "@/ui/PlateButton";
 import "./mates.css";
@@ -22,7 +23,7 @@ function AskJoin({ id, p }: { id: string; p: any }) {
   return (
     <>
       <button className="btn" disabled={!!block} onClick={() => askJoin(id)}>{t(p.fighter.wants ? "mate.accept" : "mate.ask")}</button>
-      {block && <span className="km-sub km-why">{t(`mate.err.${block}`)}</span>}
+      {block && <span className="km-sub km-why">{refusal("mate.err", block)}</span>}
     </>
   );
 }
@@ -151,11 +152,13 @@ export function Parting() {
       if (running) play();
     };
   }, [due]); // eslint-disable-line react-hooks/exhaustive-deps
+  const box = useRef<HTMLDivElement>(null);
+  useDialog(box, () => false, due); // the choice is the player's: nothing dismisses it
   if (!due) return null;
   const first: any[] = g.st.party.mates.filter((m: any) => m.terms === "first");
   return (
     <div className="km-modal" role="dialog" aria-modal="true" aria-labelledby="km-parting">
-      <div className="km-dialog km-parting">
+      <div className="km-dialog wood km-parting" ref={box} tabIndex={-1}>
         <h2 id="km-parting">{t("mate.parting")}</h2>
         <p>{t("mate.partingText")}</p>
         {first.map((m) => {

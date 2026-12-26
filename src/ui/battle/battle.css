@@ -1,6 +1,6 @@
 /* The battle screen: variant B (tabletop) of the design mock, scoped under .km-battle. The wood, the
  * parchment and the table do not follow the theme; the panels take its colours, as in the mock. */
-.km-battle { position: fixed; inset: 0; z-index: 55; background: #3a2416; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: var(--ink); outline: none; }
+.km-battle { position: fixed; inset: 0; z-index: 55; background: #3a2416; font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif; font-size: calc(14px * var(--ts)); line-height: 1.4; color: var(--ink); outline: none; }
 .km-battle button:disabled { cursor: default; opacity: .55; }
 .km-battle button:focus-visible { outline: 2px solid var(--cta); outline-offset: 2px; }
 .km-battle .screen { position: absolute; inset: 0; display: flex; flex-direction: column; min-height: 0; }
@@ -11,7 +11,7 @@
 @media (hover: hover) { .km-battle .cell:hover .hl { fill: rgba(255,255,255,.14); } }
 .km-battle .mini { display: inline-flex; flex: none; line-height: 0; }
 
-.km-battle .act { min-height: 48px; min-width: 48px; border-radius: 10px; border: 1px solid #7a5530; box-shadow: 0 4px 0 #4d3419; margin-bottom: 4px; background: var(--raised); color: var(--ink); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
+.km-battle .act { min-height: 48px; min-width: 48px; border-radius: 8px; border: 1px solid #7a5530; box-shadow: 0 4px 0 #4d3419; margin-bottom: 4px; background: var(--raised); color: var(--ink); font-weight: 700; font-size: calc(13px * var(--ts)); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 10px; white-space: nowrap; }
 .km-battle .act:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #4d3419; }
 .km-battle .emb { display: inline-block; flex: none; width: 20px; height: 20px; background-repeat: no-repeat; vertical-align: middle; }
 .km-battle .act .emb { width: 30px; height: 30px; }
@@ -24,22 +24,22 @@
 .km-battle .sips { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
 .km-battle .sips .act { min-height: 40px; }
 .km-battle .stat { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.km-battle .stat span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.km-battle .stat span { font-size: calc(12px * var(--ts)); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 .km-battle .who { display: flex; gap: 10px; align-items: center; min-width: 0; }
 .km-battle .who > div { flex: 1; min-width: 0; }
-.km-battle .who h2 { margin: 0; font-size: 16px; line-height: 1.2; }
-.km-battle .who p { margin: 0; font-size: 12px; color: var(--muted); }
+.km-battle .who h2 { margin: 0; font-size: calc(16px * var(--ts)); line-height: 1.2; }
+.km-battle .who p { margin: 0; font-size: calc(12px * var(--ts)); color: var(--muted); }
 .km-battle .frame { display: inline-flex; background: radial-gradient(circle at 50% 30%, #fbf0d4, #c9a96b); background-clip: padding-box; border: 9px solid transparent; border-image: url("../art/battle-ui/frame.webp") 52 / 12px; }
 .km-battle .portrait { position: relative; display: inline-flex; flex: none; }
 .km-battle .portrait .seal { position: absolute; right: -6px; bottom: -6px; }
 .km-battle .roles { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
-.km-battle .titles { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; font-size: 12px; color: #fbbf24; }
+.km-battle .titles { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; font-size: calc(12px * var(--ts)); color: #fbbf24; }
 .km-battle .titles li { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
-.km-battle .titles small { color: var(--muted); font-size: 11px; }
+.km-battle .titles small { color: var(--muted); font-size: calc(12px * var(--ts)); }
 .km-battle .role.titles-btn { background: #6b4a28; color: #fbbf24; border: 0; cursor: pointer; }
 .km-battle .role.titles-btn.on { outline: 2px solid #fbbf24; outline-offset: -2px; }
 .km-battle .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.km-battle .role { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 9px 0 6px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #fff6df; background: #4d5a73; }
+.km-battle .role { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 9px 0 6px; border-radius: 8px; font-size: calc(12px * var(--ts)); font-weight: 700; color: #fff6df; background: #4d5a73; }
 .km-battle .role .emb { width: 20px; height: 20px; }
 .km-battle .role.gold { background: #e5c277; color: #2a1d12; padding-left: 9px; }
 .km-battle .role.type-line { background: #2f5f8a; }
@@ -47,16 +47,16 @@
 .km-battle .role.type-arch { background: #3f6b34; }
 .km-battle .role.type-mage { background: #5c4291; }
 .km-battle .role.type-skirm { background: #8a5324; }
-.km-battle .seal { width: 42px; height: 42px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; background: #fbf0d4; color: #2a1d12; border: 3px solid #8a6a2c; box-shadow: 0 3px 0 #4d3419; }
-.km-battle .pips { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; align-items: center; margin: 8px 0 4px; font-size: 12px; }
-.km-battle .row10 { display: flex; gap: 3px; }
-.km-battle .row10 i { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 15%, transparent); }
+.km-battle .seal { width: 42px; height: 42px; border-radius: 50%; flex: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: calc(15px * var(--ts)); background: #fbf0d4; color: #2a1d12; border: 3px solid #8a6a2c; box-shadow: 0 3px 0 #4d3419; }
+.km-battle .pips { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 8px; align-items: center; margin: 8px 0 4px; font-size: calc(12px * var(--ts)); }
+.km-battle .row10 { display: flex; gap: 3px; min-width: 0; }
+.km-battle .row10 i { flex: 0 1 12px; aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--ink) 15%, transparent); }
 .km-battle .row10 i.hp { background: var(--bad); }
 .km-battle .row10 i.mo { background: var(--warn); }
-.km-battle p.line { margin: 0 0 6px; font-size: 12px; color: var(--muted); }
+.km-battle p.line { margin: 0 0 6px; font-size: calc(12px * var(--ts)); color: var(--muted); }
 .km-battle p.line b { color: var(--ink); }
 .km-battle .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.km-battle .tag { --hue: var(--muted); display: inline-flex; align-items: center; gap: 4px; min-height: 24px; font-size: 12px; border: 1px solid color-mix(in srgb, var(--hue) 65%, transparent); border-radius: 999px; padding: 1px 9px; white-space: nowrap; background: color-mix(in srgb, var(--hue) 16%, var(--raised)); }
+.km-battle .tag { --hue: var(--muted); display: inline-flex; align-items: center; gap: 4px; min-height: 24px; font-size: calc(12px * var(--ts)); border: 1px solid color-mix(in srgb, var(--hue) 65%, transparent); border-radius: 999px; padding: 1px 9px; white-space: nowrap; background: color-mix(in srgb, var(--hue) 16%, var(--raised)); }
 .km-battle .tag:has(.emb) { padding-left: 5px; }
 .km-battle .tag .emb { width: 18px; height: 18px; }
 .km-battle .tag.good { --hue: var(--ok); }
@@ -70,13 +70,27 @@
 .km-battle .pv-head { display: flex; gap: 6px; align-items: center; }
 .km-battle .pv-head .arrow { font-size: 18px; color: var(--bad); font-weight: 800; }
 .km-battle .pv-names { display: flex; flex-direction: column; margin-left: 4px; min-width: 0; }
-.km-battle .pv-names span { font-size: 12px; color: var(--muted); }
+.km-battle .pv-names span { font-size: calc(12px * var(--ts)); color: var(--muted); }
 .km-battle .pv-nums { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-.km-battle .pv-big { font-size: 26px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.km-battle .pv-big { font-size: calc(26px * var(--ts)); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .km-battle .pv-btns { display: grid; grid-template-columns: 2fr 1fr; gap: 6px; }
-.km-battle .logline { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-align: center; }
+.km-battle .logline { font-size: calc(13px * var(--ts)); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; text-align: center; }
+.km-battle .whynot { margin: 0; --costs-bad: #ffb3a6; }
+.km-battle .past { flex: 1 1 170px; min-height: 130px; margin: 0 2px 6px; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #1a100ab8; border: 1px solid #7a553099; }
+.km-battle .past h3 { margin: 0; font-size: calc(13px * var(--ts)); color: #f3c677; }
+.km-battle .past ol { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 5px; scrollbar-width: thin; }
+.km-battle .past li { font-size: calc(13px * var(--ts)); line-height: 1.35; color: #ecd9b4; padding-left: 8px; border-left: 3px solid #7a5530; }
+.km-battle .past li.us { border-color: #4aa3e0; } .km-battle .past li.them { border-color: #e0625a; }
+.km-battle .past li:not(:first-child) { color: #cdbb97; }
+.km-battle .past small { display: block; font-size: calc(12px * var(--ts)); font-weight: 700; color: #cba46a; }
+.km-battle .tally { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
+.km-battle .tally h3 { margin: 0 0 4px; font-size: calc(13px * var(--ts)); }
+.km-battle .tally ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; max-height: 40vh; overflow: auto; }
+.km-battle .tally li { display: flex; flex-direction: column; font-size: calc(13px * var(--ts)); line-height: 1.3; }
+.km-battle .tally li span { font-size: calc(12.5px * var(--ts)); color: var(--muted); }
+.km-battle .tally li.whole span { color: var(--ok); } .km-battle .tally li.hurt span { color: var(--warn); } .km-battle .tally li.fell span, .km-battle .tally li.fled span { color: var(--bad); }
 .km-battle .tray { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
-.km-battle .tfig { min-width: 60px; min-height: 66px; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; padding: 3px 6px; flex: none; }
+.km-battle .tfig { min-width: 60px; min-height: 66px; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: calc(12px * var(--ts)); padding: 3px 6px; flex: none; }
 .km-battle .tfig.on { border-color: var(--cta); box-shadow: inset 0 0 0 2px var(--cta); }
 .km-battle .tfig.placed { opacity: .7; }
 .km-battle .dep { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -87,21 +101,24 @@
 .km-battle .q.them { border: 3px dashed #8f2a26; }
 .km-battle .q.now { width: 62px; height: 62px; outline: 3px solid #ffdf73; outline-offset: 1px; }
 .km-battle .q.sel { box-shadow: 0 0 0 3px #fff3c4, 0 4px 0 #1f1208; }
-.km-battle .q em { position: absolute; right: 1px; bottom: 1px; font-style: normal; font-size: 11px; font-weight: 800; line-height: 1; padding: 2px 3px; border-radius: 4px; background: #fbf0d4; color: #2a1d12; border: 1px solid #7a5530; }
+.km-battle .q em { position: absolute; right: 1px; bottom: 1px; font-style: normal; font-size: calc(12px * var(--ts)); font-weight: 800; line-height: 1; padding: 2px 3px; border-radius: 4px; background: #fbf0d4; color: #2a1d12; border: 1px solid #7a5530; }
 .km-battle .title { display: flex; flex-direction: column; min-width: 0; }
-.km-battle .title strong { font-size: 15px; color: #fbf0d4; }
-.km-battle .title span { font-size: 12px; color: #e3cfa6; }
-.km-battle .chip { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #7a5530; background: var(--raised); color: var(--ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.km-battle .title strong { font-size: calc(15px * var(--ts)); color: #fbf0d4; }
+.km-battle .title span { font-size: calc(12px * var(--ts)); color: #e3cfa6; }
+.km-battle .chip { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #7a5530; background: var(--raised); color: var(--ink); font-size: calc(13px * var(--ts)); font-weight: 600; white-space: nowrap; }
 .km-battle .chip.on { border-color: var(--cta); box-shadow: inset 0 0 0 2px var(--cta); }
+.km-battle .retreat-cost { --costs-ink: #ecd9b4; --costs-bad: #ff9d8c; padding: 8px 10px; border-radius: 8px; background: #1a100acc; border: 1px solid #a2402f; }
+.km-battle .col .retreat-cost { grid-column: 1 / -1; grid-row: 2; }
+.km-battle .menu .retreat-cost { max-width: 260px; }
 .km-battle .chip.warn.on { border-color: var(--bad); box-shadow: inset 0 0 0 2px var(--bad); }
 
 /* the first fight: a short word over the board */
 .km-battle .coach { position: absolute; left: 8px; right: 8px; top: 8px; z-index: 4; display: flex; gap: 10px; align-items: center; background: #fbf0d4; color: #2a1d12; border: 2px solid #7a5530; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.5); padding: 8px 10px; max-width: 520px; margin: 0 auto; }
-.km-battle .coach p { margin: 0; flex: 1; font-size: 13px; line-height: 1.35; }
+.km-battle .coach p { margin: 0; flex: 1; font-size: calc(13px * var(--ts)); line-height: 1.35; }
 .km-battle .coach .act { min-height: 44px; flex: none; }
 .km-battle .coach.inline { position: static; margin: 0; max-width: none; box-shadow: none; }
 .km-battle .over { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; background: rgba(20,10,4,.45); animation: km-fade .4s ease .9s both; }
-.km-battle .over > div { background: var(--panel); border: 2px solid #7a5530; border-radius: 16px; box-shadow: 0 0 0 5px var(--panel), 0 0 0 6px #7a5530, 0 16px 34px rgba(0,0,0,.55); padding: 18px 22px; text-align: center; max-width: min(320px, 86%); display: flex; flex-direction: column; gap: 10px; }
+.km-battle .over > div { background: var(--panel); border: 2px solid #7a5530; border-radius: 12px; box-shadow: 0 0 0 5px var(--panel), 0 0 0 6px #7a5530, 0 16px 34px rgba(0,0,0,.55); padding: 18px 22px; text-align: center; max-width: min(440px, 92%); display: flex; flex-direction: column; gap: 10px; }
 .km-battle .over h2 { margin: 0; }
 .km-battle .over p { margin: 0; color: var(--muted); }
 @keyframes km-fade { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
@@ -109,14 +126,15 @@
 /* ---------- phone ---------- */
 .km-battle.phone .screen > .top { flex: none; min-height: 70px; padding: 2px 6px 4px; display: flex; align-items: center; gap: 6px; background: linear-gradient(#24150b, #33200f); border-bottom: 2px solid #6b4a28; position: relative; z-index: 3; padding-top: max(2px, env(safe-area-inset-top)); }
 .km-battle.phone .top .title { flex: 1; padding-left: 6px; }
-.km-battle .hbtn { flex: none; min-width: 44px; min-height: 44px; padding: 0 6px; border-radius: 10px; border: 1px solid #7a5530; background: var(--raised); color: var(--ink); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.km-battle.phone .top .who-steers { max-width: 116px; white-space: normal; line-height: 1.15; }
+.km-battle .hbtn { flex: none; min-width: 44px; min-height: 44px; padding: 0 6px; border-radius: 8px; border: 1px solid #7a5530; background: var(--raised); color: var(--ink); font-size: calc(12px * var(--ts)); font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .km-battle .hbtn.more { font-size: 24px; line-height: 1; }
 .km-battle .hbtn.on { border-color: var(--cta); box-shadow: inset 0 0 0 2px var(--cta); }
-.km-battle .menu { position: absolute; right: 6px; top: calc(74px + env(safe-area-inset-top)); z-index: 6; display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 2px solid #7a5530; border-radius: 14px; padding: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.55); }
+.km-battle .menu { position: absolute; right: 6px; top: calc(74px + env(safe-area-inset-top)); z-index: 6; display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 2px solid #7a5530; border-radius: 12px; padding: 10px; box-shadow: 0 14px 30px rgba(0,0,0,.55); }
 .km-battle.phone .sheet { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom)); position: relative; z-index: 3; background: linear-gradient(#33200f, #24150b); border-top: 2px solid #6b4a28; }
 .km-battle.phone .sheet > .logline { color: #e3cfa6; }
 .km-battle.phone .sheet > .acts.two { min-height: 62px; }
-.km-battle .info, .km-battle .pcard { background: var(--raised); border: 1px solid #7a5530; border-radius: 14px; box-shadow: 0 0 0 5px var(--panel), 0 0 0 6px #7a5530, 0 12px 26px rgba(0,0,0,.5); }
+.km-battle .info, .km-battle .pcard { background: var(--raised); border: 1px solid #7a5530; border-radius: 12px; box-shadow: 0 0 0 5px var(--panel), 0 0 0 6px #7a5530, 0 12px 26px rgba(0,0,0,.5); }
 .km-battle.phone .info { margin: 4px 6px; padding: 8px 10px; height: min(204px, 24vh); overflow: auto; }
 .km-battle.phone .info.short { height: auto; }
 .km-battle.phone .info.short :is(.pips, .line) { display: none; }
@@ -127,25 +145,26 @@
 .km-battle .pips .emb { width: 18px; height: 18px; }
 .km-battle.phone p.line { margin: 0 0 4px; }
 .km-battle.phone .pv { gap: 5px; }
-.km-battle.phone .pv .pv-big { font-size: 21px; }
+.km-battle.phone .pv .pv-big { font-size: calc(21px * var(--ts)); }
 .km-battle.phone .pv-btns .act { min-height: 44px; }
 .km-battle.phone .sheet > .acts:not(.two) { grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.km-battle.phone .sheet > .acts:not(.two) .act { flex-direction: column; gap: 2px; min-height: 58px; min-width: 0; padding: 3px 1px; font-size: 11px; white-space: normal; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+/* six orders share a phone's width: their words keep their size, as the dock's do */
+.km-battle.phone .sheet > .acts:not(.two) .act { flex-direction: column; gap: 2px; min-height: 58px; min-width: 0; padding: 3px 1px; font-size: 12px; white-space: normal; line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
 
 /* ---------- desktop ---------- */
 .km-battle .screen.deskb { flex-direction: row; }
 .km-battle .rail { width: 92px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 0; background: linear-gradient(90deg, #24150b, #33200f); border-right: 2px solid #6b4a28; min-height: 0; overflow: auto; position: relative; z-index: 3; }
-.km-battle .railcap { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: #f3e6c8; }
+.km-battle .railcap { font-size: calc(12px * var(--ts)); text-transform: uppercase; letter-spacing: .12em; color: #f3e6c8; }
 .km-battle .rail .queue.vert { flex: none; overflow: visible; }
 .km-battle main { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
 .km-battle.desk main .board > svg { padding-top: 8px; box-sizing: border-box; }
-.km-battle .traybar { flex: none; margin: 0 18px 14px; padding: 10px 14px 14px; border-radius: 14px; background: var(--panel); border: 2px solid #7a5530; box-shadow: 0 6px 0 #1f1208, 0 14px 26px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 3; }
+.km-battle .traybar { flex: none; margin: 0 18px 14px; padding: 10px 14px 14px; border-radius: 12px; background: var(--panel); border: 2px solid #7a5530; box-shadow: 0 6px 0 #1f1208, 0 14px 26px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 3; }
 .km-battle .traybar .acts { grid-template-columns: repeat(6, 1fr); }
 .km-battle .traybar .acts.two { grid-template-columns: 1fr 1fr; }
 .km-battle.desk .traybar .acts:not(.two) .act { white-space: normal; line-height: 1.1; text-align: center; }
 .km-battle .col { width: 316px; flex: none; display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: linear-gradient(270deg, #24150b, #33200f); border-left: 2px solid #6b4a28; position: relative; z-index: 3; min-height: 0; overflow: auto; }
 .km-battle .col .chips { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; flex: none; }
-.km-battle .col .chip { flex-direction: column; gap: 1px; padding: 3px 4px; border-radius: 10px; box-shadow: 0 3px 0 #4d3419; font-size: 11px; line-height: 1.1; white-space: normal; text-align: center; min-height: 58px; }
+.km-battle .col .chip { flex-direction: column; gap: 1px; padding: 3px 4px; border-radius: 8px; box-shadow: 0 3px 0 #4d3419; font-size: calc(12px * var(--ts)); line-height: 1.1; white-space: normal; text-align: center; min-height: 58px; }
 .km-battle .pcard { padding: 10px; margin: 6px 2px; }
 
 /* ---------- motion ---------- */
@@ -199,7 +218,7 @@
 .km-battle.desk .traybar { margin: 0; padding: 10px; box-shadow: 0 6px 0 #1f1208; }
 .km-battle.desk .traybar .acts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .km-battle.desk .traybar .acts.two { grid-template-columns: 1fr 1fr; }
-.km-battle.desk .traybar .act { padding: 2px; font-size: 11px; flex-direction: column; gap: 2px; }
+.km-battle.desk .traybar .act { padding: 2px; font-size: calc(12px * var(--ts)); flex-direction: column; gap: 2px; }
 .km-battle .camera-controls { position: absolute; right: 12px; bottom: 12px; z-index: 4; display: flex; gap: 4px; }
 .km-battle .camera-controls button { width: 44px; height: 44px; border: 1px solid #a97f4c; border-radius: 8px; background: #3a2416; color: #fbf0d4; font-size: 22px; }
 .km-battle .compact-toggle { display: none; }
@@ -209,7 +228,7 @@
 .km-battle.phone .info:not(.short) .compact-toggle { display: flex; align-items: center; width: 100%; gap: 7px; border: 0; padding: 0; text-align: left; color: var(--ink); background: transparent; }
 .km-battle.phone .compact-name { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .km-battle.phone .compact-name small { color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.km-battle.phone .compact-bars { width: 100px; font-size: 10px; line-height: 1.15; }
+.km-battle.phone .compact-bars { width: calc(100px * var(--ts)); font-size: calc(12px * var(--ts)); line-height: 1.15; }
 .km-battle.phone .compact-bars span { display: block; }
 .km-battle.phone .compact-bars b { float: right; }
 .km-battle.phone .compact-bars i { display: block; height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; }
@@ -219,8 +238,9 @@
 .km-battle.phone .info:not(.short) .ucard.expanded .compact-toggle { margin-bottom: 6px; }
 .km-battle.phone .info:not(.short) .tags { flex-wrap: nowrap; overflow-x: auto; margin-top: 3px; }
 .km-battle.phone .logbutton { display: block; border: 0; padding: 0; background: transparent; width: 100%; color: #e3cfa6; text-align: center; }
-.km-battle.phone .logbutton.open { white-space: normal; max-height: 4.5em; overflow: auto; }
-.km-battle.phone .logbutton.open span { display: block; }
+.km-battle.phone .logbutton.open { white-space: normal; max-height: 30vh; overflow: auto; text-align: left; }
+.km-battle.phone .logbutton.open span { display: block; padding: 3px 0 3px 8px; border-left: 3px solid #7a5530; line-height: 1.35; }
+.km-battle.phone .logbutton.open span.us { border-color: #4aa3e0; } .km-battle.phone .logbutton.open span.them { border-color: #e0625a; }
 .km-battle.phone .sheet > .acts:not(.two) .act { min-height: 48px; }
 
 /* ---------- painted plates ---------- */
@@ -238,12 +258,12 @@
 .km-battle .chip.warn.on { box-shadow: 0 4px 0 #4d3419; border-image-source: url("../art/battle-ui/plate-danger.webp"); }
 /* learned skills: three to a row like the orders below, the name wraps to two lines instead of being cut */
 .km-battle .sips.skills { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 6px; }
-.km-battle .skills .act { flex-direction: column; gap: 2px; padding: 2px; font-size: 11px; line-height: 1.1; text-align: center; white-space: normal; min-height: 52px; }
+.km-battle .skills .act { flex-direction: column; gap: 2px; padding: 2px; font-size: calc(12px * var(--ts)); line-height: 1.1; text-align: center; white-space: normal; min-height: 52px; }
 .km-battle .skills .act span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .km-battle .pv-line { margin: 6px 0; font-size: 0.9em; opacity: 0.85; }
 
 /* A hint read by holding a finger on a chip or an order: a phone has no hover. */
-.km-battle .hold-hint { position: fixed; z-index: 70; transform: translate(-50%, calc(-100% - 8px)); max-width: min(320px, calc(100vw - 24px)); padding: 8px 10px; border-radius: 8px; border: 1px solid #7a5530; background: var(--raised); color: var(--ink); font-size: 13px; line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,0,.45); pointer-events: none; white-space: normal; }
+.km-battle .hold-hint { position: fixed; z-index: 70; transform: translate(-50%, calc(-100% - 8px)); max-width: min(320px, calc(100vw - 24px)); padding: 8px 10px; border-radius: 8px; border: 1px solid #7a5530; background: var(--raised); color: var(--ink); font-size: calc(13px * var(--ts)); line-height: 1.35; box-shadow: 0 4px 14px rgba(0,0,0,.45); pointer-events: none; white-space: normal; }
 .km-battle .act, .km-battle .tag, .km-battle .seal, .km-battle .titles-btn { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
 /* the move to confirm that draws a blow in the back: the warning, and the careful step as a third button */
@@ -253,24 +273,24 @@
 
 /* the spell book: a page of parchment over the board, a bookmark per school */
 .km-battle .bookbtn { grid-column: 1 / -1; }
-.km-battle .skills .act.bookbtn { flex-direction: row; justify-content: center; gap: 8px; font-size: 13px; min-height: 46px; }
+.km-battle .skills .act.bookbtn { flex-direction: row; justify-content: center; gap: 8px; font-size: calc(13px * var(--ts)); min-height: 46px; }
 .km-battle .bookveil { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; padding: 14px; background: rgba(10, 5, 2, .62); }
 .km-battle .sbook { width: min(560px, 100%); max-height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding: 14px; box-sizing: border-box; border-radius: 12px; border: 3px solid #5a3416; color: #2e1c0c; background: radial-gradient(120% 90% at 50% 0, #f6e8c6, #e6cf9f 70%, #cfae76); box-shadow: 0 0 0 3px #26140a, 0 18px 40px #000b, inset 0 0 34px #8a5a2455; }
 .km-battle .sbook header { display: flex; align-items: center; gap: 10px; }
-.km-battle .sbook h2 { flex: 1; margin: 0; font-size: 19px; line-height: 1.15; color: #3d210c; }
-.km-battle .sbook h2 small { display: block; font-size: 12px; font-weight: 400; color: #6b4a28; }
+.km-battle .sbook h2 { flex: 1; margin: 0; font-size: calc(19px * var(--ts)); line-height: 1.15; color: #3d210c; }
+.km-battle .sbook h2 small { display: block; font-size: calc(12px * var(--ts)); font-weight: 400; color: #6b4a28; }
 .km-battle .sbook header .hbtn { min-width: 42px; min-height: 42px; }
 .km-battle .sbook nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); gap: 5px; border-bottom: 2px solid #8a5a24; }
 .km-battle.phone .sbook nav { grid-template-columns: repeat(auto-fit, minmax(30%, 1fr)); }
-.km-battle .sbook .mark { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 54px; padding: 5px 2px; border: 2px solid #8a5a24; border-bottom: 0; border-radius: 9px 9px 0 0; background: #6b4523; color: #f3e2bd; font: inherit; font-size: 11.5px; cursor: pointer; }
+.km-battle .sbook .mark { display: flex; flex-direction: column; align-items: center; gap: 1px; min-height: 54px; padding: 5px 2px; border: 2px solid #8a5a24; border-bottom: 0; border-radius: 8px 8px 0 0; background: #6b4523; color: #f3e2bd; font: inherit; font-size: calc(12px * var(--ts)); cursor: pointer; }
 .km-battle .sbook .mark.on { background: #3a2110; color: #ffe6a8; box-shadow: inset 0 3px 0 #e5b34a; font-weight: 700; }
 .km-battle .sbook ul { list-style: none; margin: 0; padding: 0 2px 2px; display: flex; flex-direction: column; gap: 6px; overflow: auto; min-height: 0; }
-.km-battle .sbook .spell { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; text-align: left; border: 1px solid #a67c42; border-radius: 10px; background: #fff6dd99; color: inherit; font: inherit; cursor: pointer; }
-.km-battle .sbook .spell .hs-pi { padding: 3px; border-radius: 9px; background-color: #2a180c; background-position: center; background-origin: content-box; box-shadow: 0 0 0 1px #a67c42; filter: none; }
-.km-battle .sbook .spell .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 12.5px; line-height: 1.3; }
-.km-battle .sbook .spell b { font-size: 14.5px; }
+.km-battle .sbook .spell { width: 100%; display: flex; align-items: center; gap: 10px; padding: 6px 10px 6px 6px; text-align: left; border: 1px solid #a67c42; border-radius: 8px; background: #fff6dd99; color: inherit; font: inherit; cursor: pointer; }
+.km-battle .sbook .spell .hs-pi { padding: 3px; border-radius: 8px; background-color: #2a180c; background-position: center; background-origin: content-box; box-shadow: 0 0 0 1px #a67c42; filter: none; }
+.km-battle .sbook .spell .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: calc(12.5px * var(--ts)); line-height: 1.3; }
+.km-battle .sbook .spell b { font-size: calc(14.5px * var(--ts)); }
 .km-battle .sbook .spell em { font-style: normal; font-weight: 700; color: #8c2a16; }
-.km-battle .sbook .spell .uses { font-size: 17px; font-weight: 700; color: #6a3a0e; }
+.km-battle .sbook .spell .uses { font-size: calc(17px * var(--ts)); font-weight: 700; color: #6a3a0e; }
 .km-battle .sbook .spell:disabled { opacity: 1; }
 .km-battle .sbook .spell:disabled :is(.hs-pi, b, .txt > span, .uses) { opacity: .5; }
 .km-battle .sbook .spell:disabled .hs-pi { filter: grayscale(.8); }

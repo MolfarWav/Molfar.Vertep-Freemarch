@@ -1,0 +1,125 @@
+{
+  "id": "the-dungeon-under-the-barn",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Something under the old barn", "uk": "Щось під старою клунею" },
+  "asker": { "en": "A lodger with soft hands", "uk": "Постоялець із м'якими руками" },
+  "trouble": {
+    "en": "There is a vaulted cellar under the old barn on the edge of the village. Something scratches down there at night, and the locals won't go near it. Clear it out and open it up. I pay well, and I'd like a look myself after.",
+    "uk": "Під старою клунею на краю села є склепистий льох. Ночами там щось шкрябає, а місцеві й близько не підходять. Вичистіть його й відчиніть. Плачу добре, а потім і сам хотів би глянути."
+  },
+  "truth": {
+    "en": "The cellar holds the village's grain, kept back from the tithe. The lodger is the steward's man: he posted the contract so that strangers would open it, and the village takes you for thieves.",
+    "uk": "У льоху зерно, яке село ховає від десятини. Постоялець служить управителеві й виставив замовлення, щоб льох відчинили чужі руки, а село вважає вас злодіями."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The lodger walks you to the barn as if he owned the village, and the village watches from behind its fences. The cellar door lies under heaps of old harness and straw, and something scratches beneath it. He wants it cleared and opened today. An old woman at the well spits on the ground as you pass.",
+        "uk": "Постоялець веде вас до клуні так, ніби село його, а село дивиться з-за тинів. Двері льоху завалені старою збруєю й соломою, і під ними щось шкрябає. Він хоче, щоб льох вичистили й відчинили сьогодні ж. Стара біля криниці спльовує, коли ви проходите повз."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the cellar door", "uk": "Оглянути двері льоху" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Under the straw the lock is new and the hinges are greased. Grain husks are stuck in the cracks, and many feet have trodden the path. Nobody keeps a monster like that.", "uk": "Під соломою новий замок і змащені завіси. У шпаринах застрягло лушпиння, а стежку сюди втоптало чимало ніг. Так чудовиськ не тримають." },
+          "bad": { "en": "You shift the harness, and a whole family of rats moves out across your boots. Behind the fences somebody laughs.", "uk": "Ви зсуваєте збрую, і цілий щурячий рід перебирається вам через чоботи. За тинами хтось сміється." }
+        },
+        {
+          "label": { "en": "Ask at the well what lives down there", "uk": "Спитати біля криниці, хто там живе" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "“Rats,” says everyone, too quickly. A small girl adds that the rats are eating our bread, and her mother gives her a look that could curdle milk.", "uk": "«Щури», кажуть усі, надто швидко. Мала дівчинка додає, що щури їдять наш хліб, і мати дивиться на неї так, що й молоко скисло б." },
+          "bad": { "en": "The old woman says thieves always ask first. The bucket is pulled up and carried off before you can drink.", "uk": "Стара каже, що злодії завжди спершу розпитують. Відро витягають і несуть геть, перш ніж ви встигаєте напитися." }
+        },
+        { "label": { "en": "Leave the barn to its rats", "uk": "Лишити клуню щурам" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By evening a dozen men stand round the barn with pitchforks, “to help”. The smith explains politely that the cellar is cursed and that strangers who go down there are sorry after. The lodger stays at your elbow, asks why the lock isn't broken yet, and writes something in a little book.",
+        "uk": "Надвечір довкола клуні стоїть добрий десяток чоловіків із вилами, «щоб допомогти». Коваль чемно пояснює, що льох проклятий і чужі, хто туди спускається, потім шкодують. Постоялець не відходить від вас, питає, чому замок досі не збито, і щось записує в книжечку."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep an eye on the lodger and his book", "uk": "Простежити за постояльцем і його книжечкою" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "He counts houses, carts and chimneys. On the cover of the book is a steward's seal, the kind that comes round for the tithe.", "uk": "Він рахує хати, вози й комини. На палітурці книжечки печатка управителя, з тих, що приїздять по десятину." },
+          "bad": { "en": "He snaps the book shut and smiles at you very kindly. From then on he never stands with his back to you.", "uk": "Він з ляском закриває книжечку й дуже привітно вам усміхається. Відтоді він ніколи не стає до вас спиною." }
+        },
+        {
+          "label": { "en": "Tell the smith plainly you are no thieves", "uk": "Сказати ковалеві прямо, що ви не злодії" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "The smith studies you for a long while. “Then you were sent by somebody who is,” he says, and nods towards the lodger.", "uk": "Коваль довго на вас дивиться. «Тоді вас прислав той, хто злодій», каже він і киває на постояльця." }
+        },
+        {
+          "label": { "en": "Stand your ground against the pitchforks", "uk": "Не відступити перед вилами" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "sour",
+          "good": { "en": "You do not budge, and the forks drop one by one. Nobody wants to be first, and the smith is secretly glad of it.", "uk": "Ви не зрушуєте з місця, і вила одні за одними опускаються. Ніхто не хоче бути першим, і коваль цьому потай радий." },
+          "bad": { "en": "Somebody prods, somebody shoves, and you end up in the nettles under the barn wall with a scratched cheek.", "uk": "Хтось штрикає, хтось штовхає, і ви опиняєтеся в кропиві під стіною клуні з подряпаною щокою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Late at night the old woman from the well comes to the barn alone, with a lamp and a key as long as her hand. She sits down on the threshold. “Well, open it, since you're paid,” she says. “Only look first at what you're opening.” Below, the scratching goes on.",
+        "uk": "Пізно вночі до клуні сама приходить стара з криниці, з каганцем і ключем завдовжки з долоню. Сідає на поріг. «Ну то відчиняйте, раз вам заплатили», каже вона. «Тільки спершу подивіться, що відчиняєте». Унизу й далі шкрябає."
+      },
+      "options": [
+        {
+          "label": { "en": "Go down with her and look", "uk": "Спуститися з нею й подивитися" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "Sacks up to the vaulted roof: the village's grain, kept back from the tithe. The rats are real and fat, and they are eating it. “That,” she says, “is all our children have.”", "uk": "Мішки аж під склепіння: сільське зерно, приховане від десятини. Щури справжні, ситі, і їдять його. «Оце», каже вона, «усе, що мають наші діти»." }
+        },
+        {
+          "label": { "en": "Tell her what the lodger writes down", "uk": "Розповісти їй, що записує постоялець" },
+          "stake": "standing", "gives": "ally", "needs": "lead",
+          "good": { "en": "Her hand tightens on the key. Then she says the smith will want to hear it from you, and that the village has been wrong about you.", "uk": "Вона стискає ключ. Тоді каже, що коваль захоче почути це від вас самих і що село у вас помилилося." }
+        },
+        {
+          "label": { "en": "Deal with the rats first", "uk": "Спершу дати раду щурам" },
+          "approach": "hunting", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "With the lamp, a shovel and a long night you clear the near vault. By dawn the old woman calls you “children” and feeds you bread.", "uk": "З каганцем, лопатою й довгою ніччю ви очищаєте ближнє склепіння. До світанку стара вже кличе вас «дітоньками» й годує хлібом." },
+          "bad": { "en": "The rats have lived here longer than you and know the dark better. You climb out bitten, with a shovel and nothing on it.", "uk": "Щури живуть тут довше за вас і краще знають темряву. Ви вилазите покусані, з лопатою, на якій нічого нема." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At first light the smith comes to the barn with the old woman. There's no hiding it now, he says: under the barn lies the village's grain, kept back from the tithe, and the lodger has gone down the road to bring the steward's riders by noon. The village has one morning.",
+        "uk": "На світанку до клуні приходить коваль разом зі старою. Тепер уже нема чого ховати, каже він: під клунею сільське зерно, приховане від десятини, а постоялець подався дорогою по управителевих вершників і до полудня їх приведе. У села є один ранок."
+      },
+      "options": [
+        {
+          "label": { "en": "Help carry the sacks into the wood", "uk": "Допомогти перенести мішки до лісу" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Sack after sack, along a ditch where no rider would look. Well before noon the far vault is empty, and your backs know all about it.", "uk": "Мішок за мішком, уздовж рову, куди жоден вершник не загляне. Ще задовго до полудня дальнє склепіння порожнє, а ваші спини про це добре знають." },
+          "bad": { "en": "A sack splits on the path and you spend the morning picking grain out of the dust. Half the sacks are still below.", "uk": "На стежці лопається мішок, і ви весь ранок вибираєте зерно з пороху. Половина мішків досі внизу." }
+        },
+        {
+          "label": { "en": "Wall up the far vault with old stones", "uk": "Замурувати дальнє склепіння старим камінням" },
+          "approach": "tactics", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The smith knows mortar, and you know where the wall should go. Smeared with soot and cobwebs, it looks as old as the barn.", "uk": "Коваль знається на розчині, а ви знаєте, де ставити стіну. Вимазана сажею й обплутана павутинням, вона здається такою ж старою, як клуня." },
+          "bad": { "en": "The new wall is too clean and too straight. Anyone with eyes would ask what it is for.", "uk": "Нова стіна надто чиста й надто рівна. Будь-хто з очима спитає, навіщо вона тут." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Noon. Two of the steward's riders rein in at the barn, the lodger beside them with his little book. The cellar door stands open, the near vault reeks of rats, and whatever the village hid this morning lies wherever it lies. The old woman holds her key, the smith holds his tongue. The riders want to see what the guild found.",
+      "uk": "Полудень. Біля клуні спиняються двоє управителевих вершників, поряд постоялець зі своєю книжечкою. Двері льоху відчинені, з ближнього склепіння тхне щурами, а що село встигло вранці сховати, те лежить, де лежить. Стара тримає ключ, коваль тримає язика за зубами. Вершники хочуть бачити, що знайшла гільдія."
+    },
+    "options": [
+      { "label": { "en": "Show them a rats' nest and swear that is all", "uk": "Показати щуряче кубло й заприсягтися, що більше нічого" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Offer them the tithe that is owed, here and now", "uk": "Запропонувати їм належну десятину, тут і зараз" }, "kind": "safe" },
+      { "label": { "en": "Show the lodger the rest for the steward's reward", "uk": "Показати постояльцеві решту за управителеву винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The riders poke at the rats, sneeze, and look at the lodger the way you look at a man who has called you out for nothing. They ride off, and he runs after them. That evening the smith pays your fee, the village adds a coin from every house, and the old woman gives you a loaf for the road.", "uk": "Вершники тицяють у щурів, чхають і дивляться на постояльця так, як дивляться на того, хто покликав задарма. Вони їдуть, а він біжить слідом. Увечері коваль платить вам, кожна хата докидає по монеті, а стара дає хлібину на дорогу." },
+    "part": { "en": "The riders take the tithe that is owed and go, grumbling that it should have come in sooner. The village keeps the rest and has to say thank you for it. The lodger pays you a little, the smith a little more, and nobody can quite look anybody in the eye.", "uk": "Вершники забирають належну десятину й їдуть, бурчачи, що її слід було віддати раніше. Решта лишається селу, і за неї ще треба дякувати. Постоялець платить вам трохи, коваль трохи більше, і ніхто нікому не може глянути в очі." },
+    "fail": { "en": "One rider goes down with a lamp and comes back with husks on his sleeves, and that is that. They take every sack they can find and the old woman's key with them, and the lodger writes it all down. Nobody pays you: the village because of whose side you seemed to be on, the lodger because the contract said “cleared”.", "uk": "Один вершник спускається з каганцем і вертається з лушпинням на рукавах, і на тому все. Вони забирають кожен мішок, який знаходять, і ключ старої на додачу, а постоялець усе записує. Ніхто вам не платить: село через те, на чиєму боці ви ніби стояли, а постоялець через те, що в замовленні було «вичистити»." },
+    "dark": { "en": "The lodger pays you well out of the steward's purse, and the riders load carts until the axles groan. The village stands at its fences and watches its grain go. Nobody here will sell you a crust after this.", "uk": "Постоялець щедро платить вам з управителевого гаманця, а вершники вантажать вози так, що осі стогнуть. Село стоїть біля тинів і дивиться, як вивозять його зерно. Тут вам після цього й окрайця не продадуть." },
+    "refused": { "en": "You walk off. Behind you the lodger is already asking at the inn for somebody with a crowbar and fewer questions.", "uk": "Ви йдете геть. За спиною постоялець уже розпитує в корчмі, чи нема когось із ломом і з меншою охотою до запитань." }
+  }
+}

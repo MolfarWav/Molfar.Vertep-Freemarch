@@ -1,0 +1,24 @@
+/* The price of a choice and the reason against it (src/ui/Price.tsx). The skins they stand on set --costs-ink and --costs-*
+   (light words on wood, dark ones on parchment); without them the theme's own colours hold. */
+.costs { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--fs-s); font-weight: 500; line-height: 1.35; color: var(--costs-ink, var(--muted)); text-align: left; text-shadow: none; letter-spacing: 0; text-transform: none; }
+.costs b { font-weight: 700; }
+.costs i { display: inline-flex; align-items: center; gap: 4px; font-style: normal; }
+.costs svg, .costs img, .costs .km-pic { flex: none; }
+.costs .good { color: var(--costs-good, var(--ok)); }
+.costs .warn { color: var(--costs-warn, var(--warn)); }
+.costs .bad { color: var(--costs-bad, var(--bad)); }
+.costs.chips { gap: 6px; font-size: var(--fs-m); font-weight: 600; }
+.costs.chips i { padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: color-mix(in srgb, currentColor 10%, transparent); }
+.why { display: inline-flex; align-items: flex-start; gap: 5px; font-size: var(--fs-s); font-weight: 600; line-height: 1.35; color: var(--costs-bad, var(--bad)); text-align: left; text-shadow: none; }
+.why svg, .why .km-pic { flex: none; margin-top: 2px; }
+
+/* the wood of the place card and of the encounter's plate is dark in every theme */
+.km-pop.pl-pop, .km-dialog.en, .tk, .tw-plate { --costs-ink: #d9c7a3; --costs-good: #9fdb8c; --costs-warn: #f3c677; --costs-bad: #f79a8b; }
+/* a button that carries its price: the label over the row */
+.btn .btn-price { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; }
+.btn .btn-price .costs + .costs { margin-top: 1px; }
+/* the price of a walk over the "Go" of a tapped cell */
+.km-gochip.km-tripchip { flex-wrap: wrap; justify-content: center; }
+.km-tripchip .costs { flex: 0 0 100%; justify-content: center; padding: 2px 4px 0; font-size: var(--fs-m); }
+.km-peek .costs { margin-top: 2px; }
+.pl > .costs.chips { margin-top: 10px; }

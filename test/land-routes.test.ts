@@ -233,6 +233,16 @@ describe("voice routes", () => {
     call(host, "POST", "/voice/w1/world", {}, () => { throw new Error("must not ask"); });
     expect(call(host, "GET", "/voice/w1/words").json.province.name).toBe("Marchland");
   });
+  test("a card written while the world's words were on their way stays", () => {
+    const host = fakeHost();
+    const w = newSave(host);
+    const id = w.state.people[0].id, card = { look: "Tall.", manner: "Calm." };
+    host.files.set("saves/w1/words.json", JSON.stringify({ v: 1, province: null, places: {}, people: { [id]: { card } }, band: null, party: { c1: { name: "Ada", card } } }));
+    const r = call(host, "POST", "/voice/w1/world", {}, () => json(goodWorld(w.state)));
+    expect(r.json.words.province.name).toBe("Marchland");
+    expect(r.json.words.people[id].card).toEqual(card);
+    expect(call(host, "GET", "/voice/w1/words").json.party.c1.card).toEqual(card);
+  });
   test("names and texts are cut, unknown ids dropped, a thin answer is refused", () => {
     const host = fakeHost();
     const w = newSave(host);

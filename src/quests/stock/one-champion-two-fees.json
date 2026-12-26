@@ -1,0 +1,140 @@
+{
+  "id": "one-champion-two-fees",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "One champion, two fees", "uk": "Один боєць, дві плати" },
+  "asker": { "en": "A headwoman with a borrowed shield", "uk": "Старостиха з позиченим щитом" },
+  "trouble": {
+    "en": "By the old custom our man fights theirs at noon, and the winner's village takes the pear orchard. We hired a champion and paid him in advance. The ring is roped, the neighbours are here, and our champion is not. Find him.",
+    "uk": "За давнім звичаєм опівдні наш боєць б'ється з їхнім, і чиє село переможе, тому й грушевий сад. Ми найняли бійця й заплатили наперед. Коло обгороджене, сусіди тут, а нашого бійця нема. Знайдіть його."
+  },
+  "truth": {
+    "en": "The other village hired the same man. He took both fees, cannot fight at all, and hides at the inn halfway between them.",
+    "uk": "Сусіднє село найняло того самого чоловіка. Він узяв обидві плати, битися не вміє зовсім і ховається в корчмі на півдорозі між селами."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A ring roped off on the common by an old pear orchard. Benches, children on the fence, a smell of fallen pears. Across the ring the other village waits too, and their headman also keeps looking down the road. Noon is near. The headwoman holds a borrowed shield for a champion who has not come.",
+        "uk": "На вигоні біля старого грушевого саду обгороджено коло. Лави, діти на огорожі, пахне падалицею. По той бік кола чекає сусіднє село, і їхній староста теж раз у раз поглядає на дорогу. Скоро полудень. Старостиха тримає позичений щит для бійця, якого все нема."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the other side when their man is coming", "uk": "Спитати сусідів, коли прийде їхній боєць" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "Theirs is late as well. A huge man, they boast, with a scar through one eyebrow and a red cloak. Beside you the headwoman goes very quiet. That is her champion too.", "uk": "Їхній теж запізнюється. Здоровило, вихваляються вони, зі шрамом через брову й у червоному плащі. Поруч із вами старостиха раптом замовкає. Це ж і її боєць." },
+          "bad": { "en": "They decide you are stalling to forfeit and start jeering. Your own village does not thank you for it.", "uk": "Вони вирішують, що ви тягнете час, аби здатися, і починають глузувати. Ваше село вам за це не дякує." }
+        },
+        {
+          "label": { "en": "Walk down the road and look for him", "uk": "Піти дорогою й пошукати його" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Big boot prints come along the road from your village. Big boot prints, the same, came from theirs. Both turn in at the inn halfway between.", "uk": "Великі сліди чобіт ідуть дорогою з вашого села. Такі самі великі сліди прийшли й з їхнього. І ті, й ті звертають до корчми на півдорозі." },
+          "bad": { "en": "A cloud of dust that turns out to be goats. Back at the ring, you find the neighbours jeering at your village.", "uk": "Хмара пилу, яка виявляється козами. Коли ви вертаєтеся, сусіди вже кепкують із вашого села." }
+        },
+        { "label": { "en": "Tell her to fight for the orchard herself", "uk": "Порадити старостисі самій битися за сад" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The inn halfway between the two villages has its shutters closed at midday. The innkeeper says he has no guests and polishes a mug that is already clean. Behind him a red cloak hangs on a peg. Upstairs a floorboard creaks under someone very heavy who is trying to be quiet.",
+        "uk": "Корчма на півдорозі між селами серед білого дня з зачиненими віконницями. Корчмар каже, що гостей нема, і протирає кухоль, який і так чистий. За його спиною на кілку висить червоний плащ. Нагорі рипить мостина під кимось дуже важким, хто намагається не шуміти."
+      },
+      "options": [
+        {
+          "label": { "en": "Put a coin on the counter and ask again", "uk": "Покласти на стійку монету й спитати ще раз" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "The coin vanishes. The innkeeper says he has one guest after all, who has paid for the room, the wine and silence, in that order.", "uk": "Монета зникає. Корчмар каже, що один гість таки є, і той заплатив за кімнату, за вино й за мовчанку, саме в такому порядку." }
+        },
+        {
+          "label": { "en": "Climb to the upstairs window from the woodpile", "uk": "Залізти з дровітні до вікна нагорі" },
+          "approach": "stealth", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Through the shutter: a very big man in his shirt, walking up and down on tiptoe and talking to himself about fighting.", "uk": "Крізь віконницю видно дуже великого чоловіка в самій сорочці, що навшпиньки ходить туди-сюди й бурмоче сам до себе про бійку." },
+          "bad": { "en": "The woodpile was stacked by somebody who hated climbers. You come down with it, and the whole inn hears.", "uk": "Дровітню складав хтось, хто ненавидів верхолазів. Ви з'їжджаєте разом із нею, і чує вся корчма." }
+        },
+        {
+          "label": { "en": "Ask the potboy in the yard", "uk": "Розпитати хлопчика на побігеньках у дворі" },
+          "approach": "haggling", "stake": "time", "gives": "lead",
+          "good": { "en": "For a pear he tells you everything. The big man came yesterday with one purse, went out, and came back with two.", "uk": "За грушку він розповідає все. Великий прийшов учора з одним гаманцем, вийшов, а вернувся з двома." },
+          "bad": { "en": "He takes your pear and runs off to tell the innkeeper you asked.", "uk": "Він бере вашу грушку й біжить казати корчмареві, що ви розпитували." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Upstairs, on the edge of the bed, sits a very big man with a scar through one eyebrow. On the table lie two purses, one tied with your village's ribbon, one with the neighbours'. He says he is resting before the fight. His sword leans in the corner, and its scabbard is dusty.",
+        "uk": "Нагорі, на краєчку ліжка, сидить дуже великий чоловік із шрамом через брову. На столі два гаманці, один перев'язаний стрічкою вашого села, другий сусідською. Він каже, що відпочиває перед боєм. Меч стоїть у кутку, і піхви в нього запорошені."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him to show you his guard", "uk": "Попросити його показати стійку" },
+          "approach": "tactics", "stake": "wound", "gives": "truth",
+          "good": { "en": "He holds the sword like a broom. He bends horseshoes at fairs, he admits; the scar is from a cart, and the name came from shouting.", "uk": "Він тримає меч, як мітлу. Підкови на ярмарках гне, зізнається він, шрам від воза, а славу собі накричав." },
+          "bad": { "en": "He swings very carefully, misses you by a foot and hits the doorframe. You take a splinter in the cheek for your trouble.", "uk": "Він дуже обережно замахується, не влучає на цілий лікоть і б'є в одвірок. Вам за клопіт дістається скалка в щоку." }
+        },
+        {
+          "label": { "en": "Speak to him gently, as to a frightened man", "uk": "Говорити з ним лагідно, як із наляканим" },
+          "approach": "oratory", "stake": "time", "gives": "ally",
+          "good": { "en": "His shoulders come down. He has never fought anybody, he says. He thought one of them would call it off. Neither did.", "uk": "Плечі в нього опускаються. Він ні з ким ніколи не бився, каже. Думав, що хтось із них передумає. Ніхто не передумав." },
+          "bad": { "en": "He hears “frightened” and puffs up at once. Frightened? Him? He does not move from the bed, though.", "uk": "Він чує «наляканий» і одразу надимається. Він? Наляканий? Щоправда, з ліжка так і не встає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "He sits with both purses in his lap. Down the road the noon bells ring from both villages at once. He could give one purse back, he says, but which? Whichever he picks, the other village will swear he sold the fight to their neighbours.",
+        "uk": "Він сидить з обома гаманцями на колінах. Із дороги долинають полуденні дзвони з обох сіл водночас. Він міг би віддати один гаманець, каже, але котрий? Котрий не вибери, друге село божитиметься, що він продав бій сусідам."
+      },
+      "options": [
+        {
+          "label": { "en": "Count what is left in the two purses", "uk": "Перелічити, що лишилося в обох гаманцях" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "Your village's purse is full. The neighbours' is short by the room, the supper and a jug of the inn's best.", "uk": "Гаманець вашого села повний. У сусідському бракує на кімнату, вечерю й глек найкращого корчмаревого." },
+          "bad": { "en": "You lose count twice, he helps, and you both arrive at a third sum. He looks hopeful about it.", "uk": "Ви двічі збиваєтеся, він допомагає, і в обох виходить якесь третє число. Він дивиться на це з надією." }
+        },
+        {
+          "label": { "en": "Tell him he is walking to the ring with you", "uk": "Сказати йому, що він іде з вами до кола" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "He stands up, which takes a while, and puts on his red cloak. At the door he asks if he may at least carry the shield.", "uk": "Він підводиться, а це займає час, і вдягає червоний плащ. Біля дверей питає, чи можна йому хоч щит понести." },
+          "bad": { "en": "He comes, but he sulks every step of the way, and tells the innkeeper loudly that you have dragged him from his bed.", "uk": "Він іде, але дметься на кожному кроці й голосно скаржиться корчмареві, що ви витягли його з ліжка." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Whether for shame or for fear of being found under the bed by both villages, he comes with you. At the ring each village cheers, each sure that he is theirs. Then he stops in the middle, a purse in each hand, and looks from one side to the other, and the cheering dies away on both.",
+        "uk": "Чи то від сорому, чи то зі страху, що обидва села знайдуть його під ліжком, він іде з вами. Біля кола кожне село радісно кричить, певне, що він його. А тоді він зупиняється посередині, з гаманцем у кожній руці, переводить погляд з одного боку на другий, і крик стихає з обох боків."
+      },
+      "options": [
+        {
+          "label": { "en": "Let him say it himself", "uk": "Дати йому сказати все самому" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "It comes out in a rush, horseshoes and all. Somebody on the far bench starts to laugh and cannot stop.", "uk": "Усе вилітає одним духом, разом із підковами. Хтось на дальній лаві починає реготати й не може спинитися." }
+        },
+        {
+          "label": { "en": "Tell both village heads before the crowd guesses", "uk": "Сказати обом старостам, поки натовп не здогадався" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "You draw them aside together. Each is outraged for a breath, and then each sees the other is just as big a fool.", "uk": "Ви відкликаєте їх обох разом. Мить кожен обурюється, а тоді кожен бачить, що другий такий самий дурень." },
+          "bad": { "en": "Each of them decides the other knew all along. They are not speaking to each other, and soon not to you.", "uk": "Кожен староста вирішує, що другий усе знав заздалегідь. Між собою вони не розмовляють, а невдовзі й з вами." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Both villages see it now: one champion, two purses, and no fight in him at all. Noon has passed, the orchard still has no owner, and pears go on dropping into the grass as they always have. The headwoman and the other headman look at you. You brought him, after all.",
+      "uk": "Тепер обидва села бачать: боєць один, гаманців два, а битися він не вміє зовсім. Полудень минув, сад досі нічий, а груші й далі падають у траву, як падали завжди. Обоє старост не зводять із вас очей: хто привів, той хай і розплутує."
+    },
+    "options": [
+      { "label": { "en": "Propose both fees pay for one harvest picked together", "uk": "Запропонувати за обидві плати спільно зібрати один урожай" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Give each village its purse and leave it to the court", "uk": "Повернути кожному селу його гаманець, а сад лишити суду" }, "kind": "safe" },
+      { "label": { "en": "Keep both purses as your fee for finding him", "uk": "Забрати обидва гаманці як плату за те, що знайшли його" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Both villages pick the one orchard side by side, arguing over every ladder. The champion turns out to be very good at shaking trees. The fees go on cider for everybody, and by evening the headwoman and the headman are singing the same song out of tune. She pays you from what is left.", "uk": "Обидва села збирають один сад пліч-о-пліч, сперечаючись за кожну драбину. Боєць виявляється дуже вправним у тому, щоб трусити груші. Плати йдуть на сидр для всіх, і надвечір обоє старост фальшиво співають одну пісню. Ваша старостиха платить вам із того, що лишилося." },
+    "part": { "en": "Each village takes back its own purse, the neighbours' short by the champion's supper. The orchard goes to the court to wait its turn, and the pears fall for nobody in the meantime. The headwoman pays you a little and hands back the borrowed shield.", "uk": "Кожне село забирає свій гаманець, сусідський без бійцевої вечері. Сад іде до суду чекати своєї черги, а груші тим часом падають нікому. Старостиха трохи вам платить і повертає позичений щит господареві." },
+    "fail": { "en": "Nobody likes your idea, and somebody throws the first pear. Then both villages have the fight they came for after all, all of them at once, with fruit. The champion slips away in the confusion. Nobody pays you, and you go home sticky.", "uk": "Вашої пропозиції не сприймає ніхто, і хтось жбурляє першу грушу. І тут обидва села таки мають бій, по який прийшли, усі разом і фруктами. Боєць під шумок зникає. Вам ніхто не платить, і ви йдете липкі з голови до ніг." },
+    "dark": { "en": "You take both purses from his hands before anyone thinks to stop you, and walk off with them. Behind you both villages turn on the champion together; for once in years the two of them agree on something. Neither will have you back.", "uk": "Ви забираєте в нього обидва гаманці, поки ніхто не здогадався вас спинити, і йдете собі. Позаду обидва села разом накидаються на бійця, і це перше, у чому вони зійшлися за довгі роки. Ані там, ані там вас більше не приймуть." },
+    "refused": { "en": "You leave the headwoman holding her shield by an empty ring. Behind you somebody starts selling pears to the spectators.", "uk": "Ви лишаєте старостиху зі щитом біля порожнього кола. Позаду хтось уже продає глядачам груші." }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "id": "the-verses-on-the-chapel-door",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Verses on the chapel door", "uk": "Вірші на дверях каплиці" },
+  "asker": { "en": "A steward with a torn-down page", "uk": "Управитель із зірваним аркушем" },
+  "trouble": {
+    "en": "Every week somebody nails verses to the chapel door mocking my lord: his belly, his hounds, his deaf ear for the village. I tear them down before he rides by, but by then the whole village has read them. Find the poet. Quietly.",
+    "uk": "Щотижня хтось прибиває до дверей каплиці вірші, що глузують із мого пана: з черева, з хортів, із глухого вуха до села. Я зриваю їх, поки пан не проїхав, та на той час їх уже прочитало все село. Знайдіть віршомаза. Тихо."
+  },
+  "truth": {
+    "en": "The lord's daughter writes them, so that her father will hear what the village thinks. The steward tears each one down, as he keeps every petition from the lord, and the village knows it.",
+    "uk": "Їх пише панова донька, щоб батько почув, що думає село. Управитель зриває кожен аркуш, як ховає від пана й усі скарги, і село про це знає."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The chapel door is pocked with rows of nail holes. This week's verse is still up: a lord who hears his hounds a mile off and his people not at all. A small crowd reads it aloud, grinning. The steward pushes through, tears it down and tucks it into his coat with the others. Then he tells you what he wants.",
+        "uk": "Двері каплиці рябіють рядами дірок від цвяхів. Цьоготижневий вірш досі висить: про пана, що чує своїх хортів за милю, а своїх людей не чує зовсім. Невеличкий гурт читає його вголос і шкірить зуби. Управитель проштовхується, зриває аркуш і ховає за пазуху до решти. Тоді пояснює вам, чого хоче."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the verses closely", "uk": "Уважно прочитати вірші" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Good paper, town ink, a neat taught hand. And the verses know which hound the lord loves best and what he says at table. Somebody close to him writes these.", "uk": "Добрий папір, міське чорнило й рівний почерк людини, яку вчили писати. І вірші знають, якого хорта пан любить найбільше і що він каже за столом. Пише хтось, хто до нього близько." },
+          "bad": { "en": "The steward snatches the pages back before you get past the belly. Some things, he says, need not be read twice.", "uk": "Управитель вихоплює аркуші, перш ніж ви доходите далі черева. Деякі речі, каже він, не варто читати двічі." }
+        },
+        {
+          "label": { "en": "Ask the crowd who reads them first", "uk": "Розпитати гурт, хто читає їх першим" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "Whoever goes for water first, they say. The verses are up before the cock crows and gone before the lord rides by. Everyone looks at the steward, and nobody says a word.", "uk": "Той, хто зранку першим іде по воду, кажуть вони. Вірші висять ще до перших півнів і зникають, перш ніж проїде пан. Усі дивляться на управителя, і ніхто не каже ні слова." },
+          "bad": { "en": "Nobody reads anything, it turns out. Nobody can read. A small child recites the whole verse for you and is smacked.", "uk": "Виявляється, ніхто нічого не читає. Ніхто й читати не вміє. Мала дитина декламує вам увесь вірш і дістає ляпанця." }
+        },
+        { "label": { "en": "Leave the steward to his tearing", "uk": "Хай управитель і далі зриває сам" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The steward has two suspects for you: the schoolmaster, who drinks and rhymes, and the miller's son, who can read and has opinions. Both deny it, the schoolmaster in verse. The next verse is due tonight, the steward says, and he would like the poet in hand by morning.",
+        "uk": "Управитель має для вас двох підозрюваних: учителя, який пиячить і римує, і мірошникового сина, який уміє читати й має власну думку. Обидва заперечують, учитель віршем. Наступний вірш з'явиться цієї ночі, каже управитель, і до ранку він хотів би мати поета в руках."
+      },
+      "options": [
+        {
+          "label": { "en": "Get a page of each man's writing", "uk": "Роздобути по аркушу, писаному рукою кожного" },
+          "approach": "deceit", "stake": "standing", "gives": "wary", "risks": "suspected",
+          "good": { "en": "The schoolmaster writes like a drunk spider, the miller's son as if he were building a fence. Neither of them wrote these.", "uk": "Учитель пише, як п'яний павук, а мірошників син так, ніби тин ставить. Жоден із них цього не писав." },
+          "bad": { "en": "Both guess why you want a sample, and both write you something rude.", "uk": "Обидва здогадуються, навіщо вам їхній почерк, і обидва пишуть вам щось грубе." }
+        },
+        {
+          "label": { "en": "Watch the chapel door through the night", "uk": "Чатувати біля дверей каплиці всю ніч" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Before the first cock a slight figure in a dark cloak comes down the lane, nails up a page with the heel of a lady's shoe, and goes back up the path to the manor.", "uk": "Ще до перших півнів провулком спускається тендітна постать у темному плащі, прибиває аркуш підбором жіночого черевичка й повертається стежкою до панського двору." },
+          "bad": { "en": "You fall asleep against the chapel wall and wake to a fresh verse and a stiff neck. This one is about stewards.", "uk": "Ви засинаєте під стіною каплиці й прокидаєтеся із затерплою шиєю перед свіжим віршем. Цей про управителів." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the steward takes you up to the manor to report. In the hall the lord's daughter, by the window with a book, asks to hear this week's verse. You read it from the steward's crumpled page, and she corrects a word in the second line before you reach it. Then she goes quite pink.",
+        "uk": "Уранці управитель веде вас до панського двору звітувати. У залі панова донька, що сидить біля вікна з книжкою, просить почитати їй цьоготижневий вірш. Ви читаєте з пожмаканого управителевого аркуша, і вона виправляє слово в другому рядку, перш ніж ви до нього дійдете. А тоді густо рожевіє."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her for a word alone", "uk": "Попросити її про розмову наодинці" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "She owns it at once. The steward keeps every petition from her father, she says, so she hoped the village might reach him from the chapel door. She didn't know he tore them down.", "uk": "Вона одразу зізнається. Управитель ховає від батька кожну скаргу, каже вона, тож сподівалася, що село докричиться до нього бодай із дверей каплиці. Що вірші зривають, не знала." },
+          "bad": { "en": "She says she reads a great deal and remembers everything, and the conversation is over.", "uk": "Вона каже, що багато читає й усе пам'ятає, і на цьому розмова скінчена." }
+        },
+        {
+          "label": { "en": "Say nothing in front of the steward", "uk": "Нічого не казати при управителеві" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "You hand the page back to the steward as if nothing had happened. She gives you a long look over her book, and as you leave a maid runs after you with a note: “Thank you.”", "uk": "Ви складаєте аркуш і віддаєте управителеві, ніби нічого не сталося. Вона довго дивиться на вас поверх книжки, а коли ви виходите, слідом біжить покоївка із запискою: «Дякую»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The steward waits in the passage for your answer, his coat stuffed with torn-down verses. Through an open door you can see his office: a desk piled with folded petitions, their seals unbroken. In the hall the lord is feeding his hounds and has heard none of it. The daughter stands on the stairs, watching you.",
+        "uk": "Управитель чекає на вашу відповідь у сінях, з повною пазухою зірваних віршів. Крізь прочинені двері видно його контору: стіл, завалений складеними скаргами з цілими печатками. У залі пан годує хортів і нічого цього не чув. Донька стоїть на сходах і дивиться на вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip into the office and take a few petitions", "uk": "Прослизнути до контори й узяти кілька скарг" },
+          "approach": "thievery", "stake": "item_gained", "gives": "opened", "risks": "noticed",
+          "good": { "en": "A widow's roof, a broken mill wheel, a field the hunt rode over. You come out with a handful, and nobody saw.", "uk": "Вдовин дах, зламане млинове колесо, поле, яким промчало полювання. Ви виходите з цілою жменею, і ніхто не бачив." },
+          "bad": { "en": "A floorboard announces you. The steward turns in the doorway, and you have to pretend you were looking for the privy.", "uk": "Мостина вас видає. Управитель обертається у дверях, і вам доводиться вдавати, що ви шукали нужник." }
+        },
+        {
+          "label": { "en": "Ask the steward why the seals are unbroken", "uk": "Спитати управителя, чому печатки цілі" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "He says the lord must not be troubled with small things. Then he hears himself say it, and for a moment looks almost ashamed.", "uk": "Він каже, що пана не можна турбувати дрібницями. А тоді чує сам себе й на мить мало не соромиться." },
+          "bad": { "en": "He says that is no business of the guild's: you were hired to find a poet, not to read the lord's post.", "uk": "Він каже, що гільдії до цього діла нема: вас наймали знайти поета, а не читати панську пошту." }
+        },
+        {
+          "label": { "en": "Nod to the daughter on the stairs", "uk": "Кивнути доньці на сходах" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She comes down a step. If you tell her father, she says, she will stand beside you and say every word was hers.", "uk": "Вона спускається на сходинку. Якщо ви скажете батькові, каже вона, вона стане поруч і визнає, що кожне слово її." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The steward wants a name. The daughter on the stairs wants her father to hear the verses, and the petitions with them. The lord, in the hall with his hounds, wants nothing but his dinner. On the steward's desk the sealed petitions lie where they have lain for months, and the torn-down verses are in his coat.",
+      "uk": "Управитель хоче почути ім'я. Донька на сходах хоче, щоб батько почув вірші, а з ними й скарги. Пан у залі з хортами нічого не хоче, крім обіду. На управителевому столі лежать запечатані скарги, що пролежали там не один місяць, а зірвані вірші в нього за пазухою."
+    },
+    "options": [
+      { "label": { "en": "Read the lord his verses and his petitions", "uk": "Прочитати панові його вірші та його скарги" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Tell the steward the poet has moved on", "uk": "Сказати управителеві, що поет подався геть" }, "kind": "safe" },
+      { "label": { "en": "Give the steward the daughter's name", "uk": "Назвати управителеві доньку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The lord laughs at the first verse, frowns at the second, and by the third petition he has sent the hounds out. The steward is set to reading every one aloud, standing. The daughter says nothing at all and looks very pleased, and the lord, who likes a good rhyme, pays you himself.", "uk": "Пан сміється з першого вірша, хмуриться на другому, а на третій скарзі виганяє хортів із зали. Управителеві велять читати кожну вголос, стоячи. Донька не каже ні слова й має дуже вдоволений вигляд, а пан, який любить добру риму, сам вам платить." },
+    "part": { "en": "The verses stop, and the petitions stay on the steward's desk, sealed. The lord hears a little more than he did and not nearly enough. Your fee is paid, grudgingly, and on the way out a maid slips you a little more from upstairs.", "uk": "Вірші більше не з'являються, а скарги лишаються на управителевому столі, запечатані. Пан чує трохи більше, ніж досі, але й близько не досить. Вам неохоче платять, а на виході покоївка тицяє ще трохи від панночки." },
+    "fail": { "en": "The lord hears one line about his belly, loses his temper and has you put out of the hall before you reach the petitions. The steward, smiling, keeps your fee for the trouble. From the stairs the daughter watches you go.", "uk": "Пан чує один рядок про своє черево, спалахує й велить вивести вас із зали, перш ніж ви дійдете до скарг. Управитель, усміхаючись, лишає вашу плату собі за клопіт. Донька зі сходів дивиться, як вас виводять." },
+    "dark": { "en": "The steward pays you well and goes upstairs. The verses stop. So, the maid tells you at the gate, do the daughter's walks: she is to be sent to an aunt. The petitions stay where they are.", "uk": "Управитель щедро вам платить і йде нагору. Вірші припиняються, а з ними, каже покоївка біля воріт, і прогулянки панночки: її відсилають до тітки. Скарги лишаються там, де й були." },
+    "refused": { "en": "Next week, the village says, there will be another verse. Somebody has already found a rhyme for “steward”.", "uk": "Наступного тижня, каже село, буде новий вірш. Хтось уже дібрав риму до «управителя»." }
+  }
+}

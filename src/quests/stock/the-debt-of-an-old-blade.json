@@ -1,0 +1,138 @@
+{
+  "id": "the-debt-of-an-old-blade",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The debt of an old blade", "uk": "Борг старого рубаки" },
+  "asker": { "en": "A guild clerk afraid of debtors", "uk": "Писар гільдії, що боїться боржників" },
+  "trouble": {
+    "en": "A retired adventurer owes the guild for gear he never brought back: a mail shirt, two good blades, a tent. The master wants it or its price. He lives in the village. I'm no good at collecting. Come with me, please.",
+    "uk": "Колишній шукач пригод винен гільдії за спорядження, якого так і не повернув: кольчуга, два добрі клинки, намет. Майстер хоче або речі, або їхню ціну. Живе він тут, у селі. А з мене стягувач ніякий. Ходіть зі мною, прошу."
+  },
+  "truth": {
+    "en": "He sold the gear to pay the families of the crew he lost, and does not deny the debt. The guild master who sent the clerk led that crew, and left it behind.",
+    "uk": "Він продав спорядження, щоб заплатити родинам загиблої ватаги, і боргу не заперечує. А майстер гільдії, що послав писаря, сам вів ту ватагу й покинув її."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A small house at the end of the village. An old man with a stiff knee is splitting wood, badly, and swearing at every log. By the door the hooks where armour once hung are empty. The clerk hugs his ledger and whispers the sum. The old man sees the guild badge and says: “So he's sent someone at last.”",
+        "uk": "Невелика хата на краю села. Старий із негнучким коліном коле дрова, кепсько, і лається на кожне поліно. Біля дверей порожні гаки, де колись висіла броня. Писар притискає до грудей книгу й пошепки називає суму. Старий бачить гільдійський знак і каже: «Таки прислав когось нарешті»."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the ledger entry closely", "uk": "Уважно прочитати запис у книзі" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The gear was signed out for a crew of six, and it was not this old man who signed as their leader. Of all of it, only the leader's own kit came back.", "uk": "Спорядження видали на ватагу з шістьох, і за ватажка розписався зовсім не цей старий. З усього повернули тільки ватажкову власну збрую." },
+          "bad": { "en": "The clerk snatches the book back. Guild business, he says, and then apologises for snatching for some while.", "uk": "Писар вихоплює книгу. Справи гільдії, каже він, а тоді ще довго перепрошує, що вихопив." }
+        },
+        {
+          "label": { "en": "Take the axe from him and split the wood", "uk": "Забрати в нього сокиру й поколоти дрова" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He watches you work, grunts that you hold it wrong, and then sits on the block and talks to you as to his own.", "uk": "Він дивиться, як ви працюєте, бурчить, що тримаєте не так, а тоді сідає на колоду й говорить із вами, як зі своїми." }
+        },
+        { "label": { "en": "Tell the clerk to find braver help", "uk": "Порадити писареві пошукати сміливіших помічників" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside: a cold hearth, a cot, and over the hearth a single old sword that is plainly his own. Yes, he says, he had the guild's gear. Yes, he sold every piece, and he would do it again. To whom the money went is not the guild's business. The clerk writes “admits” in the margin with a shaking hand.",
+        "uk": "Усередині холодне вогнище, тапчан, а над вогнищем один-єдиний старий меч, видно, що його власний. Так, каже він, гільдійське спорядження в нього було. Так, продав усе до шматка й продав би знову. А кому пішли гроші, то вже не гільдійська справа. Писар тремтячою рукою пише на полях «визнає»."
+      },
+      "options": [
+        {
+          "label": { "en": "Press him on where the money went", "uk": "Допитуватися, куди пішли гроші" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He says only: “To people who had more right to it than the guild.” He looks at the empty hooks while he says it.", "uk": "Він каже тільки: «Людям, які мали на них більше права, ніж гільдія». І дивиться при цьому на порожні гаки." },
+          "bad": { "en": "He asks if you have ever carried a friend out of a hole. When you hesitate, he stops talking to you altogether.", "uk": "Він питає, чи виносили ви колись друга з ями. Поки ви вагаєтеся, він узагалі перестає з вами говорити." }
+        },
+        {
+          "label": { "en": "Find the buyer at the village smithy", "uk": "Пошукати покупця в сільській кузні" },
+          "approach": "haggling", "stake": "time", "gives": "opened",
+          "good": { "en": "The smith has the mail shirt on a peg and does not hide it. He paid a fair price, he says, and saw the old man give it away before he was out of the yard.", "uk": "Кольчуга висить у коваля на кілку, і він її не ховає. Заплатив, каже, чесно, і бачив, як старий роздав гроші, ще не вийшовши з двору." },
+          "bad": { "en": "The smith does not like questions about what hangs in his smithy, and says so with a hammer in his hand.", "uk": "Ковалеві не до вподоби розпитування про те, що висить у його кузні, і він каже це з молотом у руці." }
+        },
+        {
+          "label": { "en": "Put a little of your own coin toward the debt", "uk": "Докласти до боргу трохи власних грошей" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The clerk writes it down very carefully. The old man shakes his head at you: foolish, and kind.", "uk": "Писар записує це дуже старанно. Старий дивиться на вас так, ніби ви зробили щось дурне й добре водночас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A woman comes to the gate with a basket of eggs, as she does every week, and stops dead at the guild badge. Her husband went with a crew and did not come back, she says to the clerk's face. The old man brought her his share and more besides, and to three other houses the same. Then she sets the eggs down by the door.",
+        "uk": "До хвіртки підходить жінка з кошиком яєць, як щотижня, і завмирає, побачивши гільдійський знак. Її чоловік пішов із ватагою й не повернувся, каже вона писареві просто в очі. Старий приніс їй його частку, ще й зверху доклав, і так само ще трьом хатам. Тоді ставить яйця біля дверей."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her what the old man told of that day", "uk": "Спитати її, що старий розповідав про той день" },
+          "approach": "healing", "stake": "standing", "gives": "truth",
+          "good": { "en": "The crew held a door while their leader went for help. The help never came. The leader came back to the guild, she says, and does very well there now.", "uk": "Ватага тримала двері, поки ватажок пішов по підмогу. Підмога так і не прийшла. А ватажок, каже вона, повернувся в гільдію і тепер там у великій шані." },
+          "bad": { "en": "She shakes her head and will not talk of it in front of a guild man. She leaves without her basket.", "uk": "Вона хитає головою й не хоче про це говорити при гільдійському. І йде, лишивши кошик." }
+        },
+        {
+          "label": { "en": "Let the clerk speak with her himself", "uk": "Дати писареві поговорити з нею самому" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He stammers, then listens, then puts his pen away. When she leaves he sits on the woodpile and says nothing for a long time.", "uk": "Він затинається, потім слухає, потім ховає перо. Коли вона йде, він сідає на дрова й довго мовчить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The clerk turns the ledger over in his hands. He had it from the master himself this morning, with the words: “Every copper. He's a thief.” He asks you, quietly, whether a clerk may write in a guild book something the master did not tell him to write.",
+        "uk": "Писар крутить книгу в руках. Цього ранку він отримав її з рук самого майстра, і з такими словами: «До мідяка. Він злодій». І тихо питає вас, чи може писар вписати в гільдійську книгу те, чого майстер йому не велів."
+      },
+      "options": [
+        {
+          "label": { "en": "Look through the back of the book with him", "uk": "Переглянути з ним останні сторінки книги" },
+          "approach": "lore", "stake": "time", "gives": "opened",
+          "good": { "en": "Faded ink: a crew of six, four lines crossed through. Not crossed: the old man's, and the leader's, written in the same hand as the debt entry.", "uk": "Вицвіле чорнило: ватага з шістьох, чотири рядки перекреслені. Не перекреслені тільки рядок старого й рядок ватажка, а той писано тією ж рукою, що й запис про борг." },
+          "bad": { "en": "The back pages are stuck together with old damp. You tear one, and the clerk goes as white as the paper.", "uk": "Останні сторінки злиплися від давньої вогкості. Ви одну надриваєте, і писар стає білий, як той папір." }
+        },
+        {
+          "label": { "en": "Tell him a clerk writes what is true", "uk": "Сказати йому, що писар пише те, що правда" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "shaken",
+          "good": { "en": "He sits up straighter. “What is true,” he repeats, and dips his pen as if it were something heavier.", "uk": "Він випростується. «Те, що правда», повторює він і вмочає перо так, наче воно важче, ніж є." },
+          "bad": { "en": "He hears “lose your place” in it, though you never said that. His hands start shaking again.", "uk": "Він чує в цьому «втратиш місце», хоч ви такого не казали. Руки в нього знову тремтять." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The old man comes out with a small bag of coins, all he has, and sets it on the block. It will not cover half of it. He says the woman with the eggs will not hear him called a thief, so take this and write what you like. His own sword still hangs over the cold hearth behind him.",
+        "uk": "Старий виносить невеличкий мішечок монет, усе, що має, і кладе на колоду. Цього не вистачить і на половину. Він каже, що жінка з яйцями не почує, як його звуть злодієм, тож беріть і пишіть що завгодно. Його власний меч досі висить над холодним вогнищем у нього за спиною."
+      },
+      "options": [
+        {
+          "label": { "en": "Push the bag back to him", "uk": "Відсунути мішечок назад до нього" },
+          "approach": "oratory", "stake": "standing", "gives": "won",
+          "good": { "en": "He argues, then takes it back, and from then on he talks to you as to people, not to a guild.", "uk": "Він сперечається, а тоді таки забирає, і вперше за день дивиться на вас як на людей, а не як на гільдію." },
+          "bad": { "en": "He takes it as pity and is twice as stubborn now. The bag stays on the block between you.", "uk": "Він сприймає це як жалість і тепер упирається вдвічі дужче. Мішечок так і лежить між вами на колоді." }
+        },
+        {
+          "label": { "en": "Count it with the clerk and write a receipt", "uk": "Перелічити з писарем і написати розписку" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "Every coin is counted twice and written down. The old man reads the receipt slowly and folds it into his shirt.", "uk": "Кожну монету перелічено двічі й записано. Старий повільно читає розписку й ховає її за пазуху." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The ledger lies open on the block. In its back pages, in faded ink, is the roll of that crew: four lines crossed out, the old man's not, and the leader's not, in the master's own hand. In front of it is the old man's bag of coins. The clerk holds his pen over the line for the debt and waits for you.",
+      "uk": "Книга лежить розгорнута на колоді. На останніх сторінках вицвілим чорнилом список тієї ватаги: чотири рядки перекреслені, а рядки старого й ватажка ні, і ватажків писав сам майстер. Перед книгою мішечок старого. Писар тримає перо над рядком боргу й чекає на ваше слово."
+    },
+    "options": [
+      { "label": { "en": "Write it paid to the crew's families and take it back", "uk": "Записати борг сплаченим родинам ватаги й віднести назад" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Take the bag and close the debt at half", "uk": "Узяти мішечок і закрити борг наполовину" }, "kind": "safe" },
+      { "label": { "en": "Take his own sword off the wall toward the debt", "uk": "Зняти зі стіни його власний меч у рахунок боргу" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The clerk writes in a clear hand: paid, to the families of the crew, by the last man who held the door. At the guild the master reads the line, then turns to the back pages, then closes the book without a word and puts it away. The clerk pays your fee from the guild box himself and does not stammer once.", "uk": "Писар виводить чітким почерком: сплачено родинам ватаги тим, хто останнім тримав двері. У гільдії майстер читає рядок, тоді гортає на останні сторінки, мовчки закриває книгу й відкладає геть. Писар сам платить вам із гільдійської скриньки й жодного разу не затинається." },
+    "part": { "en": "The account is closed at half: a few coins go into the guild box, and the rest is crossed out with a note the clerk keeps short. What the gear paid for stays between you, the clerk and the woodpile. You are paid a modest fee.", "uk": "Рахунок закрито наполовину: кілька монет іде в гільдійську скриньку, а решту закреслено з приміткою, яку писар робить коротенькою. На що пішло спорядження, лишається між вами, писарем і дровітнею. Вам платять скромно." },
+    "fail": { "en": "At the guild door the clerk's nerve goes. The master hears “would not pay”, sends two lads for the old man's cot and pots, and tells you the guild has no use for collectors who come back empty. Nobody pays you.", "uk": "Біля гільдійських дверей писареві бракне духу. Майстер чує «не схотів платити», посилає двох хлопців по тапчан і горщики старого й каже вам, що гільдії ні до чого стягувачі, які вертаються ні з чим. Вам ніхто не платить." },
+    "dark": { "en": "You lift the sword off its hooks. The old man does not stop you; he only watches you go. The guild takes the price of it gladly and pays your share. By evening the woman with the eggs has told the whole village what you took.", "uk": "Ви знімаєте меч із гаків. Старий вас не спиняє, тільки дивиться вслід. Гільдія охоче бере його ціну й виплачує вашу частку. До вечора жінка з яйцями вже розповіла всьому селу, що ви забрали." },
+    "refused": { "en": "You leave the clerk at the gate with his ledger. Behind you the axe starts again, badly, and so does the swearing.", "uk": "Ви лишаєте писаря з книгою біля хвіртки. Позаду знову чути сокиру, кепську, і лайку теж." }
+  }
+}

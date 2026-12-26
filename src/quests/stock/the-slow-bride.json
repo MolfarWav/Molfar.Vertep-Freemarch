@@ -1,0 +1,166 @@
+{
+  "id": "the-slow-bride",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The bride who stops at every mile", "uk": "Наречена, що зупиняється на кожній версті" },
+  "asker": { "en": "A matchmaker at her wits' end", "uk": "Сваха, що втратила терпець" },
+  "trouble": {
+    "en": "I am taking a bride to her groom's village, and we should have been there long ago. At every mile she stops: a stone in her shoe, a flower, a goose that looked sad. Walk with us and get her there before his people decide she has run off.",
+    "uk": "Везу наречену до села молодого, і ми мали б уже давно там бути. На кожній версті вона зупиняється: то камінчик у черевику, то квіточка, то гуска, якій сумно. Ідіть із нами й доправте її, поки його рідня не вирішила, що вона втекла."
+  },
+  "truth": {
+    "en": "She has never seen the groom, only a portrait of a grey old man, and she is in no hurry to wed him. The portrait is his father's: the groom is young and so shy that he sent the wrong one.",
+    "uk": "Вона ніколи не бачила молодого, тільки портрет сивого діда, і заміж за нього не поспішає. Це портрет його батька: сам молодий ще юний і такий сором'язливий, що надіслав не той."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The cart stands by the road and the horse grazes as if it has done nothing else all day, which is true. The bride sits on the verge, picking a burr out of her stocking with great care. The matchmaker says this is the fourth stop since the last village, and the groom's people expected them long ago.",
+        "uk": "Віз стоїть край дороги, а кінь пасеться так, ніби цілий день тільки цим і займався, і це правда. Наречена сидить на узбіччі й дуже старанно вибирає реп'ях із панчохи. Сваха каже, що це вже четверта зупинка від останнього села, а женихова рідня чекала їх давно."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the horse and its shoes", "uk": "Оглянути коня й підкови" },
+          "approach": "taming", "stake": "wound", "gives": "wary", "risks": "tired",
+          "good": { "en": "A nail on the left hind shoe has been worked loose, neatly, with a hairpin. The hairpin is still stuck in it.", "uk": "Цвях на лівій задній підкові хтось акуратно розхитав шпилькою для волосся. Шпилька й досі там стирчить." },
+          "bad": { "en": "The horse lifts the foot you want and sets it down on yours. The bride watches with interest.", "uk": "Кінь підіймає ту ногу, яка вам потрібна, і ставить її вам на ногу. Наречена дивиться з цікавістю." }
+        },
+        {
+          "label": { "en": "Sit by the bride and ask how she is", "uk": "Присісти біля нареченої й спитати, як вона" },
+          "approach": "healing", "stake": "time", "gives": "heard", "risks": "sour",
+          "good": { "en": "She asks how long a beard takes to grow down to the belt. Then whether old men snore. Then she goes back to the burr.", "uk": "Вона питає, скільки треба ростити бороду, щоб сягала пояса. Потім питає, чи хропуть старі. І знову береться за реп'ях." },
+          "bad": { "en": "She is perfectly well, thank you, and the burr is very stubborn. The matchmaker rolls her eyes.", "uk": "Вона почувається чудово, дякує, а реп'ях дуже впертий. Сваха закочує очі." }
+        },
+        { "label": { "en": "Wish them a good road and walk on", "uk": "Побажати їм доброї дороги й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Another mile, another stop: now she must wash her face at a wayside well, and she washes it for a long time. On a cord at her neck hangs a little painted portrait. Whenever she thinks nobody is looking, she looks at it and goes a shade paler. The matchmaker counts the lost hours on her fingers.",
+        "uk": "Ще верста, ще зупинка: тепер їй конче треба вмитися біля придорожньої криниці, і вмивається вона довго. На шнурку в неї на шиї висить маленький мальований портрет. Щойно вона думає, що ніхто не бачить, то дивиться на нього й трохи блідне. Сваха лічить на пальцях згаяні години."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask to see the portrait", "uk": "Попросити глянути на портрет" },
+          "approach": "lore", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "A grey man with a beard to his belt. On the back someone has scratched with a knife: “For my son, from his old father.” The bride cannot read and has never turned it over.", "uk": "Сивий чоловік із бородою до пояса. На звороті хтось видряпав ножиком: «Синові від старого батька». Наречена читати не вміє й портрета ніколи не перевертала." },
+          "bad": { "en": "She clutches it to her chest and says it is not for strangers' eyes. Not for hers either, by the look of her, mutters the matchmaker.", "uk": "Вона притискає портрет до грудей і каже, що чужим очам на нього нема чого дивитися. Та й її очам, судячи з усього, теж, бурмоче сваха." }
+        },
+        {
+          "label": { "en": "Tell her about happy marriages to older men", "uk": "Розповісти їй про щасливі шлюби з літніми" },
+          "approach": "oratory", "stake": "time", "gives": "won", "risks": "shaken",
+          "good": { "en": "You find three examples, and one of them is even true. She climbs back onto the cart, slowly, as if it were going the wrong way.", "uk": "Ви знаходите три приклади, і один із них навіть правдивий. Вона вилазить на воза повільно, наче той їде не туди." },
+          "bad": { "en": "Your best story ends with the old husband dying rich. It is not the comfort you meant, and she sits down again.", "uk": "Найкраща ваша історія закінчується тим, що старий чоловік помер багатим. Розрада вийшла не та, і вона знову сідає." }
+        },
+        {
+          "label": { "en": "Let her rest and water the horse", "uk": "Дати їй перепочити й напоїти коня" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "The bride gives you a grateful look for not hurrying her. The matchmaker gives you a different one.", "uk": "Наречена вдячно дивиться на вас за те, що не підганяєте. Сваха дивиться зовсім інакше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now she has lost her ring in the long grass, and the whole road must look for it. The matchmaker searches with her skirts hitched up, grumbling that the groom's family never came to the betrothal: the fathers settled it all by letter, and the portrait came with a carter.",
+        "uk": "Тепер вона загубила в траві перстень, і шукати мусить уся дорога. Сваха нишпорить, підібгавши спідницю, і бурчить, що женихова рідня навіть на заручини не приїхала: батьки все владнали листами, а портрет передали з візником."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the grass properly", "uk": "Обшукати траву як слід" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "There is no ring in the grass. There is one in the bride's sleeve, as you see when she points at a crow.", "uk": "У траві персня нема. Він у нареченої в рукаві: це видно, коли вона показує на ворону." },
+          "bad": { "en": "You comb the grass until your knees are green. The moment you stand up, the bride finds the ring herself, in her sleeve.", "uk": "Ви прочісуєте траву, аж коліна зеленіють. Щойно ви випростовуєтеся, наречена сама знаходить перстень у себе в рукаві." }
+        },
+        {
+          "label": { "en": "Ask the matchmaker what she knows of the groom", "uk": "Розпитати сваху, що вона знає про молодого" },
+          "approach": "oratory", "stake": "standing", "gives": "inside", "risks": "sour",
+          "good": { "en": "Very little, she admits. His father talks for two; the son is said to be quiet, and quiet is all anybody says of him.", "uk": "Небагато, зізнається вона. Батько його говорить за двох, а про сина кажуть, що тихий, і більше нічого." },
+          "bad": { "en": "She knows all a matchmaker should know, which is the dowry, and she goes on searching.", "uk": "Вона знає все, що свасі належить знати, тобто посаг, і шукає далі." }
+        },
+        {
+          "label": { "en": "Lift the bride onto the cart and drive on", "uk": "Посадити наречену на воза й рушати" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "She goes up protesting and stays up sulking. The horse, at least, is glad of the change.", "uk": "Вона вилазить, протестуючи, і сидить, надувшись. Кінь принаймні радий переміні." },
+          "bad": { "en": "She climbs up one side and down the other, and the matchmaker blames you for the torn hem.", "uk": "Вона залазить з одного боку й злазить із другого, а сваха звинувачує вас у порваному поділі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By the road sits a young man with a basket of honey cakes, offering them to everyone who passes. He is red to the ears. When the cart draws level he stands up, sits down, stands up again and asks you in a whisper whether the bride looks very frightened. He does not offer her a cake.",
+        "uk": "Край дороги сидить юнак із кошиком медяників і частує всіх, хто йде повз. Він червоний аж до вух. Коли віз порівнюється з ним, він підводиться, сідає, знову підводиться й пошепки питає вас, чи наречена дуже налякана. Її медяником він так і не частує."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him straight who he is", "uk": "Спитати його прямо, хто він" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He is the groom, come out to see her first. You mention the portrait and he goes from red to white: he sent his father's.", "uk": "Він і є молодий, вийшов глянути на неї першим. Ви згадуєте портрет, і він із червоного стає білим: надіслав батьків." },
+          "bad": { "en": "He mumbles something about cakes and bees and becomes very busy with his basket.", "uk": "Він мимрить щось про медяники та бджіл і раптом дуже зайнятий своїм кошиком." }
+        },
+        {
+          "label": { "en": "Watch him while the bride is busy", "uk": "Придивитися до нього, поки наречена зайнята" },
+          "approach": "scouting", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The same nose and the same eyebrows as the grey man in the portrait, only fifty years younger.", "uk": "Той самий ніс, ті самі брови, що в сивого чоловіка на портреті, тільки років на п'ятдесят молодший." },
+          "bad": { "en": "He catches you staring, drops a cake and runs off into the field, then creeps back for the basket.", "uk": "Він помічає, що ви витріщаєтеся, впускає медяника й тікає в поле, а тоді крадькома вертається по кошик." }
+        },
+        {
+          "label": { "en": "Buy the whole basket and treat the bride", "uk": "Купити весь кошик і почастувати наречену" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "She takes a cake and looks at the young man for the first time. He looks at the road. Both chew in silence.", "uk": "Вона бере медяник і вперше дивиться на юнака. Він дивиться на дорогу. Обоє мовчки жують." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "With the village roofs in sight, the bride sits down on the dowry chest in the middle of the road and says she will go no further. The matchmaker is close to tears. The young man with the basket has trailed after the cart all this way at a distance, and now he stands at the roadside opening and shutting his mouth.",
+        "uk": "Уже видно стріхи села, а наречена сідає на скриню з посагом посеред дороги й каже, що далі не піде. Сваха ледь не плаче. Юнак із кошиком усю дорогу плентався за возом віддалік, а тепер стоїть на узбіччі й то відкриває рота, то закриває."
+      },
+      "options": [
+        {
+          "label": { "en": "Turn the portrait over and read her the back", "uk": "Перевернути портрет і прочитати їй зворот" },
+          "needs": "clue", "stake": "standing", "gives": "truth",
+          "good": { "en": "“For my son, from his old father.” She looks at the portrait, then at the young man by the road, and her colour comes back.", "uk": "«Синові від старого батька». Вона дивиться на портрет, тоді на юнака край дороги, і на щоки їй вертається рум'янець." }
+        },
+        {
+          "label": { "en": "Push the young man forward to say hello", "uk": "Підштовхнути юнака, щоб привітався" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "He gets out “good” and stops there. The bride waits for the rest with her head on one side, and for once does not look back down the road.", "uk": "Він вимовляє «добрий» і на тому зупиняється. Наречена, схиливши голову набік, чекає решти й уперше не озирається на дорогу назад." },
+          "bad": { "en": "He drops the basket, she laughs at him, and he hides behind the cart and will not come out.", "uk": "Він упускає кошик, вона з нього сміється, і він ховається за возом і звідти не виходить." }
+        },
+        {
+          "label": { "en": "Sit down on the chest beside her", "uk": "Сісти поруч із нею на скриню" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "You sit, and she talks: about the beard, about being sent off like a sack of grain, about her mother. The chest does not move, but something does.", "uk": "Ви сідаєте, і вона говорить: про бороду, про те, що її відправили, наче мішок зерна, про матір. Скриня не зрушує, зате зрушує щось інше." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "At the village gate the groom's father comes out to meet the cart: a grey man with a beard to his belt, the very face from the portrait, calling her “daughter”. The bride goes stiff as a post. Behind you, red to the ears, the young man with the basket comes up the road, and the father beckons him: “Son, come here.” Everyone looks at you.",
+      "uk": "Біля воріт села назустріч возові виходить батько молодого: сивий, із бородою до пояса, те саме обличчя, що на портреті, і кличе її «доню». Наречена завмирає, мов стовп. А позаду вас, червоний до вух, підходить юнак із кошиком, і батько кличе його: «Сину, ходи-но сюди». Усі дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Make the young man speak for himself", "uk": "Змусити юнака заговорити самому" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Hand over the bride and let the families sort it out", "uk": "Передати наречену, а родини хай розбираються" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The young man says a whole sentence, and it is about her eyes. The father sees the portrait round her neck, slaps his forehead and roars with laughter. At last the bride laughs too. The matchmaker pays you gladly, mostly from relief.",
+      "uk": "Юнак вимовляє ціле речення, і воно про її очі. Батько помічає в неї на шиї портрет, ляскає себе по лобі й регоче на все горло. Нарешті сміється й наречена. Сваха радо вам платить, здебільшого від полегшення."
+    },
+    "part": {
+      "en": "The bride goes in through the gate, pale and dutiful, and the groom's family follows her in, all talking at once. Somebody will explain about the portrait sooner or later. The matchmaker pays you, less a little for the lost hours.",
+      "uk": "Наречена заходить у ворота, бліда й покірна, а за нею суне женихова рідня, і всі говорять навперебій. Хтось рано чи пізно пояснить про портрет. Сваха платить вам, вирахувавши трохи за згаяні години."
+    },
+    "fail": {
+      "en": "The young man opens his mouth, shuts it and bolts. The bride takes that for an answer, climbs onto the cart and turns the horse round. The matchmaker runs after it, and nobody remembers to pay you.",
+      "uk": "Юнак відкриває рота, закриває й дає драла. Наречена вважає це відповіддю, вилазить на воза й розвертає коня. Сваха біжить слідом, і заплатити вам ніхто не згадує."
+    },
+    "refused": {
+      "en": "You leave them by the road. Some while later, looking back from a rise, you see the same cart barely a mile further on, the bride plaiting the horse's mane and the matchmaker asleep on the chest.",
+      "uk": "Ви лишаєте їх край дороги. Трохи згодом, озирнувшись із пагорба, бачите той самий віз ледь на версту далі: наречена заплітає коневі гриву, а сваха спить на скрині."
+    }
+  }
+}

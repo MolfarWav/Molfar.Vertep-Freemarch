@@ -3,7 +3,7 @@
 import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import * as L from "../plugins/land/plugin.js";
 import * as T from "../plugins/town/plugin.js";
-import { HOMES, KEEPERS } from "../src/game/folk";
+import { HOMES, KEEPERS } from "../src/game/keepers";
 import { packOf } from "../src/ui/town/packs";
 
 setDefaultTimeout(60_000);

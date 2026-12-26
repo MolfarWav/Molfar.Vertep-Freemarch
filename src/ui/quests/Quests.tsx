@@ -4,7 +4,7 @@
 import { useState } from "react";
 import * as L from "@/shared/land.js";
 import { dropTalkJob, eventLine, partWithGuest, personName, placeName, select, setOutEscort, startTalkJob, useGame, vowText } from "@/game/store";
-import { currentLang, translate as t } from "@/lib/i18n";
+import { currentLang, translate as t, refusal } from "@/lib/i18n";
 import { lookOf } from "@/lib/journal";
 import { Icon, type IconName } from "@/ui/icons";
 import { REFUSED_SEAL, SEALS } from "@/ui/guild/art";
@@ -38,9 +38,9 @@ function Job({ c, world, now, state }: { c: any; world: any; now: number; state:
           <Icon name={KIND_ICON[c.kind] || "quill"} size={14} line />
           {sub.join(" · ")}
         </span>
-        {go?.error && !away && <span className="qs-meta">{t(`escort.err.${go.error}`)}</span>}
+        {go?.error && !away && <span className="qs-meta">{refusal("escort.err", go.error)}</span>}
       </span>
-      {go && !away && <button className="btn qs-begin" disabled={!!go.error} title={go.error ? t(`escort.err.${go.error}`) : undefined} onClick={() => setOutEscort(c.id)}>{t("escort.setOut")}</button>}
+      {go && !away && <button className="btn qs-begin" disabled={!!go.error} title={go.error ? refusal("escort.err", go.error) : undefined} onClick={() => setOutEscort(c.id)}>{t("escort.setOut")}</button>}
       {state === "taken" && c.kind === "scout" && !L.placeById(world, c.target)?.found ? null : state === "taken" && !away ? (
         <button className="link qs-go" onClick={() => select(c.target)} title={t("log.show")} aria-label={`${t("log.show")}: ${placeName(c.target)}`}><Icon name="map" size={18} line /></button>
       ) : (

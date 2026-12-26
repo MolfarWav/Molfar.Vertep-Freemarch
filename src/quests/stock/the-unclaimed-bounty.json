@@ -1,0 +1,100 @@
+{
+  "id": "the-unclaimed-bounty",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The bounty nobody takes", "uk": "Нагорода, якої ніхто не бере" },
+  "asker": { "en": "A guild clerk with a full purse", "uk": "Писар гільдії з повним гаманцем" },
+  "trouble": {
+    "en": "The wolf that took the calves is dead, and its bounty has sat in my box for days. The man the whole village thanks will not touch it. Either he takes it, or someone tells me who earned it. My books do not like a loose purse.",
+    "uk": "Вовк, що різав телят, здох, а нагорода за нього вже котрий день лежить у моїй скриньці. Чоловік, якому дякує все село, і пальцем її не торкає. Або хай бере, або хай хтось скаже, чия вона. Мої книги не люблять нічийних грошей."
+  },
+  "truth": {
+    "en": "A goose girl killed the wolf with a sling stone. The woodcutter found the body and was cheered before he could speak. He will not take her money, and she hides, because her father takes every coin she gets.",
+    "uk": "Вовка вбила гусятниця, каменем із пращі. Дроворуб знайшов тушу, і його вславили, перш ніж він устиг розтулити рота. Її грошей він не візьме, а вона ховається, бо батько забирає в неї кожну монету."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The clerk's box stands sealed on the table in the village hall. Outside, people slap the woodcutter on the back whenever he passes, and each time he walks faster, red to the ears. The wolf's pelt hangs on the fence by the hall, big and grey, and nobody looks at it closely any more.",
+        "uk": "Запечатана скринька писаря стоїть на столі в громадській хаті. Надворі кожен, хто зустріне дроворуба, ляскає його по спині, а той щоразу червоніє до вух і прискорює крок. На тині біля громадської хати висить вовча шкура, велика й сіра, і ніхто вже до неї не придивляється."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the wolf's pelt over", "uk": "Роздивитися вовчу шкуру" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "No axe ever touched this wolf. There is one neat hole above the eye, the mark of a stone thrown hard and true. Whoever did that could knock a pear off a branch across the yard.", "uk": "Сокира цього вовка й не торкалася. Над оком одна акуратна дірка, слід каменя, кинутого сильно й точно. Хто таке зробив, той і грушу з гілки через усе подвір'я зіб'є." },
+          "bad": { "en": "The pelt has hung out for days. You learn up close exactly what that means, and the clerk shuts his window.", "uk": "Шкура висить тут не перший день. Ви зблизька дізнаєтеся, що це означає, і писар зачиняє вікно." }
+        },
+        {
+          "label": { "en": "Ask the woodcutter straight out", "uk": "Спитати дроворуба навпростець" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He studies his boots. “I found it lying in the hollow, that's all. I never said I killed it. Nobody let me say anything.”", "uk": "Він довго роздивляється свої чоботи. «Я його знайшов у видолинку, та й годі. Я ніколи не казав, що вбив. Мені й слова не дали сказати»." },
+          "bad": { "en": "He hears mockery in it and goes stiff. The village sides with him at once and loudly: their hero owes strangers no explanations.", "uk": "Він чує в запитанні глум і насуплюється. Село одразу й гучно стає на його бік: їхній герой нічого не мусить пояснювати заїжджим." }
+        },
+        { "label": { "en": "A purse nobody wants is not your trouble", "uk": "Нічиї гроші не ваш клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Where the wolf was found is no secret: in the hollow by the goose meadow. Every morning a thin girl drives the geese down there, a strip of leather wound round her wrist. The woodcutter, people say, has lately taken to going a long way round that meadow.",
+        "uk": "Де знайшли вовка, ні для кого не таємниця: у видолинку біля гусячого пасовиська. Щоранку туди жене гусей худенька дівчина з ремінцем, намотаним на зап'ясток. А дроворуб, кажуть люди, віднедавна обходить те пасовисько десятою дорогою."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the goose meadow from the bushes", "uk": "Постежити за пасовиськом із кущів" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "A crow lands on the goose fence. The girl unwinds the leather from her wrist, a sling, and the crow leaves short of a tail feather. She looks round fast and hides the sling again.", "uk": "На тин сідає ворона. Дівчина розмотує ремінець, а то праща, і ворона відлітає без пера з хвоста. Дівчина швидко озирається й знову ховає пращу." },
+          "bad": { "en": "The geese see you first. The whole flock comes at you hissing, and the girl watches you run with her lips pressed tight so as not to laugh.", "uk": "Гуси помічають вас першими. Уся зграя кидається на вас із сичанням, а дівчина дивиться, як ви тікаєте, і щосили стискає губи, щоб не засміятися." }
+        },
+        {
+          "label": { "en": "Climb down into the hollow", "uk": "Спуститися у видолинок" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "Among the reeds lie smooth round pebbles, river pebbles, though there is no river near. Somebody brings them here a pocketful at a time.", "uk": "Серед очерету лежать гладенькі круглі камінці, річкові, хоча річки поблизу немає. Хтось приносить їх сюди повними кишенями." },
+          "bad": { "en": "The hollow is all brambles. You climb out scratched, with a goose feather in your hair and nothing else.", "uk": "Видолинок суцільно заріс ожиною. Ви вибираєтеся подряпані, з гусячим пером у волоссі, і більше нічого." }
+        },
+        {
+          "label": { "en": "Buy milk from the women at the well and listen", "uk": "Купити молока в жінок біля криниці й послухати" },
+          "stake": "coins", "gives": "lead",
+          "good": { "en": "The goose girl? A good child. Her father, a carter, takes every coin she brings home, even the ones she finds in the road. She has never had a ribbon of her own.", "uk": "Гусятниця? Добра дитина. А батько її, візник, забирає кожну монету, яку вона принесе, навіть знайдену на дорозі. Своєї стрічки вона зроду не мала." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "However you came at it, every look in this village ends at the goose shed: the woodcutter's, the old women's, and now yours. Behind the shed the girl sits on an upturned basket. When she sees you, she pulls her sleeve down over her wrist.",
+        "uk": "Хоч би як ви до цього дійшли, кожен погляд у цьому селі зрештою впирається в гусятник: дроворубів, бабин, а тепер і ваш. За гусятником на перевернутому кошику сидить дівчина. Побачивши вас, вона натягує рукав на зап'ясток."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise her the money will stay hers", "uk": "Пообіцяти їй, що гроші лишаться в неї" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "closed",
+          "good": { "en": "She studies you for a long moment. Then she unwinds the sling and lays it in your palm, as if signing her name. Only her father must not hear, she says. Not one coin.", "uk": "Вона довго на вас дивиться. Тоді розмотує пращу й кладе вам на долоню, ніби ставить підпис. Тільки щоб батько не почув, каже вона. Ані монетки." },
+          "bad": { "en": "She does not believe a word of it. She whistles to the geese, and you find yourselves standing in a white wall that moves.", "uk": "Вона не вірить жодному слову. Вона свистить гусям, і ви вже стоїте посеред білої стіни, яка рухається." }
+        },
+        {
+          "label": { "en": "Ask what she would buy with it", "uk": "Спитати, що б вона на них купила" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "A goose of her own, she says at once. Then two, then a flock nobody can take off her. She has it worked out to the last egg, and counts it for you on her fingers.", "uk": "Свою гуску, каже вона, не думаючи. Потім дві, а потім цілу зграю, якої ніхто в неї не відбере. Вона все прорахувала до останнього яйця й лічить вам на пальцях." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "At evening the clerk sets his box on the bench outside the hall and asks, for the last time, who earned it. The woodcutter stands to one side. The girl waits at the back with her geese, her sleeve over her wrist, and her father the carter has come too, having heard of a purse with no name on it.",
+      "uk": "Увечері писар виставляє скриньку на лаву біля громадської хати й востаннє питає, хто заробив нагороду. Дроворуб стоїть збоку. Позаду з гусьми чекає дівчина, натягнувши рукав на зап'ясток, а з нею прийшов і батько-візник, який почув про нічийний гаманець."
+    },
+    "options": [
+      { "label": { "en": "Get the woodcutter to say aloud who killed it", "uk": "Домогтися, щоб дроворуб сказав уголос, хто вбив вовка" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Have the clerk split the purse and close his book", "uk": "Хай писар поділить гаманець і закриє книгу" }, "kind": "safe" },
+      { "label": { "en": "Say you finished the wolf off yourselves", "uk": "Сказати, що вовка добили ви" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The woodcutter clears his throat and says it before them all: the stone was hers. The clerk, who loves a rule, writes the bounty in his book against her and will pay it only into her own hand, a coin at a time. Her father argues with the book and loses. The clerk pays you for an empty box.", "uk": "Дроворуб прокашлюється й каже при всіх: камінь був її. Писар, який понад усе любить порядок, записує нагороду в книгу на неї й видаватиме тільки їй у руки, по монеті. Батько сперечається з книгою і програє. А вам писар платить за порожню скриньку." },
+    "part": { "en": "In the end the clerk splits the purse in two, just to close his book. Behind the hall the woodcutter slips his half to the girl when nobody is looking; the other half is in her father's fist before she can blink. Still, she has more than she had. For your trouble the clerk counts out a little.", "uk": "Зрештою писар ділить гаманець навпіл, аби тільки закрити книгу. За громадською хатою дроворуб нишком тицяє свою половину дівчині, а друга вже в батьковому кулаці, вона й оком змигнути не встигла. Та все ж у неї тепер більше, ніж було. Писар дає вам дещицю за клопіт." },
+    "fail": { "en": "The woodcutter mumbles, the carter shouts that the girl is his and so is all she has, and the clerk, who hates a scene, locks the box and goes home. The bounty stays unclaimed, and you leave with nothing.", "uk": "Дроворуб щось бурмоче, візник кричить, що дівка його, а отже, і все її теж, і писар, який терпіти не може сварок, замикає скриньку й іде додому. Нагорода лишається нічиєю, а ви йдете ні з чим." },
+    "dark": { "en": "You say you put the wolf down on your way through, days ago, and nobody can prove otherwise. The clerk is glad to close his book and hands you the purse. The woodcutter says nothing. The girl drives her geese home and does not look at you once.", "uk": "Ви кажете, що добили вовка, коли кілька днів тому проходили тут, і ніхто не може довести протилежного. Писар радий закрити книгу й віддає вам гаманець. Дроворуб мовчить. Дівчина жене гусей додому й жодного разу на вас не дивиться." },
+    "refused": { "en": "As you leave, a pebble whistles over the fence and knocks a crow off the roof of the hall. Somebody behind the fence laughs, and the geese answer her.", "uk": "Коли ви вже йдете, з-за тину свистить камінець і збиває ворону з даху громадської хати. Хтось за тином сміється, і гуси їй відповідають." }
+  }
+}

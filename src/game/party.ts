@@ -22,12 +22,21 @@ export function mates(): Mate[] {
   return st ? (L.companionsOf(st) as Mate[]) : [];
 }
 export const mateName = (who: string): string => mates().find((m) => m.who === who)?.name || who;
-export function mateCard(who: string): { look: string; manner: string; wants: string; speech?: string } {
+export type MateCard = { look: string; manner: string; wants: string; speech?: string; fears?: string; backstory?: string };
+/** A companion's written card, their blanks from the card they had before they were hired; null when there is none. */
+export function mateCardOwn(who: string): Partial<MateCard> | null {
   const g = game();
-  const have = g.words.party?.[who]?.card;
-  if (have) return have;
+  const m = mates().find((x) => x.who === who) as (Mate & { id?: string }) | undefined;
+  const own = m?.id && g.words.people[m.id]?.card, party = g.words.party?.[who]?.card;
+  return own || party ? { ...(own || {}), ...Object.fromEntries(Object.entries(party ?? {}).filter(([, x]) => String(x ?? "").trim())) } : null;
+}
+/** The hero's own profile words. */
+export const heroCard = (): Record<string, string> => game().st?.party?.profile || {};
+export function mateCard(who: string): MateCard {
+  const own = mateCardOwn(who);
+  if (own?.look && own.manner) return own as MateCard;
   const m = mates().find((x) => x.who === who);
-  return V.plainMate(m?.type || "", currentLang());
+  return { ...V.plainMate(m?.type || "", currentLang()), ...own };
 }
 const cardsAsked = new Set<string>();
 let cardsWorld = -1; // the world `cardsAsked` is for: companions' `who` (c1, c2) repeat across worlds
@@ -41,7 +50,7 @@ export async function ensureMateCards(): Promise<void> {
   for (const m of mates()) {
     const g = game();
     if (!stillIn(mine)) return;
-    if (g.words.party?.[m.who]?.card || cardsAsked.has(m.who)) continue;
+    if ((g.words.party?.[m.who]?.card?.look && g.words.party[m.who]?.card?.manner) || cardsAsked.has(m.who)) continue;
     cardsAsked.add(m.who);
     try {
       const r = await call<{ card?: any }>("POST", `/voice/${SAVE_ID}/mate`, { mate: m });
@@ -88,6 +97,7 @@ let pick = Math.floor(Math.random() * 1000);
 let busy = false;
 // the first walk bark comes about half a gap after the page opens, not at the first step
 const clock: BarkClock = { lastReal: -35_000, lastGame: -Infinity };
+let clockWorld = -1; // the world `clock.lastGame` is of: a younger world's clock would wait for the days of the one left
 const subs = new Set<() => void>();
 let rev = 0;
 function changed(): void {
@@ -114,9 +124,9 @@ export function clearBarks(): void {
   queue = [];
   changed();
 }
-let pump = 0;
+let pump: ReturnType<typeof setTimeout> | null = null;
 function showNext(): void {
-  pump = 0;
+  pump = null;
   const now = performance.now();
   barks = barks.filter((b) => b.until > now);
   const next = queue.shift();
@@ -124,8 +134,8 @@ function showNext(): void {
     barks = barks.concat({ id: ++seq, who: next.who, name: mateName(next.who), text: next.text, shown: now, until: now + barkMs(next.text) }).slice(-BARK_SHOW.keep);
   } else if (blocked()) queue = [];
   changed();
-  if (queue.length) pump = window.setTimeout(showNext, BARK_SHOW.gapMs);
-  else if (barks.length) pump = window.setTimeout(showNext, Math.max(200, Math.min(...barks.map((b) => b.until)) - now + 50));
+  if (queue.length) pump = setTimeout(showNext, BARK_SHOW.gapMs);
+  else if (barks.length) pump = setTimeout(showNext, Math.max(200, Math.min(...barks.map((b) => b.until)) - now + 50));
 }
 function enqueue(lines: { who: string; text: string }[]): void {
   queue = queue.concat(lines).slice(-4);
@@ -135,6 +145,10 @@ function enqueue(lines: { who: string; text: string }[]): void {
 export function bark(cause: string, about = "", chance = 1): boolean {
   const g = game();
   if (!g.st) return false;
+  if (clockWorld !== worldNow()) {
+    clockWorld = worldNow();
+    clock.lastGame = -Infinity;
+  }
   const due = barkDue({ mode: chatter, clock, nowReal: performance.now(), nowGame: g.st.clock.t, walking: g.st.party.path.length > 0 && !g.st.party.rest, busy, blocked: blocked(), cause, chance, roll: Math.random() });
   if (!due) return false;
   clock.lastReal = performance.now();

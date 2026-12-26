@@ -1,0 +1,80 @@
+{
+  "id": "the-mismatched-oxen",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "A pair that is no pair", "uk": "Пара, що не пара" },
+  "asker": { "en": "A farmer with a new ox", "uk": "Хлібороб із новим волом" },
+  "trouble": {
+    "en": "I bought a second ox to make a pair. A fine beast, strong and quiet. Yoked, the two lean on each other and the plough wanders like a man coming home from a wedding. The seller swore it was a ploughing ox. Either he lied or I am a fool.",
+    "uk": "Я купив другого вола до пари. Гарна худобина, сильна й сумирна. А в ярмі вони налягають один на одного, і плуг виписує кренделі, як чоловік, що вертається з весілля. Продавець божився, що віл орний. Або він збрехав, або я дурень."
+  },
+  "truth": {
+    "en": "The new ox worked all its life on the left of its old team; the farmer yokes it on the right, and it keeps trying to cross over. The seller knew, and laughed about it at the tavern.",
+    "uk": "Новий віл усе життя ходив у ярмі ліворуч, а хлібороб запрягає його праворуч, і той раз у раз пнеться перейти на свій бік. Продавець це знав і реготав про це в шинку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the field the old red ox walks on the left and the new black one on the right, and they lean shoulder to shoulder as if each wanted to push the other out of the yoke. The plough behind them leaves a line that cannot make up its mind. The farmer walks after it, red in the face, and the neighbours at the hedge do not even pretend to look away.",
+        "uk": "У полі старий рудий віл іде ліворуч, а новий чорний праворуч, і вони так налягають плечем на плече, ніби кожен хоче виштовхнути другого з ярма. Плуг за ними веде борозну, яка ніяк не вирішить, куди їй. Хлібороб іде позаду червоний як рак, а сусіди за тином навіть не вдають, що не дивляться."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch how the black ox pulls", "uk": "Придивитися, як тягне чорний віл" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "The black ox is not lazy. Every few steps it tries to get round the red one, as if its place were on the other side, and each time the yoke drags it back.", "uk": "Чорний віл не ледачий. Що кілька кроків він пробує обійти рудого, наче його місце з іншого боку, і щоразу ярмо тягне його назад." },
+          "bad": { "en": "You watch until you know every fly on them, and still see only two oxen who cannot stand each other.", "uk": "Ви дивитеся так довго, що вже знаєте кожну муху на них, а бачите все одно двох волів, які один одного не терплять." }
+        },
+        {
+          "label": { "en": "Find the seller at the tavern", "uk": "Знайти продавця в шинку" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The seller is asleep on a bench, but the tavern keeper remembers last night: he stood everyone a round and laughed about something to do with left and right. Nobody got the joke.", "uk": "Продавець спить на лаві, зате шинкар пам'ятає вчорашній вечір: той пригощав усіх і реготав із чогось про ліве й праве. Жарту ніхто не второпав." },
+          "bad": { "en": "The seller wakes, swears on his mother that the ox is perfect, buys you a drink to prove it, and you leave with a heavy head and nothing else.", "uk": "Продавець прокидається, божиться рідною матір'ю, що віл бездоганний, на доказ пригощає вас, і ви йдете звідти з важкою головою й більше ні з чим." }
+        },
+        { "label": { "en": "Let the furrow wander", "uk": "Хай борозна блукає собі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The farmer unyokes the pair to rest them. A neighbour leans over the hedge with advice nobody asked for: sell the black one to the butcher and have done with it. The farmer looks at the ground, and the black ox, as if it understood, looks at the farmer.",
+        "uk": "Хлібороб розпрягає пару перепочити. Через тин перехиляється сусід із порадою, якої ніхто не просив: продати чорного різникові, та й годі. Хлібороб дивиться в землю, а чорний віл, наче все второпав, дивиться на хлібороба."
+      },
+      "options": [
+        {
+          "label": { "en": "Run a hand over the black ox's neck and shoulders", "uk": "Обмацати чорному волові шию й плечі" },
+          "approach": "taming", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "The hair on its left shoulder is worn smooth and hard, like an old strap, as a yoke wears the ox on the left. It has pulled on the left all its life and never once on the right.", "uk": "Шерсть на лівому плечі витерта до гладкого, мов старий ремінь: так натирає ярмо вола, що ходить ліворуч. Він усе життя ходив у ярмі зліва й жодного разу справа." },
+          "bad": { "en": "The ox swings its head round to see who is being so forward, and you sit down in the furrow.", "uk": "Віл повертає голову, щоб глянути, хто тут такий сміливий, і ви сідаєте просто в борозну." }
+        },
+        {
+          "label": { "en": "Ask the neighbour how he yokes his own pair", "uk": "Спитати сусіда, як він запрягає свою пару" },
+          "approach": "oratory", "stake": "time", "gives": "lead", "risks": "rift",
+          "good": { "en": "He tells you, as if to a child, that every ox has its side and an old ox keeps to it till it dies. Then he glances at the black one and stops talking.", "uk": "Він пояснює вам, як дитині, що кожен віл має свій бік, а старий віл тримається його до смерті. А тоді глипає на чорного й замовкає." },
+          "bad": { "en": "He lectures you on oxen for a long while, and for longer on strangers who poke their noses in.", "uk": "Він довго читає вам науку про волів, а ще довше про чужих, що пхають носа не в своє просо." }
+        },
+        {
+          "label": { "en": "Swap them in the yoke and try a few steps", "uk": "Поміняти їх у ярмі й пройти кілька кроків" },
+          "stake": "time", "gives": "won", "needs": "clue",
+          "good": { "en": "The farmer grumbles and swaps them. The black ox breathes out like a man taking off tight boots and leans into the yoke, and the red one, surprised, leans with it.", "uk": "Хлібороб бурчить, але міняє їх місцями. Чорний віл видихає, як чоловік, що скинув тісні чоботи, і налягає на ярмо, а рудий, здивований, налягає разом із ним." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The strip is only half ploughed, and now the seller has come out of the tavern to lean on the hedge with a few drinkers, grinning, to watch the fool plough. One of the drinkers calls out that he knew that black ox in its old team: it always went on the left.",
+      "uk": "Смуга заорана лише наполовину, а тут іще й продавець вийшов із шинку й разом із кількома пияками сперся на тин, шкірячись, щоб подивитися, як дурень оре. Хтось із пияків гукає, що знав того чорного в старій упряжці: завжди ходив ліворуч."
+    },
+    "options": [
+      { "label": { "en": "Put the black ox on the left and plough straight past the hedge", "uk": "Поставити чорного ліворуч і проорати рівно повз тин" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Bet the seller a round that the pair will plough straight", "uk": "Побитися з продавцем об заклад на могорич, що пара піде рівно" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Finish the strip slowly, a step at a time", "uk": "Доорати смугу поволі, крок за кроком" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The strip ends straight as a stretched string, the black ox on the left where it always wanted to be. The drinkers at the hedge stop laughing at the farmer and start on the seller, who soon remembers business elsewhere. The farmer pays you and pats both oxen.", "uk": "Смуга лягає рівно, як натягнута шворка, а чорний віл іде ліворуч, де йому завжди й хотілося. Пияки за тином перестають сміятися з хлібороба й беруться за продавця, який раптом згадує, що мав справи деінде. Хлібороб платить вам і плескає обох волів." },
+    "part": { "en": "The strip gets done, crooked at one end and straight at the other, and the seller goes back to the tavern with a shorter story than he hoped for. The farmer pays you a little and keeps both oxen, for now.", "uk": "Смугу таки доорано, на одному кінці криво, на другому рівно, і продавець вертається до шинку з коротшою історією, ніж сподівався. Хлібороб дає вам трохи грошей і лишає обох волів, принаймні поки що." },
+    "fail": { "en": "The shouting at the hedge frightens the pair, and they drag the plough across the strip and into the neighbour's cabbages. The seller has a new story for the tavern, and the farmer has no coin left for you.", "uk": "Від галасу за тином пара лякається й тягне плуг навскіс через смугу, просто в сусідову капусту. У продавця нова історія для шинку, а в хлібороба для вас не лишається ані монети." },
+    "refused": { "en": "The furrow goes on wandering behind you, and the neighbours at the hedge enjoy every bend of it.", "uk": "З дороги ще видно, як блукає борозна, і видно сусідів за тином, яким до вподоби кожен її вигин." }
+  }
+}

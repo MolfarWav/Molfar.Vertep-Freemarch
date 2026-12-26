@@ -1,0 +1,90 @@
+{
+  "id": "the-cow-gives-nothing",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "An empty udder every evening", "uk": "Щовечора порожнє вим'я" },
+  "asker": { "en": "A woman with an empty pail", "uk": "Жінка з порожнім відром" },
+  "trouble": {
+    "en": "My cow goes out to the roadside pasture full and comes home every evening with nothing in her. Not a drop for the children. Somebody milks her out there, and I want to know who, before the neighbours have me selling her for a bewitched one.",
+    "uk": "Корова виходить на пасовисько при дорозі повна, а щовечора вертається порожня. Ні краплі дітям. Хтось її там видоює, і я хочу знати хто, поки сусіди не вмовили мене продати її як зурочену."
+  },
+  "truth": {
+    "en": "The neighbour's cow died calving. At noon his calf slips through a gap in the hedge and drinks from hers. He knows, and he has not stopped up the gap, because he has no coin for milk and too much pride to ask.",
+    "uk": "Сусідова корова здохла, коли телилася. Опівдні його теля пролазить крізь дірку в живоплоті й ссе її корову. Він це знає й дірки не латає: грошей на молоко нема, а гордості, щоб попросити, забагато."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A brown cow grazes in a strip of pasture between the road and a thick hedge. Behind the hedge is a neighbour's yard. The woman swings her empty pail and says that by evening there will be nothing in the cow, as on every evening, and that her children have forgotten the taste of milk.",
+        "uk": "Між дорогою й густим живоплотом пасеться бура корова. За живоплотом сусідське подвір'я. Жінка розгойдує порожнє відро й каже, що надвечір у корові знов нічого не буде, як і щовечора, а діти вже й забули, яке молоко на смак."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the cow's udder closely", "uk": "Уважно оглянути коров'яче вим'я" },
+          "approach": "taming", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "No hand milked these teats. They are wet and slobbered, and there are tiny marks on them, the kind a calf's mouth leaves. She stands for you like a good cow.", "uk": "Цих дійок ніхто не доїв руками. Вони мокрі й обслинені, а на них дрібні слідки, які лишає телячий рот. Корова смирно дає себе оглянути." },
+          "bad": { "en": "The cow does not know you and says so with a hind hoof. You sit down in the grass to think about it.", "uk": "Корова вас не знає й повідомляє про це задньою ногою. Ви сідаєте в траву, щоб це обміркувати." }
+        },
+        {
+          "label": { "en": "Walk the length of the hedge", "uk": "Пройти вздовж живоплоту" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Low down in the hedge there is a hole worn smooth, with a tuft of red hair on the thorns and small hoof prints going through to the neighbour's yard.", "uk": "Низько в живоплоті витерта дірка, на колючках клапоть рудої шерсті, а дрібні сліди копитець ведуть крізь неї на сусідське подвір'я." },
+          "bad": { "en": "You find a dozen holes, all made by hens, and leave half your sleeve on the thorns.", "uk": "Ви знаходите з десяток дірок, і всі курячі, а пів рукава лишаєте на колючках." }
+        },
+        { "label": { "en": "Wish her better luck and walk on", "uk": "Побажати їй щастя й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The neighbour sits on his doorstep whittling a spoon and looking hard at anything but the hedge. In his shed there is an empty stall, and a cowhide is drying on a frame by the wall. Somewhere behind the shed something small bawls once and goes quiet.",
+        "uk": "Сусід сидить на порозі, стругає ложку й пильно дивиться куди завгодно, тільки не на живопліт. У його повітці порожнє стійло, а під стіною на рамі сохне коров'яча шкура. Десь за повіткою щось маленьке раз мукає й замовкає."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him what happened to his cow", "uk": "Спитати його, що сталося з його коровою" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "She died calving. He has no coin for milk, and the calf found the hole by itself. He did not see it, he says. He looks at the spoon for a long time.", "uk": "Здохла, коли телилася. Грошей на молоко в нього нема, а дірку теля знайшло саме. Він нічого не бачив, каже. І довго дивиться на ложку." },
+          "bad": { "en": "He says his cow is no business of strangers', and goes in, and the bolt goes across.", "uk": "Він каже, що його корова чужих не обходить, іде в хату, і клацає засув." }
+        },
+        {
+          "label": { "en": "Wait at the hedge and watch", "uk": "Почекати біля живоплоту й подивитися" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "A thin red calf squeezes through the hole and goes straight to the brown cow, who licks its ear as if it were her own and lets it drink its fill.", "uk": "Худеньке руде теля протискається крізь дірку й іде просто до бурої корови, а та лиже йому вухо, наче своєму, і дає напитися досхочу." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The woman comes out early with her pail and finds a red calf from next door at her cow's udder. The neighbour stands at the hole in the hedge with his spoon in his hand and does not say a word. She looks from him to the calf to you, and her face is getting redder.",
+      "uk": "Жінка рано виходить із відром і застає під своєю коровою руде сусідське теля. Сусід стоїть біля дірки в живоплоті з ложкою в руці й не каже ні слова. Вона переводить погляд із нього на теля, з теляти на вас, і обличчя в неї дедалі червонішає."
+    },
+    "options": [
+      { "label": { "en": "Strike a bargain between the two yards", "uk": "Сторгувати угоду між двома дворами" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Stop up the hole with thorns and leave it there", "uk": "Закласти дірку тернем і на тому покінчити" }, "kind": "safe" },
+      { "label": { "en": "Drag the calf to the elder as stolen milk", "uk": "Потягти теля до старости як доказ крадіжки" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "They shake on it over the hedge: the calf drinks its noon share and the evening milk goes to the children, and the neighbour mows her hay until the calf is weaned. The hole gets a little gate. She pays you, and he walks you to the road without a word, which from him is a great deal.",
+      "uk": "Вони б'ють по руках через живопліт: опівдні теля має свою пайку, а вечірнє молоко йде дітям, і доки теля не відлучать, сусід коситиме їй сіно. У дірці з'являється хвіртка. Жінка вам платить, а сусід мовчки проводжає вас до дороги, і як на нього, це дуже багато."
+    },
+    "part": {
+      "en": "The hole is stopped and the milk comes home again. The calf bawls behind the hedge, and the two neighbours agree on little except not to speak of it. She gives you a few coins and the first jug from the pail.",
+      "uk": "Дірку закладено, і молоко знов приходить додому. Теля мукає за живоплотом, а сусіди мало про що можуть домовитися, хіба про те, щоб про це не говорити. Жінка дає вам кілька монет і перший глечик із відра."
+    },
+    "fail": {
+      "en": "She calls him a thief, he calls her cow a cow, and the hedge between them grows by a word or two. Nobody stops the hole, so the calf goes on drinking, and nobody pays you anything.",
+      "uk": "Вона називає його злодієм, він її корову коровою, і живопліт між ними стає вищим на кілька слів. Дірки ніхто не закладає, теля п'є собі далі, а вам ніхто нічого не платить."
+    },
+    "dark": {
+      "en": "The elder fines the neighbour a pail of milk he does not have, and the woman pays you for finding the thief. Next morning the calf is gone from behind the shed. Nobody asks where to.",
+      "uk": "Староста штрафує сусіда на відро молока, якого той не має, а жінка платить вам за знайденого злодія. Наступного ранку теляти за повіткою вже нема. Куди воно ділося, ніхто не питає."
+    },
+    "refused": {
+      "en": "As you leave, a thin red calf trots along the far side of the hedge towards the pasture, very sure of where it is going.",
+      "uk": "Коли ви відходите, з того боку живоплоту до пасовиська трюхикає худеньке руде теля, яке дуже добре знає, куди йде."
+    }
+  }
+}

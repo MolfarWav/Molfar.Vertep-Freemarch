@@ -1,0 +1,146 @@
+{
+  "id": "the-rumour-of-cattle-sickness",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "A sickness nobody saw", "uk": "Пошесть, якої ніхто не бачив" },
+  "asker": { "en": "A cattle farmer counting his herd", "uk": "Скотар, що перелічує череду" },
+  "trouble": {
+    "en": "They say a sickness is killing the herds over the hill, and everyone here sells to one dealer for a song. My wife wants ours gone before they drop. I want to know first if there is any sickness at all.",
+    "uk": "Кажуть, за пагорбом якась пошесть косить худобу, і всі тут продають одному баришникові за безцінь. Жінка хоче збути нашу, поки не здохла. А я спершу хочу знати, чи є та пошесть узагалі."
+  },
+  "truth": {
+    "en": "A dealer spreads the rumour to buy herds for nothing. The one cow that fell ill only bloated on wet clover; his helper leads her round with soap on her lips as proof, and is sorry.",
+    "uk": "Баришник сам пускає чутку, щоб скуповувати череди задарма. Єдина корова, що занедужала, просто об'їлася мокрої конюшини; його помічник водить її селами з милом на губах і вже шкодує."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The farmer's yard, and neighbours along the fence. A lanky lad holds a thin cow on a rope: the last of a dead herd, he says. Her belly is swollen and white foam hangs from her lips. The neighbours keep their distance. The dealer will be back in the morning, the lad says, and pays in copper while it is still worth taking.",
+        "uk": "Двір скотаря, а вздовж тину сусіди. Довготелесий хлопець тримає на мотузку худу корову: це, каже, остання з цілої череди, що полягла. Живіт у неї роздутий, з губ звисає біла піна. Сусіди тримаються оддалік. Баришник повернеться зранку, каже хлопець, і платить мідяками, поки ще є за що."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the cow over closely", "uk": "Уважно оглянути корову" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "Her eyes are clear, her nose is cool and she takes bread from your palm. The foam on her lips smells of the washtub.", "uk": "Очі в неї ясні, ніс холодний, і хліб із долоні вона бере охоче. А піна на губах пахне ночвами з пранням." },
+          "bad": { "en": "She coughs foam straight into your face. The neighbours step back from you now, as if you had caught it.", "uk": "Вона кахикає піною просто вам в обличчя. Тепер сусіди сахаються вже вас, наче ви підхопили заразу." }
+        },
+        {
+          "label": { "en": "Ask who has seen a dead beast with their own eyes", "uk": "Спитати, хто бачив здохлу худобину на власні очі" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Everyone knows someone who saw. Nobody saw it themselves. Every tale, when you follow it back, came from the lad with the rope.", "uk": "Кожен знає когось, хто бачив. Сам не бачив ніхто. Хоч яку історію розплутуй, вона веде до хлопця з мотузком." },
+          "bad": { "en": "They hear you calling them fools. Two of them go home and come back with halters to sell.", "uk": "Вони чують, що ви маєте їх за дурнів. Двоє йдуть додому й вертаються вже з налигачами, продавати." }
+        },
+        { "label": { "en": "Tell him to sell while the price lasts", "uk": "Порадити продавати, поки дають хоч щось" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Down the lane the dealer's bought cattle stand in a pen and bellow for water. Not one of them coughs. The lad says the cow goes on to the next village once the dealer has been. He does not meet your eyes, and he keeps feeding her crusts from his pocket when he thinks nobody is looking.",
+        "uk": "Далі провулком у загоні стоїть уже скуплена худоба й реве, просить води. Жодна не кашляє. Хлопець каже, що поведе корову в сусіднє село, щойно тут побуває баришник. Він не дивиться вам в очі й, коли думає, що ніхто не бачить, підгодовує її шкуринками з кишені."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb into the dealer's pen and look at the herd", "uk": "Залізти в загін до баришникової худоби" },
+          "approach": "scouting", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Fat, glossy cattle, some still wearing this village's brand. A herd that sick would not stand here bellowing for supper.", "uk": "Вгодовані, лискучі корови, на деяких ще тутешнє тавро. Хвора череда не стояла б тут і не ревла б на вечерю." },
+          "bad": { "en": "The dealer's dog finds you first. You leave over the rails with a scraped ankle and the whole lane watching.", "uk": "Баришників пес знаходить вас раніше. Ви вилазите через жердини з подертою кісточкою, а дивиться на це весь провулок." }
+        },
+        {
+          "label": { "en": "Sit by the lad and share your bread", "uk": "Підсісти до хлопця й поділитися хлібом" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He eats like someone who has not been fed for a while. The cow was his mother's, he says, and then shuts his mouth.", "uk": "Він їсть так, ніби його давно не годували. Корова, каже, була його матері, і тут-таки замовкає." }
+        },
+        {
+          "label": { "en": "Offer to buy the sick cow off him", "uk": "Запропонувати купити в нього хвору корову" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He flushes to his ears and won't part with her at any price. Not the answer of a man holding a dying cow.", "uk": "Він червоніє по самі вуха й не продає її ні за які гроші. Так не відповідає той, у кого корова при смерті." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Behind the barn the lad twists his rope. She bloated on wet clover, he says, and got well in two days. The dealer pays him to walk her round with soap on her lips. He wants to stop. But the dealer owes him his wage, and has heavy fists besides.",
+        "uk": "За клунею хлопець мне мотузок. Вона, каже, об'їлася мокрої конюшини й за два дні одужала. Баришник платить йому, щоб водив її селами з милом на губах. Він хоче покинути. Та баришник винен йому платню, а ще має важкі кулаки."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise him a place with the farmer if he speaks up", "uk": "Пообіцяти йому місце в скотаря, якщо він скаже правду" },
+          "approach": "haggling", "stake": "standing", "gives": "ally",
+          "good": { "en": "The farmer grunts that a lad who feeds a cow from his own pocket is worth his keep. The lad wipes his nose and nods.", "uk": "Скотар бурчить, що хлопець, який годує корову з власної кишені, свій хліб відробить. Хлопець утирає носа й киває." },
+          "bad": { "en": "The farmer will not hear of hiring the dealer's boy. The lad sees it in his face and goes quiet again.", "uk": "Скотар і чути не хоче, щоб наймати баришникового хлопця. Той бачить це по його обличчю й знову замикається." }
+        },
+        {
+          "label": { "en": "Help him rinse her muzzle at the trough", "uk": "Допомогти йому обмити їй морду біля корита" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The soap comes off in grey suds. The cow sneezes, licks her clean lips and looks much more pleased with life.", "uk": "Мило сходить сірими пухирями. Корова чхає, облизує чисті губи й дивиться на світ куди веселіше." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The lad turns away whenever you come near, and for the night he bars himself in the stall with the cow. Through the boards you hear him talking to her softly, the way one talks to a beast that is not sick at all.",
+        "uk": "Хлопець відвертається щоразу, як ви підходите, а на ніч замикається з коровою в стійлі. Крізь дошки чути, як він тихо з нею говорить, так говорять до худоби, яка зовсім не хвора."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the wet meadow by the stream", "uk": "Обійти мокрий луг біля струмка" },
+          "approach": "herbalism", "stake": "time", "gives": "clue",
+          "good": { "en": "Rank wet clover, trampled flat in one spot where a cow lay and groaned. Clover blows a beast up; it rarely kills one that is walked.", "uk": "Густа мокра конюшина, а в одному місці прим'ята, де лежала й стогнала корова. Від конюшини худобу роздуває, але як її розходити, вона рідко гине." },
+          "bad": { "en": "You wade about in the dark and find nothing but water in your boots and a frog in your sleeve.", "uk": "Ви бродите потемки й знаходите тільки воду в чоботях і жабу в рукаві." }
+        },
+        {
+          "label": { "en": "Ask the old herdsman what a real plague looks like", "uk": "Спитати старого чередника, яка вона, справжня пошесть" },
+          "approach": "lore", "stake": "standing", "gives": "truth",
+          "good": { "en": "Crows, he says. Carcasses in ditches, crows over every field, and a stink you smell before you see it. He has not seen a crow all week.", "uk": "Ворони, каже він. Падло по рівчаках, ворони над кожним полем і сморід, який чуєш раніше, ніж бачиш. А він за тиждень не бачив жодної ворони." },
+          "bad": { "en": "The old man spits and says the young know nothing, and that includes you. He goes back to his pipe.", "uk": "Старий спльовує й каже, що молодь нічого не тямить, і ви теж. І знову береться за люльку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the dealer rides in with a fat purse and a cheerful voice. He names a price a head that would not buy a goat. Three neighbours already stand with halters. The farmer's wife has one in her hand too, and looks at her husband, and then at you.",
+        "uk": "Зранку приїздить баришник із повним гаманцем і веселим голосом. Він називає ціну за голову, за яку й кози не купиш. Троє сусідів уже стоять із налигачами. У жінки скотаря теж налигач у руці, і вона дивиться на чоловіка, а тоді на вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him loudly where the dead herds lie", "uk": "Голосно спитати, де ж лежать ті здохлі череди" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "He waves at the hill. Which hill? He names one village, then another, then a third. Somebody at the fence laughs.", "uk": "Він махає на пагорб. На який? Він називає одне село, потім друге, потім третє. Хтось біля тину пирскає." },
+          "bad": { "en": "He has his answer ready, with a ditch and a village. Now the neighbours look at you as the one who wants their cattle dead.", "uk": "У нього все напоготові, і рівчак, і село. Тепер сусіди дивляться на вас, наче це ви бажаєте їхній худобі смерті." }
+        },
+        {
+          "label": { "en": "Haggle with him over the price to stall the sale", "uk": "Затягти торг, щоб відкласти продаж" },
+          "approach": "haggling", "stake": "coins", "gives": "deal",
+          "good": { "en": "You haggle until the sun climbs and he sweats. A dealer who fears the plague would have run off long ago.", "uk": "Ви торгуєтеся, аж поки сонце не підбивається вгору, а він не впріває. Баришник, що боїться пошесті, давно б утік." },
+          "bad": { "en": "He is better at this than you. You walk away poorer for a round of drinks, and the halters have not moved.", "uk": "Торгуватися він уміє краще. Ви відходите біднішими на могорич, а налигачі як були в руках, так і є." }
+        },
+        {
+          "label": { "en": "Take the wife's halter and hang it on the gate", "uk": "Забрати в жінки налигач і повісити на ворота" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "She lets go of it with a look that means you had better be right. The farmer breathes out.", "uk": "Вона віддає його з таким поглядом, що краще б вам не помилитися. Скотар видихає." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On the green the dealer counts copper into his palm. The lad has brought the cow there as proof and stares at his boots. A string of foam hangs from her lips, too white and too even, and it bubbles like the washing. The whole village holds its halters and waits for someone to speak.",
+      "uk": "На вигоні баришник відлічує мідяки собі на долоню. Хлопець привів туди корову як доказ і дивиться собі під ноги. З її губ звисає піна, надто біла й надто рівна, і пузириться, як прання. Усе село тримає налигачі й чекає, хто перший заговорить."
+    },
+    "options": [
+      { "label": { "en": "Wash the cow's muzzle in the trough for all to see", "uk": "Обмити корові морду в кориті на очах у всіх" }, "kind": "risk", "approach": "bestiary" },
+      { "label": { "en": "Talk the farmer alone into waiting a week", "uk": "Умовити самого скотаря почекати тиждень" }, "kind": "safe" },
+      { "label": { "en": "Take the dealer's coin and swear to the plague", "uk": "Узяти баришникові гроші й забожитися, що пошесть є" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The foam comes off in suds, the cow licks her lips and starts on the dealer's sleeve. The lad tells the rest himself, loudly. The neighbours who sold go to his pen for their beasts, and the dealer is wise enough not to argue. The farmer pays you and makes his wife hang the halter back on its nail.", "uk": "Піна сходить пухирями, корова облизується й береться за баришників рукав. Решту хлопець розповідає сам, на весь голос. Сусіди, що вже продали, ідуть до загону по свою худобу, і баришникові вистачає розуму не сперечатися. Скотар платить вам і велить жінці повісити налигач назад на цвях." },
+    "part": { "en": "The farmer keeps his herd, and so do a few who listened. The others had sold before anyone could stop them, and the dealer drives their cattle away whistling. The farmer pays you something, with a sigh for his neighbours.", "uk": "Скотар лишає свою череду, а з ним і кілька тих, хто дослухався. Решта продали раніше, ніж їх устигли спинити, і баришник жене їхню худобу геть, насвистуючи. Скотар дещо вам платить і зітхає за сусідами." },
+    "fail": { "en": "The cow kicks over the trough and the foam stays where it is. The dealer shouts that you are spreading panic, the village believes him, and by noon the pen is full. Even the farmer's wife sold while her husband argued with you. Nobody pays.", "uk": "Корова перекидає корито, а піна як була, так і лишається. Баришник кричить, що ви сієте паніку, село йому вірить, і до обіду загін повний. Навіть жінка скотаря продала, поки чоловік сперечався з вами. Ніхто нічого не платить." },
+    "dark": { "en": "You nod gravely about dead herds over the hill. The dealer weighs a little silver into your hand and drives half the village's cattle away. The lad looks at you as he passes with the cow. Nobody here will give you water again.", "uk": "Ви поважно киваєте про здохлі череди за пагорбом. Баришник відсипає вам трохи срібла й жене геть пів сільської худоби. Хлопець із коровою, минаючи вас, дивиться вам в очі. Води вам тут більше ніхто не подасть." },
+    "refused": { "en": "You walk on. Behind you the dealer's drove grows longer at every gate, and none of it coughs.", "uk": "Ви лишаєте їх самих. За вашою спиною баришників гурт довшає біля кожних воріт, і жодна корова в ньому не кашляє." }
+  }
+}

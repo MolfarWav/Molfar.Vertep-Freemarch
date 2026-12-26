@@ -1,0 +1,138 @@
+{
+  "id": "the-thief-takers-horses",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The man who always finds the horse", "uk": "Той, хто завжди знаходить коня" },
+  "asker": { "en": "A thief-taker with a ledger", "uk": "Ловець злодіїв із книгою" },
+  "trouble": {
+    "en": "Another horse gone, the third in a short while, and people mutter that I'm slow. I want strangers to ride with me, see how it's done and say so after. Help me catch this thief and we'll share the reward.",
+    "uk": "Знову пропав кінь, уже третій за короткий час, і люди шепочуться, що я повільний. Хочу, щоб зі мною їздили чужі, бачили, як це робиться, і потім розповідали. Допоможіть упіймати злодія, і поділимо винагороду."
+  },
+  "truth": {
+    "en": "The thief-taker steals the horses himself, hides them and then “finds” them for the reward. His boy helper wants out, and he is the one who has been leaving the clues.",
+    "uk": "Коней краде сам ловець: ховає їх, а тоді «знаходить» за винагороду. Його хлопчина-помічник хоче з цим зав'язати, і це він лишає сліди-підказки."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The thief-taker is a broad, cheerful man with a ledger of rewards he likes to show: every horse found, every fee paid, page after page. His boy helper holds the horses and keeps glancing at you as if he wanted to say something and had forgotten how. A farmer's grey mare has just gone from the common.",
+        "uk": "Ловець широкий у плечах і веселий, і залюбки показує книгу винагород: кожен знайдений кінь, кожна виплата, сторінка за сторінкою. Хлопчина-помічник тримає коней і раз у раз поглядає на вас, наче хоче щось сказати й забув як. Із толоки щойно зникла сіра кобила одного хлібороба."
+      },
+      "options": [
+        {
+          "label": { "en": "Read through his ledger", "uk": "Переглянути його книгу" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Every horse was found within a short ride of his own house, and always on the second day, never the first. A thief with very regular habits.", "uk": "Кожного коня знайшли неподалік від його ж хати, і завжди на другий день, ніколи на перший. Злодій із дуже усталеними звичками." },
+          "bad": { "en": "He takes the ledger back with a laugh, a little too quickly, and says the reading can wait until the thief is caught.", "uk": "Він зі сміхом забирає книгу, трохи надто квапливо, і каже, що читання почекає, поки впіймають злодія." }
+        },
+        {
+          "label": { "en": "Help the boy with the horses and talk", "uk": "Допомогти хлопцеві з кіньми й поговорити" },
+          "approach": "oratory", "stake": "time", "gives": "heard",
+          "good": { "en": "He says nothing about horses. He says he can tie a knot that nobody else round here ties, and shows you: a strip of red rag, tied twice and twisted.", "uk": "Про коней він ані слова. Каже, що вміє в'язати вузол, якого тут більше ніхто не в'яже, і показує: червона ганчірка, зав'язана двічі й перекручена." },
+          "bad": { "en": "He answers everything with “yes” and “no”, and his master calls him over before you get any further.", "uk": "На все він відповідає «так» і «ні», а тоді господар кличе його до себе, і далі ви не просуваєтеся." }
+        },
+        { "label": { "en": "Say you don't hunt horse thieves", "uk": "Сказати, що конокрадів ви не ловите" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the road out, strips of red rag hang on the bushes, tied twice and twisted, all pointing towards a wooded hollow. The thief-taker laughs that the thief is mocking him, and leads the way in the other direction, towards the river.",
+        "uk": "Уздовж дороги на кущах висять червоні ганчірки, зав'язані двічі й перекручені, і всі показують у бік лісистої улоговини. Ловець сміється, що то злодій з нього глузує, і веде в протилежний бік, до річки."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the rags into the hollow", "uk": "Піти за ганчірками в улоговину" },
+          "approach": "scouting", "stake": "wound", "gives": "lead", "risks": "noticed",
+          "good": { "en": "The rags lead to a pen of woven hurdles hidden in hazel, and in it the grey mare, fed and watered. Her halter is knotted the way the thief-taker knots his own.", "uk": "Ганчірки виводять до загороди з плетених лис, захованої в ліщині, а в ній сіра кобила, нагодована й напоєна. Недоуздок зав'язано так, як ловець в'яже свої." },
+          "bad": { "en": "You lose the rags in the brambles and come out torn, on the thief-taker's track, just behind him.", "uk": "В ожині ви губите ганчірки й вибираєтеся подерті на ловцеву стежку, якраз позаду нього." }
+        },
+        {
+          "label": { "en": "Ride with the thief-taker", "uk": "Їхати разом із ловцем" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He rides cheerfully the wrong way for a good while, shows you nothing, then says the scent must have turned. You notice it turns towards the hollow.", "uk": "Він весело їде не туди чималий шмат дороги, нічого не показує, а тоді каже, що слід, мабуть, звернув. Ви помічаєте, що звертає він до улоговини." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Both ways come out at last in the hollow, by the pen in the hazel, where the grey mare stands munching. The thief-taker throws up his hands: found! The thief has fled, he says, as they always do, and it will all go in the ledger today.",
+        "uk": "Обидві дороги зрештою сходяться в улоговині біля загороди в ліщині, де жує сіра кобила. Ловець сплескує руками: знайшлася! Злодій утік, каже він, як завжди тікають, і сьогодні ж буде запис у книзі."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the tracks round the pen", "uk": "Прочитати сліди довкола загороди" },
+          "approach": "hunting", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "The hurdles are old and mended many times. The only tracks in and out are a man's big boots, a boy's small ones and the mare's. No thief ever fled from here.", "uk": "Лиси старі, латані-перелатані. Сліди сюди й звідси лише такі: великі чоботи, маленькі хлоп'ячі та ще кобилячі копита. Жоден злодій звідси не тікав." },
+          "bad": { "en": "Too many hooves and boots. By the time you've sorted them out, the thief-taker has walked his own all over everything.", "uk": "Забагато копит і чобіт. Поки ви їх розбираєте, ловець уже все затоптав своїми." }
+        },
+        {
+          "label": { "en": "Watch his hands as he unties the halter", "uk": "Стежити за його руками, поки він розв'язує недоуздок" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "He undoes the knot without looking, the way you undo your own bootlace.", "uk": "Він розв'язує вузол, не дивлячись, як розв'язують власну шворку на чоботі." }
+        },
+        {
+          "label": { "en": "Ask the boy who tied the rags", "uk": "Спитати хлопця, хто чіпляв ганчірки" },
+          "approach": "oratory", "stake": "standing", "gives": "inside", "risks": "rift", "needs": "heard",
+          "good": { "en": "He goes white and nods, once, at his own hands. Then he goes back to the horses as if he had said nothing.", "uk": "Він блідне й ледь помітно киває на власні руки. Тоді вертається до коней, наче нічого й не казав." },
+          "bad": { "en": "He says the thief must have, loudly enough for his master to hear, and won't meet your eyes after.", "uk": "Він каже, що то, певно, злодій, і досить голосно, щоб почув господар, а потім уникає вашого погляду." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back in the village the farmer pays the reward and the thief-taker writes it down with a flourish. Afterwards, at the trough, the boy waters the horses beside you and says, without turning his head, that he tied the rags, all of them, every time, and nobody ever followed them before.",
+        "uk": "У селі хлібороб платить винагороду, а ловець із розчерком записує її в книгу. Потім біля корита хлопчина напуває коней поруч із вами й, не обертаючи голови, каже, що ганчірки чіпляв він, усі, щоразу, і досі ніхто за ними не йшов."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to get him out of this in one piece", "uk": "Пообіцяти, що витягнете його з цього цілим" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "shaken",
+          "good": { "en": "He breathes out as if he had been holding his breath for a long time, and tells you which horse is to go next, and from where.", "uk": "Він видихає, ніби довго тримав дихання, і каже, якого коня збираються забрати наступним і звідки." },
+          "bad": { "en": "He would like to believe you and can't. “He's always been good to me,” he says, and that is the trouble.", "uk": "Він хотів би вам повірити, та не може. «Він до мене завжди був добрий», каже він, і в цьому вся біда." }
+        },
+        {
+          "label": { "en": "Ask him why he never told the farmers", "uk": "Спитати, чому він не сказав хліборобам" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The thief-taker took him in off the road, fed him and gave him boots. Who would believe a boy against the man who finds their horses?", "uk": "Ловець підібрав його на дорозі, нагодував і взув. Хто повірить хлопцеві проти чоловіка, що знаходить їм коней?" }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Over a mug the thief-taker grows friendly. Strangers with sharp eyes, he says, are useful people. Next time he could use help finding a horse, and a reward divides up very nicely. He watches you over the rim as he says it.",
+        "uk": "За кухлем ловець стає приязний. Чужі люди з гострим оком, каже він, люди корисні. Наступного разу йому знадобиться допомога знайти коня, а винагорода гарно ділиться. Кажучи це, він дивиться на вас поверх кухля."
+      },
+      "options": [
+        {
+          "label": { "en": "Pretend to take him up on it", "uk": "Удати, що ви згодні" },
+          "approach": "deceit", "stake": "time", "gives": "won", "risks": "suspected",
+          "good": { "en": "He slaps the table and tells you more than he should: which stable, which pen, which way. A man who has never been caught talks easily.", "uk": "Він ляскає по столу й розповідає більше, ніж слід: котра стайня, котра загорода, котрою дорогою. Хто ні разу не попадався, той говорить легко." },
+          "bad": { "en": "He laughs, a little too long, and turns the talk back to his ledger.", "uk": "Він сміється, трохи задовго, і переводить розмову на свою книгу." }
+        },
+        {
+          "label": { "en": "Tell him that's not your kind of work", "uk": "Сказати, що вам таке не до вподоби" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He shrugs, as pleasant as ever, and pays for the mugs. But from now on he keeps the boy close beside him.", "uk": "Він знизує плечима, привітний як завжди, і платить за кухлі. Але відтепер тримає хлопця біля себе." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "You have kept close to the thief-taker since the mugs, and so you see it: before long another stable door stands open, and somebody broad is leading a horse out of it very quietly. The boy holds the lantern, and his hand shakes. If the farmers are ever to believe it, they have to see it now.",
+      "uk": "Відтоді як випили по кухлю, ви не спускаєте з ловця очей, тож і бачите: невдовзі ще одні двері стайні стоять відчинені, і хтось широкоплечий дуже тихо виводить звідти коня. Хлопчина тримає ліхтар, і рука в нього тремтить. Якщо хлібороби мають у це повірити, то побачити це треба зараз."
+    },
+    "options": [
+      { "label": { "en": "Raise the farmers and catch him in the act", "uk": "Збити на ноги хліборобів і впіймати його на гарячому" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Take the boy away before it goes wrong", "uk": "Забрати хлопця, поки не сталося гірше" }, "kind": "safe" },
+      { "label": { "en": "Take your share of this horse and ride on", "uk": "Узяти свою частку за цього коня й поїхати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The farmers come in with lanterns and pitchforks, and the thief-taker stands in the middle with a halter in his hands and, for once, nothing to say. The boy speaks for himself and is believed. The farmers pay you the reward, the real one this time.", "uk": "Хлібороби заходять із ліхтарями й вилами, а ловець стоїть посередині з недоуздком у руках і вперше не має що сказати. Хлопець говорить сам за себе, і йому вірять. Хлібороби платять вам винагороду, цього разу справжню." },
+    "part": { "en": "The boy is out of it, and the thief-taker knows that someone saw. Whether the farmers believe the whole of it, you can't tell. Someone pays you a little for your trouble, and for a while the horses stay where they are.", "uk": "Хлопець від цього вже вільний, а ловець знає, що його бачили. Чи вірять хлібороби в усе, сказати важко. Вам трохи платять за клопіт, а коні якийсь час стоять там, де стояли." },
+    "fail": { "en": "The thief-taker sees you first and shouts “Thief!”, pointing at you. By the time the farmers have sorted out who is who, he has “found” the horse again, and the boy has gone off into the night on his own.", "uk": "Ловець помічає вас першим і кричить «Злодій!», показуючи на вас. Поки хлібороби розбираються, хто є хто, він уже знову «знайшов» коня, а хлопець сам-один пішов у ніч." },
+    "dark": { "en": "Your share is generous, paid in good coin out of the next farmer's reward. The boy looks at you once, as if you had taken his boots, and the rags stop appearing on the bushes.", "uk": "Ваша частка щедра, сплачена доброю монетою з винагороди наступного хлібороба. Хлопець раз дивиться на вас, ніби ви стягли з нього чоботи, і ганчірки на кущах більше не з'являються." },
+    "refused": { "en": "The thief-taker shrugs and rides off to find the mare by himself. The boy looks back at you twice.", "uk": "Ловець знизує плечима й їде шукати кобилу сам. Хлопець двічі озирається на вас." }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "the-ropes-for-the-well",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "Every night a new rope cut", "uk": "Щоночі перерізана вірьовка" },
+  "asker": { "en": "A master well digger", "uk": "Майстер-криничар" },
+  "trouble": {
+    "en": "My new shaft is nearly at water, and every night somebody cuts the windlass rope. Hemp costs money, the village pays me by the day, and my lads have begun to say the well is cursed. Catch whoever holds the knife.",
+    "uk": "Моя нова шахта вже майже дійшла до води, а щоночі хтось перерізає вірьовку на коловороті. Конопляна вірьовка недешева, село платить мені поденно, а мої хлопці вже кажуть, що криниця проклята. Спіймайте того, хто тримає ніж."
+  },
+  "truth": {
+    "en": "His own foreman cuts the ropes. The shaft has reached foul air: a digger fainted at the bottom and was called drunk. Nobody believed the foreman, so he stops the work the only way he can, before somebody dies.",
+    "uk": "Вірьовки ріже його власний десятник. Шахта дійшла до лихого повітря: один копач зомлів на дні, і його назвали п'яницею. Десятникові ніхто не повірив, тож він спиняє роботу єдиним способом, який має, поки ніхто не загинув."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the village common stands a deep new shaft with a windlass over it, and from the drum hangs a short, clean-cut end of rope. The master shouts. The diggers sit apart, sullen. A grey, quiet foreman coils an old rope and does not look up. The others call the youngest digger, who has a bruised forehead, “the drunk”.",
+        "uk": "На сільському вигоні глибока нова шахта, над нею коловорот, а з барабана звисає короткий, рівно відрізаний кінець вірьовки. Майстер кричить. Копачі сидять осторонь, похмурі. Сивий мовчазний десятник змотує стару вірьовку й не підводить очей. Наймолодшого копача, з синцем на лобі, решта кличе «п'яничкою»."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the cut end of the rope", "uk": "Роздивитися відрізаний кінець вірьовки" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "A short, sharp knife, close to the drum, from where a man stands to wind. Whoever cuts it knows this windlass well and knows when the new hemp comes.", "uk": "Короткий гострий ніж, біля самого барабана, з того боку, де стають крутити. Хто б не різав, а коловорот він знає добре й знає, коли привозять нову вірьовку." },
+          "bad": { "en": "You lean over the shaft, and a breath of stale air comes up and makes your head swim. You learn only that it is very deep.", "uk": "Ви нахиляєтеся над шахтою, звідти віє затхлим повітрям, і в голові паморочиться. Дізнаєтеся тільки, що вона дуже глибока." }
+        },
+        {
+          "label": { "en": "Ask the diggers about the curse", "uk": "Розпитати копачів про прокляття" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "At the bottom, they say, a candle burns small and blue. The lad fell asleep down there, and the master called him drunk. The foreman says nothing to any of it.", "uk": "На дні, кажуть, свічка горить дрібненько й синьо. Малий там заснув, а майстер назвав його п'яним. Десятник на все це ні пари з уст." },
+          "bad": { "en": "They say that curses come with strangers, and spit to the side, and move further off.", "uk": "Вони кажуть, що прокляття ходять разом із чужинцями, спльовують набік і відсуваються далі." }
+        },
+        { "label": { "en": "Tell the master to hire a dog", "uk": "Порадити майстрові найняти собаку" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You take the night by the windlass, with the new rope coiled on the drum. The village sleeps. Late, a shuttered lantern comes along the fence, slowly, stopping often, as if whoever carries it is in no hurry to arrive.",
+        "uk": "Ви ночуєте біля коловороту, на барабан намотано нову вірьовку. Село спить. Пізно вночі вздовж тину пливе прикритий ліхтар, повільно, часто зупиняючись, наче той, хто його несе, зовсім не поспішає дійти."
+      },
+      "options": [
+        {
+          "label": { "en": "Lie still in the dark and watch", "uk": "Лежати тихо в темряві й дивитися" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "It is the foreman. He sets down the lantern, takes out a short knife and saws at the rope slowly, as if every strand hurts him.", "uk": "Це десятник. Він ставить ліхтар, дістає короткий ніж і повільно пиляє вірьовку, наче кожне волокно завдає йому болю." },
+          "bad": { "en": "The lantern goes dark, feet run along the fence, and in the morning the rope is cut anyway.", "uk": "Ліхтар гасне, вздовж тину тупочуть ноги, а вранці вірьовка однаково перерізана." }
+        },
+        {
+          "label": { "en": "Jump the one with the lantern", "uk": "Накинутися на того, хто з ліхтарем" },
+          "approach": "tactics", "stake": "wound", "gives": "lead", "risks": "shaken",
+          "good": { "en": "You pin him to the windlass beam, and it is the foreman, who does not fight at all. “Let it be cut,” he says. “Let it be cut.”", "uk": "Ви притискаєте його до бруса коловороту, і це десятник, який навіть не пручається. «Хай буде перерізана», каже він. «Хай буде»." },
+          "bad": { "en": "An elbow finds your mouth in the dark, and the lantern is gone. In the morning there is a cut rope and a split lip.", "uk": "Чийсь лікоть у темряві влучає вам у рота, і ліхтар зникає. Уранці маєте перерізану вірьовку й розбиту губу." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The foreman sits on the windlass beam with the knife on his knees, his lantern open now. He is not going to run. He looks down the shaft rather than at you, as at a dog that bit him once.",
+        "uk": "Десятник сидить на брусі коловороту з ножем на колінах, ліхтар тепер відкритий. Тікати він не збирається. Дивиться не на вас, а вниз, у шахту, як на пса, що колись його покусав."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him why he does it", "uk": "Спитати, навіщо він це робить" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "The air at the bottom is bad. The lad dropped down there and he hauled him up himself. The master laughed and called it drink. Nobody listens to an old man's fear, so: ropes.", "uk": "На дні лихе повітря. Малий там упав, і він сам його витягав. Майстер посміявся й сказав, що то з перепою. Старого, що боїться, ніхто не слухає, от він і ріже вірьовки." },
+          "bad": { "en": "He says he will tell the master himself, in his own time, and folds the knife, and that is all you get.", "uk": "Він каже, що сам усе скаже майстрові, коли прийде час, складає ножа, і більше ви нічого не почуєте." }
+        },
+        {
+          "label": { "en": "Promise to say nothing until morning", "uk": "Пообіцяти мовчати до ранку" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He nods once. “Then come and look at first light,” he says, “before the master is up. Bring a candle.”", "uk": "Він киває, лише раз. «Тоді приходьте вдосвіта, поки майстер не встав», каже він. «І візьміть свічку»." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Morning. A new rope is bought and the master shouts at everybody, you included. The foreman will not meet your eyes. The lad they call drunk sits apart on a pile of spoil, rubbing his forehead, and nobody sits with him.",
+        "uk": "Ранок. Куплено нову вірьовку, і майстер кричить на всіх, на вас теж. Десятник уникає вашого погляду. Хлопець, якого звуть п'яничкою, сидить осторонь на купі викопаної землі, тре лоба, і ніхто біля нього не сідає."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit with the lad they call drunk", "uk": "Підсісти до хлопця, якого звуть п'яничкою" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He drank nothing. At the bottom his head swam, the candle went small and blue, and he woke on the grass with the foreman hauling the rope like a madman.", "uk": "Він і краплі не пив. На дні в голові запаморочилося, свічка стала дрібна й синя, а прокинувся він уже на траві, і десятник як навіжений тягнув вірьовку." },
+          "bad": { "en": "He tells you to leave him be, since everybody else does, and turns his back on you.", "uk": "Він каже, щоб ви дали йому спокій, як і всі інші, і повертається до вас спиною." }
+        },
+        {
+          "label": { "en": "Look over the crew's knives", "uk": "Оглянути ножі всієї ватаги" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Long digging knives, all of them, except the foreman's: short, freshly honed, with hemp fibres caught where the blade meets the handle.", "uk": "Усі ножі довгі, копацькі, крім десятникового: короткий, свіжо наточений, і там, де лезо сходиться з колодочкою, застрягли конопляні волокна." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The master has had enough of curse talk. He ties the new rope round his own waist and says he will go down himself, now, and show them all there is nothing at the bottom but water. The foreman goes white and takes a step towards him.",
+        "uk": "Майстрові остогидли балачки про прокляття. Він обв'язується новою вірьовкою й каже, що зараз сам полізе вниз і покаже всім, що на дні нічого нема, крім води. Десятник біліє й ступає до нього."
+      },
+      "options": [
+        {
+          "label": { "en": "Lower a lit candle on a string first", "uk": "Спершу спустити на мотузку запалену свічку" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Halfway down the flame turns small and blue. Near the bottom it goes out. The master stares at the string as if it had lied to him.", "uk": "На півдорозі полум'я стає дрібне й синє. Ближче до дна гасне. Майстер дивиться на мотузок так, наче той йому збрехав." }
+        },
+        {
+          "label": { "en": "Go down a little way yourselves", "uk": "Самим спуститися трохи вниз" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Halfway, your head swims and the walls lean in. You shout to be hauled up and come out with a headache and no doubts at all.", "uk": "На півдорозі паморочиться в голові, а стіни нахиляються до вас. Ви гукаєте, щоб тягли, і вибираєтеся з головним болем і без жодного сумніву." },
+          "bad": { "en": "They haul you up dizzy and green, with a scraped shin, and you cannot find the words to say what was wrong down there.", "uk": "Вас витягають запамороченого й зеленого, з обдертою гомілкою, і ви не можете дібрати слів, що там унизу не так." }
+        },
+        {
+          "label": { "en": "Hold the master back by force", "uk": "Силоміць не пустити майстра" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "You plant yourselves between him and the shaft. He swears, but he stays on the grass, and the diggers do not take his side.", "uk": "Ви стаєте між ним і шахтою. Він лається, але лишається на траві, і копачі на його бік не стають." },
+          "bad": { "en": "He shoves past, the diggers shout at you for laying hands on their master, and somebody has to sit on him.", "uk": "Він проштовхується, копачі кричать, що ви підняли руку на їхнього майстра, і на ньому таки доводиться посидіти." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The foreman is done with hiding. In front of everyone he says that he cut the ropes, every one, and why: the air at the bottom of that shaft kills. The master is red, the diggers are silent, and the elder who pays by the day wants to know whether there is to be a well or not. Everyone looks at you.",
+      "uk": "Десятникові набридло ховатися. При всіх він каже, що перерізав вірьовки, кожну, і пояснює чому: повітря на дні тієї шахти вбиває. Майстер червоний, копачі мовчать, а староста, що платить поденно, хоче знати, буде тут криниця чи ні. Усі дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Rig bellows and a hide hose to sweeten the air", "uk": "Приладнати міх і шкіряний рукав, щоб провітрити" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Have the work stopped until a wiser digger looks", "uk": "Домогтися, щоб роботу спинили до тямущішого майстра" }, "kind": "safe" },
+      { "label": { "en": "Call him a liar and take the fee", "uk": "Назвати його брехуном і взяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You borrow the smithy's bellows and sew a hose from old hides, and a boy pumps until his arms ache. The candle goes down yellow and comes up yellow. The master goes down, comes up, and shakes the foreman's hand in front of the whole crew. The lad gets his name back, and you get paid.",
+      "uk": "Ви позичаєте в кузні міх, зшиваєте рукав зі старих шкур, і якийсь хлопчак качає, аж руки болять. Свічка спускається жовтою й жовтою вертається. Майстер лізе вниз, вилазить і при всій ватазі тисне десятникові руку. Малому вертають добре ім'я, а вам платять."
+    },
+    "part": {
+      "en": "The shaft is boarded over until somebody who knows foul air can be found. The master pays you for ending the matter of the ropes, grudgingly, and the elder grumbles about the cost. That night, for once, the foreman sleeps.",
+      "uk": "Шахту закривають дошками, доки не знайдуть когось, хто тямить у лихому повітрі. Майстер неохоче платить вам за те, що з вірьовками покінчено, а староста бурчить про витрати. Тієї ночі десятник уперше за довгий час спить."
+    },
+    "fail": {
+      "en": "The hose splits at the first push and the master laughs, ties on and goes down to prove a point. They haul him up grey and limp. He comes round on the grass, sick and furious with everybody. The elder stops the pay, the work stops, and nobody thanks anyone.",
+      "uk": "Рукав лопається від першого ж поштовху, майстер регоче, обв'язується й лізе вниз, щоб довести своє. Витягають його сірого й обм'яклого. На траві він отямлюється, хворий і злий на весь світ. Староста спиняє платню, робота стає, і ніхто нікому не дякує."
+    },
+    "dark": {
+      "en": "The master pays you and sends the foreman packing. Next morning the youngest digger goes down on a fresh rope to show he is no drunk. You are already on the road, and you never learn how he comes up.",
+      "uk": "Майстер вам платить і виганяє десятника. Наступного ранку наймолодший копач лізе вниз на новій вірьовці, щоб довести, що він не п'яничка. Ви вже в дорозі й не озираєтеся, щоб побачити, як його витягнуть."
+    },
+    "refused": {
+      "en": "As you leave the common, the master is already haggling with a carter over yet another coil of rope.",
+      "uk": "Коли ви йдете з вигону, майстер уже торгується з візником за ще один моток вірьовки."
+    }
+  }
+}

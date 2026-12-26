@@ -1,0 +1,89 @@
+{
+  "id": "the-crockery-keeps-breaking",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "Bowls that crack in the tub", "uk": "Миски, що тріскають у ночвах" },
+  "asker": { "en": "An innkeeper with a basket of shards", "uk": "Шинкар із кошиком черепків" },
+  "trouble": {
+    "en": "Five bowls this week, split right across. My scullion swears he handles them like eggs. Clumsy or spiteful, I want him out of my kitchen, and I want strangers to see it done fairly, so his mother cannot say otherwise.",
+    "uk": "За тиждень п'ять мисок, і всі тріснули навпіл. Мій посудомийник божиться, що поводиться з ними, як із яйцями. Незграба він чи шкідник, а з кухні я його вижену, і хочу, щоб чужі люди бачили, що все чесно, бо його мати мені проходу не дасть."
+  },
+  "truth": {
+    "en": "He bought three dozen cheap bowls at a market to save coin and boasted of it to the whole street. They are badly fired and crack in hot water. He half knows it, and would rather lose the boy than admit the bargain was a bad one.",
+    "uk": "Він купив на ярмарку три дюжини дешевих мисок, щоб заощадити, і вихвалявся цим на всю вулицю. Вони погано випалені й тріскають від гарячої води. Він про це здогадується, та радше збудеться хлопця, ніж визнає, що купівля була невдала."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the inn's kitchen a lanky boy with red hands stands at a tub of steaming water. Beside him is a basket of shards. On the shelf above stand two kinds of bowls: old brown ones, chipped and whole, and a tall stack of new pale ones. The innkeeper wants you to watch and bear witness.",
+        "uk": "На кухні заїзду біля ночов із гарячою водою стоїть довготелесий хлопець із червоними руками. Поруч кошик черепків. На полиці над ним два гатунки мисок: старі бурі, пощерблені, але цілі, і висока стопка нових, світлих. Шинкар хоче, щоб ви подивилися й засвідчили."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the scullion at his work", "uk": "Подивитися, як посудомийник працює" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "He is slow and careful, and talks to the bowls under his breath. One gives a small “tink” in his hands while he is hardly holding it. It is a new pale one.", "uk": "Він повільний, обережний і щось шепоче мискам. Одна легенько дзенькає в нього в руках, хоч він її ледве тримає. Це нова, світла." }
+        },
+        {
+          "label": { "en": "Look over the shards in the basket", "uk": "Перебрати черепки в кошику" },
+          "approach": "lore", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "Every shard is pale, thin and sandy in the break: clay that never saw a proper kiln. Not one piece is from the old brown bowls.", "uk": "Кожен черепок світлий, тонкий і на зламі піщаний: така глина путньої печі й не бачила. Від старих бурих мисок нема жодного шматка." },
+          "bad": { "en": "You cut your thumb on an edge and learn only that broken bowls are sharp, which the scullion could have told you.", "uk": "Ви ріжете палець об край і дізнаєтеся тільки те, що биті миски гострі. Це вам міг би сказати й посудомийник." }
+        },
+        { "label": { "en": "Say you are no judges of crockery", "uk": "Сказати, що ви в посуді не тямите" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The innkeeper comes in, sees you among the shards and gets loud. Those bowls were a bargain, half what the potter asks, three dozen of them, the whole street was green with envy. Any fool can wash a bowl. At the hearth his wife stirs the pot and says nothing, very loudly.",
+        "uk": "Заходить шинкар, бачить вас серед черепків і здіймає галас. Ті миски були вигідна купівля, удвічі дешевші, ніж у гончаря, цілих три дюжини, вся вулиця заздрила. Миску вимити й дурень зуміє. Біля печі дружина помішує в горщику й мовчить, дуже голосно."
+      },
+      "options": [
+        {
+          "label": { "en": "Pour hot water into a new bowl and an old one", "uk": "Налити окропу в нову миску й у стару" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "The old brown bowl only steams. The new pale one goes “tink”, and a crack runs across it, and the water finds its way to the table. The scullion breathes out.", "uk": "Стара бура миска тільки парує. Нова світла дзенькає, через неї біжить тріщина, і вода знаходить дорогу на стіл. Посудомийник видихає." }
+        },
+        {
+          "label": { "en": "Have a quiet word with his wife", "uk": "Тихенько поговорити з його дружиною" },
+          "approach": "oratory", "stake": "standing", "gives": "inside", "risks": "sour",
+          "good": { "en": "She says he boasted of those bowls in every yard on the street. To admit they are rubbish now, he would throw out ten boys. She is fond of this one.", "uk": "Каже, він вихвалявся тими мисками в кожному дворі на вулиці. Аби тепер не визнати, що вони нікудишні, він вижене й десятьох хлопців. А цей їй до душі." },
+          "bad": { "en": "She says she married him for better or worse, that this is the worse, and that it is none of yours. Then she goes back to stirring.", "uk": "Каже, що виходила за нього і на добре, і на лихе, і це якраз лихе, а вас воно не обходить. І знову береться помішувати." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The scullion waits by the back door with his bundle. Two regulars lean in the doorway to watch. The wife sets a new pale bowl of hot broth on the table, and while everyone looks, it splits across with a small “tink” and leaks. “Well?” says the innkeeper, arms folded. “Witness it.”",
+      "uk": "Посудомийник чекає біля задніх дверей зі своїм клунком. Двоє завсідників зазирають із порога. Дружина ставить на стіл нову світлу миску гарячої юшки, і поки всі дивляться, та з тихим дзенькотом тріскає навпіл і тече. «Ну?» каже шинкар, склавши руки. «Свідчіть»."
+    },
+    "options": [
+      { "label": { "en": "Let him blame a market cheat and save face", "uk": "Дати йому звалити все на ярмаркового шахрая" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Say to wash in lukewarm water and keep the boy", "uk": "Порадити мити в теплій воді й лишити хлопця" }, "kind": "safe" },
+      { "label": { "en": "Witness against the boy and take the fee", "uk": "Засвідчити проти хлопця й узяти плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The innkeeper decides that a smooth rogue at the market cheated him, and tells it to the regulars as a fine story, getting angrier and happier with every telling. The pale bowls go to the hens as water dishes. The boy stays, the potter gets an order, and you get paid, with broth in one of the old brown bowls.",
+      "uk": "Шинкар вирішує, що на ярмарку його ошукав якийсь улесливий пройдисвіт, і переповідає це завсідникам як знатну історію, щоразу сердитіший і щоразу веселіший. Світлі миски йдуть курям під воду. Хлопець лишається, гончар дістає замовлення, а ви платню й юшку в бурій мисці."
+    },
+    "part": {
+      "en": "The boy keeps his place and the bowls get lukewarm water, and crack more slowly. Nobody says the word “bargain” aloud. The innkeeper pays you a little and keeps looking at the shelf.",
+      "uk": "Хлопець лишається на місці, миски тепер миють у теплій воді, і тріскають вони повільніше. Слова «вигідно» вголос ніхто не каже. Шинкар платить вам трохи й раз у раз зиркає на полицю."
+    },
+    "fail": {
+      "en": "He hears the word “cheap” and finds in it an insult to his good sense. The boy goes out of the back door with his bundle, and you go out of the front without a coin.",
+      "uk": "Він чує слово «дешеві» й сприймає його як образу своєму розуму. Хлопець іде задніми дверима з клунком, а ви передніми, і без жодної монети."
+    },
+    "dark": {
+      "en": "You bear witness and the innkeeper pays you. The boy goes, his ears red. As you leave the yard you hear a small “tink” from the kitchen, and the wife's voice, finally saying something.",
+      "uk": "Ви засвідчуєте, і шинкар вам платить. Хлопець іде, вуха в нього червоні. Коли ви виходите з двору, з кухні чути тихе дзень, а тоді голос дружини, яка нарешті щось каже."
+    },
+    "refused": {
+      "en": "You are at the gate when something goes “tink” in the kitchen, and the innkeeper roars for the boy.",
+      "uk": "Ви вже біля воріт, коли на кухні щось дзенькає, і шинкар гримить на хлопця."
+    }
+  }
+}

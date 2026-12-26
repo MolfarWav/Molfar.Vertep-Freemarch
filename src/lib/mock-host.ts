@@ -55,6 +55,9 @@ function canned(user: string, st: any): unknown {
     return { lines: [{ who: first, text: "We follow you, but this road smells of an ambush. Let's cut through the fields." }, { who: first === "c1" ? "c2" : "c1", text: "And I'd like supper before any ambush." }], options: ["Who would ambush us here?", "Fields it is, then.", "Supper after the ambush, deal?"] };
   }
   if (user.includes("these fields of their card")) return { look: "Broad-shouldered, with flour on one sleeve.", manner: "Patient, and slow to anger.", wants: "To see the mill working again.", fears: "A dry summer and an empty granary.", speech: "slow, warm, a little hoarse", backstory: "Grew up by the river and learned the trade from a neighbour. Stayed when others left for the towns." };
+  // a companion's temperament read from their story, and the hero's own draft
+  if (user.includes("pick the one word a line")) return { dominance: "assertive", confidence: "self-assured", shyness: "bold", patience: "even", curiosity: "curious", introvert_extrovert: "quiet", cautious_reckless: "daring", reserved_emotional: "composed", lawful_rebellious: "wilful", suspicious_trusting: "suspicious", pessimist_optimist: "sober" };
+  if (user.includes("Write the profile of the hero")) return { look: "(preview words) Lean, wind-burnt, with a mended sleeve.", manner: "(preview words) Listens first and answers short.", wants: "(preview words) A roof nobody can take away.", backstory: "(preview words) The youngest of a ferryman's five, who left the river the year it took the boat." };
   if (user.includes("card once")) return { look: "Weathered, with careful hands.", manner: "Speaks slowly and weighs each word.", wants: "To keep the peace until harvest.", secret: "Owes coin to the wrong people.", speech: "slow, dry, a little formal" };
   // a quest designed in layers: a fixed design the quest plugin builds for any size up to adventure
   if (user.includes("Part two, the game master")) {

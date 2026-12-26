@@ -1,0 +1,81 @@
+{
+  "id": "one-sheep-too-many",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "One ewe too many", "uk": "Одна вівця зайва" },
+  "asker": { "en": "A shepherd with a notched stick", "uk": "Вівчар із биркою" },
+  "trouble": {
+    "en": "Every evening I count my flock into the fold and there is one ewe more than I drove out. Every morning, one fewer. Not my ewe, not my mark. The village says the fold is cursed and wants a priest. I want somebody sensible.",
+    "uk": "Щовечора я лічу отару в кошару, і щоразу на одну вівцю більше, ніж я вигнав. А щоранку на одну менше. Вівця не моя, і мітка не моя. Село каже, що кошара проклята, і хоче кликати священника. А я хочу когось при розумі."
+  },
+  "truth": {
+    "en": "A poor old widow slips her only ewe into the fold at dusk, so that the wolves will not get it, and takes it out again at first light. She cannot pay the shepherd's fee, and she will not ask.",
+    "uk": "Бідна стара вдова надвечір потай впускає свою єдину вівцю в кошару, щоб її не задрали вовки, а вдосвіта забирає. Заплатити вівчареві за догляд їй нічим, а просити вона не стане."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The fold sits where the village ends: a wattle fence and a gate tied with rope. The shepherd shows you his stick, notched every evening and every morning, and the notches do not agree. The extra ewe is old and grey, he says, with a torn ear, and just now there is no sign of her among his white ones.",
+        "uk": "Кошара стоїть на краю села: плетена з лози загорода й ворота, прикручені мотузком. Вівчар показує вам бирку, на якій карбує щовечора й щоранку, і карби між собою не сходяться. Зайва вівця, каже він, стара й сіра, з надірваним вухом, і зараз серед його білих її не видно."
+      },
+      "options": [
+        {
+          "label": { "en": "Look round the fence for her tracks", "uk": "Пошукати її сліди довкола загороди" },
+          "approach": "hunting", "stake": "time", "gives": "clue",
+          "good": { "en": "On the far side one hurdle has been lifted so often that the ground under it is worn smooth. Beside it are sheep tracks, and the prints of a pair of small, worn-down shoes.", "uk": "З дальнього боку одну ланку загороди піднімали так часто, що земля під нею витоптана до блиску. Поруч овечі сліди, а ще відбитки маленьких стоптаних черевиків." },
+          "bad": { "en": "The whole flock and both dogs have trampled the ground, and the only tracks you could swear to are your own.", "uk": "Довкола кошари все витоптала отара й обидва пси, і присягнути ви можете хіба що на власні сліди." }
+        },
+        {
+          "label": { "en": "Ask in the village who has a grey ewe", "uk": "Розпитати в селі, у кого сіра вівця" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "At the well they think hard. Every sheep is with the shepherd or in its own shed. Only the old widow by the ditch has a ewe, a grey one, and nobody has seen where she keeps it.", "uk": "Біля криниці довго міркують. Усі вівці або у вівчаря, або у власних хлівах. Хіба в старої вдови біля рову є вівця, сіра, і ніхто не бачив, де вона її тримає." },
+          "bad": { "en": "The village hears your questions as proof of the curse. Two women cross themselves and carry their buckets home.", "uk": "Село чує у ваших розпитах доказ прокляття. Дві жінки хрестяться й несуть відра додому." }
+        },
+        { "label": { "en": "Leave the shepherd to his notches", "uk": "Лишити вівчаря з його карбами" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Dusk comes on, and somewhere past the fields a wolf calls, long and lazy. The shepherd shuts the gate early and ties it twice, and his dogs lie down by it with their ears up. The flock settles. Soon the stick will get its evening notch.",
+        "uk": "Смеркає, і десь за полями озивається вовк, протяжно й ліниво. Вівчар зачиняє ворота раніше й прикручує їх двічі, а пси лягають біля них, нашорошивши вуха. Отара вмощується. Незабаром на бирці з'явиться вечірній карб."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the lane from the ditch", "uk": "Стежити за провулком із рову" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "At the end of the lane a small bent old woman leads a grey ewe out of a shed with no roof. She comes slowly toward the fold, stopping each time the wolf calls.", "uk": "У кінці провулка маленька згорблена бабуся виводить сіру вівцю з хліва без даху. Вона повільно йде до кошари й спиняється щоразу, коли озивається вовк." },
+          "bad": { "en": "You watch the lane until your eyes water and see a cat, twice. Then a woman at a window sees you and bangs her shutter.", "uk": "Ви дивитеся на провулок, аж очі сльозяться, і двічі бачите кота. А тоді вас помічає жінка у вікні й ляскає віконницею." }
+        },
+        {
+          "label": { "en": "Walk the dogs along the fence and see whom they know", "uk": "Пройтися з псами вздовж загороди й глянути, кого вони впізнають" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "At the far hurdle the dogs wag and whine as if at one of their own. Whoever comes here every evening, they know and like. One of them lies down there and sighs.", "uk": "Біля дальньої ланки пси метляють хвостами й скавчать, як на когось свого. Хоч би хто сюди ходив щовечора, вони його знають і люблять. Один лягає там і зітхає." },
+          "bad": { "en": "The dogs decide that you are what they guard the fold against. You keep a torn sleeve to remember them by.", "uk": "Пси вирішують, що саме від вас вони й стережуть кошару. На згадку вам лишається подертий рукав." }
+        },
+        {
+          "label": { "en": "Visit the old widow by the ditch", "uk": "Навідати стару вдову біля рову" },
+          "stake": "time", "gives": "truth", "needs": "heard",
+          "good": { "en": "Her shed has lost its roof, and there are claw marks on the door. She gives you water and says not a word about any fold. She does not need to.", "uk": "Хлів у неї без даху, а на дверях сліди пазурів. Вона частує вас водою й ані словом не згадує про кошару. Та й не треба." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the dark a small old woman comes along the fence with a grey ewe on a string, as she must have every evening, and finds the shepherd waiting by the fence. She stops. The ewe does not: she slips under a hurdle into the fold by herself, as into her own house. The wolf calls again.",
+      "uk": "У темряві вздовж загороди підходить маленька стара жінка з сірою вівцею на мотузку, як, певно, щовечора, і бачить там вівчаря, що чекає. Вона спиняється. А вівця ні: сама пролазить під ланкою до кошари, наче до власної хати. Знову озивається вовк."
+    },
+    "options": [
+      { "label": { "en": "Talk the shepherd into keeping her ewe for mending and carding", "uk": "Умовити вівчаря брати її вівцю за латання й чесання вовни" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Ask the shepherd to go on counting wrong", "uk": "Попросити вівчаря й далі лічити неправильно" }, "kind": "safe" },
+      { "label": { "en": "Help the shepherd keep the ewe for the unpaid nights", "uk": "Допомогти вівчареві забрати вівцю за неоплачені ночі" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The old woman will mend the shepherd's coats and card his wool, and her ewe sleeps in the fold by right now, with his mark beside her torn ear. His stick agrees with itself at last. He pays you, pleased that a curse came so cheap.", "uk": "Стара лататиме вівчареві кожухи й чесатиме вовну, а її вівця тепер ночує в кошарі по праву, з його міткою біля надірваного вуха. Карби на бирці нарешті сходяться. Вівчар платить вам, радий, що прокляття обійшлося так дешево." },
+    "part": { "en": "The shepherd grunts that he never could count past a certain number anyway. The ewe keeps sleeping in the fold, the old woman keeps not asking, and the village keeps whispering about a curse. The shepherd gives you a few coins for the quiet.", "uk": "Вівчар бурчить, що він однаково ніколи не вмів лічити далі якогось числа. Вівця й далі ночує в кошарі, стара й далі ні про що не просить, а село й далі шепочеться про прокляття. Вівчар дає вам кілька монет за спокій." },
+    "fail": { "en": "The old woman hears the word “fee”, takes her ewe and goes, and nobody can bring her back. From the next night on the shepherd's count is right, and he sleeps no better for it. Nobody pays you.", "uk": "Стара чує слово «плата», забирає вівцю й іде, і ніхто не може її вернути. З наступної ночі в кошарі все сходиться, а вівчар від того спить не краще. Вам ніхто не платить." },
+    "dark": { "en": "You hold the old woman back while the shepherd ties the gate on her ewe. So many nights, so much fee, he says, and calls it fair. He pays you out of it, and by morning the whole village knows who stood at the fence with him.", "uk": "Ви тримаєте стару, поки вівчар прикручує ворота за її вівцею. Стільки-то ночей, стільки-то плати, каже він і вважає це справедливим. Він вам із того платить, а до ранку вже все село знає, хто стояв із ним біля загороди." },
+    "refused": { "en": "Behind you the shepherd notches his stick once more and stares at it, as if the stick might own up.", "uk": "За вашими спинами вівчар робить на бирці ще один карб і довго на нього дивиться, ніби бирка от-от зізнається." }
+  }
+}

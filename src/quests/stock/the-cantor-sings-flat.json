@@ -1,0 +1,78 @@
+{
+  "id": "the-cantor-sings-flat",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "A choir in two halves", "uk": "Хор на дві половини" },
+  "asker": { "en": "The cantor's daughter", "uk": "Дячкова дочка" },
+  "trouble": {
+    "en": "Half our choir won't sing with the other half at the feast, and the whole village is picking sides. Somebody has to bring them back together, and it can't be me. I'll tell you why when you come.",
+    "uk": "Половина нашого хору не хоче співати з другою половиною на святі, а все село вже стає на чийсь бік. Хтось мусить їх помирити, і це не можу бути я. Чому, скажу, коли прийдете."
+  },
+  "truth": {
+    "en": "The halves sing the feast hymn to two tunes. It is one tune: a cantor two generations back could not reach the high note and lowered it, and his street learned it so. Both halves are right about where they learned it.",
+    "uk": "Половини співають святковий гімн на два лади. Мелодія одна: дяк два покоління тому не діставав високої ноти й опустив її, і його вулиця так і вивчила. Обидві половини правду кажуть, звідки його знають."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The daughter meets you behind the church with her shawl pulled tight. The chapel by the mill has lost its roof, she says, so this year the hill street and the mill street sing in one church, and at the first practice they found they sing the feast hymn two ways. Each half calls the other's wrong. She was born on the hill and married onto the mill street, so neither half will hear a word from her.",
+        "uk": "Дочка зустрічає вас за церквою, щільно закутавшись у хустку. Каплиця біля млина лишилася без даху, каже вона, тож цього разу горішня вулиця й млинова співають в одній церкві, і на першій співці з'ясувалося, що святковий гімн вони співають по-різному. Кожна половина каже, що друга співає не так. Сама вона родом з горішньої, а заміж вийшла на млинову, тож її не слухає жодна."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen to each half practise", "uk": "Послухати, як співає кожна половина" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "The two tunes are the same, note for note, except in one line. Where the hill half climbs, the mill half steps down and round, like a cart round a stone in the road.", "uk": "Обидві мелодії однакові, нота в ноту, крім одного рядка. Там, де горішня половина йде вгору, млинова спускається й обходить, як віз обминає камінь на дорозі." }
+        },
+        {
+          "label": { "en": "Talk to the mill street singers", "uk": "Поговорити зі співаками з млинової" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "They learned the hymn from the cantor of their grandfathers' day, a mill street man, buried by the porch. Who are the hill folk, they ask, to correct a cantor?", "uk": "Вони вчили гімн від дяка ще за своїх дідів, чоловіка з млинової, що лежить біля паперті. Хто такі ті горішні, питають вони, щоб виправляти дяка?" },
+          "bad": { "en": "They take you for the hill half's messengers and tell you, in fine harmony, where you can go.", "uk": "Вони беруть вас за посланців горішньої половини й у гарному многоголоссі пояснюють, куди вам іти." }
+        },
+        { "label": { "en": "Say a choir is beyond your craft", "uk": "Сказати, що хор то не ваше ремесло" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Each half sends you its oldest singer, and they will not sit on the same bench. The hill half's is a little old woman who learned the hymn from her grandmother. The mill half's is a bald old man who learned it, he says proudly, from the old cantor's own mouth. You go back and forth between two benches.",
+        "uk": "Кожна половина присилає до вас свого найстаршого співака, і на одну лаву вони не сідають. Від горішньої прийшла маленька бабця, що вивчила гімн від своєї бабусі. Від млинової лисий дід, що вивчив його, каже він гордо, з вуст самого старого дяка. Ви ходите туди й назад між двома лавами."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the old man what that cantor was like", "uk": "Розпитати діда, яким був той дяк" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "A proud cantor, with a voice like warm honey, low. A hymn is not a cockerel, he used to say, it need not strain. The old man says it fondly, and then hears what he has said.", "uk": "Добрий дяк і гордий, голос, як теплий мед, низький. Ніколи не тягнувся до ноти, бо гімн не півень, казав він. Дід розповідає це з любов'ю, а тоді чує, що сказав." },
+          "bad": { "en": "He hears a doubt in the question and says he will not have a dead man's singing picked over by strangers.", "uk": "Він чує в запитанні сумнів і каже, що не дасть чужим перебирати, як співав покійник." }
+        },
+        {
+          "label": { "en": "Ask the old woman to sing you the line", "uk": "Попросити бабцю проспівати вам той рядок" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "She sings it high and clear, and then, without being asked, low and round, the mill street way. She has heard it that way all her life, she says, through the wall of the chapel.", "uk": "Вона співає його високо й чисто, а тоді, без прохання, низько й в обхід, як на млиновій. Каже, що чула так усе життя, крізь стіну каплиці." }
+        },
+        {
+          "label": { "en": "Hum the hill line to the old man", "uk": "Наспівати дідові рядок по-горішньому" },
+          "approach": "rites", "stake": "standing", "gives": "inside", "risks": "rift", "needs": "clue",
+          "good": { "en": "He frowns, then goes still. That is how the old cantor hummed it to himself in the empty church, he says slowly, before he sang it lower for the people.", "uk": "Він хмуриться, а тоді завмирає. Саме так, каже він поволі, старий дяк мугикав його сам собі в порожній церкві, а людям потім співав нижче." },
+          "bad": { "en": "He hears only the hill tune in a stranger's mouth and walks off to tell the mill street the hill has hired you.", "uk": "Він чує тільки горішню мелодію з чужих вуст і йде розповісти млиновій, що горішні вас найняли." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On the eve of the feast both halves stand in the church, on opposite sides, and the daughter stands in the middle, where nobody wants her. Whatever is said now must be said to both at once, so that neither half hears that it has been singing wrong all its life.",
+      "uk": "Напередодні свята обидві половини стоять у церкві, кожна під своєю стіною, а дочка посередині, де її ніхто не хоче. Що б тепер не казати, казати треба обом одразу, щоб жодна половина не почула, ніби все життя співала не так."
+    },
+    "options": [
+      { "label": { "en": "Have the halves sing the one line to each other", "uk": "Хай половини проспівають той рядок одна одній" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Let each half sing one verse its own way", "uk": "Хай кожна половина співає свою строфу по-своєму" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The hill half sings the line high, the mill half low, and halfway through the bald old man laughs out loud: he remembers his cantor going red on that very note. At the feast the hill half sings it high and the mill half low, both at once, and it sounds better than either. The village pays you, and the daughter sings in whichever half she likes.", "uk": "Горішня половина співає рядок високо, млинова низько, і посеред співу лисий дід голосно сміється: він згадав, як його дяк червонів саме на цій ноті. На святі горішні співають високо, млинові низько, усі разом, і звучить краще, ніж будь-як окремо. Село вам платить, а дочка співає, з якою половиною хоче." },
+    "part": { "en": "At the feast each half sings its own verse its own way, and the line comes out high once and low once. Nobody gives way, but nobody walks out either. The daughter pays you a little, from the middle of the church.", "uk": "На святі кожна половина співає свою строфу по-своєму, і рядок звучить раз високо, а раз низько. Ніхто не поступився, зате ніхто й не пішов. Дочка трохи вам платить, стоячи посеред церкви." },
+    "fail": { "en": "Halfway through the line both halves stop and glare, each sure the other spoiled it on purpose. At the feast the hill half sings inside and the mill half stands at the door singing lower and louder. The daughter does not come to see you off.", "uk": "Посеред рядка обидві половини замовкають і зиркають одна на одну, кожна певна, що друга зіпсувала навмисне. На святі горішня співає в церкві, а млинова стоїть під дверима й співає нижче й гучніше. Дочка не виходить вас провести." },
+    "refused": { "en": "Behind you the church carries one line in two ways at once, and then a good deal of shouting.", "uk": "Позаду з церкви чути один рядок на два лади одразу, а тоді чималий крик." }
+  }
+}

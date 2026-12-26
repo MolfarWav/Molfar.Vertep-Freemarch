@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import * as L from "@/shared/land.js";
 import { backToChoices, bandName, chooseEncounter, closeEncounter, encounterOdds, escortTitle, failBattle, finishBattle, personName, placeName, setToEnd, useGame } from "@/game/store";
 import { currentLang, translate as t } from "@/lib/i18n";
-import { useBackClose } from "@/lib/use-back-close";
+import { useDialog } from "@/lib/use-dialog";
 import { TalkView } from "@/ui/Panels";
 import { BattleScreen } from "@/ui/battle/BattleScreen";
 import { QuestView } from "@/ui/QuestView";
@@ -12,8 +12,45 @@ import { QuestScene } from "@/ui/enc/QuestScene";
 import { SitePicture } from "@/ui/MapSites";
 import { countryHere } from "@/ui/map-country";
 import { Icon, type IconName } from "@/ui/icons";
+import { Costs, Why, type Cost } from "@/ui/Price";
+import type { Change } from "@/game/aftermath";
+import { inTen, stakesOf, type Stake } from "@/game/stakes";
 import { inviteOf } from "@/game/quest";
 import { GuestTerms } from "@/ui/Guest";
+
+// One thing the stop changed, as a chip.
+function changeChip(c: Change): Cost {
+  const signed = `${c.n > 0 ? "+" : "−"}${Math.abs(c.n)}`;
+  const tone = c.n > 0 ? "good" : "bad";
+  if (c.k === "time") return { icon: "clock", text: t("after.time", { time: L.durationWords(c.n, currentLang()) }), tone: c.n >= 1440 ? "warn" : undefined };
+  if (c.k === "hurt") return { icon: "loss", text: t("after.hurt"), tone: "bad" };
+  if (c.k === "mateHurt") return { icon: "party", text: t("after.mateHurt", { who: c.who! }), tone: "bad" };
+  if (c.k === "mate") return { icon: "party", text: t("after.mate", { who: c.who!, n: signed }), tone };
+  if (c.k === "skills") return { icon: "book", text: t("after.skills", { list: c.skills!.map((k) => (L.SKILL_NAMES as any)[k][currentLang()]).join(", ") }) };
+  if (c.k === "hp") return { icon: "heart", text: t("after.hp", { a: c.was!, b: c.now! }), tone };
+  const icon = ({ coins: "coin", rations: "food", xp: "win" } as const)[c.k];
+  return { icon, text: t(`after.${c.k}`, { n: signed }), tone };
+}
+
+// What a choice rolls and what going badly takes, in rows under its words (the chance itself stands beside them).
+function StakeRows({ id, s }: { id: string; s?: Stake }) {
+  if (!s) return null;
+  const wagon: Cost | false = !!s.wagon && { icon: "loss", text: t("price.wagon"), tone: "bad" };
+  const run = id === "flee"; // the caravan is lost by the run itself, whether it works or not
+  return (
+    <>
+      <Costs list={[run && wagon, !!s.night && { icon: "moon", text: t("price.night"), tone: "warn" }]} />
+      <Costs lead={t(s.fight ? "price.ifNot" : id === "hide" ? "price.ifFound" : "price.ifLost")} list={[
+        !!s.fight && { icon: "fight", text: t("price.fight") },
+        !!s.death && { icon: "loss", text: t("price.death"), tone: "bad" },
+        !!s.hp && { icon: "heart", text: t("quest.loss.hp", { n: s.hp }) },
+        !!s.coins && { icon: "coin", text: t("quest.lostCoins", { n: s.coins }) },
+        !!s.jail && { icon: "lock", text: t("price.jail"), tone: "bad" },
+        !run && wagon,
+      ]} />
+    </>
+  );
+}
 
 export function Encounter() {
   const g = useGame();
@@ -28,14 +65,8 @@ export function Encounter() {
     backToChoices();
     return false; // the encounter goes on (back to its choices), so its layer stays
   };
-  useBackClose(!!enc, leave);
   const open = !!enc;
-  useEffect(() => {
-    if (!open) return;
-    const before = document.activeElement as HTMLElement | null;
-    box.current?.focus();
-    return () => before?.focus?.();
-  }, [open]);
+  useDialog(box, leave, open);
   // a phase swaps the buttons, so the one that had focus is gone: keep focus (and Escape) inside the dialog
   const phase = enc?.phase;
   useEffect(() => {
@@ -47,6 +78,7 @@ export function Encounter() {
   const kind = enc.kind;
   const odds = encounterOdds();
   const toll = L.tollOf(st);
+  const broken = L.brokenWorn(st, currentLang()); // a broken piece is named before the fight
   // the wild things met are named by their family
   const family = st.pause?.kind === "beasts" && st.pause.family && st.pause.family !== "wolves" ? `.${st.pause.family}` : "";
   // a place to search has no foe; an attack on somebody else may be walked past
@@ -75,15 +107,20 @@ export function Encounter() {
   const lvl = !st.pause ? 1 : vsBand || st.pause.kind === "raid" ? L.roamLevel(st, st.band) : st.pause.level || 1;
   const foeLine = (lvl > 1 ? (x: string) => `${x} · ${t("map.level", { n: lvl })}` : (x: string) => x)(!st.pause ? "" : vsBand ? t("enc.bandSize", { n: st.band.size }) : kind === "robbers" ? t("enc.robbers.count", { n: st.pause.count ?? st.pause.size }) : `${t(`enc.beasts.str${family}`)} · ${t("enc.beasts.count", { n: st.pause.count ?? (st.pause.strength >= 6 ? 4 : st.pause.strength <= 4 ? 3 : 4) })}`);
   const out = enc.phase === "outcome" && enc.outcome ? enc.outcome : null;
-  // one button of the choices: an icon, the words, and `cta` for the one the scene leans toward
-  const choice = (id: string, icon: IconName, label: string, opts: { cta?: boolean; disabled?: boolean } = {}) => (
-    <button key={id} className={`btn${opts.cta ? " cta" : ""}`} disabled={opts.disabled} onClick={() => chooseEncounter(id)}>
+  // one button of the choices: an icon, the words, `cta` for the one the scene leans toward, and what it may cost
+  const stakes = enc.phase === "choose" ? stakesOf(st, enc.toEnd, odds.win) : {};
+  const choice = (id: string, icon: IconName, label: string, opts: { cta?: boolean; short?: number } = {}) => (
+    <button key={id} className={`btn en-choice${opts.cta ? " cta" : ""}`} disabled={!!opts.short} onClick={() => chooseEncounter(id)}>
       <Icon name={icon} size={20} line />
-      <span>{label}</span>
+      <span className="btn-price">
+        <span className="en-head"><b>{label}</b>{stakes[id]?.chance !== undefined && <Costs list={[{ icon: "dice", text: t("price.chance", { n: inTen(stakes[id].chance!) }) }]} />}</span>
+        {!!opts.short && <Why>{t("price.short", { n: opts.short })}</Why>}
+        <StakeRows id={id} s={stakes[id]} />
+      </span>
     </button>
   );
   return (
-    <div className="km-modal" role="dialog" aria-modal="true" aria-label={out ? out.title : title} onKeyDown={(e) => { if (e.key === "Escape") leave(); }}>
+    <div className="km-modal" role="dialog" aria-modal="true" aria-label={out ? out.title : title}>
       <div className="km-dialog en" ref={box} tabIndex={-1}>
         {enc.phase === "talk" ? (
           <TalkView inEncounter onBack={kind === "band" ? backToChoices : closeEncounter} />
@@ -122,27 +159,27 @@ export function Encounter() {
                     {guest && choice("accept", "help", t("guest.take"), { cta: true })}
                     {guest && choice("pass", "run", t("enc.pass"))}
                     {kind === "band" && choice("talk", "talk", t("enc.talk"))}
-                    {kind === "band" && choice("pay", "pay", t("enc.pay", { n: toll }), { disabled: st.party.purse < toll })}
+                    {kind === "band" && choice("pay", "pay", t("enc.pay", { n: toll }), { short: Math.max(0, toll - st.party.purse) })}
                     {kind === "raid" && choice("hide", "hide", t("enc.hide"))}
                     {rob && choice("threaten", "talk", t("enc.rob.threaten"))}
-                    {guards && choice("fine", "pay", t(hunters ? "enc.hunters.pay" : "enc.guards.fine", { n: fine }), { disabled: st.party.purse < fine })}
+                    {guards && choice("fine", "pay", t(hunters ? "enc.hunters.pay" : "enc.guards.fine", { n: fine }), { short: Math.max(0, fine - st.party.purse) })}
                     {!noFoe && !rescue && !rob && (!watch || called) && choice("flee", "run", t(wagon ? "enc.escort.flee" : "enc.flee"))}
                     {(rescue || rob || (watch && !called)) && choice("pass", "run", t(rob || watch ? "enc.rob.leave" : "enc.pass"))}
                     {!noFoe && choice("battle", "fight", t(kind === "raid" ? "enc.fieldRaid" : "enc.field"), { cta: true })}
-                    {kind === "raid" && choice("defend", "defend", t("enc.defend", { word: odds.word }))}
-                    {!noFoe && kind !== "raid" && choice("fight", "quick", t("enc.fight", { word: odds.word }))}
+                    {kind === "raid" && choice("defend", "defend", t("enc.defend"))}
+                    {!noFoe && kind !== "raid" && choice("fight", "quick", t("enc.fight"))}
                     {kind === "traveller" && choice("talk", "talk", t("enc.speak", { name: enc.talkWith ? personName(enc.talkWith) : "" }), { cta: true })}
                     {kind === "traveller" && choice("pass", "run", t("enc.pass"))}
                     {kind === "site" && choice("explore", "quill", t("enc.site.explore"), { cta: true })}
                     {kind === "site" && choice("pass", "run", t("enc.pass"))}
                   </div>
-                  {kind === "raid" && <p className="km-note">{t("enc.raidNote")}</p>}
                   {rob && <p className="km-note">{t("enc.rob.note")}</p>}
                   {watch && <p className="km-note">{t(called ? "enc.town.calledNote" : "enc.town.note")}</p>}
                   {guards && <p className="km-note">{t(hunters ? "enc.hunters.note" : "enc.guards.note")}</p>}
                   {!noFoe && odds.perks > 0 && <p className="km-note">{t("enc.perkEdge", { n: odds.perks })}</p>}
                   {!noFoe && odds.foes !== 0 && <p className="km-note">{t(odds.foes > 0 ? "enc.foeEdge" : "enc.foeHard", { n: Math.abs(odds.foes) })}</p>}
-                  {kind === "band" && st.party.purse < toll && <p className="km-note">{t("enc.cantPay", { n: toll })}</p>}
+                  {!noFoe && odds.gear !== 0 && <p className="km-note">{t(odds.gear > 0 ? "enc.gearEdge" : "enc.gearHard", { n: Math.abs(odds.gear) })}</p>}
+                  {!noFoe && broken.length > 0 && <p className="km-note warn">{t("enc.broken", { list: broken.map((b) => b.name).join(", ") })}</p>}
                   {kind === "band" && <p className="km-note">{t("enc.bandStance", { word: L.standingWord(L.factionStanding(st, "band"), currentLang()) })}</p>}
                 </>
               )}
@@ -154,6 +191,7 @@ export function Encounter() {
                       {out.lines.map((l, i) => <p key={i}>{l}</p>)}
                     </section>
                   )}
+                  {!!out.changes?.length && <Costs chips list={out.changes.map(changeChip)} />}
                   <div className="en-vs one"><div><Icon name="hero" size={20} line /><span><strong>{t("enc.you")}</strong><small>{t("enc.hp", { a: st.party.hp, b: st.party.hpMax })} · {t("enc.coins", { n: st.party.purse })}</small></span></div></div>
                   <div className="en-choices"><button className="btn cta" onClick={closeEncounter}>{t("common.continue")}</button></div>
                 </>

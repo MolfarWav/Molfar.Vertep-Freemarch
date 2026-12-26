@@ -1,0 +1,248 @@
+{
+  "id": "the-convoy-that-thins",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The convoy that grows shorter", "uk": "Валка, що коротшає" },
+  "asker": { "en": "A merchant at the tail of the convoy", "uk": "Купець у хвості валки" },
+  "trouble": {
+    "en": "We set out for the fair together, a long line of carts for safety. Each morning there are one or two fewer. They go in the night without a word, and the convoy leader says they lost patience. I don't believe it, and I think my cart is next.",
+    "uk": "Ми рушили на ярмарок разом, довгою валкою, щоб безпечніше. Щоранку на віз-два менше. Від'їжджають уночі мовчки, а ватажок каже, що їм урвався терпець. Я в це не вірю, і мені здається, що наступний мій віз."
+  },
+  "truth": {
+    "en": "The convoy leader quietly sells each merchant a “safe side road” with no tolls, for a small fee. His cousins wait on it and rob them. They are the same two guards who ride out every night to scout ahead.",
+    "uk": "Ватажок нишком продає кожному купцеві «безпечну об'їзну дорогу» без мита за невелику плату. На ній їх чекають і грабують його двоюрідні брати. Це ті самі двоє вартових, що щовечора виїжджають «на розвідку»."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The convoy has stopped for the night in a meadow by the road, and there are gaps in the line where carts stood yesterday. The leader goes from fire to fire with a joke for everyone. His two guards, young and well mounted, are saddling up to scout the road ahead, as they do every evening. The merchant who hailed you keeps his hand on his cart.",
+        "uk": "Валка стала на ніч на лузі край дороги, і в ряду зяють прогалини там, де вчора стояли вози. Ватажок ходить від багаття до багаття, для кожного в нього жарт. Його двоє вартових, молоді й на добрих конях, сідлають, щоб розвідати дорогу попереду, як щовечора. Купець, що вас гукнув, тримає руку на своєму возі."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the tracks of the carts that left", "uk": "Пройти слідами возів, що поїхали" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "They did not turn back towards home. All of them turned off the road at the same place, by a burnt oak, onto a narrow side track.", "uk": "Додому вони не завертали. Усі звернули з дороги в тому самому місці, біля обгорілого дуба, на вузьку об'їзну колію." },
+          "bad": { "en": "Too many wheels have crossed the meadow. You lose the tracks in the cows' and come back with muddy boots.", "uk": "Лугом проїхало забагато коліс. Ви губите сліди серед коров'ячих і вертаєтеся з брудними чобітьми." }
+        },
+        {
+          "label": { "en": "Ask round the fires what people think", "uk": "Розпитати біля багать, що люди думають" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "A potter whispers that the leader offered him a quiet road with no tolls, for a small fee, and asked him to tell nobody. He has not decided yet.", "uk": "Гончар шепоче, що ватажок запропонував йому тиху дорогу без мита за невелику плату й попросив нікому не казати. Гончар ще не вирішив." },
+          "bad": { "en": "People are tired and suspicious, and strangers asking questions in the dark make them more so.", "uk": "Люди втомлені й підозріливі, а чужинці, що розпитують у темряві, лише додають їм підозріливості." }
+        },
+        { "label": { "en": "Say a convoy should mind its own carts", "uk": "Сказати, що валка має сама пильнувати свої вози" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Later the leader comes to the merchant's fire, sits down on a sack and lowers his voice. He likes the merchant, he says, and so he will tell him of a side road: shorter, quieter, no tolls at the bridge. A small fee for the knowing of it. He does not seem to mind that you are sitting there.",
+        "uk": "Згодом ватажок підходить до купцевого багаття, сідає на мішок і стишує голос. Купець йому до вподоби, каже він, тож він розповість йому про об'їзну дорогу: коротшу, тихішу, без мита на мосту. Невелика плата, щоб про неї знати. Його, здається, не бентежить, що ви сидите поруч."
+      },
+      "options": [
+        {
+          "label": { "en": "Let the merchant haggle while you listen", "uk": "Хай купець торгується, а ви послухаєте" },
+          "approach": "haggling", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "The fee comes down, the details come out: turn by the burnt oak before dawn, keep on through a gully, and do not stop for anyone.", "uk": "Плата падає, подробиці спливають: звернути біля обгорілого дуба до світанку, їхати далі через яр і ні для кого не зупинятися." },
+          "bad": { "en": "The merchant haggles so badly that the leader grows suspicious of the price and leaves without naming a place.", "uk": "Купець торгується так невміло, що ватажок починає підозрювати щось у самій ціні й іде, не назвавши місця." }
+        },
+        {
+          "label": { "en": "Show interest in the road yourselves", "uk": "Самим зацікавитися тією дорогою" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He is delighted. Travellers, too, may use it, he says, for the same small fee. He looks at your packs a moment too long.", "uk": "Він у захваті. Мандрівники теж можуть нею їхати, каже, за ту саму невелику плату. На ваші торби він дивиться на мить довше, ніж треба." },
+          "bad": { "en": "He laughs and says the road is only for carts, and gives you a look that is not a joke at all.", "uk": "Він сміється й каже, що дорога тільки для возів, і дивиться на вас так, що це вже зовсім не жарт." }
+        },
+        {
+          "label": { "en": "Tell the merchant not to pay a copper", "uk": "Сказати купцеві не давати ні мідяка" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The merchant keeps his purse shut. The leader shrugs, very friendly, and says it was only an idea.", "uk": "Купець не розв'язує гаманця. Ватажок дуже приязно знизує плечима й каже, що то лише так, на думку спало." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At first light a man comes limping out of the trees along the side track, in his shirt and one boot. He left the convoy two nights ago with a cart of cloth. In a gully on the side road, he says, men in masks stopped him, took everything, cart and horse, and sent him back on foot.",
+        "uk": "На світанку з-за дерев об'їзною колією виходить, кульгаючи, чоловік у самій сорочці й одному чоботі. Він від'їхав від валки дві ночі тому з возом сукна. У яру на об'їзній дорозі, каже він, його зупинили люди в масках, забрали все, і воза, і коня, і відпустили назад пішки."
+      },
+      "options": [
+        {
+          "label": { "en": "See to his feet and let him talk", "uk": "Подбати про його ноги й дати виговоритися" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "One of the robbers laughed, he says, a high laugh like a jay's. You have heard that laugh: at the fire last night, from one of the guards.", "uk": "Один із розбійників сміявся, каже він, тонко, як сойка. Цей сміх ви чули: учора біля багаття, в одного з вартових." },
+          "bad": { "en": "He is too shaken to say much beyond the gully and the masks, and he weeps over his boot.", "uk": "Він надто приголомшений, щоб сказати щось, окрім яру й масок, і плаче над своїм чоботом." }
+        },
+        {
+          "label": { "en": "Ask him about the robbers' horses", "uk": "Розпитати його про коней розбійників" },
+          "approach": "bestiary", "stake": "standing", "gives": "clue", "risks": "closed",
+          "good": { "en": "Two of them, well fed, one with a white sock on the near hind leg. One of the guards' horses has exactly that sock.", "uk": "Двоє, вгодовані, в одного біла шкарпетка на лівій задній. В одного з вартових кінь має якраз таку шкарпетку." },
+          "bad": { "en": "Horses are horses, he says, and he was looking at the knives. You cannot blame him.", "uk": "Коні як коні, каже він, а дивився він на ножі. Важко його за це винуватити." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The leader is all concern. The poor fellow should have stayed with the convoy, he tells everyone, as he always advised. He gives the robbed man a blanket and a seat on a cart. That evening, as always, the two guards ride out ahead to scout, and they come back late, laughing, with full saddlebags.",
+        "uk": "Ватажок сама турбота. Бідоласі треба було триматися валки, каже він усім, як він завжди й радив. Він дає пограбованому ковдру й місце на возі. А ввечері, як завжди, двоє вартових виїжджають уперед на розвідку й вертаються пізно, регочучи, з повними саквами."
+      },
+      "options": [
+        {
+          "label": { "en": "Look in the guards' saddlebags", "uk": "Зазирнути у сакви вартових" },
+          "approach": "thievery", "stake": "wound", "gives": "clue", "risks": "suspected",
+          "good": { "en": "A good knife, a bolt of cloth with a dyer's mark, and a purse that the robbed man would know. He does, later, with a cry.", "uk": "Добрий ніж, сувій сукна з фарбаревим знаком і гаманець, який пограбований упізнав би. Згодом він і впізнає, аж скрикнувши." },
+          "bad": { "en": "A horse with a white sock bites you on the arm, and its owner comes to see why it is upset.", "uk": "Кінь із білою шкарпеткою кусає вас за руку, і господар іде глянути, чого він розхвилювався." }
+        },
+        {
+          "label": { "en": "Follow the guards when they ride out", "uk": "Простежити за вартовими, коли вони виїдуть" },
+          "approach": "hunting", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "They do not scout the road. They turn off by the burnt oak, take masks out of a hollow and ride on down the side track.", "uk": "Дорогу вони не розвідують. Звертають біля обгорілого дуба, дістають з дупла маски й їдуть далі об'їзною колією." },
+          "bad": { "en": "Horses are faster than you, and the dark is darker. You come back long after them, and they ask where you have been.", "uk": "Коні швидші за вас, а темрява темніша. Ви вертаєтеся набагато пізніше за них, і вони питають, де ви були." }
+        },
+        {
+          "label": { "en": "Ask the leader who the guards are", "uk": "Спитати ватажка, хто ці вартові" },
+          "approach": "oratory", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "His cousins, he says proudly, good lads, he would trust them with his life. He would, too: he trusts them with everyone else's.", "uk": "Двоюрідні брати, гордо каже він, добрі хлопці, він довірив би їм своє життя. І таки довіряє: їм він довіряє життя всіх інших." },
+          "bad": { "en": "He says it is no business of a stranger's whom he hires, and is a little less friendly from then on.", "uk": "Він каже, що кого він наймає, чужих не обходить, і відтоді стає трохи менш привітний." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The merchant has made up his mind. He will take the side road, he says, as bait, and you will ride with him. He pays the leader the small fee and asks for the way, and the leader tells him, warmly: by the burnt oak before dawn, through the gully, and stop for no one.",
+        "uk": "Купець наважився. Він поїде об'їзною дорогою, каже, як принада, а ви з ним. Він віддає ватажкові невелику плату й питає дорогу, і ватажок щиро пояснює: біля обгорілого дуба до світанку, через яр, і ні для кого не зупинятися."
+      },
+      "options": [
+        {
+          "label": { "en": "Hide among the cloth bales on his cart", "uk": "Сховатися між сувоями сукна на його возі" },
+          "approach": "stealth", "stake": "time", "gives": "won", "risks": "noticed",
+          "good": { "en": "Three bales and a sack make a fine burrow. Anyone looking at the cart sees a lone merchant and a load worth robbing.", "uk": "Три сувої й мішок дають добру нору. Хто гляне на воза, побачить самотнього купця й вантаж, який варто пограбувати." },
+          "bad": { "en": "A bale shifts at the first rut and your boot sticks out of the load like a flag.", "uk": "На першій вибоїні сувій зсувається, і ваш чобіт стирчить із вантажу, як прапор." }
+        },
+        {
+          "label": { "en": "Plan the gully with him before dawn", "uk": "Обміркувати з ним яр до світанку" },
+          "approach": "tactics", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "Where to slow, where to stop, which way to jump. He repeats it back to you twice, pale but steady.", "uk": "Де пригальмувати, де стати, куди стрибати. Він двічі повторює вам усе, блідий, але спокійний." },
+          "bad": { "en": "He gets more frightened with every detail and nearly calls the whole thing off.", "uk": "Що більше подробиць, то більше він лякається, і мало не відмовляється від усього." }
+        }
+      ]
+    },
+    {
+      "only_if": "won",
+      "scene": {
+        "en": "In the gully two masked riders block the track and order the merchant down. One of them laughs, high, like a jay. When you come up out of the bales the laugh stops short. One rider wheels away at once; the other's horse, with a white sock, rears, and its rider's mask slips.",
+        "uk": "У яру двоє вершників у масках перегороджують колію й велять купцеві злазити. Один із них сміється, тонко, як сойка. Коли ви вилазите з-поміж сувоїв, сміх уривається. Один вершник одразу розвертається, а кінь другого, з білою шкарпеткою, стає дибки, і з вершника сповзає маска."
+      },
+      "options": [
+        {
+          "label": { "en": "Pull the rider down before he gets away", "uk": "Стягнути вершника з коня, поки не втік" },
+          "approach": "tactics", "stake": "wound", "gives": "ally", "risks": "shaken",
+          "good": { "en": "He comes down in the dust and you see his face before he scrambles back up and away: the younger guard. His mask stays in your hand.", "uk": "Він падає в порох, і ви бачите його обличчя, перш ніж він злітає назад у сідло й зникає: молодший вартовий. Маска лишається у вас у руці." },
+          "bad": { "en": "You get a hand on his boot and a hoof on your shin, and he is gone round the bend after his cousin.", "uk": "Ви хапаєте його за чобіт і отримуєте копитом по гомілці, а він уже за поворотом, слідом за братом." }
+        },
+        {
+          "label": { "en": "Let them run and follow the hoofprints", "uk": "Дати їм утекти й піти слідом за копитами" },
+          "approach": "hunting", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "The prints are deep and fresh and lead straight off the track to a tumbledown barn.", "uk": "Відбитки глибокі й свіжі й ведуть просто з колії до напіврозваленої клуні." },
+          "bad": { "en": "The prints split, cross and split again. You find the way at last by the smell of horses, much later.", "uk": "Сліди розходяться, перетинаються й знову розходяться. Дорогу ви зрештою знаходите за запахом коней, значно пізніше." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Nobody stops you in the gully. Somebody has seen that the merchant is not alone, and the robbers have stayed out of sight. But just past it the track forks, and the fresher wheel ruts, many of them, run off towards a tumbledown barn in the trees.",
+        "uk": "У яру вас ніхто не зупиняє. Хтось помітив, що купець їде не сам, і розбійники не потикаються. Але одразу за ним колія розгалужується, і свіжіші сліди коліс, багато, звертають до напіврозваленої клуні між деревами."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep up on the barn", "uk": "Підкрастися до клуні" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Two horses tied behind it, one with a white sock, and two masks hung on a nail by the door. Nobody inside but the goods.", "uk": "За нею прив'язано двох коней, одного з білою шкарпеткою, а біля дверей на цвяху висять дві маски. Усередині нікого, тільки крам." },
+          "bad": { "en": "A dry branch cracks under you. Two riders burst out of the barn and gallop off, and one of them laughs like a jay.", "uk": "Під вами тріщить суха гілка. З клуні вилітають двоє вершників і мчать геть, і один сміється, як сойка." }
+        },
+        {
+          "label": { "en": "Wait in the gully and see who comes", "uk": "Почекати в яру й подивитися, хто прийде" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Nobody comes. But from the barn's direction you hear two voices arguing about whether the merchant was alone.", "uk": "Ніхто не приходить. Зате з боку клуні чути, як двоє сперечаються, чи справді купець їхав сам." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Off the side track stands a tumbledown barn, and in it lie the goods of every cart that turned off by the burnt oak: bales of cloth, kegs, a potter's crates, a harness with bells, a cart with no horse. The robbed man's cloth is there with its dyer's mark. The merchant walks between the heaps very slowly, counting names on his fingers.",
+        "uk": "Неподалік від об'їзної колії стоїть напіврозвалена клуня, а в ній лежить крам із кожного воза, що звернув біля обгорілого дуба: сувої сукна, барильця, гончарні ящики, збруя з дзвониками, віз без коня. Є й сукно пограбованого з фарбаревим знаком. Купець дуже повільно ходить між купами й лічить на пальцях імена."
+      },
+      "options": [
+        {
+          "label": { "en": "Load what you can onto the merchant's cart", "uk": "Навантажити, скільки влізе, на купцевого воза" },
+          "approach": "survival", "stake": "wound", "gives": "deal", "risks": "tired",
+          "good": { "en": "Cloth and the potter's crates, roped tight. The cart groans, the horse sighs, and the merchant begins, at last, to smile.", "uk": "Сукно й гончареві ящики, туго перев'язані. Віз стогне, кінь зітхає, а купець нарешті починає всміхатися." },
+          "bad": { "en": "A keg rolls off the stack onto your foot. You load the rest limping, and the merchant apologises to the keg.", "uk": "Барильце скочується зі стосу вам на ногу. Решту ви вантажите, шкутильгаючи, а купець перепрошує в барильця." }
+        },
+        {
+          "label": { "en": "Take one sure proof back to the convoy", "uk": "Узяти один певний доказ для валки" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "The harness with the bells: every merchant in the convoy has heard it jingle at the front of the line, on the leader's own spare horse.", "uk": "Збрую з дзвониками: кожен купець у валці чув, як вона дзеленчить на чолі ряду, на запасному коні самого ватажка." },
+          "bad": { "en": "Everything here could be anybody's. You choose a keg, and it turns out to hold only water.", "uk": "Усе тут могло б бути чиїм завгодно. Ви вибираєте барильце, а в ньому виявляється сама вода." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You come back to the convoy's camp by the main road, with the merchant's cart whole and none of his goods taken. The leader sees it coming and his smile stays on a moment too long. His two guards are standing by their horses, and neither looks at you. The merchants who are left begin to gather.",
+        "uk": "Ви вертаєтеся до табору валки головною дорогою, і купців віз цілий, нічого з нього не забрали. Ватажок бачить його, і усмішка лишається в нього на обличчі на мить довше, ніж треба. Двоє вартових стоять біля коней, і жоден не дивиться на вас. Купці, що лишилися, починають збиратися докупи."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep the guards from slipping away", "uk": "Не дати вартовим вислизнути" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You take their reins and hand them to two burly carters. The guards decide to sit on the grass and look innocent.", "uk": "Ви берете їхніх коней за поводи й віддаєте двом кремезним візникам. Вартові вирішують сісти на траву з невинним виглядом." },
+          "bad": { "en": "One gets a foot in the stirrup before you stop him, and you both go over a cart shaft together.", "uk": "Один устигає поставити ногу в стремено, перш ніж ви його зупиняєте, і ви разом летите через дишло." }
+        },
+        {
+          "label": { "en": "Tell the merchants what is in the barn", "uk": "Розповісти купцям, що в клуні" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "Everyone gathers. The robbed man hears his cloth named and gets to his feet, blanket and all.", "uk": "Збираються всі. Пограбований чує, як згадують його сукно, і встає, разом із ковдрою." },
+          "bad": { "en": "They hear robbers and a barn and want to leave at once, every way but the right one.", "uk": "Вони чують про розбійників і клуню й хочуть негайно їхати, куди завгодно, тільки не туди, куди треба." }
+        },
+        {
+          "label": { "en": "Return the leader's fee in front of everyone", "uk": "Повернути ватажкові плату при всіх" },
+          "needs": "lead", "stake": "time", "gives": "opened",
+          "good": { "en": "The merchant hands back the coins loudly: the road was not as safe as promised. Several merchants look at their own purses and go pale.", "uk": "Купець голосно повертає монети: дорога виявилася не такою безпечною, як обіцяли. Кілька купців глипають на свої гаманці й блідіють." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The whole convoy stands round the fire: merchants, carters, the robbed man in his blanket. The barn and its goods are a short way down the side road, and everyone now knows it. The leader stands with his cousins and his jokes have run out. Everyone looks to you, because you came back.",
+      "uk": "Уся валка стоїть довкола багаття: купці, візники, пограбований у ковдрі. Клуня з крамом недалеко на об'їзній дорозі, і тепер про це знають усі. Ватажок стоїть поруч зі своїми братами, і жарти в нього скінчилися. Усі дивляться на вас, бо ви повернулися."
+    },
+    "options": [
+      { "label": { "en": "Unmask the leader before the whole convoy", "uk": "Викрити ватажка перед усією валкою" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Take the merchants back for their goods and leave him", "uk": "Повести купців по крам, а його лишити" }, "kind": "safe" },
+      { "label": { "en": "Take a share of the barn and keep quiet", "uk": "Узяти частку з клуні й мовчати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You lay it out piece by piece: the fee, the burnt oak, the gully, the guards' nightly scouting and the barn. The leader tries one more joke and nobody laughs. The carters tie up all three, the goods go back to their owners, and the convoy rolls on to the fair with you at its head. The merchants pay you from every cart.",
+      "uk": "Ви викладаєте все по черзі: плата, обгорілий дуб, яр, нічні «розвідки» вартових і клуня. Ватажок пробує ще один жарт, і ніхто не сміється. Візники зв'язують усіх трьох, крам повертається до власників, а валка котиться далі на ярмарок, і ви на її чолі. Купці платять вам із кожного воза."
+    },
+    "part": {
+      "en": "The merchants go back down the side road for their goods, and the convoy breaks up into angry little knots. By the time anyone thinks of the leader, he and his cousins are gone. Most of the goods come back. The merchant pays you, and a few others add a little.",
+      "uk": "Купці вертаються об'їзною дорогою по свій крам, і валка розпадається на сердиті гуртки. Поки хтось згадує про ватажка, його з братами вже нема. Більшість краму повертається. Купець вам платить, і ще кілька докидають трохи."
+    },
+    "fail": {
+      "en": "The leader gets his word in first: you are robbers' spies, he cries, and you led the poor merchant into it. Tired people believe a friendly voice. You are left at the roadside, and the convoy moves on without you, still one cart shorter each morning.",
+      "uk": "Ватажок устигає першим: ви розбійницькі вивідачі, кричить він, і це ви завели бідолашного купця в пастку. Утомлені люди вірять привітному голосові. Вас лишають край дороги, а валка рушає без вас і щоранку далі коротшає."
+    },
+    "dark": {
+      "en": "The leader is generous with things that are not his. You take your share from the barn and say nothing, and the side road stays open. The merchants will find out in time, and when they do, they will remember who kept quiet.",
+      "uk": "Ватажок щедрий на чуже. Ви берете свою частку з клуні й мовчите, а об'їзна дорога лишається відкритою. Купці з часом дізнаються, і тоді пам'ятатимуть, хто мовчав."
+    },
+    "refused": {
+      "en": "You go your own way. Next morning, from a rise, you look back and count the carts in the meadow. One fewer, and it is the one at the tail.",
+      "uk": "Ви йдете своєю дорогою. Наступного ранку, озирнувшись із пагорба, лічите вози на лузі. На одного менше, і це той, що був у хвості."
+    }
+  }
+}

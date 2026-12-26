@@ -16,6 +16,7 @@ export type Mode = "move" | "strike" | "ability" | "skill";
 export const TYPES: Record<string, (typeof B.RULES.types)["line"]> = B.RULES.types;
 export interface BattleUi {
   b: any;
+  sex?: "f" | "m"; // the hero's, picked on the start screen: which figurine the hero stands as
   save: string;
   title: string;
   pictures: Pictures;
@@ -32,12 +33,19 @@ export interface BattleUi {
   walk?: number; // how long the last order's walk takes on the board, in ms
   cast?: number; // how long the last order's spell takes to land, in ms: the next turn waits for it
   log: string;
+  past: Said[]; // what happened, the newest first
+  why: string | null; // why the last order did not go, until the next tap
+  at: string | null; // the cell last tapped: its ground is named over the board
   pick: string | null; // the figure being placed
   menu: boolean;
   book: boolean; // the spell book lies open over the board
   retreatArmed: boolean;
   tutorial: number | null;
 }
+
+/** One act of the fight, in words: whose it was, in which round. */
+export interface Said { n: number; round: number; side: "us" | "them" | null; text: string }
+const PAST_MAX = 60;
 
 const CONTROL = "freemarch:battle-control-all";
 const TAUGHT = "freemarch:battle-tutorial";
@@ -91,10 +99,11 @@ const figurineOf = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.
 // Fighters of one look (side, creature, rank, type) take consecutive figurines of their pool from a start the battle's
 // seed picks, so no picture repeats in a fight while the pool has an unused one.
 const lookOf = (u: any) => `${u.side}|${u.beast || ""}|${u.cmd ? 1 : 0}|${u.type}`;
-const worldSeed = (): string => String(ui?.b.seed).split("|")[0]; // the battle's seed starts with the world's (land's `battleSetup`)
+const worldSeed = (): string => String(ui?.b.seed).split("|battle|")[0]; // the battle's seed starts with the world's (land's `battleSetup`), which may hold a bar of its own
+const sexOf = (u: any) => (u.hero ? ui?.sex : u.sex);
 const figurineFor = (u: any) => {
   // a person of the party keeps one figurine from fight to fight (src/game/hero.ts `partyFigure`)
-  if (u.side === "us" && u.cmd && u.who) return partyFigure(worldSeed(), u.who, u.type, u.sex).v;
+  if (u.side === "us" && u.cmd && u.who) return partyFigure(worldSeed(), u.who, u.type, sexOf(u)).v;
   let before = 0;
   for (const x of ui?.b.units || []) {
     if (x.id === u.id) break;
@@ -111,7 +120,7 @@ export const toFigure = (u: any): Figure => ({
   hero: u.hero,
   beast: u.beast,
   who: u.who,
-  ...(u.side === "us" && u.cmd && u.who ? { sex: partyFigure(worldSeed(), u.who, u.type, u.sex).sex } : {}),
+  ...(u.side === "us" && u.cmd && u.who ? { sex: partyFigure(worldSeed(), u.who, u.type, sexOf(u)).sex } : {}),
   v: figurineFor(u),
   count: u.count,
   max: u.max,
@@ -148,6 +157,14 @@ const ms = { hit: 1350, leave: 1650 };
 function addFx(f: any, life: number, wait = 0): void {
   const n = ++fxSeq;
   const mine = ui;
+  // numbers over one cell stand one above another, each a moment after the last
+  if (f.kind === "hit") {
+    const taken = ui!.fx.filter((x: any) => x.kind === "hit" && x.c === f.c && x.r === f.r).map((x: any) => x.row || 0);
+    let row = 0;
+    while (taken.includes(row)) row++;
+    f = { ...f, row };
+    wait += row * 160;
+  }
   ui!.fx = ui!.fx.concat({ ...f, n, t0: performance.now() + wait });
   setTimeout(() => {
     if (ui !== mine || !ui) return;
@@ -195,9 +212,14 @@ function order(action: any): boolean {
   const out = B.act(b, action);
   if (!out.ok) return false;
   ui.walk = 0;
+  ui.why = null;
   ui.cast = 0;
   show(out.events, before, actor?.id ?? null);
   return true;
+}
+/** Keep a line of the fight for the log. */
+function say(text: string, side: Said["side"] = null): void {
+  if (ui) ui.past = [{ n: (ui.past[0]?.n ?? 0) + 1, round: ui.b.round, side, text }, ...ui.past].slice(0, PAST_MAX);
 }
 function show(events: any[], before: Map<string, any>, actorId: string | null): void {
   if (!ui) return;
@@ -268,7 +290,10 @@ function show(events: any[], before: Map<string, any>, actorId: string | null): 
     else if (e.k === "drink") lines.push(t("battle.log.drink", { a: who(e.id), item: itemName(e.base, currentLang()) }));
   }
   // the last two lines say the most: the blow and what it did
-  if (lines.length) ui.log = lines.slice(-2).join(" ");
+  if (lines.length) {
+    ui.log = lines.slice(-2).join(" ");
+    say(lines.join(" "), actorId ? before.get(actorId)?.side ?? null : null);
+  }
   ui.now = performance.now();
 }
 
@@ -308,6 +333,8 @@ export function tap(c: number, r: number): void {
   const o = B.unitAt(ui.b, c, r);
   const k = B.key(c, r);
   ui.menu = false;
+  ui.why = null;
+  ui.at = k;
   if (ui.b.phase === "deploy") return tapDeploy(c, r, o);
   const a = active();
   if (!a) return;
@@ -386,13 +413,33 @@ export function cancel(): void {
   if (!ui) return;
   ui.ghost = null;
   ui.target = null;
+  ui.why = null;
   if (ui.mode === "ability" || ui.mode === "skill") ui.mode = active()?.moved ? "strike" : "move";
   ui.skill = null;
   emit();
 }
+/** Why the order in hand cannot be given, in words, or null: a strike with nobody in reach says what to do next. */
+export function whyNot(): string | null {
+  const a = active();
+  if (!ui || !myTurn()) return null;
+  if (ui.why || ui.mode !== "strike") return ui.why;
+  if (B.standing(ui.b, "them").some((u: any) => B.dist(a, u) <= TYPES[a.type].range)) return null;
+  return t(a.moved ? "battle.why.farMoved" : "battle.why.far");
+}
+/** What a spell does to the foes on the field, as the forecast counts it: the least and the most of its damage. */
+export function spellDamage(id: string): { lo: number; hi: number } | null {
+  const a = active();
+  if (!ui || !a || !(B.BATTLE_ACTIVES as Record<string, { blow?: boolean }>)[id]?.blow) return null;
+  const all = B.standing(ui.b, "them").filter((u: any) => u.c >= 0).map((u: any) => B.skillPreview(ui!.b, a, u, id, "strike"));
+  return all.length ? { lo: Math.min(...all.map((p: any) => p.lo)), hi: Math.max(...all.map((p: any) => p.hi)) } : null;
+}
+/** A skill's line without the numbers the book shows on its own: the damage factor and the uses. */
+export const spellLine = (id: string): string =>
+  perkLine(id).replace(/[,;]? *(damage|шкода|шкоди)? ?×\d+([.,]\d+)?( each| кожному)?/gi, "").replace(/:,/g, ":").replace(/[,;.] *(uses \d+|(одне|два|три|чотири|\d+) використання)\.?$/i, "").trim();
 export function setMode(mode: Mode): void {
   if (!ui || !myTurn()) return;
   ui.mode = mode;
+  ui.why = null;
   if (mode !== "skill") ui.skill = null;
   ui.sel = active().id;
   ui.ghost = null;
@@ -405,7 +452,7 @@ export function orderAbility(): void {
   if (B.needsTarget(a.type)) {
     if (ui.mode === "ability") return cancel();
     if (!B.abilityTargets(ui.b, a).length) {
-      ui.log = t("battle.log.noTarget");
+      ui.why = t("battle.log.noTarget");
       return emit();
     }
     return setMode("ability");
@@ -461,7 +508,7 @@ export function orderSkill(id: string): void {
   }
   if (ui.mode === "skill" && ui.skill === id) return cancel();
   if (!targets.length) {
-    ui.log = t("battle.log.noTarget");
+    ui.why = t("battle.log.noTarget");
     return emit();
   }
   setMode("skill");
@@ -537,6 +584,7 @@ export function retreatBattle(): void {
   B.retreat(ui.b);
   ui.menu = false;
   ui.log = t("battle.log.retreat");
+  say(ui.log, "us");
   emit();
 }
 export function selectFigure(id: string): void {
@@ -598,11 +646,12 @@ export function closeTutorial(): void {
 }
 
 // ---------- opening and closing ----------
-export function openBattle(setup: any, save: string, title: string): void {
+export function openBattle(setup: any, save: string, title: string, sex?: "f" | "m"): void {
   stopTimer();
   const b = B.createBattle(setup);
   ui = {
     b,
+    sex,
     save,
     title,
     pictures: {},
@@ -617,6 +666,9 @@ export function openBattle(setup: any, save: string, title: string): void {
     fx: [],
     now: performance.now(),
     log: b.phase === "deploy" ? t("battle.log.place") : t("battle.log.night"),
+    past: [],
+    why: null,
+    at: null,
     pick: null,
     menu: false,
     book: false,

@@ -1,0 +1,172 @@
+{
+  "id": "the-poachers-sister",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "A hare for the stocks", "uk": "Заєць до колодок" },
+  "asker": { "en": "A mother in a worn shawl", "uk": "Мати в полатаній хустці" },
+  "trouble": {
+    "en": "The gamekeeper caught my boy with a snared hare. Now he goes in the stocks at the crossroads, with a fine on top that we can never pay. He is only a boy. You look like people who can talk to a gamekeeper. Please.",
+    "uk": "Ловчий спіймав мого хлопця з зайцем у сильці. Тепер його забивають у колодки на роздоріжжі, та ще й штраф, якого нам ніколи не сплатити. Він же ще дитина. Ви схожі на людей, що вміють говорити з ловчими. Благаю."
+  },
+  "truth": {
+    "en": "The boy's little sister set the snare to feed the family; he took the blame. The gamekeeper who caught him snares the lord's game himself for the steward's table, and sells what is left over.",
+    "uk": "Сильце поставила менша сестра, щоб нагодувати родину, а хлопець узяв провину на себе. Ловчий, що його спіймав, і сам ловить сильцями панську дичину до управителевого столу, а що лишається, продає."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the crossroads stand the stocks, and beside them the gamekeeper, a broad man with a dead hare at his belt and the boy by the collar. The bailiff is coming with the key. A little girl hides behind her mother's skirt and will not look at her brother.",
+        "uk": "На роздоріжжі стоять колодки, а біля них ловчий, кремезний чолов'яга з мертвим зайцем при поясі, і тримає хлопця за комір. Пристав уже йде з ключем. Маленька дівчинка ховається за материну спідницю й не дивиться на брата."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the snare he took off the boy", "uk": "Роздивитися сильце, яке відібрали в хлопця" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Plaited horsehair, small and neat, set low. A child's fingers tie a knot like that. The boy's fingers are thick, and they are shaking.", "uk": "Плетене кінське волосся, дрібне й охайне, поставлене низько. Такий вузлик в'яжуть дитячі пальці. А в хлопця пальці товсті, і тремтять." },
+          "bad": { "en": "The gamekeeper snatches it back and says a snare is evidence, not a toy for travellers.", "uk": "Ловчий вихоплює сильце й каже, що то доказ, а не забавка для заїжджих." }
+        },
+        {
+          "label": { "en": "Ask the gamekeeper where he caught him", "uk": "Спитати ловчого, де він його спіймав" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "By the warren in the beech wood. He was there with a sack, he says, for the steward's kitchen, and shuts his mouth a moment too late.", "uk": "Біля кролячих нір у буковому лісі. Він був там із мішком, каже, для управителевої кухні, і закриває рота на мить запізно." },
+          "bad": { "en": "He says where he catches thieves is his business, and the hare at his belt swings as if it agreed.", "uk": "Він каже, що де він ловить злодіїв, то його справа, і заєць при поясі гойдається, наче притакує." }
+        },
+        { "label": { "en": "Leave the law to the bailiff", "uk": "Лишити закон приставові" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "His sack is hanging on the post of the stocks behind him. It is heavy, it is lumpy, and one corner of it is dark and damp.",
+        "uk": "Його мішок висить на стовпі колодок у нього за спиною. Важкий, горбатий, і один ріг у нього темний і мокрий."
+      },
+      "options": [
+        {
+          "label": { "en": "Look into the sack while he argues", "uk": "Зазирнути в мішок, поки він сперечається" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Four hares, two pheasants and a brace of partridge, all snared, none shot. Somebody eats very well.", "uk": "Четверо зайців, два фазани й пара куріпок, усі з сильців, жодного не підстрелено. Хтось їсть дуже добре." },
+          "bad": { "en": "He catches your hand in his sack and twists it, smiling for the crowd.", "uk": "Він ловить вашу руку в своєму мішку й викручує її, усміхаючись до людей." }
+        },
+        {
+          "label": { "en": "Ask him loudly what is in his sack", "uk": "Голосно спитати, що в нього в мішку" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "closed",
+          "good": { "en": "The whole crossroads turns to look at the sack. The gamekeeper moves to stand in front of it, which is answer enough.", "uk": "Усе роздоріжжя обертається до мішка. Ловчий стає так, щоб його затулити, і це вже сама по собі відповідь." },
+          "bad": { "en": "“Rabbits for the lord's table, by the lord's leave,” he says, and the crowd turns back to the boy.", "uk": "«Кролі до панського столу, з панського дозволу», каже він, і люди знову дивляться на хлопця." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The mother draws you aside, the little girl still clinging to her skirt. The boy stands by the stocks looking straight ahead, very brave and very pale.",
+        "uk": "Мати відводить вас убік, мала й далі тримається за її спідницю. Хлопець стоїть біля колодок, дивиться просто перед себе, дуже хоробрий і дуже блідий."
+      },
+      "options": [
+        {
+          "label": { "en": "Crouch down and ask the girl about hares", "uk": "Присісти й спитати малу про зайців" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She says she knows how to tie a hare knot; her brother showed her, and then told her never, ever to tell. She bursts into tears.", "uk": "Вона каже, що вміє в'язати заячий вузлик, брат показав, а тоді звелів нікому-нікому не казати. І вибухає плачем." }
+        },
+        {
+          "label": { "en": "Glance into the family's basket", "uk": "Зазирнути в родинний кошик" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Turnip tops, half a loaf and a knife with no handle. This family has not had meat since the father died.", "uk": "Бадилля ріпи, пів хлібини й ніж без колодочки. М'яса в цій родині не бачили відтоді, як помер батько." },
+          "bad": { "en": "The mother sees you looking and pulls the cloth over it, red in the face.", "uk": "Мати помічає ваш погляд і, почервонівши, накриває кошика рушником." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bailiff comes down the road with the key on a string, in no hurry. He hears the gamekeeper, then the mother, and looks at the boy. The law is a day in the stocks and a fine, he says. Who did it is not his concern, so long as somebody sits.",
+        "uk": "Шляхом іде пристав, ключ на мотузку, і не поспішає. Вислуховує ловчого, тоді матір і дивиться на хлопця. За законом день у колодках і штраф, каже він. Хто це зробив, його не обходить, аби хтось сидів."
+      },
+      "options": [
+        {
+          "label": { "en": "Plead for a fine without the stocks", "uk": "Випросити штраф без колодок" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "The bailiff scratches his chin. A boy who sits is a boy who cannot work, he admits, and a fine paid is better than one owed.", "uk": "Пристав чухає підборіддя. Хлопець у колодках не працює, визнає він, а сплачений штраф кращий, ніж той, що висить." },
+          "bad": { "en": "He says you may plead all day; the law does not haggle, and neither does he.", "uk": "Він каже, що просити можна хоч до вечора, а закон не торгується, і він також." }
+        },
+        {
+          "label": { "en": "Ask the bailiff to look in the gamekeeper's sack", "uk": "Попросити пристава зазирнути в мішок ловчого" },
+          "needs": "opened", "stake": "time", "gives": "won",
+          "good": { "en": "The bailiff looks. He looks for a long time, and then at the gamekeeper, who has found something very interesting in the sky.", "uk": "Пристав зазирає. Дивиться довго, а тоді на ловчого, який раптом знайшов у небі щось дуже цікаве." }
+        },
+        {
+          "label": { "en": "Say the snare was yours, dropped in passing", "uk": "Сказати, що сильце ваше, загубили дорогою" },
+          "approach": "deceit", "stake": "standing", "gives": "ally", "risks": "suspected",
+          "good": { "en": "The bailiff frowns at you, then at the boy, who stares at you open-mouthed. Travellers, he says. It muddies things, and he dislikes mud.", "uk": "Пристав супиться на вас, тоді на хлопця, що дивиться на вас, роззявивши рота. Заїжджі, каже він. Від цього каламутно, а каламуті він не любить." },
+          "bad": { "en": "The gamekeeper laughs: that knot is the village knot, and nobody from the road ties it so.", "uk": "Ловчий регоче: то сільський вузлик, заїжджі так не в'яжуть." }
+        }
+      ]
+    },
+    {
+      "only_if": "suspected",
+      "scene": {
+        "en": "The bailiff does not believe you. Travellers who lie to the law, he says, can sit in the stocks next to the boy; there is room for three. The gamekeeper thinks this a fine idea.",
+        "uk": "Пристав вам не вірить. Заїжджі, що брешуть законові, каже він, можуть посидіти в колодках поруч із хлопцем, там місця на трьох. Ловчому ця думка дуже до вподоби."
+      },
+      "options": [
+        {
+          "label": { "en": "Own up to the lie at once", "uk": "Одразу визнати, що збрехали" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "The bailiff grunts. An honest liar is rarer than a dishonest one, he says, and lets it pass, though the crowd will remember.", "uk": "Пристав хмикає. Чесний брехун трапляється рідше, ніж нечесний, каже він, і пропускає це повз вуха, хоч люди запам'ятають." }
+        },
+        {
+          "label": { "en": "Edge out of reach while he thinks it over", "uk": "Відступити подалі, поки він міркує" },
+          "approach": "evasion", "stake": "time", "gives": "wary", "risks": "tired",
+          "good": { "en": "By the time he has decided, you are on the far side of the crowd and he would have to shout. Bailiffs dislike shouting.", "uk": "Поки він вирішує, ви вже по той бік юрби, і йому довелося б кричати. А пристави кричати не люблять." },
+          "bad": { "en": "You back straight into the gamekeeper, who holds your elbow kindly, the way a dog holds a stick.", "uk": "Ви задкуєте просто на ловчого, а той лагідно тримає вас за лікоть, як пес тримає палицю." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The little girl, who has said nothing all this while, lets go of her mother's skirt and pulls at the bailiff's sleeve. Everyone looks at her. She opens her mouth, and shuts it again.",
+        "uk": "Мала, що весь цей час мовчала, відпускає материну спідницю й смикає пристава за рукав. Усі дивляться на неї. Вона розтуляє рота, а тоді знову стуляє."
+      },
+      "options": [
+        {
+          "label": { "en": "Let her speak, and stand beside her", "uk": "Дати їй сказати й стати поруч" },
+          "approach": "leadership", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "With you beside her she says it: she set the snare, because her brother was too slow, and they were hungry. The boy goes red to his hair.", "uk": "Коли ви поруч, вона таки каже: сильце поставила вона, бо брат надто повільний, а їм хотілося їсти. Хлопець червоніє аж до волосся." },
+          "bad": { "en": "The crowd presses close to hear, and she hides her face in your coat and will not come out.", "uk": "Люди підступають ближче, щоб почути, а вона ховає обличчя вам у поли й не хоче виглядати." }
+        },
+        {
+          "label": { "en": "Say it for her, so she need not", "uk": "Сказати за неї, щоб їй не довелося" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "You say it plainly, and she nods hard at every word. The boy stops looking brave and starts looking like a boy.", "uk": "Ви кажете все просто, а вона щосили киває на кожне слово. Хлопець перестає вдавати хороброго й стає схожий на звичайного хлопчака." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "A hare, a snare, a boy, a girl, a gamekeeper who would rather nobody looked at his sack, and a bailiff who wants somebody in the stocks before he goes home. The crowd at the crossroads grows. Whatever is decided will be decided here.",
+      "uk": "Заєць, сильце, хлопець, дівчинка, ловчий, якому дуже не хочеться, щоб хтось дивився в його мішок, і пристав, що хоче когось замкнути в колодки, перш ніж піде додому. Людей на роздоріжжі більшає. Хоч що вирішать, вирішать тут."
+    },
+    "options": [
+      { "label": { "en": "Lean on the gamekeeper to drop the charge", "uk": "Натиснути на ловчого, щоб забрав скаргу" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Talk the bailiff into a warning", "uk": "Умовити пристава обійтися попередженням" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Let the boy sit, if the fine is let go", "uk": "Хай хлопець відсидить, аби штраф простили" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The charge falls apart in everyone's hands: the hare, everyone now agrees, must have run into the snare by itself. The boy goes home with red ears and free legs, the girl gets a scolding and a hug. The mother pays you in coins she has kept a long time, and will not take them back.",
+      "uk": "Скарга розсипається просто в руках: заєць, як тепер усі згодні, мабуть, сам заплутався в сильці. Хлопець іде додому з червоними вухами й вільними ногами, дівчинка дістає прочухана й обійми. Мати платить вам монетами, які довго берегла, і назад не бере."
+    },
+    "part": {
+      "en": "The boy sits his day in the stocks, with his sister on the grass beside him, but the fine is let go. The mother finds a few coins for you, which is not much, and thanks you more than it is worth.",
+      "uk": "Хлопець відсиджує свій день у колодках, а сестра сидить поруч на траві, зате штраф прощено. Мати знаходить для вас кілька монет, а це небагато, і дякує більше, ніж воно того варте."
+    },
+    "fail": {
+      "en": "The bailiff wants his culprit and his fine. The boy sits in the stocks, the fine goes in the book, and the gamekeeper walks home with his sack, whistling. The mother has nothing for you, and you do not ask.",
+      "uk": "Приставові потрібні винуватець і штраф. Хлопець сидить у колодках, штраф записано в книгу, а ловчий іде додому з мішком, насвистуючи. Матері нічого вам дати, та ви й не просите."
+    },
+    "refused": {
+      "en": "Behind you the bailiff's key turns in the lock of the stocks. The little girl starts to cry, and does not stop.",
+      "uk": "За спиною ключ пристава повертається в замку колодок. Мала починає плакати й ніяк не вгаває."
+    }
+  }
+}

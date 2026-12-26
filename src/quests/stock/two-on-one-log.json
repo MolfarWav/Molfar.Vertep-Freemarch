@@ -1,0 +1,91 @@
+{
+  "id": "two-on-one-log",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Nose to nose on the log", "uk": "Ніс у ніс на колоді" },
+  "asker": { "en": "A tinker with a laden donkey", "uk": "Лудильник із навантаженим віслюком" },
+  "trouble": {
+    "en": "There is one log over this stream, and two lads have stood in the middle of it, nose to nose, since I sat down to eat. Neither will step back. I have a donkey full of pans and no wish to wade. Get them off it, one way or another.",
+    "uk": "Через цей струмок одна-єдина колода, а на її середині, ніс у ніс, стоять двоє парубків, відколи я сів перекусити. Жоден не відступить. У мене віслюк, повний каструль, і бродити мені не хочеться. Зженіть їх звідти, хоч як-небудь."
+  },
+  "truth": {
+    "en": "Both court the same girl, and she said she would marry the one who does not fall in. She watches from the bushes on the far bank and is enjoying it far too much.",
+    "uk": "Обидва залицяються до однієї дівчини, а вона сказала, що вийде за того, хто не впаде у воду. Тепер вона дивиться з кущів на тому березі, і їй це подобається аж занадто."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Over the stream lies one log, worn smooth. In the middle stand two lads in their best shirts, chest to chest, arms locked, swaying. One is broad as a door, the other thin as a rake. Each says the other should give way, being older, or younger, or uglier.",
+        "uk": "Через струмок лежить одна колода, витерта до блиску. Посередині стоять двоє парубків у святкових сорочках, груди в груди, зчепившись руками, і гойдаються. Один широкий, як двері, другий худий, як граблі. Кожен каже, що поступитися має інший, бо старший, або молодший, або гірший на вроду."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask them what it is all about", "uk": "Спитати, через що все це" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "shaken",
+          "good": { "en": "“Whoever falls in has lost her,” says the broad one through his teeth. “Lost who?” you ask. Neither will say, and both go red.", "uk": "«Хто впаде, той її втратив», цідить широкий. «Кого це її?» питаєте ви. Жоден не каже, обидва червоніють." },
+          "bad": { "en": "Both turn to shout at you at once, the log sways, and they nearly go in together. Somehow that is your fault now.", "uk": "Обидва водночас обертаються на вас кричати, колода хитається, і вони мало не падають разом. Тепер це чомусь ваша провина." }
+        },
+        {
+          "label": { "en": "Study the far bank", "uk": "Придивитися до того берега" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "A hazel bush on the far bank is shaking in a way bushes do not, and through the leaves shows a corner of a red kerchief.", "uk": "Ліщиновий кущ на тому березі трясеться так, як кущі не трясуться, а крізь листя видно ріжок червоної хустки." },
+          "bad": { "en": "You see willows, nettles and a heron, and the heron sees you. The lads catch you staring past them and take offence.", "uk": "Ви бачите верби, кропиву й чаплю, а чапля бачить вас. Парубки помічають, що ви дивитеся повз них, і ображаються." }
+        },
+        { "label": { "en": "Wade across further down", "uk": "Перебрести нижче за течією" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The lads are tiring. The thin one's knees shake, the broad one's face has gone the colour of a beet. In the middle, under their feet, the log has begun to creak. The tinker's donkey brays as if it knows something.",
+        "uk": "Парубки втомлюються. У худого трусяться коліна, у широкого обличчя вже кольору буряка. Посередині, під їхніми ногами, колода почала рипіти. Лудильників віслюк реве, наче щось знає."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl under the bank and look at the log", "uk": "Злізти під берег і роздивитися колоду" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "There is a split along the underside, right below them, and it is opening. They have not long before they both go in together.", "uk": "Знизу вздовж колоди тріщина, якраз під ними, і вона розходиться. Ще трохи, і вони впадуть обидва разом." },
+          "bad": { "en": "The bank is mud, and you slide into the shallows to the knees. The lads, delighted, say at least somebody has fallen in.", "uk": "Берег глинистий, і ви з'їжджаєте на мілину по коліна. Парубки радіють: хоч хтось та впав." }
+        },
+        {
+          "label": { "en": "Slip round to the bushes on the far bank", "uk": "Тихо обійти до кущів на тому березі" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "A girl sits in the hazel, cracking roasted seeds. She told them she would wed whoever stays dry. She likes them both, she says, and she has never had such fun.", "uk": "У ліщині сидить дівчина й лузає смажене насіння. Вона сказала, що піде за того, хто не замочиться. Обидва їй до вподоби, каже вона, і так весело їй ще зроду не було." },
+          "bad": { "en": "A branch cracks under your boot. The bush goes still, then something red slips deeper into the green and is gone.", "uk": "Під чоботом тріщить гілка. Кущ завмирає, а тоді щось червоне пірнає глибше в зелень і зникає." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On the far bank the hazel parts and a girl in a red kerchief stands up to see better, a seed husk on her lip. The lads see her and stiffen like posts. Under them the log gives a long crack. Whatever happens, it happens now.",
+      "uk": "На тому березі ліщина розступається, і дівчина в червоній хустці зводиться, щоб краще бачити, з лушпинкою на губі. Парубки помічають її й застигають, як стовпи. Під ними колода протяжно тріщить. Що буде, те буде зараз."
+    },
+    "options": [
+      { "label": { "en": "Get the girl to choose before the log does", "uk": "Змусити дівчину вибрати раніше, ніж вибере колода" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Haul both lads back to the near bank", "uk": "Витягти обох парубків на цей берег" }, "kind": "safe" },
+      { "label": { "en": "Take a coin from each to judge for him", "uk": "Узяти з кожного монету, щоб розсудити на його користь" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "Red as her kerchief, she says she will take the one with the sense to step back first. Both leap backwards at once, onto opposite banks, and nobody is wet. She has to think again and seems to like that too. The tinker crosses at last and pays you for the road.",
+      "uk": "Червона, як її хустка, вона каже, що візьме того, кому стане розуму першим відступити. Обидва відскакують водночас, кожен на свій берег, і ніхто не замочився. Їй доведеться думати далі, і це їй, здається, теж до смаку. Лудильник нарешті переходить і платить вам за дорогу."
+    },
+    "part": {
+      "en": "Both lads end up on dry ground, furious, and nothing is decided. The tinker leads his donkey over and spares you a coin or two for the help. From the far bank the girl calls that they can try again tomorrow.",
+      "uk": "Обидва парубки опиняються на сухому, люті, і нічого не вирішено. Лудильник переводить віслюка й дає вам дещицю за клопіт. З того берега дівчина гукає, що завтра можна спробувати ще раз."
+    },
+    "fail": {
+      "en": "The log splits with a bang and both lads go into the stream together, waist deep and roaring. The girl laughs so hard that she falls out of the hazel. The tinker wades across, swearing, and pays nobody.",
+      "uk": "Колода з тріском лускає, і обидва парубки разом гепаються в струмок, по пояс, і ревуть. Дівчина так регоче, що випадає з ліщини. Лудильник бреде через воду, лається й нікому нічого не платить."
+    },
+    "dark": {
+      "en": "Each lad slips you a coin and you call it for the broad one. The thin one goes in with a splash. The girl climbs out of the hazel and says she will marry no man who needs a judge, and walks off with both their hearts and the rest of the seeds.",
+      "uk": "Кожен парубок тицяє вам монету, і ви присуджуєте перемогу широкому. Худий плюхається у воду. Дівчина вилазить із ліщини, каже, що не піде за того, кому потрібен суддя, і йде собі з обома їхніми серцями й рештою насіння."
+    },
+    "refused": {
+      "en": "You wade across below the bend with wet boots. Behind you the donkey brays, and somewhere in the bushes somebody is laughing.",
+      "uk": "Ви переходите вбрід нижче за вигином і мочите чоботи. Позаду реве віслюк, а десь у кущах хтось сміється."
+    }
+  }
+}

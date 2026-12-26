@@ -1,0 +1,145 @@
+{
+  "id": "the-giants-bones",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "A giant in the well pit", "uk": "Велетень у ямі під криницю" },
+  "asker": { "en": "A digger with clay to the knees", "uk": "Землекоп, по коліна в глині" },
+  "trouble": {
+    "en": "We were digging a well and hit bones, huge ones, a giant's for sure. People come from all around to pay a coin and look. Now a scholar wants to buy the lot, cheap, and half the village wants to sell. Stay and help us bargain.",
+    "uk": "Ми копали криницю й наткнулися на кістки, величезні, не інакше як велетня. Люди звідусіль ідуть подивитися за монету. А тепер учений хоче купити все гуртом, задешево, і пів села готове продати. Лишіться, допоможіть нам поторгуватися."
+  },
+  "truth": {
+    "en": "The bones are an old beast's, a giant ox of the old times. The coins pay for a new well. The scholar is honest, but his patron means to sell the bones in the town, as a giant, for ten times what he offers.",
+    "uk": "Кістки належать давньому звірові, велетенському турові прадавніх часів. Гроші йдуть на нову криницю. Учений чесний, але його покровитель збирається продати кістки в місті, як велетневі, удесятеро дорожче, ніж пропонує."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "By a half-dug well, in a pit roped off with twine, bones lie under a sheet: a skull as long as a cart bed, ribs like barrel staves. A painted board says “giant”. A girl takes a coin a head at the rope, and folk from three villages queue to look. The diggers stand about, proud, muddy and a little afraid of what they have found.",
+        "uk": "Біля недокопаної криниці, у ямі, обгородженій шпагатом, під рядниною лежать кістки: череп завдовжки з полудрабок, ребра, мов бондарські клепки. На мальованій дошці написано «велетень». Дівчина бере біля мотузки по монеті з голови, а люди з трьох сіл стоять у черзі, щоб подивитися. Землекопи тупцяють поруч, горді, замурзані й трохи налякані своєю знахідкою."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the bones over as a hunter would", "uk": "Оглянути кістки оком мисливця" },
+          "approach": "bestiary", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "No giant. The skull has horn cores as thick as your arm. It was a beast, an ox the size of a hut, from long before anyone's great-grandmother.", "uk": "Ніякий не велетень. На черепі основи рогів завтовшки з вашу руку. Це був звір, тур завбільшки з хату, ще задовго до чиїхось прабабусь." },
+          "bad": { "en": "You are so taken with the ribs that you tread on the skull's nose. The girl at the rope charges you for a second look.", "uk": "Ви так задивилися на ребра, що наступили черепові на ніс. Дівчина біля мотузки бере з вас плату ще за один погляд." }
+        },
+        {
+          "label": { "en": "Count what the looking brings in", "uk": "Порахувати, скільки приносять оглядини" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "A coin a head, and a good queue every day. It all goes into a pot for a new well, since this one is now full of bones.", "uk": "Монета з голови й щодня добра черга. Усе йде в горщик на нову криницю, бо ця тепер повна кісток." }
+        },
+        { "label": { "en": "Say bones are for dogs and scholars, and go", "uk": "Сказати, що кістки для собак і вчених, і піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the pit the village argues. The young want to sell before the crowds get bored. The old want to charge until the well is paid for. A grandmother says the giant should be buried properly, with a priest. Everybody turns to you, since strangers know about such things.",
+        "uk": "Біля ями сперечається все село. Молоді хочуть продати, поки людям не набридло ходити. Старі хочуть брати плату, доки не збереться на криницю. Якась бабця каже, що велетня треба поховати як слід, зі священником. Усі обертаються до вас, бо чужі ж на таких речах знаються."
+      },
+      "options": [
+        {
+          "label": { "en": "Work out what the looking will fetch", "uk": "Прикинути, скільки ще дадуть оглядини" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "A coin a head, fewer heads each week. By your count the well is paid for before the crowds dry up, so long as nobody gets greedy.", "uk": "Монета з голови, а голів щотижня менше. За вашим підрахунком, на криницю вистачить, перш ніж люди перестануть ходити, якщо тільки ніхто не зажадібничає." },
+          "bad": { "en": "Your sums and the old men's sums come out different, and now the argument is about counting.", "uk": "Ваші рахунки й рахунки старих не сходяться, і тепер суперечка вже про те, хто як лічить." }
+        },
+        {
+          "label": { "en": "Ask the grandmother why she wants it buried", "uk": "Спитати бабцю, чому вона хоче поховати" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "Bones in the open bring bad luck, she says. And the noise. She lives right next to the pit, and the queue leans on her fence.", "uk": "Кістки під небом на лихо, каже вона. І ще галас. Вона живе якраз біля ями, а черга спирається на її тин." },
+          "bad": { "en": "She hears that you want the giant dug up and sold. Now she is against you too, and she is louder than the young.", "uk": "Їй здається, що ви хочете велетня вирити й продати. Тепер вона й проти вас, а голос у неї гучніший, ніж у молодих." }
+        },
+        {
+          "label": { "en": "Tell them it is a beast, not a giant", "uk": "Сказати, що це звір, а не велетень" },
+          "stake": "time", "gives": "won", "needs": "clue",
+          "good": { "en": "The diggers are disappointed for exactly as long as it takes to see the queue is no shorter. A beast, they decide, is just as good for a coin.", "uk": "Землекопи засмучуються рівно доти, доки не бачать, що черга не коротшає. Звір, вирішують вони, за монету теж годиться." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The scholar arrives on a mule: a thin man with a measuring tape and a notebook, polite and nervous. He offers a fair-sounding sum for every bone and keeps glancing at a man by the mule, well dressed and bored, who picks his teeth with a straw.",
+        "uk": "Учений приїжджає на мулі: худорлявий чоловік зі стрічкою для мірок і записником, чемний і знервований. За кожну кістку він пропонує суму, що звучить чесно, і раз у раз зиркає на чоловіка біля мула, гарно вбраного й знудьгованого, який длубається в зубах соломинкою."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk bones with the scholar", "uk": "Поговорити з ученим про кістки" },
+          "approach": "lore", "stake": "time", "gives": "ally", "risks": "noticed",
+          "good": { "en": "He knows the beast's old name and is honestly delighted by every rib. The offer isn't his, he admits. His patron sets the price, and his patron is the man by the mule.", "uk": "Він знає давню назву звіра й щиро тішиться кожним ребром. Ціна не його, зізнається він. Ціну призначає покровитель, а покровитель отой, біля мула." },
+          "bad": { "en": "He corrects you so often, and so kindly, that the diggers stop listening to either of you.", "uk": "Він виправляє вас так часто й так лагідно, що землекопи перестають слухати вас обох." }
+        },
+        {
+          "label": { "en": "Chat with the bored man by the mule", "uk": "Побалакати зі знудьгованим біля мула" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "Bored men boast. The rich in the town will pay a fortune to hang a giant's skull over the fire, he says, and he'll see to it that it stays a giant.", "uk": "Знудьговані люблять похвалитися. Багатії в місті віддадуть цілий статок, щоб повісити череп велетня над коминком, каже він, і вже він подбає, щоб череп лишився велетневим." },
+          "bad": { "en": "He looks you up and down, decides you are not worth talking to, and goes back to his straw.", "uk": "Він міряє вас поглядом, вирішує, що з вами нема про що говорити, і вертається до своєї соломинки." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Now that you are friends, the man by the mule offers you a share if you talk the diggers into selling at the scholar's price before the day is out. He names the share. It is more than the diggers' pot holds.",
+        "uk": "Тепер, коли ви вже наче приятелі, чоловік біля мула пропонує вам частку, якщо ви ще сьогодні вмовите землекопів продати за ціною вченого. Він називає частку. Це більше, ніж є в горщику землекопів."
+      },
+      "options": [
+        {
+          "label": { "en": "Pretend to agree and learn his real price", "uk": "Удати згоду й вивідати його справжню ціну" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Ten times the offer in the town, he says, more if the skull stays whole, and he winks. Now you know exactly what the bones are worth.", "uk": "У місті вдесятеро більше, каже він, а як череп буде цілий, то й ще більше, і підморгує. Тепер ви точно знаєте, скільки варті кістки." },
+          "bad": { "en": "You agree a little too fast. He smiles, says he'll think it over, and from then on talks to the young diggers himself.", "uk": "Ви погоджуєтеся трохи заквапно. Він усміхається, каже, що подумає, і відтоді говорить із молодими землекопами сам." }
+        },
+        {
+          "label": { "en": "Turn him down to his face", "uk": "Відмовити йому просто в очі" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He shrugs, the way men do who have other ways, and goes off to talk to the young diggers alone.", "uk": "Він знизує плечима, як ті, хто має й інші способи, і йде говорити з молодими землекопами сам." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The diggers gather at the pit to decide. The scholar waits with his notebook, the man by the mule with his purse, the girl at the rope with her pot of coins. The skull grins at everybody alike.",
+        "uk": "Землекопи збираються біля ями вирішувати. Учений чекає з записником, чоловік біля мула з гаманцем, дівчина біля мотузки з горщиком монет. Череп усім однаково шкірить зуби."
+      },
+      "options": [
+        {
+          "label": { "en": "Speak up for keeping the bones a while longer", "uk": "Сказати слово за те, щоб кістки ще полежали" },
+          "approach": "oratory", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "The old diggers nod, the young grumble but listen, and the grandmother says that a while is not for ever, which is nearly agreement.", "uk": "Старі землекопи кивають, молоді бурчать, але слухають, а бабця каже, що «ще полежали» то не навіки, і це вже майже згода." },
+          "bad": { "en": "The young diggers hear that strangers want the bones kept so that strangers can buy them later. It is not what you said.", "uk": "Молоді землекопи чують, що чужі хочуть притримати кістки, аби потім самим їх купити. Ви казали зовсім не це." }
+        },
+        {
+          "label": { "en": "Get the scholar to say what the bones are worth to learning", "uk": "Хай учений скаже, чого варті кістки для науки" },
+          "stake": "time", "gives": "clue", "needs": "ally",
+          "good": { "en": "Red to the ears, he tells the diggers that there is no other skull like it in any collection he knows, and that his patron knows this perfectly well.", "uk": "Почервонівши аж до вух, він каже землекопам, що такого черепа нема в жодному зібранні, яке він знає, і що його покровитель чудово це знає." }
+        },
+        {
+          "label": { "en": "Keep the man by the mule away from the young diggers", "uk": "Не підпускати чоловіка біля мула до молодих землекопів" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Wherever he goes, one of you is already standing there. After a while he stops going anywhere and leans on the mule.", "uk": "Хоч куди він піде, а там уже стоїть хтось із вас. Згодом він нікуди більше не ходить і спирається на мула." },
+          "bad": { "en": "He steps on your foot, quite by accident, with a heel made for it, and talks to the young diggers over your shoulder.", "uk": "Він наступає вам на ногу, зовсім ненавмисне, підбором, ніби для того й зробленим, і говорить із молодими через ваше плече." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bones under their sheet, the diggers around them, the scholar with his tape and the man by the mule with his purse. The village will sell, or keep, or argue until the bones crumble. Whatever you say now will tip it.",
+      "uk": "Кістки під рядниною, землекопи довкола, учений зі стрічкою, а чоловік біля мула з гаманцем. Село або продасть, або залишить, або сваритиметься, поки кістки не розсипляться. Що ви зараз скажете, те й переважить."
+    },
+    "options": [
+      { "label": { "en": "Haggle the man by the mule up to a fair price", "uk": "Виторгувати в чоловіка біля мула чесну ціну" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Let the village keep the bones and the coin at the rope", "uk": "Хай село лишить кістки собі й далі бере плату за огляд" }, "kind": "safe" },
+      { "label": { "en": "Help the man by the mule buy them cheap, for a cut", "uk": "Допомогти чоловікові біля мула купити задешево, за частку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The man by the mule pays a price that makes the old diggers sit down, and the scholar is allowed to measure every bone first and write the village into his book. The new well will be lined with stone. The diggers pay you out of the first purse.", "uk": "Чоловік біля мула платить таку ціну, що старі землекопи аж сідають, а вченому дозволяють спершу обміряти кожну кістку й записати село до своєї книги. Нову криницю обкладуть каменем. Землекопи платять вам із першого ж гаманця." },
+    "part": { "en": "The bones stay in the pit under their sheet, and the girl keeps taking coins at the rope. The well will be paid for, slowly. The scholar leaves with his drawings and the man by the mule with his purse, and the diggers give you a little out of the pot.", "uk": "Кістки лишаються в ямі під рядниною, а дівчина й далі бере монети біля мотузки. Криницю буде за що викопати, хоч і не швидко. Учений їде зі своїми замальовками, чоловік біля мула зі своїм гаманцем, а землекопи дають вам трохи з горщика." },
+    "fail": { "en": "The haggling turns to shouting, the man by the mule walks off, and the scholar goes after him, apologising. Then a cart backs into the pit and breaks the skull in two. The diggers blame the strangers, which is to say you.", "uk": "Торг переходить у крик, чоловік біля мула йде геть, а вчений за ним, перепрошуючи. Тоді віз задом в'їжджає в яму й розколює череп надвоє. Землекопи винуватять чужих, тобто вас." },
+    "dark": { "en": "The man by the mule buys the bones at the scholar's price and slips you your share behind the mule. The diggers will dig their well with wooden props for years. When they hear what a giant fetched in the town, they will remember your faces.", "uk": "Чоловік біля мула купує кістки за ціною вченого й за мулом тицяє вам вашу частку. Землекопи ще роками копатимуть криницю з дерев'яними підпорами. А коли почують, скільки дали за велетня в місті, то згадають ваші обличчя." },
+    "refused": { "en": "Behind you the girl at the rope calls out the price again, and the queue shuffles forward to look at a giant.", "uk": "За вашою спиною дівчина біля мотузки знову вигукує ціну, і черга посувається вперед, щоб подивитися на велетня." }
+  }
+}

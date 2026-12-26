@@ -1,0 +1,81 @@
+{
+  "id": "the-sign-on-the-well",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Bad water, says the board", "uk": "Вода погана, каже дошка" },
+  "asker": { "en": "A carter with an empty flask", "uk": "Візник із порожньою флягою" },
+  "trouble": {
+    "en": "There's a fine stone well by the road with a board nailed over it: “Bad water. Do not drink.” So I don't. The inn up the hill sells beer, at a price. I've sat here an hour deciding how thirsty I am. Is that water bad or isn't it?",
+    "uk": "Ось біля дороги гарна кам'яна криниця, а над нею прибита дошка: «Вода погана. Не пити». То я й не п'ю. Корчма на пагорбі продає пиво, і недешево. Я вже годину сиджу й вирішую, наскільки мені хочеться пити. Погана та вода чи ні?"
+  },
+  "truth": {
+    "en": "The water is fine. The innkeeper up the hill nailed the board there so travellers buy his beer, and he brews that beer from this very well, hauling the water up by night.",
+    "uk": "Вода добра. Дошку прибив корчмар із пагорба, щоб подорожні купували його пиво, а варить він те пиво з води цієї самої криниці: вночі возить її до себе нагору."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The well has a stone rim, a bucket on a chain and a board with red letters: bad water. The grass around is trampled: people come, read and trudge up the hill. The bucket, you notice, is wet, and the chain has been oiled not long ago.",
+        "uk": "У криниці кам'яний цямрин, відро на ланцюгу й дошка з червоними літерами: вода погана. Трава довкола витоптана: люди підходять, читають і чвалають на пагорб. Відро, помічаєте ви, мокре, а ланцюг змащували недавно."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw a bucket and smell the water", "uk": "Витягти відро й понюхати воду" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "Cold, clear, a faint taste of stone. No green, no smell. A frog in the bucket looks in the best of health. If this water is bad, so is every well you have ever drunk from.", "uk": "Холодна, прозора, ледь віддає каменем. Ні зелені, ні запаху. Жаба у відрі має чудовий вигляд. Якщо ця вода погана, то погана й у кожній криниці, з якої ви колись пили." },
+          "bad": { "en": "You lean in too far, and the chain catches you under the chin. The water looks fine. Your chin does not.", "uk": "Ви надто перехиляєтеся, і ланцюг б'є вас під підборіддя. Вода начебто добра. Підборіддя вже ні." }
+        },
+        {
+          "label": { "en": "Look the board over", "uk": "Оглянути дошку" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "The board is a stave off a barrel, still curved. The red paint is the very red of the inn's sign up the hill, which you can see from here if you squint.", "uk": "Дошка виявляється клепкою з бочки, ще вигнутою. Червона фарба точнісінько того кольору, що й вивіска корчми на пагорбі, яку звідси видно, як примружитися." },
+          "bad": { "en": "It is a board. Red letters, a bit crooked. You read it four times, and it still says bad water.", "uk": "Дошка як дошка. Червоні літери, трохи криві. Ви перечитуєте її вчетверте, а там і далі написано, що вода погана." }
+        },
+        { "label": { "en": "Share your own flask and go on", "uk": "Поділитися своєю флягою й рушити далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Up the hill stands the inn: a pleasant porch, cool beer, a price twice what it should be. The innkeeper is jolly and asks about the road. Behind the inn stand a cart and a row of barrels, and the cart's wheels are white with the same chalky dust as the road down by the well.",
+        "uk": "На пагорбі корчма: гарний ґанок, холодне пиво, ціна вдвічі вища, ніж годилося б. Корчмар веселий і розпитує про дорогу. За корчмою стоять віз і ряд бочок, а колеса воза білі від того самого крейдяного пилу, що й дорога внизу біля криниці."
+      },
+      "options": [
+        {
+          "label": { "en": "Order a beer and ask about the well", "uk": "Замовити пива й спитати про криницю" },
+          "stake": "coins", "gives": "heard",
+          "good": { "en": "He shakes his head sadly: a dead cat, long ago, nobody has drunk there since. Then he fills your mug again, and his eyes slide to the window that looks down the hill.", "uk": "Він сумно хитає головою: дохлий кіт, давно, відтоді ніхто там не п'є. Тоді доливає вам кухоль, а очі його ковзають до вікна, з якого видно схил." }
+        },
+        {
+          "label": { "en": "Look into the barrels behind the inn", "uk": "Зазирнути в бочки за корчмою" },
+          "approach": "thievery", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "The barrels are still wet inside, and in one of them swims a frog, a very healthy one, just like the frogs that live in wells.", "uk": "Бочки всередині ще мокрі, а в одній плаває жаба, дуже здорова, достоту як ті, що живуть у криницях." },
+          "bad": { "en": "A kitchen boy finds you with your head in a barrel and runs for the innkeeper, who is very jolly about it and keeps an eye on you after.", "uk": "Кухарчук застає вас із головою в бочці й біжить по корчмаря, а той дуже весело це сприймає і відтоді не спускає з вас очей." }
+        },
+        {
+          "label": { "en": "Taste the beer like a brewer", "uk": "Скуштувати пиво, як пивовар" },
+          "approach": "herbalism", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Under the hops there is a cold taste of stone. Whatever else the innkeeper puts in his beer, he brews it with well water, and from a good well.", "uk": "Під хмелем холодний присмак каменю. Хоч би що ще корчмар клав у пиво, варить він його на криничній воді, і з доброї криниці." },
+          "bad": { "en": "You taste it slowly, like a brewer, then quickly, then order another to be sure. You are no surer, only merrier.", "uk": "Ви куштуєте повільно, як пивовар, тоді швидше, тоді замовляєте ще, для певності. Певності не додається, тільки веселощів." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Down at the well thirsty travellers are reading the board: a pedlar, two carters, a woman with a goat. The innkeeper has come down too, as he does, to tell the tale of the dead cat and point the way to his porch. Behind him stands his cart, with empty barrels and a bucket on a rope.",
+      "uk": "Унизу біля криниці спраглі подорожні читають дошку: рознощик, двоє візників, жінка з козою. Корчмар теж спустився, як завжди, щоб розповісти про дохлого кота й показати дорогу до свого ґанку. Позаду нього стоїть його віз із порожніми бочками й відром на мотузці."
+    },
+    "options": [
+      { "label": { "en": "Drink from the well before everyone and say why", "uk": "Напитися з криниці при всіх і пояснити чому" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Pull the board down and leave it at that", "uk": "Зірвати дошку, та й по всьому" }, "kind": "safe" },
+      { "label": { "en": "Sell the innkeeper your silence", "uk": "Продати корчмареві своє мовчання" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You drain a bucket in front of them all and ask for another. The carters laugh, the woman lets her goat drink, and someone asks the innkeeper loudly what he fills those barrels with, then. The board goes into the ditch, letters down. Your carter pays you and fills his flask twice.", "uk": "Ви при всіх випиваєте відро до дна й просите ще. Візники регочуть, жінка напуває козу, а хтось голосно питає корчмаря, чим це він тоді наповнює свої бочки. Дошка летить у рів, літерами донизу. Ваш візник вам платить і двічі наповнює флягу." },
+    "part": { "en": "The board comes down and goes into the ditch. Some travellers drink, some still believe in the cat, and the innkeeper keeps a jolly face and a hard eye. Your carter drinks his fill and pays you a little.", "uk": "Дошку зривають і кидають у рів. Дехто з подорожніх п'є, дехто й далі вірить у кота, а корчмар тримає веселе обличчя й колючий погляд. Ваш візник напивається досхочу й дає вам трохи грошей." },
+    "fail": { "en": "You drink, and a frog jumps out of the bucket into your face. You splutter, the woman shrieks, and the innkeeper says sadly that he did warn you. The travellers go up the hill to his porch, and your carter goes with them.", "uk": "Ви п'єте, і з відра вам в обличчя вистрибує жаба. Ви пирхаєте, жінка верещить, а корчмар сумно каже, що він же попереджав. Подорожні йдуть на пагорб до його ґанку, і ваш візник із ними." },
+    "dark": { "en": "The innkeeper pays well for friends who keep quiet about his barrels. Your carter, still thirsty, trudges up the hill with the rest and pays for his beer. Travellers on this road will tell, later, who stood by that board and said nothing.", "uk": "Корчмар щедро платить друзям, які мовчать про його бочки. Ваш візник, так і не напившись, разом з іншими чвалає на пагорб і платить за пиво. Згодом подорожні на цій дорозі розповідатимуть, хто стояв біля тієї дошки й мовчав." },
+    "refused": { "en": "As you walk off, you look back. A pedlar reads the board, sighs and starts up the hill. Down in the well something croaks, in very good health.", "uk": "Відходячи, ви озираєтеся. Рознощик читає дошку, зітхає й рушає на пагорб. А в криниці щось кумкає, і дуже бадьоро." }
+  }
+}

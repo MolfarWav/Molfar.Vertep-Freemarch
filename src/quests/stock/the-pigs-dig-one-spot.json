@@ -1,0 +1,75 @@
+{
+  "id": "the-pigs-dig-one-spot",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The pigs' favourite corner", "uk": "Улюблений куток свиней" },
+  "asker": { "en": "A young swineherd", "uk": "Молодий свинопас" },
+  "trouble": {
+    "en": "Every day the village pigs dig up the same corner of the common. The elder says I am lazy and let them. I drive them off, they go back. One more day, he says, and he'll find a swineherd who can herd. Find out why they love that spot.",
+    "uk": "Щодня сільські свині риють той самий куток толоки, завжди той самий. Староста каже, що я ледар і їм потураю. Я їх відганяю, вони вертаються. Ще день, каже він, і знайде свинопаса, який уміє пасти. Дізнайтеся, чого їх туди так тягне."
+  },
+  "truth": {
+    "en": "Truffles grow under the oaks in that corner. The elder knows: he has sold them in town for years, by weight, and the pigs are digging up his secret along with the turf.",
+    "uk": "У тому кутку під дубами ростуть трюфелі. Староста знає: він роками продає їх у місті на вагу, а свині разом із дерниною розкопують і його таємницю."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The corner lies under three old oaks and looks as if someone had ploughed it with a fork. The pigs stand in a row along its edge, quivering, snouts working. The swineherd hangs on to the old sow's ear. Someone has patched the holes with turf, neatly, and the pigs have dug it up again.",
+        "uk": "Куток лежить під трьома старими дубами й має такий вигляд, ніби його орали вилами. Свині стоять рядком на краю, тремтять і ворушать п'ятачками. Свинопас висить на вусі старої льохи. Хтось акуратно залатав ями дерном, і свині розрили його знову."
+      },
+      "options": [
+        {
+          "label": { "en": "Let the old sow dig and see what she finds", "uk": "Дати старій льосі рити й подивитися, що вона знайде" },
+          "approach": "taming", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "She roots like a ploughshare and comes up chewing something black and knobbly that smells of cellars and money. The swineherd says it is a rotten potato. It is not.", "uk": "Вона оре рилом, як лемешем, і виринає, жуючи щось чорне й горбкувате, що пахне льохом і грошима. Свинопас каже, що то гнила картоплина. Але то не картопля." },
+          "bad": { "en": "She digs, and you hold on to her ear as he did. She drags you the length of the corner before she lets go.", "uk": "Вона риє, а ви тримаєте її за вухо, як і він. Вона тягне вас через увесь куток, перш ніж відпустити." }
+        },
+        {
+          "label": { "en": "Ask around who patches the turf", "uk": "Розпитати, хто латає дерн" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "A boy with a goat says the elder comes here at first light with a basket and a little rake, “to see to the common”. He sees to it with his nose very close to the ground.", "uk": "Хлопчик із козою каже, що староста ходить сюди вдосвіта з кошиком і граблями, «доглядати толоку». Доглядає він її, носом мало не торкаючись землі." }
+        },
+        { "label": { "en": "Advise a fence and go on your way", "uk": "Порадити поставити тин і рушити далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At dusk the elder himself comes to the corner with a basket under a cloth. He looks at the dug turf and swears under his breath, then picks something out of the mud, wipes it on his sleeve and slips it under the cloth. Then he sees you, and smiles a great deal.",
+        "uk": "Смеркає, і до кутка приходить сам староста з кошиком під полотниною. Він дивиться на розриту дернину й тихо лається, тоді щось підбирає з болота, витирає об рукав і ховає під полотнину. А тоді помічає вас і широко всміхається."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer to carry his basket", "uk": "Запропонувати понести його кошик" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Under the cloth, wrapped in moss, lie a dozen black knobs that smell of cellars. A town cook's mark is burnt into the handle. The elder takes the basket back quite fast.", "uk": "Під полотниною лежить з десяток чорних грудок, загорнутих у мох, і пахнуть вони льохом. На ручці випалено знак міського кухаря. Староста забирає кошик дуже швидко." },
+          "bad": { "en": "He holds the basket like a baby and goes home the long way round. By morning the whole village knows the strangers were after the elder's basket.", "uk": "Він тримає кошик, мов немовля, і йде додому манівцями. До ранку все село знає, що чужинці зазіхали на старостин кошик." }
+        },
+        {
+          "label": { "en": "Ask what such black lumps fetch in town", "uk": "Спитати, почім такі чорні грудки в місті" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "He goes very still, then names a price in a whisper: the cooks pay silver for them by weight. Nobody here knows what they are, he adds, so why trouble the village with it?", "uk": "Він завмирає, а тоді пошепки називає ціну: кухарі платять за них сріблом на вагу. Тут ніхто не знає, що це таке, додає він, то навіщо морочити цим село?" },
+          "bad": { "en": "He says they are for his stomach and walks off with great dignity, the basket held behind his back.", "uk": "Він каже, що це для шлунка, і з великою гідністю йде геть, тримаючи кошик за спиною." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The swineherd's last day: the elder has called the village to the corner to see the damage. The holes are plain to see, and in one of them lies a black, knobbly lump. The elder steps on it, too late: a carter who has been to town laughs aloud. Those, he says, the cooks there buy for their weight in silver.",
+      "uk": "Останній день свинопаса: староста скликав село до кутка подивитися на шкоду. Ями видно всім, а в одній лежить чорна горбкувата грудка. Староста наступає на неї, та запізно: візник, який бував у місті, голосно регоче. Такі, каже він, тамтешні кухарі купують на вагу срібла."
+    },
+    "options": [
+      { "label": { "en": "Tell the village what grows under its oaks", "uk": "Розповісти селу, що росте під його дубами" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Fence the corner off and save the boy's post", "uk": "Обгородити куток і врятувати хлопцеві посаду" }, "kind": "safe" },
+      { "label": { "en": "Promise the elder your silence for a share", "uk": "Пообіцяти старості мовчати за частку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The whole village listens, and the elder takes a long time explaining how long he has been seeing to the common. In the end the corner is the village's: the swineherd's pigs root out the black lumps, the elder takes them to the cook in town, since he knows the way, and the silver goes into the common box. The swineherd keeps his post and pays you, grinning.", "uk": "Село вислуховує все, і староста довго пояснює, як довго він доглядав толоку. Зрештою куток стає громадським: свині свинопаса вишукують чорні грудки, староста возить їх кухареві в місто, бо дорогу знає, а срібло йде до громадської скрині. Свинопас лишається на посаді й платить вам, шкірячи зуби." },
+    "part": { "en": "The corner is fenced with wattle, the pigs sulk, and the swineherd keeps his place. What grows under the oaks stays half a secret: the carter tells his friends, the elder tells nobody. The swineherd pays you a little: it is all he has.", "uk": "Куток обгороджують лозою, свині дмуться, а свинопас лишається на місці. Що росте під дубами, лишається напівтаємницею: візник розповідає приятелям, староста нікому. Свинопас платить вам трохи, бо більше в нього немає." },
+    "fail": { "en": "The elder talks faster than you do: ruined turf, a lazy swineherd, strangers telling tales about mushrooms. By evening the boy has lost his post, and at dusk the elder, very calm, is out under the oaks with his little rake.", "uk": "Староста говорить швидше за вас: зіпсована толока, лінивий свинопас, чужинці з байками про гриби. Надвечір хлопець утрачає посаду, а смерком староста, дуже спокійний, уже порпається граблями під дубами." },
+    "dark": { "en": "The elder pays you well to keep quiet, and pays the swineherd nothing: he loses his post anyway, for the look of it. The black lumps go on growing under the oaks, and here you are remembered as the strangers who sold their tongues.", "uk": "Староста щедро платить вам за мовчання, а свинопасові не дає нічого: той однаково втрачає посаду, для годиться. Чорні грудки й далі ростуть під дубами, а тут вас пам'ятатимуть як чужинців, що продали язика." },
+    "refused": { "en": "As you leave, the pigs break through the hedge in a line and run for the oaks. Someone shouts for the swineherd.", "uk": "Коли ви вже йдете, свині рядком проломлюють живопліт і мчать до дубів. Хтось гукає свинопаса." }
+  }
+}

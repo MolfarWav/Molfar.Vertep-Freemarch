@@ -1,0 +1,96 @@
+{
+  "id": "the-boy-who-counts-carts",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A notch for every wheel", "uk": "Карб на кожного воза" },
+  "asker": { "en": "A grain carter with a whip", "uk": "Хлібний візник із батогом" },
+  "trouble": {
+    "en": "There is a boy on the milestone at the crossroads cutting a notch every time a cart goes by. Since first light! Robbers keep lookouts like that, everybody knows it. We will not drive on until someone gets the truth out of him.",
+    "uk": "На перехресті на верстовому стовпі сидить хлопчак і щоразу, як проїде віз, робить карб на паличці. Від самого світанку! Розбійники таких вивідачів і садять, це всі знають. Ми далі не рушимо, поки хтось не витрусить із нього правду."
+  },
+  "truth": {
+    "en": "A merchant pays the boy a copper a day to count the traffic, to learn whether an inn here would pay. The boy swore to tell nobody why or for whom, so the field's owner will not raise his price.",
+    "uk": "Один купець платить хлопцеві мідяка на день, щоб той лічив подорожніх: хоче знати, чи окупиться тут заїзд. Хлопець побожився нікому не казати ні навіщо, ні для кого, щоб власник поля не підняв ціни."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Three grain carts stand short of the crossroads, and their drivers stand in front of them with whips. On the milestone sits a boy of about ten with a knife and a hazel stick. When you walk up, he looks you over and cuts one more notch, a short one.",
+        "uk": "Три вози з зерном зупинилися, не доїхавши до перехрестя, а візники стоять перед ними з батогами. На верстовому стовпі сидить хлопчина років десяти з ножиком і ліщиновою паличкою. Коли ви підходите, він зміряє вас поглядом і робить ще один карб, коротенький."
+      },
+      "options": [
+        {
+          "label": { "en": "Get a good look at the stick", "uk": "Добре роздивитися паличку" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "There are three sticks, not one. Long notches for carts, short ones for walkers, crosses for riders. A lookout would hardly bother with walkers.", "uk": "Паличок не одна, а три. Довгі карби на вози, короткі на пішоходів, хрестики на вершників. Навряд чи вивідач морочився б із пішими." },
+          "bad": { "en": "The boy sees you staring and stuffs the sticks into his shirt. “There,” says the carter. “He is hiding it.”", "uk": "Хлопець помічає, що ви витріщаєтеся, і ховає палички за пазуху. «Ось бачите, ховає», каже візник." }
+        },
+        {
+          "label": { "en": "Calm the carters before they use the whips", "uk": "Вгамувати візників, поки не пустили батоги в хід" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "The whips go back over shoulders. The eldest carter agrees that a boy of ten can wait to be flogged until he has been asked something.", "uk": "Батоги повертаються на плечі. Найстарший візник погоджується, що десятилітнього можна спершу про щось спитати, а тоді вже шмагати." },
+          "bad": { "en": "The carters decide that you speak very much like the robbers' own man, and now they watch you as well.", "uk": "Візники вирішують, що говорите ви достоту як розбійницький посіпака, і тепер пильнують і вас." }
+        },
+        { "label": { "en": "Go round by the field, it is no affair of yours", "uk": "Обійти полем, це не ваш клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boy will talk about anything but the sticks: his mother's goats, his new knife, a dog he once had. In his bundle are bread, an onion and one bright new copper. He says he gave his word. A robber's word, says the carter.",
+        "uk": "Хлопець ладен говорити про що завгодно, тільки не про палички: про материних кіз, про новий ножик, про собаку, якого колись мав. У його вузлику хліб, цибулина й один новенький блискучий мідяк. Він каже, що дав слово. Розбійницьке слово, каже візник."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise not to ask for whom, only whether it harms", "uk": "Пообіцяти не питати, для кого, а тільки чи на шкоду" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He thinks it over hard and says: it is for something to be built, not for something to be taken. Then he shuts his mouth like a box.", "uk": "Він довго думає й нарешті каже: це для того, що збудують, а не для того, що заберуть. Тоді стуляє рота, як скриньку." },
+          "bad": { "en": "His lip starts to shake and he looks at his feet. The carters nod to each other: a guilty boy if ever they saw one.", "uk": "У нього тремтить губа, і він утуплюється собі в ноги. Візники перезираються: якщо це не винуватий, то хто тоді." }
+        },
+        {
+          "label": { "en": "Sit on the milestone and count with him", "uk": "Сісти на стовп і лічити разом із ним" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "You notch the next cart, and he corrects you: a cart with two horses is still one notch. He counts sheep too, very seriously, in a corner of the stick.", "uk": "Ви робите карб на наступного воза, а він виправляє: віз із парою коней однаково один карб. Овець він теж лічить, дуже поважно, в кутку палички." }
+        },
+        {
+          "label": { "en": "Walk round the field by the crossroads", "uk": "Обійти поле біля перехрестя" },
+          "approach": "scouting", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "In the grass at the corner stand fresh pegs with string between them, in the square shape of a house and a yard. Someone has been measuring.", "uk": "У траві на розі поля стирчать свіжі кілки, між ними натягнуто шворку: виходить квадрат, наче під хату з подвір'ям. Хтось тут міряв." },
+          "bad": { "en": "The field has a ditch hidden in the nettles, and you find it with both knees. All you learn is how nettles feel.", "uk": "У полі під кропивою ховається рівчак, і ви знаходите його обома колінами. Дізнаєтеся тільки, яка на дотик кропива." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The carters' patience is gone. The eldest reaches for the sticks to break them over a wheel. The boy holds them to his chest and says that if they break, the whole day's count is lost and his pay with it, and he still will not say for whom. Everybody looks at you.",
+      "uk": "Терпець у візників урвався. Найстарший простягає руку по палички, щоб переламати їх об колесо. Хлопець притискає їх до грудей і каже: як зламають, то пропаде лік за цілий день, а з ним і платня, а для кого він лічить, однаково не скаже. Усі дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Talk the carters into letting him count", "uk": "Умовити візників дати йому лічити далі" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Keep the boy behind you until the carts are past", "uk": "Тримати хлопця за спиною, доки вози не проїдуть" }, "kind": "safe" },
+      { "label": { "en": "Break the sticks yourselves, for the carters' coin", "uk": "Самим переламати палички за візницькі гроші" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The carters climb back up and drive on, and the boy cuts a long notch for each of them. The eldest throws him a copper and says he will count himself on his way back. The coins they had put by for a fight with robbers go to you instead.",
+      "uk": "Візники вилазять на вози й рушають, а хлопець робить на кожного довгий карб. Найстарший кидає йому мідяка й каже, що на зворотній дорозі полічиться сам. Гроші, які вони відклали на бійку з розбійниками, дістаються вам."
+    },
+    "part": {
+      "en": "The carts roll past with the drivers looking back over their shoulders all the way. The boy keeps his sticks but loses a good hour of counting, and sulks. A carter tosses you a little for keeping the peace.",
+      "uk": "Вози котяться повз, а візники всю дорогу озираються через плече. Палички в хлопця лишилися, та добру годину ліку він проґавив і тепер дметься. Котрийсь візник кидає вам дещицю за те, що обійшлося без бійки."
+    },
+    "fail": {
+      "en": "The sticks snap over the wheel. The boy runs off across the field without a word, and the carters drive on, pleased with themselves, watching every bush for robbers. Nobody pays anybody.",
+      "uk": "Палички тріщать об колесо. Хлопець мовчки тікає полем, а візники, вдоволені собою, їдуть далі й у кожному кущі видивляються розбійників. Ніхто нікому не платить."
+    },
+    "dark": {
+      "en": "You snap the sticks and the carters pay you for it. The boy picks up the halves and walks away. The carters drive on, still watching the bushes for robbers who never come.",
+      "uk": "Ви ламаєте палички, і візники вам за це платять. Хлопець збирає половинки й іде геть. Вози їдуть далі, а візники й досі видивляються в кущах розбійників, яких нема."
+    },
+    "refused": {
+      "en": "You take the field path round the crossroads. Behind you the carts still stand, and the boy, you notice, cuts a short notch for you as well.",
+      "uk": "Ви обходите перехрестя польовою стежкою. Вози позаду так і стоять, а хлопець, ви помічаєте, робить короткий карб і на вас."
+    }
+  }
+}

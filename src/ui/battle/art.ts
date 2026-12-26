@@ -54,7 +54,7 @@ export interface Figure {
 export type Pictures = Record<string, string>;
 export type Fx =
   | { n: number; t0: number; kind: "move"; id: string; from: [number, number]; path?: [number, number][] }
-  | { n: number; t0: number; kind: "hit"; id: string; c: number; r: number; label: string; heal?: boolean; plain?: boolean } // plain: a spell's own effect is the splash
+  | { n: number; t0: number; kind: "hit"; id: string; c: number; r: number; label: string; heal?: boolean; plain?: boolean; row?: number } // plain: a spell's own effect is the splash
   | ({ n: number; t0: number; kind: "spell"; spell: string } & Omit<SpellCast, "id">)
   | { n: number; t0: number; kind: "leave"; id: string; figure: Figure };
 
@@ -262,6 +262,12 @@ export function standeeSvg(x: Figure, size: number, pictures: Pictures) {
     : `<svg width="${size}" height="${size}" viewBox="-24 -32 48 56" aria-hidden="true">${token(x, pictures, true)}</svg>`;
 }
 
+/** The head and shoulders of the figurine a figure stands as, for a round frame; null when it has no painted one. */
+export function bustSvg(x: Figure, pictures: Pictures): string | null {
+  const man = figurine(x, pictures);
+  return man && `<svg viewBox="-13 ${n1(man.top - 1)} 26 26" aria-hidden="true">${man.svg}</svg>`;
+}
+
 const SIL: Record<string, string> = {
   line: `<path d="M-4,-7 H4 L6,10 H-6 Z"/><circle cx="0" cy="-12" r="4.2"/><path d="M-5,-13 Q0,-21 5,-13 Z"/><path d="M8,9 L9,-17" stroke="#2a1d12" stroke-width="1.8"/><path d="M9,-17 Q15,-16 13,-9 L9,-11 Z"/><circle cx="-5" cy="0" r="8" fill="#7c5a34" stroke="#2a1d12" stroke-width="1.6"/><circle cx="-5" cy="0" r="2.2" fill="#e8d9b0"/>`,
   spear: `<path d="M-5,-7 H3 L5,10 H-7 Z"/><circle cx="-1" cy="-12" r="4"/><path d="M-6,-13 H4 L-1,-18 Z"/><path d="M8,11 L8,-18" stroke="#2a1d12" stroke-width="1.8"/><path d="M8,-26 L11,-19 L8,-16 L5,-19 Z"/><path d="M-1,-4 L8,0" stroke="#2a1d12" stroke-width="2.6"/>`,
@@ -327,7 +333,8 @@ const label = (x: Figure) => {
   if (!x.cmd) return "";
   const name = x.name.split(" ")[0];
   const w = Math.max(42, name.length * 6.5 + 8);
-  return `<g transform="translate(0 ${x.beast ? 33 : 27})"><rect x="${-w / 2}" y="-6.5" width="${n1(w)}" height="13" rx="2" fill="#e5c277" stroke="#6b4b12" stroke-width="1"/>${txt(0, 0.5, name, 11, "#2a1d12")}</g>`;
+  const foe = x.side === "them"; // an enemy's name stands on red, ours on gold
+  return `<g transform="translate(0 ${x.beast ? 33 : 27})"><rect x="${-w / 2}" y="-6.5" width="${n1(w)}" height="13" rx="2" fill="${foe ? "#8f2a26" : "#e5c277"}" stroke="${foe ? "#3d0d0b" : "#6b4b12"}" stroke-width="1"/>${txt(0, 0.5, name, 11, foe ? "#fff0dc" : "#2a1d12")}</g>`;
 };
 
 /** A figure alone, as a whole <svg>, for the queue, the card and the tray. */
@@ -458,6 +465,7 @@ export interface Scene {
   conditionNames: { mud: string; holy: string };
   fire?: string[]; // burning cells, drawn whatever the layer toggle says
   layer: boolean;
+  named?: string | null; // the cell whose ground is named: under the mouse, or the last one tapped
   zone: string[] | null; // the deployment zone
   selected: Figure | null;
   moves: string[]; // where the selected figure may walk
@@ -546,28 +554,11 @@ export function sceneSvg(G: Geo, S: Scene) {
     .join("");
   s += `<g pointer-events="none">${order.map((x) => wrap(x, label(x), "")).join("")}`;
 
-  // where the two condition layers are named: the freest spot beside one of their cells
-  if (S.layer) {
-    const named: number[][] = [];
-    for (const kind of ["mud", "holy"] as const) {
-      const cells = S[kind];
-      if (!cells.length) continue;
-      const busy = [...S.figures.map((u) => G.pos(u.c, u.r)), ...Object.keys(S.blockers).map((k) => G.pos(...unkey(k))), ...named];
-      let best: { x: number; y: number; room: number } | null = null;
-      for (const k of cells) {
-        const [cx, cy] = G.pos(...unkey(k));
-        for (const dy of [-24, 24]) {
-          const x = Math.max(40, Math.min(G.w - 40, cx));
-          const y = Math.max(2, Math.min(G.h - 2, cy + dy));
-          const room = Math.min(999, ...busy.map(([bx, by]) => Math.hypot((bx - x) * 0.7, by - y))) - (dy > 0 ? 2 : 0);
-          if (!best || room > best.room) best = { x, y, room };
-        }
-      }
-      if (best) {
-        named.push([best.x, best.y]);
-        s += conditionLabel(kind, n1(best.x), n1(best.y), S.conditionNames[kind]);
-      }
-    }
+  // the ground of one cell is named, the one under the mouse or the last tapped, so no banner lies over the figures
+  const ground = S.layer && S.named ? (["mud", "holy"] as const).find((k) => S[k].includes(S.named!)) : undefined;
+  if (ground) {
+    const [cx, cy] = G.pos(...unkey(S.named!));
+    s += conditionLabel(ground, n1(Math.max(40, Math.min(G.w - 40, cx))), n1(cy + (S.figures.some((u) => `${u.c},${u.r}` === S.named) ? 40 : 4)), S.conditionNames[ground]);
   }
 
   const a = S.actor;
@@ -610,7 +601,7 @@ export function sceneSvg(G: Geo, S: Scene) {
   for (const f of S.fx) {
     if (f.kind !== "hit") continue;
     const [x, y] = G.pos(f.c, f.r);
-    s += `<g transform="translate(${n1(x)} ${n1(y)})" style="--t:${Math.round(f.t0 - S.now)}ms">${hitSvg(f.label, !!f.heal, !!f.plain)}</g>`;
+    s += `<g transform="translate(${n1(x)} ${n1(y - (f.row || 0) * 28)})" style="--t:${Math.round(f.t0 - S.now)}ms">${hitSvg(f.label, !!f.heal, !!f.plain)}</g>`;
   }
   return `${s}</g>`;
 }

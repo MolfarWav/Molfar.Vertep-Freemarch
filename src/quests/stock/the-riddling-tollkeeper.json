@@ -1,0 +1,81 @@
+{
+  "id": "the-riddling-tollkeeper",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A riddle for the toll", "uk": "Загадка на заставі" },
+  "asker": { "en": "A drover at the back of the queue", "uk": "Гуртовик у кінці черги" },
+  "trouble": {
+    "en": "The toll keeper won't lift the pole until you've had a go at his riddle. Nobody gets it, and he lets them through anyway, but every one has to guess first. My cattle have stood so long they've lain down. Find out what the old man wants.",
+    "uk": "Митник не підніме жердини, поки не спробуєш відгадати його загадку. Ніхто ще не відгадав, і він однаково всіх пропускає, але кожен мусить стояти й гадати. Мої воли так довго стоять, що вже полягали. Дізнайтеся, чого той старий хоче."
+  },
+  "truth": {
+    "en": "The riddle has no answer: his late wife made it up, always said she knew the answer, and never told him. He asks it of everyone, hoping for an answer that fits, and lifts the pole only once a traveller has tried.",
+    "uk": "Загадка не має відгадки: її склала його покійна дружина, завжди казала, що знає відповідь, і так і не сказала. Він загадує її всім, сподіваючись почути відповідь, що підійде, і піднімає жердину, лише коли людина спробує."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A pole across the road, a hut, and a queue of carts and cattle. The keeper, an old man in a sheepskin, takes each coin and asks the same riddle, then listens to the answer with his whole face, sighs and lifts the pole. A pedlar guesses anything at all and goes through. A young man in a fine cloak calls it a fool's riddle, will not guess, and is made to wait by the ditch. The drover groans.",
+        "uk": "Через дорогу жердина, при ній будка, а перед нею черга возів і худоби. Старий митник у кожусі бере в кожного монету й загадує ту саму загадку, а тоді слухає відповідь усім обличчям, зітхає й піднімає жердину. Рознощик бовкає перше-ліпше й проходить. Молодик у гарному плащі каже, що загадка дурна, гадати не хоче, і його ставлять чекати біля рівчака. Гуртовик стогне."
+      },
+      "options": [
+        {
+          "label": { "en": "Step up and try his riddle", "uk": "Вийти наперед і спробувати відгадати" },
+          "approach": "lore", "stake": "time", "gives": "heard", "risks": "shaken",
+          "good": { "en": "You give a clever answer. He tries it against each line in turn, and it breaks on the last. “Close,” he says, as if that were the worst news of all, and waves you on. You stay put.", "uk": "Ви даєте мудру відповідь. Він приміряє її до кожного рядка, і на останньому вона ламається. «Близько», каже він, ніби гіршої новини нема, і махає вам проходити. Ви лишаєтеся." },
+          "bad": { "en": "Your answer is so far off that he asks you to try again, properly this time, and the queue groans at you instead of at him.", "uk": "Ваша відповідь така далека, що він просить спробувати ще раз, цього разу як слід, і черга стогне вже на вас, а не на нього." }
+        },
+        {
+          "label": { "en": "Ask the queue what answers he has heard", "uk": "Розпитати чергу, які відповіді він уже чув" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "sour",
+          "good": { "en": "A loaf, a shadow, a widow's broom, the moon in a bucket. He has heard every answer on the road, listened to each as if it were the one, and for years it has been the same riddle.", "uk": "Хлібина, тінь, вдовина мітла, місяць у відрі. Він чув усі відповіді, які є на шляху, і кожну слухав, ніби саме вона та, а загадка роками та сама." },
+          "bad": { "en": "The queue has had enough of riddles for one road and tells you where to put yours.", "uk": "Черзі вже досить загадок на цілу дорогу, і вам кажуть, куди можна засунути свою." }
+        },
+        { "label": { "en": "Take the long way round", "uk": "Обійти заставу манівцями" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Between carts the old man sits on the bench by his hut, turning a worn wooden spoon in his hands. Through the open door you can see a second stool by the stove, with a shawl folded on it, as if someone had stepped out a moment ago and would be back.",
+        "uk": "Між возами старий сидить на лаві біля будки й крутить у руках стерту дерев'яну ложку. Крізь відчинені двері видно другий ослінчик біля печі, а на ньому складену хустку, наче хтось на хвильку вийшов і от-от вернеться."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him who made up the riddle", "uk": "Спитати, хто склав загадку" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "“My wife,” he says at last. “The year we married. She said she'd tell me the answer when I'd earned it.” He turns the spoon over. “Then she was gone, and the answer with her.”", "uk": "«Дружина», каже він не одразу. «Того року, як побралися. Казала, що скаже відгадку, коли я її заслужу». Він перевертає ложку. «А тоді її не стало, а з нею й відгадки»." },
+          "bad": { "en": "He says the riddle is the toll's business and none of yours, and asks the next traveller twice as slowly.", "uk": "Він каже, що загадка то справа застави, а не ваша, і наступному подорожньому загадує вдвічі повільніше." }
+        },
+        {
+          "label": { "en": "Sit with him and guess between carts", "uk": "Посидіти з ним і погадати між возами" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You try answer after answer, and he crosses each one off on his fingers. After a while he starts to smile at the bad ones, and tells you which line each of them breaks on.", "uk": "Ви пробуєте відповідь за відповіддю, а він кожну загинає на пальцях. Згодом він уже всміхається на погані й пояснює, на якому рядку кожна ламається." }
+        },
+        {
+          "label": { "en": "Test the riddle line by line", "uk": "Перевірити загадку рядок за рядком" },
+          "approach": "lore", "stake": "time", "gives": "opened", "risks": "tired", "needs": "clue",
+          "good": { "en": "Every answer anyone gave breaks somewhere, and you see why: the lines pull against each other, and nothing fits them all. It is a riddle with a hole in it, made so on purpose.", "uk": "Кожна відповідь, яку будь-хто давав, десь ламається, і ви бачите чому: рядки тягнуть у різні боки. Усім їм не підійде ніщо. Це загадка з діркою, і дірку зроблено навмисне." },
+          "bad": { "en": "You test it until the lines go round and round in your head and you can no longer remember the first one.", "uk": "Ви перевіряєте її, доки рядки не починають крутитися в голові колесом, і вже не можете згадати першого." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The queue now reaches back past the bend. The young man in the fine cloak has still not guessed, and is telling the carters to lift the pole themselves; the drover looks half inclined to help him. The keeper keeps a hand on his pole, asks the riddle once more, and waits.",
+      "uk": "Черга вже тягнеться аж за поворот. Молодик у гарному плащі так і не гадав і підбиває візників самим підняти жердину, а гуртовик, схоже, не проти допомогти. Старий стоїть, тримаючи руку на жердині, ще раз загадує загадку й чекає."
+    },
+    "options": [
+      { "label": { "en": "Give him the one answer that could fit", "uk": "Дати йому єдину відповідь, що могла б підійти" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Get the young man to guess and the queue moving", "uk": "Умовити молодика погадати й рушити чергу" }, "kind": "safe" },
+      { "label": { "en": "Lift the pole yourselves and take the toll", "uk": "Самим підняти жердину й забрати мито" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You tell him the answer is the guessing itself: whoever made the riddle wanted him to keep guessing, and he has guessed ever since. He is quiet for a long while. Then he laughs, the way you laugh at a joke that took years to arrive, and lifts the pole for the whole queue at once. The drover pays you as his first ox passes, still grumbling about riddles.", "uk": "Ви кажете йому, що відгадка в самому гаданні: хто склав цю загадку, той хотів, щоб він гадав, і він гадає досі. Старий довго мовчить. А тоді сміється, як сміються з жарту, що йшов до тебе роками, і піднімає жердину для всієї черги разом. Гуртовик платить вам, щойно перший віл минає заставу, і все бурчить про загадки." },
+    "part": { "en": "The queue moves at last: the young man mutters a guess and is let through, and the carts after him guess fast and badly. The old man nods at each one and goes on asking. The drover pays you a little, more for the cattle's sake than the keeper's.", "uk": "Черга нарешті рушає: молодик бурмоче якусь відповідь і проходить, а вози за ним гадають швидко й абияк. Старий киває кожному й загадує далі. Гуртовик дає вам трохи, більше заради волів, ніж заради митника." },
+    "fail": { "en": "Your answer breaks on the last line, like all the others. The young man loses his temper, the drover's cattle get up all at once and shove the pole off its post, and the old man ends up in the ditch with a scraped hand. The queue goes through without a guess between them, and the drover curses everyone, you included.", "uk": "Ваша відповідь ламається на останньому рядку, як і всі інші. Молодик утрачає терпець, гуртовикові воли враз підводяться й зсувають жердину з підпори, а старий опиняється в рівчаку з обдертою долонею. Черга проходить, ніхто вже не гадає, а гуртовик клене всіх, вас теж." },
+    "dark": { "en": "You move the old man aside, lift the pole and take the toll from the queue yourselves, a little over the price. The carts roll through without a single guess. Behind you the old man stands by his hut and asks the riddle of nobody.", "uk": "Ви відсуваєте старого, піднімаєте жердину й самі берете з черги мито, трохи понад ціну. Вози котяться без жодної відгадки. Позаду старий стоїть біля будки й загадує загадку порожнечі." },
+    "refused": { "en": "Behind you the keeper asks the riddle again, and the drover answers it wrong, on purpose, very loudly.", "uk": "Позаду митник знову загадує загадку, а гуртовик навмисне відповідає не те, і дуже голосно." }
+  }
+}

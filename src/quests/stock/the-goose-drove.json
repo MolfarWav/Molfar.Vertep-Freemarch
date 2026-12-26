@@ -1,0 +1,120 @@
+{
+  "id": "the-goose-drove",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "A goose short at every village", "uk": "У кожному селі на гуску менше" },
+  "asker": { "en": "A goose drover with a long switch", "uk": "Гусятник із довгою лозиною" },
+  "trouble": {
+    "en": "I drive geese to market, and at every village I'm a bird short. Foxes, it must be, though I never see one. At this rate I'll reach market with a feather and a story. Walk with me a day and catch the thief.",
+    "uk": "Жену гусей на торг, і після кожного села однієї бракує. Мабуть, лисиці, хоч жодної я не бачив. Отак дійду до торгу з пір'їною та байкою. Пройдіться зі мною день і зловіть злодія."
+  },
+  "truth": {
+    "en": "By old custom the toll at each bridge is one goose. His hired boy pays it quietly: the drover swore never to pay a toll, and would turn the drove home before he did, losing them both their wage.",
+    "uk": "За давнім звичаєм мито на кожному мосту одна гуска. Найманий хлопець тихенько її віддає: погонич заприсягся ніколи не платити мита й радше поверне гурт додому, ніж заплатить, і обоє лишаться без заробітку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A dusty road and a big white drove, honking, their feet tarred and sanded for the long walk. The drover counts them with his switch and swears: one short again since the last village. A boy in a coat much too big for him brings up the rear. Ahead is a plank bridge over a stream, with a toll keeper's hut beside it.",
+        "uk": "Курна дорога й великий білий гурт, що гелгоче, лапи в дьогті й піску для довгої дороги. Погонич перелічує гусей лозиною й лається: від останнього села знову однієї бракує. Позаду йде хлопець у завеликому для нього кожусі. Попереду кладка через струмок, а біля неї хатка митника."
+      },
+      "options": [
+        {
+          "label": { "en": "Look along the verge for fox signs", "uk": "Пошукати лисячих слідів на узбіччі" },
+          "approach": "hunting", "stake": "time", "gives": "clue",
+          "good": { "en": "No fox prints, no feathers, no blood. Only goose feet, all of them pointing forwards, the whole way back to the last village.", "uk": "Ані лисячих слідів, ані пір'я, ані крові. Тільки гусячі лапки, і всі дивляться вперед, аж до попереднього села." },
+          "bad": { "en": "You find a fox earth, long abandoned, and a thorn in your thumb. The drover takes this as proof.", "uk": "Ви знаходите лисячу нору, давно покинуту, і скалку в пальці. Погонич уважає це доказом." }
+        },
+        {
+          "label": { "en": "Walk at the back with the boy", "uk": "Іти позаду з хлопцем" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He chatters about everything except foxes. His big coat has very deep pockets, and he keeps one hand on it.", "uk": "Він теревенить про все на світі, крім лисиць. У його великого кожуха дуже глибокі кишені, і він весь час притримує його рукою." }
+        },
+        { "label": { "en": "Say foxes are foxes and walk on ahead", "uk": "Сказати, що лисиця є лисиця, і піти вперед" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the bridge the toll keeper sits by his pole. The drover marches up shouting that he pays no tolls, never has, nor did his father. The pole goes up for him at once, without a word. Behind the hut is a pen full of white geese, and they honk at the drove like old friends.",
+        "uk": "Біля кладки сидить митник при своїй жердині. Погонич крокує до нього й кричить, що мита не платить, ніколи не платив і батько його не платив. Жердина одразу без жодного слова здіймається. За хаткою загорода, повна білих гусей, і вони гелгочуть до гурту, як до давніх знайомих."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the boy and the keeper as the drove goes over", "uk": "Стежити за хлопцем і митником, поки гурт переходить" },
+          "approach": "scouting", "stake": "standing", "gives": "opened", "risks": "noticed",
+          "good": { "en": "The boy's coat bulges, a goose's head peeps out of it, and the keeper takes the bird under his arm and drops it in the pen. Nobody says anything.", "uk": "Хлопців кожух випинається, з-під нього визирає гусяча голова, і митник бере птаху під пахву й кидає до загороди. Ніхто нічого не каже." },
+          "bad": { "en": "The drover turns and asks loudly why you are staring at the keeper like that. The boy goes past very fast.", "uk": "Погонич обертається й голосно питає, чого ви так витріщилися на митника. Хлопець пробігає повз дуже швидко." }
+        },
+        {
+          "label": { "en": "Ask the keeper what the toll is here", "uk": "Спитати митника, яке тут мито" },
+          "approach": "haggling", "stake": "time", "gives": "truth",
+          "good": { "en": "“One bird a drove. Always was,” he says. “Your lad's very good about it. The old man up front never notices.”", "uk": "«Одна птаха з гурту. Так завжди було», каже він. «Ваш хлопчина в цьому сумлінний. А старий попереду й не помічає»." },
+          "bad": { "en": "“Ask the lad,” he says, and goes into his hut and shuts the door.", "uk": "«Спитайте хлопця», каже він, заходить у хатку й зачиняє двері." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Evening on a village green. The drover counts again, finds one short again, and curses every fox alive. One more, he swears, and he turns the drove round for home, and the market can whistle. The boy goes white: he is paid only at market. He grabs a pail and hurries off to the well.",
+        "uk": "Вечір на сільському вигоні. Погонич знову рахує, знову однієї бракує, і він проклинає всіх лисиць на світі. Ще одна, божиться він, і він завертає гурт додому, а торг хай собі свище. Хлопець біліє: платню йому дають тільки на торгу. Він хапає відро й біжить до криниці."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch the boy at the well and talk to him", "uk": "Перестріти хлопця біля криниці й поговорити" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "shaken",
+          "good": { "en": "It comes out with the water: one goose a bridge, always, and if the old man knew he would turn home rather than pay a feather.", "uk": "Усе виливається разом із водою: по гусці з кожного мосту, завжди, а якби старий знав, то вернувся б додому, аби й пір'їни не дати." },
+          "bad": { "en": "He swears he knows nothing about anything and spills a whole bucket on your feet in his hurry to get away.", "uk": "Він божиться, що нічого ні про що не знає, і, тікаючи, виливає вам на ноги ціле відро." }
+        },
+        {
+          "label": { "en": "Offer the drover to watch the drove all night", "uk": "Запропонувати погоничеві стерегти гурт усю ніч" },
+          "approach": "survival", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "No fox comes. In the morning the count is right, and the drover grumbles that you must have frightened it off.", "uk": "Жодна лисиця не приходить. Зранку лік сходиться, і погонич бурчить, що ви, мабуть, її сполохали." },
+          "bad": { "en": "You doze off against a goose that bites you awake every hour. Nothing comes all the same, but you are worn through.", "uk": "Ви дрімаєте, прихилившись до гуски, яка щогодини будить вас щипком. Нічого так і не приходить, але ви геть знесилені." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The last bridge before the market is stone, with a keeper who has a big dog and a pen of her own. She is not one to take a goose from under a coat; she wants the toll handed over openly, or the pole stays down. The drover strides up in front. Behind him the boy has gone the colour of his geese.",
+        "uk": "Останній міст перед торгом кам'яний, а при ньому мостова сторожиха з великим собакою й власною загородою. Вона не з тих, хто бере гуску з-під кожуха: мито віддавайте відкрито, або жердина лишиться опущеною. Погонич крокує попереду. Позаду хлопець став блідий, як його гуси."
+      },
+      "options": [
+        {
+          "label": { "en": "Pay her the toll in coin yourselves", "uk": "Самим заплатити їй мито грішми" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "She bites the coin, nods, and lifts the pole before the drover has finished drawing breath to shout.", "uk": "Вона кусає монету, киває й піднімає жердину раніше, ніж погонич устигає набрати повітря, щоб закричати." }
+        },
+        {
+          "label": { "en": "Keep the drover busy while the boy pays", "uk": "Відволікти погонича, поки хлопець платить" },
+          "approach": "deceit", "stake": "standing", "gives": "deal", "risks": "suspected",
+          "good": { "en": "You ask him how his father drove geese. He tells you, at length, all the way over the bridge.", "uk": "Ви питаєте, як гнав гусей його батько. Він розповідає, довго й докладно, через увесь міст." },
+          "bad": { "en": "He answers in two words and turns round in time to see a goose change hands. His face goes dark.", "uk": "Він відповідає двома словами й обертається якраз тоді, коли гуска переходить із рук у руки. Обличчя йому темніє." }
+        },
+        {
+          "label": { "en": "Ask her to take the goose on the way back", "uk": "Попросити її взяти гуску на зворотному шляху" },
+          "approach": "oratory", "stake": "time", "gives": "inside",
+          "good": { "en": "She looks at the boy, then at the old man, and snorts. On the way back, then. She has seen his sort before.", "uk": "Вона дивиться на хлопця, тоді на старого, й пирхає. Добре, на зворотному. Таких вона бачила." },
+          "bad": { "en": "Her dog decides the matter by standing in the middle of the bridge. The boy pays anyway, in plain sight.", "uk": "Справу вирішує її собака, що стає посеред мосту. Хлопець однаково платить, у всіх на очах." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The market gate is ahead. The drover counts at the gate and finds the drove short by about a bird for every bridge they crossed. The boy stands by with his stick, his big coat empty, his face telling everything. The drover looks from him to the road behind, where the last keeper's pen is full of white geese.",
+      "uk": "Попереду брама торгу. Погонич рахує біля брами й бачить, що бракує мало не по гусці за кожен міст, який вони перейшли. Хлопець стоїть поруч із ціпком, у порожньому кожусі, і по його обличчю все видно. Погонич переводить погляд із нього на дорогу позаду, де загорода сторожихи з останнього мосту повна білих гусей."
+    },
+    "options": [
+      { "label": { "en": "Show him a goose a bridge is cheaper than going home", "uk": "Довести йому, що гуска з мосту дешевша, ніж вертатися" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Swear it was foxes and see the boy paid", "uk": "Забожитися, що то лисиці, і добитися плати хлопцеві" }, "kind": "safe" },
+      { "label": { "en": "Tell the drover the boy sold his geese", "uk": "Сказати погоничеві, що хлопець продавав гусей" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He counts it on his fingers, goes purple, then starts to laugh. His father, he admits, also lost a goose to “foxes” at every bridge, and never once saw a fox. The boy gets his wage and a clout that is nearly a pat. The drover pays you out of the day's sales.", "uk": "Він рахує на пальцях, буряковіє, а тоді починає сміятися. Його батько, зізнається він, теж утрачав на кожному мосту по гусці через «лисиць» і жодної лисиці так і не бачив. Хлопець отримує платню й потиличника, що більше схожий на погладжування. Погонич платить вам із денного виторгу." },
+    "part": { "en": "The drover sells what he has and pays the boy his wage, grumbling all the way to the tavern. Whether he believes in the foxes now, he does not say, and nobody asks. You are given a little for the walk.", "uk": "Погонич продає, що має, і віддає хлопцеві платню, бурчачи аж до корчми. Чи вірить він тепер у лисиць, він не каже, а ніхто й не питає. Вам дають трохи за дорогу." },
+    "fail": { "en": "He hears only the word “toll”. He turns the drove round in the very gate, calls the market a den of thieves and sets off home, geese and all. The boy sits down in the dust. Nobody pays you anything.", "uk": "Він чує лише слово «мито». Розвертає гурт просто в брамі, обзиває торг злодійським кублом і рушає додому з усіма гусьми. Хлопець сідає в порох. Вам ніхто нічого не платить." },
+    "dark": { "en": "The drover grabs the boy's ear and keeps his whole wage, and gives you a share of it for finding the thief. The boy sets off alone back along the road, past the bridges, without looking back.", "uk": "Погонич хапає хлопця за вухо й лишає собі всю його платню, а вам дає частку за те, що знайшли злодія. Хлопець іде дорогою сам, повз усі ті мости, і не озирається." },
+    "refused": { "en": "You go on ahead and leave them to the foxes. Behind you the drove honks, one bird quieter at every bridge.", "uk": "Ви йдете вперед і лишаєте їх лисицям. Позаду гелгоче гурт, на кожному мосту на одну птаху тихіше." }
+  }
+}

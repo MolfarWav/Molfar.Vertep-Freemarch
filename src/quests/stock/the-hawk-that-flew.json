@@ -1,0 +1,151 @@
+{
+  "id": "the-hawk-that-flew",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The hawk that will not come back", "uk": "Яструбиця, що не вертається" },
+  "asker": { "en": "A falconer with an empty glove", "uk": "Сокольничий із порожньою рукавицею" },
+  "trouble": {
+    "en": "The best hawk in my lord's mews has flown and will not come to the lure. If she is not back on my glove before the feast, I am out of a post. Help me search the wood. I'll pay what I have.",
+    "uk": "Найкраща яструбиця з панської соколярні полетіла й не йде на вабило. Якщо до бенкету вона не сяде мені на рукавицю, я втрачу службу. Допоможіть обшукати ліс. Заплачу, скільки маю."
+  },
+  "truth": {
+    "en": "The falconer cut her jesses himself. His lord means to give the hawk to a guest who has ruined every bird he was ever given. He hired you to be seen searching, and hopes you fail.",
+    "uk": "Сокольничий сам перерізав їй ремінці. Пан хоче подарувати яструбицю гостеві, який занапастив кожного птаха, що йому дарували. Вас сокольничий найняв лише для того, щоб усі бачили пошуки, і сподівається, що ви її не знайдете."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the edge of a wood the falconer swings a lure on a cord and whistles, so softly that a sparrow would not hear him. Two of his lord's grooms sit on a fence and watch him do it. From his glove hang two short ends of leather.",
+        "uk": "На узліссі сокольничий крутить на шнурку вабило й посвистує так тихо, що й горобець не почує. Двоє панських конюхів сидять на тину й дивляться, як він це робить. З його рукавиці звисають два коротенькі ремінці."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the leather ends on his glove", "uk": "Роздивитися ремінці на його рукавиці" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "Jesses break ragged when a bird tears free. These were cut, one stroke each, with a knife that somebody keeps very sharp.", "uk": "Коли птах виривається, ремінці рвуться клаптями. А ці перерізано, кожен одним махом, ножем, який хтось тримає дуже гострим." },
+          "bad": { "en": "He sees you looking and tucks the glove under his arm, talking fast about which way she went.", "uk": "Він помічає ваш погляд, ховає рукавицю під пахву й швидко торохтить, куди вона полетіла." }
+        },
+        {
+          "label": { "en": "Ask the grooms what they saw", "uk": "Розпитати конюхів, що вони бачили" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The grooms say the hawk was to be a gift to the lord's guest, and that the falconer took the news badly. Then they say they said nothing.", "uk": "Конюхи кажуть, що яструбицю мали подарувати панському гостеві, і що сокольничий тяжко це сприйняв. А тоді кажуть, що нічого не казали." },
+          "bad": { "en": "The grooms say they are paid to watch the falconer, not to gossip with whoever he drags off the road.", "uk": "Конюхи кажуть, що їм платять за те, щоб пильнувати сокольничого, а не теревенити з кожним, кого він притягне з дороги." }
+        },
+        { "label": { "en": "Wish him luck with his whistling", "uk": "Побажати йому щастя з тим посвистом" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The falconer leads you into the wood by a path no hawk would care for: low, dark, under thick branches. Now and then a faint bell rings somewhere to the left. Each time it does, he finds a reason to lead you right.",
+        "uk": "Сокольничий веде вас у ліс стежкою, яка жодному яструбові не до вподоби: низько, темно, під густим гіллям. Час від часу десь ліворуч ледь чутно дзеленчить дзвоник. І щоразу сокольничий знаходить причину звернути праворуч."
+      },
+      "options": [
+        {
+          "label": { "en": "Go toward the bell yourselves", "uk": "Піти на дзвоник самим" },
+          "approach": "scouting", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "Through brambles and over a ditch, and there she is on a dead branch, a cut strap on each leg. As you step out she lifts off, in no hurry, and settles deeper in the wood.", "uk": "Крізь ожину й через рів, і ось вона на сухій гілці, з обрізаним ремінцем на кожній лапі. Щойно ви виходите, вона без поспіху знімається й сідає глибше в лісі." },
+          "bad": { "en": "The brambles win. When you get out, the bell has moved, and the falconer catches you up with a worried face that is not worried at all.", "uk": "Ожина перемагає. Коли ви вибираєтеся, дзвоник уже деінде, а сокольничий наздоганяє вас із занепокоєним обличчям, на якому нема й тіні занепокоєння." }
+        },
+        {
+          "label": { "en": "Watch which way he steers you", "uk": "Стежити, куди він вас веде" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "Always away from the bell, always politely. He is a fine guide, if the aim is to find nothing.", "uk": "Завжди геть від дзвоника, і завжди чемно. Провідник із нього чудовий, якщо мета нічого не знайти." }
+        },
+        {
+          "label": { "en": "Ask him straight about the guest", "uk": "Спитати його прямо про гостя" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "rift", "needs": "heard",
+          "good": { "en": "He stops on the path. “The guest keeps his birds in the dark, tied short, till they forget how to fly,” he says. “I raised this one from the egg.”", "uk": "Він зупиняється на стежці. «Гість тримає своїх птахів у темряві, на короткому ремінці, поки вони не забудуть, як літати», каже він. «А цю я виростив з яйця»." },
+          "bad": { "en": "He says a falconer does not discuss his lord's guests with people off the road, and walks on faster.", "uk": "Він каже, що сокольничий не обговорює панських гостей із прохожими, і йде далі ще швидше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "One of the grooms catches up with you in the wood, out of breath. The lord has heard the hawk is lost and sends word: find her by tomorrow, or the falconer goes, and his family with him. The groom looks at the falconer with something close to pity.",
+        "uk": "У лісі вас наздоганяє один із конюхів, геть захеканий. Пан почув, що яструбиця пропала, і переказує: знайти до завтра, бо інакше сокольничий піде геть, а з ним і вся його родина. Конюх дивиться на сокольничого майже з жалем."
+      },
+      "options": [
+        {
+          "label": { "en": "Pretend to know the guest and draw the groom out", "uk": "Удати, що знаєте гостя, і розговорити конюха" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "The groom shudders. Yes, that guest: his birds sit hooded day and night until they stop flying for good. The falconer saw it once and has not been the same since.", "uk": "Конюх здригається. Еге ж, той гість: його птахи день і ніч сидять у клобучках, аж поки не перестануть літати. Сокольничий раз таке бачив і відтоді сам не свій." },
+          "bad": { "en": "The groom asks where you met the guest, and when, and you have no good answer to either.", "uk": "Конюх питає, де й коли ви бачили того гостя, і на жодне з цих питань у вас нема доброї відповіді." }
+        },
+        {
+          "label": { "en": "Pay the groom to report that you are close", "uk": "Заплатити конюхові, щоб переказав, що ви вже близько" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He takes the coin and runs. The lord will hear that the bird is nearly found, and that buys the falconer a little of his patience.", "uk": "Він бере монету й біжить. Пан почує, що птаха от-от знайдуть, і це купить сокольничому трохи панського терпцю." }
+        },
+        {
+          "label": { "en": "Climb a tree and look over the wood", "uk": "Вилізти на дерево й оглянути ліс згори" },
+          "approach": "survival", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "From the top of an oak you see her: a speck on a dead branch over a clearing, not far off, and not flying anywhere.", "uk": "З верхівки дуба ви бачите її: цятка на сухій гілці над галявиною, зовсім недалеко, і летіти нікуди не збирається." },
+          "bad": { "en": "A branch gives, and you are back on the ground much sooner than planned, with bark down your shirt.", "uk": "Гілка тріскає, і ви спускаєтеся швидше, ніж вилазили, з корою за пазухою." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Close to, the hawk sits on her dead branch with the cut straps hanging from her legs. She looks down at the falconer, he looks up at her, and neither moves. What becomes of her is in your hands now.",
+        "uk": "Зблизька видно, як яструбиця сидить на сухій гілці, а з лап у неї звисають обрізані ремінці. Вона дивиться згори на сокольничого, він знизу на неї, і жоден не ворушиться. Тепер її доля у ваших руках."
+      },
+      "options": [
+        {
+          "label": { "en": "Swing the lure for her yourselves", "uk": "Самим покрутити для неї вабило" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "She drops to the lure and lets you come close enough to touch, then hops back up a branch. She would come again if called. The falconer goes white.", "uk": "Вона падає на вабило й підпускає вас так близько, що можна торкнутися, а тоді перескакує гілкою вище. Покличуть, прилетить знову. Сокольничий біліє." },
+          "bad": { "en": "She takes the lure, a strip of your sleeve and a little skin under it, and goes back to her branch in no hurry at all.", "uk": "Вона хапає вабило, смужку вашого рукава й трохи шкіри під ним і вертається на гілку без жодного поспіху." }
+        },
+        {
+          "label": { "en": "Lower the lure and watch the falconer", "uk": "Опустити вабило й подивитися на сокольничого" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "He breathes out when the lure goes down. “Leave her,” he says. “Please.” And then, quietly, he tells you who the guest is and what he does with birds.", "uk": "Коли вабило опускається, він видихає. «Облиште її», каже він. «Прошу». А тоді стиха розповідає, хто такий той гість і що він робить із птахами." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Toward evening the lord rides up to the edge of the wood with his guest, a smiling man in fine gloves who asks whether the bird is found yet. Behind them comes a cart with a covered cage on it. The falconer stands very straight and says nothing.",
+        "uk": "Надвечір до узлісся під'їжджає пан зі своїм гостем, усміхненим чоловіком у гарних рукавицях, який питає, чи вже знайшли пташку. Слідом котиться віз, а на ньому клітка під покривалом. Сокольничий стоїть дуже рівно й мовчить."
+      },
+      "options": [
+        {
+          "label": { "en": "Look under the cage's cover", "uk": "Зазирнути під покривало клітки" },
+          "approach": "stealth", "stake": "standing", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Under the cloth: a perch, very short straps, and a hood whose eyeholes have been sewn shut. You let the cloth fall back.", "uk": "Під покривалом жердинка, дуже короткі ремінці й клобучок, у якого зашито навіть щілини для очей. Ви опускаєте покривало назад." },
+          "bad": { "en": "The guest's man slaps your hand off the cloth and tells the lord that road folk will steal anything.", "uk": "Слуга гостя б'є вас по руці й каже панові, що дорожній люд що завгодно поцупить." }
+        },
+        {
+          "label": { "en": "Flatter the guest into talking about his birds", "uk": "Підлеститися до гостя, щоб розповів про своїх птахів" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He is delighted. He keeps them hooded day and night, tied short, and they never trouble him by flying. The lord's smile goes a little stiff.", "uk": "Він у захваті. Тримає їх у клобучках день і ніч, на короткому ремінці, і вони ніколи не докучають йому польотами. Панова усмішка трохи дерев'яніє." },
+          "bad": { "en": "He laughs and says he never talks about his birds with strangers. Then he asks the lord who you are.", "uk": "Він сміється й каже, що з чужими про своїх птахів не говорить. А тоді питає пана, хто ви такі." }
+        },
+        {
+          "label": { "en": "Stand beside the falconer as his witness", "uk": "Стати поруч із сокольничим як його свідки" },
+          "stake": "standing", "gives": "ally", "needs": "honest",
+          "good": { "en": "You step up next to him. He does not look at you, but his shoulders come down a little.", "uk": "Ви стаєте поруч із ним. Він на вас не дивиться, але плечі в нього трохи опускаються." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The lord wants an answer: is there a hawk or not, and whose fault is it. The guest pulls on his fine gloves. Somewhere above the clearing a bell rings now and then. The falconer waits for your word, as if his post were the least of it.",
+      "uk": "Пан хоче відповіді: є яструбиця чи нема, і хто винен. Гість натягає гарні рукавиці. Десь над галявиною раз у раз дзеленчить дзвоник. Сокольничий чекає, що ви скажете, наче його служба тут найменше важить."
+    },
+    "options": [
+      { "label": { "en": "Persuade the lord she is too wild a gift for a guest", "uk": "Переконати пана, що для гостя вона задика" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Swear she is gone for good", "uk": "Заприсягтися, що вона пропала навіки" }, "kind": "safe" },
+      { "label": { "en": "Call her down to the lure and hand her over", "uk": "Скликати її на вабило й віддати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The lord decides that a bird so wild would shame him as a gift, and keeps her for his own mews, under the same falconer. The guest gets a cask of good wine instead and seems to like it just as well. The falconer pays you all he promised and will not hear of you refusing.", "uk": "Пан вирішує, що такий дикий птах осоромив би його як дарунок, і лишає її у власній соколярні, при тому ж сокольничому. Гість натомість дістає барило доброго вина й, здається, тішиться ним не менше. Сокольничий платить вам усе, що обіцяв, і слухати не хоче про відмову." },
+    "part": { "en": "The hawk stays in the wood, free, and the lord docks the falconer's pay for losing her. He keeps his post, just. He pays you less than he promised and thanks you more than he pays.", "uk": "Яструбиця лишається в лісі, на волі, а пан урізає сокольничому платню за те, що її загубив. Службу той ледве, але зберігає. Вам він платить менше, ніж обіцяв, і дякує більше, ніж платить." },
+    "fail": { "en": "The lord hears you out and turns to the falconer: if the bird cannot be found, the man who lost her can go. The falconer bows and walks away without his glove. Over the wood a bell rings once.", "uk": "Пан вислуховує вас і обертається до сокольничого: якщо птаха не знайти, то хай іде той, хто її загубив. Сокольничий кланяється й іде геть без рукавиці. Над лісом раз дзенькає дзвоник." },
+    "dark": { "en": "She comes to the lure because she trusts it. The guest takes her on his fine glove, and the lord gives you a purse for your skill. The falconer does not watch the cart leave. Nobody on this road will speak kindly of you for a while.", "uk": "Вона летить на вабило, бо вірить йому. Гість садить її на свою гарну рукавицю, а пан дає вам гаманець за спритність. Сокольничий не дивиться, як рушає віз. Ще довго ніхто на цій дорозі не скаже про вас доброго слова." },
+    "refused": { "en": "You leave him whistling at the edge of the wood, so softly that nothing could ever hear him.", "uk": "Ви лишаєте його посвистувати на узліссі, так тихо, що ніхто й ніколи того не почує." }
+  }
+}

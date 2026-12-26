@@ -1,0 +1,105 @@
+{
+  "id": "the-roofer-will-not-climb",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Half a roof", "uk": "Пів даху" },
+  "asker": { "en": "A householder under half a roof", "uk": "Господиня під половиною даху" },
+  "trouble": {
+    "en": "The roofer thatched half my house, slipped a little, barely a stumble, and now he won't go up. He sits on my bench and blames his knee. Get him up there or get it done some other way. Half a roof keeps nothing out.",
+    "uk": "Покрівельник укрив пів хати, трохи послизнувся, ледь спіткнувся, і тепер не лізе нагору. Сидить у мене на лаві й каже, що коліно. Або заженіть його на дах, або зробіть якось інакше. Пів даху ні від чого не вбереже."
+  },
+  "truth": {
+    "en": "He did not slip and is not afraid. Binding bundles on the roof, he knew the knot: his neighbour's. The straw was stolen from that man's rick, and she bought it in good faith from a carter. He will not lay it, nor say so.",
+    "uk": "Він не послизнувся й не боїться. В'яжучи снопи на даху, він упізнав вузол: так в'яже його сусід. Солому вкрали з сусідової скирти, а господиня чесно купила її у візника. Класти її він не буде, а казати про це не хоче."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The house wears new thatch on one side and bare rafters on the other. Bundles of straw are stacked by the wall, and the ladder stands pegged firm under the eaves. The roofer sits on the bench rubbing a knee he keeps forgetting to limp on. Every so often his eyes go to the straw and slide off it, the way eyes slide off somebody one owes money.",
+        "uk": "З одного боку хата вкрита свіжою стріхою, з другого світять голі крокви. Під стіною складено снопи соломи, а драбина стоїть під стріхою, міцно підбита кілками. Покрівельник сидить на лаві й тре коліно, на яке раз у раз забуває кульгати. Час від часу він зиркає на солому й відводить очі, як від людини, якій винен гроші."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at where he slipped", "uk": "Оглянути місце, де він послизнувся" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The rungs are dry, the ladder does not budge, and there is no scuff anywhere. Up on the eaves lies the last bundle he took up, its band picked half open.", "uk": "Щаблі сухі, драбина не ворухнеться, і ніде ані подряпини. Угорі на стрісі лежить останній сніп, який він туди підняв, і перевесло на ньому наполовину розплутане." },
+          "bad": { "en": "You climb up, see straw and sparrows, and come down with straw inside your collar and nothing else to show for it.", "uk": "Ви вилазите нагору, бачите солому й горобців і злазите з соломою за коміром, а більше ні з чим." }
+        },
+        {
+          "label": { "en": "Ask to see the knee", "uk": "Попросити показати коліно" },
+          "approach": "healing", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "The knee is as sound as a gatepost. You say so quietly, and he does not argue. He only says that some work is not done, knee or no knee, and glances at the straw again.", "uk": "Коліно міцне, як стовп у воротях. Ви кажете це стиха, і він не сперечається. Тільки каже, що є робота, якої не роблять, хай там хоч яке коліно, і знову зиркає на солому." },
+          "bad": { "en": "He tugs his trouser leg down and says he was thatching before you could walk. The householder hears it and sighs at all of you.", "uk": "Він обсмикує холошу й каже, що крив дахи, коли ви ще пішки під стіл ходили. Господиня чує це й лише зітхає над усіма вами." }
+        },
+        { "label": { "en": "Leave the roof to the sparrows", "uk": "Лишити дах горобцям" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The householder comes out with another armful of bundles and tells you, pleased, that her own straw ran out after the first half, so she bought the rest by the cartload from a carter passing through, cheaper than at any market. All the while the roofer rolls a twist of straw between his fingers and does not look up.",
+        "uk": "Господиня виносить ще оберемок снопів і задоволено розповідає, що власної соломи їй вистачило тільки на першу половину, тож решту вона купила цілим возом у заїжджого візника, дешевше, ніж на будь-якому торгу. Покрівельник тим часом крутить у пальцях перевесло й не підводить очей."
+      },
+      "options": [
+        {
+          "label": { "en": "Look closely at the bands on the bundles", "uk": "Придивитися до перевесел на снопах" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "Every band is twisted the same way, two turns and a tuck under. No carter ties like that. A farmer does, and a fussy one. The roofer sees you looking and goes very still.", "uk": "Усі перевесла скручені однаково: два оберти й кінчик під низ. Візники так не в'яжуть. Так в'яже хазяїн, і то прискіпливий. Покрівельник помічає, куди ви дивитеся, і завмирає." },
+          "bad": { "en": "You tug a band to see it better, and the whole bundle bursts in your arms. The householder reminds you that straw cost money.", "uk": "Ви смикаєте перевесло, щоб краще роздивитися, і весь сніп розсипається у вас у руках. Господиня нагадує, що солома коштувала грошей." }
+        },
+        {
+          "label": { "en": "Talk to the roofer by the well, away from her", "uk": "Поговорити з покрівельником біля криниці, без господині" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He tells the bucket, not you: that knot is his neighbour's, and that man's rick was thinned not long ago. He will lay no stolen straw on an honest roof, nor tell her so.", "uk": "Він каже це відру, а не вам: так в'яже його сусід, а сусідові недавно проскубли скирту. Краденої соломи на чесний дах він не покладе, а казати їй про це не стане." },
+          "bad": { "en": "He hears an accusation in your voice and gets up. “Knee,” he says, and goes to sit somewhere else.", "uk": "Він чує у вашому голосі звинувачення й підводиться. «Коліно», каже він і пересідає деінде." }
+        },
+        {
+          "label": { "en": "Promise his reason stays between you", "uk": "Пообіцяти, що його причина лишиться між вами" },
+          "stake": "time", "gives": "ally", "needs": "honest",
+          "good": { "en": "He nods once, the way one nods over a bargain. Then, very low, he says the straw is not hers to lay, though she paid for it, and that is all he will say.", "uk": "Він киває раз, як кивають, ударивши по руках. А тоді зовсім тихо каже, що ця солома не її, хоч вона й заплатила, і більше нічого не додає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The householder has had enough. She says she will hire a roofer from the next village and pay this one nothing for the half he did. The roofer goes red and still says nothing, and keeps his eyes off the straw as if it might overhear him.",
+        "uk": "Господиня втрачає терпець. Каже, що найме покрівельника з сусіднього села, а цьому не дасть ні шеляга за зроблену половину. Покрівельник червоніє, але й далі мовчить і не дивиться на солому, наче та може підслухати."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk her into one more day", "uk": "Умовити її почекати ще день" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "She gives you the rest of the day and not a breath longer, and adds that she has a good memory for faces.", "uk": "Вона дає вам решту дня й ані подиху довше, і додає, що на обличчя в неї пам'ять добра." },
+          "bad": { "en": "She says one more day at a time is how the first half took a week. The bench, she adds, is also hers.", "uk": "Вона каже, що саме так, по одному дню, перша половина й розтяглася на тиждень. А лава, додає вона, теж її." }
+        },
+        {
+          "label": { "en": "Ask along the street who has straw to sell", "uk": "Розпитати на вулиці, хто продасть соломи" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "A farmer a few gates down has a rick to spare and will part with some bundles at a fair price, which is more than the carter asked. It is a start.", "uk": "За кілька воріт звідси господар має зайву скирту й продасть трохи снопів за чесну ціну, тобто дорожче, ніж узяв візник. Для початку годиться." }
+        },
+        {
+          "label": { "en": "Put a knotted band in the roofer's hand before her", "uk": "Дати покрівельникові перевесло в руки при ній" },
+          "stake": "time", "gives": "won", "needs": "lead",
+          "good": { "en": "He turns it over a long while. Then, to her and not to you, he says it: his neighbour's knot, his neighbour's straw. She sits down on her own bench.", "uk": "Він довго крутить його в пальцях. А тоді каже, їй, а не вам: вузол сусідів, і солома сусідова. Господиня сідає на власну лаву." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The straw lies by the wall, the ladder leans on the bare side, the roofer sits on the bench and the householder holds her purse shut. One way or another, the whole trouble is in that straw, and somebody has to say what becomes of it.",
+      "uk": "Солома лежить під стіною, драбина стоїть під голим схилом, покрівельник сидить на лаві, а господиня тримає гаманець зав'язаним. Так чи інак, уся біда в цій соломі, і хтось має сказати, що з нею буде."
+    },
+    "options": [
+      { "label": { "en": "Get the roofer to say aloud what is wrong with it", "uk": "Домогтися, щоб покрівельник сказав уголос, що з нею не так" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Finish the roof with other straw and ask no more", "uk": "Докрити дах іншою соломою й більше не допитуватися" }, "kind": "safe" },
+      { "label": { "en": "Lay her straw yourselves and take his pay", "uk": "Самим покласти її солому й забрати його плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The roofer says it, short and plain: his neighbour's knot, his neighbour's straw. The householder goes red, then sends the whole cartload back to that yard, and the neighbour sells her enough honest straw for the roof at a fair price. The roofer climbs without a word about knees, and she pays everyone in full, you included.", "uk": "Покрівельник каже це коротко й просто: вузол сусідів, і солома сусідова. Господиня червоніє, а тоді відсилає весь віз назад до того двору, і сусід за чесну ціну продає їй стільки соломи, скільки треба на дах. Покрівельник лізе нагору й ані словом не згадує про коліно, а господиня платить сповна всім, і вам теж." },
+    "part": { "en": "The roof gets finished with straw from somewhere else, a little lumpy at one end. The carter's bundles end up behind the shed, and nobody says out loud quite why. The householder makes up for the delay by paying you less than she promised.", "uk": "Дах таки докривають іншою соломою, з одного краю трохи горбатий. Візникові снопи опиняються за повіткою, і ніхто вголос не каже, чому саме. За затримку господиня відраховує з вашої плати, тож дістається вам менше, ніж обіцяла." },
+    "fail": { "en": "The roofer starts, stops, and says “knee” again, louder. The householder decides that everybody in her yard is making a fool of her and sends the lot of you out of it. The bare side stays bare, and the straw stays by the wall.", "uk": "Покрівельник починає, затинається й знову каже «коліно», ще гучніше. Господиня вирішує, що всі на її подвір'ї роблять із неї дурепу, і виганяє вас усіх геть. Голий схил так і лишається голим, а солома лежить під стіною." },
+    "dark": { "en": "You lay the bundles yourselves, knots and all, and she pays you what she would not pay him. The roofer walks home without a word. By the time the ridge is done, half the street has heard that you will lay anything for coin.", "uk": "Ви самі кладете снопи, разом із вузлами, і господиня платить вам те, чого не захотіла платити йому. Покрівельник мовчки йде додому. А поки ви докладаєте гребінь, пів вулиці вже знає, що ви покладете що завгодно, аби платили." },
+    "refused": { "en": "You walk on. Behind you the roofer explains his knee to the sparrows, who settle on the bare rafters to listen.", "uk": "Ви йдете собі. Позаду покрівельник розповідає горобцям про своє коліно, а ті вмощуються на голих кроквах послухати." }
+  }
+}

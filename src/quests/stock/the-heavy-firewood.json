@@ -1,0 +1,81 @@
+{
+  "id": "the-heavy-firewood",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Firewood that weighs too much", "uk": "Заважкі дрова" },
+  "asker": { "en": "A bathhouse keeper", "uk": "Господар лазні" },
+  "trouble": {
+    "en": "My stove will not hold heat any more. People sit in my steam room and shiver, and they pay to shiver. The stoker swears he burns as much as ever. I think he sells half the wood on the side. Find out, and if it is him, he goes.",
+    "uk": "Моя піч більше не тримає жару. Люди сидять у парильні й тремтять, та ще й платять за це. Палій божиться, що палить стільки, як завжди. А я думаю, що половину дров він продає на бік. З'ясуйте, і якщо це він, хай іде геть."
+  },
+  "truth": {
+    "en": "The new firewood seller soaks his logs in his pond overnight so they sell heavier by weight. The stoker knows, but he owes the seller money, and for every load he keeps quiet about, a coin comes off the debt.",
+    "uk": "Новий продавець дров на ніч мочить колоди у своєму ставку, щоб на вазі вони тягли більше. Палій це знає, але винен продавцеві гроші, і за кожен віз, про який він мовчить, борг меншає на монету."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The bathhouse smells of wet ash. In the steam room two old men sit wrapped in sheets and argue about whether it is warm. The stoker, a big quiet man sooty to the elbows, feeds the stove and keeps his eyes on the fire door. A tall new stack of logs stands in the yard.",
+        "uk": "У лазні тхне мокрим попелом. У парильні двоє дідів сидять, загорнувшись у простирадла, і сперечаються, чи тут тепло. Палій, великий мовчазний чолов'яга, закурений по лікті, підкидає в піч і не зводить очей із дверцят. У дворі височить новий стіс колод."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the stoker at work", "uk": "Подивитися, як працює палій" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "He knows his job: the right logs laid the right way, the draught set just so. But the logs hiss in the fire like a kettle, and water beads on their cut ends.", "uk": "Свою справу він знає: колоди кладе як слід, тягу виставляє вправно. Але дрова в печі шиплять, як чайник, а на зрізах виступає вода." },
+          "bad": { "en": "He feels watched and stokes so hard that the steam room fills with smoke. The old men come out coughing and blame you.", "uk": "Він відчуває на собі ваш погляд і так натоплює, що парильню заволікає дим. Діди вибираються, кашляючи, і винуватять вас." }
+        },
+        {
+          "label": { "en": "Go through the keeper's tally of wood bought", "uk": "Переглянути записи господаря про куплені дрова" },
+          "approach": "lore", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "He pays by weight. Since the new seller came he buys more weight than ever, burns it all, and gets less heat. The old seller's loads were lighter and lasted longer.", "uk": "Він платить за вагою. Відколи з'явився новий продавець, дров на вагу він купує більше, ніж будь-коли, а тепла менше. Старий продавець возив легші вози, а вистачало їх надовше." },
+          "bad": { "en": "The keeper is offended that you check him rather than the stoker, and snatches the tally back.", "uk": "Господар ображається, що ви перевіряєте його, а не палія, і вихоплює записи назад." }
+        },
+        { "label": { "en": "Leave him to his cold steam", "uk": "Лишити його з холодною парою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The firewood seller's cart rolls into the yard: a cheerful man with a hanging scale on the tailboard and logs dark to the bark. He calls the stoker “my friend” and slaps his back. The stoker unloads without a word, and the keeper counts out coins by the weight.",
+        "uk": "У двір вкочується віз продавця дров: веселий чоловік, на задку воза висить безмін, колоди темні аж до кори. Він кличе палія «друзякою» й ляскає по спині. Палій мовчки розвантажує, а господар відлічує монети за вагою."
+      },
+      "options": [
+        {
+          "label": { "en": "Split a log from the cart", "uk": "Розколоти колоду з воза" },
+          "approach": "survival", "stake": "wound", "gives": "truth", "risks": "tired",
+          "good": { "en": "The axe goes in with a squelch. The log is wet to the heart and smells of pond, with duckweed in the cracks. The seller's smile goes thin.", "uk": "Сокира входить із чвакотом. Колода мокра до самого серця й пахне ставком, а в шпаринах зелена ряска. Усмішка продавця тоншає." },
+          "bad": { "en": "The axe sticks fast, and you spend a long while working it loose under the seller's friendly eye. A splinter in the palm is your pay.", "uk": "Сокира застрягає намертво, і ви довго її розхитуєте під лагідним поглядом продавця. За труди вам дістається скалка в долоню." }
+        },
+        {
+          "label": { "en": "Talk to the stoker alone, by the woodpile", "uk": "Поговорити з палієм наодинці біля стосу" },
+          "approach": "oratory", "stake": "time", "gives": "ally", "risks": "sour",
+          "good": { "en": "He looks at his hands for a long while. He owes the seller for his mother's cow, and for every load he keeps quiet about, a coin comes off. “I burn what I am given,” he says.", "uk": "Він довго дивиться на свої руки. Винен продавцеві за материну корову, і за кожен віз, про який він мовчить, борг меншає на монету. «Я палю те, що дають», каже він." },
+          "bad": { "en": "He says he burns what he is given and turns his back. He breathes out only when you have gone.", "uk": "Він каже, що палить те, що дають, і повертається спиною. Видихає він тільки тоді, коли ви відходите." }
+        },
+        {
+          "label": { "en": "Weigh an old dry log against a new one", "uk": "Зважити стару суху колоду проти нової" },
+          "stake": "time", "gives": "opened", "needs": "lead",
+          "good": { "en": "Same length, same girth, and the new one pulls the scale half as far again. The keeper looks at the seller as at a bad coin.", "uk": "Та сама довжина, та сама товщина, а нова тягне безмін у півтора раза далі. Господар дивиться на продавця, як на фальшиву монету." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The seller stands by his scale, the stoker by the woodpile, the keeper between them with his purse still open. On the cart the fresh logs drip onto the cobbles, a slow dark ring spreading under each, plain to anyone who looks. The old men in sheets have come out to watch.",
+      "uk": "Продавець стоїть біля безміна, палій біля стосу, а господар між ними з іще розв'язаним гаманцем. На возі свіжі колоди крапають на бруківку, і під кожною повільно розходиться темне коло, видно кожному, хто гляне. Діди в простирадлах вийшли подивитися."
+    },
+    "options": [
+      { "label": { "en": "Make the seller pay back for the water he sold", "uk": "Змусити продавця повернути гроші за продану воду" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Stack the wet wood to dry and buy elsewhere for now", "uk": "Скласти мокрі дрова сохнути, а поки купувати деінде" }, "kind": "safe" },
+      { "label": { "en": "Take the seller's money and say the wood is fine", "uk": "Узяти гроші продавця й сказати, що дрова добрі" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The seller pays back for the water he sold, coin by coin, with the whole bathhouse watching. The stoker, red to the ears, owns up to his debt, and it is settled out of the same coins. By evening the steam room is too hot to sit in, and the keeper pays you, beaming.", "uk": "Продавець, монету за монетою, повертає гроші за продану воду, а вся лазня на це дивиться. Палій, почервонівши по вуха, розповідає про свій борг, і його закривають тими самими монетами. Надвечір у парильні так гаряче, що не всидиш, і господар, сяючи, платить вам." },
+    "part": { "en": "The wet logs go under the eaves to dry, and the keeper buys dry wood from the next village for a while. The seller drives off with his scale and his smile. The stoker keeps his place, and the keeper pays you something, still muttering.", "uk": "Мокрі колоди складають під стріхою сохнути, а господар поки що купує сухі дрова в сусідньому селі. Продавець їде геть зі своїм безміном і своєю усмішкою. Палій лишається на місці, а господар, усе ще бурчачи, дає вам дещо." },
+    "fail": { "en": "The seller shouts that he has been slandered before witnesses, the stoker says nothing, and the keeper, tired of all of them, sends the stoker away. The wood stays wet, the steam stays cold, and nobody pays you.", "uk": "Продавець кричить, що його обмовили при свідках, палій мовчить, а господар, утомившись від усіх, проганяє палія. Дрова лишаються мокрими, пара холодною, а вам ніхто не платить." },
+    "dark": { "en": "The seller pays you by the gate, quietly, and you tell the keeper the wood is fine. He sends the stoker away. The stoker knows exactly what you did, and soon so does the whole street.", "uk": "Продавець тихенько платить вам біля воріт, і ви кажете господареві, що дрова добрі. Той проганяє палія. Палій добре знає, що ви зробили, а невдовзі знає й уся вулиця." },
+    "refused": { "en": "As you leave, the two old men come out of the bathhouse in their sheets, still arguing about whether it was warm.", "uk": "Коли ви йдете, з лазні в простирадлах виходять ті самі двоє дідів і досі сперечаються, чи було там тепло." }
+  }
+}

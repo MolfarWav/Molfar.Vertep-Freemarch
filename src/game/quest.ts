@@ -11,7 +11,7 @@ import * as L from "@/shared/land.js";
 import * as Q from "@/shared/quest.js";
 import { call } from "@/lib/api";
 import { nextSceneBatch } from "@/lib/scene-batch";
-import { translate as t } from "@/lib/i18n";
+import { translate as t, refusal } from "@/lib/i18n";
 import { loadPick, pickStock, stockById, stockDesign, stockPremise, type Lang } from "@/quests/pack";
 import { SAVE_ID, eventLine, game, notify, personName, placeName, saveSoon, stillIn, toast, withTimeout, worldNow, type Outcome } from "@/game/store";
 
@@ -560,7 +560,7 @@ export function acceptQuest(): void {
   if (!ps || ps.kind !== "quest") return;
   const res: any = L.resolve(g.st, g.grid, "accept", questPick(ps));
   if (!res.ok) {
-    toast(t(`enc.err.${res.error}`));
+    toast(refusal("enc.err", res.error));
     return notify();
   }
   prefetchWords(ps);
@@ -721,19 +721,23 @@ function outcomeOf(r: any, ending: string): Outcome {
   return { title: t(r.walked ? "quest.walked" : "quest.over"), lines };
 }
 /** An outcome's losses in words ("−1 health, −1 on a later roll"), as a choice shows them and as the receipt tells them. */
-export function lossWords(loss: any, lang: string): string {
-  const out: string[] = [];
-  if (loss.hp) out.push(t("quest.loss.hp", { n: loss.hp }));
-  if (loss.mateHp) out.push(t("quest.loss.mateHp", { n: loss.mateHp }));
-  if (loss.coins) out.push(t("quest.lostCoins", { n: loss.coins }));
-  if (loss.giver) out.push(t("quest.loss.giver"));
-  if (loss.bond) out.push(t("quest.loss.bond"));
-  if (loss.standing) out.push(t("quest.loss.standing"));
-  if (loss.item) out.push(t("quest.loss.item"));
-  if (loss.minutes) out.push(L.durationWords(loss.minutes, lang));
-  if (loss.penalty) out.push(t("quest.loss.penalty"));
-  return out.join(", ");
+export function lossParts(loss: any, lang: string): { icon: LossIcon; text: string }[] {
+  const out: { icon: LossIcon; text: string }[] = [];
+  const add = (icon: LossIcon, text: string) => out.push({ icon, text });
+  if (loss.hp) add("heart", t("quest.loss.hp", { n: loss.hp }));
+  if (loss.mateHp) add("party", t("quest.loss.mateHp", { n: loss.mateHp }));
+  if (loss.coins) add("coin", t("quest.lostCoins", { n: loss.coins }));
+  if (loss.giver) add("wary", t("quest.loss.giver"));
+  if (loss.bond) add("wary", t("quest.loss.bond"));
+  if (loss.standing) add("people", t("quest.loss.standing"));
+  if (loss.item) add("bag", t("quest.loss.item"));
+  if (loss.minutes) add("clock", L.durationWords(loss.minutes, lang));
+  if (loss.penalty) add("dice", t("quest.loss.penalty"));
+  return out;
 }
+type LossIcon = "heart" | "party" | "coin" | "wary" | "people" | "bag" | "clock" | "dice";
+/** The same as one line of words, for the receipt of a choice. */
+export const lossWords = (loss: any, lang: string): string => lossParts(loss, lang).map((x) => x.text).join(", ");
 // What a choice did, in words: the dice when it rolled, and what it cost or gave.
 function receiptLines(rc: any): string[] {
   const out: string[] = [];

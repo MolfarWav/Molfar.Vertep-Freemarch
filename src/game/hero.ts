@@ -46,7 +46,9 @@ export const rankOf = (st: any, who: string): string => (who === "hero" ? st.par
 // Hero screen, kept in this browser (src/ui/hero/HeroView.tsx: the same key and the same default). The pick inside the
 // pool goes by the world's seed and the person, never by the fight, so it does not change from one fight to the next.
 const hash = (s: string): number => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7) % 997;
-/** `seed`: the world's seed; `sex`: the saved sex of a companion (the hero's is read here). */
+/** The hero's sex from the start screen, when one was picked. */
+export const heroSex = (st: any): "f" | "m" | undefined => (st?.party?.sex === "m" || st?.party?.sex === "f" ? st.party.sex : undefined);
+/** `seed`: the world's seed; `sex`: the person's saved sex (a companion's, or the hero's from the start screen). */
 export function partyFigure(seed: string, who: string, type: string, sex: "f" | "m" = "f"): { v: number; sex: "f" | "m" } {
   if (who === "hero") {
     try {
@@ -152,6 +154,9 @@ export function perkTiles(st: any, who: string): PerkTile[] {
   return out;
 }
 
+/** What waits for the player on a sheet: attribute points not spent and perks not chosen. */
+export const heroTodo = (st: any, who = "hero"): number => (sheetOf(st, who)?.free || 0) + perkTiles(st, who).filter((p) => p.kind === "pick").length;
+
 export const perkById = (id: string): any => perks().find((p) => p.id === id) || null;
 
 export function findItem(kit: Kit, id: string): (Place & { item: Item }) | null {
@@ -238,17 +243,38 @@ export function bondsOf(st: any): Bond[] {
 }
 
 // ---------- titles ----------
-export interface TitleRow { id: string; name: string; fx: { k: string; v: string }[]; against: boolean }
+export interface TitleRow { id: string; name: string; fx: { k: string; v: string }[]; against: boolean; mark?: string }
+// The sheet's painted marks (`mark_*` in the sheet icons) beside the titles of the same meaning; a title with
+// none shows its name alone. A kind title against beasts (slayer, dread) takes the beast slayer's mark, one against men none.
+const TITLE_MARKS: Record<string, string> = {
+  word_keeper: "mark_oathkeeper", oathkeeper: "mark_oathkeeper",
+  promise_breaker: "mark_turncloak", faithless: "mark_turncloak", oathbreaker: "mark_turncloak", two_faced: "mark_turncloak",
+  peacemaker: "mark_peacemaker",
+  guild_hand: "mark_guild", guildsworn: "mark_guild", guild_legend: "mark_guild",
+  monster_hunter: "mark_beast_slayer", beast_lord_bane: "mark_beast_slayer",
+};
+export const titleMark = (id: string): string | undefined => {
+  const kind = /^(?:slayer|dread):([a-z]+)$/.exec(id);
+  return kind ? (kind[1] === "men" ? undefined : "mark_beast_slayer") : TITLE_MARKS[id];
+};
+/** The state with its settlements under the names the page shows (the model's, where it gave some), for the titles that
+ *  name one ("Shield of ..."). */
+const placeNamed = (st: any, nameOf?: (id: string) => string): any =>
+  nameOf ? { ...st, places: (st.places || []).map((p: any) => ({ ...p, name: nameOf(p.id) })) } : st;
+/** One title's name, a settlement's under the name the page shows. */
+export const titleNamed = (st: any, id: string, lang: Lang, nameOf?: (id: string) => string): string => L.titleName(id, lang, placeNamed(st, nameOf));
 const signed = (n: number): string => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(Math.round(n * 100) / 100)}`;
 /** The titles a figure wears, most telling first, each with its name and what it does (as numbers for the words). */
-export function titleRows(st: any, who: string, lang: Lang): TitleRow[] {
+export function titleRows(st: any, who: string, lang: Lang, nameOf?: (id: string) => string): TitleRow[] {
   const ids: string[] = who === "hero" ? L.heroTitles(st) : (L.companionsOf(st) as any[]).find((c) => c.who === who)?.titles || [];
+  const named = placeNamed(st, nameOf);
   return ids.map((id) => {
     const e = L.titleEffects(id);
     const fx: { k: string; v: string }[] = [];
     for (const [k, v] of Object.entries(e.b as Record<string, number>)) fx.push({ k, v: k === "dmg" || k === "hp" ? `${signed((v - 1) * 100)}%` : signed(v) });
     for (const [k, v] of Object.entries(e.w as Record<string, number>)) fx.push({ k, v: k === "loot" || k === "buy" || k === "sell" ? `${signed(v * 100)}%` : signed(v) });
-    return { id, name: L.titleName(id, lang), fx, against: !!e.against };
+    const mark = titleMark(id);
+    return { id, name: L.titleName(id, lang, named), fx, against: !!e.against, ...(mark ? { mark } : {}) };
   });
 }
 
@@ -275,13 +301,14 @@ export function fameFx(tier: number, bad = false): FameFx[] {
 /** The hero's fame as the sheet shows it: the tier on a ladder of five, the points toward the next, the rank that holds
  *  the next tier back, the nickname and its effect on a band's toll, a good or ill name, what this tier does and what the
  *  next one would. */
-export function fameView(st: any, lang: Lang): FameView {
+export function fameView(world: any, lang: Lang, nameOf?: (id: string) => string): FameView {
+  const st = placeNamed(world, nameOf);
   const f = L.fameNow(st);
   const R = L.RULES.fame;
   const tone = L.nickTone(f.nick);
   return {
     tier: f.tier, pts: f.pts, from: f.tier ? R.edges[f.tier - 1] : 0, next: f.next,
-    nick: f.nick, nickName: f.nick ? L.titleName(f.nick, lang) : "", phrase: L.nickPhrase(st, lang), tone,
+    nick: f.nick, nickName: f.nick ? L.titleName(f.nick, lang, st) : "", phrase: L.nickPhrase(st, lang), tone,
     held: f.held, bad: f.bad, repute: f.repute,
     now: fameFx(f.tier, f.bad), ahead: f.tier < 4 ? fameFx(f.tier + 1, f.bad) : [],
   };

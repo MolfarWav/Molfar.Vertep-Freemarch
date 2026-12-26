@@ -59,6 +59,7 @@ export type BookCard = {
   family: string;
   wins: number;
   next: number | null; // the wins the next level needs, or null when full
+  named: { id: string; met: number; won: number | null; lair: boolean }[]; // the named ones met, the first met first; `lair`: its lair is on the map
   known: { hp: number; atk: number; type: "line" | "skirm"; armour: number; agi: number; wil: number } | null;
   // `resist`: levels on the battle's damage kinds, -1 a weak spot, 1 and 2 resistances
   studied: { ground: string[]; day: number; night: number; lo: number; hi: number; resist: Record<string, number> } | null;
@@ -102,6 +103,8 @@ export function bookCards(st: any): BookCard[] {
       studied: level >= 2 ? { ground: e.ground.slice(), day: e.day, night: e.night, lo: e.lo, hi: e.hi, resist: { ...c.resist } } : null,
       full: level >= 3,
       met: e.met,
+      named: Object.entries((e.named || {}) as Record<string, { met: number; won?: number }>).sort((a, b) => a[1].met - b[1].met)
+        .map(([n, x]) => ({ id: n, met: x.met, won: x.won ?? null, lair: (st.lairs || []).some((l: any) => L.lairBossKnown(st, l) === n) })),
       skills: skillsShown(c.skills || [], e.skills || [], level),
     });
   }
@@ -238,6 +241,7 @@ export type PlaceCard = Kept & {
   id: string;
   key: string;
   site: boolean; // a place of interest (`st.sites`) or a lair rather than a place of the map's list
+  boss?: string | null; // a lair: the named monster it belongs to, once the party has stood before it
   lair: string | null; // a lair: who lives there ("robbers" or a pack's family), "" while the party has not seen them
   kind: string;
   level: number; // index in PLACE_LEVELS
@@ -415,7 +419,7 @@ export function placeCards(st: any): PlaceCard[] {
   for (const l of st.lairs || []) {
     if (!l.found) continue;
     const seen = has(rec[l.id], "seen");
-    out.push({ ...base(l.id), site: true, kind: "lair", lair: seen ? lairOf(l.foe) : "", level: seen ? 1 : 0 });
+    out.push({ ...base(l.id), site: true, kind: "lair", lair: seen ? lairOf(l.foe) : "", boss: L.lairBossKnown(st, l), level: seen ? 1 : 0 });
   }
   for (const [id, e] of Object.entries(rec)) {
     const w = e.last;
@@ -429,6 +433,7 @@ export function placeCards(st: any): PlaceCard[] {
       kind: w.kind || "ruins",
       level: been ? 1 : 0,
       lair: lair ? (been ? w.foe || "" : "") : null,
+      boss: lair && been ? w.boss || null : null,
       lord: been ? w.lord || null : null,
       lordName: been ? w.lordName || null : null,
       attitude: been && w.att != null ? w.att : null,
@@ -448,6 +453,9 @@ export function bookEntries(st: any): Seen[] {
   if (!st) return [];
   return [...bookCards(st).map((c) => ({ key: c.id, level: c.level })), ...personCards(st), ...groupCards(st), ...placeCards(st)].map((c) => ({ key: c.key, level: c.level }));
 }
+
+/** An entry about a person: their page is in the Journal's People, the rest is in Knowledge. */
+export const isPersonKey = (key: string): boolean => key.startsWith("person:");
 
 /** The key of the player's note on an entry (land `setNote`): the entry's own, a creature's with its section before it. */
 export const noteKey = (key: string): string => (key.includes(":") ? key : `creature:${key}`);

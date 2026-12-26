@@ -1,0 +1,224 @@
+{
+  "id": "the-girl-who-heals",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The girl on the stool", "uk": "Дівчинка на ослінчику" },
+  "asker": { "en": "A wandering priest", "uk": "Мандрівний священник" },
+  "trouble": {
+    "en": "Pilgrims flock to a village girl who, they say, heals by touch. Some walk away straight, some go home worse and poorer. I can't tell a gift from a fairground trick, but you have road eyes. Come and look with me.",
+    "uk": "До однієї сільської дівчинки сходяться прочани: кажуть, вона зціляє дотиком. Одні йдуть від неї рівно, інші вертаються додому хворіші й бідніші. Я не відрізню дару від ярмаркового фокуса, а у вас очі дорожні. Ходімо, подивимося разом."
+  },
+  "truth": {
+    "en": "Her stepfather stages the cures with hired cripples and takes the pilgrims' money. She plays along because he feeds her small brothers only on the days she sits on the stool, and she wants out.",
+    "uk": "Вітчим підлаштовує зцілення з найманими каліками й забирає гроші прочан. Дівчинка підігрує, бо він годує її менших братиків лише в ті дні, коли вона сидить на ослінчику, і сама хоче вирватися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the village outskirts a yard is packed with pilgrims: the lame, the coughing, mothers with babies. A broad man in a fine belt takes coins into a hat at the gate. Behind a curtain in the yard a thin girl sits on a stool. The priest tells you once more why he came: to learn whether this is a gift or a fair trick.",
+        "uk": "На краю села двір повен прочан: кульгаві, ті, що кашляють, матері з немовлятами. Біля воріт широкий чоловік із гарним пасом збирає монети в капелюх. За завіскою у дворі сидить на ослінчику худенька дівчинка. Священник іще раз пояснює, чого прийшов: дізнатися, дар це чи ярмарковий фокус."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the queue for a while", "uk": "Якийсь час постежити за чергою" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Some of the cripples at the back stand chatting like old friends, and one tucks his crutch under his arm to scratch his leg.", "uk": "Кілька калік у кінці черги балакають, мов давні приятелі, а один бере милицю під пахву, щоб почухати ногу." },
+          "bad": { "en": "You watch until your eyes ache. The queue is long and sad, and that is all you see.", "uk": "Ви дивитеся, аж очі болять. Черга довга й сумна, і нічого більше ви не бачите." }
+        },
+        {
+          "label": { "en": "Join the queue as pilgrims", "uk": "Стати в чергу, як прочани" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "suspected",
+          "good": { "en": "Nobody looks at you twice. In the queue you hear that the man with the hat picks who goes in first, and those he picks are always cured.", "uk": "Ніхто на вас і не гляне. У черзі ви чуєте, що чоловік із капелюхом сам вибирає, хто заходить першим, і ті, кого він вибрав, завжди зцілюються." },
+          "bad": { "en": "The man with the hat looks you over and says the healthy pay double. The whole yard laughs.", "uk": "Чоловік із капелюхом оглядає вас і каже, що здорові платять удвічі. Увесь двір регоче." }
+        },
+        { "label": { "en": "Say miracles are the priest's trade, not yours", "uk": "Сказати, що дива то священникова справа, а не ваша" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A cure. A man on crutches is led behind the curtain. A murmur, the girl's thin hand on his knee, and out he comes walking, and throws his crutches over the fence. The yard roars and coins rain into the hat. For a moment, between the curtains, you see the girl's face, grey with tiredness.",
+        "uk": "Зцілення. Чоловіка на милицях заводять за завіску. Шепіт, тонка дівоча рука на його коліні, і він виходить на своїх ногах і жбурляє милиці через тин. Двір гуде, монети сиплються в капелюх. На мить між полами завіски видно обличчя дівчинки, сіре від утоми."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the cured man afterwards", "uk": "Піти слідом за зціленим" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "He goes round behind the barn, where the man with the hat pays him in coppers and hands him a bandage for the eyes. Tomorrow, it seems, he will be cured of blindness.", "uk": "Він заходить за клуню, де чоловік із капелюхом платить йому мідяками й дає пов'язку на очі. Завтра, схоже, його зцілять від сліпоти." },
+          "bad": { "en": "He looks back once, sees you, and walks to the tavern as any cured man would, loudly blessing the girl.", "uk": "Він раз озирається, помічає вас і йде до корчми, як і годиться зціленому, голосно благословляючи дівчинку." }
+        },
+        {
+          "label": { "en": "Pick up the crutches he threw away", "uk": "Підібрати кинуті милиці" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Fresh wood, the bark hardly off, and not a mark of wear where an armpit would rest.", "uk": "Свіже дерево, ледь обчищене від кори, і жодного стертого місця там, де мала б спиратися пахва." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "Behind the barn the man with the bandage counts his coppers twice, dissatisfied, and spits after the man with the hat. A hired cripple, it seems, who would like a better wage.",
+        "uk": "За клунею чоловік із пов'язкою двічі перелічує мідяки, невдоволений, і спльовує вслід чоловікові з капелюхом. Схоже, найманий каліка, якому хотілося б кращої платні."
+      },
+      "options": [
+        {
+          "label": { "en": "Make him tell you everything", "uk": "Змусити його все розповісти" },
+          "approach": "intimidation", "stake": "wound", "gives": "truth", "risks": "rift",
+          "good": { "en": "He tells it fast: four of them, hired at a fair, a new ailment every day. The girl does as she is told. Why, he doesn't know and doesn't care.", "uk": "Він випалює все швидко: їх четверо, найняті на ярмарку, щодня нова хвороба. Дівчинка робить, що їй кажуть. Чому, він не знає, і йому байдуже." },
+          "bad": { "en": "He is quicker with his fists than with his crutch. You get a split lip and he gets away over the fence.", "uk": "Кулаками він орудує спритніше, ніж милицею. Ви дістаєте розбиту губу, а він тікає через тин." }
+        },
+        {
+          "label": { "en": "Pay him more than the man with the hat does", "uk": "Заплатити йому більше, ніж чоловік із капелюхом" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "For your coins he promises to limp on the wrong leg when it matters most. He seems to like the idea.", "uk": "За ваші монети він обіцяє накульгувати не на ту ногу, коли це буде найважливіше. Схоже, задум йому подобається." }
+        },
+        {
+          "label": { "en": "Fix his face in your memory", "uk": "Добре запам'ятати його обличчя" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Long nose, a scar through one eyebrow. Whatever he is cured of next, you will know him.", "uk": "Довгий ніс, шрам через брову. Хоч від чого його зцілятимуть наступного разу, ви його впізнаєте." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At noon the curtain closes and the girl goes to the well with two small boys hanging onto her skirt. She is younger than she looked on the stool. The boys are thin, and the man with the hat, her stepfather, watches all three of them from the gate.",
+        "uk": "Опівдні завіску засувають, і дівчинка йде до криниці, а за спідницю в неї тримаються двоє малих хлопчиків. Вона молодша, ніж здавалася на ослінчику. Хлопчики худі, а чоловік із капелюхом, її вітчим, наглядає за всіма трьома від воріт."
+      },
+      "options": [
+        {
+          "label": { "en": "Help her carry the water", "uk": "Допомогти їй донести воду" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She lets you, and says only: “Are you the ones the priest brought?” When you nod, she looks at the gate and says nothing more.", "uk": "Вона дозволяє й каже тільки: «Це вас привів священник?» Коли ви киваєте, вона зиркає на ворота й більше нічого не каже." }
+        },
+        {
+          "label": { "en": "Look the boys over as a healer would", "uk": "Оглянути хлопчиків, як оглядає лікар" },
+          "approach": "healing", "stake": "standing", "gives": "clue", "risks": "tired",
+          "good": { "en": "Thin, but not sick: hungry. The bigger one says they eat when sister works, and yesterday, when she had a fever, they didn't.", "uk": "Худі, але не хворі: голодні. Старший каже, що вони їдять, коли сестра працює, а вчора, як її трусила гарячка, не їли." },
+          "bad": { "en": "The boys hide behind her skirt, and she pulls them away to the house without a word.", "uk": "Хлопчики ховаються за її спідницю, і вона мовчки тягне їх до хати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Later the stepfather finds you himself, friendly, with a jug. Strangers who stay too long make pilgrims nervous, he says, and nervous pilgrims give less. He would be grateful if you moved on, and gratitude, he says, has weight. He jingles it.",
+        "uk": "Згодом вітчим сам вас знаходить, привітний, із глечиком. Чужі, що засиджуються, лякають прочан, каже він, а налякані прочани дають менше. Він був би вдячний, якби ви рушили далі, а вдячність, каже, має вагу. І дзенькає нею."
+      },
+      "options": [
+        {
+          "label": { "en": "Drink with him and let him boast", "uk": "Випити з ним і дати похвалитися" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Two cups in he talks about “the business”. The girl's dead mother had a gift, people said, and the girl has her face. That, he says, is all the gift a man needs.", "uk": "Після другого кухля він уже говорить про «справу». Покійна мати дівчинки, казали люди, мала дар, а дівчинка має її обличчя. Більшого дару, каже він, чоловікові й не треба." },
+          "bad": { "en": "He drinks, smiles and tells you nothing, and you see him decide that you are a problem.", "uk": "Він п'є, усміхається й нічого не каже, і ви бачите, як він вирішує, що ви для нього клопіт." }
+        },
+        {
+          "label": { "en": "Tell him you stay as long as the priest does", "uk": "Сказати, що ви тут, доки тут священник" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "His smile stays where it is, but his eyes stop smiling. He says that's a pity, and takes his jug away.", "uk": "Усмішка лишається на місці, а от очі всміхатися перестають. Він каже, що шкода, і забирає свій глечик." }
+        }
+      ]
+    },
+    {
+      "only_if": "wary",
+      "scene": {
+        "en": "In the morning you find your packs gone through in the barn where you slept, and the priest's satchel slit along the bottom. Nothing is missing. Somebody wanted you to know they had been there.",
+        "uk": "Уранці ви бачите, що у клуні, де ви ночували, хтось перерив ваші торби, а священникову сумку розпанахано знизу. Нічого не пропало. Хтось хотів, щоб ви знали, що він тут побував."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the straw for whoever it was", "uk": "Розгледіти по соломі, хто це був" },
+          "approach": "scouting", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "Heavy bootprints, a big man's, and on the latch a smear of the same grease the stepfather rubs into his belt.", "uk": "Важкі сліди чобіт, великого чоловіка, а на клямці мазок того самого жиру, яким вітчим натирає свій пас." },
+          "bad": { "en": "Half the village has been through this barn to sleep, pray or court. The straw tells you everything except who.", "uk": "Через цю клуню пройшло пів села, хто спати, хто молитися, хто залицятися. Солома розповідає все, крім того, хто саме." }
+        },
+        {
+          "label": { "en": "Sit up the next night with a cudgel", "uk": "Наступної ночі не спати, тримаючи кийок" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "Late on, the door creaks. You speak first, loudly, and somebody heavy runs off across the yard and does not come back.", "uk": "Пізно вночі рипають двері. Ви озиваєтеся першими, гучно, і хтось важкий тікає через двір і більше не вертається." },
+          "bad": { "en": "You doze off, and wake with a bruise on your temple and the cudgel laid neatly beside you.", "uk": "Ви задрімали, а прокидаєтеся з синцем на скроні й кийком, акуратно покладеним поруч." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The stepfather has decided to keep you where he can see you. He shows you round the yard proudly, the way one shows things to fools: a new roof, a second cow, and a shed with a good lock that he does not open.",
+        "uk": "Вітчим вирішив тримати вас на очах. Він гордо водить вас подвір'ям, як показують щось дурням: новий дах, другу корову й повітку з добрим замком, яку не відмикає."
+      },
+      "options": [
+        {
+          "label": { "en": "Get into the locked shed", "uk": "Пробратися в замкнену повітку" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "Inside: a dozen crutches, two eye bandages, a sling and a wooden leg of very good make. Enough cures for a month.", "uk": "Усередині: з десяток милиць, дві пов'язки на очі, перев'язь і дерев'яна нога дуже доброї роботи. Зцілень на цілий місяць." },
+          "bad": { "en": "The lock holds. The dog in the yard does not, and you leave with a torn sleeve and a bitten calf.", "uk": "Замок витримує. А пес у дворі ні, і ви йдете з подертим рукавом і покусаною литкою." }
+        },
+        {
+          "label": { "en": "Praise the roof and ask about the girl's mother", "uk": "Похвалити дах і спитати про матір дівчинки" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "She died, he says, and he was good enough to take on her brats. He says it like a man adding up what it cost him.", "uk": "Померла, каже він, і він, добра душа, узяв її шмаркачів. Каже це, як людина, що підраховує, у скільки йому це обійшлося." },
+          "bad": { "en": "He says the roof cost a great deal and the mother is none of your business, in that order.", "uk": "Він каже, що дах коштував чималих грошей, а мати не ваша справа, саме в такому порядку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last the girl finds you behind the barn, away from everyone, and says it straight. She has never healed anybody, not once. She does it because he feeds the boys only on the days she sits on the stool. She wants to leave with them, and has nowhere to go and nothing to pay with.",
+        "uk": "Нарешті дівчинка знаходить вас за клунею, подалі від усіх, і каже прямо. Вона ніколи нікого не зцілила, жодного разу. Робить це, бо вітчим годує хлопців лише тоді, коли вона сидить на ослінчику. Вона хоче піти разом із ними, але йти нема куди й платити нема чим."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to get the three of them out", "uk": "Пообіцяти, що виведете всіх трьох" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She doesn't thank you. She asks when, and how, and what the boys should wear, and you see she has been planning this for a long time.", "uk": "Вона не дякує. Питає, коли, і як, і що вдягти хлопцям, і ви бачите, що вона давно все це обмірковує." }
+        },
+        {
+          "label": { "en": "Ask the priest where children could be taken in", "uk": "Спитати священника, де могли б прихистити дітей" },
+          "approach": "rites", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "He knows a house of sisters on his road that takes in orphans and works them gently. He will take the children there himself, he says, if they can get out of the yard.", "uk": "Він знає на своїй дорозі сестринський дім, де приймають сиріт і не надто їх мордують роботою. Сам їх туди відведе, каже, аби тільки вибралися з двору." },
+          "bad": { "en": "The priest is shocked to the bone and wants to go and preach at the stepfather at once. It takes all of you to talk him down.", "uk": "Священник обурений до глибини душі й хоче негайно йти читати вітчимові проповідь. Відмовити його вдається хіба що всім гуртом." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The stepfather announces a great cure for the morning: a blind woman, brought from far away, will see again in front of everyone. The yard fills early and pilgrims sleep at the gate. The girl's stool is set up on a cart so that the back rows can see.",
+        "uk": "Вітчим оголошує на ранок велике зцілення: сліпа жінка, яку привезли здалеку, прозріє на очах у всіх. Двір заповнюється ще звечора, прочани ночують під ворітьми. Ослінчик дівчинки ставлять на віз, щоб і задні ряди бачили."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip round the back to the hired cripples", "uk": "Пробратися на задвірки до найманих калік" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Behind the barn the blind woman sits eating bread and reading the crowd with sharp little eyes. She is the stepfather's own aunt, and she complains about the pay.", "uk": "За клунею сліпа жінка сидить, жує хліб і гострими очицями роздивляється натовп. Вона рідна вітчимова тітка й нарікає на платню." },
+          "bad": { "en": "The stepfather himself is behind the barn. He smiles at you and asks if you've lost your way.", "uk": "За клунею стоїть сам вітчим. Він усміхається вам і питає, чи ви не заблукали." }
+        },
+        {
+          "label": { "en": "Stand the priest at the front of the crowd", "uk": "Поставити священника перед натовпом" },
+          "approach": "leadership", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "He looks small in the crowd, but he stands where everyone can see him, in his worn robe, and the pilgrims make room around him.", "uk": "Серед натовпу він видається маленьким, але стоїть там, де його всі бачать, у своїй поношеній рясі, і прочани розступаються довкола нього." },
+          "bad": { "en": "The crowd pushes him to the side, robe and all, and goes on pushing.", "uk": "Натовп відтісняє його вбік, разом із рясою, і тисне далі." }
+        },
+        {
+          "label": { "en": "Walk the boys out to the priest's mule first", "uk": "Спершу вивести хлопчиків до священникового мула" },
+          "stake": "time", "gives": "owed", "needs": "ally",
+          "good": { "en": "A heel of bread each, and out through the gap in the fence. Nobody notices two small boys leaving a crowd.", "uk": "Кожному по окрайцю хліба, і крізь дірку в тину. Ніхто не помічає, як із натовпу виходять двоє малих хлопчиків." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The blind woman is led to the cart. The stepfather lifts his hat high for the coins. The girl's hand hovers over the woman's eyes, and she looks, not at the crowd, but at you. You have one moment before the crowd sees what it came to see.",
+      "uk": "Сліпу підводять до воза. Вітчим високо підіймає капелюх для монет. Рука дівчинки зависає над очима жінки, а сама вона дивиться не на натовп, а на вас. У вас є одна мить, поки натовп не побачив того, по що прийшов."
+    },
+    "options": [
+      { "label": { "en": "Keep the stepfather off while she tells the crowd", "uk": "Не підпустити вітчима, поки вона говорить до людей" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Get the girl and the boys out the back", "uk": "Вивести дівчинку й хлопчиків задвірками" }, "kind": "safe" },
+      { "label": { "en": "Take the stepfather's coins and keep the show going", "uk": "Узяти вітчимові гроші й не заважати виставі" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "She stands up on the cart and tells them: no cure, ever, only people paid to limp. The stepfather tries to shout her down and finds you in the way. The pilgrims want their coins back and take them out of his belt. The priest leads the girl and her brothers away with him, and pays you from his alms box, which he says this counts as.", "uk": "Вона встає на возі й каже всім: жодного зцілення не було, тільки люди, яким платили, щоб кульгали. Вітчим пробує її перекричати, але на дорозі в нього ви. Прочани хочуть назад свої гроші й витягають їх із його паса. Священник забирає дівчинку з братиками з собою і платить вам із кружки на милостиню, бо це, каже, теж милостиня." },
+    "part": { "en": "The girl and her brothers slip out by the back gate, and the priest takes them on along his road. Behind you the crowd shouts for its miracle, and the stepfather will find another child for the stool, or try to. The priest pays you a little, which is all he has.", "uk": "Дівчинка з братиками вислизає задньою хвірткою, і священник веде їх своєю дорогою. За вашою спиною натовп вимагає свого дива, а вітчим знайде іншу дитину на ослінчик, або спробує знайти. Священник трохи вам платить, і це все, що в нього є." },
+    "fail": { "en": "The stepfather is quicker. The strangers have cursed his daughter, he cries, the crowd believes him, and you are driven out with the priest under a shower of stones and crutches. The girl stays on her stool. She does not look up as you go.", "uk": "Вітчим спритніший. Чужі наслали на його доньку порчу, кричить він, натовп йому вірить, і вас разом зі священником виганяють під градом каміння й милиць. Дівчинка лишається на ослінчику. Коли ви йдете, вона не підводить очей." },
+    "dark": { "en": "The stepfather pays you to stand at the gate and look trustworthy, and you do. The blind woman sees, the crowd roars, coins rain. The priest leaves alone. Along the road pilgrims will later say that you were part of the miracle, and some of them spit as they say it.", "uk": "Вітчим платить вам за те, щоб ви стояли біля воріт і мали поважний вигляд, і ви стоїте. Сліпа прозріває, натовп гуде, монети сиплються. Священник іде сам. Потім прочани по всіх дорогах розповідатимуть, що ви були частиною дива, і дехто при цьому спльовуватиме." },
+    "refused": { "en": "Behind you the priest goes on alone toward the yard, where the crowd is roaring again.", "uk": "За вашою спиною священник сам іде далі, до двору, де натовп знову гуде." }
+  }
+}

@@ -1,29 +1,15 @@
-// A window of its own over the game: a person's sheet and the guild's board. Escape, a tap on the shade and the
-// phone's back gesture close it, and focus goes back to the button that opened it. The shell's own Escape handlers
-// stand aside while one is open (App.tsx).
-import { useEffect, useRef, type ReactNode } from "react";
-import { useBackClose } from "@/lib/use-back-close";
+// A window of its own over the game: a talk, a person's sheet, the guild's board, the More menu. Escape, a tap on the shade
+// and the phone's back gesture close it, Tab stays inside, and focus goes back to the button that opened it
+// (src/lib/use-dialog.ts, which every other window over the game uses too).
+import { useRef, type ReactNode } from "react";
+import { useDialog } from "@/lib/use-dialog";
 
-export function GameWindow({ label, className, onClose, children }: { label: string; className: string; onClose: () => void; children: ReactNode }) {
+export function GameWindow({ label, className, shade = "km-window", onClose, children }: { label: string; className: string; shade?: string; onClose: () => void; children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
-  const close = useRef(onClose);
-  close.current = onClose;
-  useBackClose(true, () => close.current());
-  useEffect(() => {
-    const before = document.activeElement as HTMLElement | null;
-    box.current?.focus();
-    // something inside that takes Escape for itself (the card of one thing) stops it before it gets here
-    const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close.current();
-    };
-    window.addEventListener("keydown", key);
-    return () => {
-      window.removeEventListener("keydown", key);
-      before?.focus?.();
-    };
-  }, []);
+  // something inside that takes Escape for itself (the card of one thing) stops it before it gets to the window
+  useDialog(box, onClose);
   return (
-    <div className="km-modal km-window" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+    <div className={`km-modal ${shade}`} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className={className} role="dialog" aria-modal="true" aria-label={label} ref={box} tabIndex={-1}>
         {children}
       </div>

@@ -7,6 +7,8 @@ import { QuestsTab } from "@/ui/quests/Quests";
 import { WorldTab } from "./WorldTab";
 import { Icon, type IconName } from "@/ui/icons";
 import { BOOK_TABS, type BookTab } from "./tabs";
+import { bookEntries, bookUnseen, isPersonKey, seenLevels } from "@/game/field-book";
+import { seenKey } from "@/ui/book/FieldBook";
 
 const LOOK: Record<BookTab, [label: string, icon: IconName]> = {
   log: ["book.events", "journal"],
@@ -19,6 +21,8 @@ const LOOK: Record<BookTab, [label: string, icon: IconName]> = {
 export function Book({ tab, paged, onClose }: { tab: BookTab; paged: boolean; onClose?: () => void }) {
   const g = useGame();
   const jobs = g.st.guild?.board.filter((c: any) => c.taken && !c.done).length ?? 0;
+  const written = bookEntries(g.st).filter((e) => isPersonKey(e.key));
+  const freshPeople = tab !== "people" && bookUnseen(written, seenLevels(seenKey(g.st)));
   const Page = { log: EventsTab, chronicle: ChronicleTab, quests: QuestsTab, people: PeopleTab, world: WorldTab }[tab];
   return (
     <div className="bk">
@@ -31,6 +35,7 @@ export function Book({ tab, paged, onClose }: { tab: BookTab; paged: boolean; on
                 <Icon name={icon} size={18} line />
                 <span>{t(label as any)}</span>
                 {id === "quests" && jobs > 0 && <b>{jobs}</b>}
+                {id === "people" && freshPeople && <i className="km-dot" aria-hidden="true" />}
               </button>
             );
           })}

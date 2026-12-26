@@ -9,12 +9,15 @@ import * as T from "@/shared/town.js";
 import * as V from "@/shared/voice.js";
 import { call, MOCK } from "@/lib/api";
 import { currentLang } from "@/lib/i18n";
-import { SAVE_ID, camp, game, passTime, pauseGame, placeName, saveNow, stillIn, worldNow } from "@/game/store";
+import { SAVE_ID, camp, game, openGuild, passTime, pauseGame, placeName, saveNow, stillIn, worldNow } from "@/game/store";
 import { partyTown } from "@/game/party";
+import { HOMES, KEEPERS } from "@/game/keepers";
 import { packOf, peopleOf } from "@/ui/town/packs";
 
 export type Cell = [number, number];
 export type Card = { building: string } | { gate: string } | { folk: number; kind: string; fig?: string; sexes?: string[]; old?: number } | null;
+/** A building the party walks to, through as many quarters as it takes, and what opens at its door. */
+export interface Goal { quarter: string; building: string; open: "card" | "board" }
 export interface Town {
   place: any;
   people: string;
@@ -26,8 +29,10 @@ export interface Town {
   target: Cell | null;
   exit: string | null; // the side of the gate the party is walking to leave by
   route: string[]; // quarters still to pass after that gate
+  goal: Goal | null; // the door the walk is for
   card: Card;
   info: boolean; // a phone: the settlement's own sheet is open
+  places: boolean; // the list of the settlement's places is open
   rumours: string[];
   rumourDay: number;
   kept: Kept; // what the save holds of this town
@@ -151,7 +156,7 @@ export async function enterTown(place: any): Promise<void> {
   const kept: Kept = { plans: saved?.plans ?? {}, bound: {} };
   const plan = quarterPlan({ place, input, people, graph, kept }, quarter);
   if (!g.st.party.rest) pauseGame(); // nothing runs while the player reads cards; a walk passes its own time
-  current = { place, people, input, graph, quarter, plan, walk: arrive(plan, null), target: null, exit: null, route: [], card: null, info: false, rumours: [], rumourDay: 0, kept };
+  current = { place, people, input, graph, quarter, plan, walk: arrive(plan, null), target: null, exit: null, route: [], goal: null, card: null, info: false, places: false, rumours: [], rumourDay: 0, kept };
   emit();
   void hearRumours();
 }
@@ -162,13 +167,41 @@ export function leaveTown(): void {
 }
 export function showCard(card: Card): void {
   if (!current) return;
-  current = { ...current, card, info: false };
+  current = { ...current, card, info: false, places: false };
   emit();
 }
 export function showInfo(info: boolean): void {
   if (!current) return;
-  current = { ...current, info, card: null };
+  current = { ...current, info, card: null, places: false };
   emit();
+}
+export function showPlaces(places: boolean): void {
+  if (!current) return;
+  current = { ...current, places, card: null, info: false };
+  emit();
+}
+
+// ---------- the places of a settlement ----------
+export interface PlaceRow { id: string; kind: string; twin: number } // twin: its number among the quarter's own of its kind, 0 for the only one
+export interface QuarterPlaces { quarter: string; places: PlaceRow[] }
+/** What a building offers: a house of a family, a barn or a gazebo is not on the list. */
+const offers = (b: any): boolean => !HOMES.has(b.kind) && (b.kind === "guild" || !!KEEPERS[b.kind] || b.residents.length > 0);
+// the plan of a quarter nobody has walked into yet is drawn to be read, and is not put into the save
+const readPlan = (t: Town, quarter: string): any => (t.kept.bound[quarter] || t.kept.plans[quarter] ? quarterPlan(t, quarter) : planOf(t.input, t.people, t.graph, quarter));
+/** Every place of the settlement by quarter: the one the party is in first, then the nearest. */
+export function townPlaces(t: Town): QuarterPlaces[] {
+  const far = (id: string): number => (id === t.quarter ? 0 : T.quarterRoute(t.graph, t.quarter, id)?.length ?? 99);
+  return t.graph.quarters
+    .map((q: any) => q.id as string)
+    .sort((a: string, b: string) => far(a) - far(b))
+    .map((quarter: string) => {
+      const list = readPlan(t, quarter).buildings.filter(offers);
+      const places = list.map((b: any) => {
+        const twins = list.filter((o: any) => o.kind === b.kind);
+        return { id: b.id, kind: b.kind, twin: twins.length > 1 ? twins.indexOf(b) + 1 : 0 };
+      });
+      return { quarter, places: places.sort((a: PlaceRow, b: PlaceRow) => Number(b.kind === "guild") - Number(a.kind === "guild")) };
+    });
 }
 export function campOutside(): void {
   leaveTown();
@@ -191,16 +224,16 @@ function halt(): void {
   if (!current) return;
   // the token stops where it is: the cell it is crossing to becomes the last one
   current.walk.path = [];
-  current = { ...current, target: null, exit: null, route: [] };
+  current = { ...current, target: null, exit: null, route: [], goal: null };
   emit();
 }
 const gateOn = (t: Town, side: string) => t.plan.gates.find((g: any) => g.side === side);
 
-function go(to: Cell, exit: string | null, route: string[]): void {
+function go(to: Cell, exit: string | null, route: string[], goal: Goal | null = null): void {
   if (!current || blocked()) return;
   const path = T.findPath(current.plan, current.walk.at, to);
   current.walk.path = path;
-  current = { ...current, target: path.length ? (path[path.length - 1] as Cell) : null, exit, route };
+  current = { ...current, target: path.length ? (path[path.length - 1] as Cell) : null, exit, route, goal };
   emit();
   if (!T.walking(current.walk)) return arrived();
   if (path.length) partyTown(placeName(current.place.id));
@@ -211,42 +244,55 @@ function go(to: Cell, exit: string | null, route: string[]): void {
 }
 /** Walk to a cell of this quarter. */
 export const walkTo = (to: Cell): void => go(to, null, []);
-export function goToDoor(buildingId: string): void {
+export function goToDoor(buildingId: string, goal: Goal | null = null): void {
   const b = current?.plan.buildings.find((item: any) => item.id === buildingId);
-  if (b) go(b.door, null, []);
+  if (b) go(b.door, null, [], goal);
+}
+/** Walk to a building of any quarter; its card (or the guild's board) opens at the door. */
+export function goToPlace(quarter: string, building: string, open: Goal["open"] = "card"): void {
+  if (!current || blocked()) return;
+  const goal: Goal = { quarter, building, open };
+  if (quarter === current.quarter) {
+    current = { ...current, card: null, info: false, places: false };
+    return goToDoor(building, goal);
+  }
+  goToQuarter(quarter, goal);
 }
 /** Walk to the gate on this side and leave by it: to the quarter behind it, or out of the settlement. */
-export function goThrough(side: string, route: string[] = []): void {
+export function goThrough(side: string, route: string[] = [], goal: Goal | null = null): void {
   const gate = current && gateOn(current, side);
-  if (gate) go(T.gateCell(gate), side, route);
+  if (gate) go(T.gateCell(gate), side, route, goal);
 }
 /** Walk to another quarter through the gates between. */
-export function goToQuarter(id: string): void {
+export function goToQuarter(id: string, goal: Goal | null = null): void {
   if (!current) return;
   const route = T.quarterRoute(current.graph, current.quarter, id);
   if (!route || !route.length) return;
   const side = current.plan.gates.find((g: any) => g.quarter === route[0])?.side;
   if (!side) return;
-  current = { ...current, card: null, info: false };
-  goThrough(side, route.slice(1));
+  current = { ...current, card: null, info: false, places: false };
+  goThrough(side, route.slice(1), goal);
 }
 function arrived(): void {
   if (!current) return;
   if (!current.exit) {
-    current = { ...current, target: null };
-    return emit();
+    const goal = current.goal;
+    current = { ...current, target: null, goal: null, ...(goal ? { card: { building: goal.building }, info: false, places: false } : {}) };
+    emit();
+    if (goal?.open === "board") openGuild();
+    return;
   }
   const gate = gateOn(current, current.exit);
   if (!gate?.quarter) return leaveTown();
   const from = current.quarter;
   const plan = quarterPlan(current, gate.quarter);
-  const route = current.route;
+  const { route, goal } = current;
   current = { ...current, quarter: gate.quarter, plan, walk: arrive(plan, from), target: null, exit: null, route: [], card: null };
   emit();
   if (route.length) {
     const side = plan.gates.find((g: any) => g.quarter === route[0])?.side;
-    if (side) goThrough(side, route.slice(1));
-  }
+    if (side) goThrough(side, route.slice(1), goal);
+  } else if (goal) goToDoor(goal.building, goal);
 }
 function step(ts: number): void {
   raf = 0;

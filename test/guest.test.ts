@@ -318,7 +318,7 @@ describe("the screens", () => {
     const html = renderToStaticMarkup(createElement(Encounter));
     expect(html).toContain(st.pause.guest.name);
     expect(html).toContain(L.placeById(st, st.pause.guest.to).name);
-    expect(html.match(/class="btn/g)!.length).toBe(2);
+    expect(html.match(/<button[^>]* class="btn|<button class="btn/g)!.length).toBe(2);
     g.encounter = null;
     L.resolve(st, grid, "accept");
     expect(renderToStaticMarkup(createElement(QuestsTab, { paged: false }))).toContain(st.guest.name);

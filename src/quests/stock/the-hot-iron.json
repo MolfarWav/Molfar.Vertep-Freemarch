@@ -1,0 +1,229 @@
+{
+  "id": "the-hot-iron",
+  "size": "matter",
+  "doors": ["road"],
+  "title": { "en": "The hot iron", "uk": "Гаряче залізо" },
+  "asker": { "en": "A hired hand's wife", "uk": "Дружина наймита" },
+  "trouble": {
+    "en": "My husband works for the wheelwright, who says he stole the money from his chest. When the bell rings, my man must carry hot iron across the green, and if the burn festers he is a thief. He took nothing. Find the truth first.",
+    "uk": "Мій чоловік робить у стельмаха, а той каже, що він украв гроші з його скрині. Як ударить дзвін, мій мусить пронести розпечене залізо через вигін, і як опік загноїться, то він злодій. Нічого він не брав. Знайдіть правду раніше."
+  },
+  "truth": {
+    "en": "There is no thief. That night the wheelwright, drunk, opened the chest himself and paid his son's debt to a horse dealer. He remembers only the cold key in his hand; the son dares not say it, sure nobody would believe him.",
+    "uk": "Злодія нема. Тієї ночі п'яний стельмах сам відімкнув скриню й дав синові срібло на борг баришникові. Пам'ятає він тільки холодний ключ у руці, а син мовчить, бо певен, що йому ніхто не повірить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the green the smith is building a fire in an iron basket, and a bar lies in it, going dull red. The hired hand sits on a bench with his hands wrapped in clean linen, so that nobody can say he hardened them. The wheelwright stands well apart, arms folded, and does not look at the fire.",
+        "uk": "На вигоні коваль розпалює вогонь у залізному кошику, а в ньому лежить штаба, що поволі тьмяно червоніє. Наймит сидить на лаві, руки обмотані чистим полотном, щоб ніхто не сказав, ніби він їх загартував. Стельмах стоїть осторонь, склавши руки, і на вогонь не дивиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the hired hand where he was", "uk": "Спитати наймита, де він тоді був" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "In the yard all evening, fitting spokes. The wheelwright's son saw him there, he says, and then went out himself, and came back very late.", "uk": "Цілий вечір у дворі, ставив шпиці. Стельмахів син його там бачив, каже він, а потім сам кудись пішов і вернувся дуже пізно." },
+          "bad": { "en": "He has told it so many times that the words come out flat, and the crowd hears a man reciting a lesson.", "uk": "Він розповідав це вже стільки разів, що слова звучать завчено, і люди чують, як він вичитує урок." }
+        },
+        {
+          "label": { "en": "Watch the wheelwright, not the fire", "uk": "Дивитися на стельмаха, а не на вогонь" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He does not look at the fire, nor at the hired hand, nor at his own son, a long lad at the back of the crowd with his collar turned up.", "uk": "Він не дивиться ні на вогонь, ні на наймита, ні на власного сина, довготелесого хлопця позаду юрби з піднятим коміром." }
+        },
+        { "label": { "en": "Say an ordeal is the village's own business", "uk": "Сказати, що випробування то справа громади" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The hired hand's lodging is a lean-to by the wheelwright's yard: straw, a spare shirt, a wooden spoon. The elders searched it already and found no money, which, they say, only shows how well he hid it.",
+        "uk": "Наймит живе в прибудові біля стельмахового двору: солома, запасна сорочка, дерев'яна ложка. Старшина вже обшукала її й грошей не знайшла, а це, кажуть, тільки доводить, як добре він їх сховав."
+      },
+      "options": [
+        {
+          "label": { "en": "Search it again, properly", "uk": "Обшукати ще раз, як слід" },
+          "approach": "scouting", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "Not a coin, not a loose board. Under the straw only a half-carved wooden horse for his small son. Whoever has the money never brought it here.", "uk": "Ні монети, ні дошки, що відстає. Під соломою тільки недорізаний дерев'яний коник для його малого. Хоч у кого ті гроші, сюди їх не приносили." },
+          "bad": { "en": "You find a great many fleas and nothing else, and take some of the fleas away with you.", "uk": "Ви знаходите силу-силенну бліх і більше нічого, а частину бліх забираєте з собою." }
+        },
+        {
+          "label": { "en": "Sit a while with his small son", "uk": "Посидіти трохи з його малим" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The boy shows you the wooden horse. It has no tail yet; his father promised to carve one after the bell, he says.", "uk": "Малий показує вам дерев'яного коника. Хвоста ще нема, але тато обіцяв вирізати його після дзвону, каже він." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The wheelwright's house stands across the yard: wheels on pegs, spokes in bundles, and in the back room a chest with its lock unbroken. Whoever opened it had the key, and the key hangs on the wheelwright's belt by day and on a nail by his bed at night.",
+        "uk": "Стельмахова хата через двір: колеса на кілках, шпиці в'язками, а в задній кімнаті скриня з цілим замком. Хто її відчинив, той мав ключа, а ключ удень висить у стельмаха на поясі, а вночі на цвяху біля ліжка."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over the chest and the nail", "uk": "Оглянути скриню й цвях" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The lock was opened with its own key, not a scratch on it. Only someone who sleeps in this house could reach that nail at night, and the hired hand sleeps in the lean-to.", "uk": "Замок відімкнули його ж ключем, ані подряпини. Дістатися вночі до того цвяха міг тільки той, хто спить у цій хаті, а наймит спить у прибудові." },
+          "bad": { "en": "The wheelwright's wife finds you on your knees by her husband's chest, and you spend some time explaining that you are not thieves too.", "uk": "Стельмахова дружина застає вас навколішки біля чоловікової скрині, і ви довго пояснюєте, що й ви не злодії." }
+        },
+        {
+          "label": { "en": "Help the wheelwright's wife with the water", "uk": "Допомогти стельмаховій дружині з водою" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She says the key never leaves her husband. Then, more quietly, that he came home from the inn very merry that night, and their son later still, whistling the next day.", "uk": "Вона каже, що ключ від чоловіка ні на крок. А тоді тихіше: що тієї ночі він вернувся з корчми дуже веселий, син прийшов іще пізніше, а наступного дня насвистував." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "You find the son behind the wheel shed, splitting kindling that does not need splitting. Before you can ask anything, he asks whether the iron is hot yet.",
+        "uk": "Сина ви знаходите за повіткою з колесами: він колить тріски, які колоти не треба. Ви ще й рота не розтулили, а він уже питає, чи залізо вже розпеклося."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him where he went that night", "uk": "Спитати, куди він ходив тієї ночі" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "closed",
+          "good": { "en": "It comes out in a rush: a debt to a horse dealer, and his father, merry from the inn, counting out the silver. By morning his father was shouting thief. Who would believe the son?", "uk": "Усе вихлюпується разом: борг баришникові й батько, веселий після корчми, що сам відлічив йому срібло. А вранці батько вже кричав про злодія. Хто ж повірить синові?" },
+          "bad": { "en": "He drops the axe, says nothing at all, and walks off towards the green with his hands in his pockets.", "uk": "Він кидає сокиру, не каже ані слова й іде до вигону, засунувши руки в кишені." }
+        },
+        {
+          "label": { "en": "Split kindling beside him and say nothing", "uk": "Колоти тріски поруч і мовчати" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "After a long while he says he owed a horse dealer, and the dealer has been paid, and not with stolen money. Then he stops, as if he had said too much, which he has.", "uk": "Довго помовчавши, він каже, що винен був баришникові, і баришникові вже заплачено, та не краденим. Тоді замовкає, наче бовкнув зайве, і так воно й є." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the yard you run into the wheelwright himself, back from the green for a wedge he does not need. He asks what you are doing in his house, and then, before you can answer, whether you have found anything.",
+        "uk": "У дворі ви натрапляєте на самого стельмаха, що вернувся з вигону по клин, який йому не потрібен. Він питає, що ви робите в його хаті, а тоді, не чекаючи відповіді, чи ви щось знайшли."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him the lock was opened with its own key", "uk": "Сказати, що замок відімкнули його ж ключем" },
+          "needs": "clue", "stake": "time", "gives": "won",
+          "good": { "en": "He does not argue. He only touches the key on his belt, as if to check it is still his, and goes back to the green without the wedge.", "uk": "Він не сперечається. Тільки торкається ключа на поясі, наче перевіряє, чи він досі його, і йде на вигін без клина." }
+        },
+        {
+          "label": { "en": "Ask why he will not look at the fire", "uk": "Спитати, чого він не дивиться на вогонь" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "Too loudly, he says the iron will tell, that is what it is for. Then, quietly, that iron cannot lie, can it? He wants you to say it cannot.", "uk": "Надто голосно він каже, що залізо покаже, для того воно й є. А тоді тихо: залізо ж не бреше, правда? Він хоче, щоб ви сказали, що не бреше." },
+          "bad": { "en": "He tells you to get out of his yard and take your questions with you.", "uk": "Він велить вам забиратися з його двору разом зі своїми розпитуваннями." }
+        },
+        {
+          "label": { "en": "Let him go, then follow", "uk": "Відпустити його, а тоді піти слідом" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "He does not go back to the green. He goes to the door of the room where his son sleeps, stands there a long while, and does not go in.", "uk": "Він не йде на вигін. Він іде до дверей кімнати, де спить син, довго стоїть під ними й не заходить." },
+          "bad": { "en": "He turns at the gate and sees you, and you have to pretend a great interest in a broken wheel.", "uk": "Біля воріт він обертається й бачить вас, і доводиться вдавати, що вас страшенно цікавить поламане колесо." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The bell-ringer climbs the steps to the bell on the green and sits by the rope, waiting for the elders' nod. People gather: women with baskets, children on the fences. The smith turns the bar in the fire; it has gone from dull red to orange.",
+        "uk": "Дзвонар вилазить сходами до дзвона на вигоні й сідає біля мотузки, чекаючи, поки старшина кивне. Сходяться люди: жінки з кошиками, діти на тинах. Коваль перевертає штабу у вогні, і з тьмяно-червоної вона вже стала помаранчевою."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the elders to hold the bell a while", "uk": "Попросити старшину притримати дзвін" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "The eldest grumbles but agrees: the bell waits while the smith lets the fire sink and builds it up again. Not long, he says. Not long.", "uk": "Найстарший бурчить, але погоджується: дзвін почекає, поки коваль дасть вогню пригаснути й розпалить знов. Тільки недовго, каже він. Недовго." },
+          "bad": { "en": "The eldest says strangers who come to delay a judgement usually have a reason, and looks hard at the hired hand.", "uk": "Найстарший каже, що чужі, які приходять відтягувати суд, здебільшого мають на те причину, і пильно дивиться на наймита." }
+        },
+        {
+          "label": { "en": "Keep the crowd back from the bench", "uk": "Не підпускати юрбу до лави" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You set yourselves between the bench and the press of people, and the jeering stays at a distance where it can do less harm.", "uk": "Ви стаєте між лавою й натовпом, і глузування лишається на відстані, звідки шкодить менше." },
+          "bad": { "en": "Somebody throws a turnip at the hired hand. It hits you, which the crowd finds even funnier.", "uk": "Хтось жбурляє в наймита ріпою. Влучає вона у вас, і юрбі від того ще смішніше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A horse dealer rides in along the road with a string of ponies, come to watch like everyone else. The wheelwright's son sees him and goes white. The dealer sees the son and touches his hat to him, very pleased.",
+        "uk": "Шляхом в'їжджає баришник зі зв'язкою коників, приїхав подивитися, як і всі. Стельмахів син бачить його й біліє. Баришник бачить сина й дуже вдоволено торкається капелюха."
+      },
+      "options": [
+        {
+          "label": { "en": "Pose as buyers and get the dealer talking", "uk": "Удати покупців і розговорити баришника" },
+          "approach": "deceit", "stake": "coins", "gives": "truth", "risks": "noticed",
+          "good": { "en": "He is glad to talk. That young man there paid him in full, early, in good silver. A fine young man, and he would sell him another pony gladly.", "uk": "Він радо балакає. Он той хлопець розрахувався з ним сповна, ще й раніше строку, добрим сріблом. Гарний хлопець, він би йому ще одного коника продав." },
+          "bad": { "en": "He sells you nothing and tells you less, and somehow you end up paying for his drink.", "uk": "Нічого він вам не продає й ще менше розповідає, а за його випивку чомусь платите ви." }
+        },
+        {
+          "label": { "en": "Watch the wheelwright watch his son", "uk": "Подивитися, як стельмах дивиться на сина" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "He has seen it too. He looks from the dealer to his son, and his face does not change at all, which is the worst of it.", "uk": "Він теж це бачив. Переводить погляд із баришника на сина, і обличчя в нього не змінюється анітрохи, і це найгірше." }
+        },
+        {
+          "label": { "en": "Keep the son from slipping away", "uk": "Не дати синові тихенько зникнути" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "He edges towards the road, and finds you there, and edges back. He does not try again.", "uk": "Він бочком посувається до шляху, натикається там на вас і посувається назад. Удруге не пробує." },
+          "bad": { "en": "He is gone into the crowd while you are looking at the ponies, and back again later, as if he had never left.", "uk": "Поки ви дивитеся на коників, він зникає в юрбі, а згодом з'являється знову, наче й не відходив." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The wheelwright comes to you himself, away from the crowd. Without looking at you he asks whether a man can be a thief and not know it. Or whether a father can.",
+        "uk": "Стельмах сам підходить до вас, подалі від юрби. Не дивлячись на вас, питає, чи може людина бути злодієм і не знати про це. Або чи може батько."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him the iron will not answer for him", "uk": "Сказати, що залізо за нього не відповість" },
+          "approach": "rites", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He hears it. He says, like a man reading out his own sentence, that he drank a great deal that night and remembers the key cold in his hand, and nothing after it.", "uk": "Він чує. І каже, як людина, що читає власний вирок: тієї ночі він добряче випив і пам'ятає холодний ключ у руці, а далі нічого." },
+          "bad": { "en": "He says the elders set the ordeal and there is no more to be said, and goes back to stand by the fire.", "uk": "Він каже, що випробування призначила старшина і край, і вертається стати біля вогню." }
+        },
+        {
+          "label": { "en": "Say nothing and stand beside him", "uk": "Промовчати й постояти поруч" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You stand there together for a while. When he goes back, he walks past his son and puts a hand on his shoulder, and keeps it there.", "uk": "Ви якийсь час стоїте разом. Вертаючись, він проходить повз сина, кладе йому руку на плече й не забирає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The smith says the iron is ready. The elders nod. The bell-ringer takes hold of the rope and waits for the last word. The hired hand stands, unwraps his hands, and his wife makes a sound nobody wants to hear.",
+        "uk": "Коваль каже, що залізо готове. Старшина киває. Дзвонар береться за мотузку й чекає останнього слова. Наймит підводиться, розмотує руки, а його дружина видає звук, якого ніхто не хоче чути."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the elders to hear you first", "uk": "Попросити старшину спершу вислухати вас" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "The eldest lifts a hand, and the bell-ringer lets the rope go slack. You have the green, for as long as you can hold it.", "uk": "Найстарший підіймає руку, і дзвонар попускає мотузку. Вигін ваш, доки зможете його втримати." },
+          "bad": { "en": "The eldest says the iron has waited long enough for travellers' talk, but he does not give the nod yet either.", "uk": "Найстарший каже, що залізо й так довго чекало, поки заїжджі наговоряться, але й кивати ще не киває." }
+        },
+        {
+          "label": { "en": "Walk the son up to the elders", "uk": "Підвести сина до старшини" },
+          "needs": "ally", "stake": "time", "gives": "truth",
+          "good": { "en": "He walks, slowly, with you at his side. The whole green goes quiet to let him through.", "uk": "Він іде, поволі, а ви поруч. Увесь вигін замовкає й розступається, пропускаючи його." }
+        },
+        {
+          "label": { "en": "Step between the hired hand and the fire", "uk": "Стати між наймитом і вогнем" },
+          "approach": "intimidation", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "Nobody cares to move you, and the smith, who has his own doubts, sets the tongs down.", "uk": "Посунути вас ніхто не наважується, а коваль, у якого свої сумніви, кладе кліщі." },
+          "bad": { "en": "The smith's helper moves you, roughly, and you catch the heat off the basket on your sleeve.", "uk": "Ковалів підмайстер таки вас посуває, і то грубо, а рукав вам обдає жаром від кошика." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The green is silent. The hired hand stands with his bare hands open, the wheelwright cannot take his eyes off his son, the son stares at the ground, and the bell-ringer holds the rope. Once, the wheelwright catches your eye and touches his purse. Someone has to speak before it moves, and everyone is looking at you.",
+      "uk": "На вигоні тиша. Наймит стоїть із голими розкритими долонями, стельмах не зводить очей із сина, син утупився в землю, а дзвонар тримає мотузку. Стельмах на мить ловить ваш погляд і торкається гаманця. Хтось мусить заговорити, поки вона не рушила, і всі дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Get the wheelwright to say it himself", "uk": "Домогтися, щоб стельмах сам це сказав" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Lay the whole thing out before the elders", "uk": "Викласти старшині все від початку до кінця" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Take the wheelwright's silver and walk away", "uk": "Узяти стельмахове срібло й піти" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The truth comes out on the green, in front of everyone, before the bell can ring: the silver was given, not stolen, by a man too drunk to remember it. The iron goes back into the smith's fire and stays there. The wheelwright, red to the ears, pays the hired hand for the shame, and pays you; the hired hand shakes your hands with his own, whole and cool.", "uk": "Правда виходить на світ просто на вигоні, при всіх, ще до дзвону: срібло не вкрали, а дали, і дав його чоловік, надто п'яний, щоб це пам'ятати. Залізо повертається в ковалів вогонь і там лишається. Стельмах, червоний аж по вуха, платить наймитові за ганьбу й платить вам, а наймит тисне вам руки своїми, цілими й прохолодними." },
+    "part": { "en": "The elders will not clear anyone, but they will not ring the bell either: the ordeal is put off until there is more proof. The hired hand walks home unhurt and uncleared. His wife pays you what she can; the wheelwright says nothing to anyone.", "uk": "Старшина нікого не виправдовує, але й дзвонити не велить: випробування відкладено, поки не буде більше доказів. Наймит іде додому неушкоджений і невиправданий. Дружина платить вам, скільки може, а стельмах ні з ким не говорить." },
+    "fail": { "en": "The elders have heard enough from strangers. The eldest gives the nod, and the green closes round the fire, and you are not let near it. The wife does not look at you as you go, and nobody pays you anything.", "uk": "Старшина досить наслухалася чужих. Найстарший киває, вигін змикається довкола вогню, і вас туди вже не пускають. Дружина не дивиться на вас, коли ви йдете, і ніхто вам нічого не платить." },
+    "dark": { "en": "The wheelwright presses a purse into your hands and asks you to be on your way, and you go. Behind you the bell rings. The village will not forget who knew and walked off with silver.", "uk": "Стельмах тицяє вам у руки гаманця й просить іти своєю дорогою, і ви йдете. За спиною б'є дзвін. Село не забуде, хто знав і пішов зі сріблом." },
+    "refused": { "en": "You leave the green behind. The smith goes on working the bellows, and the bar in the basket goes on reddening.", "uk": "Ви лишаєте вигін позаду. Коваль і далі роздмухує міх, а штаба в кошику червоніє дедалі дужче." }
+  }
+}

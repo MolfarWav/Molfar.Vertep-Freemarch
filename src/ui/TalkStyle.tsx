@@ -117,7 +117,6 @@ export function TalkStyle({ initial, startTab = "simple" }: { initial?: TalkPres
   })();
   return (
     <div className="km-setting km-talkstyle">
-      <span className="km-sub">{t("talk.title")}</span>
       <span className="km-note">{t("talk.hint")}</span>
       <div className="km-tbar">
         <select aria-label={t("talk.preset")} value={cur.id} onChange={(e) => { setNote(""); setRenaming(false); persist(all, e.target.value); }}>
@@ -164,7 +163,7 @@ export function TalkStyle({ initial, startTab = "simple" }: { initial?: TalkPres
             <textarea rows={3} maxLength={CUSTOM_CAP} value={cur.custom || ""} placeholder={t("talk.customHint")} onChange={(e) => change((p) => ({ ...p, custom: e.target.value }), true)} />
             <small className="km-tcount">{(cur.custom || "").length} / {CUSTOM_CAP}</small>
           </label>
-          <span className="km-sub">{t("talk.samplers")}</span>
+          <details className="st-adv"><summary>{t("talk.samplers")}</summary>
           {Object.entries(TALK_SAMPLERS).map(([k, [lo, hi, d]]) => {
             const s = cur.samplers?.[k] ?? { on: false, value: d };
             const step = hi - lo > 2 ? 0.05 : 0.01;
@@ -180,6 +179,7 @@ export function TalkStyle({ initial, startTab = "simple" }: { initial?: TalkPres
             );
           })}
           <span className="km-note">{t("talk.samplersHint")}</span>
+          </details>
         </div>
       ))}
       {tab === "sections" && (classic ? (

@@ -6,16 +6,19 @@ import { GLIDE_MS, STEPS, between, centeredView, clampView, follow, isDrag, star
 import {
   active, beginBattle, cancel, closeTutorial, confirmMove, confirmTarget, draughts, drink, endTurn, guard, myTurn, nameOf, pickFigure,
   placeAll, retreatBattle, selectFigure, setMode, steers, tap, toFigure, toggleAuto,
-  toggleControl, toggleLayer, toggleMenu, orderAbility, orderSkill, partingWarning, carefulStep, openBook, closeBook, perkLine, perkName, setsOf, skillsOf, swapSet, TYPES, useBattle, type BattleUi,
+  toggleControl, toggleLayer, toggleMenu, orderAbility, orderSkill, partingWarning, carefulStep, openBook, closeBook, perkLine, perkName, setsOf, skillsOf, swapSet, whyNot, TYPES, useBattle, type BattleUi,
 } from "@/game/battle";
 import { currentLang, translate as t } from "@/lib/i18n";
 import * as L from "@/shared/land.js";
 import { useGame } from "@/game/store";
+import { retreatCost } from "@/game/stakes";
+import { tally } from "@/game/battle-end";
+import { Costs, Why } from "@/ui/Price";
 import { creatureSkillsKnown } from "@/game/field-book";
 import { isSpell } from "@/game/spellbook";
 import { SheetIcon } from "@/ui/hero/art";
 import { SpellBook } from "@/ui/battle/SpellBook";
-import { useBackClose } from "@/lib/use-back-close";
+import { useDialog } from "@/lib/use-dialog";
 import { useIsPhone } from "@/lib/use-phone";
 import { useHoldHint } from "@/lib/use-hold-hint";
 import { defsSvg, geo, groundSvg, loadBattleArt, miniSvg, mood, sceneSvg, type Figure } from "@/ui/battle/art";
@@ -34,6 +37,7 @@ function Board({ ui, turn }: { ui: BattleUi; turn: boolean }) {
   const b = ui.b;
   const G = useMemo(() => geo(turn), [turn]);
   const [art, setArt] = useState(false);
+  const [over, setOver] = useState<string | null>(null); // the mud or holy cell under the mouse: its name shows
   useEffect(() => { let live = true; loadBattleArt().then((ok) => { if (live) setArt(ok); }); return () => { live = false; }; }, []);
   const ground = useMemo(() => ({ __html: groundSvg(G, b.terrain, art) }), [G, b.terrain, art]);
   const a = active();
@@ -70,6 +74,7 @@ function Board({ ui, turn }: { ui: BattleUi; turn: boolean }) {
     conditionNames: { mud: t("battle.mud"), holy: t("battle.holy") },
     fire: Object.keys(b.fire || {}).filter((k) => { const [c, r] = B.unkey(k); return B.fireAt(b, c, r); }),
     layer: ui.layer,
+    named: over || ui.at,
     zone: b.phase === "deploy" ? zone : null,
     selected: sel ? toFigure(sel) : null,
     moves,
@@ -143,7 +148,8 @@ function Board({ ui, turn }: { ui: BattleUi; turn: boolean }) {
     <>
       <svg ref={svg} viewBox={turn ? `${bounds.x} ${bounds.y} ${bounds.w} ${bounds.h}` : `${current.x} ${current.y} ${current.w} ${current.h}`} preserveAspectRatio="xMidYMid meet" onClick={click} aria-label={t("battle.board")} role="img"
         onPointerDown={(e) => { if (!turn && e.button === 0) { stopGlide(); suppressClick.current = false; drag.current = { x: e.clientX, y: e.clientY, view: current, moved: false }; } }}
-        onPointerMove={(e) => { const d = drag.current; if (!d || turn) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (isDrag(dx, dy)) { d.moved = true; if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId); } if (d.moved) setView(clampView({ ...d.view, x: d.view.x - dx * d.view.w / area.w, y: d.view.y - dy * d.view.h / area.h }, bounds)); }}
+        onPointerLeave={() => setOver(null)}
+        onPointerMove={(e) => { if (e.pointerType === "mouse" && !drag.current) { const k = (e.target as Element).closest("[data-cell]")?.getAttribute("data-cell") || null; setOver(k && ui.layer && (b.mud.includes(k) || b.holy.includes(k)) ? k : null); } const d = drag.current; if (!d || turn) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (isDrag(dx, dy)) { d.moved = true; if (!e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.setPointerCapture(e.pointerId); } if (d.moved) setView(clampView({ ...d.view, x: d.view.x - dx * d.view.w / area.w, y: d.view.y - dy * d.view.h / area.h }, bounds)); }}
         onPointerUp={(e) => { if (drag.current?.moved) suppressClick.current = true; drag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); }}
         onPointerCancel={() => { if (drag.current?.moved) suppressClick.current = true; drag.current = null; }}>
         <g style={b.dungeon ? { filter: "grayscale(0.85) brightness(0.62) sepia(0.2)" } : b.night ? { filter: "brightness(0.6) saturate(0.55)" } : undefined} dangerouslySetInnerHTML={ground} /><g dangerouslySetInnerHTML={{ __html: html }} />
@@ -367,8 +373,10 @@ function Actions({ ui }: { ui: BattleUi }) {
   const spells = learned.filter((s) => isSpell(s.id)), skills = learned.filter((s) => !isSpell(s.id));
   const aimed = ui.mode === "skill" ? spells.find((s) => s.id === ui.skill) : undefined;
   const sets = mine ? setsOf(a) : [];
+  const why = whyNot();
   return (
     <>
+    {why && <p className="whynot" role="status"><Why>{why}</Why></p>}
     {sets.length > 0 && (
       <div className="sips sets" aria-label={t("battle.sets")}>
         {sets.map((s) => (
@@ -445,13 +453,32 @@ function DeployPanel({ ui }: { ui: BattleUi }) {
   );
 }
 
+// what leaving the field takes, shown with the armed button
+function RetreatCost() {
+  const c = retreatCost(useGame().st);
+  return (
+    <div className="retreat-cost" role="status">
+      <Costs lead={t("battle.retreat.cost")} tone="bad" list={[
+        c.coins > 0 && { icon: "coin", text: t("quest.lostCoins", { n: c.coins }) },
+        c.cargo && { icon: "bag", text: t("battle.retreat.cargo") },
+        c.wagon && { icon: "loss", text: t("price.wagon"), tone: "bad" },
+        { icon: "heart", text: t("battle.retreat.wounds") },
+      ]} />
+    </div>
+  );
+}
+
+// one name for who gives the companions their orders, on the switch, on the phone's button and in the first fight's hint
+const steerKey = (ui: BattleUi) => (ui.controlAll ? "battle.steer.all" : "battle.steer.hero") as "battle.steer.all";
+
 // the switches that are not a turn's order: the condition layer, who the player steers, retreat
 function Switches({ ui }: { ui: BattleUi }) {
   return (
     <>
       <button className={`chip${ui.layer ? " on" : ""}`} onClick={toggleLayer} aria-pressed={ui.layer}><Emblem id="layer" />{t("battle.layer")}</button>
-      <button className={`chip${ui.controlAll ? " on" : ""}`} onClick={toggleControl} aria-pressed={ui.controlAll}><Emblem id="steer" />{t("battle.controlAll")}</button>
+      <button className={`chip${ui.controlAll ? " on" : ""}`} onClick={toggleControl} aria-pressed={ui.controlAll}><Emblem id="steer" />{t(steerKey(ui))}</button>
       {ui.b.phase === "fight" && <button className={`chip warn${ui.retreatArmed ? " on" : ""}`} onClick={retreatBattle}><Emblem id="retreat" />{t(ui.retreatArmed ? "battle.retreatSure" : "battle.retreat")}</button>}
+      {ui.b.phase === "fight" && ui.retreatArmed && <RetreatCost />}
     </>
   );
 }
@@ -464,8 +491,25 @@ function Tutorial({ ui, inline }: { ui: BattleUi; inline?: boolean }) {
   if (ui.b.phase === "fight" && ui.tutorial < 3 && !myTurn()) return null;
   return (
     <div className={`coach${inline ? " inline" : ""}`} role="note">
-      <p>{t(`battle.tutorial.${ui.tutorial}`)}</p>
+      <p>{t(`battle.tutorial.${ui.tutorial}`, { switch: t("battle.steer.hero") })}</p>
       <button className="act go" onClick={closeTutorial}>{t("battle.tutorial.ok")}</button>
+    </div>
+  );
+}
+
+// how each of ours came out of it, and what became of the enemy by kind
+function Tally({ b }: { b: any }) {
+  const { ours, theirs } = tally(b, nameOf);
+  return (
+    <div className="tally">
+      <section>
+        <h3>{t("battle.over.ours")}</h3>
+        <ul>{ours.map((u) => <li key={u.id} className={u.end}><b>{u.name}</b><span>{t(`battle.end.${u.end}`, { a: u.left, b: u.of })}</span></li>)}</ul>
+      </section>
+      <section>
+        <h3>{t("battle.over.theirs")}</h3>
+        <ul>{theirs.map((u) => <li key={u.name}><b>{u.name}{u.n > 1 ? ` ×${u.n}` : ""}</b><span>{[u.fell && t("battle.end.nFell", { n: u.fell }), u.fled && t("battle.end.nFled", { n: u.fled }), u.left && t("battle.end.nLeft", { n: u.left })].filter(Boolean).join(", ")}</span></li>)}</ul>
+      </section>
     </div>
   );
 }
@@ -483,10 +527,28 @@ function Over({ ui, onDone }: { ui: BattleUi; onDone: () => void }) {
     <div className="over" role="alert">
       <div>
         <h2>{t(`battle.over.${key}`)}</h2>
-        <p>{t(`battle.over.${key}.text`)}</p>
+        <p>{t(`battle.over.${key}.text`)} {t("battle.over.rounds", { n: b.round })}</p>
+        <Tally b={b} />
         <button ref={ref} className="act go" onClick={onDone}>{t("common.continue")}</button>
       </div>
     </div>
+  );
+}
+
+// the fight's log on a wide screen: every act, the newest on top, under the orders where the column has room
+function Past({ ui }: { ui: BattleUi }) {
+  return (
+    <section className="past" aria-label={t("battle.past")}>
+      <h3>{t("battle.past")}</h3>
+      <ol role="log" tabIndex={0} aria-label={t("battle.past")}>
+        {ui.past.map((x, i) => (
+          <li key={x.n} className={x.side || undefined}>
+            {x.round !== ui.past[i - 1]?.round && <small>{t("battle.past.round", { n: x.round })}</small>}
+            {x.text}
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
@@ -503,11 +565,8 @@ function Screen({ ui, onDone }: { ui: BattleUi; onDone: () => void }) {
     else cancel();
     return false;
   };
-  useBackClose(true, drop);
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    box.current?.focus();
-  }, []);
+  useDialog(box, drop);
   const hint = useHoldHint(box); // a phone's hold on a chip or an order reads its hint
 
   const title = (
@@ -517,9 +576,7 @@ function Screen({ ui, onDone }: { ui: BattleUi; onDone: () => void }) {
     </div>
   );
   const [logOpen, setLogOpen] = useState(false);
-  const [history, setHistory] = useState<string[]>([]);
-  useEffect(() => { if (ui.log) setHistory((lines) => lines[0] === ui.log ? lines : [ui.log, ...lines].slice(0, 3)); }, [ui.log]);
-  const log = phone ? <button className={`logline logbutton${logOpen ? " open" : ""}`} onClick={() => setLogOpen(!logOpen)} aria-expanded={logOpen}>{logOpen ? history.map((line, i) => <span key={i}>{line}</span>) : ui.log}</button> : <div className="logline" role="status">{ui.log}</div>;
+  const log = phone ? <button className={`logline logbutton${logOpen ? " open" : ""}`} onClick={() => setLogOpen(!logOpen)} aria-expanded={logOpen}>{logOpen && ui.past.length ? ui.past.map((x) => <span key={x.n} className={x.side || undefined}>{x.text}</span>) : ui.log}</button> : ui.past.length ? null : <div className="logline" role="status">{ui.log}</div>;
   const target = ui.target && myTurn() && b.units.find((u: any) => u.id === ui.target && !u.gone);
   const shown = b.units.find((u: any) => u.id === ui.sel) || a || b.units[0];
   const info = target ? <Preview ui={ui} /> : <Card ui={ui} u={shown} />;
@@ -538,9 +595,6 @@ function Screen({ ui, onDone }: { ui: BattleUi; onDone: () => void }) {
       role="dialog"
       aria-modal="true"
       aria-label={ui.title}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") drop();
-      }}
     >
       <span dangerouslySetInnerHTML={{ __html: defsSvg }} />
       {hint && <div className="hold-hint" role="tooltip" style={{ left: hint.x, top: hint.y }}>{hint.text}</div>}
@@ -549,8 +603,8 @@ function Screen({ ui, onDone }: { ui: BattleUi; onDone: () => void }) {
           <header className="top">
             {dep ? title : <Queue ui={ui} />}
             {!dep && (
-              <button className={`hbtn who-steers${ui.controlAll ? " on" : ""}`} onClick={toggleControl} aria-pressed={ui.controlAll} aria-label={t("battle.controlAll")}>
-                {t(ui.controlAll ? "battle.steer.all" : "battle.steer.hero")}
+              <button className={`hbtn who-steers${ui.controlAll ? " on" : ""}`} onClick={toggleControl} aria-pressed={ui.controlAll} >
+                {t(steerKey(ui))}
               </button>
             )}
             <button className="hbtn more" onClick={() => toggleMenu()} aria-expanded={ui.menu} aria-label={t("battle.menu")}>⋯</button>
@@ -575,6 +629,7 @@ function Screen({ ui, onDone }: { ui: BattleUi; onDone: () => void }) {
             <div className="chips"><Switches ui={ui} /></div>
             <div className="pcard">{info}</div>
             <div className="traybar">{log}{dep ? <DeployPanel ui={ui} /> : <Actions ui={ui} />}</div>
+            {ui.past.length > 0 && <Past ui={ui} />}
           </aside>
         </div>
       )}

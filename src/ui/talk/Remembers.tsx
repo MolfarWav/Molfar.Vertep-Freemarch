@@ -121,7 +121,7 @@ export function Remembers({ id, name, onClose }: { id: string; name: string; onC
     ...(x.gone ? [[t("held.forgotten"), "muted"] as Chip] : []),
   ];
   return createPortal(
-    <GameWindow label={t("talk.remembers")} className="km-dialog km-held hm" onClose={onClose}>
+    <GameWindow label={t("talk.remembers")} className="km-dialog wood km-held hm" onClose={onClose}>
       <header className="hm-top">
         <h2>{t("talk.remembers")}: {name}</h2>
         {p && (

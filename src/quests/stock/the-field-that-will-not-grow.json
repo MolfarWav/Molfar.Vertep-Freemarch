@@ -1,0 +1,131 @@
+{
+  "id": "the-field-that-will-not-grow",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The field that won't grow", "uk": "Поле, на якому нічого не росте" },
+  "asker": { "en": "A farmer with a fistful of grey soil", "uk": "Хлібороб із жменею сірої землі" },
+  "trouble": {
+    "en": "I bought this field cheap, and nothing grows on it. Not wheat, not beans, not even nettles. Somebody has cursed it, and I want to know who, so he can lift it. The man who sold it to me just laughed when I asked.",
+    "uk": "Я купив це поле задешево, а на ньому нічого не росте. Ні пшениця, ні квасоля, навіть кропива. Хтось його прокляв, і я хочу знати хто, щоб той зняв прокляття. Чоловік, що мені його продав, тільки засміявся, коли я спитав."
+  },
+  "truth": {
+    "en": "An old smithy stood here once, and its slag and cinders lie a spade deep under the soil. The smith's grandson, who sold the field cheap, knew it and said nothing.",
+    "uk": "Колись тут стояла кузня, і її жужелиця та шлак лежать на штих лопати під землею. Ковалів онук, який дешево продав поле, про це знав і змовчав."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A bare grey field among dark ploughed ones, as if someone had cut a patch out of the land. The farmer kneels in it and lets the soil run through his fingers. A crow walks across it, finds nothing and flies off offended. He tells you again: bought cheap, sown twice, nothing. A curse, and he means to find whose.",
+        "uk": "Сіре голе поле серед темної ріллі, ніби хтось вирізав латку з землі. Хлібороб стоїть на колінах і пересипає землю між пальцями. Ворона проходить полем, нічого не знаходить і ображено відлітає. Він повторює: купив задешево, сіяв двічі, і нічого. Це прокляття, і він хоче знайти, чиє."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig into the bare soil", "uk": "Покопати голу землю" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "A spade down, the soil turns black and glitters: cinders, and lumps of glassy grey stuff that clink against the blade. Curses don't clink.", "uk": "На штих лопати земля чорніє й поблискує: жужелиця й грудки чогось сірого, склистого, що дзенькають об лопату. Прокляття не дзенькають." },
+          "bad": { "en": "The spade hits something hard and jars your arms to the shoulder. Whatever it was, it keeps its secret.", "uk": "Лопата б'ється об щось тверде, і віддача струшує руки аж до пліч. Хоч що там було, воно своєї таємниці не видає." }
+        },
+        {
+          "label": { "en": "Ask the neighbours about the field", "uk": "Розпитати сусідів про поле" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "Nothing grew there in their day either, say the old ones, and nobody says why. One old man calls it “the black patch” and then pretends he didn't.", "uk": "І за їхньої пам'яті там нічого не росло, кажуть старі, а чому, ніхто не каже. Один дід називає його «чорною латкою», а тоді вдає, що нічого такого не казав." },
+          "bad": { "en": "The neighbours are sorry for him and say so at length, and each has a different curse to suggest.", "uk": "Сусіди йому співчувають і довго про це говорять, і кожен підказує інше прокляття." }
+        },
+        { "label": { "en": "Wish him a better crop and go", "uk": "Побажати йому кращого врожаю й піти" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The farmer has a culprit in mind: the woman next door who keeps geese, who wanted this field and was outbid. She stands at her fence with a stick and says she wanted it for her geese, and geese eat anything, and she's glad she lost it, and she has cursed nobody, and who's asking?",
+        "uk": "Хлібороб уже має винуватицю: сусідку, що тримає гусей, яка хотіла це поле, та він дав більшу ціну. Вона стоїть біля тину з ціпком і каже, що хотіла поле для гусей, а гуси їдять що завгодно, і добре, що не купила, і нікого вона не проклинала, а хто питає?"
+      },
+      "options": [
+        {
+          "label": { "en": "Look round the field for signs of a curse", "uk": "Пошукати довкола поля знаки прокляття" },
+          "approach": "rites", "stake": "time", "gives": "lead", "risks": "shaken",
+          "good": { "en": "No knotted straw, no buried eggs, no marks on the stones. What there is, in every furrow, is old horseshoe nails, rusted thin.", "uk": "Ні вузлів із соломи, ні закопаних яєць, ні знаків на каменях. Зате в кожній борозні старі цвяхи від підків, проіржавілі до тонкості." },
+          "bad": { "en": "You find a ball of fluff in the hedge and puzzle over it for an hour, until the goose woman tells you it is from her gander.", "uk": "Ви знаходите в живоплоті клубок пуху й годину над ним сушите голову, аж поки гусятниця не каже, що то з її гусака." }
+        },
+        {
+          "label": { "en": "Ask her what the field was before", "uk": "Спитати її, чим було поле раніше" },
+          "stake": "standing", "gives": "clue",
+          "good": { "en": "She softens a little. Her granny called it the forge field, she says, though she never saw a forge there herself. Only the name.", "uk": "Вона трохи м'якне. Її бабця називала його ковальським полем, каже вона, хоч самої кузні вона вже не застала. Лишилася тільки назва." }
+        },
+        {
+          "label": { "en": "Let her geese onto it and watch", "uk": "Пустити туди її гусей і подивитися" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "sour",
+          "good": { "en": "The geese march in, peck, find nothing and march out in disgust. The goose woman laughs for the first time. Curse or no curse, she says, her geese would starve there.", "uk": "Гуси заходять, дзьобають, нічого не знаходять і з огидою виходять. Гусятниця вперше сміється. Прокляття чи ні, каже вона, а її гуси там з голоду б подохли." },
+          "bad": { "en": "A gander takes against you personally. You leave the field a good deal faster than the geese do.", "uk": "Гусак має щось проти вас особисто. Ви покидаєте поле куди швидше за гусей." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the inn the man who sold the field, a young carter, laughs when he sees the farmer come in. When he sees you behind the farmer, he stops laughing and finds something interesting in his mug. He sold it fair and square, he tells the mug.",
+        "uk": "У корчмі чоловік, що продав поле, молодий візник, сміється, щойно заходить хлібороб. Побачивши за ним вас, він перестає сміятися й раптом знаходить щось цікаве у своєму кухлі. Продав чесно, каже він кухлеві."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the oldest drinker about a forge", "uk": "Спитати найстаршого з питущих про кузню" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "There was a smithy there when he was a boy, he says, a big one, with a slag heap behind it as tall as a barn. It burned down. The smith's grandson is sitting right over there.", "uk": "Коли він був малим, там стояла кузня, каже дід, велика, а за нею купа шлаку заввишки з клуню. Кузня згоріла. А ковалів онук он сидить." },
+          "bad": { "en": "He remembers a forge, two mills and a bear, all in one breath, and falls asleep.", "uk": "Він на одному подиху згадує кузню, два млини й ведмедя, а тоді засинає." }
+        },
+        {
+          "label": { "en": "Press the carter", "uk": "Притиснути візника" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He holds out for one more mouthful, then gives in. His grandfather's smithy; the slag was spread and covered over. Nobody here would buy it, so he found a man who wasn't from here.", "uk": "Він тримається ще один ковток, а тоді здається. Дідова кузня, шлак розкидали й присипали землею. Тутешні б не купили, тож він знайшов нетутешнього." },
+          "bad": { "en": "He says a sale is a sale, loudly enough for the whole inn, and half of them agree with him.", "uk": "Він каже, що продано то продано, так голосно, що чує вся корчма, і половина з ним погоджується." }
+        },
+        {
+          "label": { "en": "Stand him a drink and let him talk", "uk": "Почастувати його й дати виговоритися" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Over the second mug he says, unasked, that he's sorry, sort of. Over the third, that he has spent the money. Over the fourth he offers to help, without saying how.", "uk": "За другим кухлем він сам каже, що йому ніби як шкода. За третім, що гроші вже витратив. За четвертим пропонує допомогти, не кажучи як." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back at the field the farmer drives his plough in one last time out of sheer stubbornness, and at the far corner the share strikes stone: the footing of an old forge hearth, black with soot, and beside it a grey heap of slag under a skin of soil. He stands looking at it for a long while. “So that's my curse,” he says.",
+        "uk": "Повернувшись на поле, хлібороб із самої впертості ще раз заганяє плуг, і в дальньому кутку леміш б'ється об камінь: підмурок старого ковальського горна, чорний від сажі, а поруч сіра купа шлаку під тонкою шкуркою землі. Він довго на це дивиться. «То ось яке моє прокляття», каже він."
+      },
+      "options": [
+        {
+          "label": { "en": "Find out how deep the cinders go", "uk": "З'ясувати, як глибоко лежить жужелиця" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Under the forge corner it goes deep; along the far edge only a spade's depth, with good soil beneath. Part of the field could be saved, with a great deal of digging.", "uk": "Там, де стояла кузня, вона лежить глибоко, а вздовж дальнього краю лише на штих, і під нею добра земля. Частину поля можна врятувати, якщо добряче покопати." },
+          "bad": { "en": "You dig until your hands blister, and the hole looks the same at every depth: black.", "uk": "Ви копаєте, поки на руках не встають пухирі, а яма на будь-якій глибині однакова: чорна." }
+        },
+        {
+          "label": { "en": "Think what the field is good for as it is", "uk": "Подумати, на що поле годиться як є" },
+          "approach": "tactics", "stake": "time", "gives": "deal", "risks": "shaken",
+          "good": { "en": "Hard, flat, dry ground that never turns to mud: a carters' yard, a threshing floor, a place for a fair. Not wheat. But not nothing.", "uk": "Тверда, рівна, суха земля, що ніколи не розкисає: двір для возів, тік, місце для ярмарку. Не пшениця. Але й не ніщо." },
+          "bad": { "en": "Every idea you have needs either the lord's leave or a miracle.", "uk": "Кожна ваша думка потребує або панового дозволу, або дива." }
+        },
+        {
+          "label": { "en": "Tell the farmer to stop hunting for a witch", "uk": "Порадити хліборобові облишити пошуки відьми" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He nods slowly. The goose woman, who has come over to see, says nothing, but she leans her stick on his fence and not on hers.", "uk": "Він поволі киває. Гусятниця, що прийшла подивитися, мовчить, але спирає свій ціпок на його тин, а не на свій." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The young carter has come out to the field after all, hands in his pockets, and stops at the edge of the slag. He no longer pretends he didn't know. The farmer stands by the old forge hearth with the bill of sale in his fist. He wants his money back, and the carter has spent it.",
+      "uk": "Молодий візник таки прийшов на поле, руки в кишенях, і спинився на краю шлаку. Він уже не вдає, що нічого не знав. Хлібороб стоїть біля старого горна з купчою в кулаці. Він хоче свої гроші назад, а візник їх уже витратив."
+    },
+    "options": [
+      { "label": { "en": "Make the carter pay it back, in coin or in work", "uk": "Змусити візника відшкодувати, грішми чи роботою" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Help the farmer make a yard of it instead of a field", "uk": "Допомогти хліборобові зробити з поля двір для возів" }, "kind": "safe" },
+      { "label": { "en": "Help the farmer sell it on to the next stranger", "uk": "Допомогти хліборобові спихнути поле наступному чужинцеві" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The carter has no coin, but he has a cart and a strong back. He will haul good earth from the river meadow until the far edge of the field is covered, and the farmer writes it down twice so nobody forgets. He pays you what he promised, and the goose woman sends over an egg the size of your fist.", "uk": "Грошей у візника нема, зате є віз і міцна спина. Він возитиме добру землю з лугу над річкою, поки не вкриє дальній край поля, і хлібороб записує це двічі, щоб ніхто не забув. Він платить вам, скільки обіцяв, а гусятниця передає яйце завбільшки з кулак." },
+    "part": { "en": "The farmer keeps his field and gives up on wheat. Whatever the carter owes him, he won't see much of it soon. But hard, dry ground that never turns to mud has its uses, and the first carter who asks to stand his wagon there pays a little. So does the farmer, to you.", "uk": "Поле лишається хліборобові, а пшеницю він облишає. Хоч скільки йому винен візник, побачить він ті гроші не скоро. Та тверда суха земля, що ніколи не розкисає, на щось та придасться, і перший візник, що просить поставити там віз, платить трохи. Хлібороб теж дає вам трохи." },
+    "fail": { "en": "The carter shouts that a sale is a sale, the farmer swings at him, and the two of them end up rolling in the slag. When they get up, black from head to foot, neither is speaking to the other, or to you. Nobody pays.", "uk": "Візник кричить, що продано то продано, хлібороб замахується на нього, і обидва качаються по шлаку. Коли вони підводяться, чорні з голови до ніг, жоден не розмовляє ні з другим, ні з вами. Ніхто не платить." },
+    "dark": { "en": "Before long a stranger buys the field, cheap, from a farmer who now laughs when asked about it. The farmer pays you your share. The goose woman, at her fence, watches the next man kneel in the grey soil.", "uk": "Невдовзі поле задешево купує чужинець у хлібороба, який тепер, коли питають, тільки сміється. Хлібороб платить вам вашу частку. Гусятниця від свого тину дивиться, як наступний чоловік стає на коліна в сіру землю." },
+    "refused": { "en": "As you go, the farmer is kneeling in his field again, telling the soil exactly what he thinks of whoever cursed it.", "uk": "Коли ви йдете, хлібороб знову стоїть на колінах у полі й розповідає землі все, що думає про того, хто її прокляв." }
+  }
+}

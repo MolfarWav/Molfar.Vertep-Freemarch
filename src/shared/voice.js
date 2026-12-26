@@ -20,8 +20,8 @@
 // Copied from this repository, `plugins/build/plugin.js` (commit a4d08d7, the parent of this slice): `looseJson`,
 // `parseAnswer`, the text cleaner and the route pattern.
 
-export const BUDGET = { world: 3500, realm: 6000, card: 2000, trouble: 1800, talk: 3500, encounter: 1500, guest: 1200, mate: 1500, party: 2500, banter: 1800, quest: 6000, questWords: 7000, questPremise: 3600, questScene: 5000, questEnd: 4800, questDesign: 6000, questLayer: 4500, rumours: 1200, entry: 1500, recap: 2900, fill: 2000, hero: 1500 };
-export const OUT = { world: 4000, realm: 4000, card: 2500, trouble: 1200, talk: 2000, encounter: 2000, guest: 1000, mate: 2500, party: 3000, banter: 2500, quest: 8000, questWords: 6000, questPremise: 2000, questScene: 2400, questEnd: 3000, questDesign: 6000, questLayer: 1200, rumours: 1200, entry: 800, recap: 2000, fill: 2500, hero: 1600 };
+export const BUDGET = { world: 3500, realm: 6000, card: 2000, trouble: 1800, talk: 3500, encounter: 1500, guest: 1200, mate: 1500, party: 2500, banter: 1800, quest: 6000, questWords: 7000, questPremise: 3600, questScene: 5000, questEnd: 4800, questDesign: 6000, questLayer: 4500, rumours: 1200, entry: 1500, recap: 2900, fill: 2000, hero: 1500, soul: 2000 };
+export const OUT = { world: 4000, realm: 4000, card: 2500, trouble: 1200, talk: 2000, encounter: 2000, guest: 1000, mate: 2500, party: 3000, banter: 2500, quest: 8000, questWords: 6000, questPremise: 2000, questScene: 2400, questEnd: 3000, questDesign: 6000, questLayer: 1200, rumours: 1200, entry: 800, recap: 2000, fill: 2500, hero: 1600, soul: 1500 };
 const ID = /^[a-z][a-z0-9]{0,15}$/;
 // how the player's line may land (land turns it into a deed)
 const TONES = ["warm", "honest", "interest", "rude", "threat", "flirt"];
@@ -565,22 +565,48 @@ export const emptyFields = (card) => Object.keys(FILL_FIELDS).filter((k) => !has
 const WORD = /[A-Za-zÀ-ɏЀ-ӿ]+(?:['’-][A-Za-zÀ-ɏЀ-ӿ]+)*/g;
 const isUpper = (ch) => ch !== ch.toLowerCase() && ch === ch.toUpperCase();
 // Every capitalised word inside a sentence must belong to the world: a name of a person, a place, the province, the
-// band or the hero (also in a case ending: the first letters of a name stand for it). A sentence's first word is not
-// checked, so a name there slips through; the check is a guard against invented neighbours, not a proof.
+// band or the hero (also in a case ending: the first letters of a name stand for it). A sentence's first word is
+// capitalised anyway, so it counts as a stranger only when the text opens two sentences or more with it, it is never
+// written in small letters, and it is not a common opener ("Mira taught her. Mira is gone." names Mira).
+// A name met once at a sentence's start still slips through; the check is a guard against invented neighbours, not a proof.
+const OPENERS = new Set(("the a an he she they it his her their its we you this that these those there here then when while after before " +
+  "if but and or so yet one some many most every each no not now once still even only all both as at by for from in into of on " +
+  "to with without over under through near far long old young our my your what who whose why how where which never always often " +
+  "sometimes nothing someone something everyone everything nobody none another other such since because though although maybe perhaps " +
+  "він вона воно вони його її їх їхній їхня це цей ця ці той та ті там тут тоді коли поки після до від але і й а або чи бо як що хто " +
+  "де чому ще вже лише тільки навіть усі всі кожен кожна жоден ніхто ніщо хтось щось завжди ніколи часто іноді колись досі у в з із " +
+  "на по за над під при про для без через мій моя мої твій наш ваш свій своя свої одна один одне багато мало дуже також тому проте втім адже").split(" "));
 export function strangersIn(s, known) {
   const body = String(s || "");
-  const stems = [...known].map((k) => k.slice(0, Math.max(3, k.length - 2)));
+  // a Ukrainian name changes its vowel in the cases (the live run: "Двір" lost "Сірого Двору"): i, o and e are one letter here
+  const fold = (x) => x.replace(/[\u0456\u0457\u0435\u0454]/g, "\u043E");
+  const stems = [...known].map((k) => fold(k.slice(0, Math.max(3, k.length - 2))));
+  const isKnown = (low) => known.has(low) || stems.some((k) => fold(low).startsWith(k));
   const out = [];
+  const starts = new Map(); // a sentence's first word: how many sentences open with it
+  const small = new Set(); // words written in small letters somewhere in the text
   let m;
   WORD.lastIndex = 0;
   while ((m = WORD.exec(body))) {
     const w = m[0];
-    if (w.length < 2 || !isUpper(w[0]) || w === w.toUpperCase()) continue;
-    const before = body.slice(0, m.index).replace(/\s+$/, "");
-    if (!before || /[.!?…:;—–"«“(]$/.test(before)) continue;
+    if (w.length < 2) continue;
+    if (!isUpper(w[0])) {
+      small.add(w.toLowerCase());
+      continue;
+    }
+    if (w === w.toUpperCase()) continue;
     const low = w.toLowerCase().replace(/['’]s$/, "");
-    if (known.has(low) || stems.some((k) => low.startsWith(k))) continue;
+    const before = body.slice(0, m.index).replace(/\s+$/, "");
+    if (!before || /[.!?…:;—–"«“(]$/.test(before)) {
+      starts.set(w, (starts.get(w) || 0) + 1);
+      continue;
+    }
+    if (isKnown(low)) continue;
     out.push(w);
+  }
+  for (const [w, n] of starts) {
+    const low = w.toLowerCase().replace(/['’]s$/, "");
+    if (n >= 2 && !OPENERS.has(low) && !small.has(low) && !isKnown(low) && !out.includes(w)) out.push(w);
   }
   return out;
 }
@@ -609,10 +635,37 @@ export function cleanFill(j, want, st, words) {
   }
   return Object.keys(fields).length ? fields : null;
 }
+// A companion's `party.mates` row, when this person walks with the hero.
+const mateRowOf = (st, p) => ((st.party && st.party.mates) || []).find((m) => m.id === p.id && MATE_ID.test(String(m.who))) || null;
+// The card a person of the world or a companion has: a companion's own (`words.party`), its blanks from the card they had
+// before they were hired.
+function cardOf(st, words, p) {
+  const own = (words.people && words.people[p.id] && words.people[p.id].card) || {};
+  const m = mateRowOf(st, p);
+  const with_ = m && words.party && words.party[m.who] && words.party[m.who].card;
+  if (!with_) return own;
+  return { ...own, ...Object.fromEntries(Object.entries(with_).filter(([, x]) => hasText(x))) };
+}
+// Writes a card where it is read from: a companion is one person in the party's talk and in a talk of their own.
+function putCard(st, words, p, card) {
+  const m = mateRowOf(st, p);
+  if (m) {
+    words.party = words.party && typeof words.party === "object" ? words.party : {};
+    words.party[m.who] = { name: p.name, type: p.fighter && p.fighter.type, ...(words.party[m.who] || {}), card };
+  }
+  words.people = words.people && typeof words.people === "object" ? words.people : {};
+  words.people[p.id] = { ...(words.people[p.id] || {}), card };
+}
 function fillAsk(st, p, words, want, lore) {
+  const tail = `Write only these fields of their card, each in the person's own world and no more than asked. The secret is never written here. JSON shape:\n{${want.map((k) => `"${k}": "${FILL_HINT[k]}"`).join(", ")}}`;
+  return clip(personHead(st, p, words, lore), Math.max(200, bud("fill") - tail.length - 1)) + "\n" + tail;
+}
+// Who a person is, for the calls that write or read their card (Fill empty and the temperament words).
+function personHead(st, p, words, lore) {
   const home = placeOf(st, p.place);
   const w = words || {};
-  const card = (w.people && w.people[p.id] && w.people[p.id].card) || {};
+  const card = cardOf(st, w, p);
+  const mate = mateRowOf(st, p);
   const homeWords = (w.places && home && w.places[home.id] && w.places[home.id].words) || "";
   const ties = (p.ties || []).map((t) => { const other = personOf(st, t.to); return `${t.kind} of ${other ? personName(w, other) : "?"}`; }).join("; ");
   const written = ["look", "manner", "wants", "speech", "fears", "backstory"].filter((k) => hasText(card[k])).map((k) => `${k}: ${field(card[k], 140)}`);
@@ -620,17 +673,47 @@ function fillAsk(st, p, words, want, lore) {
   // who the model may name: the people and the places it was given, no one else
   const allowed = [...(st.people || []), ...(st.folk || [])].filter((n) => n.id !== p.id && (n.place === p.place || (p.ties || []).some((t) => t.to === n.id))).slice(0, 8).map((n) => personName(w, n));
   const places = (st.places || []).slice(0, 8).map((x) => placeName(w, x));
-  const head = [
+  return [
     `World: ${field((w.province && w.province.blurb) || "a small border province", 240)}`,
-    `Person: ${personName(w, p)}, ${roleOf(p, st)}${home ? ` at ${placeName(w, home)}, ${aKindWord(home, st)}. ${field(homeWords, 160)}` : ""}${p.sex === "f" ? " A woman." : p.sex === "m" ? " A man." : " Their sex is not given: use no gendered words."}`,
+    `Person: ${personName(w, p)}, ${mate ? `${MATE_TYPE[p.fighter && p.fighter.type] || "fighter"} who travels with the hero's small party as a companion` : roleOf(p, st)}${home ? ` at ${placeName(w, home)}, ${aKindWord(home, st)}. ${field(homeWords, 160)}` : ""}${p.sex === "f" ? " A woman." : p.sex === "m" ? " A man." : " Their sex is not given: use no gendered words."}`,
     `Traits: ${(p.traits || []).join(", ")}.${ties ? ` Ties: ${ties}.` : ""}`,
     written.length ? `Already written, keep to it:\n${written.join("\n")}` : "",
     lore && lore.length ? `Known of them:\n${lore.map((l) => brief(l, 160)).join("\n")}` : "",
     `Their standing toward the hero: ${stanceWord(bond)}.`,
     `Names you may use: ${[...new Set([...allowed, ...places])].join(", ") || "none"}. Name nobody else: write "a cousin in the south", not a name.`,
   ].filter(Boolean).join("\n");
-  const tail = `Write only these fields of their card, each in the person's own world and no more than asked. The secret is never written here. JSON shape:\n{${want.map((k) => `"${k}": "${FILL_HINT[k]}"`).join(", ")}}`;
-  return clip(head, Math.max(200, bud("fill") - tail.length - 1)) + "\n" + tail;
+}
+// ---------- the soul's temperament words (the design notes, "Filling the card by a model") ----------
+// A soul's traits and spectra are rolled by code from the role and the card traits. Once a companion has a story, the model
+// may read it and pick one word a line from these closed lists; the answer is each word's place in its list (0 to 4), and
+// land turns the places into numbers, within its own bounds (`shapeSoul`). The keys are land's `SOUL_TRAITS` and `SPECTRA`.
+export const TEMPER_WORDS = {
+  dominance: ["submissive", "yielding", "balanced", "assertive", "domineering"],
+  confidence: ["timid", "unsure", "steady", "self-assured", "cocksure"],
+  shyness: ["bold", "open", "ordinary", "shy", "painfully shy"],
+  patience: ["hot-tempered", "restless", "even", "patient", "unshakeable"],
+  curiosity: ["incurious", "settled", "interested", "curious", "prying"],
+  introvert_extrovert: ["loner", "quiet", "middling", "sociable", "never alone"],
+  cautious_reckless: ["wary", "careful", "measured", "daring", "reckless"],
+  reserved_emotional: ["stone-faced", "reserved", "composed", "warm-blooded", "stormy"],
+  lawful_rebellious: ["obedient", "law-abiding", "practical", "wilful", "rebellious"],
+  suspicious_trusting: ["distrustful", "suspicious", "watchful", "trusting", "gullible"],
+  pessimist_optimist: ["bleak", "gloomy", "sober", "hopeful", "sunny"],
+};
+const TEMPER_MIN = 6; // fewer lines than this read is no reading
+export function soulAsk(st, p, words, lore) {
+  const tail = `Read what is written of this person and pick the one word a line that fits them best. Copy the words exactly as they stand here, in English. Take the middle word of a line when the text says nothing of it, and an outer one only when the text shows it strongly. Answer with one JSON object, every key once:\n{${Object.entries(TEMPER_WORDS).map(([k, l]) => `"${k}": "${l.join(" | ")}"`).join(",\n")}}`;
+  return clip(personHead(st, p, words, lore), Math.max(200, bud("soul") - tail.length - 1)) + "\n" + tail;
+}
+/** The picked words as places in their lists, or null when too few of them are from the lists. */
+export function cleanTemper(j) {
+  if (!j || typeof j !== "object" || Array.isArray(j)) return null;
+  const out = {};
+  for (const [k, list] of Object.entries(TEMPER_WORDS)) {
+    const i = typeof j[k] === "string" ? list.indexOf(j[k].trim().toLowerCase()) : -1;
+    if (i >= 0) out[k] = i;
+  }
+  return Object.keys(out).length >= TEMPER_MIN ? out : null;
 }
 // the stored card with accepted fields written into it; a card written by the model keeps what a player took
 const keepWritten = (old, fresh) => {
@@ -1231,7 +1314,7 @@ function talkPlan(st, grid, p, words, card, history, said, topic, lore, past, kn
   const leads = !!st.band && p.id === st.band.leader;
   const side = leads ? ["band", "Their band's"] : p.role === "guildmaster" ? ["guild", "The guild's"] : p.role === "lord" ? [p.id, "Their house's"] : [null, ""];
   const heard = heardFact(st, p, words);
-  const fame = fameFact(st, p); // pass P31
+  const fame = fameFact(st, p, words); // pass P31
   const rank = rankFact(st); //
   // a companion was there for all of it: no hearsay, no fame and no village to keep the talk to
   let facts = mate ? "" : [job, leads ? meetFact(st) : "", stanceFact(st, side[0], side[1]), heard, rank, fame, localFact(st, p, words)].filter(Boolean).join(" ");
@@ -1737,6 +1820,7 @@ export function heardFact(st, p, words) {
 // ---------- the hero's fame and the name the land gives (pass P31) ----------
 // Land keeps the last word in `st.fame` ({ v, tier 0..4, nick, nn: { en, uk }, bad }), read from standing and titles; the model
 // only hears it. The tier words are land's FAME_WORDS (en), said as a fact.
+export const FAME_MORE = 90; // characters for the titles past the nickname
 const FAME_EN = ["unknown here", "heard of in places", "known across the land", "famous", "a living legend"];
 // What the party's guild rank says to the one they talk to: code names the standing, the model only plays it.
 // The ranks are land's `RULES.ranks`, F to S.
@@ -1745,17 +1829,23 @@ export function rankFact(st) {
   const rank = st.party && st.party.rank;
   return RANK_STANDING[rank] ? `The player is a guild adventurer of rank ${rank} (F to S): ${RANK_STANDING[rank]}.` : "";
 }
-export function fameFact(st, p) {
+// The settlement of a "Shield of ..." title keeps code's name in `st.fame`; the model hears the one it gave.
+const shieldWords = (st, words, s) => (st.places || []).reduce((out, x) => (x.name && out.endsWith(` ${x.name}`) ? `${out.slice(0, -x.name.length)}${placeName(words || {}, x)}` : out), s);
+export function fameFact(st, p, words) {
   const f = st.fame && Number.isInteger(st.fame.tier) ? st.fame : null;
   if (!f || (f.tier < 1 && !(p && p.sought))) return "";
-  const nn = f.nick && f.nn ? f.nn[st.lang === "uk" ? "uk" : "en"] || f.nn.en : "";
-  const nick = text(nn, 40);
+  const say = (n) => shieldWords(st, words, text((n && (n[st.lang === "uk" ? "uk" : "en"] || n.en)) || "", 60));
+  const nick = f.nick ? say(f.nn) : "";
   const name = text(st.party && st.party.name, 40);
   const the = st.lang === "uk" || /^the /i.test(nick) ? nick : `the ${nick}`;
   const call = nick ? ` People call them "${name ? `${name} ${the}` : the}".` : "";
+  // the other names earned from deeds, whole ones while they fit
+  const others = [];
+  for (const n of Array.isArray(f.more) ? f.more.slice(0, 3) : []) if (say(n) && [...others, say(n)].join(", ").length <= FAME_MORE) others.push(say(n));
+  const more = others.length ? ` Also earned by deeds: ${others.join(", ")}.` : "";
   const seek = p && p.sought ? " You came looking for them because of what you heard." : "";
   const ill = f.bad ? " The talk about them is ill: people distrust them." : "";
-  return `The player is ${FAME_EN[Math.max(0, Math.min(4, f.tier))]}.${call}${ill}${seek} Let it shape how you meet them.`;
+  return `The player is ${FAME_EN[Math.max(0, Math.min(4, f.tier))]}.${call}${more}${ill}${seek} Let it shape how you meet them.`;
 }
 // ---------- a guest: somebody the party sees to a place ----------
 // Land picks who they are, how they are met and where they are bound; the model gives a name and their own words. The
@@ -2897,13 +2987,21 @@ export function heroAsk(body) {
   const has = Object.keys(HERO_FIELDS).filter((k) => text(kept[k], 1));
   const want = Object.keys(HERO_FIELDS).filter((k) => !has.includes(k));
   const name = text(body.name, 40);
+  // asked from the hero's own Profile tab, the road is already walked: how long, the guild rank, what they are called
+  const now = body.now && typeof body.now === "object" ? body.now : null;
+  const called = now && Array.isArray(now.titles) ? now.titles.map((x) => text(x, 40)).filter(Boolean).slice(0, 4) : [];
+  const so = now ? `on the road for ${Math.max(1, Math.min(9999, Math.round(Number(now.days) || 1)))} days, of guild rank ${/^[SA-F]$/.test(String(now.rank)) ? now.rank : "F"}${called.length ? `, called: ${called.join("; ")}` : ""}` : "";
   const lines = [
-    `Write the profile of the hero a player starts a game with: ${name ? `${name}, ` : ""}${sex}, ${calling}. The hero is an adult, at the start of their road, poor and unknown.`,
+    now
+      ? `Write the profile of the hero of a game under way: ${name ? `${name}, ` : ""}${sex}; before the road ${calling}. The hero is an adult, ${so}.`
+      : `Write the profile of the hero a player starts a game with: ${name ? `${name}, ` : ""}${sex}, ${calling}. The hero is an adult, at the start of their road, poor and unknown.`,
     ...(has.length ? ["What the player already wrote (keep to it, do not repeat it):", ...has.map((k) => `${k}: ${text(kept[k], HERO_FIELDS[k])}`)] : []),
     ...(text(body.direction, 300) ? [`The world, as the player sees it: ${text(body.direction, 300)}`] : []),
     `Answer with these keys only: ${want.map((k) => `"${k}"`).join(", ")}.`,
     want.map((k) => `"${k}": ${HERO_SAYS[k]}.`).join(" "),
-    "No magic powers, no noble destiny, no famous deeds yet: an ordinary person with one sharp detail.",
+    now
+      ? "The backstory ends where the road begins: tell no deed of the road itself, and name no person or place. No magic powers, no noble destiny: an ordinary person with one sharp detail."
+      : "No magic powers, no noble destiny, no famous deeds yet: an ordinary person with one sharp detail.",
   ];
   return clip(lines.join("\n"), bud("hero"));
 }
@@ -3031,6 +3129,11 @@ function route(req, host) {
     if (!r) return ask(worldAsk(st, grid, body.direction), OUT.world);
     const w = cleanWorld(parseAnswer(r), st);
     if (!w) return plain(failed());
+    // what was written while the answer was on its way stays: a card of somebody already spoken to is asked for only once
+    if (!body.again) {
+      for (const [pid, x] of Object.entries(words.people || {})) if (x && x.card) w.people[pid] = { ...(w.people[pid] || {}), card: x.card };
+      for (const k of ["party", "field", "rumours"]) if (words[k]) w[k] = words[k];
+    }
     writeJson(host, wordsFile, { v: 1, ...w });
     return { status: 200, json: { words: { v: 1, ...w } } };
   }
@@ -3072,7 +3175,7 @@ function route(req, host) {
   if (act === "fill") {
     const p = personOf(st, String(body.person || ""));
     if (!p) return bad(404, "no such person");
-    const card = (words.people[p.id] && words.people[p.id].card) || {};
+    const card = cardOf(st, words, p);
     const draft = fills.drafts[p.id] || null;
     const step = body.step === "accept" || body.step === "discard" ? body.step : "ask";
     if (step === "discard") {
@@ -3087,7 +3190,7 @@ function route(req, host) {
       for (const k of take) if (!hasText(card[k])) merged[k] = draft.fields[k];
       const left = {};
       for (const k of Object.keys(draft.fields)) if (!take.includes(k) && !hasText(merged[k])) left[k] = draft.fields[k];
-      words.people[p.id] = { ...(words.people[p.id] || {}), card: merged };
+      putCard(st, words, p, merged);
       writeJson(host, wordsFile, words);
       if (Object.keys(left).length) fills.drafts[p.id] = { ...draft, fields: left };
       else delete fills.drafts[p.id];
@@ -3105,6 +3208,16 @@ function route(req, host) {
     fills.drafts[p.id] = made;
     writeJson(host, fillsFile, fills);
     return { status: 200, json: { draft: made } };
+  }
+  // The soul's temperament in words, read from the card's story. Nothing is stored here: the page shows the
+  // reading and land takes it, once. Only a companion's, since nobody else's temperament is shown.
+  if (act === "soul") {
+    const p = personOf(st, String(body.person || ""));
+    if (!p || !mateRowOf(st, p)) return bad(404, "no such companion");
+    if (body.plain) return plain();
+    if (!r) return ask(soulAsk(st, p, words, loreFor(st, readJson(host, `saves/${id}/book.json`), p, "")), OUT.soul, "card", 0.3);
+    const temper = cleanTemper(parseAnswer(r));
+    return temper ? { status: 200, json: { temper } } : plain(failed());
   }
   if (act === "talk") {
     const p = personOf(st, String(body.person || ""));
@@ -3222,13 +3335,25 @@ function route(req, host) {
     const m = cleanMates([body.mate])[0];
     if (!m) return bad(400, "bad companion");
     words.party = words.party && typeof words.party === "object" ? words.party : {};
-    const have = words.party[m.who] && words.party[m.who].card;
-    if (have && !body.again) return { status: 200, json: { card: have } };
+    // whoever the hero has already talked to is the same person beside the hero: their card comes along
+    const row = ((st.party && st.party.mates) || []).find((x) => x.who === m.who);
+    const p = row ? personOf(st, row.id) : null;
+    const old = p ? cardOf(st, words, p) : words.party[m.who] && words.party[m.who].card;
+    const have = old && hasText(old.look) && hasText(old.manner) ? old : null;
+    if (have && !body.again) {
+      if (!(words.party[m.who] && words.party[m.who].card)) {
+        words.party[m.who] = { name: m.name, type: m.type, card: have };
+        writeJson(host, wordsFile, words);
+      }
+      return { status: 200, json: { card: have } };
+    }
     if (body.plain) return plain();
     if (!r) return ask(mateAsk(st, words, m), OUT.mate);
-    const card = cleanCard(parseAnswer(r));
-    if (!card) return plain(failed());
+    const fresh = cleanCard(parseAnswer(r));
+    if (!fresh) return plain(failed());
+    const card = body.again ? fresh : keepWritten(old, fresh);
     words.party[m.who] = { name: m.name, type: m.type, card };
+    if (p) putCard(st, words, p, card);
     writeJson(host, wordsFile, words);
     return { status: 200, json: { card } };
   }

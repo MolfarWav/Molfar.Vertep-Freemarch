@@ -1,0 +1,106 @@
+{
+  "id": "the-mushroom-patch",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Two baskets, one ring of mushrooms", "uk": "Два кошики, одне коло грибів" },
+  "asker": { "en": "A swineherd who cannot get past", "uk": "Свинопас, що не може пройти" },
+  "trouble": {
+    "en": "Two old women are fighting over a ring of mushrooms right on the path, sticks and all, and my pigs want those mushrooms worse than either of them. I am not getting between them. You go.",
+    "uk": "Дві баби б'ються за коло грибів просто на стежці, ще й з ціпками, а моїм свиням ті гриби потрібні ще дужче, ніж їм обом. Я між них не полізу. Ідіть ви."
+  },
+  "truth": {
+    "en": "The two old women have been best friends since they were girls. Every time, they put on a loud quarrel at the ring, so that nobody else from the village dares come near: the best patch in the wood stays theirs.",
+    "uk": "Ці дві баби найкращі подруги ще з дівоцтва. Щоразу вони влаштовують біля кола гучну сварку, щоб ніхто інший із села не насмілився підійти: найкращі гриби в лісі лишаються їхні."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Under the birches lies a ring of mushrooms, and on either side of it an old woman with a basket and a stick. They are shouting fit to wake the dead: whose mother found the ring, whose grandmother, who stole whose hen. The sticks swing hard and land nowhere. The pigs push up behind you, very interested.",
+        "uk": "Під березами коло грибів, а обабіч нього по бабі з кошиком і ціпком. Кричать так, що й мертвий устане: чия мати знайшла це коло, чия бабця, хто в кого вкрав курку. Ціпки махають щосили й не влучають нікуди. Свині напирають позаду вас, страшенно зацікавлені."
+      },
+      "options": [
+        {
+          "label": { "en": "Look into both baskets", "uk": "Зазирнути в обидва кошики" },
+          "approach": "herbalism", "stake": "time", "gives": "clue",
+          "good": { "en": "Both baskets are full of the same good mushrooms, cut the same way: low, with a knife, never pulled. Whoever taught one of them taught the other.", "uk": "Обидва кошики повні тих самих добрих грибів, і зрізані вони однаково: низько, ножиком, ніколи не вирвані. Хто вчив одну, той учив і другу." },
+          "bad": { "en": "You lean over a basket and its owner raps your knuckles with her stick. For somebody who misses so much, she aims very well.", "uk": "Ви нахиляєтеся над кошиком, і господиня б'є вас ціпком по пальцях. Як на ту, що весь час не влучає, цілиться вона напрочуд добре." }
+        },
+        {
+          "label": { "en": "Step between them and call a truce", "uk": "Стати між ними й оголосити перемир'я" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "They lower their sticks at once, a little too readily, and glare at you instead. The pigs seize the moment and get to work on the ring from the other end.", "uk": "Вони опускають ціпки одразу, якось аж надто охоче, і тепер сердито дивляться на вас. Свині користаються нагодою й беруться за дальній бік кола." },
+          "bad": { "en": "Both sticks swing your way, and both old women go straight back to shouting at each other without missing a word.", "uk": "Обидва ціпки замахуються на вас, а баби знову кричать одна на одну, не пропустивши ані слова." }
+        },
+        { "label": { "en": "Go round through the nettles", "uk": "Обійти кропивою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "While they shout, a girl with an empty basket comes along the path, hears the noise and turns back at once. Further off, a man with a sack does the same. The old women never look round, but the shouting swells each time somebody comes near and drops the moment the path is empty again.",
+        "uk": "Поки вони кричать, стежкою надходить дівчина з порожнім кошиком, чує галас і одразу завертає назад. Трохи далі так само робить чоловік із мішком. Баби й не озираються, але щоразу, як хтось наближається, крик гучнішає, а щойно стежка порожніє, стихає."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch up with the girl and ask why she turned back", "uk": "Наздогнати дівчину й спитати, чого вона завернула" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Everybody knows, she says: those two have fought over that ring since before her mother was born, and nobody sane goes near it. A pity, she adds. It is the best ring in the wood.", "uk": "Усі ж знають, каже вона: ці дві б'ються за те коло ще відколи її мами на світі не було, і при здоровому глузді туди ніхто не ходить. А шкода, гриби там найкращі в лісі." }
+        },
+        {
+          "label": { "en": "Creep close and listen to what they shout", "uk": "Підкрастися ближче й послухати, що вони кричать" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Close up, the quarrel is a song learnt by heart: the same insults in the same order. Between two of them one asks, quite softly, how the other's back is, and hears that it is fine.", "uk": "Зблизька сварка звучить як вивчена напам'ять пісня: ті самі прокльони в тому самому порядку. А між двома з них одна стиха питає, як у другої спина, і чує, що нічого." },
+          "bad": { "en": "A twig cracks under your foot. Both old women turn as one, and the whole song comes your way.", "uk": "Під ногою тріщить гілка. Баби обертаються разом, і вся пісня дістається вам." }
+        },
+        {
+          "label": { "en": "Ask which of them taught the other to cut so low", "uk": "Спитати, котра навчила другу так низько зрізати" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift", "needs": "clue",
+          "good": { "en": "They answer at once and together: the same grandmother. Then they bite their tongues, too late. One sighs that if the village knew, there would be no ring left inside a week.", "uk": "Вони відповідають одразу й хором: та сама бабця. А тоді прикушують язика, та вже пізно. Одна зітхає, що якби село знало, за тиждень від кола нічого б не лишилося." },
+          "bad": { "en": "Each says she taught herself, and that the other cannot cut bread. The sticks come up again, at you this time.", "uk": "Кожна каже, що навчилася сама, а друга й хліба не вріже. Ціпки знову здіймаються, цього разу на вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The swineherd comes up behind his pigs, tired of waiting, and whispers to ask how long this will go on. As if they heard, both old women round on him and tell him, together and in one breath, to keep his pigs out of their ring.",
+        "uk": "Свинопас, якому набридло чекати, підходить слідом за свиньми й пошепки питає, чи довго це триватиме. Наче почувши, обидві баби обертаються до нього й разом, на одному подиху, велять тримати свиней подалі від їхнього кола."
+      },
+      "options": [
+        {
+          "label": { "en": "Bargain for a way past for the pigs", "uk": "Виторгувати свиням дорогу повз коло" },
+          "approach": "haggling", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "They argue the terms hotly, with each other as much as with you, and settle: the pigs may pass by the far edge, on a short rope, without stopping.", "uk": "Вони завзято сперечаються про умови, одна з одною не менше, ніж із вами, і нарешті згоджуються: свині можуть пройти дальнім краєм, на короткій мотузці, не зупиняючись." },
+          "bad": { "en": "They say a pig is a pig and an edge is a ring, and that you may take your bargaining to the nettles.", "uk": "Вони кажуть, що свиня є свиня, а край кола то теж коло, і що торгуватися ви можете з кропивою." }
+        },
+        {
+          "label": { "en": "Walk the pigs past one by one on a rope", "uk": "Провести свиней повз коло по одній, на мотузку" },
+          "approach": "taming", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "With a rope and a pocket of acorns you walk the pigs past the ring one at a time. Neither old woman says a word, which from them is high praise.", "uk": "З мотузком і жменею жолудів у кишені ви проводите свиней повз коло по одній. Жодна баба й слова не каже, а від них це велика похвала." },
+          "bad": { "en": "The biggest pig decides the ring is worth a fight and drags you through the brambles. Scraped, but the pig is back on the path.", "uk": "Найбільша свиня вирішує, що за коло варто поборотися, і тягне вас крізь ожину. Ви подряпані, зате свиня знову на стежці." }
+        },
+        {
+          "label": { "en": "Whisper that you know the quarrel is for show", "uk": "Шепнути їм, що сварка, ви знаєте, тільки для людей" },
+          "stake": "time", "gives": "inside", "needs": "truth",
+          "good": { "en": "They look at each other. Then one says, quite calmly, that if you tell the village they will both swear you lied, and the other nods. After that they treat you almost as their own.", "uk": "Вони перезираються. Тоді одна спокійно каже, що як ви розповісте в селі, вони обидві присягнуть, що ви брешете, і друга киває. Відтепер ви для них майже свої." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The two old women stand over the ring, sticks lowered for now, the pigs stand behind you, and the swineherd only wants to get past. Whatever you say now, you say to both, and they have already shown that they can answer as one.",
+      "uk": "Обидві баби стоять над колом, ціпки поки опущені, свині стоять позаду вас, а свинопасові аби тільки пройти. Що б ви не сказали, кажете обом, а відповідати разом вони вже вміють."
+    },
+    "options": [
+      { "label": { "en": "Talk them into a path for the pigs that spares the ring", "uk": "Умовити їх на стежку для свиней, що обминає коло" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Take the pigs the long way, behind the birches", "uk": "Повести свиней довшою дорогою, за березами" }, "kind": "safe" },
+      { "label": { "en": "Pick the ring yourselves and sell the lot", "uk": "Самим вибрати коло й продати все" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "In the end they agree, loudly, each as if it were the other's idea: the pigs go by the far edge on a short rope and never stop. Then they take up their quarrel again, but only once the path is clear, and you could swear one of them winks at you. The swineherd pays you for the path, and the pigs get the stalks.", "uk": "Зрештою вони згоджуються, гучно, і кожна так, наче це вигадала друга: свині йдуть дальнім краєм, на короткій мотузці, й не зупиняються. А тоді баби знову беруться сваритися, але тільки коли стежка порожня, і ви ладні присягнути, що одна вам підморгнула. Свинопас платить вам за стежку, а свиням дістаються ніжки." },
+    "part": { "en": "The pigs go the long way round behind the birches, grumbling, and the swineherd with them. Behind you the quarrel carries on, a little louder, until the path is empty. The swineherd gives you a little for your trouble.", "uk": "Свині йдуть довшою дорогою, за березами, рохкаючи, а з ними й свинопас. Позаду сварка не вщухає, ще й трохи гучнішає, аж поки стежка не спорожніє. Свинопас дає вам дрібку за клопіт." },
+    "fail": { "en": "You speak to both and convince neither, and worse, they both round on you, and the sticks find their mark properly. The swineherd sighs and drives his pigs through the nettles, and you follow, scraped and stung.", "uk": "Ви говорите до обох і не переконуєте жодної, а гірше того, обидві накидаються на вас, і ціпки влучають уже як слід. Свинопас зітхає й жене свиней кропивою, а ви йдете слідом, подряпані й попечені." },
+    "dark": { "en": "You pick the ring clean under their sticks, which for all their swinging stop nobody, and sell the lot at the first inn on the road. The two old women are left with an empty ring, and word follows you down the road that you rob old women of their mushrooms.", "uk": "Ви вибираєте коло дочиста просто під їхніми ціпками, які, хоч як махають, нікого не спиняють, і продаєте все в першому ж заїзді при дорозі. Баби лишаються з порожнім колом, а за вами дорогою тягнеться поголос, що ви обдираєте старих бабусь до останнього гриба." },
+    "refused": { "en": "You go round through the nettles. Behind you the shouting goes on, and the pigs, being pigs, go straight through the middle.", "uk": "Ви обходите кропивою. Позаду сварка не вщухає, а свині, як і належить свиням, пруть просто через середину." }
+  }
+}

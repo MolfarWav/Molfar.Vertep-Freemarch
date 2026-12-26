@@ -9,13 +9,15 @@ import { PARTY_TALK, askTogether, endTogether, giveGift, setPetName, flirtInfo, 
 import { hasOwnPicture, usePictures } from "@/game/pictures";
 import { mateCard } from "@/game/party";
 import { peopleOf } from "@/ui/faces";
-import { currentLang, translate as t } from "@/lib/i18n";
+import { currentLang, translate as t, refusal } from "@/lib/i18n";
 import { PlaceIcon } from "@/lib/icons";
 import { PartyTalk } from "@/ui/PartyTalk";
 import { Figurine } from "@/ui/Figurine";
 import { Avatar, Chip, TraitChips, roleIcon } from "@/ui/PersonBits";
 import { GameFact } from "@/ui/GameFact";
 import { PlateButton } from "@/ui/PlateButton";
+import { Costs } from "@/ui/Price";
+import { TripCosts, useTrip } from "@/ui/TripCosts";
 import { Pages } from "@/ui/journal/Pages";
 import { CATS, byDay, countCats, filterLog, lookOf, squash, type Cat } from "@/lib/journal";
 import { Icon, type IconName } from "@/ui/icons";
@@ -29,6 +31,8 @@ import { helpFolk } from "@/game/folk";
 import { questMode } from "@/game/quest";
 import { Remembers } from "@/ui/talk/Remembers";
 import { WorldBook } from "@/ui/journal/WorldBook";
+import { PersonEntry, PersonFace, personTitle, seenKey } from "@/ui/book/FieldBook";
+import { isUnseen, markSeen, personCards, personLevel, seenLevels } from "@/game/field-book";
 import { Said } from "@/ui/Said";
 
 const cheb = (a: number[], b: number[]) => Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]));
@@ -39,7 +43,8 @@ export const clockText = (tt: number) => {
 
 // One person: used by the town's cards and by People, so the two cannot drift. `where` adds the place and always shows
 // the traits (People lists people the party has met).
-export function PersonRow({ n, where, focus }: { n: any; where?: boolean; focus?: boolean }) {
+// `onEntry`: the button to what is written of them; `fresh`: something new is.
+export function PersonRow({ n, where, focus, onEntry, fresh }: { n: any; where?: boolean; focus?: boolean; onEntry?: () => void; fresh?: boolean }) {
   const g = useGame();
   const near = canTalk(n.id);
   const lang = currentLang();
@@ -65,14 +70,29 @@ export function PersonRow({ n, where, focus }: { n: any; where?: boolean; focus?
       <div className="km-rowbtns">
         <PlateButton icon="talk" label={t("people.talk")} disabled={!near} title={near ? "" : t("people.far")} onClick={() => openTalk(n.id)} />
         {n.met && <PlateButton icon="about" label={t("people.sheet")} onClick={() => openSheet(n.id)} />}
+        {onEntry && <span className="pp-entry"><PlateButton icon="book" label={t("people.entry")} onClick={onEntry} />{fresh && <i className="fb-new">{t("field.new")}</i>}</span>}
       </div>
     </li>
+  );
+}
+
+// What a settlement the party has been in offers a traveller, as chips: a bed and its price, the guild.
+function PlaceHas({ place, here }: { place: any; here: boolean }) {
+  const st = useGame().st;
+  if (!settlementKind(place.kind) || !(here || (st.party.visited || []).includes(place.id))) return null; // the town a life begins in is not in `visited`
+  const inn: number | null = L.innPrice(st, place);
+  return (
+    <Costs chips list={[
+      inn != null && { icon: "moon", text: inn ? t("place.has.inn", { n: t("top.coins", { n: inn }) }) : t("place.has.innFree") },
+      st.guild.place === place.id && { icon: "guild", text: t("place.has.guild") },
+    ]} />
   );
 }
 
 export function PlaceCard() {
   const g = useGame();
   const st = g.st;
+  const trip = useTrip(g.selected);
   const p = g.selected ? L.placeById(st, g.selected) : null;
   const [strangersOf, setStrangersOf] = useState<string | null>(null); // the place whose strangers were asked for
   if (!p) return <p className="km-empty">{t("place.none")}</p>;
@@ -103,12 +123,14 @@ export function PlaceCard() {
         </div>
       </div>
       <section className="en-words"><p>{placeWords(p.id)}</p></section>
+      {!here && !st.escort && <TripCosts trip={trip} chips />}
+      <PlaceHas place={p} here={!!here} />
       <SettlementPlate placeId={p.id} />
       {here && !settlement && <LotMarket placeId={p.id} />}
       {here && !settlement && <Stakes placeId={p.id} />}
       {p.kind === "dungeon" && <p className="km-note">{t("place.dungeonNote")}</p>}
       <div className="km-actions">
-        {!here && <PlateButton icon="next" label={t("place.goHere")} cta onClick={() => goToPlace(p.id)} />}
+        {!here && <PlateButton icon="next" label={t("place.goHere")} cta disabled={!trip && !st.escort} onClick={() => goToPlace(p.id)} />}
         {here && settlement && <PlateButton icon="gate" label={t("town.enter")} cta disabled={!!st.pause || st.party.path.length > 0} onClick={() => enterTown(p)} />}
         {here && p.kind === "dungeon" && !p.cleared && <PlateButton icon="gate" label={t("dg.enter")} cta disabled={!!st.pause || st.party.path.length > 0 || st.party.hp <= 0} onClick={() => enterDungeon(p)} />}
       </div>
@@ -177,6 +199,15 @@ export function PeopleTab({ paged }: { paged: boolean }) {
   const [kind, setKind] = useState<PeopleKind>("all");
   const [place, setPlace] = useState("");
   const [query, setQuery] = useState("");
+  // what is written of each person (the field book's entries): marked seen once this page has been open
+  const [open, setOpen] = useState<string | null>(null);
+  const cards = personCards(g.st);
+  const key = seenKey(g.st);
+  const [seen] = useState(() => seenLevels(key));
+  const levels = cards.map((c) => `${c.key}=${c.level}`).join(",");
+  useEffect(() => markSeen(key, cards.map((c) => ({ key: c.key, level: c.level }))), [key, levels]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { void loadMemory(); }, []);
+  useEffect(() => setOpen(null), [g.focus]); // sent to a person: the list with them first, not another one's entry
   // the townsfolk and fighters the party has talked to are people too; those walking with it are in the party's block
   const others = [...(g.st.folk || []), ...(g.st.fighters || [])].filter((p: any) => p.met && p.place);
   const rank = (p: any) => (p.id === g.focus ? 2 : Number(canTalk(p.id)));
@@ -188,13 +219,21 @@ export function PeopleTab({ paged }: { paged: boolean }) {
   const q = query.trim().toLowerCase();
   // a person the page was sent to stays in sight whatever is filtered
   const shown = met.filter((p: any) => p.id === g.focus || (ofKind(p, kind) && (!at || p.place === at) && (!q || words(p).includes(q))));
+  // those with an entry who are not on the list: walking with the party, left behind a border, or only heard of
+  const listed = new Set(met.map((p: any) => p.id));
+  const rest = kind === "all" && !at ? cards.filter((c) => !listed.has(c.id) && (!q || personTitle(c).toLowerCase().includes(q))) : [];
+  const entry = open ? cards.find((c) => c.id === open) : undefined;
+  const fresh = (c: { key: string; level: number } | undefined): boolean => !!c && isUnseen(seen, c.key, c.level);
+  const cardOf = (id: string) => cards.find((c) => c.id === id);
+  if (entry) return <Pages key={`entry:${entry.id}`} paged={paged}><PersonEntry card={entry} onBack={() => setOpen(null)} /></Pages>;
   const bar = met.length === 0 ? undefined : (
     <div className="pp-bar">
       <div className="jr-filters" role="group" aria-label={t("people.filter")}>
         {PEOPLE_KINDS.map((k) => {
           const n = met.filter((p: any) => ofKind(p, k)).length;
+          if (!n && kind !== k) return null;
           return (
-            <button key={k} type="button" className={`jr-chip${kind === k ? " on" : ""}`} data-kind={k} title={t(`people.f.${k}`)} aria-pressed={kind === k} disabled={!n && kind !== k} onClick={() => setKind(k)}>
+            <button key={k} type="button" className={`jr-chip${kind === k ? " on" : ""}`} data-kind={k} title={t(`people.f.${k}`)} aria-pressed={kind === k} onClick={() => setKind(k)}>
               <Icon name={KIND_ICON[k]} size={16} line /><span>{t(`people.f.${k}`)}</span><b>{n}</b>
             </button>
           );
@@ -211,8 +250,23 @@ export function PeopleTab({ paged }: { paged: boolean }) {
   );
   return (
     <Pages paged={paged} bar={bar} reset={`${kind}|${at}|${q}`}>
-      {met.length === 0 ? <p className="km-empty">{t("people.empty")}</p> : shown.length === 0 ? <p className="km-note">{t("people.none")}</p> : (
-        <ul className="km-people">{shown.map((n: any) => <PersonRow key={n.id} n={n} where focus={n.id === g.focus} />)}</ul>
+      {met.length + rest.length === 0 && !q ? <p className="km-empty">{t("people.empty")}</p> : shown.length + rest.length === 0 ? <p className="km-note">{t("people.none")}</p> : (
+        <ul className="km-people">{shown.map((n: any) => <PersonRow key={n.id} n={n} where focus={n.id === g.focus} onEntry={cardOf(n.id) && (() => setOpen(n.id))} fresh={fresh(cardOf(n.id))} />)}</ul>
+      )}
+      {rest.length > 0 && (
+        <section className="fb pp-rest">
+          <h3>{t("people.rest")}</h3>
+          <div className="fb-grid">
+            {rest.map((c) => (
+              <button key={c.id} type="button" className={`fb-card lv${Math.max(0, c.level)}${c.away ? " away" : ""}`} onClick={() => setOpen(c.id)}>
+                <PersonFace card={c} />
+                <b>{personTitle(c)}</b>
+                <span className="km-sub">{c.mate ? t("field.p.mate") : t(`field.p.level.${personLevel(c.level)}`)}</span>
+                {fresh(c) && <i className="fb-new">{t("field.new")}</i>}
+              </button>
+            ))}
+          </div>
+        </section>
       )}
       {g.wordsPending && <p className="km-note">{t("top.words")}</p>}
     </Pages>
@@ -223,6 +277,7 @@ export function PeopleTab({ paged }: { paged: boolean }) {
 export function PlacePeek({ onOpen }: { onOpen: () => void }) {
   const g = useGame();
   const p = g.selected ? L.placeById(g.st, g.selected) : null;
+  const trip = useTrip(g.selected);
   if (!p) return null;
   const here = cheb(g.st.party.at, [p.x, p.y]) === 0;
   return (
@@ -232,9 +287,10 @@ export function PlacePeek({ onOpen }: { onOpen: () => void }) {
         <span>
           <strong>{placeName(p.id)}</strong>
           <span className="km-sub km-block">{L.kindName(p.kind, currentLang())}</span>
+          {!here && !g.st.escort && <TripCosts trip={trip} />}
         </span>
       </button>
-      {!here && <button className="btn cta" onClick={() => goToPlace(p.id)}>{t("place.goHere")}</button>}
+      {!here && <button className="btn cta" disabled={!trip && !g.st.escort} onClick={() => goToPlace(p.id)}>{t("place.goHere")}</button>}
       {here && settlementKind(p.kind) && <button className="btn cta" disabled={!!g.st.pause || g.st.party.path.length > 0} onClick={() => enterTown(p)}>{t("town.enter")}</button>}
       {here && p.kind === "dungeon" && !p.cleared && <button className="btn cta" disabled={!!g.st.pause || g.st.party.path.length > 0} onClick={() => enterDungeon(p)}>{t("dg.enter")}</button>}
     </div>
@@ -266,7 +322,7 @@ function IntentRow({ armed, ask, busy }: { armed?: TalkIntent; ask?: string; bus
           </button>
         ))}
       </div>
-      {block && <p className="tk-intent-note">{t(`talk.persuade.err.${block}` as "talk.persuade.err.today")}</p>}
+      {block && <p className="tk-intent-note">{refusal("talk.persuade.err", block)}</p>}
       {on && wants.length > 0 && (
         <div className="tk-asks" role="group" aria-label={t("talk.asks")}>
           <button type="button" className={`tk-ask${ask ? "" : " on"}`} aria-pressed={!ask} disabled={busy} onClick={() => setAsk(undefined)}>{t("talk.ask.none")}</button>
@@ -295,9 +351,9 @@ function VowRow({ id, busy }: { id: string; busy: boolean }) {
   const left = t("vow.left", { n: Math.max(1, Math.ceil((x.v.due - g.st.clock.t) / 1440)) });
   if (x.v.k === "back") return <p className="tk-vow">{t("vow.owe", { what: vowText(x.v) })} · {left}</p>;
   return (
-    <button className="btn tk-help" disabled={busy || !!x.block} title={x.block ? t(`vow.err.${x.block}` as "vow.err.no_item") : undefined} onClick={() => payVow(id)}>
+    <button className="btn tk-help" disabled={busy || !!x.block} title={x.block ? refusal("vow.err", x.block) : undefined} onClick={() => payVow(id)}>
       <Icon name={x.v.k === "pay" ? "coin" : "bag"} size={18} line />
-      <span>{t("vow.give", { what: vowText(x.v) })} · {x.block ? t(`vow.err.${x.block}` as "vow.err.no_item") : left}</span>
+      <span>{t("vow.give", { what: vowText(x.v) })} · {x.block ? refusal("vow.err", x.block) : left}</span>
     </button>
   );
 }
@@ -306,7 +362,7 @@ function VowRow({ id, busy }: { id: string; busy: boolean }) {
 function FlirtToggle({ armed, busy }: { armed: boolean; busy: boolean }) {
   const { block, tenths } = flirtInfo();
   if (block === "minor") return null; // a child is never flirted with: no button at all
-  const why = block === "today" ? t("talk.flirtToday") : block ? t(`talk.persuade.err.${block}` as "talk.persuade.err.today") : t("talk.flirtHint");
+  const why = block === "today" ? t("talk.flirtToday") : block ? refusal("talk.persuade.err", block) : t("talk.flirtHint");
   return (
     <button type="button" className={`tk-toggle${armed ? " on" : ""}${block ? " off" : ""}`} aria-pressed={armed} title={why} disabled={busy || !!block} onClick={() => setFlirt(!armed)}>
       <span className="tk-toggle-dot" aria-hidden="true" />
@@ -323,7 +379,7 @@ function HeartRow({ id }: { id: string }) {
   );
   if (block === "not_ready" || block === "no_one" || block === "dead" || block === "minor") return null;
   return (
-    <><dt>{t("heart.title")}</dt><dd><button className="btn" disabled={!!block} title={block ? t(`heart.err.${block}` as "heart.err.wait") : t("heart.askHint")} onClick={() => askTogether(id)}>{t("heart.ask")}</button> <span className="km-note">{block ? t(`heart.err.${block}` as "heart.err.wait") : t("talk.persuadeOdds", { n: tenths })}</span></dd></>
+    <><dt>{t("heart.title")}</dt><dd><button className="btn" disabled={!!block} title={block ? refusal("heart.err", block) : t("heart.askHint")} onClick={() => askTogether(id)}>{t("heart.ask")}</button> <span className="km-note">{block ? refusal("heart.err", block) : t("talk.persuadeOdds", { n: tenths })}</span></dd></>
   );
 }
 
@@ -504,7 +560,7 @@ export function TalkView({ inEncounter = false, onBack }: { inEncounter?: boolea
               <dt>{t("talk.about.traits")}</dt>
               <dd>{p.traits.map((x: string) => L.traitName(x, lang)).join(", ")}</dd>
               <dt>{t("talk.about.standing")}</dt>
-              <dd>{L.tierName(L.standingOf(p.bond).tier, lang)}{folk ? ` · ${t("folk.helps", { n: p.folk.helps })}` : ""}</dd>
+              <dd>{L.tierName(L.standingOf(p.bond).tier, lang)}{folk && p.folk.helps > 0 ? `. ${t("folk.helps", { n: p.folk.helps })}` : ""}</dd>
               {card && <><dt>{t("talk.about.manner")}</dt><dd className="km-cardline">{card.manner}</dd></>}
               <HeartRow id={p.id} />
               <GiftRow id={p.id} />
@@ -649,8 +705,8 @@ export function EventsTab({ paged }: { paged: boolean }) {
   const filters = (
     <div className="jr-filters" role="group" aria-label={t("log.filter")}>
       <button className={`jr-chip${on.size === 0 ? " on" : ""}`} title={t("log.f.all")} aria-pressed={on.size === 0} onClick={() => toggle(null)}><Icon name="journal" size={16} line /><span>{t("log.f.all")}</span><b>{all.length}</b></button>
-      {CATS.map((c) => (
-        <button key={c} className={`jr-chip${on.has(c) ? " on" : ""}`} data-cat={c} title={t(`log.f.${c}`)} aria-pressed={on.has(c)} disabled={!counts[c] && !on.has(c)} onClick={() => toggle(c)}>
+      {CATS.filter((c) => counts[c] > 0 || on.has(c)).map((c) => (
+        <button key={c} className={`jr-chip${on.has(c) ? " on" : ""}`} data-cat={c} title={t(`log.f.${c}`)} aria-pressed={on.has(c)} onClick={() => toggle(c)}>
           <Icon name={CAT_ICON[c]} size={16} line /><span>{t(`log.f.${c}`)}</span><b>{counts[c]}</b>
         </button>
       ))}

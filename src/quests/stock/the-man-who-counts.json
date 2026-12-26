@@ -1,0 +1,149 @@
+{
+  "id": "the-man-who-counts",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The guest with the little book", "uk": "Гість із записником" },
+  "asker": { "en": "An innkeeper who wipes the same cup", "uk": "Корчмар, що витирає той самий кухоль" },
+  "trouble": {
+    "en": "A guest has taken my best room for a week and asks every man of my age where he was born, when he married, whether he ever travelled. He writes it all down. A spy? A taxman? Find out what he wants. Quietly.",
+    "uk": "Один гість зайняв мою найкращу кімнату на тиждень і кожного чоловіка мого віку питає, де той народився, коли оженився, чи далеко їздив. І все записує. Шпигун? Збирач податків? Довідайтеся, чого йому треба. Тихенько."
+  },
+  "truth": {
+    "en": "The guest is looking for the father who left his mother before he was born. The father is the innkeeper himself, who guessed it the first night and hired you hoping to hear he was wrong.",
+    "uk": "Гість шукає батька, який покинув його матір ще до його народження. Цей батько і є корчмар: він здогадався першого ж вечора й найняв вас, сподіваючись почути, що помилився."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The guest sits at the corner table with a book and an inkpot: a young man, well mannered, dusty from the road, who pays every evening in advance. When a man of a certain age comes in, he buys him a mug, asks the same questions and writes. Behind the counter the innkeeper has been wiping the same cup since you walked in.",
+        "uk": "Гість сидить за кутовим столом із книжечкою й каламарем: молодий, чемний, запорошений дорогою, щовечора платить наперед. Коли заходить чоловік певного віку, гість купує йому кухоль, ставить ті самі питання й записує. А корчмар за шинквасом відтоді, як ви ввійшли, витирає той самий кухоль."
+      },
+      "options": [
+        {
+          "label": { "en": "Read over the guest's shoulder", "uk": "Зазирнути гостеві через плече" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Men's names and ages, and beside each a single word: no, no, no. At the foot of the page, a careful drawing of an inn sign. This inn's.", "uk": "Чоловічі імена й роки, а біля кожного одне слово: ні, ні, ні. Унизу сторінки старанно намальована корчемна вивіска. Вивіска цієї корчми." },
+          "bad": { "en": "He closes the book as you lean in, politely, and asks whether you would like him to read it to you.", "uk": "Щойно ви нахиляєтеся, він чемно закриває книжечку й питає, чи не почитати вам уголос." }
+        },
+        {
+          "label": { "en": "Sit down with him, traveller to traveller", "uk": "Підсісти до нього, як подорожній до подорожнього" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "He comes from far down the river, he says, and is looking for an old friend of his mother's, a man who once worked the barges. He says “friend” carefully.", "uk": "Він здалеку, з низів ріки, каже, і шукає давнього приятеля своєї матері, чоловіка, що колись ходив на баржах. Слово «приятель» він вимовляє обережно." },
+          "bad": { "en": "He answers every question with a question about your road, and soon you find you have told him a great deal and learned nothing.", "uk": "На кожне питання він відповідає питанням про вашу дорогу, і невдовзі виявляється, що ви розповіли йому багато, а самі не дізналися нічого." }
+        },
+        { "label": { "en": "Say a guest's questions are the inn's affair, not yours", "uk": "Сказати, що питання гостя то справа корчми, а не ваша" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Late at night you find the innkeeper in the cellar, counting barrels he already counted at noon. He asks what you have found, then talks before you can answer: the price of hops, spies, how a man can't be blamed for what he did when he was young and stupid. He stops, and counts the barrels again.",
+        "uk": "Пізно ввечері ви знаходите корчмаря в льоху: він лічить барила, які вже лічив опівдні. Питає, що ви дізналися, а тоді говорить, не давши відповісти: про ціну на хміль, про шпигунів, про те, що чоловіка не можна винуватити за зроблене замолоду, з дурного розуму. Замовкає й знову перелічує барила."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him where he was when he was young", "uk": "Спитати, де він був замолоду" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "On the barges, he says, down the river. There was a ferry, and a girl who kept it. He stops there, and you don't need the rest.", "uk": "На баржах, каже він, униз по ріці. Там був пором, а при поромі дівчина. На цьому він зупиняється, але решта вам і не потрібна." },
+          "bad": { "en": "Here, he says, always here, and asks sharply whether you were hired to question him or the guest.", "uk": "Тут, каже він, завжди тут, і різко питає, кого вас найняли розпитувати: його чи гостя." }
+        },
+        {
+          "label": { "en": "Tell him the guest seems harmless", "uk": "Сказати, що гість, здається, нешкідливий" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "“Harmless,” he repeats, as if it were the worst word you could have found.", "uk": "«Нешкідливий», повторює він, ніби гіршого слова ви й знайти не могли." }
+        },
+        {
+          "label": { "en": "Look in the old chest under the stairs", "uk": "Зазирнути в стару скриню під сходами" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "suspected",
+          "good": { "en": "Under old aprons: a faded ribbon of the kind ferry girls wear, and a letter, sealed and addressed to a ferry down the river, never sent.", "uk": "Під старими фартухами: вицвіла стрічка, з тих, що носять дівчата при поромах, і лист, запечатаний, адресований на пором униз по ріці, так і не відісланий." },
+          "bad": { "en": "The heavy lid drops onto your fingers, and the innkeeper hears your language from the top of the stairs.", "uk": "Віко прищемлює вам пальці, і корчмар чує ваші міцні слова аж згори сходів." }
+        }
+      ]
+    },
+    {
+      "only_if": "sour",
+      "scene": {
+        "en": "Stung, the innkeeper goes upstairs and tells the guest that his room is let to somebody else from tomorrow. The guest packs without arguing, sits down on his bundle and writes one more line in his book.",
+        "uk": "Ображений корчмар іде нагору й каже гостеві, що з завтрашнього дня кімнату віддано іншому. Гість мовчки пакується, сідає на свій клунок і дописує в книжечку ще один рядок."
+      },
+      "options": [
+        {
+          "label": { "en": "Pay for the guest's room yourselves, one night more", "uk": "Заплатити за кімнату гостя самим, ще на одну ніч" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The guest thanks you, puzzled. The innkeeper takes your coins and doesn't look at you.", "uk": "Гість дякує, здивований. Корчмар бере ваші монети й не дивиться на вас." }
+        },
+        {
+          "label": { "en": "Talk the innkeeper into taking it back", "uk": "Умовити корчмаря забрати свої слова назад" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He takes it back, gruffly, as if the mistake had been the guest's. But he takes it back.", "uk": "Він забирає слова назад, буркотливо, наче помилився гість. Але забирає." },
+          "bad": { "en": "His inn is his, he says, and his rooms are his, and so is his business, and the cellar door slams.", "uk": "Корчма його, каже він, і кімнати його, і справи його, і грюкає дверима льоху." }
+        },
+        {
+          "label": { "en": "Hide the guest's saddle", "uk": "Сховати гостеве сідло" },
+          "approach": "thievery", "stake": "time", "gives": "opened", "risks": "suspected",
+          "good": { "en": "Nobody rides without a saddle. The guest searches the stable twice, then sighs and unpacks again.", "uk": "Без сідла не поїдеш. Гість двічі обшукує стайню, а тоді зітхає й знову розпаковується." },
+          "bad": { "en": "The stable boy sees you with the saddle in your arms and runs to tell the whole yard.", "uk": "Конюшенний хлопчина бачить вас із сідлом в обіймах і біжить розповісти всьому подвір'ю." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the guest comes down, opens his book on the counter and asks the innkeeper, politely, the questions he has asked every man: where he was born, when he married, whether he ever worked the barges. The cup in the innkeeper's hand stops moving.",
+        "uk": "Уранці гість спускається, розгортає книжечку на шинквасі й чемно ставить корчмареві ті самі питання, що й усім: де народився, коли оженився, чи ходив колись на баржах. Кухоль у корчмаревій руці завмирає."
+      },
+      "options": [
+        {
+          "label": { "en": "Answer for the innkeeper before he can", "uk": "Відповісти за корчмаря, поки він не встиг" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "You say he was born right here, in this house. The guest writes “no”, slowly. The innkeeper's eyes say you have pulled him out of a well, or pushed him in.", "uk": "Ви кажете, що народився він тут-таки, у цій хаті. Гість повільно пише «ні». Корчмар дивиться на вас так, ніби ви витягли його з криниці, а чи штовхнули в неї." },
+          "bad": { "en": "You get his age wrong, and the innkeeper corrects you before he can stop himself.", "uk": "Ви плутаєте його вік, і корчмар виправляє вас, перш ніж устигає прикусити язика." }
+        },
+        {
+          "label": { "en": "Lay the ferry ribbon on the counter", "uk": "Покласти на шинквас поромну стрічку" },
+          "stake": "time", "gives": "truth", "needs": "inside",
+          "good": { "en": "The guest goes white, takes a ribbon just like it from inside his coat, and lays the two side by side.", "uk": "Гість блідне, дістає з-за пазухи таку саму стрічку й кладе їх поруч." }
+        },
+        {
+          "label": { "en": "Look at their two faces side by side", "uk": "Порівняти їхні обличчя" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The same ears. The same way of rubbing the nose with a knuckle while thinking. Anyone who looked would see it, and nobody has looked.", "uk": "Ті самі вуха. Та сама звичка терти носа кісточкою пальця, коли думає. Хто придивився б, той побачив би, але ніхто не придивлявся." },
+          "bad": { "en": "You look from one to the other so hard that both of them ask what is the matter with you.", "uk": "Ви так пильно переводите погляд з одного на другого, що обидва питають, що з вами." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The innkeeper's wife runs the kitchen and everyone in it, and she has noticed everything. She corners you by the woodpile, a cleaver in her hand that she happens to be holding, and asks what her husband has done.",
+        "uk": "Корчмарева дружина порядкує на кухні й над усіма, хто там є, і вона все помітила. Вона перестріває вас біля дровітні з тесаком у руці, який, так склалося, саме тримала, і питає, що накоїв її чоловік."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell her what you have guessed", "uk": "Розповісти їй, про що ви здогадалися" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She is quiet a long time. Then she says she always wondered why he sent money down the river every year and called it an old debt.", "uk": "Вона довго мовчить. Тоді каже, що завжди дивувалася, чого він щороку посилає гроші вниз по ріці й називає це старим боргом." }
+        },
+        {
+          "label": { "en": "Tell her it is a matter of an old debt", "uk": "Сказати, що йдеться про старий борг" },
+          "approach": "deceit", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "“A debt,” she says. “Yes. He pays one down the river every year.” She goes back to her kitchen thinking very hard.", "uk": "«Борг», каже вона. «Атож. Він щороку платить якийсь борг униз по ріці». І вертається на кухню, дуже глибоко задумавшись." },
+          "bad": { "en": "She knows a story when she hears one. She goes back to the kitchen and chops something very small.", "uk": "Вигадку вона чує здалеку. Вертається на кухню й дрібно-дрібно щось січе." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The common room is empty but for three: the guest with his book shut, the innkeeper behind the counter, the wife in the kitchen door with her arms folded. Somebody has to say the word, and the innkeeper keeps glancing your way, hoping you might say it for him.",
+      "uk": "У залі нікого, крім трьох: гість із закритою книжечкою, корчмар за шинквасом, дружина в кухонних дверях зі схрещеними руками. Хтось мусить сказати те слово, і корчмар раз у раз зиркає на вас: може, ви скажете його за нього."
+    },
+    "options": [
+      { "label": { "en": "Help the innkeeper say it himself", "uk": "Допомогти корчмареві сказати це самому" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Tell the guest the man he seeks moved on long ago", "uk": "Сказати гостеві, що той, кого він шукає, давно подався звідси" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The innkeeper comes round the counter, sits down opposite the guest and tells him where he was born and when, and about the girl at the ferry. The guest opens his book and crosses out the last line. The wife brings two cups, and after a while a third for herself. The innkeeper pays you, and doesn't know where to put his hands.", "uk": "Корчмар виходить з-за шинквасу, сідає навпроти гостя й розповідає, де й коли народився, і про дівчину з порома. Гість розгортає книжечку й закреслює останній рядок. Дружина приносить два кухлі, а згодом і третій, для себе. Корчмар вам платить і не знає, куди подіти руки." },
+    "part": { "en": "Nobody says it out loud. The guest pays for his room and leaves his book on the counter, open at the page with the inn sign. The innkeeper reads it for a long time after he has gone. You are paid part of what was promised, by a man not sure what he has paid for.", "uk": "Уголос ніхто нічого не каже. Гість платить за кімнату й лишає книжечку на шинквасі, розгорнуту на сторінці з вивіскою. Корчмар ще довго читає її після того, як гість поїхав. Вам платять частину обіцяного, і платить людина, яка й сама не певна, за що." },
+    "fail": { "en": "The innkeeper says no, loudly, before anyone has asked him anything. The guest shuts his book, thanks everyone politely and rides away. The wife looks at her husband as if at a stranger, and he pays you nothing: this is not what he hired you for.", "uk": "Корчмар голосно каже «ні», ще перш ніж його бодай щось спитали. Гість закриває книжечку, чемно всім дякує й від'їжджає. Дружина дивиться на чоловіка, як на чужого, а він не платить вам нічого: не для цього він вас наймав." },
+    "refused": { "en": "Behind you the innkeeper goes back to wiping the same cup, and the guest asks for another mug and a new page.", "uk": "За вашою спиною корчмар знову береться витирати той самий кухоль, а гість просить іще кухоль і нову сторінку." }
+  }
+}

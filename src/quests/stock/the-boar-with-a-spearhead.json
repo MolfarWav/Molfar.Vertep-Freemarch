@@ -1,0 +1,151 @@
+{
+  "id": "the-boar-with-a-spearhead",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The boar that carries iron", "uk": "Вепр, що носить залізо" },
+  "asker": { "en": "A ploughman's wife with a pitchfork", "uk": "Орачева жінка з вилами" },
+  "trouble": {
+    "en": "A boar the size of a calf comes out of the lord's wood every night, ploughs our field with its snout, and it tusked my husband in the thigh. He will mend. The field will not. The lord's men say nobody may touch it. We posted anyway.",
+    "uk": "Вепр завбільшки з теля щоночі виходить із панського лісу, переорює нам поле рилом, а мого чоловіка зачепив іклом у стегно. Чоловік очуняє. Поле ні. Панові люди кажуть, що його не можна чіпати. А ми однак повісили оголошення."
+  },
+  "truth": {
+    "en": "The lord's last hunt left a spearhead deep in the boar's shoulder, and the pain drives it wild. The huntsman whose throw it was hid it from the lord. The lord's men forbid harming the lord's game.",
+    "uk": "Після останнього панського полювання у вепровому плечі застряг наконечник списа, і від болю звір шаленіє. Ловчий, чий то був кидок, приховав це від пана. А панові люди забороняють кривдити панську дичину."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The ploughman lies on a bench with his thigh bound, cheerful and pale. Outside, the field looks as if a drunk had dug it. A lord's forester leans on the fence and reminds everyone that the boar is the lord's game, and whoever harms it will answer for it.",
+        "uk": "Орач лежить на лаві з перев'язаним стегном, веселий і блідий. Надворі поле має такий вигляд, наче його копав п'яний. Панський лісничий спирається на тин і нагадує всім, що вепр панська дичина, і хто його скривдить, той за це відповість."
+      },
+      "options": [
+        {
+          "label": { "en": "Study the tracks in the field", "uk": "Роздивитися сліди на полі" },
+          "approach": "hunting", "stake": "time", "gives": "clue",
+          "good": { "en": "One forefoot always comes down light, and there is dried blood on a thistle at shoulder height. This boar is hurt, and has been for a while.", "uk": "Одна передня нога щоразу ступає легко, а на будяку на висоті плеча засохла кров. Цей вепр поранений, і вже давненько." },
+          "bad": { "en": "You follow the tracks into a ditch and the ditch into a hedge, and come back with burrs and nothing else.", "uk": "Ви йдете слідами в рів, а з рову в живопліт, і вертаєтеся з реп'яхами, більше ні з чим." }
+        },
+        {
+          "label": { "en": "Lean on the forester about the field", "uk": "Притиснути лісничого щодо поля" },
+          "approach": "intimidation", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "He mutters that the lord has not hunted here since the big hunt, when the huntsman lost a good spear, and that none of it is his business anyway.", "uk": "Він бурмоче, що пан тут не полював від великого полювання, коли ловчий загубив доброго списа, і що його це взагалі не обходить." },
+          "bad": { "en": "He asks your names, writes nothing down, and says the lord will hear about people who threaten foresters.", "uk": "Він питає, як вас звати, нічого не записує й каже, що пан почує про тих, хто погрожує лісничим." }
+        },
+        { "label": { "en": "Leave the lord's game to the lord", "uk": "Лишити панську дичину панові" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At dusk you sit up at the edge of the field. The boar comes out of the wood just as the ploughman said, huge and black and grunting, and it does not root like a hungry boar. It digs, stops, rubs its shoulder against an oak till the bark comes away, and digs again, furious.",
+        "uk": "Присмерком ви засідаєте на краю поля. Вепр виходить із лісу, як і казав орач, величезний і чорний, рохкає, але риє не так, як голодний. Копне, зупиниться, потреться плечем об дуб, аж кора злазить, і знову копає, лютий."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep close enough to see the shoulder", "uk": "Підкрастися, щоб роздивитися плече" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "shaken",
+          "good": { "en": "In the half dark you see it: a short iron socket standing out of the shoulder, the flesh round it swollen hard. Somebody's spear broke off in this boar.", "uk": "У сутінках ви це бачите: з плеча стирчить коротка залізна втулка, а довкола тверда набрякла рана. У цьому вепрові зламався чийсь спис." },
+          "bad": { "en": "The boar smells you before you see anything, and comes. You leave the field over the fence with a grazed shin and no dignity at all.", "uk": "Вепр чує вас раніше, ніж ви щось розгледіли, і йде на вас. Ви тікаєте з поля через тин з обдертою гомілкою й без крихти гідності." }
+        },
+        {
+          "label": { "en": "Mark where it goes back into the wood", "uk": "Запам'ятати, де він вертається в ліс" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "It goes back by the same gap every time, toward a wallow under the old oaks. You could find it there by day.", "uk": "Щоразу він вертається тим самим проломом, до калюжі під старими дубами. Удень його там можна знайти." },
+          "bad": { "en": "It goes back somewhere in the dark, by a way you lose at once. The forester, passing, is pleased with you.", "uk": "Він вертається кудись у темряву, і ви одразу губите слід. Лісничий, проходячи повз, вами задоволений." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the lord's huntsman rides through the village, a red-faced man on a good horse. He asks loudly whether anyone has seen the boar, and very quietly whether anyone has found a broken spear shaft.",
+        "uk": "Уранці через село проїжджає панський ловчий, червонолиций чоловік на доброму коні. Він голосно питає, чи хтось бачив вепра, і дуже тихо, чи не знаходив хто зламаного ратища."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him, as if idly, what became of his spear", "uk": "Спитати ніби між іншим, що сталося з його списом" },
+          "approach": "deceit", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "He tells you far too much: it broke in the boar, the boar got away, and nobody must ever know whose spear it was.", "uk": "Він розповідає вам аж забагато: спис зламався у вепрові, вепр утік, і ніхто й ніколи не повинен дізнатися, чий то був спис." },
+          "bad": { "en": "His face closes up at once. He says he lost nothing and rides on, looking back twice.", "uk": "Його обличчя враз замикається. Він каже, що нічого не губив, і їде далі, двічі озирнувшись." }
+        },
+        {
+          "label": { "en": "Stand him a mug and let him talk", "uk": "Почастувати його кухлем і дати виговоритися" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "Two mugs in, he tells you the lord's spears carry his mark on the socket, and that he would give a month's pay to have that socket back.", "uk": "Після другого кухля він розповідає, що на втулках панських списів стоїть його знак, і що віддав би місячну платню, аби ту втулку повернути." }
+        },
+        {
+          "label": { "en": "Ask the village what the huntsman is like", "uk": "Розпитати село, що то за ловчий" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "A fine rider, a bad shot, and very afraid of his lord. The ploughman laughs so hard at it that his bandage slips.", "uk": "Вершник добрий, стрілець поганий, і дуже боїться свого пана. Орач так регоче, що в нього аж пов'язка з'їжджає." },
+          "bad": { "en": "The village says it is not wise to talk about the lord's people with strangers, and does not.", "uk": "Село каже, що з чужими про панських людей говорити не варто, і не говорить." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The ploughman's boy brings you to the wallow under the old oaks. It stinks of mud and of something worse. The boar lies in it, flank heaving, and does not get up as you come. Up close you can see a stub of iron standing out of its swollen shoulder. A ring of chewed roots shows how long it has lain like this between raids.",
+        "uk": "Орачів хлопчик приводить вас до калюжі під старими дубами. Тхне там багном і ще чимось гіршим. Вепр лежить у ній, боки ходять ходором, і він не встає, коли ви підходите. Зблизька видно, що з набряклого плеча в нього стирчить уламок заліза. Кільце погризеного коріння показує, як довго він отак лежить між набігами."
+      },
+      "options": [
+        {
+          "label": { "en": "Ring the wallow with a fence of stakes", "uk": "Обгородити калюжу частоколом" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "By noon there is a ring of stakes round the wallow with a single gap, and the boar has watched you build it without moving.", "uk": "До полудня довкола калюжі стоїть кільце кілків з одним проходом, а вепр дивився, як ви його ставили, й не ворухнувся." },
+          "bad": { "en": "Half the stakes go in crooked, the other half go in your palms as splinters. The ring has more gaps than fence.", "uk": "Половина кілків стає криво, а друга половина опиняється у ваших долонях скалками. У частоколі більше дірок, ніж паль." }
+        },
+        {
+          "label": { "en": "Calm it with soaked bread and a low voice", "uk": "Заспокоїти його розмоченим хлібом і тихим голосом" },
+          "approach": "taming", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "It eats from your hand, slowly, the small red eye on you all the while. When you stop talking it nudges you to go on.", "uk": "Він їсть із вашої руки, поволі, весь час не зводячи з вас маленького червоного ока. Коли ви замовкаєте, штовхає вас рилом: кажіть іще." },
+          "bad": { "en": "It eats the bread, remembers what it is and snaps. You keep your fingers, and it keeps a fair bit of your sleeve.", "uk": "Він з'їдає хліб, згадує, хто він такий, і клацає зубами. Пальці ваші цілі, а от добрий шмат рукава лишається йому." }
+        },
+        {
+          "label": { "en": "Gather willow bark and moss for the wound", "uk": "Назбирати вербової кори й моху для рани" },
+          "approach": "herbalism", "stake": "time", "gives": "clue",
+          "good": { "en": "A sack of willow bark and a heap of clean moss, and a pot to boil them in. The boy carries it all and asks a great many questions.", "uk": "Мішок вербової кори, купа чистого моху й горщик, щоб їх зварити. Хлопчик несе все це й засипає вас питаннями." },
+          "bad": { "en": "The moss you pick turns out full of ants, and the ants have opinions.", "uk": "Мох, який ви нарвали, виявляється повним мурах, а мурахи мають свою думку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Two of the lord's men come down the path while you work, the forester behind them. Their orders are plain: nobody harms the lord's game. The younger sees the boar lying in its wallow and goes pale, because it is the biggest thing he has ever seen lying down.",
+        "uk": "Поки ви працюєте, стежкою спускаються двоє панських людей, а за ними лісничий. Наказ у них простий: ніхто не кривдить панської дичини. Молодший бачить вепра в калюжі й блідне, бо нічого більшого, що лежить, він зроду не бачив."
+      },
+      "options": [
+        {
+          "label": { "en": "Say you are healing the lord's game, not harming it", "uk": "Сказати, що ви панську дичину лікуєте, а не кривдите" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "suspected",
+          "good": { "en": "They look at each other. Nobody gave them orders about healing. The older one says they will guard the lord's game, then, from a good distance.", "uk": "Вони перезираються. Про лікування їм ніхто наказів не давав. Старший каже, що тоді вони постережуть панську дичину, з безпечної відстані." },
+          "bad": { "en": "“Healing?” says the older one, and looks at the boar. “That?” And he sends the younger off to fetch the steward.", "uk": "«Лікуєте?» перепитує старший і дивиться на вепра. «Оце?» І посилає молодшого по управителя." }
+        },
+        {
+          "label": { "en": "Send for the huntsman to vouch for you", "uk": "Послати по ловчого, щоб за вас поручився" },
+          "stake": "time", "gives": "ally", "needs": "honest",
+          "good": { "en": "The huntsman comes, red and sweating, and tells them it is the lord's own wish. The lord has no such wish, but his men do not know that.", "uk": "Ловчий приїжджає, червоний і спітнілий, і каже їм, що така воля самого пана. Пан такої волі не висловлював, але його люди про це не знають." }
+        },
+        {
+          "label": { "en": "Let them watch and keep working", "uk": "Хай дивляться, а ви робіть своє" },
+          "stake": "standing", "gives": "wary",
+          "good": { "en": "They watch. They whisper. The forester names aloud every move you make. Nobody stops you, but everybody will remember.", "uk": "Вони дивляться. Шепочуться. Лісничий уголос називає кожен ваш рух. Ніхто вас не спиняє, але всі запам'ятають." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The boar lies in the mud with the iron in its shoulder, watching you with a small red eye. The lord's men wait on the path; the ploughman's boy peers from behind an oak. Every eye in the wood is on you.",
+      "uk": "Вепр лежить у багні з залізом у плечі й стежить за вами маленьким червоним оком. Панові люди чекають на стежці, орачів хлопчик визирає з-за дуба. Тепер на вас дивиться весь ліс."
+    },
+    "options": [
+      { "label": { "en": "Rope it down and cut the spearhead out", "uk": "Зв'язати його й вирізати наконечник" }, "kind": "risk", "approach": "healing" },
+      { "label": { "en": "Drive it deep into the wood, far from the fields", "uk": "Загнати його вглиб лісу, подалі від полів" }, "kind": "safe" },
+      { "label": { "en": "Kill it and sell the meat on the quiet", "uk": "Заколоти й тишком продати м'ясо" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The iron comes out with a sound you would rather forget, and the boar, roped and furious, is suddenly only tired. Before long it roots like any boar, deep in the wood. The village pays the contract, and the huntsman pays something besides for the socket you hand him, with no word about whose it was.", "uk": "Залізо виходить зі звуком, який хочеться забути, і зв'язаний, лютий вепр раптом стає просто втомленим. Невдовзі він риє, як усякий вепр, глибоко в лісі. Село платить за оголошенням, а ловчий докидає ще й від себе за втулку, яку ви йому віддаєте, ані словом не згадавши, чия вона." },
+    "part": { "en": "In the end the boar crashes off deep into the wood, far from the fields, the iron still in its shoulder. The fields are quiet for now. The village pays part of the contract and keeps the rest for when the boar comes back.", "uk": "Зрештою вепр, ламаючи кущі, тікає глибоко в ліс, подалі від полів, і залізо досі в його плечі. Поля поки що в спокої. Село платить частину обіцяного, а решту притримує на той випадок, коли вепр повернеться." },
+    "fail": { "en": "The rope slips, the boar comes up out of the mud, and everyone runs, the lord's men first. You come out of it with scrapes and nothing else. That night the boar is back in the field.", "uk": "Мотузка зісковзує, вепр підхоплюється з багна, і всі тікають, панові люди перші. Ви виходите з цього з подряпинами й більше ні з чим. Тієї ж ночі вепр знову на полі." },
+    "dark": { "en": "The boar dies in its wallow, and the meat goes to a butcher two villages off. The field is safe and your purse is heavy. The lord's men count you as poachers now, and the village, which has to live under the lord, will not take your side.", "uk": "Вепр гине у своїй калюжі, а м'ясо йде до різника за два села звідси. Поле в безпеці, а гаманець важкий. Панові люди тепер мають вас за браконьєрів, а село, якому жити під паном, на ваш бік не стане." },
+    "refused": { "en": "You leave the matter to the lord. Behind you the ploughman's wife takes the contract off the board and folds it very small.", "uk": "Ви лишаєте цю справу панові. Позаду орачева жінка знімає оголошення з дошки й складає його дуже-дуже дрібно." }
+  }
+}

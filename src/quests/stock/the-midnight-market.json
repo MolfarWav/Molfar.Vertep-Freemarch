@@ -1,0 +1,196 @@
+{
+  "id": "the-midnight-market",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The midnight market", "uk": "Опівнічний торг" },
+  "asker": { "en": "A merchant patting an empty belt", "uk": "Купець, що мацає порожній пояс" },
+  "trouble": {
+    "en": "At the crossroads there's a market after dark: lanterns, carts, cheap goods. I bought a good knife there for nothing, and on the way back to the inn my purse was gone. Half the inn tells the same story. Come and see what market that is.",
+    "uk": "На перехресті вночі торг: ліхтарі, вози, дешевий крам. Я купив там добрий ніж за безцінь, а дорогою до заїзду гаманця вже не було. Половина заїзду розповідає те саме. Ходімо, подивимося, що то за торг."
+  },
+  "truth": {
+    "en": "Families turned out of their homes sell their last goods there at night, to escape a market toll they cannot pay. A few of their children cut purses on the side, and the parents pretend not to know.",
+    "uk": "Там уночі розпродують останнє родини, яких вигнали з хат: так вони уникають торгового мита, якого не можуть сплатити. Дехто з їхніх дітей ще й зрізає гаманці, а батьки вдають, що не знають."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the crossroads a dozen lanterns hang from poles, and under them stand carts with their shafts down: pots, a spinning wheel, a cradle, tools with handles worn bright. Prices are low and voices lower. Small children dart between the stalls, quick as sparrows.",
+        "uk": "На перехресті з тичок звисає з десяток ліхтарів, а під ними стоять вози з опущеними голоблями: горщики, прядка, колиска, інструмент із вичовганими до блиску держаками. Ціни низькі, а голоси ще нижчі. Між ятками шмигає малеча, прудка, як горобці."
+      },
+      "options": [
+        {
+          "label": { "en": "Haggle over a few things to see who sells", "uk": "Поторгуватися за дещо й подивитися, хто продає" },
+          "approach": "haggling", "stake": "coins", "gives": "clue",
+          "good": { "en": "Everything here is a household's: a wedding chest, a child's shoes, a plough with a family mark. Nobody sells like a trader. They sell like people who will not be back.", "uk": "Тут усе з чиєїсь хати: весільна скриня, дитячі черевички, плуг із родинним знаком. Ніхто не торгує, як купець. Торгують, як ті, хто сюди вже не вернеться." },
+          "bad": { "en": "You haggle so hard that the woman with the spinning wheel gives in and starts to cry. You pay full price to make it stop.", "uk": "Ви торгуєтеся так завзято, що жінка з прядкою поступається й починає плакати. Ви платите повну ціну, аби тільки вона перестала." }
+        },
+        {
+          "label": { "en": "Keep an eye on the children", "uk": "Наглядати за дітлахами" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Two of the small ones work as a pair: one bumps a buyer, the other is already three carts away. What they get they hand to nobody. They tuck it into a cradle.", "uk": "Двоє малих працюють у парі: один штовхне покупця, а другий уже за три вози звідти. Здобич вони нікому не віддають. Ховають у колиску." },
+          "bad": { "en": "A girl of about six looks up, sees you watching and whistles. Every child at the market vanishes at once.", "uk": "Дівчинка років шести зводить очі, бачить, що ви дивитеся, і свистить. Уся малеча на торгу вмить зникає." }
+        },
+        { "label": { "en": "Tell him to buy a better belt", "uk": "Порадити йому купити кращий пояс" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The merchant points out the man who sold him the knife: a broad, quiet fellow with a family on the cart behind him and a bailiff's notice, torn, nailed to its side. When the merchant starts to shout, the whole market goes still, and the lanterns begin to go out one by one.",
+        "uk": "Купець показує на чоловіка, що продав йому ніж: кремезного мовчуна з родиною на возі за спиною й подертим наказом пристава, прибитим до борту. Щойно купець здіймає крик, увесь торг завмирає, а ліхтарі починають гаснути один за одним."
+      },
+      "options": [
+        {
+          "label": { "en": "Calm the merchant before the market runs", "uk": "Вгамувати купця, поки торг не розбігся" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "You get the merchant by the shoulders and his voice down. The lanterns stop going out, though nobody relights the dark ones.", "uk": "Ви берете купця за плечі, і він стишує голос. Ліхтарі більше не гаснуть, хоч погаслих ніхто й не запалює знову." },
+          "bad": { "en": "The merchant shakes you off and shouts louder. Half the carts roll off into the dark before you can count them.", "uk": "Купець струшує вашу руку й кричить іще дужче. Половина возів зникає в темряві, перш ніж ви встигаєте їх полічити." }
+        },
+        {
+          "label": { "en": "Read the notice on the cart", "uk": "Прочитати наказ на возі" },
+          "approach": "lore", "stake": "time", "gives": "truth",
+          "good": { "en": "An order to quit a holding for unpaid rent, under the steward's seal. Below it, in pencil, the town's toll for one day's stall, which is more than everything on the cart.", "uk": "Наказ звільнити наділ за несплату оренди, з печаткою управителя. А під ним олівцем мито міського торгу за одну ятку на день, і воно більше, ніж коштує все, що на возі." },
+          "bad": { "en": "It is torn and smudged. You make out the steward's seal and nothing else before the man turns the cart away from you.", "uk": "Папір подертий і замащений. Ви розбираєте тільки печатку управителя, а тоді чоловік повертає воза так, що наказу не видно." }
+        },
+        {
+          "label": { "en": "Go to the cradle where the children hide things", "uk": "Підійти до колиски, куди малі ховають здобич" },
+          "stake": "time", "gives": "opened", "needs": "lead",
+          "good": { "en": "Under a folded blanket in the cradle: three purses, a belt and a silver button. The merchant's purse is the second one, nearly full.", "uk": "У колисці під складеною ковдрою три гаманці, пояс і срібний ґудзик. Купців гаманець другий, майже повний." }
+        }
+      ]
+    },
+    {
+      "only_if": "opened",
+      "scene": {
+        "en": "As you lift the purses out, a woman grabs the edge of the cradle: the children's mother, by her face. She does not shout. She only says that if you take them to the watch, they will flog the boy and send the girl to the poorhouse, and her eyes go to a small one hiding under the cart.",
+        "uk": "Щойно ви виймаєте гаманці, за край колиски хапається жінка, судячи з обличчя, мати тих дітей. Вона не кричить. Тільки каже, що як ви поведете їх до варти, то хлопця відшмагають, а дівчинку віддадуть до притулку, і зиркає на малу, що ховається під возом."
+      },
+      "options": [
+        {
+          "label": { "en": "Return the purses quietly, with no word of where", "uk": "Тихо повернути гаманці, не кажучи, де знайшли" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "You put the merchant's purse in his hand and the rest in your own sleeve, to take back to the inn. Nobody need know where you found them.", "uk": "Купцеві ви кладете в руку його гаманець, а решту ховаєте в рукав, щоб віднести до заїзду. Нікому не треба знати, де ви їх знайшли." }
+        },
+        {
+          "label": { "en": "Ask her how long they have lived like this", "uk": "Спитати, відколи вони так живуть" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "Since the steward put them out, with a dozen others. The town toll would eat what they get for a cradle, so they sell here, at night, like thieves.", "uk": "Відтоді, як управитель вигнав їх разом із дюжиною інших. Міське мито з'їло б усе, що вони виручать за колиску, тож вони торгують тут, уночі, як злодії." },
+          "bad": { "en": "She lets go of the cradle and says she has nothing to say to people who search cradles.", "uk": "Вона відпускає колиску й каже, що тим, хто нишпорить по колисках, їй нема чого сказати." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the small hours the sellers gather round a fire behind the carts and count what they made. It is very little. An old man shares out bread by the slice. A boy with a quick face sits apart, and when he thinks nobody is looking, he pushes something into the fire.",
+        "uk": "Глупої ночі продавці збираються біля вогнища за возами й лічать, що виручили. Виручили зовсім мало. Старий ділить хліб по скибці. Хлопчина з жвавим обличчям сидить осторонь і, коли думає, що ніхто не бачить, запихає щось у вогонь."
+      },
+      "options": [
+        {
+          "label": { "en": "Buy a loaf from them and sit at their fire", "uk": "Купити в них хлібину й сісти до їхнього вогню" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "Nobody thanks you, but somebody moves over to make room. The old man gives you back the first slice of your own loaf.", "uk": "Ніхто не дякує, але хтось посувається, щоб звільнити місце. Старий повертає вам першу скибку з вашої ж хлібини." }
+        },
+        {
+          "label": { "en": "Catch the boy's hand before it burns", "uk": "Перехопити хлопцеву руку, поки не згоріло" },
+          "approach": "evasion", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "You get his wrist and a purse string, singed. He glares, then, to your surprise, sits down beside you and asks how you got so fast.", "uk": "Ви ловите його зап'ясток і обсмалену зав'язку від гаманця. Він зиркає спідлоба, а тоді, на ваш подив, сідає поруч і питає, як ви навчилися такої спритності." },
+          "bad": { "en": "He is quicker. The purse goes in, and your fingers nearly follow it.", "uk": "Він спритніший. Гаманець летить у вогонь, і ваші пальці мало не слідом." }
+        },
+        {
+          "label": { "en": "Ask the old man who keeps the toll", "uk": "Спитати старого, хто збирає мито" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The town farmed the toll out to the steward's cousin, who doubled it. The old man says so without any anger left in him.", "uk": "Місто віддало мито на відкуп управителевому кузенові, а той його подвоїв. Старий каже це без жодної злості, вона в нього вже вся вигоріла." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Before first light the merchant finds you by the fire. He wants the thief, purse or no purse, and he says the inn is sending the watch at dawn to clear the crossroads. Round the fire, people begin quietly tying their goods back onto the carts.",
+        "uk": "Ще до світанку купець знаходить вас біля вогнища. Він хоче злодія, хай там що з гаманцем, і каже, що на світанку заїзд пошле варту розчистити перехрестя. Довкола вогню люди мовчки починають прив'язувати крам назад на вози."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the merchant to sit and eat with them", "uk": "Умовити купця сісти й поїсти з ними" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "He sits, grudgingly, and the woman with the spinning wheel hands him bread. He goes very quiet.", "uk": "Він неохоче сідає, і хліб йому подає жінка з прядкою. Він зовсім замовкає." },
+          "bad": { "en": "He says he did not come here to eat with thieves, loudly enough for the whole fire to hear.", "uk": "Він каже, що прийшов сюди не їсти зі злодіями, і каже так голосно, що чує все вогнище." }
+        },
+        {
+          "label": { "en": "Slip off to meet the watch on the road", "uk": "Тишком вийти назустріч варті" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "You meet the watch at the bend: three tired men who would rather clear nothing before breakfast. Their sergeant stops to listen.", "uk": "Ви перестріваєте варту на повороті: трьох утомлених чоловіків, яким до сніданку нічого розчищати не хочеться. Їхній сержант зупиняється послухати." },
+          "bad": { "en": "You stumble straight into them in the dark, and now they want to know what you were doing in a ditch.", "uk": "Ви в темряві налітаєте просто на них, і тепер вони хочуть знати, що ви робили в рові." }
+        },
+        {
+          "label": { "en": "Help them load the carts", "uk": "Допомогти навантажити вози" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "Chests, a plough, the cradle. The broad man with the notice nods at you once, which seems to be all he ever says.", "uk": "Скрині, плуг, колиска. Кремезний чоловік із наказом киває вам раз, і, схоже, більшого від нього ніхто не чув." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "The watch sergeant walks back with you, slowly. He knows the steward's cousin, and he knows what the toll is. He says he can be late, very late, if somebody gives him a reason he can repeat at the inn.",
+        "uk": "Сержант варти повертається разом із вами, повільно. Він знає управителевого кузена й знає, що то за мито. Каже, що може й запізнитися, дуже запізнитися, якщо хтось дасть йому причину, яку не соромно переказати в заїзді."
+      },
+      "options": [
+        {
+          "label": { "en": "Give him a reason he can repeat", "uk": "Дати йому причину, яку можна переказати" },
+          "approach": "deceit", "stake": "standing", "gives": "opened", "risks": "suspected",
+          "good": { "en": "You give him a cart with a broken axle across the town road. He likes it so much that he tells it back to you, better.", "uk": "Ви даєте йому воза з поламаною віссю впоперек міської дороги. Йому так подобається, що він переказує це вам назад, ще й краще." },
+          "bad": { "en": "Your reason has three holes in it, and he finds all three before you finish.", "uk": "У вашій причині три дірки, і він знаходить усі три, перш ніж ви договорите." }
+        },
+        {
+          "label": { "en": "Pay him for walking slowly", "uk": "Заплатити йому за повільну ходу" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He weighs the coin, sighs and slows to the pace of a funeral.", "uk": "Він зважує монету на долоні, зітхає й сповільнюється до ходи похоронної процесії." }
+        },
+        {
+          "label": { "en": "Tell him the truth and let him choose", "uk": "Сказати йому правду, і хай вирішує сам" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "He hears it out and rubs his face. The truth is no use to him at the inn, he says, but he will walk very slowly anyway.", "uk": "Він вислуховує й тре обличчя. Правда йому в заїзді ні до чого, каже він, але йтиме він однаково дуже повільно." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The watch comes up the road with torches, three men and the innkeeper. They are in no great hurry, but they are coming. The carts are only half loaded, and the little ones are being lifted on top of the bundles.",
+        "uk": "Дорогою підходить варта зі смолоскипами, троє чоловіків і корчмар. Вони не надто поспішають, але йдуть. Вози навантажено лише наполовину, а малих уже підсаджують нагору, на клунки."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand between the watch and the carts", "uk": "Стати між вартою й возами" },
+          "approach": "leadership", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You plant yourselves in the road and talk. The watch stops to argue, and arguing takes time, which is all the carts need.", "uk": "Ви стаєте посеред дороги й починаєте говорити. Варта зупиняється сперечатися, а суперечка забирає час, якого возам якраз і треба." },
+          "bad": { "en": "A torch swings close, and you come away with singed sleeves and the innkeeper's opinion of you.", "uk": "Смолоскип мелькає зовсім поруч, і ви відходите з обсмаленими рукавами, а корчмар ще й докладно каже, що про вас думає." }
+        },
+        {
+          "label": { "en": "Lead the carts off by the back track", "uk": "Вивести вози задньою стежкою" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "One by one the carts creak off between the hedges, lanterns out. By the time the torches reach the crossroads, half of them are gone.", "uk": "Вози один за одним, рипучи, зникають між живоплотами з погашеними ліхтарями. Поки смолоскипи доходять до перехрестя, половини вже нема." },
+          "bad": { "en": "The first cart sticks in the rut and the rest pile up behind it, in plain sight.", "uk": "Перший віз застрягає в колії, а решта збивається за ним, у всіх на виду." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Grey light comes up over the crossroads. The market people stand by their carts, and the merchant wants an answer now. The watch is close, slow or not, and will not wait long. The boy with the quick face has moved behind his mother.",
+      "uk": "Над перехрестям сіріє. Торгові люди стоять біля своїх возів, а купець хоче відповіді просто зараз. Варта вже близько, повільна вона чи ні, і довго чекати не буде. Хлопчина з жвавим обличчям сховався за матір."
+    },
+    "options": [
+      { "label": { "en": "Settle it: purses back, no watch, a fair price for the knife", "uk": "Владнати: гаманці назад, варти не треба, за ніж чесна ціна" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "See the merchant has his own purse, and let the market scatter", "uk": "Подбати, щоб купець мав свій гаманець, а торг хай розбігається" }, "kind": "safe" },
+      { "label": { "en": "Hand the boy to the watch and claim the inn's reward", "uk": "Віддати хлопця варті й узяти винагороду від заїзду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Every purse that is left goes back to its owner, and the merchant, red to the ears, pays the knife seller the rest of a fair price. The watch is left nothing to clear but an empty crossroads. The merchant pays you, and the old man from the fire shares the last of his bread with you before the carts go.", "uk": "Усі гаманці, що вціліли, повертаються до власників, а купець, почервонівши по самі вуха, доплачує продавцеві ножа до чесної ціни. Варті лишається розчищати хіба що порожнє перехрестя. Купець вам платить, а старий від вогнища, перш ніж вози рушать, ділиться з вами останнім хлібом." },
+    "part": { "en": "The merchant gets his own purse back, and the market rolls off into the morning, carts creaking, toward another crossroads. The other purses are never seen again. The merchant pays you a little, since he got back only his own.", "uk": "Купець отримує свій гаманець, а торг, рипучи возами, котиться в ранок до іншого перехрестя. Інших гаманців більше ніхто не бачить. Купець трохи вам платить, бо повернув лише своє." },
+    "fail": { "en": "Your deal falls apart over the knife. The merchant shouts, the market scatters, and the watch catches one cart with a broken wheel and the family on it. Nobody pays you, and nobody at the inn or the crossroads will look at you.", "uk": "Ваша угода розвалюється через той ніж. Купець кричить, торг розбігається, а варта ловить один віз із поламаним колесом і родину на ньому. Ніхто вам не платить, і ні в заїзді, ні на перехресті на вас не хочуть і дивитися." },
+    "dark": { "en": "The boy goes off between two of the watch, and the innkeeper pays you for him. His mother does not cry where you can see. By evening there is no market at the crossroads, and no lanterns either.", "uk": "Хлопця ведуть двоє вартових, а корчмар платить вам за нього. Мати не плаче, принаймні там, де ви бачите. До вечора на перехресті вже нема ні торгу, ні ліхтарів." },
+    "refused": { "en": "You leave the merchant to his empty belt. Behind you, at the crossroads, the lanterns are already being lit.", "uk": "Ви лишаєте купця з його порожнім поясом. Позаду, на перехресті, вже запалюють ліхтарі." }
+  }
+}

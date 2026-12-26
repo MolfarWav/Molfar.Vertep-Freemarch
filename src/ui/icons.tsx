@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 import atlas from "@/ui/art/dock-icons.json";
 import atlasUrl from "@/ui/art/dock-icons.webp";
 
-export type IconName = "wake" | "gate" | "leave" | "hero" | "party" | "profile" | "bonds" | "bag" | "sheet" | "map" | "guild" | "people" | "quests" | "journal" | "more" | "newworld" | "export" | "settings" | "play" | "pause" | "stop" | "coin" | "heart" | "camp" | "sun" | "moon" | "close" | "aim" | "talk" | "about" | "help" | "join" | "send" | "smile" | "wary" | "worry" | "anger" | "run" | "fight" | "quick" | "pay" | "hide" | "defend" | "quill" | "win" | "loss" | "foe" | "clock" | "dice" | "lock" | "next" | "book";
+export type IconName = "wake" | "gate" | "leave" | "hero" | "party" | "profile" | "bonds" | "bag" | "sheet" | "map" | "guild" | "people" | "quests" | "journal" | "more" | "newworld" | "export" | "settings" | "play" | "pause" | "stop" | "coin" | "food" | "heart" | "camp" | "sun" | "moon" | "close" | "aim" | "talk" | "about" | "help" | "join" | "send" | "smile" | "wary" | "worry" | "anger" | "run" | "fight" | "quick" | "pay" | "hide" | "defend" | "quill" | "win" | "loss" | "foe" | "clock" | "dice" | "lock" | "next" | "book";
 
 // Painted emblems (src/ui/art/dock-icons.webp, cut by scripts/dock-art.py from the sheets, prompts in
 // the art notes). A painted emblem needs room: below PAINTED_MIN px, or with `line`, the line icon is drawn.
@@ -71,6 +71,8 @@ export function Icon({ name, size = 22, line: asLine = false }: { name: IconName
   if (name === "dice") return <svg {...p}><rect x="4" y="4" width="16" height="16" rx="3.500" {...line} /><path d="M8.500 8.500h.1M15.500 8.500h.1M12 12h.1M8.500 15.500h.1M15.500 15.500h.1" {...line} strokeWidth={2.600} /></svg>;
   // an open book with a paw print: the field book
   if (name === "book") return <svg {...p}><path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z" {...line} /><path d="M12 6.5V20" {...line} /><path d="M16.5 10.5h.1M18.500 11.500h.1M15 12.500h.1M17 14.500a1.500 1.500 0 0 1-1.500-1.500" {...line} /></svg>;
+  // a loaf: the party's rations
+  if (name === "food") return <svg {...p}><path d="M3.5 13c0-4 3.8-6.500 8.500-6.500s8.500 2.500 8.500 6.500v3.500a1.500 1.500 0 0 1-1.500 1.500H5a1.500 1.500 0 0 1-1.500-1.500z" {...line} /><path d="M8.500 8l1.500 3M12.500 7.500l1.500 3M16.500 8.500l1 2" {...line} /></svg>;
   if (name === "lock") return <svg {...p}><rect x="5" y="11" width="14" height="9" rx="1.500" {...line} /><path d="M8 11V8a4 4 0 0 1 8 0v3" {...line} /></svg>;
   if (name === "next") return <svg {...p}><path d="M5 12h13M13 6l6 6-6 6" {...line} /></svg>;
   if (name === "close") return <svg {...p}><path d="M6 6l12 12M18 6L6 18" {...line} /></svg>;

@@ -3,8 +3,9 @@
 // The view is `view(plan, run)` of the dungeon plugin: it never shows a trap or a secret door nobody found.
 import { useEffect, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
-import { closeDungeon, descend, disarm, halt, leave, nearby, setZoom, ZOOM, zoomNow, openBox, search, stepBy, stepOnto, toggleMore, unlock, useDungeon, drinkSpring, viewOf, walkTo, dungeon as getDungeon, type Dungeon } from "@/game/dungeon";
+import { closeDungeon, descend, disarm, halt, leave, nearby, setZoom, ZOOM, zoomNow, openBox, search, stepBy, stepOnto, toggleMore, unlock, useDungeon, drinkSpring, viewOf, walkTo, dungeon as getDungeon, type Dungeon, wayOut } from "@/game/dungeon";
 import { useGame } from "@/game/store";
+import { dialogOpen } from "@/lib/use-dialog";
 import { translate as t } from "@/lib/i18n";
 import { Icon } from "@/ui/icons";
 import { boxTile, doorTile, floorTile, litterTile, paintReady, springTile, stairsTile, trapTile, wallTile } from "./paint";
@@ -301,7 +302,7 @@ export function DungeonBoard() {
   useEffect(() => {
     if (!d) return;
     const key = (e: KeyboardEvent) => {
-      if (g.talk || g.encounter || d.fight) return;
+      if (g.talk || g.encounter || d.fight || g.tab !== "place" || e.defaultPrevented || dialogOpen()) return; // an open section has the keys
       const dir = ({ ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1], ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0] } as Record<string, number[]>)[e.key];
       if (e.key === "Escape") halt() || closeDungeon();
       else if (e.key === "+" || e.key === "=") setZoom(zoomNow() * ZOOM.step);
@@ -364,6 +365,7 @@ export function DungeonBoard() {
     walkTo([x, y]);
   };
   const near = nearby(d, v);
+  const out = near.entrance || d.path.length ? null : wayOut(d);
   const lines = d.log.slice(d.more ? -12 : -3);
   const light = Math.max(0, Math.min(100, Math.round((v.light / (d.plan.floors * 240)) * 100)));
   const hp = g.st.party;
@@ -380,7 +382,8 @@ export function DungeonBoard() {
         </span>
         <span className="dg-chip"><Icon name="heart" size={14} line /> {hp.hp}/{hp.hpMax}</span>
         {v.keys.length > 0 && <span className="dg-chip">🗝 {v.keys.length}</span>}
-        <button className="dg-x" onClick={closeDungeon} aria-label={t("dg.close")}><Icon name="close" size={18} /></button>
+        {/* not a cross: folding the board away leaves the party where it stands */}
+        <button className="dg-fold" onClick={closeDungeon}><Icon name="map" size={18} line /><span>{t("dg.fold")}<small>{t("dg.waits")}</small></span></button>
       </div>
       <div className="dg-zoom">
         <button className="dg-round" onClick={() => setZoom(zoomNow() * ZOOM.step)} aria-label={t("dg.zoomIn")}>+</button>
@@ -407,6 +410,7 @@ export function DungeonBoard() {
           {near.springs.map((x: any) => <button key={x.id} className="btn cta" onClick={() => drinkSpring(x.id)}>{t("dg.drink")}</button>)}
           {near.stairs && <button className="btn cta" disabled={!near.stairs.open} onClick={descend}>{near.stairs.open ? t("dg.down") : t("dg.guarded")}</button>}
           {near.entrance && <button className="btn cta" onClick={leave}>{d.plan.floor > 1 ? t("dg.up") : t("dg.leave")}</button>}
+          {out && <button className="btn dg-out" onClick={() => walkTo(d.plan.entry)}><Icon name="leave" size={18} line />{t(d.plan.floor > 1 ? "dg.toStairs" : "dg.toExit", { n: out.minutes })}</button>}
           {d.path.length > 0 && <button className="btn cta" onClick={halt}>{t("dg.stop")}</button>}
           <button className="btn" onClick={search}>{t("dg.search")}</button>
         </div>

@@ -1,0 +1,166 @@
+{
+  "id": "the-barrels-that-slosh-nothing",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "Guards for empty barrels", "uk": "Варта для порожніх бочок" },
+  "asker": { "en": "A very nervous wine merchant", "uk": "Дуже знервований виноторговець" },
+  "trouble": {
+    "en": "I need guards for three carts of barrels, as far as the market town and no further. I pay by the day and I pay well. Only do not touch the barrels, do not knock on them, and if anyone asks, it is wine. Good wine. Agreed?",
+    "uk": "Мені потрібна варта для трьох возів із бочками, до торгового міста й ні кроку далі. Плачу поденно й плачу щедро. Тільки бочок не чіпайте, не стукайте по них, а як хтось спитає, то там вино. Добре вино. Згода?"
+  },
+  "truth": {
+    "en": "The barrels are empty, a decoy for robbers. His year's takings, owed to his creditors in town, travel a day behind under the load of a dung cart. He told the guards nothing, and the dung carter has been bragging at inns.",
+    "uk": "Бочки порожні, це принада для розбійників. Його річний виторг, яким він має розрахуватися з кредиторами в місті, їде на день позаду, під гноєм на возі. Варті він нічого не сказав, а дід, що везе гній, хизується по корчмах."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Three carts loaded with barrels wait by the road, and their drivers yawn on the shafts. The merchant mops his face, presses coins on you before you have said yes, and keeps putting himself between you and the barrels, as if they were shy daughters.",
+        "uk": "При дорозі чекають три вози, навантажені бочками, а візники позіхають на голоблях. Торговець утирає обличчя, тицяє вам монети ще до того, як ви погодилися, і весь час стає між вами й бочками, наче то сором'язливі доньки на виданні."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the job and look the carts over", "uk": "Пристати на роботу й оглянути вози" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The springs hardly bend and the wheels sit light in the ruts. Three carts of wine ought to sink to the hubs. These would float.", "uk": "Ресори ледь прогинаються, колеса стоять у коліях легенько. Три вози вина мали б угрузнути по маточини. Ці б, мабуть, і пливли." },
+          "bad": { "en": "The merchant catches you with your knuckles on a barrel and shrieks so loudly that the horses shy.", "uk": "Торговець застає вас, коли ви вже приклали кісточки пальців до бочки, і верещить так, що коні шарахаються." }
+        },
+        {
+          "label": { "en": "Haggle the pay up before you agree", "uk": "Виторгувати більшу платню, перш ніж погодитися" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "sour",
+          "good": { "en": "He agrees to double at once, much too fast. A man that eager has more to fear than he is telling you.", "uk": "Він одразу погоджується на подвійну, надто швидко. Хто так поспішає, той боїться більшого, ніж розповідає." },
+          "bad": { "en": "He takes the haggling for an insult and counts out the coins one at a time, looking at each as if saying goodbye.", "uk": "Він сприймає торг як образу й відлічує монети по одній, дивлячись на кожну так, наче прощається." }
+        },
+        { "label": { "en": "Wish him a quiet road and go your way", "uk": "Побажати йому спокійної дороги й піти своєю" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the road a man on a grey horse keeps pace with you along the tree line, never closer. At a stony ford the last cart lurches, a barrel tumbles off and bounces on the stones like a drum, high and hollow. The drivers look at each other. The merchant goes as white as milk.",
+        "uk": "У дорозі чоловік на сірому коні тримається з вами нарівні вздовж узлісся, ніколи не наближаючись. На кам'янистому броді задній віз хитається, одна бочка злітає й підскакує на камінні, як барабан, дзвінко й порожньо. Візники перезираються. Торговець стає білий як крейда."
+      },
+      "options": [
+        {
+          "label": { "en": "Press the merchant for the truth", "uk": "Притиснути торговця, щоб сказав правду" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "The barrels are bait. His takings come a day behind, under a load of dung. “Nobody robs dung,” he says, and then, smaller, “do they?”", "uk": "Бочки для принади. Виторг їде на день позаду, під возом гною. «Гній же ніхто не грабує», каже він, а тоді тихіше: «Правда ж?»" },
+          "bad": { "en": "He swears the wine has dried out in the barrels and will say nothing more. The drivers decide they do not like how you spoke to him.", "uk": "Він божиться, що вино в бочках висохло, і більше нічого не каже. Візникам не подобається, як ви з ним розмовляли." }
+        },
+        {
+          "label": { "en": "Keep an eye on the rider on the grey", "uk": "Пильнувати вершника на сірому" },
+          "approach": "stealth", "stake": "time", "gives": "heard", "risks": "noticed",
+          "good": { "en": "At the hollow boom of the barrel he laughs out loud, turns his horse and rides back the way you came. Not ahead. Back.", "uk": "Почувши, як гуде порожня бочка, він голосно сміється, завертає коня й їде назад, туди, звідки ви прийшли. Не вперед. Назад." },
+          "bad": { "en": "He sees you watching, waves cheerfully, and keeps pace with you as before.", "uk": "Він помічає, що ви дивитеся, весело махає рукою й далі тримається поруч." }
+        },
+        {
+          "label": { "en": "Heave the barrel back as if it weighed a ton", "uk": "Закинути бочку назад, ніби вона важить центнер" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You groan and stagger and the drivers catch on, grin, and groan along with you. From now on they are on your side, whatever is in the barrels.", "uk": "Ви стогнете й хитаєтеся, візники розуміють, шкіряться й стогнуть разом із вами. Відтепер вони на вашому боці, хоч би що там було в бочках." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By nightfall you stop at an inn. At the next table a drover is laughing about a dung carter who sat in the last inn back down the road and told the whole taproom that under his load he carries more silver than a lord. The merchant hears it and puts down his spoon. The grey horse is nowhere in the yard.",
+        "uk": "Під ніч ви зупиняєтеся в корчмі. За сусіднім столом гуртовик регоче з діда з возом гною, який учора сидів у попередній корчмі на цій дорозі й розповідав на всю залу, що під гноєм у нього більше срібла, ніж у пана. Торговець це чує й кладе ложку. Сірого коня в дворі ніде нема."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask who else heard the carter's boast", "uk": "Розпитати, хто ще чув дідові хвастощі" },
+          "approach": "oratory", "stake": "time", "gives": "lead", "risks": "sour",
+          "good": { "en": "Three men with good horses, who paid in silver, asked which road the carter takes, and left at dusk. Back down the road, the way you came.", "uk": "Троє з добрими кіньми, які платили сріблом, розпитали, якою дорогою їде дід, і поїхали надвечір. Назад, тією дорогою, якою ви приїхали." },
+          "bad": { "en": "The taproom decides that you are after the silver too, and goes quiet whenever you open your mouth.", "uk": "У корчмі вирішують, що ви теж полюєте на те срібло, і замовкають, щойно ви розтуляєте рота." }
+        },
+        {
+          "label": { "en": "Look round the inn's stable", "uk": "Обдивитися стайню при корчмі" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Three stalls stand empty, the straw still warm, and three sets of fresh hoof prints lead out of the gate and back the way you came.", "uk": "Три стійла порожні, солома ще тепла, а три свіжі ланцюжки слідів ведуть із воріт назад, туди, звідки ви приїхали." },
+          "bad": { "en": "The stable boy takes you for horse thieves and shouts so long that half the inn comes out to look at you.", "uk": "Стайничий бере вас за конокрадів і так довго кричить, що пів корчми виходить на вас подивитися." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now it all comes out, and the merchant begs you to go back for the dung cart and promises double. The barrels can stay with the drivers: who steals empty barrels? So you take the road back through the dark, with a long way to cover before the carter meets whoever is waiting for him.",
+        "uk": "Тепер усе виходить назовні, і торговець благає вас вернутися по віз із гноєм і обіцяє подвійну платню. Бочки можуть лишитися з візниками: хто ж краде порожні бочки? Тож ви рушаєте назад потемки, а шлях довгий, і подолати його треба раніше, ніж дід зустріне тих, хто на нього чекає."
+      },
+      "options": [
+        {
+          "label": { "en": "Push on hard through the night", "uk": "Гнати щодуху всю ніч" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "You smell the cart before you see it, and then there is a lantern swaying ahead, and an ox, and somebody singing badly.", "uk": "Дух від воза доходить до вас раніше, ніж ви його бачите, а тоді попереду гойдається ліхтар, видно вола, і хтось погано співає." },
+          "bad": { "en": "A low branch finds your face in the dark. You lose time, and some skin, and nearly the road itself.", "uk": "Низька гілка в темряві влучає вам в обличчя. Ви губите час, трохи шкіри й мало не саму дорогу." }
+        },
+        {
+          "label": { "en": "Take the drivers' cattle track across the fields", "uk": "Зрізати шлях стежкою, про яку казали візники" },
+          "needs": "ally", "stake": "time", "gives": "inside",
+          "good": { "en": "The drivers told you of a track the drovers use, and it cuts the bend. You come out on the road ahead of three sets of hoof prints.", "uk": "Візники розповіли вам про стежку, якою женуть худобу, і вона зрізає вигин. Ви виходите на дорогу попереду трьох ланцюжків кінських слідів." }
+        },
+        {
+          "label": { "en": "Look for fresh hoof prints on the road back", "uk": "Шукати на дорозі свіжі сліди копит" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Three horses, walking, in no hurry. At a bend by some willows the tracks turn off the road into cover. That is where they mean to meet the cart.", "uk": "Троє коней, ступою, без поспіху. На вигині біля верб сліди звертають із дороги в зарості. Саме там вони й збираються перестріти віз." },
+          "bad": { "en": "You lose the tracks on hard ground and find them again only after a long search, with the sound of hooves somewhere ahead.", "uk": "На твердій землі сліди губляться, і ви знаходите їх тільки після довгих пошуків, а десь попереду вже чути копита." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You reach the dung cart just short of a bend lined with willows. An old carter walks beside the ox with his pipe going, very pleased with himself. Under his load, he tells you proudly, is an iron-bound chest, and he will not hurry. The ox walks as it walks.",
+        "uk": "Ви наздоганяєте віз із гноєм перед самим вигином, обсадженим вербами. Поруч із волом іде дід із люлькою в зубах, дуже вдоволений собою. Під гноєм, гордо повідомляє він, скриня, окута залізом, а поспішати він не буде. Віл іде, як іде."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk the carter into pulling off the road", "uk": "Умовити діда звернути з дороги" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "closed",
+          "good": { "en": "He grumbles that he has never hidden from anybody, but he turns the ox into the ditch and puts out his pipe, and for once he stops talking.", "uk": "Він бурчить, що зроду ні від кого не ховався, але завертає вола в рівчак, гасить люльку й уперше за весь час замовкає." },
+          "bad": { "en": "He says he is an honest carter on an honest road, and sings louder to show it.", "uk": "Він заявляє, що він чесний візник на чесній дорозі, і на доказ співає ще голосніше." }
+        },
+        {
+          "label": { "en": "Dig the chest deeper into the load", "uk": "Закопати скриню глибше в гній" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "Elbow-deep, you push the chest to the very bottom and heap the load over it. The smell will be with you for days, and so will the satisfaction.", "uk": "Запхавши руки по лікті, ви засовуєте скриню на саме дно й нагортаєте на неї гній. Запах триматиметься на вас кілька днів, як і вдоволення." }
+        },
+        {
+          "label": { "en": "Lay an ambush at the willows", "uk": "Влаштувати засідку у вербах" },
+          "approach": "tactics", "stake": "time", "gives": "ally", "risks": "noticed",
+          "good": { "en": "You find a dry ditch under the willows with a clear view of the bend, and settle into it, close enough to reach the road in a few strides.", "uk": "Ви знаходите під вербами сухий рівчак, з якого добре видно вигин, і залягаєте в ньому так близько, що до дороги кілька кроків." },
+          "bad": { "en": "A willow branch snaps under you with a crack that carries a long way in the dark. Somewhere ahead a horse snorts.", "uk": "Вербова гілка ламається під вами з тріском, який далеко чути в темряві. Десь попереду форкає кінь." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Riders come out of the willows at the bend, smiling, the man on the grey horse at their head, and he asks the old carter what he carries tonight. The carter, who has never been so important in his life, pulls the pipe from his teeth to answer.",
+      "uk": "Біля вигину з верболозу виїжджають усміхнені вершники, попереду той, що на сірому коні, і він питає діда, що він сьогодні везе. Дід, який зроду не почувався таким поважним, виймає з рота люльку, щоб розповісти."
+    },
+    "options": [
+      { "label": { "en": "Drive them off before they reach the load", "uk": "Відігнати їх, поки не дісталися до гною" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Send the cart on while you block the road", "uk": "Відправити віз далі, а самим заступити дорогу" }, "kind": "safe" },
+      { "label": { "en": "Take a share from the riders and step aside", "uk": "Узяти від вершників частку й відступити" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You see them off down the road, and one of them leaves his hat in the dung. Next day the dung cart rolls into the market town with an escort fit for a lord. The merchant pays you double, as promised. The carter tells the whole inn about it, and this time nobody believes a word.",
+      "uk": "Ви проганяєте їх дорогою, і один лишає свого капелюха в гної. Наступного дня віз із гноєм в'їжджає в торгове місто з почтом, гідним пана. Торговець платить вам подвійно, як і обіцяв. Дід переповідає це всій корчмі, і цього разу йому ніхто не вірить."
+    },
+    "part": {
+      "en": "The riders give it up and ride off, swearing they will be back, and the chest stays where it is. The merchant pays you short of what he swore to, and pays the carter rather more never to speak to anybody again.",
+      "uk": "Вершники відступаються й їдуть геть, божачись, що ще вернуться, а скриня лишається, де була. Торговець платить вам менше, ніж обіцяв, а дідові ще щедріше, аби той відтепер ні з ким не розмовляв."
+    },
+    "fail": {
+      "en": "The riders scatter you, dig into the load with their bare hands and ride off with the chest, stinking and rich. The merchant pays nobody anything. The carter sits down in the road and, for once, has nothing to say.",
+      "uk": "Вершники розкидають вас, голими руками розгрібають гній і їдуть геть зі скринею, смердючі й багаті. Торговець нікому нічого не платить. Дід сідає просто на дорогу й уперше не знаходить що сказати."
+    },
+    "dark": {
+      "en": "You stand aside and the riders count you out a share, holding their noses. Your coins smell for a week. In the town the merchant sits before his creditors with three carts of empty barrels.",
+      "uk": "Ви відступаєте, і вершники відлічують вам частку, затуляючи носи. Ваші монети смердять цілий тиждень. А в місті торговець сидить перед кредиторами з трьома возами порожніх бочок."
+    },
+    "refused": {
+      "en": "The merchant hires two boys with sticks instead. As you walk away, the carts roll off behind you, and the barrels boom at every rut.",
+      "uk": "Торговець наймає замість вас двох хлопчаків із палицями. Коли ви відходите, вози рушають, і бочки гудуть на кожному вибої."
+    }
+  }
+}

@@ -33,7 +33,7 @@ export function WorldBook({ onClose }: { onClose: () => void }) {
     .filter((r) => hit(r.name, r.text, stories[r.id]?.story || "", ...r.lines.map((l) => l.text)))
     .sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || b.lines.length - a.lines.length || a.name.localeCompare(b.name));
   return createPortal(
-    <GameWindow label={t("book.title")} className="km-dialog km-held km-book" onClose={onClose}>
+    <GameWindow label={t("book.title")} className="km-dialog wood km-held km-book" onClose={onClose}>
       <h2>{t("book.title")}</h2>
       {!book && <p className="km-sub">{failed ? t("held.failed") : t("talk.thinking")}</p>}
       {book && (

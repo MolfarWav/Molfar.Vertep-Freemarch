@@ -1,0 +1,239 @@
+{
+  "id": "the-crew-came-back-one",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "Five went in, one came out", "uk": "Пішло п'ятеро, вернувся один" },
+  "asker": { "en": "A guild healer who patched the crew", "uk": "Цілителька гільдії, що латала ватагу" },
+  "trouble": {
+    "en": "Five went into the old ruin, one came out: their leader, hardly a scratch on him. He says the rest are dead. The guild pays burial money only for tokens brought back, and I would like to know why he sleeps so badly.",
+    "uk": "У стару руїну пішло п'ятеро, а вийшов один: їхній ватажок, і на ньому ледь подряпина. Каже, що решта загинули. Гільдія платить поховальні лише за принесені жетони, а я хотіла б знати, чого він так погано спить."
+  },
+  "truth": {
+    "en": "When the floor gave way the leader panicked, untied the rope from the column and ran with it, leaving his crew below with no way up. Three are dead. The youngest, the lockpick, lives, pinned in a cellar; he heard her call and says nothing.",
+    "uk": "Коли провалилася підлога, ватажок злякався, відв'язав мотузку від колони й утік із нею, покинувши своїх унизу без змоги вибратися. Троє загинули. Наймолодша, відмикачка, жива й придавлена в льоху; він чув, як вона кличе, і мовчить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the guild's back room the crew's leader sits over a mug he has not touched, a big man with a clean bandage on one hand. On the wall four token hooks hang empty. The healer says the guild pays burial money only with the tokens in hand, and he will not go back for them.",
+        "uk": "У задній кімнаті гільдії сидить ватажок над кухлем, якого не торкнувся, здоровань із чистою пов'язкою на руці. На стіні висять порожні чотири гачки для жетонів. Цілителька каже, що поховальні гільдія платить лише тоді, коли жетони на столі, а він по них назад не піде."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the leader to tell it from the start", "uk": "Попросити ватажка розповісти все спочатку" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The floor gave in the great hall, he says, they all went down, and he alone caught the edge. He tells it well. He tells it twice, the same way, word for word.", "uk": "У великій залі провалилася підлога, каже він, усі полетіли вниз, а він один ухопився за край. Розповідає гарно. Розповідає двічі, і обидва рази слово в слово." },
+          "bad": { "en": "He says he has told it to the guild and will not tell it again for every passer-by, and turns his mug round and round.", "uk": "Він каже, що вже розповів гільдії й не переповідатиме кожному зустрічному, і крутить кухоль на столі." }
+        },
+        {
+          "label": { "en": "Look over his bandage and his boots", "uk": "Оглянути його пов'язку й чоботи" },
+          "approach": "healing", "stake": "time", "gives": "clue",
+          "good": { "en": "Under the bandage is a rope burn, not a fall. His boots are scuffed at the toes, the way they get when a man climbs out fast, not when he drops.", "uk": "Під пов'язкою опік від мотузки, а не від падіння. Носаки чобіт обдерті, як буває, коли людина швидко вилазить, а не падає." },
+          "bad": { "en": "He pulls his hand away and tells you to keep your eyes to yourselves.", "uk": "Він висмикує руку й радить вам роздивлятися когось іншого." }
+        },
+        { "label": { "en": "Say the dead can wait for another crew", "uk": "Сказати, що мертві почекають іншої ватаги" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "He agrees to show you the way, though not to go in. The old ruin sits in a slope thick with brambles, its doorway black. At the threshold he stops dead, as if the stones were hot, and says he will wait with the horses.",
+        "uk": "Дорогу він показати погоджується, але заходити не хоче. Стара руїна стоїть на схилі, порослому ожиною, і її вхід чорний. На порозі ватажок завмирає, наче каміння розпечене, і каже, що почекає біля коней."
+      },
+      "options": [
+        {
+          "label": { "en": "Make him come in with you", "uk": "Змусити його піти з вами" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He comes in as far as the first passage, white about the mouth, and there he stops and will go no further. But he stays.", "uk": "Він заходить до першого переходу, білий як крейда, і там зупиняється й далі ні кроку. Але лишається." },
+          "bad": { "en": "He says no, quite calmly, and sits on a stone with his back to the doorway.", "uk": "Він спокійно каже «ні» й сідає на камінь спиною до входу." }
+        },
+        {
+          "label": { "en": "Read the tracks at the threshold", "uk": "Розібрати сліди на порозі" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "Five sets going in, one coming out at a run. Then the same one again, coming back to the door, standing there a long while, and going away.", "uk": "П'ятеро слідів туди, один звідти, бігом. А тоді той самий знову: підходить до дверей, довго стоїть і йде геть." },
+          "bad": { "en": "The brambles have had the threshold to themselves for a while, and they do not share it. You give up with scratched wrists.", "uk": "Ожина давно хазяйнує на порозі й ділитися не збирається. Ви відступаєте з подряпаними зап'ястками." }
+        },
+        {
+          "label": { "en": "Light the lamps and go in", "uk": "Засвітити лампи й заходити" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "The air inside is cold and smells of old dust and new. Behind you the leader says something; you do not catch it, and he does not repeat it.", "uk": "Усередині холодно, пахне давнім пилом і свіжим. Позаду ватажок щось каже, ви не розчули, а він не повторює." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The great hall is a hole now: half its floor lies in the cellar below, beams and slabs together. Dust still hangs in the lamplight. At the edge stands an old column, its foot rubbed pale in a ring where a rope was knotted and pulled hard. There is no rope. Nothing hangs down into the dark.",
+        "uk": "Велика зала тепер просто діра: половина підлоги лежить у льоху внизу, балки впереміш із плитами. У світлі лампи досі висить пил. На краю стоїть стара колона, і її підніжжя витерте світлим кільцем там, де була туго зав'язана мотузка. Мотузки нема. У темряву нічого не звисає."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the marks on the column", "uk": "Роздивитися сліди на колоні" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "A knot sat here, and it was worked loose by hand, not torn: the rubbing stops clean. Whoever untied it stood where you stand, and took the rope away.", "uk": "Тут був вузол, і його розв'язали руками, а не зірвали: потертість уривається рівно. Хто розв'язував, стояв там, де стоїте ви, і мотузку забрав." },
+          "bad": { "en": "You lean round the column for a better look and the edge crumbles under your hand. A piece of floor goes down into the dark, and you go back a step without having seen a thing.", "uk": "Ви перехиляєтеся за колону, щоб краще роздивитися, і край кришиться під рукою. Шмат підлоги летить у темряву, а ви відступаєте, так нічого й не роздивившись." }
+        },
+        {
+          "label": { "en": "Lie flat at the edge and listen", "uk": "Лягти на краю й прислухатися" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "shaken",
+          "good": { "en": "Under the trickle of dust, faint and far, something knocks: three knocks, a wait, three again. Somebody down there is tapping on stone.", "uk": "Крізь шурхіт пилу, ледь чутно й далеко, щось стукає: три удари, пауза, і знову три. Хтось там унизу стукає по каменю." },
+          "bad": { "en": "A slab shifts under your elbow and drops into the dark. When the noise is over you hear nothing at all, except your own heart.", "uk": "Під ліктем зсувається плита й падає в темряву. Коли гуркіт затихає, ви не чуєте нічого, крім власного серця." }
+        },
+        {
+          "label": { "en": "Make the edge safe with planks", "uk": "Укріпити край дошками" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Two planks across the worst of it, wedged with rubble. Now you can stand at the edge without praying.", "uk": "Дві дошки через найгірше місце, підперті уламками. Тепер на краю можна стояти, не молячись." },
+          "bad": { "en": "The first plank slides, takes your shin with it and goes on into the hole. You hear it land a long way down.", "uk": "Перша дошка з'їжджає, чіпляє вашу гомілку й летить у діру. Ви чуєте, як вона гупає десь дуже глибоко." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "You knock back, three times. The answer comes at once, faster, and then a voice, thin and furious: the youngest of the crew, their lockpick, pinned in a side cellar under a fallen beam. She asks whether their leader is with you, in a voice that makes it an accusation.",
+        "uk": "Ви стукаєте у відповідь, тричі. Відгук лунає одразу, частіше, а тоді голос, тонкий і лютий: це наймолодша з ватаги, їхня відмикачка, придавлена балкою в бічному льоху. Вона питає, чи з вами їхній ватажок, і питає так, що це звучить як звинувачення."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her what happened", "uk": "Спитати, що сталося" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "The rope was their way up. When the beams shifted, he untied it from the column and ran off with it. She heard him run. Later she heard him come back to the door, stand, and leave.", "uk": "Мотузка була їм дорогою нагору. Коли посунулися балки, він відв'язав її від колони й утік із нею. Вона чула, як він тікав. А згодом, як вернувся до дверей, постояв і пішов." }
+        },
+        {
+          "label": { "en": "Tell her to save her breath, you are coming", "uk": "Сказати, щоб берегла сили, бо ви вже йдете" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "shaken",
+          "good": { "en": "She stops shouting and starts telling you, very precisely, where the beams lie and which stones are loose. A crew's lockpick knows a wall.", "uk": "Вона перестає кричати й дуже точно розповідає, де лежать балки й які камені хитаються. Відмикачка на стінах знається." },
+          "bad": { "en": "She says she has heard that before, from him, and goes quiet in a way you like much less than the shouting.", "uk": "Вона каже, що вже таке чула, від нього, і замовкає так, що це гірше за крик." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The hole gives back nothing but dust and the drip of water. At the very edge lies a waterskin, half full, the leader's mark burnt into the leather. It was dropped in a hurry and never picked up.",
+        "uk": "Діра не відповідає нічим, крім пилу й крапання води. На самому краю лежить бурдюк, наполовину повний, із ватажковим знаком, випаленим на шкірі. Його впустили поспіхом і так і не підняли."
+      },
+      "options": [
+        {
+          "label": { "en": "Lower a lamp on a cord", "uk": "Спустити лампу на шнурку" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "The lamp swings down past slabs and beams, and at the very bottom it lights a hand that moves. Somebody down there is alive.", "uk": "Лампа гойдається вниз повз плити й балки і на самому дні вихоплює руку, яка ворушиться. Хтось там живий." }
+        },
+        {
+          "label": { "en": "Climb down the fallen beams", "uk": "Злізти по повалених балках" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "The beams end a man's height above the rubble, and you drop the rest. Somewhere close a voice says, very rudely, that it is about time.", "uk": "Балки закінчуються на зріст людини над уламками, і решту ви стрибаєте. Десь поруч голос дуже нечемно каже, що давно пора." },
+          "bad": { "en": "Halfway down a beam rolls under your feet, and you land in the rubble harder than you meant to. Scraped, but in one piece.", "uk": "На півдорозі балка провертається під ногами, і ви падаєте на уламки важче, ніж хотілося. Подряпані, але цілі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You get down into the cellar at last, by the fallen beams and a last drop onto the rubble. Among the slabs lie three of the crew, past any help, their tokens still on their cords. In a side cellar, under a beam, the youngest of them is alive: dusty, thirsty and very angry.",
+        "uk": "Нарешті ви спускаєтеся в льох: по повалених балках, а останній шмат стрибком на уламки. Серед плит лежать троє з ватаги, яким уже нічим не допомогти, із жетонами на шнурках. У бічному льоху, під балкою, жива наймолодша: запорошена, спрагла й дуже сердита."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the three tokens with the proper words", "uk": "Зняти три жетони, як годиться, з належними словами" },
+          "approach": "rites", "stake": "standing", "gives": "deal",
+          "good": { "en": "You say what is said over adventurers and take the tokens one by one. From under her beam the lockpick says that will do, and that it is more than he said.", "uk": "Ви кажете те, що кажуть над шукачами пригод, і знімаєте жетони один за одним. Відмикачка з-під своєї балки каже, що так годиться, і що це більше, ніж сказав він." },
+          "bad": { "en": "You fumble the words, and the lockpick corrects you from under her beam, which is worse.", "uk": "Ви плутаєте слова, і відмикачка поправляє вас з-під своєї балки, а це ще гірше." }
+        },
+        {
+          "label": { "en": "Look at how the beam holds her", "uk": "Роздивитися, як її тримає балка" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "It rests on a slab, not on her. Her ankle is twisted, nothing worse. Lift the slab's end and she could slide out.", "uk": "Балка лежить на плиті, а не на ній. Кісточка вивихнута, і нічого гіршого. Підняти край плити, і вона вислизне." },
+          "bad": { "en": "You test the beam and it settles a finger lower. She tells you exactly what she thinks of you.", "uk": "Ви пробуєте балку, і вона осідає ще на палець. Відмикачка докладно розповідає, що вона про вас думає." }
+        },
+        {
+          "label": { "en": "Give her water first", "uk": "Спершу дати їй води" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She drinks like a field after a drought, then wipes her mouth and asks, quite calmly, where he is.", "uk": "Вона п'є, як суха земля, тоді витирає рота й цілком спокійно питає, де він." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Above you a lamp appears at the edge of the hole. The leader has come as far as the edge at last. He looks down at the lockpick, she looks up at him, and for a long moment nobody in the ruin says anything.",
+        "uk": "Угорі, на краю діри, з'являється лампа. Ватажок нарешті дійшов до краю. Він дивиться вниз на відмикачку, вона вгору на нього, і довгу мить у руїні ніхто нічого не каже."
+      },
+      "options": [
+        {
+          "label": { "en": "Put him to work hauling planks", "uk": "Приставити його тягати дошки" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He hauls planks and lowers them without a word, like a man who has wanted something to do with his hands for days.", "uk": "Він тягає дошки й спускає їх униз мовчки, як людина, якій уже кілька днів кортіло хоч чимось зайняти руки." },
+          "bad": { "en": "He stands frozen at the edge until the lockpick throws a stone at him. Then he goes back out to the horses.", "uk": "Він стоїть на краю як укопаний, аж поки відмикачка не жбурляє в нього камінцем. Тоді він вертається до коней." }
+        },
+        {
+          "label": { "en": "Ask him why he came back to the door", "uk": "Спитати, чого він вертався до дверей" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "“I heard her,” he says. “I heard her, and I ran. And every day since, I have come as far as the door.”", "uk": "«Я її чув», каже він. «Чув і втік. І відтоді щодня доходив до дверей»." },
+          "bad": { "en": "He says he came back for nothing, and the lamp goes away from the edge.", "uk": "Він каже, що не вертався ні по що, і лампа відпливає від краю." }
+        },
+        {
+          "label": { "en": "Ignore him and keep working", "uk": "Не зважати на нього й працювати далі" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "You turn your backs on the lamp. It does not go away, and after a while it is a little closer to the edge than before.", "uk": "Ви повертаєтеся до лампи спиною. Вона не зникає, а за якийсь час світить уже трохи ближче до краю." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "The leader climbs down the fallen beams the way you came, slowly, and kneels by the beam. He tells her what he told you. She hears him out without a word, then tells him where to put his shoulder.",
+        "uk": "Ватажок повільно спускається по балках, як і ви, і стає навколішки біля балки, під якою лежить відмикачка. Він каже їй те саме, що й вам. Вона мовчки вислуховує, а тоді каже, куди йому підставити плече."
+      },
+      "options": [
+        {
+          "label": { "en": "Leave them to talk while you work", "uk": "Хай говорять, а ви працюйте" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You set the planks and say nothing. Behind you they speak low, and once she laughs, which surprises everybody, her most of all.", "uk": "Ви ставите дошки й мовчите. Позаду вони тихо розмовляють, і раз вона навіть сміється, чим дивує всіх, а найбільше себе." }
+        },
+        {
+          "label": { "en": "Make him promise to say it at the guild", "uk": "Узяти з нього слово, що він скаже це в гільдії" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "He nods. He will say it to the healer and to the whole guild. The lockpick says she will be there to make sure he does.", "uk": "Він киває. Скаже цілительці й усій гільдії. Відмикачка каже, що буде поруч, аби він не передумав." },
+          "bad": { "en": "He says he will tell it his own way, and the lockpick laughs, not kindly.", "uk": "Він каже, що розповість по-своєму, і відмикачка сміється, зовсім не по-доброму." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "It takes every hand you have and two planks, but the beam comes up and the lockpick slides out, her ankle twisted and nothing worse. Getting her out of the hole will be slower. Before you start, she asks what you mean to tell the guild about him.",
+        "uk": "Знадобилися всі руки, які є, і дві дошки, але балка піднімається, і відмикачка вислизає з-під неї з вивихнутою кісточкою й нічим гіршим. Витягти її з діри буде довше. Перш ніж починати, вона питає, що ви збираєтеся сказати гільдії про нього."
+      },
+      "options": [
+        {
+          "label": { "en": "Carry her up between you", "uk": "Винести її нагору на руках" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "Up the rubble, a step at a time, with her arm round a neck and her opinions in an ear. At the top she says you are slower than him, but you came.", "uk": "Угору по уламках, крок за кроком, вона тримається за чиюсь шию й не замовкає ні на мить. Нагорі вона каже, що ви повільніші за нього, зате прийшли." },
+          "bad": { "en": "A stone turns underfoot and you all go down a few steps together. Scrapes all round, and she adds a few new words to the story.", "uk": "Під ногою вивертається камінь, і ви всі разом з'їжджаєте на кілька кроків. Подряпини в усіх, а вона додає до розповіді кілька нових слів." }
+        },
+        {
+          "label": { "en": "Fetch the rope from his pack by the horses", "uk": "Принести мотузку з його торби біля коней" },
+          "stake": "time", "gives": "opened",
+          "good": { "en": "In his pack lies a long rope, coiled tight, dry and whole, one end still kinked from a knot. It takes her up, and she watches it pass through your hands in silence.", "uk": "У його торбі туго згорнута довга мотузка, суха й ціла, один кінець ще покручений від вузла. Нею й піднімають відмикачку, а та мовчки дивиться, як мотузка йде крізь ваші руки." }
+        },
+        {
+          "label": { "en": "Ask her what she wants told", "uk": "Спитати, що вона хоче, щоб розповіли" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“The truth,” she says, “but not so that they hang him. He came back to the door. That ought to count for something.”", "uk": "«Правду», каже вона. «Але не так, щоб його повісили. Він вертався до дверей. Це має щось важити»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Out in the open the lockpick sits on a stone with her ankle wrapped, the three tokens she would not leave behind in her lap. The leader waits by the horses, as if waiting to be sent away. At the guild the healer will want the story, and whatever you tell her is the one that will stay.",
+      "uk": "Надворі відмикачка сидить на камені з обмотаною ногою, а на колінах у неї три жетони, яких вона не захотіла лишати. Ватажок стоїть біля коней, наче чекає, що його проженуть. У гільдії цілителька захоче почути, як було, і що ви їй розповісте, те й лишиться."
+    },
+    "options": [
+      { "label": { "en": "Make him tell the guild himself, with her beside him", "uk": "Хай сам усе розповість гільдії, а вона стоїть поруч" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Bring her and the tokens in, and say only what you saw", "uk": "Привезти її й жетони та розповісти тільки те, що бачили" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "At the guild the leader stands up in front of everyone and says what he did, badly, in short words, with the lockpick beside him on one foot. Nobody hits him, which surprises him most of all. The healer pays you the burial money for three tokens and the guild's reward for one live lockpick, which is larger.", "uk": "У гільдії ватажок встає перед усіма й розповідає, що зробив, незграбно, короткими словами, а поруч на одній нозі стоїть відмикачка. Ніхто його не б'є, і це дивує його найбільше. Цілителька платить вам поховальні за три жетони й нагороду гільдії за одну живу відмикачку, а вона більша." },
+    "part": { "en": "At the guild the tokens go on the table, and the lockpick tells most of it herself, loudly, while the leader says very little. The guild pays you a little less than the contract, because nobody likes paying for a mess.", "uk": "У гільдії жетони лягають на стіл, і майже все розповідає сама відмикачка, голосно, а ватажок каже дуже мало. Гільдія платить вам трохи менше, ніж обіцяла, бо ніхто не любить платити за таку колотнечу." },
+    "fail": { "en": "Halfway through, the leader breaks and runs from the hall, and the guild decides the whole business is too ugly to pay for. The lockpick is the only one who thanks you, and she has no money.", "uk": "На півслові ватажок ламається й вибігає з зали, а гільдія вирішує, що вся ця історія надто бридка, щоб за неї платити. Дякує вам тільки відмикачка, а грошей у неї нема." },
+    "refused": { "en": "You leave the empty hooks on the wall. The leader goes on not drinking his mug, and nobody in the back room says what everybody is thinking.", "uk": "Ви лишаєте порожні гачки на стіні. Ватажок і далі не п'є свого кухля, і ніхто в задній кімнаті не каже вголос того, що думають усі." }
+  }
+}

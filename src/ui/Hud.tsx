@@ -1,17 +1,20 @@
 // What floats over the map (UI plan 003, "the expedition"): who the party is (top left), the clock (top centre) and
 // the dock (bottom). On a phone the first two are one pill. Nothing here takes a strip of the screen to itself.
-import { useEffect } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import * as L from "@/shared/land.js";
 import { loadPictures, usePictures } from "@/game/pictures";
+import { heroTodo } from "@/game/hero";
 import { SAVE_ID, camp, isNight, openSheet, pauseGame, play, provinceName, retrySave, setSpeed, setTab, skipRest, useGame, wake } from "@/game/store";
 import { useT } from "@/lib/i18n";
 import { xpView } from "@/lib/xp";
-import { faceOf } from "@/ui/battle/art";
+import { bustSvg, faceOf } from "@/ui/battle/art";
+import { standee } from "@/ui/hero/standee";
+import { PartyCard } from "@/ui/PartyCard";
 import { useMateFaces } from "@/ui/faces";
 import { Icon, type IconName } from "@/ui/icons";
 import { CampIcon } from "@/ui/camp/CampIcon";
 import { isBook, type BookTab } from "@/ui/journal/tabs";
-import { bookEntries, bookUnseen, seedSeen, seenLevels } from "@/game/field-book";
+import { bookEntries, bookUnseen, isPersonKey, seedSeen, seenLevels } from "@/game/field-book";
 import { seenKey } from "@/ui/book/FieldBook";
 
 export type Section = "place" | "hero" | "party" | "field" | BookTab;
@@ -21,8 +24,12 @@ export const SECTIONS: { id: Section; label: string; icon: IconName; title?: str
   { id: "hero", label: "nav.hero", icon: "hero" },
   { id: "party", label: "nav.party", icon: "party" },
   { id: "log", label: "nav.journal", icon: "journal" },
-  { id: "field", label: "nav.book.dock", icon: "book", title: "nav.book" },
+  { id: "field", label: "nav.book", icon: "book" },
 ];
+
+/** The dock's button of a section; the Journal's pages share one. */
+export const sectionOf = (s: string) => SECTIONS.find((x) => x.id === s) ?? SECTIONS.find((x) => x.id === (isBook(s) ? "log" : "place"))!;
+export const dockIcon = (s: string): string => sectionOf(s).icon;
 
 const two = (n: number) => String(n).padStart(2, "0");
 
@@ -35,8 +42,9 @@ function useHudPictures(busy: boolean): Record<string, string> {
 }
 
 /** A round portrait: the battle screen's own picture of this person, else the first letter of the name. */
-export function Face({ who, name, pictures }: { who: string; name: string; pictures: Record<string, string> }) {
+export function Face({ who, name, pictures, bust }: { who: string; name: string; pictures: Record<string, string>; bust?: string | null }) {
   const art = faceOf({ cmd: true, side: "us", who }, pictures);
+  if (!art && bust) return <span className="km-face bust" aria-hidden="true" dangerouslySetInnerHTML={{ __html: bust }} />;
   return art ? (
     <svg className="km-face" viewBox="-13 -27 26 26" aria-hidden="true" dangerouslySetInnerHTML={{ __html: art }} />
   ) : (
@@ -89,42 +97,52 @@ function SaveFailed() {
 
 function Vitals({ short }: { short?: boolean }) {
   const t = useT();
+  const [open, setOpen] = useState(false);
+  const cap = (key: "vitals.hp") => !short && <small>{t(key)}</small>;
   const { party } = useGame().st;
   // below zero the bar fills again, red, from the other end
   const sta: number = party.stamina ?? L.RULES.stamina.max;
   return (
-    <span className="km-vitals">
-      <span className="km-hp" title={t("top.hp", { a: party.hp, b: party.hpMax })}><Icon name="heart" size={15} />{party.hp}/{party.hpMax}</span>
+    <>
+    <button type="button" className={`km-vitals${short ? "" : " capped"}`} onClick={() => setOpen(true)} aria-label={t("vitals.open")}>
+      <span className="km-hp" title={t("top.hp", { a: party.hp, b: party.hpMax })}><Icon name="heart" size={15} />{party.hp}/{party.hpMax}{cap("vitals.hp")}</span>
       <span className={`km-sta${sta <= 0 ? " spent" : sta <= L.RULES.stamina.warn ? " warn" : ""}${sta < 0 ? " over" : ""}${party.rested ? " rested" : ""}`} title={t("top.sta", { a: Math.round(sta), b: L.RULES.stamina.max }) + (party.hungry ? ` · ${t("top.hungry")}` : "") + (party.rested ? ` · ${t("top.rested")}` : "")}>
         <CampIcon id="stamina" size={16} />
         <i aria-hidden="true"><b style={{ width: `${Math.round((Math.abs(sta) / L.RULES.stamina.max) * 100)}%` }} /></i>
         {party.hungry && <span className="km-hungry" role="img" aria-label={t("top.hungry")}><CampIcon id="hunger" size={18} /></span>}
+        {cap("vitals.sta" as "vitals.hp")}
       </span>
-      <Rations />
-      <span className="km-coins" title={t("top.coins", { n: party.purse })}><Icon name="coin" size={15} />{short ? party.purse : t("top.coins", { n: party.purse })}</span>
-    </span>
+      <Rations cap={cap("vitals.rations" as "vitals.hp")} />
+      <span className="km-coins" title={t("top.coins", { n: party.purse })}><Icon name="coin" size={15} />{party.purse}{cap("vitals.coins" as "vitals.hp")}</span>
+    </button>
+    {open && <PartyCard onClose={() => setOpen(false)} />}
+    </>
   );
 }
 
 // The party's rations: the count, amber when they cover fewer than `RULES.rations.low` days.
-function Rations() {
+function Rations({ cap }: { cap: ReactNode }) {
   const t = useT();
   const st = useGame().st;
   const n: number = L.rationsOf(st), d: number = L.rationDays(st);
   return (
     <span className={`km-rations${d < L.RULES.rations.low ? " warn" : ""}`} title={t("top.rations", { n, d })}>
-      <CampIcon id="provisions" size={16} />{n}
+      <CampIcon id="provisions" size={16} />{n}{cap}
     </span>
   );
 }
 
 function HeroRing({ pictures }: { pictures: Record<string, string> }) {
+  const t = useT();
   const g = useGame();
   const { party } = g.st;
+  // no portrait yet: the bust of the figure the hero stands as, never the province's letter
+  const mini = pictures["mini:hero"];
+  const bust = useMemo(() => bustSvg(standee(g.st, "hero", party.name || ""), pictures), [party.sheet?.calling, party.kit?.worn?.weapon?.base, party.sex, mini]); // eslint-disable-line react-hooks/exhaustive-deps
   const pct = party.hpMax ? Math.round((party.hp / party.hpMax) * 100) : 0;
   return (
     <span className="km-ring" style={{ ["--hp" as string]: `${pct}%` }}>
-      <Face who="hero" name={provinceName()} pictures={pictures} />
+      <Face who="hero" name={party.name || t("battle.hero")} pictures={pictures} bust={bust} />
     </span>
   );
 }
@@ -200,10 +218,13 @@ export function Dock({ section, unseen, moreOpen, onMore }: { section: Section; 
   const resting = !!g.st.party.rest;
   const blocked = !!g.encounter || g.saveState === "error";
   const jobs = g.st.guild?.board.filter((c: any) => c.taken && !c.done).length ?? 0; // the Journal's count: jobs on hand
+  const todo = heroTodo(g.st); // the Hero's count: points to spend and perks to choose
   const bookKey = seenKey(g.st);
   const written = bookEntries(g.st);
   seedSeen(bookKey, written); // before the first dot: what an old save already has is not news
-  const fresh = section !== "field" && bookUnseen(written, seenLevels(bookKey)); // the field book's dot: a new entry or level in any section
+  const shown = seenLevels(bookKey);
+  const fresh = section !== "field" && bookUnseen(written.filter((e) => !isPersonKey(e.key)), shown); // Knowledge's dot: a new entry or level in any section
+  const freshPeople = !isBook(section) && bookUnseen(written.filter((e) => isPersonKey(e.key)), shown); // the people's are the Journal's
   const item = (key: string, icon: IconName, label: string, on: boolean, onClick: () => void, extra: { dot?: boolean; count?: number; disabled?: boolean; title?: string } = {}) => (
     <button key={key} title={extra.title} data-h={icon === "wake" ? "camp" : icon} className={on ? "on" : ""} aria-current={on ? "page" : undefined} disabled={extra.disabled} onClick={onClick}>
       <span className="km-ico">
@@ -216,7 +237,7 @@ export function Dock({ section, unseen, moreOpen, onMore }: { section: Section; 
   );
   return (
     <nav className="km-dock km-glass" aria-label={t("nav.sections")}>
-      {SECTIONS.map((s) => item(s.id, s.icon, t(s.label), !moreOpen && (section === s.id || (s.id === "log" && isBook(section))), () => setTab(s.id), { dot: (s.id === "log" && section !== "log" && unseen) || (s.id === "field" && fresh), count: s.id === "log" ? jobs : 0, title: s.title ? t(s.title as any) : undefined }))}
+      {SECTIONS.map((s) => item(s.id, s.icon, t(s.label), !moreOpen && (section === s.id || (s.id === "log" && isBook(section))), () => setTab(s.id), { dot: (s.id === "log" && ((section !== "log" && unseen) || freshPeople)) || (s.id === "field" && fresh), count: s.id === "log" ? jobs : s.id === "hero" ? todo : 0, title: s.title ? t(s.title as any) : undefined }))}
       {resting ? item("wake", "wake", t("rest.wake"), false, wake) : item("camp", "camp", t("rest.camp"), false, camp, { disabled: blocked })}
       {item("more", "more", t("nav.more"), moreOpen, onMore)}
     </nav>

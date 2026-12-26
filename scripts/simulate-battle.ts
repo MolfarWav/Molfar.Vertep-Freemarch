@@ -2,7 +2,7 @@
 // the same strength and party. Run after any change to `RULES` in plugins/battle:
 //   bun scripts/simulate-battle.ts [battles per row]
 import * as B from "../plugins/battle/plugin.js";
-import { bandOdds, battleMod, creaturesOf, foeFightParts, gearOf, newSheet, perkFightParts, quickCountAdjustment, sheetMod, startKit } from "../plugins/land/plugin.js";
+import { bandOdds, battleMod, creaturesOf, foeFightParts, gearFightParts, gearOf, newSheet, perkFightParts, quickCountAdjustment, sheetMod, startKit } from "../plugins/land/plugin.js";
 
 const N = Number(process.argv[2] || 400);
 const GROUNDS = [".", "f", "h", "s"];
@@ -72,7 +72,7 @@ function skilledTurn(b: any): any[] {
 }
 
 // `quick`: the one-roll fight's modifier when it differs from the grid's `mod` (a sheet's attributes count there)
-type Row = { mod: number; quick?: number; strength: number; size?: number; count?: number; kind?: string; family?: string; plain?: boolean; sheet?: unknown; companions?: unknown[]; gear?: unknown; foeSheets?: unknown; skilled?: boolean };
+type Row = { mod: number; quick?: number; strength: number; size?: number; count?: number; kind?: string; family?: string; plain?: boolean; sheet?: unknown; companions?: unknown[]; gear?: unknown; foeSheets?: unknown; skilled?: boolean; creatures?: unknown; named?: boolean };
 function run(row: Row, casts?: Record<string, number>) {
   const t = { won: 0, rounds: 0, heroFell: 0, clean: 0, foes: 0, routed: 0, capped: 0, heroLeft: 0, damage: 0, morale: 0, heals: 0, reactions: 0, rallies: 0, guards: 0, braces: 0, supports: 0, skillsUs: 0, skillsThem: 0 };
   for (let i = 0; i < N; i++) {
@@ -80,7 +80,7 @@ function run(row: Row, casts?: Record<string, number>) {
       seed: `sim|${i}`,
       ground: GROUNDS[i % GROUNDS.length],
       // a pack is sent as land sends it, with its creatures' numbers; `plain` leaves them out
-      foe: { kind: row.kind || "band", size: row.size ?? 6 + (i % 5), count: row.count, strength: row.strength, family: row.family, ...(row.kind === "beasts" && !row.plain ? { creatures: creaturesOf(row.family || "wolves") } : {}), ...(row.foeSheets ? { sheets: row.foeSheets } : {}) },
+      foe: { kind: row.kind || "band", size: row.size ?? 6 + (i % 5), count: row.count, strength: row.strength, family: row.family, ...(row.kind === "beasts" && !row.plain ? { creatures: row.creatures ?? creaturesOf(row.family || "wolves") } : {}), ...(row.named ? { named: true } : {}), ...(row.foeSheets ? { sheets: row.foeSheets } : {}) },
       party: { mod: row.mod, hpShare: 1, sheet: row.sheet, gear: row.gear, companions: row.companions ?? COMPANIONS },
     });
     if (b.phase === "deploy") { B.autoDeploy(b); B.startBattle(b); }
@@ -116,11 +116,13 @@ const pct = (n: number, of = N) => `${Math.round((n / Math.max(1, of)) * 100)}%`
 const figuresOf = (row: Row) => [{ sheet: row.sheet, gear: row.gear, type: "line" }, ...((row.companions ?? COMPANIONS) as any[]).map((x) => ({ sheet: x.sheet, gear: x.gear, type: x.type }))];
 const perkModOf = (row: Row) => perkFightParts(figuresOf(row), row.kind || "band").mod;
 // The quick fight's foe modifier for a row (land's `foeFightParts`): the pack's family against the figures' damage.
-const foeModOf = (row: Row) => foeFightParts(figuresOf(row), { kind: row.kind || "band", family: row.family || "wolves", strength: row.strength, count: row.count }).mod;
+const foeModOf = (row: Row) => foeFightParts(figuresOf(row), { kind: row.kind || "band", family: row.family || "wolves", strength: row.strength, count: row.count, named: row.named }).mod;
+// The quick fight's gear modifier for a row (land's `gearFightParts`).
+const gearModOf = (row: Row) => gearFightParts(figuresOf(row)).mod;
 // The one-roll fight's win chance for a row, averaged over the same band sizes as run(); `perks`: with the perk modifier.
 function quickWin(row: Row, perks = true) {
   const allies = 1 + (row.companions ?? COMPANIONS).length;
-  const add = (perks ? perkModOf(row) : 0) + foeModOf(row);
+  const add = (perks ? perkModOf(row) : 0) + foeModOf(row) + gearModOf(row);
   let wins = 0;
   for (let i = 0; i < N; i++) {
     const foes = row.count ?? (row.kind === "beasts" ? (row.strength >= 6 ? 4 : 3) : (row.size ?? 6 + (i % 5)));
@@ -144,28 +146,92 @@ if (process.argv.includes("--foes")) {
   const weapon = (base: string) => gearOf({ ...(startKit("sellsword") as any), worn: { ...(startKit("sellsword") as any).worn, weapon: { id: "simw", base, q: 1, known: true } } });
   const school = (skill: string) => ({ skill, atk: 1, armour: 0, attr: {} });
   const witch = (skill: string) => ({ ...COMPANIONS[1], gear: school(skill) });
-  const PARTIES: [string, any, unknown[]][] = [
+  // `--parties=sword,mace` keeps those columns; `--mod=3` and `--strengths=8,9,10` measure a stronger party where the
+  // strong families live; by default mod 1 at strengths 4 and 7
+  const keep = process.argv.find((arg) => arg.startsWith("--parties="))?.slice(10).split(",");
+  const MOD = Number(process.argv.find((arg) => arg.startsWith("--mod="))?.slice(6) ?? 1);
+  const STRENGTHS = (process.argv.find((arg) => arg.startsWith("--strengths="))?.slice(12).split(",") ?? ["4", "7"]).map(Number);
+  const PARTIES = ([
     ["sword", weapon("sword"), COMPANIONS],
     ["mace", weapon("mace"), COMPANIONS],
     ["spear", weapon("spear"), COMPANIONS],
     ["fire", weapon("sword"), [COMPANIONS[0], witch("fire")]],
     ["curse", weapon("sword"), [COMPANIONS[0], witch("curses")]],
-  ];
-  console.log(`${N} battles per cell, mod 1, hero (weapon) + archer + mage (arcana, or the school named)${process.argv.includes("--quick") ? "; grid/quick" : ""}\n`);
+  ] as [string, any, unknown[]][]).filter(([l]) => !keep || keep.includes(l));
+  console.log(`${N} battles per cell, mod ${MOD}, hero (weapon) + archer + mage (arcana, or the school named)${process.argv.includes("--quick") ? "; grid/quick" : ""}\n`);
   console.log(`${"".padEnd(22)}${PARTIES.map(([l]) => l.padStart(process.argv.includes("--quick") ? 9 : 7)).join("")}`);
   // `--quick`: each cell as the grid's win and then the one-roll fight's for the same party and foe
   const withQuick = process.argv.includes("--quick");
   const cells = (row: Partial<Row>) => PARTIES.map(([, gear, companions]) => {
-    const full = { mod: 1, strength: 6, ...row, sheet: newSheet("sellsword", { attrs: false }), gear, companions } as Row;
+    const full = { mod: MOD, strength: 6, ...row, sheet: newSheet("sellsword", { attrs: false }), gear, companions } as Row;
     return (withQuick ? `${pct(run(full).won).trim()}/${pct(quickWin(full)).trim()}` : pct(run(full).won)).padStart(withQuick ? 9 : 7);
   }).join("");
   // `--only=band,wolves`: the rows of those foes alone
   const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice(7).split(",");
   if (!only || only.includes("band")) for (const strength of [4, 6, 8]) console.log(`${`band, strength ${strength}`.padEnd(22)}${cells({ strength })}`);
   for (const family of ["wolves", "boars", "vermin", "dead", "monsters", "goblins", "spiders", "orcs", "golems", "folk", "mythic"].filter((f) => !only || only.includes(f))) {
-    for (const strength of [4, 7]) console.log(`${`${family}, strength ${strength}`.padEnd(22)}${cells({ kind: "beasts", family, strength })}`);
+    for (const strength of STRENGTHS) console.log(`${`${family}, strength ${strength}`.padEnd(22)}${cells({ kind: "beasts", family, strength })}`);
   }
   process.exit(0);
+}
+
+// What the quick fight counts besides perks and families, each against the same party and seeds without it, in
+// points of the grid's win chance. `--gear`: the attack and the armour points of the hero's kit and of the companions';
+// `--mates`: a companion of each type whose blows meet a weak spot or a resistance (the pack's own resistances are taken
+// out and one is put in, so nothing but the damage kind changes); `--named`: a pack led by a named monster. `--only=` keeps
+// some rows, so that parts can run side by side. `bun scripts/simulate-battle.ts 1000 --gear --only=lead-atk`
+{
+  const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice(7).split(",");
+  const start = () => newSheet("sellsword", { attrs: false });
+  const won = new Map<Row, number>(); // the row the others are held against is played once
+  const points = (row: Row, base: Row) => {
+    if (!won.has(base)) won.set(base, run(base).won);
+    return ((run(row).won - won.get(base)!) / N) * 100;
+  };
+  const show = (label: string, list: [string, number][]) => console.log(`${label.padEnd(34)}${list.map(([l, n]) => `${l}: ${n >= 0 ? "+" : ""}${n.toFixed(1)}`).join("   ")}`);
+  if (process.argv.includes("--gear")) {
+    const kit = (atk: number, armour: number, skill: string | null = null) => ({ skill, atk, armour, attr: {} });
+    const mates = (atk: number, armour: number) => COMPANIONS.map((x) => ({ ...x, gear: kit(atk, armour) }));
+    for (const [foe, more] of [["band 6, mod 1", { mod: 1, strength: 6 }], ["band 9, mod 3", { mod: 3, strength: 9 }], ["wolves 8, mod 3", { mod: 3, strength: 8, kind: "beasts", family: "wolves" }]] as [string, any][]) {
+      const row = (lead: unknown, company: unknown[]): Row => ({ ...more, sheet: start(), gear: lead, companions: company });
+      const base = row(kit(1, 0, "blades"), mates(1, 0));
+      const parts: [string, string, number[], (n: number) => Row][] = [
+        ["lead-atk", "hero's attack x", [0.7, 0.85, 1.2, 1.4], (n) => row(kit(n, 0, "blades"), mates(1, 0))],
+        ["lead-armour", "hero's armour", [3, 6, 9, 12], (n) => row(kit(1, n, "blades"), mates(1, 0))],
+        ["mates-atk", "both companions' attack x", [0.7, 0.85, 1.2, 1.4], (n) => row(kit(1, 0, "blades"), mates(n, 0))],
+        ["mates-armour", "both companions' armour", [3, 6, 9, 12], (n) => row(kit(1, 0, "blades"), mates(1, n))],
+      ];
+      for (const [id, label, steps, of] of parts) if (!only || only.includes(id)) show(`${foe}: ${label}`, steps.map((n) => [String(n), points(of(n), base)]));
+    }
+    process.exit(0);
+  }
+  if (process.argv.includes("--mates")) {
+    const held: [string, string, string][] = [["arch", "bows", "pierce"], ["spear", "polearms", "pierce"], ["skirm", "knives", "pierce"], ["line", "blades", "cut"], ["mage", "fire", "fire"]];
+    const pack = (kind: string, level: number) => {
+      const c: any = creaturesOf("wolves");
+      for (const x of [c.many, c.big]) x.resist = level ? { [kind]: level } : {};
+      return c;
+    };
+    for (const [type, skill, kind] of held) {
+      if (only && !only.includes(type)) continue;
+      for (const [foe, more] of [["6, mod 1", { mod: 1, strength: 6 }], ["8, mod 3", { mod: 3, strength: 8 }]] as [string, any][]) {
+        // the hero strikes with a mace and the other companion with arcana, which no level here touches
+        const row = (level: number): Row => ({ ...more, kind: "beasts", family: "wolves", sheet: start(), gear: { skill: "maces", atk: 1, armour: 0, attr: {} }, creatures: pack(kind, level),
+          companions: [{ who: "x", type, sheet: start(), gear: { skill, atk: 1, armour: 0, attr: {} } }, COMPANIONS[1]] });
+        const base = row(0);
+        show(`${type} (${skill}), strength ${foe}`, ([["weak", -1], ["resist", 1], ["much", 2]] as [string, number][]).map(([l, n]) => [l, points(row(n), base)]));
+      }
+    }
+    process.exit(0);
+  }
+  if (process.argv.includes("--named")) {
+    for (const family of ["wolves", "boars", "vermin", "dead", "monsters", "goblins", "spiders", "orcs", "golems", "folk", "mythic"]) {
+      if (only && !only.includes(family)) continue;
+      const row = (strength: number, named: boolean): Row => ({ mod: 3, strength, kind: "beasts", family, sheet: start(), named });
+      console.log(`${family.padEnd(10)}${[8, 9, 10].map((n) => { const a = run(row(n, false)).won, b = run(row(n, true)).won; return `strength ${n}: ${pct(a)} -> ${pct(b)} (${(((b - a) / N) * 100).toFixed(1)})`; }).join("   ")}`);
+    }
+    process.exit(0);
+  }
 }
 
 // Schools of magic by rank: the same party, whose mage holds a staff and knows one school at ranks 0 to 5, so
@@ -173,10 +239,17 @@ if (process.argv.includes("--foes")) {
 // often each spell was used a battle at rank 5. `bun scripts/simulate-battle.ts 300 --spells`
 if (process.argv.includes("--spells")) {
   const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice(7).split(",");
-  // `--ranks=3,4,5` and `--foe=1` (0 to 2) keep a run short; run schools side by side in processes of their own
+  // `--ranks=3,4,5` and `--foe=1` (0 to 4) keep a run short; run schools side by side in processes of their own
   const ranks = (process.argv.find((arg) => arg.startsWith("--ranks="))?.slice(8).split(",") ?? ["0", "1", "2", "3", "4", "5"]).map(Number);
   const which = process.argv.find((arg) => arg.startsWith("--foe="))?.slice(6);
-  const FOES: [string, Partial<Row>][] = [["band 6, mod 1", { mod: 1, strength: 6 }], ["band 9, mod 3", { mod: 3, strength: 9 }], ["orcs 8, mod 3", { mod: 3, strength: 8, kind: "beasts", family: "orcs" }]];
+  const willed = (wil: number) => {
+    const c: any = creaturesOf("wolves");
+    for (const x of [c.many, c.big]) { x.resist = {}; x.attrs = { ...x.attrs, wil }; }
+    return c;
+  };
+  const FOES: [string, Partial<Row>][] = [["band 6, mod 1", { mod: 1, strength: 6 }], ["band 9, mod 3", { mod: 3, strength: 9 }], ["orcs 8, mod 3", { mod: 3, strength: 8, kind: "beasts", family: "orcs" }],
+    // the same pack with a weak and a strong Will: what Will alone takes from a school's spells
+    ...([1, 6].map((wil) => [`Will ${wil}, wolves 8`, { mod: 3, strength: 8, kind: "beasts", family: "wolves", creatures: willed(wil) }]) as [string, Partial<Row>][])];
   for (const school of B.MAGIC_KINDS as string[]) {
     if (only && !only.includes(school)) continue;
     for (const [i, [label, foe]] of FOES.entries()) {

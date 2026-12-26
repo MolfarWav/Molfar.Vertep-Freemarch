@@ -31,6 +31,8 @@ describe("the table of titles", () => {
       expect(L.titleName(id, "uk")).not.toBe(id);
       expect(L.titleName(id, "uk")).not.toBe(L.titleName(id, "en"));
     }
+    // one name, one title: two rows of one name read as the same title on the sheet
+    for (const lang of ["en", "uk"]) expect(new Set(ids.map((id) => TT[id][lang])).size).toBe(ids.length);
   });
   test("the battle's copy of the effects is the land's own", () => {
     for (const [id, t] of Object.entries(TT)) expect(B.TITLE_EFFECTS[id]).toEqual(t.b);
@@ -85,6 +87,19 @@ describe("titles from the counts", () => {
     expect(L.titlesOf({ tone: { warm: S(50) } }, "c")).toEqual([]);
     expect(L.titlesOf({ won: S(15), fled: 0 }, "c")).toContain("loyal_hand");
     expect(L.titlesOf({ won: S(15), fled: 0 }, "h")).not.toContain("loyal_hand");
+  });
+  test("promises kept and broken name the hero, and a breaker's name ends once more are kept", () => {
+    expect(L.titlesOf({ ev: { vowkept: S(2) } })).toContain("word_keeper");
+    expect(L.titlesOf({ ev: { vowkept: S(2), vowbroken: S(2) } })).not.toContain("word_keeper");
+    const oath = L.titlesOf({ ev: { vowkept: S(6), vowbroken: 1 } });
+    expect(oath).toContain("oathkeeper");
+    expect(oath).not.toContain("word_keeper"); // the lower rung of a ladder does not show
+    expect(L.titlesOf({ ev: { vowkept: S(6), vowbroken: 2 } })).not.toContain("oathkeeper");
+    expect(L.titlesOf({ ev: { vowbroken: 1 } })).toContain("promise_breaker");
+    expect(L.titlesOf({ ev: { vowbroken: 1, vowkept: 1 } })).not.toContain("promise_breaker");
+    expect(L.titlesOf({ ev: { vowbroken: S(3) } })).toContain("faithless");
+    expect(L.titlesOf({ ev: { vowbroken: S(3), vowkept: S(3) } })).not.toContain("faithless");
+    expect(L.titlesOf({ ev: { vowkept: S(6) } }, "c")).toEqual([]);
   });
   test("the world numbers a hero's titles add are held to their caps", () => {
     const { st } = world();
@@ -216,6 +231,101 @@ describe("named monsters", () => {
     L.resolveBattle(st, grid, { band: "full", hero: 1 }, {});
     expect(st.party.feats).toMatchObject({ named: 1, big: 1 });
     expect(L.heroTitles(st)).toContain("monster_hunter");
+  });
+});
+
+describe("a lair of a named monster", () => {
+  // the lair is given its name by hand: a new world's lairs are too weak for one
+  function lairWorld() {
+    const { st, grid } = world("named-lair");
+    const lair = st.lairs[0];
+    Object.assign(lair, { ri: 4, foe: { kind: "beasts", family: "wolves", strength: 9 }, found: true, boss: "wolves:1" });
+    return { st, grid, lair };
+  }
+  test("the lair's own monster is met there at every visit, and nowhere else", () => {
+    const { st, lair } = lairWorld();
+    for (const t of [10, 500, 9000]) expect(L.namedMonster(st, { kind: "beasts", t, strength: 9, family: "wolves", lair: lair.id })).toBe("wolves:1");
+    for (let t = 0; t < 400; t++) expect(L.namedMonster(st, { kind: "beasts", t, strength: 9, family: "wolves" })).not.toBe("wolves:1");
+    lair.boss = undefined;
+    expect(L.namedMonster(st, { kind: "beasts", t: 10, strength: 9, family: "wolves", lair: lair.id })).toBeNull();
+  });
+  test("its name is known only once the party has stood before it", () => {
+    const { st, lair } = lairWorld();
+    expect(L.lairBossKnown(st, lair)).toBeNull();
+    st.field = { creatures: {}, places: { [lair.id]: { opened: [{ t: 5, how: "told" }] } } };
+    expect(L.lairBossKnown(st, lair)).toBeNull();
+    st.field.places[lair.id].opened.push({ t: 6, how: "seen" });
+    expect(L.lairBossKnown(st, lair)).toBe("wolves:1");
+  });
+  test("a beaten one is written down and does not come back under that name", () => {
+    const { st, grid, lair } = lairWorld();
+    lair.boss = undefined;
+    let t = 0;
+    while (!L.namedMonster(st, { kind: "beasts", t, strength: 9, family: "wolves" })) t++;
+    st.pause = { kind: "beasts", t, strength: 9, terrain: "f", family: "wolves" };
+    const id = L.namedMonster(st)!;
+    L.resolveBattle(st, grid, { band: "full", hero: 1 }, {});
+    expect(L.monsterMet(st, id)!.won).toBeNumber();
+    for (let i = 0; i < 400; i++) expect(L.namedMonster(st, { kind: "beasts", t: i, strength: 9, family: "wolves" })).not.toBe(id);
+    // and the snapshot keeps it, whatever the page sends
+    const raw = clone(st);
+    for (const c of Object.values(raw.field.creatures) as any[]) delete c.named;
+    expect(L.monsterMet(L.mergeSnapshot(st, raw, grid), id)!.won).toBeNumber();
+  });
+  test("a snapshot keeps the lair's stored name and takes no other for it", () => {
+    const { st, grid, lair } = lairWorld();
+    const raw = clone(st);
+    raw.lairs[0].boss = "wolves:2";
+    expect((L.mergeSnapshot(st, raw, grid) as any).lairs.find((l: any) => l.id === lair.id).boss).toBe("wolves:1");
+    raw.lairs[0].boss = "dragons:9";
+    expect((L.mergeSnapshot(st, raw, grid) as any).lairs.find((l: any) => l.id === lair.id).boss).toBe("wolves:1");
+  });
+});
+
+describe("the Shield of a settlement", () => {
+  const held = (st: any, id: string, n = T.town) => { st.party.feats = { won: n, towns: { [id]: n } }; };
+  test("raids beaten off are counted by the settlement they came to, and enough of them name the hero its Shield", () => {
+    const { st, grid } = world("shield");
+    const p = st.places.find((x: any) => x.kind === "village");
+    st.party.at = [p.x, p.y];
+    for (let i = 0; i < T.town; i++) {
+      expect(L.heroTitles(st)).not.toContain(`shield:${p.id}`);
+      st.pause = { kind: "raid", t: st.clock.t + i, strength: 1, place: p.id, terrain: "." };
+      st.party.hp = st.party.hpMax;
+      L.resolveBattle(st, grid, { band: "full", hero: 1 }, {});
+    }
+    expect(st.party.feats.towns).toEqual({ [p.id]: T.town });
+    expect(L.heroTitles(st)).toContain(`shield:${p.id}`);
+    expect(L.titleName(`shield:${p.id}`, "en", st)).toContain(p.name);
+    expect(st.log.concat(st.journal || []).some((e: any) => e.k === "title" && e.b === `shield:${p.id}`)).toBe(true);
+  });
+  test("its people open a talk warmer, others do not", () => {
+    const { st } = world("shield-2");
+    const [a, b] = st.places.filter((x: any) => x.kind === "village");
+    const of = (place: any) => st.people.find((x: any) => x.place === place.id);
+    const pa = of(a), pb = of(b);
+    const before = [L.vibeStart(st, pa.id), L.vibeStart(st, pb.id)];
+    held(st, a.id);
+    const add = [L.vibeStart(st, pa.id) - before[0], L.vibeStart(st, pb.id) - before[1]];
+    expect(add[0] - add[1]).toBeCloseTo(T.townVibe, 5);
+  });
+  test("a snapshot counts only real settlements, never more than the wins, and never shrinks them", () => {
+    const { st, grid } = world("shield-3");
+    const p = st.places[0];
+    held(st, p.id, 3);
+    const raw = clone(st);
+    raw.party.feats = { won: 4, towns: { [p.id]: 0, nowhere: 3 } };
+    expect((L.mergeSnapshot(st, raw, grid) as any).party.feats.towns).toEqual({ [p.id]: 3 });
+    raw.party.feats.towns[p.id] = 900;
+    const f = (L.mergeSnapshot(st, raw, grid) as any).party.feats;
+    expect(f.towns[p.id]).toBeLessThanOrEqual(f.won);
+  });
+  test("a companion earns none, and a name comes from the page's settlement when it has its own", () => {
+    expect(L.titlesOf({ won: 40, towns: { p1: 40 } }, "c").some((x: string) => x.startsWith("shield:"))).toBe(false);
+    const { st } = world("shield-4");
+    const p = st.places.find((x: any) => x.kind === "town");
+    const { titleNamed } = require("../src/game/hero") as typeof import("../src/game/hero");
+    expect(titleNamed(st, `shield:${p.id}`, "en", () => "Amber Ford")).toBe("the Shield of Amber Ford");
   });
 });
 

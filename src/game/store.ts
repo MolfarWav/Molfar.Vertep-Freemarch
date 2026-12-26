@@ -5,18 +5,22 @@
 // promise, and the plain words that code already holds are shown first (the design notes sections 2 and 4).
 import { useSyncExternalStore } from "react";
 import * as L from "@/shared/land.js";
+import { forgetFirstSteps } from "@/game/first-steps";
 import * as V from "@/shared/voice.js";
 import { battleOutcome, closeBattle, openBattle } from "@/game/battle";
 import { showDice } from "@/game/dice";
 import { call, MOCK } from "@/lib/api";
 import { CATCH_UP, catchUpMinutes, parseStamp, runCatchUp } from "@/game/catch-up";
-import { currentLang, setSkin, translate as t } from "@/lib/i18n";
+import { currentLang, setSkin, translate as t, refusal } from "@/lib/i18n";
 import { moodOf, type Mood } from "@/lib/portrait";
 import { clearBarks, ensureMateCards, mates, partyAfterEncounter, partyContract, partyEvents, partyTick, recentWords } from "@/game/party";
 import { acceptQuest, designJob, openQuest, questMode } from "@/game/quest";
 import { spice } from "@/game/heart";
 import { leaveTown, town, townWalking } from "@/game/town";
 import { closeDungeon, dungeon } from "@/game/dungeon";
+import { heroSex } from "@/game/hero";
+import { tripTo, type Trip } from "@/game/trip";
+import { changesOf, snapParty, type Change } from "@/game/aftermath";
 
 export interface Words {
   v?: number;
@@ -29,13 +33,13 @@ export interface Words {
 }
 export interface Toast { id: number; text: string; place?: string }
 // `tone`: how it ended, for the colour of the outcome screen (win: a clean win, hard: won at a cost, loss, flee, calm: paid or hid)
-export interface Outcome { title: string; lines: string[]; tone?: "win" | "hard" | "loss" | "flee" | "calm"; leave?: boolean }
+export interface Outcome { title: string; lines: string[]; tone?: "win" | "hard" | "loss" | "flee" | "calm"; leave?: boolean; changes?: Change[] }
 // `wait` and `quest` are a text quest's (src/game/quest.ts): waiting for its words, then playing it; `receipt`: what the last choice did
 export interface Encounter { kind: string; t: number; phase: "choose" | "talk" | "battle" | "outcome" | "wait" | "quest"; text: string; line: string; outcome?: Outcome; talkWith?: string; toEnd: boolean; receipt?: string[]; site?: string }
 export interface TalkLine { who: "me" | "them" | "note"; text: string; by?: string; } // `by`: the companion in the party chat
 export type TalkIntent = "persuade" | "intimidate" | "deceive"; // land's TALK_INTENTS
 export interface Talk { person: string; lines: TalkLine[]; busy: boolean; exchanges: number; options?: string[]; mood?: Mood; say?: string; deals?: number; id?: string; intent?: TalkIntent; ask?: string; flirt?: boolean; gift?: { base: string; taste: string }; job?: any; offered?: boolean; vibe?: number; said?: Record<string, number>; rich?: boolean; ended?: boolean; seek?: boolean } // `vibe`: this talk's mood, -5..5 in fractions (land's `talkVibe`), `said`: the tones and topics already heard in it, `rich`: the job on offer came from a fond or charmed giver, `ended`: the person ended the talk, `seek`: "Any trouble?" is on (the player is looking for work; without it the talk is just a talk); `job`: an errand the giver asked for in this talk, `offered`: one was already made here; `options`: the model's choices for the next line; `mood`: the person's look (src/lib/portrait.ts)
-export interface Preview { x: number; y: number; minutes: number; path: number[][] }
+export interface Preview extends Trip { x: number; y: number }
 export type Phase = "boot" | "none" | "making" | "ready" | "error";
 export type SaveState = "saved" | "saving" | "error";
 interface G {
@@ -174,6 +178,8 @@ let dirty = false;
 let lastSave = 0;
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 let saving = false;
+let again = false; // a save asked for while one was running
+let run: Promise<void> | null = null;
 export function markDirty(urgent = false): void {
   dirty = true;
   if (urgent) return void saveNow();
@@ -184,8 +190,32 @@ export function markDirty(urgent = false): void {
     void saveNow();
   }, wait);
 }
-export async function saveNow(): Promise<void> {
-  if (!g.st || saving) return;
+/** Saves the world as it is now. Asked for while a save runs, it saves once more after it: that one carries an older
+ *  state. The promise ends when the state of the moment of asking is stored, or a save failed (`g.saveState`). */
+export function saveNow(): Promise<void> {
+  if (!g.st) return Promise.resolve();
+  if (saving) {
+    again = true;
+    return run ?? Promise.resolve();
+  }
+  run = saveLoop();
+  return run;
+}
+async function saveLoop(): Promise<void> {
+  do {
+    again = false;
+    await saveOnce();
+  } while (again && g.st && g.saveState !== "error");
+  run = null;
+}
+/** Before a route that works on the stored world and hands it back: false when the save failed. The stored world is then
+ *  behind the page, and its answer would take back what the party did since. */
+async function stored(): Promise<boolean> {
+  await saveNow();
+  return g.saveState !== "error";
+}
+async function saveOnce(): Promise<void> {
+  const mine = epoch;
   if (saveTimer) {
     clearTimeout(saveTimer);
     saveTimer = null;
@@ -197,6 +227,7 @@ export async function saveNow(): Promise<void> {
   try {
     const snap = JSON.parse(JSON.stringify(g.st));
     await call("PUT", `/land/saves/${SAVE_ID}/state`, { state: snap });
+    if (mine !== epoch) return; // the world was left meanwhile: nothing here belongs to the one on screen
     g.saveState = "saved";
     lastSave = Date.now();
     savedT = snap.clock.t;
@@ -204,6 +235,7 @@ export async function saveNow(): Promise<void> {
     void chronicleSoon();
     void memorySoon();
   } catch (e) {
+    if (mine !== epoch) return;
     // nothing is lost (the state is here); the clock stops until a save works
     g.saveState = "error";
     dirty = true;
@@ -360,7 +392,7 @@ function frame(ts: number): void {
   if (!st || g.phase !== "ready") return;
   let changed = false;
   if (!st.party.rest) g.fastRest = false;
-  if (st.speed > 0 && !st.pause && !st.dead && !g.encounter && g.saveState !== "error" && !townWalking() && !g.campOpen && !g.morning) {
+  if (st.speed > 0 && !st.pause && !st.dead && !g.encounter && g.saveState !== "error" && !townWalking() && !g.campOpen && !g.morning && !training && !working) { // a lesson or a stint: the server's world is on its way
     // a rest runs at the speed the player chose; only "Sleep until dawn" skips it at the top speed
     const rate = L.RULES.speeds[st.party.rest && g.fastRest ? L.RULES.speeds.length - 1 : st.speed];
     // under an open panel the world crawls: at most a fraction of the slowest speed, whatever the clock is set to
@@ -469,6 +501,7 @@ setInterval(() => {
 function catchUp(): void {
   const st = g.st;
   if (!st || g.phase !== "ready" || st.pause || g.encounter) return;
+  if (dungeon()) return stampClosed(); // nothing else runs while the party is underground (src/game/dungeon.ts)
   let stamp = null;
   try {
     stamp = parseStamp(localStorage.getItem(stampKey()));
@@ -498,14 +531,14 @@ function withCaravan(): boolean {
 export function previewTo(x: number, y: number): boolean {
   if (!g.st || g.st.pause || g.encounter) return false;
   if (withCaravan()) return false;
-  const f = L.planPath(g.st, g.grid, [x, y]);
+  const f = tripTo(g.st, g.grid, [x, y]);
   if (!f || !f.path.length) {
     g.preview = null;
     toast(f ? t("travel.here") : t("travel.cant"));
     emit();
     return false;
   }
-  g.preview = { x, y, minutes: f.minutes, path: f.path };
+  g.preview = { x, y, ...f };
   emit();
   return true;
 }
@@ -534,6 +567,7 @@ export function goTo(x: number, y: number): void {
 }
 export function goToPlace(id: string): void {
   const p = L.placeById(g.st, id);
+  g.preview = null;
   if (p) goTo(p.x, p.y);
 }
 export function stopParty(): void {
@@ -608,7 +642,7 @@ export function kitMove(m: KitMove, who = "hero"): void {
       : m.kind === "belt" ? L.beltItem(g.st, m.item, m.at, who)
         : m.kind === "discard" ? L.discardItem(g.st, m.item)
           : L.useItem(g.st, m.item, who);
-  if (!r.ok) toast(t(`hero.err.${r.error}`));
+  if (!r.ok) toast(refusal("hero.err", r.error));
   else {
     if (m.kind === "use") for (const e of r.events) toast(eventLine(e));
     onEvents(r.events);
@@ -619,31 +653,31 @@ export function kitMove(m: KitMove, who = "hero"): void {
 export function addPoint(attr: string, who = "hero"): void {
   if (!g.st || g.encounter) return;
   const r: any = L.spendPoint(g.st, attr, who);
-  if (!r.ok) toast(t(`hero.err.${r.error}`));
+  if (!r.ok) toast(refusal("hero.err", r.error));
   else markDirty(true);
   emit();
 }
+const PICK_ERRORS = ["rank", "already chosen", "bad perk", "pair unavailable"];
 // A page snapshot cannot add a perk (`mergeSnapshot`), so the pick goes through its route, on a saved world.
 export async function pickPerk(id: string, who = "hero"): Promise<void> {
   if (!g.st || g.encounter) return;
   if (who !== "hero") {
     // a companion's picks travel with the snapshot, like the rest of their sheet
     const r: any = L.choosePerk(g.st, id, who);
-    if (!r.ok) toast(["rank", "already chosen"].includes(r.error) ? t(`hero.err.${r.error}` as "hero.err.rank") : t("hero.err.failed"));
+    if (!r.ok) toast(PICK_ERRORS.includes(r.error) ? t(`hero.err.${r.error}` as "hero.err.rank") : t("hero.err.failed"));
     else markDirty(true);
     emit();
     return;
   }
   try {
-    while (saving) await new Promise((r) => setTimeout(r, 50));
-    await saveNow();
     const mine = epoch;
+    if (!(await stored()) || mine !== epoch) return;
     const r = await call<{ state: any }>("POST", `/land/saves/${SAVE_ID}/perk`, { id });
     if (mine !== epoch) return;
     g.st.party.sheet.perks = r.state.party.sheet.perks;
   } catch (e) {
     const why = e instanceof Error ? e.message : "";
-    toast(["rank", "already chosen"].includes(why) ? t(`hero.err.${why}`) : t("hero.err.failed"));
+    toast(PICK_ERRORS.includes(why) ? t(`hero.err.${why}`) : t("hero.err.failed"));
   }
   emit();
 }
@@ -667,9 +701,8 @@ export function applyWorldActive(id: string): void {
 export async function chooseFace(personId: string, face: string): Promise<boolean> {
   if (!g.st || g.encounter) return false;
   try {
-    while (saving) await new Promise((r) => setTimeout(r, 50));
-    await saveNow();
     const mine = epoch;
+    if (!(await stored()) || mine !== epoch) return false;
     await call("POST", `/land/saves/${SAVE_ID}/face`, { person: personId, face });
     if (mine !== epoch) return false;
     L.chooseLook(g.st, personId, face);
@@ -687,9 +720,8 @@ export async function learnSkill(skill: string, who = "hero"): Promise<void> {
   training = true;
   try {
     g.st.speed = 0;
-    while (saving) await new Promise((r) => setTimeout(r, 50));
-    await saveNow();
     const mine = epoch;
+    if (!(await stored()) || mine !== epoch) return;
     const r = await call<{ state: any; events?: any[] }>("POST", `/land/saves/${SAVE_ID}/train`, { skill, who });
     if (mine !== epoch) return; // the lesson stays with the world it was taken in
     g.st = r.state;
@@ -723,9 +755,8 @@ export async function doWork(job: string, ask: boolean): Promise<void> {
   emit();
   try {
     g.st.speed = 0;
-    while (saving) await new Promise((r) => setTimeout(r, 50));
-    await saveNow();
     const mine = epoch;
+    if (!(await stored()) || mine !== epoch) return;
     const r = await call<{ state: any; events?: any[] }>("POST", `/land/saves/${SAVE_ID}/work`, { job, ask });
     if (mine !== epoch) return; // the stint stays with the world it was worked in
     g.st = r.state;
@@ -757,7 +788,7 @@ export const isNight = (t: number): boolean => {
 };
 function rested(r: { ok: boolean; error?: string; events?: any[] }): void {
   if (!r.ok) {
-    toast(t(`rest.err.${r.error}`));
+    toast(refusal("rest.err", r.error));
     return void emit();
   }
   g.preview = null;
@@ -844,7 +875,7 @@ export function buyRations(n: number): string | null {
   if (!g.st || g.st.pause || g.encounter) return "paused_by_event";
   const r = L.buyRations(g.st, n);
   if (!r.ok) {
-    toast(t(`rations.err.${r.error}`));
+    toast(refusal("rations.err", r.error));
     emit();
     return r.error ?? "error";
   }
@@ -884,7 +915,7 @@ export function closeGuild(): void {
 }
 export function takeContract(id: string): void {
   const r = L.takeContract(g.st, id);
-  if (!r.ok) toast(t(`guild.err.${r.error}`));
+  if (!r.ok) toast(refusal("guild.err", r.error));
   else {
     markDirty();
     const c = g.st.guild.board.find((x: any) => x.id === id);
@@ -902,7 +933,7 @@ export function dropContract(id: string): void {
 export function settleJob(id: string, choice: "half" | "press" | "leave"): string[] {
   const r: any = L.settleContract(g.st, id, choice);
   if (!r.ok) {
-    toast(t(`guild.err.${r.error}`));
+    toast(refusal("guild.err", r.error));
     emit();
     return [];
   }
@@ -920,7 +951,7 @@ export const canTakeWork = (): boolean => {
 
 /** A rules step a screen asked for (the party's): its events are worded and saved, or its reason shown. */
 export function applyStep(r: { ok: boolean; error?: string; events?: any[] }, errKey: string): boolean {
-  if (!r.ok) toast(t(`${errKey}.${r.error}`));
+  if (!r.ok) toast(refusal(errKey, r.error));
   else {
     for (const e of r.events || []) if (e.k !== "skillup" && !LOUD.has(e.k)) toast(eventLine(e));
     onEvents(r.events || []);
@@ -947,9 +978,10 @@ export const withTimeout = <T,>(p: Promise<T>, ms: number): Promise<T> => Promis
 async function ensureCard(personId: string): Promise<void> {
   const p = L.personById(g.st, personId);
   if (!p || p.level === "card") return;
+  const mine = epoch;
   try {
     await saveNow(); // the plugin reads the stored world, and this person may be new in it
-    const mine = epoch;
+    if (mine !== epoch) return;
     const r = await withTimeout(call<{ card?: any; plain?: boolean }>("POST", `/voice/${SAVE_ID}/card`, { person: personId }), 40_000);
     if (r.card && mine === epoch) {
       g.words.people[personId] = { ...(g.words.people[personId] || {}), card: r.card };
@@ -1303,7 +1335,7 @@ export function vowText(v: any): string {
 }
 export function payVow(id: string): void {
   const r: any = L.payVow(g.st, id);
-  if (!r.ok) return void toast(t(`vow.err.${r.error}` as "vow.err.no_item"));
+  if (!r.ok) return void toast(refusal("vow.err", r.error));
   onEvents(r.events || []);
   vowNotes(id, r);
   markDirty(true);
@@ -1377,7 +1409,7 @@ export function togetherInfo(personId: string): { block: string | null; tenths: 
 }
 export function askTogether(personId: string): void {
   const r: any = L.askTogether(g.st, personId);
-  if (!r.ok) return void toast(t(`heart.err.${r.error}` as "heart.err.not_ready"));
+  if (!r.ok) return void toast(refusal("heart.err", r.error));
   showDice(r.roll);
   onEvents(r.events || []);
   const tk = g.talk;
@@ -1458,7 +1490,7 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
     tk.flirt = false;
     check = flirt ? L.flirtCheck(g.st, tk.person, tk.vibe || 0) : L.talkCheck(g.st, tk.person, intent, tk.vibe || 0, wanted);
     if (!check.ok) {
-      toast(t(`talk.persuade.err.${check.error}` as "talk.persuade.err.today"));
+      toast(refusal("talk.persuade.err", check.error));
       check = null;
     } else {
       onEvents(check.events || []);
@@ -1497,6 +1529,7 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
   let reward = "";
   let petNote = "";
   let hinted: any = null; // a flirt the voice read in the line, kept with the dice cast ahead
+  const mine = epoch;
   const giftNow = tk.gift; // the gift just given is heard once
   tk.gift = undefined;
   let bye = false; // the model took its leave in this reply (a closed flag; code adds a line when it did not)
@@ -1504,6 +1537,7 @@ export async function sendTalk(text: string, topic: string): Promise<void> {
   let landed: string | undefined; // how the line landed on this person, the model's closed word
   try {
     const r = await withTimeout(call<{ reply?: string; options?: string[]; plain?: boolean; tone?: string; land?: string; job?: any; reward?: string; pet?: string; bye?: boolean }>("POST", `/voice/${SAVE_ID}/talk`, { person: tk.person, text: said, topic, history, talk: tk.id, vibe: L.vibeWord(tk.vibe || 0), ...(check ? { check: { intent: check.intent || "persuade", band: check.band, ...(check.twist ? { twist: check.twist } : {}), ...askSaid(check) } } : {}), spice: spice(), ...(giftNow ? { gift: giftNow } : {}), ...(peek ? { hint: { band: peek.band } } : {}), ...(jobAsk ? { job: jobAsk } : {}), ...(handAsk ? { handin: handAsk } : {}), ...(tk.seek ? { seek: true } : {}), ...(patience ? { patience } : {}) }), 30_000);
+    if (mine !== epoch) return; // the same ids name other people in another world
     reply = r.reply || "";
     reward = r.reward || "";
     bye = r.bye === true;
@@ -1642,15 +1676,16 @@ function encounterPlain(): string {
   lead.name = ln;
   return s;
 }
-export function encounterOdds(): { word: string; win: number; lose: number; perks: number; foes: number } {
+export function encounterOdds(): { word: string; win: number; lose: number; perks: number; foes: number; gear: number } {
   const st = g.st;
   const ps = st.pause || { kind: g.encounter?.kind };
   const strength = ps.kind === "band" || ps.kind === "raid" ? st.band.strength : ps.strength || 4;
   const o = L.fightOdds(st, strength);
   const win = o.yesbut + o.full;
   // `perks`: what the party's battle perks and actives add to the roll; `foes`: what a pack's creatures and the
-  // party's damage against them add or take. The odds already hold both.
-  return { win, lose: o.miss, perks: L.perkFightMod(st), foes: L.foeFightMod(st), word: win > 0.65 ? t("enc.odds.good") : win > 0.35 ? t("enc.odds.even") : t("enc.odds.poor") };
+  // party's damage against them add or take, a named leader included; `gear`: the party's weapons and
+  // armour. The odds already hold them all.
+  return { win, lose: o.miss, perks: L.perkFightMod(st), foes: L.foeFightMod(st), gear: L.gearFightMod(st), word: win > 0.65 ? t("enc.odds.good") : win > 0.35 ? t("enc.odds.even") : t("enc.odds.poor") };
 }
 /** What a settled choice or fight says on the outcome screen. */
 function outcomeText(r: any, townFight = false): Outcome {
@@ -1690,8 +1725,7 @@ function outcomeText(r: any, townFight = false): Outcome {
       if (f.loot) lines.push(t("enc.loot", { n: f.loot }));
       if (f.thanks) lines.push(t("enc.thanks", { n: f.thanks }));
       if (f.fined) lines.push(t("enc.fined", { n: f.fined }));
-      else if (f.dPurse) lines.push(t("enc.lostCoins", { n: -f.dPurse }));
-      if (f.dHp < 0) lines.push(t("enc.lostHp", { n: -f.dHp }));
+      // coins and health lost are chips of their own beside the text (`changes`), counted over the whole stop
       if (f.downed) lines.push(t("enc.downed", { place: placeName(st.guild.place) }));
       // capture: the jail, and how the party got out of it
       if (f.jailed) lines.push(t(f.jailed.escaped ? "enc.escaped" : "enc.jailed", { place: placeName(f.jailed.place), n: f.jailed.days }));
@@ -1720,7 +1754,7 @@ function startFieldBattle(enc: Encounter): void {
     if (setup.foe.named) setup.foe.leaderName = L.monsterName(setup.foe.named, lang()); // a named monster
     const named = setup.foe.named ? setup.foe.leaderName : null;
     const title0 = st.pause.escort ? escortTitle(st.pause) : st.pause.town ? t(`enc.town.${L.placeById(st, st.pause.town)?.kind === "village" ? "militia" : "guards"}`, { place: placeName(st.pause.town) }) : st.pause.rob ? t(`enc.rob.${st.pause.victim}`) : st.pause.kind === "robbers" && st.pause.bounty ? t("enc.hunters") : st.pause.kind === "robbers" && st.pause.guards !== undefined ? t("enc.guards") : enc.kind === "robbers" ? t("enc.robbers") : enc.kind === "beasts" ? t(st.pause.family && st.pause.family !== "wolves" ? `enc.beasts.${st.pause.family}` : "battle.title.beasts") : enc.kind === "raid" ? t("battle.title.raid", { place: placeName(st.pause.place) }) : t("battle.title.band", { name: bandName() });
-    openBattle(setup, SAVE_ID, named ? `${named}: ${title0}` : title0);
+    openBattle(setup, SAVE_ID, named ? `${named}: ${title0}` : title0, heroSex(st));
   } catch (e) {
     console.error("freemarch: the battle did not start", e);
     toast(t("battle.failed"));
@@ -1736,14 +1770,15 @@ export function finishBattle(): void {
   const outcome = battleOutcome();
   if (!enc || !st || !outcome) return;
   const townFight = !!st.pause?.town; // a settlement's watch: a won fight breaks out of it
+  const was = snapParty(st, personName);
   const res: any = L.resolveBattle(st, g.grid, outcome, { toEnd: enc.toEnd });
   closeBattle();
   if (!res.ok) {
-    toast(t(`enc.err.${res.error}`));
+    toast(refusal("enc.err", res.error));
     return void closeEncounter();
   }
   enc.phase = "outcome";
-  enc.outcome = outcomeText(res.result, townFight);
+  enc.outcome = { ...outcomeText(res.result, townFight), changes: changesOf(was, snapParty(st, personName)) };
   showDice(res.result.fight?.jailed?.roll);
   markDirty(true);
   emit();
@@ -1774,9 +1809,10 @@ export function chooseEncounter(choice: string): void {
   }
   if (choice === "battle") return startFieldBattle(enc);
   const townFight = !!st.pause?.town;
+  const was = snapParty(st, personName);
   const res: any = L.resolve(st, g.grid, choice, { toEnd: enc.toEnd });
   if (!res.ok) {
-    toast(t(`enc.err.${res.error}`));
+    toast(refusal("enc.err", res.error));
     return void emit();
   }
   const r = res.result;
@@ -1812,7 +1848,7 @@ export function chooseEncounter(choice: string): void {
   // a flight that failed is two rolls: the run, then the fight it led to (and a capture, the escape)
   showDice(r.roll, r.fight?.roll, r.fight?.jailed?.roll);
   enc.phase = "outcome";
-  enc.outcome = outcomeText(r, townFight);
+  enc.outcome = { ...outcomeText(r, townFight), changes: changesOf(was, snapParty(st, personName)) };
   markDirty(true);
   emit();
 }
@@ -1833,9 +1869,10 @@ export async function restartAfterDeath(hero?: HeroSpec): Promise<void> {
   if (hero) {
     restarting = true;
     try {
-      while (saving) await new Promise((r) => setTimeout(r, 50));
-      await saveNow();
+      const mine = epoch;
+      if (!(await stored()) || mine !== epoch) return;
       const r = await call<{ state: any; events?: any[] }>("POST", `/land/saves/${SAVE_ID}/restart`, { hero });
+      if (mine !== epoch) return; // the world was left meanwhile; the new hero waits in it
       g.st = r.state;
       g.st.speed = 0;
       savedT = g.st.clock.t;
@@ -1866,10 +1903,11 @@ export async function restartAfterDeath(hero?: HeroSpec): Promise<void> {
 }
 /** The model's words for the hero's empty profile fields; null when the call fails or nothing comes back,
  *  and the panel keeps what it has (a hero without a profile is the plain fallback). Asked before a world exists, so it
- *  names the current or the default save id only to reach the route. */
-export async function draftHero(hero: HeroSpec, lang: string, direction = ""): Promise<Record<string, string> | null> {
+ *  names the current or the default save id only to reach the route. `now`: the road so far, when the hero is already on it
+ *  (the Profile tab's Fill empty). */
+export async function draftHero(hero: HeroSpec, lang: string, direction = "", now?: { days: number; rank: string; titles: string[] }): Promise<Record<string, string> | null> {
   try {
-    const r = await call<{ profile?: Record<string, string> }>("POST", `/voice/${SAVE_ID}/hero`, { ...hero, lang, ...(direction ? { direction } : {}) });
+    const r = await call<{ profile?: Record<string, string> }>("POST", `/voice/${SAVE_ID}/hero`, { ...hero, lang, ...(direction ? { direction } : {}), ...(now ? { now } : {}) });
     return r.profile || null;
   } catch {
     return null;
@@ -1901,6 +1939,7 @@ function adoptTerms(): void {
 // A world is one save (`saves/<id>/` on the plugins' side, where every plugin keeps its files); the index lists them.
 // Leaving a world saves it and clears the page; opening one loads it as a fresh page load would. `epoch` grows at each
 // switch, so a background answer for the world just left (its words, its chronicle) is dropped, not shown in the next.
+// The names a model makes for a new world outlive the visit: see `nameWorld`.
 let epoch = 0;
 /** The world a call was sent for: keep `worldNow()` before the call and test `stillIn(mine)` after it, so a late answer
  *  for a world left mid-call is dropped, not written into the next one. */
@@ -1970,9 +2009,7 @@ export async function leaveWorld(page: G["start"] = "list"): Promise<boolean> {
     if (town()) leaveTown();
     if (dungeon()) closeDungeon();
     g.st.speed = 0;
-    while (saving) await new Promise((r) => setTimeout(r, 50));
-    await saveNow();
-    if (g.saveState === "error") return false;
+    if (!(await stored())) return false;
     g.back = SAVE_ID;
   }
   clearWorld();
@@ -1991,9 +2028,7 @@ export async function crossBorder(to: string): Promise<void> {
   if (town()) leaveTown();
   if (dungeon()) closeDungeon();
   g.st.speed = 0;
-  while (saving) await new Promise((r) => setTimeout(r, 50));
-  await saveNow();
-  if (g.saveState === "error") return void emit();
+  if (!(await stored())) return void emit();
   const id = SAVE_ID;
   try {
     await call("POST", `/land/saves/${id}/cross`, { to });
@@ -2009,10 +2044,12 @@ export async function openWorld(id: string): Promise<void> {
   if (g.st && g.phase === "ready" && id !== SAVE_ID && !(await leaveWorld())) return;
   clearWorld();
   const mine = epoch;
+  const names = naming.get(id); // taken before the world is read, so names that land while it is read are not missed
   g.phase = "boot";
   emit();
   try {
     const w = await call<{ state: any; grid: any }>("GET", `/land/saves/${id}`);
+    if (mine !== epoch) return; // another world was opened meanwhile
     SAVE_ID = id;
     rememberWorld(id);
     g.st = w.state;
@@ -2031,6 +2068,7 @@ export async function openWorld(id: string): Promise<void> {
     if (g.st.pause) openEncounter();
     else catchUp();
     startLoop();
+    if (names) followNames(id, names, true);
   } catch (e) {
     if (mine !== epoch) return;
     g.phase = "error";
@@ -2085,6 +2123,7 @@ export async function createWorld(o: NewWorldOptions): Promise<void> {
     clearWorld();
     SAVE_ID = id;
     rememberWorld(id);
+    forgetFirstSteps(id);
     g.st = w.state;
     g.grid = w.grid;
     g.world = w.world || null;
@@ -2096,8 +2135,7 @@ export async function createWorld(o: NewWorldOptions): Promise<void> {
     startLoop();
     if (g.st.pause) openEncounter(); // only a preview stage starts at a pause
     emit();
-    void voiceWorld(o.direction);
-    void voiceRealm(o.direction);
+    nameWorld(id, o.direction);
     void listWorlds().then(emit, () => undefined);
   } catch (e) {
     g.phase = "error";
@@ -2105,43 +2143,59 @@ export async function createWorld(o: NewWorldOptions): Promise<void> {
     emit();
   }
 }
-async function voiceWorld(direction: string): Promise<void> {
+/** The model names a new world in the background: its places and people (`words`), then its kingdoms, figures and provinces
+ *  (`realm`, one call, then batches nearest the start first). The calls belong to the world, not to the page's
+ *  visit to it: a player who leaves and comes back before they are done still gets the names. */
+interface Naming { words: Promise<Words | null> | null; realm: Promise<Realm | null> | null; batches: number }
+interface Realm { world?: any; left?: number; plain?: boolean }
+const REALM_BATCHES = 12;
+const naming = new Map<string, Naming>();
+const askRealm = (id: string, body: Record<string, unknown>) => call<Realm>("POST", `/voice/${id}/realm`, body).catch(() => null);
+function nameWorld(id: string, direction: string): void {
+  const n: Naming = {
+    words: call<{ words?: Words }>("POST", `/voice/${id}/world`, { direction }).then((r) => r.words || null, () => null), // null: the plain names stay
+    realm: g.world ? askRealm(id, { direction }) : null,
+    batches: REALM_BATCHES,
+  };
+  naming.set(id, n);
+  followNames(id, n, false);
+}
+/** Puts the names on the page as they come. `again`: the world was opened anew while they were made, so the page reads what
+ *  the plugins keep now; the answer itself may be older than what the page has. */
+function followNames(id: string, n: Naming, again: boolean): void {
+  void followWords(id, n, again);
+  void followRealm(id, n, again);
+}
+async function followWords(id: string, n: Naming, again: boolean): Promise<void> {
+  if (!n.words) return;
   const mine = epoch;
-  const id = SAVE_ID;
   g.wordsPending = true;
   emit();
-  try {
-    const r = await call<{ words?: Words; plain?: boolean }>("POST", `/voice/${id}/world`, { direction });
-    if (mine === epoch && r.words) g.words = r.words;
-  } catch {
-    // the plain names stay
-  }
-  if (mine === epoch) g.wordsPending = false;
+  let words = await n.words;
+  if (words && again && mine === epoch) words = await call<Words>("GET", `/voice/${id}/words`).catch(() => null);
+  if (mine !== epoch) return; // the world was left: `openWorld` follows again
+  n.words = null;
+  if (words) g.words = words;
+  g.wordsPending = false;
   emit();
 }
-/** The model names the world's kingdoms, figures and provinces: one call, then batches of provinces nearest
- *  the start first, in the background. A failed call keeps code's names and stops the batches. */
-const REALM_BATCHES = 12;
-async function voiceRealm(direction: string): Promise<void> {
+async function followRealm(id: string, n: Naming, again: boolean): Promise<void> {
   const mine = epoch;
-  const id = SAVE_ID;
-  if (!g.world) return;
-  try {
-    let r = await call<{ world?: any; left?: number; plain?: boolean }>("POST", `/voice/${id}/realm`, { direction });
-    for (let i = 0; i < REALM_BATCHES && mine === epoch && r.world && (r.left || 0) > 0; i++) {
-      g.world = r.world;
-      emit();
-      r = await call<{ world?: any; left?: number; plain?: boolean }>("POST", `/voice/${id}/realm`, { batch: true });
-    }
-    if (mine === epoch && r.world) g.world = r.world;
-  } catch {
-    // code's names stay
+  while (n.realm) {
+    const r = await n.realm;
+    let world = r?.world;
+    if (world && again && mine === epoch) world = (await call<{ world: any }>("GET", `/land/saves/${id}/world`).catch(() => ({ world: null }))).world;
+    if (mine !== epoch) return;
+    if (world) g.world = world;
+    // a failed call keeps code's names and stops the batches
+    n.realm = r?.world && (r.left || 0) > 0 && n.batches-- > 0 ? askRealm(id, { batch: true }) : null;
+    emit();
   }
-  if (mine === epoch) emit();
 }
 /** Deletes a saved world for good (the start screen asks first). The world being played is left first. */
 export async function deleteWorld(id: string): Promise<void> {
   if (!SAVE_ID_RE.test(id)) return;
+  naming.delete(id); // a new world may take the freed id
   if (g.st && g.phase === "ready" && id === SAVE_ID) {
     clearWorld();
     g.phase = "none";
@@ -2164,4 +2218,4 @@ export async function deleteWorld(id: string): Promise<void> {
   emit();
 }
 
-if (MOCK) (window as any).__km = { game: () => g, L, saveNow };
+if (MOCK) (window as any).__km = { game: () => g, L, saveNow, openPause, openTalk, openGuild };

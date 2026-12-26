@@ -2,8 +2,8 @@
 // work is taken and dropped only at the door of the hall, as before. The pictures are in art.ts.
 import { useEffect, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
-import { canTakeWork, closeGuild, dropContract, placeName, setOutEscort, settleJob, takeContract, useGame } from "@/game/store";
-import { currentLang, translate as t } from "@/lib/i18n";
+import { canTakeWork, closeGuild, dropContract, personName, placeName, setOutEscort, settleJob, takeContract, useGame } from "@/game/store";
+import { currentLang, translate as t, refusal } from "@/lib/i18n";
 import { GameWindow } from "@/ui/GameWindow";
 import { Icon } from "@/ui/icons";
 import { REFUSED_SEAL, SEALS, boardUrl, frameUrl, noteArt, sceneArt, scrollArt } from "./art";
@@ -20,9 +20,12 @@ export function GuildWindow({ atDoor }: { atDoor: boolean }) {
   const [openId, setOpenId] = useState<string | null>(null);
   // what came of an answered refusal: the job is off the board by then
   const [outcome, setOutcome] = useState<{ kind: string; title: string; lines: string[] } | null>(null);
+  // dropping a job is asked about once, with what it breaks
+  const [dropping, setDropping] = useState(false);
   const text = useRef<HTMLDivElement>(null);
   // the unrolled scroll takes the focus, so Escape rolls it up; without scrolling past its first words
   useEffect(() => text.current?.focus({ preventScroll: true }), [openId, outcome]);
+  useEffect(() => setDropping(false), [openId]);
   const town = L.placeById(st, st.guild.place);
   const lang = currentLang();
   const world = { ...st, places: st.places.map((p: any) => ({ ...p, name: placeName(p.id) })) };
@@ -48,6 +51,7 @@ export function GuildWindow({ atDoor }: { atDoor: boolean }) {
   const under = !!chosen && st.escort?.contract === chosen.id;
   const terms = chosen && stateOf(chosen) === "unpaid" ? L.settleTerms(st, chosen) : null;
   const shown = outcome || (chosen && { kind: chosen.kind, title: placeName(chosen.target) });
+  const master = personName(st.people.find((p: any) => p.role === "guildmaster")?.id) || t("guild.master");
   const title = t("guild.title", { town: placeName(town.id) });
 
   return (
@@ -118,17 +122,20 @@ export function GuildWindow({ atDoor }: { atDoor: boolean }) {
                     <li>{t("guild.left", { n: daysLeft(chosen) })}</li>
                     {leaving && !leaving.error && <li>{t("escort.days", { n: leaving.days })}</li>}
                   </ul>
-                  {leaving?.error && <p className="gb-why">{t(`escort.err.${leaving.error}`)}</p>}
+                  {leaving?.error && <p className="gb-why">{refusal("escort.err", leaving.error)}</p>}
                   {stateOf(chosen) === "open" && canAct && full && <p className="gb-why">{t("guild.err.too_many")}</p>}
                 </>
               )}
               {!outcome && !canAct && <p className="gb-why">{t("guild.atDoor")}</p>}
+              {dropping && <p className="gb-warn" role="alert"><Icon name="loss" size={18} line /><span>{t("guild.dropCost", { who: master })}</span></p>}
               <div className="km-actions">
                 {!outcome && leaving && !under && <button type="button" className="btn cta" disabled={!!leaving.error} onClick={() => setOutEscort(chosen.id)}>{t("escort.setOut")}</button>}
                 {!outcome && !terms && !chosen.done && !under && (chosen.taken
-                  ? <button type="button" className="btn" disabled={!canAct} onClick={() => dropContract(chosen.id)}>{t("guild.drop")}</button>
+                  ? dropping
+                    ? <button type="button" className="btn danger" disabled={!canAct} onClick={() => { setDropping(false); dropContract(chosen.id); }}>{t("guild.dropSure")}</button>
+                    : <button type="button" className="btn" disabled={!canAct} onClick={() => setDropping(true)}>{t("guild.drop")}</button>
                   : <button type="button" className="btn cta" disabled={!canAct || full} onClick={() => takeContract(chosen.id)}>{t("guild.take")}</button>)}
-                <button type="button" className="btn" onClick={rollUp}>{t("guild.back")}</button>
+                <button type="button" className="btn" onClick={dropping ? () => setDropping(false) : rollUp}>{t(dropping ? "guild.keep" : "guild.back")}</button>
               </div>
             </div>
           </article>

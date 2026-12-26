@@ -31,11 +31,11 @@
 .pl-folk h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pl-folk h3 .link { min-height: 0; text-transform: none; letter-spacing: 0; }
 .pl-folk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: 8px; }
-.pl-folk li button { width: 64px; min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 6px 4px; border-radius: 10px; border: 1px solid rgba(232, 182, 90, 0.3); color: inherit; background: rgba(12, 8, 5, 0.3); font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; }
+.pl-folk li button { width: 64px; min-height: 100px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 6px 4px; border-radius: 8px; border: 1px solid rgba(232, 182, 90, 0.3); color: inherit; background: rgba(12, 8, 5, 0.3); font-size: var(--fs-s); font-weight: 600; line-height: 1.2; text-align: center; }
 .pl-folk li button.more { justify-content: center; gap: 8px; }
 .pl-folk .dots { display: flex; gap: 4px; }
 .pl-folk .dots i { width: 7px; height: 7px; border-radius: 50%; background: #f3c677; }
-.pl .km-sub { font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+.pl .km-sub { font-size: var(--fs-l); font-weight: 600; letter-spacing: 0.02em; }
 .pl-folk li button:hover { border-color: #e8b65a; background: rgba(232, 182, 90, 0.16); }
 .km-fig { flex: none; overflow: hidden; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.45)); }
 .km-pop.pl-pop { --ink: #fbf0d4; --muted: #cdbb97; color: #fbf0d4; padding: 20px; border: 0 solid transparent; border-image: url("./art/battle-ui/plate.webp") 44 fill / 20px; border-radius: 0; filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.65)); scrollbar-width: thin; scrollbar-color: rgba(232, 182, 90, 0.4) transparent; }
@@ -52,21 +52,24 @@
    proportions (384 x 147), so its leather frame is cut at 36 px of the picture and drawn 14 px wide. */
 .town-foot .btn.town-name { color: #3b2616; text-shadow: 0 1px 0 rgba(255, 244, 214, 0.6); border-image: url("./art/dock-ui/tag.webp") 36 fill / 14px; padding: 0 22px; font-weight: 700; }
 .town-foot .btn.town-name:hover { border-image-source: url("./art/dock-ui/tag.webp"); filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.5)) brightness(1.08); }
+/* on a phone the settlement's name needs the room of its icon */
+.km-mid.phone .town-foot .btn { padding: 0 12px; gap: 6px; }
+.km-mid.phone .town-foot .town-name .km-pic { display: none; }
 .town-foot .btn.town-name span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* A notice (Toasts in src/ui/App.tsx): the parchment tag with ink on it, so it reads apart from the dark wood of the dock and of
    the party's barks. A find carries its place's icon and a wood "Show" button; the line at the foot runs down while it stays. */
 .km-toast { position: relative; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 10px 14px 13px 12px; background: none; border: 0 solid transparent; border-radius: 0;
-  border-image: url("./art/dock-ui/tag.webp") 36 fill / 14px; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55)); color: #3b2616; font-family: var(--serif); font-size: 15px; line-height: 1.25; text-shadow: 0 1px 0 rgba(255, 244, 214, 0.55);
+  border-image: url("./art/dock-ui/tag.webp") 36 fill / 14px; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55)); color: #3b2616; font-family: var(--serif); font-size: var(--fs-l); line-height: 1.25; text-shadow: 0 1px 0 rgba(255, 244, 214, 0.55);
   animation: km-toast-in 220ms ease-out; }
 .km-toast-ico { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: #7a5326; overflow: hidden;
   background: radial-gradient(circle at 35% 30%, #f8ecc9, #d9bf8a); box-shadow: inset 0 0 0 1.5px rgba(90, 60, 20, 0.5), 0 1px 2px rgba(60, 36, 12, 0.4); }
 .km-toast-ico img, .km-toast-ico .km-place-art { width: 32px; height: 32px; object-fit: contain; }
-.km-toast-ico .km-emoji { font-size: 22px; line-height: 1; text-shadow: none; }
+.km-toast-ico .km-emoji { font-size: var(--fs-xl); line-height: 1; text-shadow: none; }
 .km-toast.find .km-toast-ico { box-shadow: inset 0 0 0 1.5px rgba(90, 60, 20, 0.5), 0 0 0 2px rgba(232, 182, 90, 0.75), 0 1px 3px rgba(60, 36, 12, 0.45); }
 .km-toast-text { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .km-toast.find .km-toast-text { font-weight: 700; }
-.km-toast-go { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px 0 10px; color: #fbf0d4; font: 700 12px/1 var(--sans, inherit); text-shadow: 0 1px 2px #000c;
+.km-toast-go { flex: none; display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 12px 0 10px; color: #fbf0d4; font: 700 var(--fs-s)/1 var(--sans, inherit); text-shadow: 0 1px 2px #000c;
   background: none; border: 0 solid transparent; border-image: url("./art/dock-ui/button.webp") 32 fill / 12px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); }
 .km-toast-go:hover { border-image-source: url("./art/dock-ui/button-on.webp"); }
 .km-toast-go svg { color: var(--h-guild, #fbbf24); }
@@ -84,11 +87,11 @@
 .pv-plate-open { justify-content: center; margin-top: 10px; }
 .pv-plate-open .btn.plate-btn { flex: 0 1 auto; min-width: 200px; }
 .info-popup { outline: 0; }
-.info-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.info-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; font-size: var(--fs-m); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .pv-plate-dialog .pv-plate { margin-top: 0; }
 .pv-plate h3, .pv-market h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
 .pv-market h3 .link { min-height: 0; text-transform: none; letter-spacing: 0; }
-.pv-market h4 { margin: 10px 0 4px; font-size: 14px; } /* the party's stakes (phase 7): works, shares, the plot */
+.pv-market h4 { margin: 10px 0 4px; font-size: var(--fs-m); } /* the party's stakes (phase 7): works, shares, the plot */
 .pv-plate .km-chips { margin: 6px 0; }
 .pv-att { margin: 0; font-weight: 600; }
 .pv-att-2, .pv-att-1 { color: #e07a64; }
@@ -98,13 +101,13 @@
 .pv-tier.good, .pv-goods.good { color: #8fcf7e; }
 .pv-tier.mid { color: #e3ae4c; }
 .pv-goods { margin: 4px 0 0; font-weight: 600; }
-.pv-facts { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.pv-facts { margin: 6px 0 0; padding-left: 18px; font-size: var(--fs-m); }
 .pv-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 6px; }
 .pv-qty { margin: 6px 0; }
 .pv-lots { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.pv-lots li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(232, 182, 90, 0.3); background: rgba(12, 8, 5, 0.3); }
+.pv-lots li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(232, 182, 90, 0.3); background: rgba(12, 8, 5, 0.3); }
 .pv-lots .pv-good { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.pv-lots .pv-good .km-sub { font-size: 13px; }
+.pv-lots .pv-good .km-sub { font-size: var(--fs-m); }
 .pv-lots .btn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 @media (pointer: coarse), (max-width: 767px) { .pv-lots .btn { min-height: 44px; } }
 
@@ -125,8 +128,9 @@
 .pv-mark.hungry circle { fill: #e3ae4c; }
 .pv-mark.lost circle { fill: #e07a64; }
 .pv-mark.front circle { fill: #cbbbe8; }
-.pv-mark text { fill: #1a1008; font-size: 11px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.pv-mark text { fill: #1a1008; font-size: var(--fs-s); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .pv-key { display: flex; flex-wrap: wrap; gap: 6px; }
-.km-provkey { position: absolute; left: 12px; top: 12px; z-index: 6; max-width: min(320px, calc(100% - 80px)); display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 10px; border: 1px solid var(--glass-line); background: color-mix(in srgb, var(--panel) 88%, transparent); }
-.km-mid.phone .km-provkey { top: var(--hud); }
+/* beside the companions' faces, under the hero's card; on a phone under the strip of news */
+.km-provkey { position: absolute; left: 80px; top: calc(var(--hud) + 10px); z-index: 6; max-width: min(320px, calc(100% - 80px)); display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 8px; border: 1px solid var(--glass-line); background: color-mix(in srgb, var(--panel) 88%, transparent); }
+.km-mid.phone .km-provkey { left: 8px; top: calc(var(--hud) + 52px); }
 .km-zoom .ib.km-provbtn.on { border-color: #e3ae4c; color: #e3ae4c; box-shadow: 0 0 0 2px #e3ae4c66; }

@@ -1,4 +1,5 @@
-// The field book: Creatures, People, Groups and Places. It opens as the painted book the Journal
+// Knowledge, the field book: Creatures, Groups and Places. The people have their entries here too
+// (PersonEntry), but they open from the Journal's People, so nobody is in two books. It opens as the painted book the Journal
 // uses: a bookmark per section and turning pages. Each section is a grid of cards, newest or best
 // known first; a tap opens what the party has learned. The rules and the memory write what it shows (src/game/field-book.ts
 // decides which facets are open); this page only reads, but for the player's own notes. Locked facets say so plainly instead of hiding, so the player sees
@@ -6,11 +7,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as L from "@/shared/land.js";
 import * as V from "@/shared/voice.js";
-import { SAVE_ID, bandName, game, loadMemory, noteEntry, personName, placeName, placeWords, select, useGame, wordEntry, type BookPerson } from "@/game/store";
+import { SAVE_ID, bandName, game, noteEntry, personName, placeName, placeWords, select, useGame, wordEntry, type BookPerson } from "@/game/store";
 import { usePictures } from "@/game/pictures";
 import { perkLine, perkName } from "@/game/battle";
 import {
-  armourWord, attrWord, BOOK_TEXT, bookCards, bookEntries, GROUP_LEVELS, groupCards, isUnseen, KNOWN_TALKS, markSeen, noteKey, noteOf, personCards, personLevel, PLACE_LEVELS, placeCards,
+  armourWord, attrWord, BOOK_TEXT, bookCards, bookEntries, GROUP_LEVELS, groupCards, isPersonKey, isUnseen, KNOWN_TALKS, markSeen, noteKey, noteOf, personLevel, PLACE_LEVELS, placeCards,
   resistLists, seedSeen, seenLevels, strengthWord, type Away, type BookCard, type GroupCard, type News, type Opened, type PersonCard, type PlaceCard,
 } from "@/game/field-book";
 import { currentLang, translate, useT } from "@/lib/i18n";
@@ -34,10 +35,9 @@ const figureOf = (c: BookCard): Figure => ({
   count: 1, max: 1, hp: 1, morale: 70, guard: false, braced: false, c: 0, r: 0,
 });
 
-type Tab = "creatures" | "people" | "groups" | "places";
+type Tab = "creatures" | "groups" | "places";
 const TABS: [Tab, string, IconName, string][] = [
   ["creatures", "field.creatures", "book", "field"],
-  ["people", "field.people", "people", "fb-people"],
   ["groups", "field.groups", "guild", "fb-groups"],
   ["places", "field.places", "map", "fb-places"],
 ];
@@ -48,10 +48,9 @@ export function FieldBook({ paged, onClose, start = "creatures" }: { paged: bool
   const pictures = usePictures();
   const cards = useMemo(() => bookCards(g.st), [g.st, g.st.field]);
   // read from the world as it is now: cheap, and the world changes under the open book
-  const people = personCards(g.st);
   const groups = groupCards(g.st);
   const places = placeCards(g.st);
-  const entries = bookEntries(g.st);
+  const entries = bookEntries(g.st).filter((e) => !isPersonKey(e.key));
   const levels = entries.map((e) => `${e.key}=${e.level}`).join(",");
   const key = seenKey(g.st);
   // what was new when the page opened stays marked while it is open; the dock's dot goes at once
@@ -62,14 +61,12 @@ export function FieldBook({ paged, onClose, start = "creatures" }: { paged: bool
   const [, setArt] = useState(false);
   useEffect(() => { let live = true; loadBattleArt().then((ok) => { if (live) setArt(ok); }); return () => { live = false; }; }, []);
   useEffect(() => markSeen(key, entries), [key, levels]);
-  // what the memory keeps of each person: read once when the book opens (the Journal reads it the same way)
-  useEffect(() => { void loadMemory(); }, []);
 
   const go = (next: Tab) => { setTab(next); setOpen(null); setQuery(""); };
   const fresh = (k: string, level: number) => isUnseen(seen, k, level);
   const q = query.trim().toLowerCase();
   const hit = (name: string) => !q || name.toLowerCase().includes(q);
-  const count = { creatures: cards.length, people: people.length, groups: groups.length, places: places.length }[tab];
+  const count = { creatures: cards.length, groups: groups.length, places: places.length }[tab];
   const search = !open && count >= SEARCH_FROM
     ? <input className="fb-search" type="search" value={query} placeholder={t("field.search")} aria-label={t("field.search")} onChange={(e) => setQuery(e.target.value)} />
     : undefined;
@@ -94,21 +91,6 @@ export function FieldBook({ paged, onClose, start = "creatures" }: { paged: bool
           ))}
         </div>
       </section>
-    );
-  } else if (tab === "people") {
-    const card = open ? people.find((c) => c.id === open) : undefined;
-    const shown = people.filter((c) => hit(personTitle(c)));
-    body = card ? <PersonEntry card={card} onBack={() => setOpen(null)} /> : (
-      <Grid empty={people.length === 0 ? t("field.p.empty") : ""} none={q && shown.length === 0 ? t("field.p.none") : ""}>
-        {shown.map((c) => (
-          <button key={c.id} type="button" className={`fb-card lv${Math.max(0, c.level)}${c.away ? " away" : ""}`} onClick={() => setOpen(c.id)}>
-            <PersonFace card={c} />
-            <b>{personTitle(c)}</b>
-            <span className="km-sub">{t(`field.p.level.${personLevel(c.level)}`)}</span>
-            {fresh(c.key, c.level) && <i className="fb-new">{t("field.new")}</i>}
-          </button>
-        ))}
-      </Grid>
     );
   } else if (tab === "groups") {
     const card = open ? groups.find((c) => c.id === open) : undefined;
@@ -187,11 +169,11 @@ const known = (now: string, kept: string | null | undefined): string => (now !==
 const lastName = (sec: "people" | "places", id: string): string => game().st?.field?.[sec]?.[id]?.last?.name || "?";
 const nameOfPerson = (id: string): string => known(personName(id), lastName("people", id));
 const nameOfPlace = (id: string): string => known(placeName(id), lastName("places", id));
-const personTitle = (c: PersonCard): string => known(personName(c.id), c.name);
-const placeCardName = (c: PlaceCard): string => (c.lair !== null ? translate(c.lair ? `field.pl.lair.${c.lair}` : "field.pl.lair") : c.site ? c.name || translate(`field.pl.site.${c.kind}`) : known(placeName(c.id), c.name));
+export const personTitle = (c: PersonCard): string => known(personName(c.id), c.name);
+const placeCardName = (c: PlaceCard): string => (c.boss ? translate("map.lairOf", { name: L.monsterName(c.boss, currentLang()) || "" }) : c.lair !== null ? translate(c.lair ? `field.pl.lair.${c.lair}` : "field.pl.lair") : c.site ? c.name || translate(`field.pl.site.${c.kind}`) : known(placeName(c.id), c.name));
 const kindLine = (c: PlaceCard): string => (c.lair !== null ? translate("field.pl.lair") : c.site ? translate(`field.pl.site.${c.kind}`) : L.kindName(c.kind, currentLang()));
 
-function PersonFace({ card: c, big }: { card: PersonCard; big?: boolean }) {
+export function PersonFace({ card: c, big }: { card: PersonCard; big?: boolean }) {
   const g = useGame();
   const p = L.personById(g.st, c.id);
   // one only heard of has no face yet
@@ -494,6 +476,16 @@ export function Entry({ card: c, pictures, onBack }: { card: BookCard; pictures:
         {c.skills.shown.length === 0 && c.skills.hidden === 0 && <li>{t("field.skills.none")}</li>}
         {c.skills.hidden > 0 && <li className="fb-locked">{t(c.skills.shown.length ? "field.skills.more" : "field.skills.locked")}</li>}
       </ul>
+      {c.named.length > 0 && (
+        <>
+          <h3>{t("field.named")}</h3>
+          <ul className="fb-facts">
+            {c.named.map((n) => (
+              <li key={n.id}><b>{L.monsterName(n.id, currentLang())}</b>: {t(n.won !== null ? "field.named.won" : n.lair ? "field.named.lair" : "field.named.met", { n: dayOf(n.met), w: n.won !== null ? dayOf(n.won) : 0 })}</li>
+            ))}
+          </ul>
+        </>
+      )}
       <h3>{t("field.where")}</h3>
       {s ? (
         <>

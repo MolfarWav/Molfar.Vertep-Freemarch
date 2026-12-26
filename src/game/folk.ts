@@ -1,6 +1,7 @@
 // The page's side of the townsfolk: a walking figure becomes a person on the first talk, may be
 // helped with their trouble (a text quest) and, in time, asked to come along. The rules are land's.
 import * as L from "@/shared/land.js";
+import { KEEPERS } from "@/game/keepers";
 import { applyStep, closeTalk, game, markDirty, openPause, openTalk } from "@/game/store";
 
 const ERR = "folk.err";
@@ -12,20 +13,6 @@ export function talkToFolk(placeId: string, key: string, kind: string, fig?: str
   markDirty();
   openTalk(r.id);
 }
-// The trade of the buildings that have a keeper: a person made at the door the first time and the same one
-// after. The key carries the building's kind and its number among that kind in the quarter, with a hyphen so that
-// `meetFolk` never drops a keeper to make room for a passer-by.
-export const KEEPERS: Record<string, string> = {
-  smithy: "smith", inn: "innkeeper", tavern: "innkeeper", chapel: "priest", shrine: "priest",
-  markethall: "merchant", storehouse: "merchant", tailor: "merchant", butcher: "merchant", tannery: "merchant",
-  // the crafts and the offices: a shop where the trade has one (`SHOPS` of land), else a person to talk to
-  bakery: "baker", alchemist: "herbalist", potter: "potter", dyer: "dyer", scribe: "scribe",
-  temple: "priest", monastery: "priest", townhall: "elder", manor: "noble", barracks: "soldier", keep: "soldier", tower: "guard",
-  lighthouse: "guard", stonemason: "porter", boathouse: "porter", workshop: "man", bathhouse: "woman",
-  windmill: "farmer", mill: "farmer", greenhouse: "farmer",
-};
-/** The houses where a household lives: a knock at the door makes the family's speaker the first time and the same one after. */
-export const HOMES = new Set(["house", "cottage", "farmhouse"]);
 export function knock(placeId: string, quarter: string, plan: { buildings: any[] }, b: any): void {
   const n = Math.max(0, plan.buildings.filter((x) => x.kind === b.kind).indexOf(b));
   // no hyphen in the key: a household is a passer-by of the settlement's forty, and the oldest unhelped one makes room

@@ -1,0 +1,126 @@
+{
+  "id": "the-pilgrim-who-fell",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The pilgrim in the ditch", "uk": "Прочанин у рові" },
+  "asker": { "en": "The eldest of a band of pilgrims", "uk": "Найстарша з гурту прочан" },
+  "trouble": {
+    "en": "One of ours fell by the road an hour ago, burning and babbling. It's the plague, I'm sure of it. We want to go on, but we can't leave him lying alone. Stay with him, or tell us it isn't the plague. We'll pay what we can.",
+    "uk": "Один із наших годину тому впав край дороги, весь горить і марить. Це чума, я певна. Ми хочемо йти далі, але й покинути його самого не можемо. Посидьте з ним або скажіть, що це не чума. Заплатимо, скільки зможемо."
+  },
+  "truth": {
+    "en": "He ate berries from a hedge the locals know to avoid. The herb woman who could help won't come, because at the last well the pilgrims called her a witch and threw a crust at her goat.",
+    "uk": "Він наївся ягід із живоплоту, якого місцеві стережуться. Знахарка, що могла б допомогти, не прийде: біля попередньої криниці прочани обізвали її відьмою й жбурнули окрайцем у її козу."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The pilgrims stand well back on the road with their staffs, cloths over their mouths. In the ditch lies a man, flushed and hot, laughing at the sky and trying to catch something in the air that isn't there. The eldest says it again: plague, surely. They want to go on, and are ashamed of it.",
+        "uk": "Прочани з палицями стоять на дорозі якомога далі, позатулявши роти хустками. У рові лежить чоловік, червоний і гарячий, сміється до неба й ловить у повітрі те, чого там нема. Найстарша повторює: це чума, напевно. Вони хочуть іти далі й соромляться цього."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the sick man over", "uk": "Оглянути хворого" },
+          "approach": "healing", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "No swellings, no spots. His eyes are black almost to the rim, his mouth is dry, and his lips are stained dark purple. Plague doesn't stain your lips.", "uk": "Ні пухлин, ні плям. Зіниці майже на все око, рот сухий, а губи в темно-фіолетових плямах. Від чуми губи не фарбуються." },
+          "bad": { "en": "He grabs your wrist with surprising strength and tells you a long secret about clouds. You come away scratched and none the wiser.", "uk": "Він хапає вас за зап'ясток із несподіваною силою й розповідає довгу таємницю про хмари. Ви відходите подряпані й нічого не дізнавшись." }
+        },
+        {
+          "label": { "en": "Ask the pilgrims what he ate and drank", "uk": "Розпитати прочан, що він їв і пив" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The same bread as everyone, the same water. Only, somebody remembers, he went off alone to the hedge back there, to pray, he said, and came back chewing.", "uk": "Той самий хліб, що й усі, та сама вода. Тільки, пригадує хтось, він сам ходив до живоплоту позаду, помолитися, казав, а повернувся, щось жуючи." },
+          "bad": { "en": "They hear blame in the question and start arguing among themselves over who sat next to him.", "uk": "Вони чують у запитанні докір і починають сперечатися, хто сидів поруч із ним." }
+        },
+        { "label": { "en": "Leave them on the road", "uk": "Лишити їх на дорозі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A little way back the road runs past a thick hedge hung with shiny black berries, a pilgrim's crust lying under it. A goatherd boy sits on the bank and eyes the pilgrims with open dislike. Everyone here knows not to touch those, he says. For a sick one you'd want the herb woman by the old well. Only she won't come. Not for them.",
+        "uk": "Трохи позаду дорога йде повз густий живопліт у блискучих чорних ягодах, а під ним лежить прочанський окраєць. На узбіччі сидить хлопчина-козопас і дивиться на прочан без приязні. Тут усі знають, що цього не можна чіпати, каже він. До хворого треба кликати знахарку від старої криниці. Тільки вона не прийде. Не до них."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the hedge for what he ate", "uk": "Пошукати в живоплоті, що він з'їв" },
+          "approach": "herbalism", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "Black berries each set in a green star, and a few twigs stripped bare at a man's height. Nightshade. Bad, but not plague, and it can be helped by someone who knows how.", "uk": "Чорні ягоди в зелених зірочках і кілька гілочок, обірваних на висоті людського зросту. Красавка. Погано, але не чума, і хто знає як, той допоможе." },
+          "bad": { "en": "You find a great many black berries and no way to tell which ones. The goatherd watches you with pity.", "uk": "Ви знаходите безліч чорних ягід і жодного способу розрізнити, які з них ті. Козопас дивиться на вас із жалем." }
+        },
+        {
+          "label": { "en": "Give the boy a coin for the story", "uk": "Дати хлопцеві монету за розповідь" },
+          "stake": "coins", "gives": "lead",
+          "good": { "en": "At the last well, he says, these same pilgrims called her a witch for her bundles of herbs, and one of them threw a crust at her goat. She heard every word.", "uk": "Біля попередньої криниці, каже він, оці самі прочани обізвали її відьмою через її пучки трав, а один ще й жбурнув окрайцем у її козу. Вона чула кожне слово." }
+        },
+        {
+          "label": { "en": "Keep the sick man cool and still", "uk": "Тримати хворого в прохолоді й спокої" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "Off the road, with a wet cloth and a firm hand, he stops thrashing. He still talks to things that aren't there, but more politely.", "uk": "Подалі від дороги, з мокрою ганчіркою й твердою рукою, він перестає метатися. І далі говорить із тим, чого нема, але вже чемніше." },
+          "bad": { "en": "He fights the cloth, the water and you, and lands a fist on your ear before he tires.", "uk": "Він воює з ганчіркою, з водою і з вами й, перш ніж утомитися, влучає вам кулаком у вухо." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The herb woman's hut stands by the old well, with goats on the shed roof. She is at her door before you knock. “Your praying friends?” she says. “They've already told me what I am.” The door stays half shut. Behind her, bunches of herbs hang from every beam.",
+        "uk": "Хатина знахарки стоїть біля старої криниці, а на даху повітки стоять кози. Вона вже на порозі, перш ніж ви встигаєте постукати. «Ваші богомільні друзі?» каже вона. «Вони мені вже пояснили, хто я така». Двері лишаються напівпричинені. За її спиною з кожного сволока звисають пучки трав."
+      },
+      "options": [
+        {
+          "label": { "en": "Fetch the eldest pilgrim to say sorry", "uk": "Привести найстаршу прочанку, щоб перепросила" },
+          "approach": "leadership", "stake": "time", "gives": "ally", "risks": "rift",
+          "good": { "en": "The eldest comes, stiff as her staff, and says it at the gate. The herb woman listens with her arms folded, and then unfolds them.", "uk": "Найстарша приходить, пряма, як її палиця, і каже це біля воріт. Знахарка слухає, схрестивши руки, а тоді їх опускає." },
+          "bad": { "en": "The eldest says she'd sooner pray than beg a witch, and goes back to the road. The herb woman heard that too.", "uk": "Найстарша каже, що краще молитиметься, ніж проситиме відьму, і вертається на дорогу. Знахарка й це почула." }
+        },
+        {
+          "label": { "en": "Ask her what to do, and do it yourselves", "uk": "Спитати, що робити, і зробити самим" },
+          "approach": "healing", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "Through the half-shut door she tells you what to brew, how strong, and how to get it into a man who fights the cup. She doesn't say it kindly, but she says it all.", "uk": "Крізь напівпричинені двері вона пояснює, що заварити, якої міцності й як улити це в чоловіка, що б'ється з кухлем. Каже неласкаво, але все до ладу." },
+          "bad": { "en": "She tells you, and you forget the middle of it on the way back. Your scalded fingers remember the end.", "uk": "Вона розповідає, а ви дорогою назад забуваєте середину. Обпечені пальці пам'ятають кінець." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "By evening the sick man still raves, but more quietly. The pilgrims have packed their bundles and stand on the road, wanting to be gone before dark and not quite able to go. The eldest looks from the ditch to you and back again.",
+        "uk": "Надвечір хворий і далі марить, але тихіше. Прочани спакували клунки й стоять на дорозі: хочуть рушити ще до темряви й ніяк не зважаться. Найстарша переводить погляд із рову на вас і назад."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell them plainly it isn't the plague", "uk": "Прямо сказати, що це не чума" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "You show them the stained lips and the hedge. Some believe you and some only want to; either way the cloths come down from their mouths.", "uk": "Ви показуєте їм забарвлені губи й живопліт. Дехто вірить, дехто лише хоче повірити, та хустки однаково сповзають із ротів." }
+        },
+        {
+          "label": { "en": "Carry him towards the herb woman's hut", "uk": "Понести його до хатини знахарки" },
+          "approach": "survival", "stake": "wound", "gives": "inside", "risks": "tired",
+          "good": { "en": "On a blanket slung between two staffs he travels most of the way singing. The pilgrims lent the staffs, which is a start.", "uk": "На ковдрі, підвішеній між двома палицями, він майже всю дорогу співає. Палиці позичили прочани, а це вже щось." },
+          "bad": { "en": "The blanket tears halfway and he rolls into a bed of nettles, still singing. You nearly follow him.", "uk": "Посеред дороги ковдра рветься, і він скочується в кропиву, не перестаючи співати. Ви ледь не летите слідом." }
+        },
+        {
+          "label": { "en": "Shame them into waiting", "uk": "Присоромити їх, щоб почекали" },
+          "approach": "intimidation", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "You ask what they pray for, then, if not for this. Nobody answers, and the bundles go back on the ground.", "uk": "Ви питаєте, за що ж тоді вони моляться, як не за таке. Ніхто не відповідає, і клунки знову опускаються на землю." },
+          "bad": { "en": "They take offence as one, and the eldest says strangers have no business telling them. They stay, but sulking.", "uk": "Вони ображаються всі разом, і найстарша каже, що чужим тут не вказувати. Лишаються, але надуті." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Dusk. The herb woman has come with her bag as far as the bend in the road, and stopped there, ten paces from the pilgrims. She won't go nearer, and they won't go nearer her. Between them, in the ditch or on a blanket beside it, the sick man laughs softly at nothing. Whatever is done for him has to be done tonight.",
+      "uk": "Смеркає. Знахарка з торбою дійшла до повороту дороги й спинилася там, за десять кроків від прочан. Ближче вона не піде, і вони до неї не підійдуть. Між ними, у рові чи на ковдрі поруч, хворий тихо сміється з нічого. Що б для нього не робили, робити треба цієї ночі."
+    },
+    "options": [
+      { "label": { "en": "Bring the herb woman and the pilgrims to his side", "uk": "Звести знахарку й прочан біля хворого" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Carry him to her and let the pilgrims go on", "uk": "Віднести його до неї, а прочанам дати піти" }, "kind": "safe" },
+      { "label": { "en": "Sell the frightened pilgrims a plague cure", "uk": "Продати переляканим прочанам ліки від чуми" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The eldest walks the ten paces first, and it costs her more than any pilgrimage. The herb woman kneels by the sick man, the pilgrims hold the lamp and the cup, and by midnight he is asleep and merely snoring. In the morning the pilgrims pay you and, after a long silence, pay her too.", "uk": "Найстарша першою проходить ті десять кроків, і це коштує їй більше за будь-яку прощу. Знахарка стає на коліна біля хворого, прочани тримають каганець і кухоль, і до півночі він уже спить і тільки хропе. Вранці прочани платять вам, а після довгої мовчанки й їй." },
+    "part": { "en": "The sick man spends the night at the herb woman's hut and will live, she says, though he'll be sorry for a day or two. The pilgrims go on before dawn with lighter bundles and heavier consciences, leaving you a little for your trouble.", "uk": "Хворий ночує в хатині знахарки й житиме, каже вона, хоч день-другий гірко шкодуватиме. Прочани рушають ще до світанку з легшими клунками й важчим сумлінням і лишають вам трохи за клопіт." },
+    "fail": { "en": "The pilgrims and the herb woman tell each other exactly what they think, and she goes home with her bag. The sick man sweats it out by morning, weak but alive, and the pilgrims, sure it was their prayers, pay nobody.", "uk": "Прочани й знахарка кажуть одне одному все, що думають, і вона йде додому зі своєю торбою. До ранку хворий сам перехворює, кволий, але живий, а прочани, певні, що то їхні молитви, нікому не платять." },
+    "dark": { "en": "They pay all they have for a cup of ditch water with a leaf in it and pour it into him, blessing you. The herb woman watches from the bend, spits, and once they are gone takes him home herself. Nobody along this road will speak to you after that.", "uk": "Вони віддають усе, що мають, за кухоль рівчакової води з листочком, вливають її в хворого й благословляють вас. Знахарка дивиться з-за повороту, спльовує, а коли вони йдуть, сама забирає його до себе. Ніхто на цій дорозі після цього з вами не говоритиме." },
+    "refused": { "en": "As you pass the bend, the pilgrims are still arguing about who ought to stay. Somebody is praying very loudly.", "uk": "Коли ви минаєте поворот, прочани досі сперечаються, кому лишитися. Хтось дуже голосно молиться." }
+  }
+}

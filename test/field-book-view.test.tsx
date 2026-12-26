@@ -8,6 +8,7 @@ import { bookCards, groupCards, personCards, placeCards } from "@/game/field-boo
 import { strings } from "@/lib/strings";
 import { Entry, FieldBook, GroupEntry, PersonEntry, PlaceEntry } from "@/ui/book/FieldBook";
 import { Dock } from "@/ui/Hud";
+import { PeopleTab } from "@/ui/Panels";
 
 describe("the field book page", () => {
   const { state, grid } = L.newWorld({ seed: "field-book-view" });
@@ -46,7 +47,7 @@ describe("the field book page", () => {
 
   test("the book has a bookmark for each section, and each section says when it is empty", () => {
     const html = renderToStaticMarkup(<FieldBook paged={false} />);
-    for (const k of ["field.creatures", "field.people", "field.groups", "field.places"]) expect(html).toContain(en[k]);
+    for (const k of ["field.creatures", "field.groups", "field.places"]) expect(html).toContain(en[k]);
     expect(renderToStaticMarkup(<FieldBook paged={false} start="groups" />)).toContain(en["field.g.guild"]);
   });
 
@@ -101,8 +102,8 @@ describe("the field book page", () => {
     expect(ph).toContain("<s>");
     expect(ph).toContain(en["field.news.wrong"].replace("{n}", "4"));
     expect(ph).not.toContain(st.places.find((p: any) => p.id === "p1").name === home.name ? "\u0000" : "p1");
-    // the grids draw them too
-    expect(renderToStaticMarkup(<FieldBook paged={false} start="people" />)).toContain("Osyp Reed");
+    // the Journal's People lists the one left behind: Knowledge has no people of its own
+    expect(renderToStaticMarkup(<PeopleTab paged={false} />)).toContain("Osyp Reed");
     delete st.field.news;
     delete st.field.people.t900;
   });

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
 import { game as getGame, placeName, previewTo, setOutEscort, useGame } from "@/game/store";
 import { robOnRoad, talkOnRoad } from "@/game/folk";
-import { translate as t } from "@/lib/i18n";
+import { translate as t, refusal } from "@/lib/i18n";
 import { FOE, LevelTag, MiniStack, useFoeMinis, type Mini } from "@/ui/MapMinis";
 import { FoeToken, GLYPHS, MapToken } from "@/ui/MapToken";
 import { escortTerms } from "@/ui/Escort";
@@ -260,7 +260,7 @@ export function MoverChip({ id, onClose }: { id: string; onClose: () => void }) 
   // a caravan beside the party may want guards: the terms stand in the chip before the button is pressed, and
   // of the reasons against it only two are the caravan's own words
   const offer: any = f.kind === "caravan" && !block && !f.escorted ? L.escortOffer(st, grid, f.id) : null;
-  const note = !offer ? "" : !offer.error ? escortTerms(offer) : ["no_need", "ill_name"].includes(offer.error) ? t(`escort.err.${offer.error}`) : "";
+  const note = !offer ? "" : !offer.error ? escortTerms(offer) : ["no_need", "ill_name"].includes(offer.error) ? refusal("escort.err", offer.error) : "";
   return (
     <div className={`km-gochip km-moverchip${note ? " km-hire" : ""}`} data-map-ctl>
       <span className="km-moverwho">{who(st, f)}</span>

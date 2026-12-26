@@ -9,12 +9,15 @@ import { useBarks } from "@/game/party";
 import { useHaul, type HaulPop } from "@/game/haul";
 import type { HaulRow } from "@/lib/haul";
 import { usePictures } from "@/game/pictures";
+import { titleNamed } from "@/game/hero";
+import { game, placeName } from "@/game/store";
 import { currentLang, useT } from "@/lib/i18n";
 import { Face } from "@/ui/Hud";
 import { Icon } from "@/ui/icons";
 import { ItemArt } from "@/ui/hero/art";
 import { itemTitle } from "@/ui/hero/Doll";
 
+const heroTitleName = (id: string, lang: "en" | "uk"): string => titleNamed(game().st, id, lang, placeName);
 // One row of a notice: a picture, the sign and count (or a star for something earned), the words.
 function haulRow(r: HaulRow, t: ReturnType<typeof useT>): { ico: ReactNode; mark: string; up: boolean; what: string; why?: string } {
   const lang = currentLang();
@@ -29,7 +32,7 @@ function haulRow(r: HaulRow, t: ReturnType<typeof useT>): { ico: ReactNode; mark
     case "level": return { ico: <Icon name="hero" size={18} line />, mark: "\u2605", up: true, what: t("haul.level", { n: r.level }), why: pts(r.points) };
     case "skill": return { ico: <Icon name="book" size={18} line />, mark: "\u2605", up: true, what: t("haul.skill", { skill: sk(r.skill), n: r.rank }) };
     case "perk": return { ico: <Icon name="sheet" size={18} line />, mark: "\u2605", up: true, what: t("haul.perk", { skill: sk(r.skill), n: r.rank }) };
-    case "title": return { ico: <Icon name="quill" size={18} line />, mark: "\u2605", up: true, what: t("haul.title", { name: L.titleName(r.id, lang) }) };
+    case "title": return { ico: <Icon name="quill" size={18} line />, mark: "\u2605", up: true, what: t("haul.title", { name: heroTitleName(r.id, lang) }) };
     case "fame": return { ico: <Icon name="people" size={18} line />, mark: "\u2605", up: true, what: t("haul.fame", { tier: t(`fame.tier.${r.tier}`) }) };
   }
 }

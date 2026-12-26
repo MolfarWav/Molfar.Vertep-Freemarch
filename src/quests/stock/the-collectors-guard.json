@@ -1,0 +1,186 @@
+{
+  "id": "the-collectors-guard",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "A guard for the collector", "uk": "Варта для збирача" },
+  "asker": { "en": "A rent collector on his strongbox", "uk": "Збирач чиншу на своїй скрині" },
+  "trouble": {
+    "en": "I have the rent of three villages in this box and a wood to cross before the manor. They have whispered all week, and today nobody looked me in the eye. Walk beside my cart as far as the manor gate. I pay, and I pay well.",
+    "uk": "У цій скрині чинш із трьох сіл, а до панського двору ще через ліс. Цілий тиждень вони шепотілися, а сьогодні ніхто не глянув мені в очі. Ідіть обіч мого воза аж до брами. Я плачу, і плачу щедро."
+  },
+  "truth": {
+    "en": "He takes twice the lord's rent, keeps half and writes no receipts. The villages are not robbers: they want only receipts, which would show the lord what they really paid.",
+    "uk": "Він бере вдвічі більше, ніж належить панові, половину лишає собі й розписок не пише. Села не збираються грабувати: їм потрібні тільки розписки, з яких пан побачив би, скільки вони насправді платять."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The collector has chained the strongbox to his cart and sits on it as well, like a hen on eggs. The rent of three villages, he says, a wood to cross before the manor, and whispering in every yard all week. One of his hands is on the box, the other on a cudgel he plainly does not know how to hold.",
+        "uk": "Збирач прикував скриню ланцюгом до воза, та ще й сам на ній сидить, наче квочка на яйцях. Чинш із трьох сіл, каже він, попереду ліс, а по дворах цілий тиждень шепочуться. Одна рука в нього на скрині, друга на кийку, якого він явно не вміє тримати."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk ahead and look over the wood road", "uk": "Піти вперед і роздивитися лісову дорогу" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Fresh tracks at the narrow place: clogs and bare feet, a great many, and the marks of pitchforks rested on their prongs. Robbers seldom come in clogs.", "uk": "Біля вузького місця свіжі сліди: дерев'янки й босі ноги, дуже багато, і відбитки вил, поставлених на зубці. Розбійники рідко ходять у дерев'янках." },
+          "bad": { "en": "The wood road winds and winds. By the time you are back, the collector is sure you went to strike a bargain with the robbers.", "uk": "Лісова дорога петляє й петляє. Коли ви вертаєтеся, збирач уже певен, що ви ходили домовлятися з розбійниками." }
+        },
+        {
+          "label": { "en": "Ask him how much he is carrying", "uk": "Спитати, скільки він везе" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“The usual rent,” he says, too fast. The box is far too heavy for the usual rent, and even the horse seems to know it.", "uk": "«Звичайний чинш», каже він, надто швидко. Для звичайного чиншу скриня заважка, і навіть кінь, здається, про це знає." },
+          "bad": { "en": "He throws his coat over the box and asks whose guards you are, exactly. From then on he watches your hands.", "uk": "Він накидає на скриню кожуха й питає, чия ви, власне, охорона. Відтоді він не зводить очей із ваших рук." }
+        },
+        { "label": { "en": "Tell him to hire the lord's own men", "uk": "Порадити йому найняти панських гайдуків" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Past the last village an old woman steps into the road with a tally stick and a stub of chalk. A receipt, master collector, she says, only a scrap with a mark on it, nothing more. He hisses that this is how it always starts, and tells you to get her out of the way.",
+        "uk": "За останнім селом на дорогу виходить бабця з биркою й огризком крейди. Розписочку, пане збирачу, каже вона, хоч клаптик із позначкою, більше нічого. Він сичить, що отак воно завжди й починається, і велить вам прибрати її з дороги."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the notches on her tally stick", "uk": "Прочитати зарубки на її бирці" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "Two notches for every hearth, though the lord's rent was always one. She cut them herself as she paid, and it is the only writing she knows.", "uk": "На кожен двір по дві зарубки, хоча панський чинш завжди був по одній. Вона сама нарізала їх, коли платила, і іншого письма не знає." },
+          "bad": { "en": "The notches run together like a fence in fog. She takes the stick back and says young people can read nothing these days.", "uk": "Зарубки зливаються, як тин у тумані. Бабця забирає бирку й каже, що нинішня молодь нічого не вміє прочитати." }
+        },
+        {
+          "label": { "en": "Lead her aside, gently, as he asks", "uk": "Відвести її вбік, лагідно, як він велить" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "She goes, leaning on your arm, and the cart rolls by. The collector breathes again. She looks back, but at you, not at him.", "uk": "Вона йде, спираючись на вашу руку, і віз проїжджає. Збирач переводить подих. Бабця озирається, але дивиться на вас, а не на нього." },
+          "bad": { "en": "She sits down in the road and will not be shifted. A boy runs off towards the wood as fast as his legs will go.", "uk": "Вона сідає просто на дорогу, і зрушити її годі. Якийсь хлопчак щодуху біжить до лісу." }
+        },
+        {
+          "label": { "en": "Give her a coin and a kind word", "uk": "Дати їй монету й добре слово" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "She bites the coin and says it is not a receipt. Then she whispers that the men will be at the fallen tree, and they mean you no harm.", "uk": "Вона надкушує монету й каже, що це не розписка. А тоді шепоче, що чоловіки чекатимуть біля поваленого дерева й вам зла не бажають." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the narrow place a fresh-cut tree lies across the road. Behind it stand men of the three villages with flails and pitchforks, a broad smith in front. “We want no money,” he calls. “Only paper.” The collector tugs at your sleeve and whispers that now is the time to earn your pay.",
+        "uk": "У вузькому місці дорогу перегородило щойно зрубане дерево. За ним стоять чоловіки з трьох сіл із ціпами й вилами, попереду плечистий коваль. «Грошей нам не треба», гукає він. «Тільки папір». Збирач смикає вас за рукав і шепоче, що саме час відробити платню."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk to the smith across the trunk", "uk": "Поговорити з ковалем через стовбур" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "The smith climbs onto the trunk to hear you better. Receipts, he says, so that when the lord asks why the villages are poor, they have something to show him.", "uk": "Коваль вилазить на стовбур, щоб краще чути. Розписки, каже, щоб коли пан спитає, чого села бідні, було що йому показати." },
+          "bad": { "en": "Someone behind the smith shouts that you are the collector's hired fists. A clod sails over the trunk and the talking stops.", "uk": "Хтось за ковалем кричить, що ви найняті кулаки збирача. Через стовбур летить грудка землі, і розмові кінець." }
+        },
+        {
+          "label": { "en": "Ask the collector to write receipts here and now", "uk": "Попросити збирача написати розписки тут і зараз" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He has no ink, he says, no paper, no time, and his hand aches. He says it all in one breath and turns very red.", "uk": "У нього, каже, нема ні чорнила, ні паперу, ні часу, і рука болить. Усе це він випалює одним духом і густо червоніє." }
+        },
+        {
+          "label": { "en": "Haul the tree off the road while they watch", "uk": "Відтягти дерево з дороги в них на очах" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "You pick the thin end and the right moment. The tree swings off the road before the men make up their minds whether to stop you.", "uk": "Ви берете за тонкий кінець і вибираєте слушну мить. Дерево з'їжджає з дороги раніше, ніж чоловіки вирішують, чи вас зупиняти." },
+          "bad": { "en": "The trunk rolls back onto your foot. The men laugh. The collector does not.", "uk": "Стовбур котиться назад вам на ногу. Чоловіки регочуть. Збирачеві не до сміху." }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "The smith lets you over the trunk and lays three tally sticks on it, one from each village. Every one shows two notches to a hearth. The lord's rent was always one, he says, and his grandfather's stick says the same. The collector watches from the cart and does not get down.",
+        "uk": "Коваль пускає вас через стовбур і кладе на нього три бирки, з кожного села по одній. На всіх по дві зарубки на двір. Панський чинш завжди був по одній, каже він, і дідова бирка каже те саме. Збирач дивиться з воза й не злазить."
+      },
+      "options": [
+        {
+          "label": { "en": "Set the sticks against the grandfather's", "uk": "Звірити бирки з дідовою" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The same wood, the same knife, half the notches. The smith swears the lord has never asked for more.", "uk": "Те саме дерево, той самий ніж, а зарубок удвічі менше. Коваль божиться, що пан ніколи більше не просив." },
+          "bad": { "en": "The sticks all look alike to you, and you say so. The smith takes them back, sorry he bothered.", "uk": "Бирки здаються вам однаковими, і ви так і кажете. Коваль забирає їх і шкодує, що зв'язався." }
+        },
+        {
+          "label": { "en": "Promise him the box is opened in front of you", "uk": "Пообіцяти, що скриню відкриють при вас" },
+          "stake": "standing", "gives": "deal",
+          "good": { "en": "The smith nods and the flails come down. They will follow the cart at a distance, he says, like a wedding.", "uk": "Коваль киває, і ціпи опускаються. Вони йтимуть за возом віддалік, каже він, як за весіллям." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "While the men argue among themselves, the collector pulls you down beside the wheel. A share, he whispers, a fair share, if you only see the cart through and do not listen. His breath smells of fear and onions, and his purse is already in his hand.",
+        "uk": "Поки чоловіки сперечаються між собою, збирач тягне вас присісти біля колеса. Частку, шепоче він, чесну частку, якщо ви просто проведете воза й не слухатимете. Від нього тхне страхом і цибулею, а гаманець уже в руці."
+      },
+      "options": [
+        {
+          "label": { "en": "Pretend to take it and keep him talking", "uk": "Удати, що берете, і розговорити його" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "Cheered, he boasts: the villages pay double, the lord gets half, and nobody can read a receipt that was never written.", "uk": "Підбадьорений, він хизується: села платять удвічі, пан отримує половину, а розписки, якої не писали, ніхто й не прочитає." },
+          "bad": { "en": "You reach for the purse a little too eagerly. He snatches it back and decides you are worse than the smith.", "uk": "Ви тягнетеся до гаманця трохи запопадливо. Він висмикує його й вирішує, що ви гірші за коваля." }
+        },
+        {
+          "label": { "en": "Push the purse back and say nothing", "uk": "Відсунути гаманець і нічого не казати" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He stares at you, puts the purse away and goes very quiet. He has not met guards like you before.", "uk": "Він витріщається на вас, ховає гаманець і зовсім затихає. Таких охоронців він ще не бачив." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the end the cart stands in a clearing by the road, the villagers on one side, the collector on the other. Somebody jerks the chain and the box falls open in the grass. Two purses: one tied with the lord's cord, and one fatter, with no cord at all. Nobody moves.",
+        "uk": "Зрештою віз стоїть на галявині край дороги: з одного боку селяни, з другого збирач. Хтось смикає ланцюг, і скриня розкривається в траві. Два гаманці: один перев'язаний панським шнурком, другий товщий і без жодного шнурка. Ніхто не ворушиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Count both purses in front of everyone", "uk": "Перелічити обидва гаманці при всіх" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "The purse with no cord holds exactly as much as the lord's. The smith says nothing, and it is louder than shouting.", "uk": "У гаманці без шнурка рівно стільки, скільки в панському. Коваль мовчить, і це гучніше за крик." },
+          "bad": { "en": "Coins roll into the grass, hands go after them, and you lose count twice.", "uk": "Монети котяться в траву, за ними тягнуться руки, і ви двічі збиваєтеся з ліку." }
+        },
+        {
+          "label": { "en": "Keep the collector from bolting", "uk": "Не дати збирачеві втекти" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "He gets three steps towards the trees and finds you in his way. He sits down on the lid of the box like a burst bladder.", "uk": "Він устигає ступити три кроки до дерев і бачить вас у себе на дорозі. Сідає на віко скрині, мов проколений міхур." },
+          "bad": { "en": "He runs, you catch him, and the brambles catch you both. You come back scratched, holding him by the collar.", "uk": "Він тікає, ви його ловите, а ожина ловить вас обох. Вертаєтеся подряпані й тримаєте його за комір." }
+        },
+        {
+          "label": { "en": "Ask the smith to send for ink and paper", "uk": "Попросити коваля послати по чорнило й папір" },
+          "needs": "ally", "stake": "time", "gives": "opened",
+          "good": { "en": "A boy runs to the nearest village and comes back with an inkpot and a sheaf of old paper from the chapel.", "uk": "Хлопчак біжить до найближчого села й вертається з чорнильницею та стосиком старого паперу з каплиці." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The two purses lie side by side on the lid, the lord's corded and the other not, and the second is as fat as the first. Somebody has fetched ink and paper from the nearest village. The villagers wait with their tally sticks; the collector waits with his eyes shut. Whatever you say now will reach the manor.",
+      "uk": "Два гаманці лежать поруч на вікові: панський перев'язаний шнурком, а другий ні, і другий такий самий товстий. Хтось уже приніс із найближчого села чорнило й папір. Селяни чекають зі своїми бирками, збирач чекає із заплющеними очима. Хоч би що ви зараз сказали, до двору це дійде."
+    },
+    "options": [
+      { "label": { "en": "Make him write a receipt for every hearth", "uk": "Змусити його написати розписку кожному дворові" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Take him, the box and the villagers to the manor", "uk": "Відвести до двору і його, і скриню, і селян" }, "kind": "safe" },
+      { "label": { "en": "Keep the second purse and blame robbers", "uk": "Забрати другий гаманець і списати все на розбійників" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He writes until his fingers are blue: a receipt for every hearth, and one more for the purse with no cord, which goes back to the villages. The smith shakes your hand like a hammer. The lord gets his rent, the villages get their paper, and you get your pay from the collector and a little more from the smith.",
+      "uk": "Він пише, доки пальці не посиніють: розписку кожному дворові й ще одну на гаманець без шнурка, який вертається селам. Коваль тисне вам руку, наче молотом. Пан отримує свій чинш, села свої папірці, а ви плату від збирача й трохи зверху від коваля."
+    },
+    "part": {
+      "en": "A whole procession reaches the manor gate: the cart, the box, the collector and the villagers with their tally sticks. What happens inside is the steward's business. The collector pays you through his teeth, and the smith slips you a little for the walk.",
+      "uk": "До панської брами доходить ціла процесія: віз, скриня, збирач і селяни з бирками. Що буде далі, то вже справа управителя. Збирач платить вам крізь зуби, а коваль тицяє ще трохи за дорогу."
+    },
+    "fail": {
+      "en": "The collector bawls “robbers!” loud enough to frighten the horse. The cart bolts, the box bounces off, and the clearing turns into a scramble on hands and knees. When it is over, everyone is sure you were on the other side, and nobody pays you.",
+      "uk": "Збирач так репетує «розбій!», що кінь шарахається. Віз мчить геть, скриня злітає, і вся галявина рачкує в траві. Коли все вщухає, кожен певен, що ви були на чужому боці, і ніхто вам не платить."
+    },
+    "dark": {
+      "en": "You pocket the second purse and swear that robbers took it in the wood. The collector cannot say otherwise, and the villages know exactly who the robbers were. Your faces will be remembered at every gate around here.",
+      "uk": "Ви ховаєте другий гаманець і божитеся, що його забрали розбійники в лісі. Збирачеві нічого заперечити, а села чудово знають, хто ті розбійники. Ваші обличчя тут пам'ятатимуть біля кожної брами."
+    },
+    "refused": {
+      "en": "You leave him on his box. Later, on another road, you hear that he turned back halfway and went the long way round, and that somebody in a village is still cutting notches in sticks.",
+      "uk": "Ви лишаєте його на скрині. Згодом, уже на іншій дорозі, чуєте, що збирач завернув на півдорозі й поїхав в обхід, а в якомусь селі хтось і далі нарізає зарубки на бирках."
+    }
+  }
+}

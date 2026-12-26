@@ -1,0 +1,76 @@
+{
+  "id": "the-empty-alms-box",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The empty alms box", "uk": "Порожня скринька для пожертв" },
+  "asker": { "en": "A wayside shrine keeper", "uk": "Доглядач придорожньої каплички" },
+  "trouble": {
+    "en": "All day travellers drop coins in my shrine's box, I hear them clink. By evening it is empty. My helper is the only one near it, and he is deaf as a post and won't meet my eyes. Prove it is him, or that it isn't. I would rather the second.",
+    "uk": "Цілий день подорожні кидають монети в скриньку при моїй капличці, я чую, як дзенькають. А ввечері там порожньо. Біля неї буває тільки мій помічник, глухий, як пень, і в очі мені не дивиться. Доведіть, що це він, або що не він. Краще друге."
+  },
+  "truth": {
+    "en": "The box's bottom has rotted and the coins fall into the hollow post beneath it; every one is there. The deaf helper looks away because he cannot hear the keeper's questions and is ashamed to ask twice.",
+    "uk": "Дно скриньки згнило, і монети падають у порожнистий стовп під нею; усі до одної там. Глухий помічник відводить очі, бо не чує доглядачевих питань і соромиться перепитувати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The shrine is a little roof on a post by the road, with a box nailed under it and a slot in the lid. The keeper unlocks it before your eyes: dust, a dead beetle, nothing else. His helper sweeps the step, a quiet young man who turns away whenever the keeper's face goes red, which is often.",
+        "uk": "Капличка тут проста: дашок на стовпі край дороги, а під ним прибита скринька з прорізом у кришці. Доглядач відмикає її у вас на очах: порох, мертвий жук, і все. Його помічник замітає приступку, тихий молодик, який відвертається щоразу, як доглядач наливається червоним, а це буває часто."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the box from the ditch", "uk": "Стежити за скринькою з рову" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "A carter drops a coin. It clinks, and a moment later clinks again, lower down, like an echo. All afternoon nobody comes near the box, the helper included.", "uk": "Візник кидає монету. Вона дзенькає, а за мить дзенькає ще раз, десь нижче, мов луна. До вечора до скриньки ніхто не підходить, і помічник теж." },
+          "bad": { "en": "The keeper keeps coming over to ask whether you have seen anything yet. By evening every traveller knows there are strangers in the ditch, and gives the shrine a wide berth.", "uk": "Доглядач раз у раз підходить спитати, чи ви вже щось побачили. Надвечір кожен подорожній знає, що в рові лежать якісь чужинці, і обминає капличку здалеку." }
+        },
+        {
+          "label": { "en": "Speak with the helper face to face, slowly", "uk": "Поговорити з помічником віч-на-віч, повільно" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "Facing him, slowly, you ask. He reads your lips, and his shoulders drop. He never took a coin. The keeper always shouts at his back, so he never knows what he is accused of.", "uk": "Ви стаєте перед ним і питаєте повільно. Він читає з губ, і плечі його опускаються. Він не брав ані монети. Доглядач кричить йому в спину, тож він і не знає, в чому винен." },
+          "bad": { "en": "You speak too fast and too loud, as people do. He nods politely at everything and understands nothing, and the keeper decides you have taken the helper's side.", "uk": "Ви говорите надто швидко й надто гучно, як усі. Він чемно на все киває й нічого не розуміє, а доглядач вирішує, що ви стали на бік помічника." }
+        },
+        { "label": { "en": "Drop a coin in the box and go on", "uk": "Кинути монету в скриньку й рушити далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Evening. The keeper opens the box again: empty again, though coins went in today. He sits on the step, takes off his hat and lists what he will do to the thief. The post the box hangs on is old, grey and split, and the helper keeps glancing at it.",
+        "uk": "Вечір. Доглядач знову відмикає скриньку: знову порожньо, хоч монети сьогодні туди падали. Він сідає на приступку, знімає капелюха й перелічує, що зробить зі злодієм. Стовп, на якому висить скринька, старий, сірий і потрісканий, і помічник раз у раз на нього позирає."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock on the post and listen", "uk": "Постукати по стовпу й послухати" },
+          "approach": "scouting", "stake": "time", "gives": "truth", "risks": "tired",
+          "good": { "en": "The post rings hollow at the top and thuds at the bottom, the dull thud of a fat purse. Under the box the bottom board crumbles under your thumb like stale bread.", "uk": "Угорі стовп дзвенить порожнечею, а внизу глухо гупає, як тугий гаманець. Дно скриньки кришиться під пальцем, наче черствий хліб." },
+          "bad": { "en": "It sounds like a post. You knock until the keeper asks whether you mean to dig a well here.", "uk": "Звучить як стовп. Ви стукаєте, доки доглядач не питає, чи не збираєтеся ви тут копати криницю." }
+        },
+        {
+          "label": { "en": "Pry the box off its nails", "uk": "Відірвати скриньку від цвяхів" },
+          "approach": "thievery", "stake": "wound", "gives": "opened", "risks": "suspected",
+          "good": { "en": "The box comes away with a sigh of rotten wood. Half its bottom stays on the post; where the rest should be there is a hole, and under it the post goes down into a dark that glints.", "uk": "Скринька відходить, зітхнувши трухлявим деревом. Половина дна лишається на стовпі, а замість решти діра, і під нею стовп іде вниз, у темряву, яка поблискує." },
+          "bad": { "en": "A nail bites your palm and the keeper shouts “Thief!” out of habit, then apologises, then watches you thoughtfully for the rest of the evening.", "uk": "Цвях вгризається вам у долоню, а доглядач за звичкою кричить «Злодій!», тоді перепрошує, а тоді до кінця вечора задумливо за вами стежить." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The keeper has fetched an axe: the rotten post must come out and a new one go in. At his first swing something inside the post clinks, and clinks again, and a coin rolls out of a crack at his feet. The helper stands beside him, and for once the keeper is quiet.",
+      "uk": "Доглядач приніс сокиру: трухлявий стовп треба вирвати й поставити новий. Від першого ж удару всередині щось дзенькає, і ще раз, і з тріщини йому під ноги викочується монета. Поруч стоїть помічник, і доглядач уперше мовчить."
+    },
+    "options": [
+      { "label": { "en": "Get the keeper to say sorry to his helper, face to face", "uk": "Домогтися, щоб доглядач перепросив помічника віч-на-віч" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Help get the coins out and leave them to it", "uk": "Допомогти вибрати монети й лишити їх самих" }, "kind": "safe" },
+      { "label": { "en": "Pocket a handful while the keeper counts", "uk": "Нишком набрати жменю, поки доглядач лічить" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Facing the helper, slowly, so that every word can be read, the keeper says he is sorry. The helper answers with his hands, and the keeper nods as if he understood. Together they nail a new bottom into the box, with a strip of tin for good measure. The keeper pays you out of the post, in coins that have waited a long time.", "uk": "Ставши перед помічником і промовляючи повільно, щоб кожне слово можна було прочитати, доглядач перепрошує. Помічник відповідає руками, і доглядач киває, ніби зрозумів. Разом вони прибивають до скриньки нове дно, ще й бляшкою підбивають, про всяк випадок. Доглядач платить вам зі стовпа монетами, які довго чекали." },
+    "part": { "en": "The coins come out of the post, all of them, sticky with sap and old cobweb. The keeper counts them twice and mutters something towards the helper that might be an apology. The helper does not hear it. You are paid a little, out of the post.", "uk": "Монети виходять зі стовпа всі до одної, липкі від смоли й старого павутиння. Доглядач двічі їх перелічує й бурмоче в бік помічника щось, що могло б бути вибаченням. Помічник цього не чує. Вам перепадає трохи монет зі стовпа." },
+    "fail": { "en": "The keeper swings too eagerly. The post splits, coins spray into the ditch and the grass, and every child on the road is picking them up before he can shout. He blames the helper for that too. You leave with nothing but mud on your boots.", "uk": "Доглядач замахується надто завзято. Стовп тріскає, монети бризкають у рів і траву, і всі дітлахи з дороги вже їх збирають, перш ніж він устигає крикнути. І в цьому він теж звинувачує помічника. Ви йдете ні з чим, тільки з болотом на чоботях." },
+    "dark": { "en": "While the keeper counts, the post gives up more than he sees. You walk away heavier than you came. Twice his count comes out different, and twice he looks at his helper.", "uk": "Поки доглядач лічить, стовп віддає більше, ніж він бачить. Ви йдете важчі, ніж прийшли. Двічі в нього виходить різна сума, і двічі він зиркає на помічника." },
+    "refused": { "en": "Your coin drops into the box and clinks twice. The keeper does not hear the second clink: he is already shouting at his helper's back.", "uk": "Ваша монета падає в скриньку й дзенькає двічі. Другого дзенькоту доглядач не чує: він уже кричить помічникові в спину." }
+  }
+}

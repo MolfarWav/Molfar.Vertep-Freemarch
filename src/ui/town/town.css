@@ -4,26 +4,52 @@
 .town-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .town-marker { position: absolute; left: 0; top: 0; pointer-events: none; }
 .town-quarters { position: absolute; left: 12px; top: calc(var(--town-top, 0px) + 8px); display: grid; grid-template-columns: repeat(3, auto); gap: 3px; padding: 5px; border-radius: 8px; background: rgba(23, 17, 12, 0.78); }
-.town-quarters button { position: relative; min-width: 44px; max-width: 96px; min-height: 44px; padding: 2px 7px 20px; border: 1px solid #8a6d44; border-radius: 4px; background: #2d2118; color: #f0e4c8; font-size: 11px; line-height: 1.2; }
+.town-quarters button { position: relative; min-width: 44px; max-width: 96px; min-height: 44px; padding: 2px 7px 20px; border: 1px solid #8a6d44; border-radius: 4px; background: #2d2118; color: #f0e4c8; font-size: var(--fs-s); line-height: 1.2; }
 .town-quarters button[aria-pressed="true"] { background: #e5c277; border-color: #e5c277; color: #23180c; font-weight: 700; }
 .town-quarters i { position: absolute; width: 9px; height: 9px; border: 1.5px solid #fff; border-radius: 50%; background: #e0463a; transform: translate(-50%, -50%); pointer-events: none; }
 @media (max-width: 699px) {
-  .town-quarters button { max-width: 76px; padding: 2px 5px 20px; font-size: 10px; }
+  .town-quarters button { max-width: 76px; padding: 2px 5px 20px; font-size: var(--fs-s); }
 }
 .town-foot { position: absolute; right: 8px; bottom: calc(var(--dock, 0px) + 4px); display: flex; gap: 6px; max-width: calc(100% - 16px); }
 .town-foot .town-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Georgia, serif; }
-.town-keys { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); list-style: none; }
-.town-keys:focus-within { width: auto; height: auto; max-height: 60%; overflow: auto; clip-path: none; left: 8px; top: 8px; z-index: 8; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+/* what a quarter holds, on its tile of the plan */
+.town-quarters .q { display: flex; justify-content: center; gap: 3px; min-height: 16px; margin-top: 3px; opacity: 0.9; pointer-events: none; }
+.btn.town-quarter { position: absolute; left: 8px; top: calc(var(--town-top, 0px) + 8px); z-index: 4; display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 14px; color: #fbf0d4; font-weight: 700; font-size: var(--fs-m); background: none; border: 0 solid transparent; border-image: url("../art/dock-ui/button.webp") 32 fill / 12px; text-shadow: 0 1px 2px #000c; }
+.btn.town-quarter svg { color: #f3c677; }
+.has-half .town-quarter { display: none; }
+.town-foot .btn.on { border-image-source: url("../art/dock-ui/button-on.webp"); }
 
-.town-plaque { position: relative; padding: 12px 48px 12px 14px; border: 2px solid #7a5530; border-radius: 10px; background: #f6e8c4; color: #2a1d12; }
-.town-plaque h2 { margin: 0 0 2px; font: 700 18px Georgia, serif; color: #2a1d12; }
+/* the list of the settlement's places (Places.tsx): a wooden panel over the board, or the phone's sheet */
+.tw-places { position: absolute; right: 12px; bottom: calc(var(--dock) + 58px); z-index: 8; width: 360px; max-height: calc(100% - var(--dock) - var(--hud) - 70px); display: flex; padding: 18px 8px 20px 18px; --ink: #fbf0d4; --muted: #cdbb97; color: #fbf0d4; border: 0 solid transparent; border-image: url("../art/battle-ui/plate.webp") 44 fill / 20px; filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.65)); }
+.tw-places .tw-placelist { flex: 1; overflow: auto; padding-right: 10px; scrollbar-width: thin; scrollbar-color: rgba(232, 182, 90, 0.4) transparent; }
+.tw-placelist header { position: relative; display: flex; align-items: center; min-height: 32px; }
+.tw-placelist h2 { margin: 0; font: 700 var(--fs-xl) var(--serif); }
+.tw-placelist .town-close { color: inherit; right: -6px; top: -8px; }
+.tw-placelist h3 { margin: 10px 0 4px; font-size: var(--fs-m); text-transform: none; letter-spacing: 0; color: var(--muted); }
+.tw-placelist h3 button { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0; font: inherit; color: #f3c677; background: none; border: 0; }
+.tw-placelist ul { list-style: none; margin: 0; padding: 0; }
+.tw-placelist li button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 4px 4px; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-top: 1px solid rgba(232, 182, 90, 0.2); }
+.tw-placelist li button > span:not(.km-pic) { flex: 1; min-width: 0; }
+.tw-placelist li button > svg:first-child { flex: none; color: #f3c677; }
+.tw-placelist li button > svg:last-child { flex: none; opacity: 0.7; }
+.tw-placelist li strong, .tw-placelist li .km-sub { display: block; }
+.tw-placelist li b { min-width: 24px; padding: 2px 7px; text-align: center; font-size: var(--fs-m); color: #2a1d12; background: #fbbf24; border-radius: 999px; }
+.tw-placelist button:disabled { opacity: 0.5; }
+.tw-placelist li button:hover:not(:disabled) { background: rgba(232, 182, 90, 0.12); }
+@media (pointer: coarse), (max-width: 767px) { .tw-placelist h3 button { min-height: 44px; } }
+
+.town-keys { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip-path: inset(50%); list-style: none; }
+.town-keys:focus-within { width: auto; height: auto; max-height: 60%; overflow: auto; clip-path: none; left: 8px; top: 8px; z-index: 8; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+
+.town-plaque { position: relative; padding: 12px 48px 12px 14px; border: 2px solid #7a5530; border-radius: 8px; background: #f6e8c4; color: #2a1d12; }
+.town-plaque h2 { margin: 0 0 2px; font: 700 var(--fs-xl) Georgia, serif; color: #2a1d12; }
 .town-plaque p { margin: 0; }
-.town-close { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: none; color: #2a1d12; font-size: 22px; }
+.town-close { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; background: none; color: #2a1d12; font-size: var(--fs-xl); }
 .town-day:empty { display: none; }
-.town-portrait { display: block; width: 100%; aspect-ratio: 16 / 10; background-repeat: no-repeat; box-sizing: border-box; border: 2px solid #7a5530; border-radius: 10px; margin-bottom: 10px; }
+.town-portrait { display: block; width: 100%; aspect-ratio: 16 / 10; background-repeat: no-repeat; box-sizing: border-box; border: 2px solid #7a5530; border-radius: 8px; margin-bottom: 10px; }
 .town-trouble { color: var(--bad, #d9695b); font-weight: 600; margin: 6px 0 0; }
 .town-heard { list-style: none; margin: 0 0 8px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.town-heard li { padding: 8px 12px; border-radius: 12px 12px 12px 2px; background: #f6e8c4; color: #2a1d12; font-size: 13px; }
+.town-heard li { padding: 8px 12px; border-radius: 12px 12px 12px 2px; background: #f6e8c4; color: #2a1d12; font-size: var(--fs-m); }
 /* the phone's half sheet leaves a short strip; the plan would lie over what was tapped */
 .has-half .town-quarters { display: none; }
 
@@ -31,4 +57,4 @@
 .town-board { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin: 8px 0; padding: 10px 12px; text-align: left; font: inherit; color: var(--ink); border: 1px solid color-mix(in srgb, var(--h-guild) 55%, transparent); border-radius: 12px; background: color-mix(in srgb, var(--h-guild) 12%, transparent); cursor: pointer; }
 .town-board svg { color: var(--h-guild); flex: none; }
 .town-board span { display: block; }
-.town-board .town-unpaid { color: var(--warn); font-size: 12px; font-weight: 700; }
+.town-board .town-unpaid { color: var(--warn); font-size: var(--fs-s); font-weight: 700; }

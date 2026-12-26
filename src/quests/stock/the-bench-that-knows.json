@@ -1,0 +1,110 @@
+{
+  "id": "the-bench-that-knows",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Three on a bench", "uk": "Троє на лаві" },
+  "asker": { "en": "A young carpenter", "uk": "Молодий тесля" },
+  "trouble": {
+    "en": "Three old women sit on the bench by the well and tell the whole street my business before I know it myself: who I talk to, what I buy, where I go. Make them stop. I do not care how, only do not hurt them.",
+    "uk": "Три баби сидять на лаві біля криниці й розповідають усій вулиці про мої справи раніше, ніж я сам про них знаю: з ким говорю, що купую, куди ходжу. Хай перестануть. Як, мені байдуже, тільки не кривдіть їх."
+  },
+  "truth": {
+    "en": "They have guessed he means to leave for the town to learn joinery, and that he has not told his widowed mother, though she has guessed it too. They talk loudly about everything else so that he tells her before they have to.",
+    "uk": "Вони здогадалися, що він збирається в місто вчитися на столяра, а матері-вдові він досі не сказав, хоч вона й сама здогадується. Тож голосно говорять про все інше, щоб він сам їй сказав, поки не довелося їм."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The bench by the well is old, and so are the three women on it: one knits, one shells peas, one does nothing but watch. As you come up, the watcher remarks to the street that the carpenter bought a new pack and new boots this week, and surely not to wear to the well.",
+        "uk": "Лава біля криниці стара, і троє жінок на ній теж: одна плете, друга лущить горох, третя нічого не робить, тільки дивиться. Щойно ви підходите, та, що дивиться, повідомляє вулиці, що тесля цього тижня купив нову торбу й нові чоботи, і вже ж не для того, щоб ходити до криниці."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down on the end of the bench", "uk": "Сісти скраєчку на лаву" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "They make room without a word and talk about the price of lard. After a while the knitter tells the peas that some sons have very short tongues.", "uk": "Вони мовчки посуваються й говорять про ціну на сало. Згодом та, що плете, каже горохові, що в деяких синів дуже короткі язики." }
+        },
+        {
+          "label": { "en": "Ask them kindly to mind their own business", "uk": "Чемно попросити їх не пхати носа в чужі справи" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "They laugh till the pea pods fly. Their own business? This is their business. But the watcher says the next thing much more quietly.", "uk": "Вони регочуть так, що стручки летять на всі боки. Не пхати носа? Та це ж і є їхня справа. Але наступне та, що дивиться, каже вже значно тихіше." },
+          "bad": { "en": "The knitter asks who sent you, and within the hour the whole street knows that too.", "uk": "Та, що плете, питає, хто вас прислав, і за годину про це знає вже вся вулиця." }
+        },
+        { "label": { "en": "Say gossip is no work for the guild", "uk": "Сказати, що плітки не робота для гільдії" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "The pea-sheller sends you for a pot of honey from the far end of the street, and on the way you pass a woman sweeping her step. The carpenter's mother, the bench told you. She leans on her broom and asks whether you have come for her son's things.",
+        "uk": "Та, що лущить горох, посилає вас по горщик меду в дальній кінець вулиці, і дорогою ви минаєте жінку, що замітає ґанок. Теслина мати, так вам сказали на лаві. Вона спирається на віника й питає, чи ви не по синові речі прийшли."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask, carefully, what she knows", "uk": "Обережно спитати, що їй відомо" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "She knows a pack when she sees one. She is waiting for him to tell her, and she means to cry only after he has gone.", "uk": "Вона знає, що таке торба, коли її бачить. І чекає, поки син сам скаже, а плакати збирається, вже як він піде." },
+          "bad": { "en": "The question frightens her. She drops the broom, and you have to say twice that nothing has happened to him.", "uk": "Запитання її лякає. Вона впускає віника, і вам двічі доводиться повторити, що з ним нічого не сталося." }
+        },
+        {
+          "label": { "en": "Say nothing and sweep the step for her", "uk": "Промовчати й підмести їй ґанок" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She lets you. When you hand back the broom, she says her son sweeps it the same way, badly, at the corners.", "uk": "Вона дозволяє. Коли ви віддаєте віника, каже, що син мете так само, абияк, по кутках." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The carpenter is waiting at his workshop, red to the ears. The bench has already told him you were seen by the well, asking about him, which is exactly what he hired you to stop.",
+        "uk": "Тесля чекає біля своєї майстерні, червоний аж по вуха. Лава вже переказала йому, що вас бачили біля криниці й що ви про нього розпитували, а саме цьому він і найняв вас покласти край."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him straight what the bench is after", "uk": "Сказати йому прямо, чого хоче лава" },
+          "needs": "heard", "approach": "leadership", "stake": "standing", "gives": "deal", "risks": "rift",
+          "good": { "en": "He sits down on a plank. A guild of joiners in the town, a master who will take him. He meant to tell his mother at supper, every supper for a month.", "uk": "Він сідає на дошку. Цех столярів у місті, майстер, що візьме його на науку. Він збирався сказати матері за вечерею, і так щовечора вже з місяць." },
+          "bad": { "en": "He says the bench should mind its business and so should you, and the plank he is holding is not a light one.", "uk": "Він каже, що лава має знати своє місце, і ви теж, а дошка в його руках зовсім не легка." }
+        },
+        {
+          "label": { "en": "Glance at the new pack in the workshop", "uk": "Зиркнути на нову торбу в майстерні" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Packed already: tools rolled in oilcloth, a clean shirt, and a letter from a master joiner in the town, read so often it has gone soft as cloth.", "uk": "Уже спакована: інструмент, загорнутий у вощанку, чиста сорочка й лист від майстра-столяра з міста, перечитаний стільки разів, що став м'який, як ганчірка." },
+          "bad": { "en": "He catches you with his pack open, goes white, then red, then very quiet.", "uk": "Він застає вас біля розв'язаної торби, блідне, тоді червоніє, а тоді зовсім замовкає." }
+        },
+        {
+          "label": { "en": "Ask him what the town is like", "uk": "Спитати, яке воно, те місто" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He talks about the town for a long time: the joiners, the carved doors, the work. He does not once mention his mother.", "uk": "Він довго розповідає про місто: про столярів, про різьблені двері, про роботу. І жодного разу не згадує матері." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The bench by the well is full again, and all three women are waiting. Down the street comes the carpenter's mother with a basket. The watcher remarks to the well that new boots have a long road to the town. The carpenter sees his mother and goes the colour of brick. Somebody is going to say it before long, and it had better be him.",
+      "uk": "Лава біля криниці знову повна, і всі три чекають. Вулицею йде теслина мати з кошиком. Та, що дивиться, повідомляє криниці, що новим чоботям до міста далеко йти. Тесля бачить матір і стає кольору цегли. Хтось от-от це скаже, і краще б це був він."
+    },
+    "options": [
+      { "label": { "en": "Walk them both home and let him find the words", "uk": "Провести обох додому й дати йому знайти слова" }, "kind": "safe" },
+      { "label": { "en": "Get him to tell her here, by the well", "uk": "Підбити його сказати їй тут, біля криниці" }, "kind": "risk", "approach": "leadership" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "He tells her by the well, badly, cap in his hands. His mother says she has known for a month and has packed him a jar of plum jam herself. The bench goes silent for the first time in memory, then all three cry at once. He pays your fee in full.",
+      "uk": "Він каже їй біля криниці, плутаючись, жмакаючи шапку. Мати відповідає, що знає вже з місяць і сама поклала йому слоїк сливового варення. Лава вперше на людській пам'яті замовкає, а тоді всі три разом плачуть. Тесля платить вам сповна."
+    },
+    "part": {
+      "en": "It comes out in pieces, at a doorstep rather than by the well, and not quite all of it. His mother cries a little and asks when. He pays you, and the bench goes on talking, a little more kindly.",
+      "uk": "Усе з'ясовується уривками, на порозі, а не біля криниці, і не до кінця. Мати трохи плаче й питає, коли. Тесля вам платить, а лава говорить далі, тільки трохи лагідніше."
+    },
+    "fail": {
+      "en": "Someone on the bench says it first, loudly and all wrong: that he is running off and leaving his mother to starve. She drops her basket. He storms off, and when he remembers your fee, he remembers it with a curse.",
+      "uk": "Першою це каже хтось із лави, голосно й геть не так: що він тікає, а матір лишає з голоду пухнути. Вона впускає кошика. Він ображено йде геть, і як згадує про вашу плату, то хіба з лайкою."
+    },
+    "refused": {
+      "en": "The bench watches you go. By the time you reach the road, the street knows the guild did not want the job.",
+      "uk": "Лава дивиться вам услід. Поки ви дійдете до шляху, вулиця вже знатиме, що гільдія від роботи відмовилася."
+    }
+  }
+}

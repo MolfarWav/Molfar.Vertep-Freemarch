@@ -1,0 +1,38 @@
+/* The game's world is wood and parchment, its system is flat (the design notes). `.wood` on a window turns it
+   into the painted plate (src/ui/art/battle-ui/) with light words in every theme: the hero, the party, the camp, a
+   person's sheet, a phone's sheet over the map. Settings, the worlds, the making of a world and errors stay flat.
+   The theme's names are set again here, so what is inside needs no colours of its own. */
+.wood {
+  --ink: #fbf0d4; --muted: #cdbb97; --faint: #b19c74; --line: rgba(232, 182, 90, 0.26); --glass-line: rgba(232, 182, 90, 0.4);
+  --panel: #2a1a0f; --raised: rgba(20, 12, 7, 0.5); --base: #1b110a; --hover: rgba(255, 232, 184, 0.1);
+  --gold: #f3c677; --acct: #f3c677; --cta: #5fdcff; --ctaink: #07080b; --accent: #e2213a; --ok: #9fdb8c; --warn: #f3c677; --bad: #f79a8b; --them-l: 68%; --fame: #f3c677;
+  --h-map: #34d399; --h-hero: #fb923c; --h-guild: #fbbf24; --h-people: #a78bfa; --h-party: #f472b6; --h-journal: #38bdf8; --h-quests: #fb7185; --h-more: #d4d4d8;
+  color: var(--ink); color-scheme: dark;
+}
+.hs-window.wood, .hs-pop.wood, .camp-win.wood, .km-dialog.wood, .km-sheet.wood, .km-drawer.wood {
+  background: none; border: 0 solid transparent; border-image: url("./art/battle-ui/plate.webp") 44 fill / 22px; border-radius: 0; box-shadow: 0 14px 26px rgba(0, 0, 0, 0.6); backdrop-filter: none;
+  scrollbar-color: rgba(232, 182, 90, 0.4) transparent;
+}
+.hs-window.wood, .hs-pop.wood { padding: 14px 14px 18px; }
+.camp-win.wood, .km-dialog.wood { padding: 22px 24px 24px; }
+.km-drawer.wood { padding: 10px; }
+.km-sheet.wood { padding: 6px 10px 12px; }
+/* a book brings its own frame: the plate stays behind it, without room of its own */
+.km-sheet.wood:has(.bk) { padding: 0; background: #1b110a; }
+
+/* the four kinds of button on wood: main, plain, danger (the quiet one is `.link`) */
+.wood .btn { height: auto; min-height: 46px; line-height: 1.2; color: #fbf0d4; text-shadow: 0 1px 2px #000c; background: transparent; border: 0 solid transparent; border-image: url("./art/dock-ui/button.webp") 32 fill / 12px; border-radius: 0; }
+.wood .btn:hover:not(:disabled), .wood .btn.on { border-image-source: url("./art/dock-ui/button-on.webp"); }
+.wood .btn.on { box-shadow: none; }
+.wood .btn.cta { color: #eafcff; border-image: url("./art/battle-ui/plate-go.webp") 44 fill / 14px; }
+.wood .btn.cta:hover:not(:disabled) { filter: brightness(1.1); }
+.wood .btn.danger { color: #ffb3a4; background: transparent; }
+.wood .link { color: #f3c677; }
+.wood .link.bad { color: var(--bad); }
+.wood .ib { background: rgba(20, 12, 7, 0.5); }
+.wood input, .wood select, .wood textarea { background: rgba(20, 12, 7, 0.6); color: var(--ink); border-color: var(--line); }
+@media (max-width: 767px) { .camp-win.wood, .km-dialog.wood { padding: 18px 16px calc(18px + env(safe-area-inset-bottom)); } }
+/* four tabs with their words fit the phone's sheet */
+.hs.phone .hs-tabs { padding: 0; }
+.hs.phone .hs-tabs button { gap: 3px; padding: 0 2px; font-size: min(var(--fs-s), 13px); min-width: 0; }
+.hs.phone .hs-tabs .km-pic { --s: 20px !important; }

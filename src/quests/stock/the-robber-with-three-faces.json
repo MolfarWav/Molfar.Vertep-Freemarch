@@ -1,0 +1,257 @@
+{
+  "id": "the-robber-with-three-faces",
+  "size": "matter",
+  "doors": ["road", "board"],
+  "title": { "en": "The robber with three faces", "uk": "Розбійник на три обличчя" },
+  "asker": { "en": "A lord's official with an empty cart", "uk": "Панський урядник із порожнім возом" },
+  "trouble": {
+    "en": "Three times a robber in a black hood has stopped my tax cart, taken the lord's chest and left the driver's lunch alone. The villages swear they never saw him. If I come back empty once more, the lord takes the tax again from every house.",
+    "uk": "Тричі розбійник у чорному каптурі зупиняв мій податковий віз, забирав панську скриньку, а візникового обіду й не торкався. Села божаться, що ніколи його не бачили. Якщо я ще раз вернуся порожній, пан збере податок удруге з кожної хати."
+  },
+  "truth": {
+    "en": "Three people wear a black hood, none aware of the other two: the miller's wife, the smith and the chapel clerk. They give the silver to the poorest. Now each means to give up alone and spare the villages.",
+    "uk": "Чорний каптур носять троє, і жоден не знає про двох інших: мельничиха, коваль і писар із каплиці. Срібло вони віддають найбіднішим. Тепер кожен збирається здатися сам, аби вберегти села."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The official stands by his empty cart and the driver sits on the shaft eating bread and onion, untouched as ever. A robber in a black hood, the third time now, took the lord's chest and nothing else. If the cart goes back empty again, the lord will take the tax a second time from every house around.",
+        "uk": "Урядник стоїть біля порожнього воза, а візник сидить на дишлі й жує хліб із цибулею, як завжди, ніким не зачеплений. Розбійник у чорному каптурі вже втретє забрав панську скриньку й більше нічого. Якщо віз знову вернеться порожній, пан збере податок удруге з кожної хати в окрузі."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the driver what the robber was like", "uk": "Розпитати візника, який був розбійник" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "sour",
+          "good": { "en": "This time small and quick, with flour on the boots, he says. Last time broad as a door. The first time thin and very polite, and wished him a good road.", "uk": "Цього разу малий і моторний, з борошном на чоботях, каже він. Минулого разу широкий, як двері. А першого разу худий і дуже чемний, ще й доброї дороги побажав." },
+          "bad": { "en": "He has been asked so often that he answers with his mouth full and says only “black”. He means the hood.", "uk": "Його питали стільки разів, що він відповідає з повним ротом і каже тільки «чорний». Має на увазі каптур." }
+        },
+        {
+          "label": { "en": "Go over the place where the cart was stopped", "uk": "Оглянути місце, де зупинили воза" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "A rope was strung across the road and tied off with a knot you see on every flour sack. A tuft of white still clings to it.", "uk": "Поперек дороги натягли мотузку й зав'язали вузлом, який буває на кожному мішку з борошном. На ньому досі біліє жмутик." },
+          "bad": { "en": "The robber went off through blackthorn, and so do you. The blackthorn keeps a piece of each of you.", "uk": "Розбійник пішов крізь терен, і ви теж. Терен лишає собі по шматочку з кожного." }
+        },
+        { "label": { "en": "Say the lord's silver can find itself", "uk": "Сказати, що панське срібло само знайдеться" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the nearest village nobody has seen a hood or heard of one. They smile as they say it. A widow at the end of the street has a new roof, the cobbler's poorest neighbour has new boots, and the children are playing robbers with a pillowcase over the biggest one's head.",
+        "uk": "У найближчому селі ніхто ніякого каптура не бачив і не чув про нього. Кажуть це з усмішкою. В удови на краю вулиці нова стріха, в найбіднішого шевцевого сусіда нові чоботи, а діти бавляться в розбійника, натягнувши наволочку на голову найбільшому."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the children to let you into the game", "uk": "Напроситися до дітей у гру" },
+          "approach": "leadership", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "In their game the robber has three ways of walking: one sneezes from flour, one clanks, one says sorry. Children see more than grown-ups admit.", "uk": "У їхній грі розбійник ходить на три лади: один чхає від борошна, другий бряжчить, третій перепрошує. Діти бачать більше, ніж визнають дорослі." },
+          "bad": { "en": "You are made the tax cart and robbed until you can stand no more. The children learn a lot from you; you learn nothing.", "uk": "Вас роблять податковим возом і грабують, доки ви не падаєте з ніг. Діти від вас дізнаються чимало, ви від них нічого." }
+        },
+        {
+          "label": { "en": "Ask the widow about her new roof", "uk": "Спитати вдову про нову стріху" },
+          "approach": "healing", "stake": "standing", "gives": "honest", "risks": "closed",
+          "good": { "en": "Silver on her doorstep in a rag, she says, and she will not give it back, so you need not ask. The rag smelled of hot iron.", "uk": "Срібло на порозі в ганчірці, каже вона, і назад вона його не віддасть, тож і питати нема чого. Ганчірка пахла розпеченим залізом." },
+          "bad": { "en": "She says the roof grew by itself, like mushrooms, and shuts the door with a very new latch.", "uk": "Вона каже, що стріха виросла сама, як гриби, і зачиняє двері на новісіньку клямку." }
+        },
+        {
+          "label": { "en": "Buy a round at the tavern and listen", "uk": "Пригостити всіх у шинку й послухати" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Over the second mug they drink to “the hood” and go quiet when they see you listening. Nobody here is afraid of him. They are afraid for him.", "uk": "За другим кухлем п'ють за «каптура» й замовкають, коли помічають, що ви слухаєте. Ніхто тут його не боїться. Бояться за нього." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the mill the miller's wife, white to the elbows, insists on feeding you before you can say a word. Behind the mill a black cloth dries on the line among the aprons. She talks about everybody's bread: who has it, who has not, who had none until lately.",
+        "uk": "На млині мельничиха, біла по лікті, кидається вас годувати, перш ніж ви встигаєте слово мовити. За млином на мотузці між фартухами сохне чорна тканина. Мельничиха говорить про чужий хліб: у кого він є, у кого нема, а в кого до недавнього часу й не було."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the black cloth off the line for a look", "uk": "Зняти чорну тканину з мотузки й роздивитися" },
+          "approach": "thievery", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "A hood, plainly, cut from a dyed flour sack, with two eyeholes. She takes it out of your hands, folds it and tucks it into her apron like a kitchen cloth.", "uk": "Це, безперечно, каптур, викроєний із фарбованого мішка, з двома дірками для очей. Вона забирає його у вас, складає й ховає у фартух, як кухонну ганчірку." },
+          "bad": { "en": "The line snaps and the aprons fall in the mud. She sees whose hands it was and stops feeding you.", "uk": "Мотузка рветься, і фартухи падають у багнюку. Вона бачить, чиїх рук це справа, і годувати вас перестає." }
+        },
+        {
+          "label": { "en": "Talk bread and flour prices with her", "uk": "Поговорити з нею про хліб і ціни на борошно" },
+          "approach": "haggling", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "She knows to a crust what every poor house eats, and which went hungry before the hood came. She tells it as gossip. It is not gossip.", "uk": "Вона до скоринки знає, що їсть кожна бідна хата і які голодували до того, як з'явився каптур. Розповідає це, мов плітки. Це не плітки." },
+          "bad": { "en": "You haggle over a sack you do not want and end up owning it. She is delighted and tells you nothing else.", "uk": "Ви торгуєтеся за мішок, який вам не потрібен, і зрештою його купуєте. Вона в захваті й більше нічого не каже." }
+        },
+        {
+          "label": { "en": "Watch the mill as it gets dark", "uk": "Постерегти млин, коли смеркне" },
+          "approach": "stealth", "stake": "time", "gives": "opened", "risks": "noticed",
+          "good": { "en": "She slips out with a bundle and leaves it on a doorstep at the end of the street. She does not look round once.", "uk": "Вона вислизає з клуночком і лишає його на порозі в кінці вулиці. Жодного разу не озирається." },
+          "bad": { "en": "The mill dog finds you first and tells everyone. She comes out with a lamp and a rolling pin and asks if you are lost.", "uk": "Млиновий пес знаходить вас перший і оповіщає всіх. Вона виходить із каганцем і качалкою й питає, чи ви не заблукали." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the forge the smith, broad as a door, swears he has not left his anvil in a month. By the bellows hangs a leather hood, the kind every smith wears at the fire, blacked with soot to the eyeholes. When you speak of the last robbery, his hammer stops in the air.",
+        "uk": "У кузні коваль, широкий, як двері, божиться, що вже місяць не відходив від ковадла. Біля міха висить шкіряний каптур, такий, як у кожного коваля біля вогню, тільки закіптюжений до самих очей. Коли ви згадуєте останній грабунок, молот зависає в повітрі."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask where he was on the day of that robbery", "uk": "Спитати, де він був того дня" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "closed",
+          "good": { "en": "“Here, all day,” slips out of him, as if that were strange. Then he hears himself and hammers twice as loud.", "uk": "«Тут, цілий день», каже він, перш ніж устигає прикусити язика, так, ніби це дивно. Тоді чує сам себе й гатить удвічі гучніше." },
+          "bad": { "en": "He says a smith is where his iron is and turns his back on you. The anvil answers every question after that.", "uk": "Він каже, що коваль там, де його залізо, і повертається до вас спиною. Відтак на всі питання відповідає ковадло." }
+        },
+        {
+          "label": { "en": "Work the bellows and let him talk", "uk": "Покачати міх і дати йому виговоритися" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "He talks of iron, of his late wife, of the children at the end of the street whose horse he shoes for nothing. Of hoods, not a word.", "uk": "Він розповідає про залізо, про покійну дружину, про дітей у кінці вулиці, чийого коня кує задарма. Про каптури ані слова." }
+        },
+        {
+          "label": { "en": "Poke about in the coal heap", "uk": "Поколупатися в купі вугілля" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Under the coal lies a small chest with the lord's mark, burnt half through. He has been feeding the chests to his fire one by one.", "uk": "Під вугіллям лежить скринька з панським знаком, наполовину обгоріла. Він палить ці скриньки у горні одну за одною." },
+          "bad": { "en": "A shovel of hot slag is in the heap too. You find it with your hand, and the smith finds you.", "uk": "У купі є ще й лопата гарячого шлаку. Ви знаходите її рукою, а коваль знаходить вас." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The official climbs onto the well's edge and announces, very loudly, that tomorrow the lord's men take the tax a second time from every house. The village goes very quiet. Three people leave the crowd in three directions: the miller's wife towards the mill, the smith towards the forge, the thin chapel clerk towards the chapel.",
+        "uk": "Урядник вилазить на цямрину криниці й дуже голосно оголошує, що завтра панські люди вдруге зберуть податок із кожної хати. Село зовсім затихає. Троє виходять із юрби в три боки: мельничиха до млина, коваль до кузні, а худенький писар до каплиці."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep the crowd from turning on the official", "uk": "Не дати юрбі накинутися на урядника" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "You get them talking instead of shoving. An old man says the hood will not let the village pay twice. Several nod, as if they knew.", "uk": "Вам вдається змусити їх говорити замість штовхатися. Якийсь дід каже, що каптур не дасть селу платити двічі. Кілька людей кивають, ніби знають." },
+          "bad": { "en": "A turnip meant for the official hits you. He thanks you warmly for standing in front of him.", "uk": "Ріпа, призначена урядникові, влучає у вас. Він щиро дякує, що ви стали перед ним." }
+        },
+        {
+          "label": { "en": "Follow the clerk to the chapel", "uk": "Піти за писарем до каплиці" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The clerk takes a black hood out of the poor box and sits looking at it. His lips are moving: he is practising what to say.", "uk": "Писар дістає зі скарбонки для бідних чорний каптур і сидить, дивлячись на нього. Губи в нього ворушаться: він вчить напам'ять, що казатиме." },
+          "bad": { "en": "The chapel door creaks like a judgement. The clerk looks round, drops something into the poor box and starts dusting.", "uk": "Двері каплиці рипають, як вирок. Писар озирається, кидає щось у скарбонку й береться змітати пил." }
+        },
+        {
+          "label": { "en": "Ask the official why he shouted it", "uk": "Спитати урядника, навіщо він це вигукнув" },
+          "approach": "oratory", "stake": "time", "gives": "wary", "risks": "sour",
+          "good": { "en": "So the robber hears, he says. A robber who loves these villages will give himself up now. He is not as stupid as his cart.", "uk": "Щоб почув розбійник, каже він. Розбійник, який любить ці села, тепер сам здасться. Урядник не такий дурний, як його віз." },
+          "bad": { "en": "He says the lord's business is not yours and goes to count the houses.", "uk": "Він каже, що панські справи вас не обходять, і йде рахувати хати." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "The clerk sees you in the doorway and does not hide the hood, cut from an old cassock. He hands you a list in a careful hand: every coin, every house it went to. Take me to the official in the morning, he says, alone. There is nobody else. He says it twice.",
+        "uk": "Писар бачить вас на порозі й не ховає каптура, викроєного зі старої ряси. Він подає вам список, писаний старанною рукою: кожна монета й хата, куди вона пішла. Відведіть мене вранці до урядника, каже він, самого. Більше нікого нема. І повторює це двічі."
+      },
+      "options": [
+        {
+          "label": { "en": "Check his list against the new roofs", "uk": "Звірити його список із новими стріхами" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The list is honest, but it is short. The widow's roof is not on it, nor the new boots. Somebody else has been leaving silver.", "uk": "Список чесний, але короткий. Ні вдовиної стріхи, ні нових чобіт у ньому нема. Хтось іще розкладав срібло." },
+          "bad": { "en": "The careful hand is very small. By the end of the page your eyes swim and the clerk is reading it to you.", "uk": "Старанна рука дуже дрібна. Під кінець сторінки у вас пливе в очах, і писар уже сам вам читає." }
+        },
+        {
+          "label": { "en": "Tell him he need not decide tonight", "uk": "Сказати, що вирішувати до ранку не треба" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He sits down on the bench, relieved and ashamed of being relieved, and asks you to keep the list.", "uk": "Він сідає на лаву, полегшено й соромлячись цього полегшення, і просить вас зберегти список." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "At nightfall the thin clerk knocks at your door with a black hood cut from an old cassock and a list in a careful hand: every coin, every house. Take me to the official in the morning, he says, alone. There is nobody else. He says it twice.",
+        "uk": "Коли смеркає, у ваші двері стукає худенький писар із чорним каптуром, викроєним зі старої ряси, і списком, писаним старанною рукою: кожна монета, кожна хата. Відведіть мене вранці до урядника, каже він, самого. Більше нікого нема. І повторює це двічі."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask why he gives himself up", "uk": "Спитати, чому він здається" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Better one clerk than every house, he says. Then, puzzled, he asks who robbed the cart on the days he was copying in the chapel.", "uk": "Краще один писар, ніж кожна хата, каже він. А тоді спантеличено питає, хто ж грабував воза ті дні, коли він переписував у каплиці." },
+          "bad": { "en": "He says he has nothing to add and folds his hands. He has the look of a man who has rehearsed this.", "uk": "Він каже, що додати йому нічого, і складає руки. Видно, що цю мить він багато разів уявляв." }
+        },
+        {
+          "label": { "en": "Take his list and let him sleep on it", "uk": "Узяти список і відпустити його виспатися" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "He goes, lighter by one sheet of paper. The list is honest, and shorter than the village's new roofs.", "uk": "Він іде, легший на один аркуш. Список чесний, тільки коротший, ніж нових стріх у селі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Later that night there are two more knocks. First the miller's wife with a floury bundle, then the smith with a sooty one. Each asks to be taken to the official alone and swears there is nobody else. They pass each other on your step without a glance, each sure the other came for some ordinary reason.",
+        "uk": "Пізніше тієї ж ночі стукають ще двічі. Спершу мельничиха з борошняним клунком, тоді коваль із закіптюженим. Кожне просить відвести до урядника саме його й божиться, що більше нікого нема. На вашому порозі вони розминаються, навіть не глянувши одне на одного, певні, що те прийшло в якійсь звичайній справі."
+      },
+      "options": [
+        {
+          "label": { "en": "Bring all three into one room", "uk": "Зібрати всіх трьох в одній хаті" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "They stare at each other. The smith laughs first, then the miller's wife, while the clerk drops onto the floor. So that is why the hood turned up on the wrong days.", "uk": "Вони витріщаються одне на одного. Першим сміється коваль, тоді мельничиха, а писар сідає просто на підлогу. Ось чому каптур з'являвся не в ті дні." },
+          "bad": { "en": "Each denies everything at once, loudly. You spend half the night keeping the smith's elbow out of the clerk's ribs.", "uk": "Кожне все заперечує, голосно й одночасно. Пів ночі ви тримаєте ковалів лікоть подалі від писаревих ребер." }
+        },
+        {
+          "label": { "en": "Count what is left in the three bundles", "uk": "Перелічити, що лишилося в трьох клунках" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "Not half the lord's silver is left. The rest has become roofs, boots and bread, and every house can say which.", "uk": "Не лишилося й половини панського срібла. Решта стала стріхами, чобітьми й хлібом, і кожна хата скаже, чим саме." },
+          "bad": { "en": "Floury coins, sooty coins and coins wrapped in pages of a prayer book. You count them three times and get three sums.", "uk": "Монети борошняні, закіптюжені й загорнуті в аркуші з молитовника. Ви лічите тричі й маєте три різні суми." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At first light the villagers start to come to the official's cart, one at a time and without being asked. The widow brings a rag with silver in it, the boy his new boots in his hands. They have heard what the three meant to do, the way a village hears everything, and they would rather pay back than lose them.",
+        "uk": "Ледь розвидніється, як до урядникового воза починають сходитися селяни, по одному й без жодного виклику. Удова несе ганчірку зі сріблом, хлопчина свої нові чоботи в руках. Вони прочули, що збиралися зробити ті троє, як село чує все, і воліють віддати, ніж утратити їх."
+      },
+      "options": [
+        {
+          "label": { "en": "Turn the trickle into a proper collection", "uk": "Перетворити цей струмочок на справжній збір" },
+          "approach": "oratory", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "You find a basket and a voice. By the time the official has finished his porridge, the basket is heavy enough to make him put the spoon down.", "uk": "Ви знаходите кошик і потрібні слова. Поки урядник доїдає кашу, кошик стає такий важкий, що той аж ложку відкладає." },
+          "bad": { "en": "You speak a little too much like the lord's man. Half of them take their silver home again.", "uk": "Ви говорите трохи надто по-панському. Половина несе своє срібло назад додому." }
+        },
+        {
+          "label": { "en": "Send the boy home with his boots on", "uk": "Відправити хлопця додому взутим" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "Boots are not silver, you tell him, and the official, after a long look, agrees. The boy goes home walking taller.", "uk": "Чоботи не срібло, кажете ви йому, і урядник, довго подивившись, погоджується. Хлопець іде додому, наче вищий став." }
+        },
+        {
+          "label": { "en": "Settle a story with the official over breakfast", "uk": "Домовитися з урядником про оповідку за сніданком" },
+          "needs": "wary", "stake": "time", "gives": "truth",
+          "good": { "en": "He wanted the silver, not a hanging. A robber who fled and dropped the chests, he muses, would be a tidy end.", "uk": "Йому потрібне срібло, а не шибениця. Розбійник, що втік і погубив скриньки, міркує він, це охайний кінець." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "On the official's cart: three bundles, the villagers' rags and the children's coppers, still short of the lord's sum. The miller's wife, the smith and the clerk stand side by side and look at nobody. The lord's riders are due on the road. The official looks at you and waits.",
+      "uk": "На урядниковому возі три клунки, селянські ганчірки й дитячі мідяки, і до панської суми все одно не дотягує. Мельничиха, коваль і писар стоять поруч і ні на кого не дивляться. Панські вершники от-от будуть на дорозі. Урядник дивиться на вас: що ви з цього зробите."
+    },
+    "options": [
+      { "label": { "en": "Talk him into a robber who fled for good", "uk": "Переконати його, що розбійник утік назавжди" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Hand over the silver and let him report it found", "uk": "Віддати срібло, хай доповідає, що знайшлося" }, "kind": "safe" },
+      { "label": { "en": "Give him the three names for his reward", "uk": "Назвати йому всіх трьох за винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The official counts the silver twice, sighs and writes that the robber fled to parts unknown and left the lord's money in a ditch. The second tax is called off. The three hoods go into the forge fire together, and the official pays you from his own purse, muttering that this is cheaper than a gallows.",
+      "uk": "Урядник двічі перелічує срібло, зітхає й записує, що розбійник утік світ за очі, а панські гроші покинув у рові. Другого податку не буде. Три каптури разом летять у горно, а урядник платить вам із власного гаманця й бурмоче, що це дешевше за шибеницю."
+    },
+    "part": {
+      "en": "The official takes what silver there is and calls the robber done with, but not the shortfall: the villages will pay it off, a little at a time. Nobody is taken away. You are paid something, and the three robbers still cannot quite look each other in the eye.",
+      "uk": "Урядник забирає, що є, і про розбійника більше не згадує, але нестачу не прощає: села виплачуватимуть її потроху. Нікого не забирають. Вам дещо платять, а троє розбійників і досі не можуть як слід глянути одне одному в очі."
+    },
+    "fail": {
+      "en": "The official does not believe a word. He drives off with the bundles and shouts back that the second tax still stands. The villages blame you for it, and the three robbers, for once, are all of one mind.",
+      "uk": "Урядник не вірить жодному слову. Він їде геть із клунками й гукає через плече, що другий податок ніхто не скасовував. Села винуватять у цьому вас, і троє розбійників нарешті в усьому згодні."
+    },
+    "dark": {
+      "en": "You give him three names and take the reward. The riders put the miller's wife, the smith and the clerk on one cart. The villages watch it go in silence, and they will remember who brought the official to their doors.",
+      "uk": "Ви називаєте три імені й берете винагороду. Вершники садовлять мельничиху, коваля й писаря на один віз. Села мовчки дивляться йому вслід і пам'ятатимуть, хто привів урядника до їхніх дверей."
+    },
+    "refused": {
+      "en": "You leave the official with his empty cart. On the next road a small figure in a black hood steps out of the bushes, wishes you a good road very politely in a deep voice, and sneezes.",
+      "uk": "Ви лишаєте урядника з порожнім возом. На наступній дорозі з кущів виходить невеличка постать у чорному каптурі, дуже чемно й басом бажає вам доброї дороги і чхає."
+    }
+  }
+}

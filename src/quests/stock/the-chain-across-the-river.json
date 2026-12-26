@@ -1,0 +1,141 @@
+{
+  "id": "the-chain-across-the-river",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "A chain across the river", "uk": "Ланцюг поперек річки" },
+  "asker": { "en": "A bailiff with a writ and a horn", "uk": "Пристав із наказом і рогом" },
+  "trouble": {
+    "en": "Men have strung a chain across the river below the old landing and charge every boat a toll, like lords. My lord wants the chain down and the men before him. I have a writ, a horn and one constable who can't swim.",
+    "uk": "Якісь люди натягли ланцюг поперек річки нижче старої пристані й беруть мито з кожного човна, наче пани. Мій пан хоче, щоб ланцюг зняли, а їх привели до нього. У мене є наказ, ріг і один стражник, що не вміє плавати."
+  },
+  "truth": {
+    "en": "They are the boatmen of a landing the lord took and gave to a friend for a warehouse. The chain is their protest: small boats pass for a copper, but the friend's barges they stop for good.",
+    "uk": "Це човнярі з пристані, яку пан забрав і віддав приятелеві під склад. Ланцюг їхній протест: малі човни пропускають за мідяк, а приятелеві барки не пускають зовсім."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A bend in the river. A heavy iron chain runs between two posts and sags just under the water. On the bank sits a camp of boatmen with poles and a cooking pot. Upstream a row of barges waits, all with the same painted mark on the bow. A fisherman's skiff tosses a copper onto the bank, and the chain is let down for him.",
+        "uk": "Закрут річки. Між двома палями натягнуто важкий залізний ланцюг, що провисає просто під водою. На березі табір човнярів із жердинами й казаном. Вище за течією чекає низка барок, у кожної на носі той самий мальований знак. Рибалка з човника кидає на берег мідяк, і ланцюг для нього опускають."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch for a while who pays and who waits", "uk": "Подивитися, хто платить, а хто чекає" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Every small boat pays a copper and goes through. Only the barges with the painted mark wait, and by the look of their crews they have waited for days.", "uk": "Кожен малий човен платить мідяк і пливе далі. Чекають лише барки зі знаком, і, судячи з їхніх людей, чекають уже не перший день." },
+          "bad": { "en": "You count boats until your eyes water and end up with three different sums. The bailiff asks what you found. You say: boats.", "uk": "Ви рахуєте човни, аж поки не засльозяться очі, й виходить три різні числа. Пристав питає, що ви з'ясували. Ви кажете: човни." }
+        },
+        {
+          "label": { "en": "Wade out and look at how the chain is fixed", "uk": "Зайти у воду й подивитися, як закріплено ланцюг" },
+          "approach": "survival", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "It is an old mooring chain, worn bright where boats were tied for years. The posts are landing posts, black with age, not new ones.", "uk": "Це старий причальний ланцюг, витертий до блиску там, де роками прив'язували човни. І палі не нові, а давні причальні, чорні від років." },
+          "bad": { "en": "The stones are slick and the current is strong. You come back scraped and shivering, and the boatmen cheer politely.", "uk": "Каміння слизьке, а течія дужа. Ви вертаєтеся подряпані й тремтячі, а човнярі чемно вам аплодують." }
+        },
+        { "label": { "en": "Tell the bailiff to wait for more constables", "uk": "Порадити приставу дочекатися більше стражників" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boatmen's eldest comes to meet you before the bailiff can: a grey woman with forearms like oars. The chain stays, she says. The bailiff reads his writ aloud and nobody listens. From the barges somebody shouts that the grain under their covers is going damp.",
+        "uk": "Назустріч вам, не чекаючи пристава, виходить старша з човнярів: сива жінка з руками, мов весла. Ланцюг лишається, каже вона. Пристав уголос читає наказ, і ніхто не слухає. З барок хтось гукає, що зерно під рогожами вже береться вогкістю."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk to her by the pot, without the bailiff", "uk": "Поговорити з нею біля казана, без пристава" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Their families tied up at this landing for as long as anyone remembers. Then it was given away with a stroke of a pen, and the new owner hired his own carriers.", "uk": "Їхні родини причалювали тут, скільки хто пам'ятає. А тоді пристань віддали одним розчерком пера, і новий господар найняв своїх перевізників." },
+          "bad": { "en": "“The bailiff's friends get no soup,” she says, and stirs it with her back to you.", "uk": "«Приставовим приятелям юшки не наливаємо», каже вона й мішає в казані, обернувшись до вас спиною." }
+        },
+        {
+          "label": { "en": "Sit down at their fire and eat what is offered", "uk": "Сісти до їхнього вогню й з'їсти, що дадуть" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Fish soup, thin and good. Nobody speaks of the chain, but they speak a great deal about whose warehouse stands on their landing now.", "uk": "Юшка з риби, рідка й смачна. Про ланцюг ніхто не говорить, зате багато говорять про те, чий склад тепер стоїть на їхній пристані." }
+        },
+        {
+          "label": { "en": "Ask the barge crews whose cargo it is, as buyers", "uk": "Під виглядом покупців розпитати барочників, чий вантаж" },
+          "approach": "deceit", "stake": "time", "gives": "inside",
+          "good": { "en": "Every barge, every sack, the same owner: the man with the new warehouse. They would gladly sell you some damp grain cheap.", "uk": "Усі барки, кожен мішок, один господар: той, що з новим складом. Вони б охоче продали вам трохи вогкого зерна задешево." },
+          "bad": { "en": "They ask what you would buy, and for how much, and for whom. You run out of answers well before they run out of questions.", "uk": "Вони питають, що саме ви купуєте, почім і для кого. Відповіді у вас закінчуються набагато раніше, ніж у них запитання." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The owner of the warehouse rides up: a soft man in good boots with a hard voice, the lord's friend. He tells the bailiff to have the chain cut and the camp burnt by night, and offers you a purse to see it done. He says it loudly. The boatmen hear every word, and the eldest puts down her ladle.",
+        "uk": "Під'їздить власник складу: м'який чоловік у добрих чоботях і з твердим голосом, панський приятель. Він велить приставу перерізати ланцюг, а табір уночі спалити, і вам пропонує гаманець, щоб ви подбали про це. Каже голосно. Човнярі чують кожне слово, і старша кладе черпак."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him to his face how he came by the landing", "uk": "Спитати його просто в очі, як йому дісталася пристань" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "“A gift between friends,” he says, and only then hears how it sounds on a riverbank full of people who lost it.", "uk": "«Подарунок між друзями», каже він, і лише тоді чує, як це звучить на березі, повному людей, які її втратили." },
+          "bad": { "en": "He asks the bailiff who these people are and why they are on the boatmen's side. The bailiff does not know either.", "uk": "Він питає пристава, хто ці люди й чому вони на боці човнярів. Пристав теж не знає." }
+        },
+        {
+          "label": { "en": "Ask to see his deed, as careful buyers would", "uk": "Попросити показати грамоту, як роблять обачні покупці" },
+          "approach": "haggling", "stake": "time", "gives": "clue",
+          "good": { "en": "The deed gives him the landing “with its posts and moorings”. The chain hangs on his own posts, then. He has not noticed.", "uk": "Грамота дає йому пристань «з палями й причалами». Отже, ланцюг висить на його ж палях. Він цього не помітив." },
+          "bad": { "en": "He laughs and says buyers of what, exactly. The deed stays in his saddlebag.", "uk": "Він сміється й питає, покупці чого саме. Грамота лишається в його сакві." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "When the owner has ridden off, the bailiff sits on an upturned boat and rubs his face. He grew up on this landing, he says. His father poled barges here. If he does not carry out the writ he loses his place, and the next bailiff will bring twenty constables who can all swim.",
+        "uk": "Коли власник від'їздить, пристав сідає на перекинутий човен і тре обличчя. Він виріс на цій пристані, каже. Його батько водив тут барки. Якщо він не виконає наказу, то втратить місце, а наступний пристав приведе двадцятьох стражників, і всі вмітимуть плавати."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the writ with him word by word", "uk": "Прочитати з ним наказ слово за словом" },
+          "approach": "lore", "stake": "time", "gives": "deal",
+          "good": { "en": "It says the chain must come down and the river be free. It says nothing of who must be taken, or of burning anything.", "uk": "Там сказано, що ланцюг треба зняти, а річку звільнити. І ні слова про те, кого брати, чи про якісь підпали." },
+          "bad": { "en": "It is written in a scrawl like a hen's walk in mud. You argue over one word for an hour and settle nothing.", "uk": "Писар, що його складав, мав почерк, як курка лапою. Ви годину сперечаєтеся за одне слово й нічого не вирішуєте." }
+        },
+        {
+          "label": { "en": "Ask what his father would have done", "uk": "Спитати, що зробив би його батько" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "shaken",
+          "good": { "en": "He laughs for the first time. His father would have tied the chain himself. He gets up and looks at the boatmen differently.", "uk": "Він уперше сміється. Батько сам би той ланцюг натягнув. Пристав підводиться й дивиться на човнярів уже інакше." },
+          "bad": { "en": "His father drowned off this landing, it turns out. He walks away along the bank and you let him go.", "uk": "Виявляється, його батько потонув біля цієї пристані. Він іде собі берегом, і ви його не спиняєте." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The first barge loses patience. Its crew poles hard at the chain, the bow rides up on it, and both posts creak. The boatmen run down with their poles to push it back, the barge crew push the other way, and the bailiff blows his horn, which helps nobody.",
+        "uk": "Перша барка втрачає терпець. Її люди щосили впираються жердинами, ніс налазить на ланцюг, і обидві палі рипають. Човнярі збігають униз зі своїми жердинами, щоб відштовхнути її, барочники пхають назустріч, а пристав сурмить у ріг, що нікому не допомагає."
+      },
+      "options": [
+        {
+          "label": { "en": "Throw your weight on a post with the boatmen", "uk": "Навалитися на палю разом із човнярами" },
+          "approach": "tactics", "stake": "wound", "gives": "won",
+          "good": { "en": "The post holds, the barge slides back off the chain, and a dozen wet people stand on the bank breathing hard, boatmen and barge crew alike.", "uk": "Паля встояла, барка зсувається з ланцюга, і на березі стоїть дюжина мокрих людей, що важко дихають, і човнярі, і барочники разом." },
+          "bad": { "en": "The post holds, but your shoulder meets it first. You hold your arm for a while and listen to the shouting.", "uk": "Паля встояла, але ваше плече зустрілося з нею першим. Ви ще довго тримаєтеся за руку й слухаєте крик." }
+        },
+        {
+          "label": { "en": "Shout the barge crew back before someone drowns", "uk": "Перекричати барочників, поки ніхто не потонув" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "noticed",
+          "good": { "en": "They are hired men, not owners, and nobody pays them to drown. The poles come out of the water one by one.", "uk": "Вони наймити, а не господарі, і тонути їм ніхто не платить. Жердини одна за одною виходять із води." },
+          "bad": { "en": "They hear a stranger shouting orders and push all the harder. When it settles, both sides remember your face.", "uk": "Вони чують, як чужий розпоряджається, і пхають іще дужче. Коли все вщухає, обидва боки запам'ятовують ваше обличчя." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The chain still lies across the river. On one bank stand the boatmen, idle since the landing was given away; on the water the owner's barges, his grain going damp. The bailiff's writ says only that the chain must come down. The chain is an old mooring chain, on the landing's own old posts. Everyone looks at you.",
+      "uk": "Ланцюг і досі лежить поперек річки. На одному березі човнярі, що сидять без роботи відтоді, як пристань віддали; на воді барки власника, і зерно в них береться вогкістю. Наказ пристава каже тільки, що ланцюг треба зняти. А ланцюг то старий причальний, на давніх палях самої пристані. Усі дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Get the owner to hire the boatmen for his cargo", "uk": "Домовитися, щоб власник найняв човнярів возити вантаж" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Take the chain down and let the boatmen go free", "uk": "Зняти ланцюг і відпустити човнярів без кари" }, "kind": "safe" },
+      { "label": { "en": "Take the owner's purse and cut the chain by night", "uk": "Узяти гаманець власника й уночі перерізати ланцюг" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Damp grain argues better than any of you. The owner hires the boatmen to pole his barges at their old rate, and the chain goes back to what it was, a mooring for those very barges. The bailiff writes “chain removed” in large letters, pays you, and walks home whistling.", "uk": "Вогке зерно переконує краще за всіх вас. Власник наймає човнярів водити його барки за давньою ціною, і ланцюг знову стає тим, чим був: причалом для тих самих барок. Пристав великими літерами пише «ланцюг знято», платить вам і йде додому, насвистуючи." },
+    "part": { "en": "The chain comes down and nobody is taken before the lord. The owner's barges slide through, and what the boatmen will do for work now, nobody has settled. The bailiff pays you a little and does not look back at the camp.", "uk": "Ланцюг знято, і до пана нікого не ведуть. Барки власника пропливають далі, а з чого тепер житимуть човнярі, так ніхто й не вирішив. Пристав трохи вам платить і не озирається на табір." },
+    "fail": { "en": "The owner laughs at the very idea. The bailiff, with no other way left, takes the eldest by the arm, the chain is cut with an axe, and the barges go through over the sound of the boatmen's curses. Nobody pays you a thing.", "uk": "Власник із самої думки сміється. Приставові нічого не лишається, як узяти старшу під руку, ланцюг перерубують сокирою, і барки пропливають під прокльони човнярів. Вам ніхто нічого не платить." },
+    "dark": { "en": "You take the purse. By night the chain parts under your saw, and by morning the camp is gone, with its pot and its poles. The barges go through at dawn. On that river nobody will row you anywhere again.", "uk": "Ви берете гаманець. Уночі ланцюг піддається вашій пилці, а до ранку табору вже нема, ні казана, ні жердин. На світанку барки пропливають. На цій річці вас більше ніхто нікуди не перевезе." },
+    "refused": { "en": "You leave the bailiff reading his writ to the river. The chain clinks behind you every time a skiff goes over it.", "uk": "Ви лишаєте пристава читати наказ річці. Позаду дзенькає ланцюг щоразу, як над ним проходить човник." }
+  }
+}

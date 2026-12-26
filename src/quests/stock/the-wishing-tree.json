@@ -1,0 +1,81 @@
+{
+  "id": "the-wishing-tree",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "Who empties the wishing tree", "uk": "Хто обчищає дерево бажань" },
+  "asker": { "en": "A pilgrim with a sour face", "uk": "Прочанин із кислим обличчям" },
+  "trouble": {
+    "en": "We push a coin into the old lime by the road and say our wish aloud. That is the custom. And every morning the cracks are empty! Some thief robs the tree, and our wishes with it. Catch him, and the pilgrims will thank you.",
+    "uk": "Ми встромляємо монету в щілину старої липи при дорозі й кажемо бажання вголос. Такий звичай. А щоранку щілини порожні! Якийсь злодій обкрадає дерево, а з ним і наші бажання. Спіймайте його, і прочани вам віддячать."
+  },
+  "truth": {
+    "en": "The old woman who owns the field round the tree takes the coins, as her due for the crop the pilgrims trample to reach it. She is too proud to fence it or say why. Nobody grants any wishes.",
+    "uk": "Монети забирає стара, якій належить поле довкола дерева: це її плата за посіви, що їх топчуть прочани дорогою до липи. Вона надто горда, щоб поставити тин чи пояснити. Бажань не справджує ніхто."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The old lime stands a stone's throw off the road, in the middle of a sown field, its bark full of cracks polished bright by fingers. A broad path has been trodden to it straight through the crop. A dozen pilgrims stand round it grumbling. At the far edge of the field there is a cottage with a crooked gate. Somebody, they say, picks the tree clean every night.",
+        "uk": "Стара липа стоїть за кілька кроків від дороги, посеред засіяного поля, вся кора в щілинах, вичовганих пальцями до блиску. До неї навпростець через посіви протоптано широку стежку. Довкола товчеться з десяток прочан і бурчить. На дальньому краю поля хатка з кривою хвірткою. Хтось, кажуть, щоночі вибирає з липи все до шеляга."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the ground round the tree", "uk": "Роздивитися землю довкола дерева" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Among the boot prints runs one small track that never came from the road: bare heels and a stick, going back to the cottage along a furrow, careful of every stalk.", "uk": "Серед відбитків чобіт є один дрібний слід, що прийшов не з дороги: босі п'яти й ямка від ціпка. Він веде до хатки по борозні, обережно, не зачепивши жодного стебла." },
+          "bad": { "en": "So many boots have been here that the ground is one great print. You end up on your knees in the dust, with the pilgrims watching.", "uk": "Чобіт тут пройшло стільки, що земля стала одним суцільним слідом. Ви опиняєтеся навколішки в поросі, а прочани дивляться." }
+        },
+        {
+          "label": { "en": "Sit by the tree through the night", "uk": "Пересидіти ніч біля дерева" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Late in the night a bent figure with a stick comes along a furrow, empties the cracks into an apron and goes back the same way, stopping once to prop up a broken stalk.", "uk": "Глупої ночі борозною йде згорблена постать із ціпком, вибирає щілини у фартух і тим самим шляхом вертається, лиш раз зупинившись підперти зламане стебло." },
+          "bad": { "en": "You doze among the roots. When you wake the cracks are empty, and somebody has put a clod of earth on your boot, neatly, on purpose.", "uk": "Ви задрімуєте на корінні. Коли прокидаєтеся, щілини порожні, а хтось акуратно й навмисне поклав вам на чобіт грудку землі." }
+        },
+        { "label": { "en": "Wish them luck and walk on", "uk": "Побажати їм щастя й іти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning an old woman comes out of the cottage, stands at the end of the pilgrims' path with her stick and says nothing. Where the path runs, her crop is gone to the root. A pilgrim greets her kindly and asks the way to the tree. She tells him this is her field, and not a word more.",
+        "uk": "Уранці з хатки виходить стара, стає на краю прочанської стежки з ціпком і мовчить. Там, де лягла стежка, її посіви вибиті до коріння. Якийсь прочанин чемно вітається й питає дорогу до липи. Вона каже, що це її поле, і більше ні слова."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the old woman about her field", "uk": "Розпитати стару про її поле" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Her husband sowed it, then her son, and now she does, alone. The pilgrims are welcome to the tree, she says. Nobody ever asks whether the field is welcome to the pilgrims.", "uk": "Сіяв його чоловік, потім син, а тепер вона, сама. До липи прочанам дорога вільна, каже вона. Тільки поля ніхто не питає, чи раде воно прочанам." },
+          "bad": { "en": "She will not talk, she says, with people who walk through other people's bread, and turns her back on you.", "uk": "Вона каже, що не має про що говорити з тими, хто ходить по чужому хлібу, і повертається до вас спиною." }
+        },
+        {
+          "label": { "en": "Reckon what the trampled strip has cost", "uk": "Прикинути, скільки коштує витоптана смуга" },
+          "approach": "haggling", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "You price the strip of lost crop at market rates, then think of the coins pushed into the tree each day. The two sums come out close. Somebody is being paid, and not a coin over.", "uk": "Ви оцінюєте витоптану смугу за ринковою ціною, а тоді згадуєте, скільки монет щодня встромляють у липу. Суми виходять майже однакові. Комусь платять, і ані шеляга зверху." },
+          "bad": { "en": "You pace the path and lose count twice, and a pilgrim asks whether this is some new custom.", "uk": "Ви міряєте стежку кроками, двічі збиваєтеся з ліку, а якийсь прочанин питає, чи це новий звичай." }
+        },
+        {
+          "label": { "en": "Tell her quietly what you saw in the night", "uk": "Тихо сказати їй, що ви бачили вночі" },
+          "stake": "time", "gives": "won", "needs": "lead",
+          "good": { "en": "She does not deny it. “I take what they owe,” she says. “Count it if you like.” But you are not to tell them. She has never asked anyone for anything, and won't start now.", "uk": "Вона не відпирається. «Беру те, що мені винні», каже. «Можете перелічити». Але казати їм не можна. Вона зроду ні в кого нічого не просила й тепер не почне." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Soon the pilgrims have found sticks and want a thief. The old woman stands at the edge of her field with her own stick, not moving, and the path they want to march down runs straight through what is left of her crop. Whatever you say next, they will hear it from you first.",
+      "uk": "Невдовзі прочани вже знайшли ціпки й хочуть злодія. Стара стоїть на краю свого поля з власним ціпком і не рушає з місця, а стежка, якою вони збираються йти, біжить просто через рештки її посівів. Що б ви зараз не сказали, вони почують це насамперед від вас."
+    },
+    "options": [
+      { "label": { "en": "Walk them down their own path and show them", "uk": "Провести їх їхньою ж стежкою й показати" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Mark a path round the crop with stones", "uk": "Викласти камінням стежку попри посіви" }, "kind": "safe" },
+      { "label": { "en": "Point the crowd at the old woman for a reward", "uk": "Показати натовпу на стару й узяти винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You walk the pilgrims down their own path and let them see what it cuts through. There is a good deal of shuffling. In the end they agree to keep to the edge of the field and put their coin into the old woman's hand on the way, which she takes without thanks, as her due. The sour pilgrim pays you, and has to admit that nobody was robbing any wishes.", "uk": "Ви проводите прочан їхньою ж стежкою й даєте роздивитися, що вона перетинає. Чимало хто переступає з ноги на ногу. Зрештою вони погоджуються ходити краєм поля й дорогою класти монету старій у руку, а вона бере її без подяки, як належне. Кислий прочанин вам платить і мусить визнати, що бажань ніхто не крав." },
+    "part": { "en": "The worst of the trampling stops: from now on the pilgrims go round by the edge of the field, grumbling at the long way. Nobody says the old woman's name, and nobody catches a thief. The sour pilgrim gives you a little and calls it half a job.", "uk": "Найгірше топтання припиняється: віднині прочани обходять поле краєм і бурчать, що далеко. Імені старої ніхто не згадує, і злодія ніхто не ловить. Кислий прочанин дає вам дрібку й каже, що це півроботи." },
+    "fail": { "en": "Halfway through, someone shouts that you are making excuses for a thief, and the crowd pushes past you through the crop to dig for coins among the roots. The old woman goes indoors and shuts her crooked gate. Nobody thanks you for anything.", "uk": "Посеред вашої мови хтось кричить, що ви вигороджуєте злодія, і натовп пре повз вас через посіви, щоб шукати монети між корінням. Стара йде до хати й зачиняє свою криву хвіртку. Ніхто вам ні за що не дякує." },
+    "dark": { "en": "You point. The pilgrims march across her field, turn out her apron and take back their coins, and give you the purse they had collected for the catcher. The old woman watches them walk back through her crop, and says nothing at all.", "uk": "Ви показуєте пальцем. Прочани йдуть через її поле, витрушують їй фартух, забирають свої монети, а вам віддають гаманець, зібраний для того, хто впіймає злодія. Стара мовчки дивиться, як вони вертаються через її посіви." },
+    "refused": { "en": "You leave them arguing round the roots. Behind you someone pushes one more coin into a crack and says a wish, loudly, as if to spite the thief.", "uk": "Ви лишаєте їх сперечатися довкола коріння. Позаду хтось устромляє в щілину ще одну монету й гучно каже бажання, наче на зло злодієві." }
+  }
+}

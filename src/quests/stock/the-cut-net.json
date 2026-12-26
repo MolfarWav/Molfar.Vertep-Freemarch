@@ -1,0 +1,122 @@
+{
+  "id": "the-cut-net",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The net across the stream", "uk": "Сітка через потік" },
+  "asker": { "en": "A fisherman with a ruined net", "uk": "Рибалка з порізаною сіткою" },
+  "trouble": {
+    "en": "Every morning my net across the stream is cut. Not torn, cut, clean as a knife, and the fish swim home. Twice I've sat up with a stick, and twice I've fallen asleep. Help me catch whoever does it.",
+    "uk": "Щоранку мою сітку через потік хтось ріже. Не рве, а ріже, рівно, ніби ножем, і риба собі пливе додому. Двічі я сидів до ранку з палицею, і двічі заснув. Допоможіть упіймати того, хто це робить."
+  },
+  "truth": {
+    "en": "The eel catcher upstream cuts it, because the net stops the eels before they reach his traps. The two fished together for twenty years until a quarrel over a joke, and neither will speak first.",
+    "uk": "Ріже ловець вугрів, що живе вище за течією: сітка не пускає вугрів до його верш. Двадцять років вони рибалили разом, аж поки не посварилися через жарт, і тепер жоден не хоче заговорити першим."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The net hangs across the stream between two stakes, or half of it does. The other half trails in the current like a beard. The fisherman shows you the cut: clean, straight, at the same height every time. Upstream, past the bend, smoke rises from somebody's chimney.",
+        "uk": "Сітка натягнута через потік між двома кілками, точніше, її половина. Друга половина тягнеться за течією, мов борода. Рибалка показує вам зріз: рівний, прямий, щоразу на тій самій висоті. Вище за течією, за закрутом, з чийогось димаря йде дим."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the bank upstream", "uk": "Піти берегом угору за течією" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "tired",
+          "good": { "en": "Past the bend: eel traps of woven willow, a little jetty, a hut, and on the jetty post a long thin knife of the kind used for eels. The traps are all empty.", "uk": "За закрутом верші з лози, невеличкий місток, хатина, а на стовпчику містка довгий тонкий ніж, яким чистять вугрів. Усі верші порожні." },
+          "bad": { "en": "Brambles, nettles, a ditch. You come back scratched and certain only that the stream has two banks.", "uk": "Ожина, кропива, рів. Ви вертаєтеся подряпані й певні лише того, що в потоку два береги." }
+        },
+        {
+          "label": { "en": "Ask the fisherman who would wish him harm", "uk": "Спитати рибалку, хто міг би бажати йому лиха" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Nobody, he says at once. Then, after a while: well, there is the one upstream, but they don't talk, so he can hardly be an enemy, can he.", "uk": "Ніхто, каже він одразу. А трохи згодом: ну, є там один вище за течією, але вони не розмовляють, то який із нього ворог." }
+        },
+        { "label": { "en": "Leave the man to his net and his stick", "uk": "Лишити чоловіка з його сіткою й палицею" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Upstream, the eel catcher sits on his jetty mending a trap and doesn't look up. He is the fisherman's age, with the same squint and the same patched coat. He has heard of no net, he says, and has caught nothing worth telling for weeks. Two mugs hang on a nail by his door, and one of them is thick with dust.",
+        "uk": "Вище за течією ловець вугрів сидить на своєму містку, лагодить вершу й не підводить голови. Він одного віку з рибалкою, так само мружиться й має таку саму латану свиту. Ні про яку сітку він не чув, каже, а путнього нічого не ловив уже кілька тижнів. На цвяху біля дверей висять два кухлі, і один геть припав пилом."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him how the eels run in this stream", "uk": "Розпитати, як у цьому потоці ходять вугрі" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "Up from below, he says, along the bottom, in the dark. Anything strung across the stream downstream of him and they never get here. He says it to the trap, not to you.", "uk": "Знизу вгору, каже він, по самому дну, поночі. Що не натягни через потік нижче від нього, то вугрі сюди вже не дійдуть. Каже це верші, а не вам." },
+          "bad": { "en": "You mix up eels and snakes in the first sentence. He gives you a long look and goes back to his willow.", "uk": "Уже в першому реченні ви плутаєте вугрів із вужами. Він довго на вас дивиться й вертається до своєї лози." }
+        },
+        {
+          "label": { "en": "Wait under the jetty until he moves", "uk": "Перечекати під містком, поки він не рушить" },
+          "approach": "stealth", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "Late on, he wades downstream with the knife in his teeth. At the net he stops and looks at it for a while, as though he wanted a word with it. Then he cuts.", "uk": "Пізно вночі він бреде вниз потоком із ножем у зубах. Біля сітки зупиняється й довго на неї дивиться, ніби хоче щось їй сказати. А тоді ріже." },
+          "bad": { "en": "The water is colder than your patience. You climb out with chattering teeth and a scraped knee, and he watches you from the jetty with interest.", "uk": "Вода холодніша за ваше терпіння. Ви вилазите, цокаючи зубами й з обдертим коліном, а він із цікавістю спостерігає за вами з містка." }
+        },
+        {
+          "label": { "en": "Ask whose the dusty mug is", "uk": "Спитати, чий той запорошений кухоль" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour", "needs": "heard",
+          "good": { "en": "His partner's, he says. Was. They fished together twenty years, until one of them laughed at the wrong moment. Which one, he won't say.", "uk": "Напарника, каже він. Колишнього. Двадцять років рибалили разом, поки один не засміявся не в той момент. Хто саме, не каже." },
+          "bad": { "en": "He takes the mug off the nail and carries it indoors, and shuts the door after it.", "uk": "Він знімає кухоль із цвяха, заносить у хату й зачиняє за ним двері." }
+        }
+      ]
+    },
+    {
+      "only_if": "noticed",
+      "scene": {
+        "en": "Having spotted you, the eel catcher goes straight down to the net and shouts across the water that hiring spies is a low trick. The fisherman shouts back from his side. Neither has said a word to the other in a year, and now both look rather pleased with themselves.",
+        "uk": "Помітивши вас, ловець вугрів іде просто до сітки й кричить через воду, що наймати шпигунів підло. Рибалка кричить у відповідь зі свого берега. Цілий рік вони не перемовилися ані словом, а тепер обидва мають дуже вдоволений вигляд."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand between them on the stepping stones", "uk": "Стати між ними на камінні посеред броду" },
+          "approach": "evasion", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "You keep your feet on the wet stones, and they have to shout past you. Soon they are shouting about the net, which is nearly talking.", "uk": "Ви втримуєтеся на мокрому камінні, і їм доводиться кричати повз вас. Невдовзі вони вже кричать про сітку, а це майже розмова." },
+          "bad": { "en": "The second stone wobbles. You sit down in the stream, and for a moment the two of them laugh together, then remember not to.", "uk": "Другий камінь хитається. Ви сідаєте просто в потік, і якусь мить вони сміються разом, а потім згадують, що не мають." }
+        },
+        {
+          "label": { "en": "Carry each one's words to the other, a little softer", "uk": "Переносити слова одного другому, трохи м'якше" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "“Low trick” becomes “he's hurt you didn't come yourself”. The other side grunts. It is a better grunt than before.", "uk": "«Підло» перетворюється на «йому прикро, що ви не прийшли самі». На тому березі хтось гмикає. Це вже краще гмикання, ніж було." },
+          "bad": { "en": "Both hear the other's real words over yours, since they are shouting. Now each is angry with you as well.", "uk": "Обидва чують справжні слова одне одного крізь ваші, бо ж кричать. Тепер кожен сердиться ще й на вас." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Back at the net, the fisherman has knotted the cut ends together and is pleased with himself. He has not asked what you found upstream. He keeps not asking it, loudly, while staring at the bend.",
+        "uk": "Біля сітки рибалка вже зв'язав порізані кінці й дуже собою задоволений. Він не питає, що ви знайшли вище за течією. І далі не питає, голосно, дивлячись на закрут."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him straight who you think it is", "uk": "Сказати прямо, на кого ви думаєте" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "He nods slowly, as if you had told him the time of day. “Him,” he says. “Of course.” And then, quieter: “Is he eating properly?”", "uk": "Він повільно киває, наче ви сказали йому, котра година. «Він», каже. «Аякже». А тоді тихіше: «А він хоч їсть як слід?»" }
+        },
+        {
+          "label": { "en": "Ask him what the quarrel was about", "uk": "Спитати його, через що була сварка" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "A joke about a pike. Whose pike, and who laughed, he can't quite remember any more. He remembers the silence afterwards very well.", "uk": "Через жарт про щуку. Чия була щука і хто сміявся, він уже до пуття не пам'ятає. А от мовчанку після того пам'ятає дуже добре." },
+          "bad": { "en": "He says it's his business and nobody else's, and ties another knot in the net, very tight.", "uk": "Він каже, що це його справа й нічия більше, і зав'язує на сітці ще один вузол, дуже тугий." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The net across the water, the hut past the bend, and two old men each pretending the other isn't there. The stream doesn't care whose it is. Somebody has to speak first, and neither of them will.",
+      "uk": "Сітка через воду, хатина за закрутом і двоє старих, кожен із яких удає, що другого не існує. Потокові байдуже, чий він. Хтось мусить заговорити першим, а жоден із них цього не зробить."
+    },
+    "options": [
+      { "label": { "en": "Bring them both to the net and make them talk", "uk": "Привести обох до сітки й змусити поговорити" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Get them to agree on alternate nights", "uk": "Домовитися, щоб ставили через ніч" }, "kind": "safe" },
+      { "label": { "en": "Report the eel catcher to the village and take your fee", "uk": "Виказати ловця вугрів селу й узяти свою плату" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "They stand at the two ends of the net and say nothing for a long while. Then one of them tells the pike joke again, badly, and this time the other laughs at the right moment. By evening the net hangs below the traps with a gap for the eels, and you are paid from both purses.", "uk": "Вони стоять обабіч сітки й довго мовчать. Потім один знову розповідає жарт про щуку, кепсько, і цього разу другий сміється в потрібну мить. До вечора сітка висить нижче від верш, із прогалиною для вугрів, а вам платять із двох гаманців." },
+    "part": { "en": "The net goes up every other night, by an agreement shouted across the water. They still don't drink from the same jug, but nothing gets cut any more. The fisherman pays you a little, and grumbles about it.", "uk": "Сітку тепер ставлять через ніч, за домовленістю, яку прокричали через воду. З одного глека вони досі не п'ють, але більше ніхто нічого не ріже. Рибалка трохи вам платить і бурчить при цьому." },
+    "fail": { "en": "They start talking and end up in the stream, both of them, rolling about. The net goes down with them. You leave before they agree that it was all your fault.", "uk": "Вони починають говорити, а закінчують у потоці, обидва, качаючись у воді. Сітка йде на дно разом із ними. Ви йдете, поки вони не дійшли згоди, що в усьому винні ви." },
+    "dark": { "en": "The village fines the eel catcher and takes his traps. The fisherman pays you, and for a while his catch is good. Upstream, the dusty mug goes into the water, and the road soon says you sell neighbours for a fee.", "uk": "Село штрафує ловця вугрів й забирає в нього верші. Рибалка вам платить, і якийсь час ловиться в нього добре. Вище за течією запорошений кухоль летить у воду, а дорогою невдовзі розходиться слава, що ви продаєте сусідів за гроші." },
+    "refused": { "en": "Behind you the fisherman sits down by his net with a stick across his knees, ready to fall asleep a third time.", "uk": "За вашою спиною рибалка сідає біля сітки з палицею на колінах, готовий заснути втретє." }
+  }
+}

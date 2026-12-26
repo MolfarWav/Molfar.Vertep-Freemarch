@@ -1,0 +1,166 @@
+{
+  "id": "the-veiled-passenger",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The lady in the grey veil", "uk": "Пані в сірому серпанку" },
+  "asker": { "en": "A coachman who keeps looking back", "uk": "Візник, що весь час озирається" },
+  "trouble": {
+    "en": "I'm carrying a lady in a veil. She paid well and says nothing. Since the last inn three riders have followed us, never closer, never gone. Ride with us to the town and I'll pay you. I'm a coachman, not a guard.",
+    "uk": "Везу пані під серпанком. Заплатила добре й мовчить. Від останнього заїзду за нами їдуть троє вершників, не ближче й не далі, і не відстають. Проїдьте з нами до міста, я заплачу. Я візник, а не охоронець."
+  },
+  "truth": {
+    "en": "She is a young widow fleeing her late husband's brothers, who want her land. The three riders are her own brothers: she quarrelled with them over her marriage and forbade them to help, so they guard her from a distance.",
+    "uk": "Вона молода вдова, що тікає від братів покійного чоловіка: тим потрібна її земля. Троє вершників її рідні брати: вона посварилася з ними через заміжжя й заборонила допомагати, тож вони стережуть її здалеку."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The coach is a box on wheels with a trunk roped on behind and one passenger inside, veiled in grey to the chin. She paid in advance and has not said a word since. Back along the road three riders keep pace, never closer, never gone. The coachman asks whether you would mind sitting on the roof.",
+        "uk": "Карета, по суті, скриня на колесах, позаду прив'язаний кофр, а всередині одна пасажирка під сірим серпанком аж до підборіддя. Вона заплатила наперед і відтоді не сказала й слова. Позаду дорогою їдуть троє вершників, не наближаються й не зникають. Візник питає, чи не проти ви посидіти на даху."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the riders from the roof", "uk": "Стежити за вершниками з даху" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Three, well mounted, always the same distance. When the coach stops, they stop. They aren't hiding, only waiting, and the eldest never takes his eyes off the coach window.", "uk": "Троє, на добрих конях, завжди на тій самій відстані. Карета стає, і вони стають. Вони не ховаються, а просто чекають, і найстарший не зводить очей з віконця карети." },
+          "bad": { "en": "The roof jolts, and so do you. You see three blurs and a great deal of road.", "uk": "Дах трусить, а з ним і вас. Ви бачите три розмиті плями й дуже багато дороги." }
+        },
+        {
+          "label": { "en": "Speak to the lady through the window", "uk": "Заговорити з пані крізь віконце" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "“Drive on,” she says. Then, as you turn away: “The ones behind? Let them ride. They are not the ones to fear.” Her voice is young and very tired.", "uk": "«Їдьте», каже вона. А коли ви вже відвертаєтеся: «Ті, що позаду? Хай їдуть. Не їх треба боятися». Голос у неї молодий і дуже втомлений." },
+          "bad": { "en": "She draws the little curtain. The coachman says she did that to him too, two days ago, and it is still drawn.", "uk": "Вона засуває фіранку. Візник каже, що з ним вона вчинила так само два дні тому, і фіранка досі засунута." }
+        },
+        { "label": { "en": "Say you don't hire out as coach guards", "uk": "Сказати, що каретною вартою не наймаєтеся" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At a roadside inn the coachman waters the horses. The three riders stop at the far end of the yard and stay in the saddle. But a fourth man is already inside: tall, in a good coat, his grey horse at the rail, with nothing to do but ask the innkeeper whether a lady in a veil has passed this way.",
+        "uk": "Біля придорожнього заїзду візник напуває коней. Троє вершників зупиняються в дальньому кінці двору й не злазять із сідел. Але всередині вже сидить четвертий: високий, у доброму жупані, сірий кінь біля конов'язі, і робити йому нічого, тільки питати корчмаря, чи не проїжджала тут пані під серпанком."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen to him from the next table", "uk": "Послухати його з сусіднього столу" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "He pays in new silver and asks which way the coach will go after the ford. Then he leaves in a hurry, by the road ahead of you, not behind.", "uk": "Він платить новеньким сріблом і питає, куди поверне карета за бродом. А тоді квапливо їде, і не назад, а дорогою попереду вас." },
+          "bad": { "en": "He glances round, sees you, smiles, and orders another mug without asking anything more.", "uk": "Він озирається, бачить вас, усміхається й замовляє ще кухоль, більше нічого не питаючи." }
+        },
+        {
+          "label": { "en": "Walk out to the three riders", "uk": "Підійти до трьох вершників" },
+          "approach": "intimidation", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "They let you come close. The eldest says, very politely, that they mean the lady no harm, and that you should make the coach go faster.", "uk": "Вони підпускають вас близько. Найстарший дуже чемно каже, що пані вони зла не бажають, а от карета хай би їхала швидше." },
+          "bad": { "en": "One of them turns his horse straight at you, and you go into the ditch. They ride back to their places without a word.", "uk": "Один із них розвертає коня просто на вас, і ви опиняєтеся в рові. Вони мовчки вертаються на свої місця." }
+        },
+        {
+          "label": { "en": "Ask the innkeeper about the tall man, with a coin", "uk": "Розпитати корчмаря про високого, підкріпивши монетою" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "For a coin: the man has been here twice this week asking after a widow, and he pays with somebody else's money, from the look of the purse.", "uk": "За монету: цей чоловік цього тижня вже двічі тут бував, питав про якусь удову, і платить, судячи з гаманця, чужими грішми." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The tall man rode on ahead. Where the road runs down between two high banks, fresh hoofmarks turn off into the bushes on both sides and do not come out again.",
+        "uk": "Високий поїхав уперед. Там, де дорога спускається між двома високими кручами, свіжі сліди копит звертають у кущі обабіч і назад уже не виходять."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the coach round by the cart track", "uk": "Повести карету в об'їзд польовою дорогою" },
+          "approach": "survival", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "The track is rough and the coachman swears at every rut, but it comes out beyond the banks. Somewhere in the bushes behind, people wait for a coach that isn't coming.", "uk": "Дорога вибоїста, і візник лається на кожній вибоїні, але виходить вона вже за кручами. Десь у кущах позаду люди чекають на карету, яка не приїде." },
+          "bad": { "en": "The track ends in a bog. You push the coach out by hand and lose the best part of the day.", "uk": "Польова дорога закінчується болотом. Ви виштовхуєте карету руками й гаєте на це добру частину дня." }
+        },
+        {
+          "label": { "en": "Go back and fetch the three riders", "uk": "Повернутися й покликати трьох вершників" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "The eldest hears you out, nods once, and the three ride past the banks ahead of the coach. Whatever was waiting in the bushes stays there.", "uk": "Найстарший вислуховує вас, раз киває, і троє проїжджають між кручами попереду карети. Хто б там не чекав у кущах, він там і лишається." },
+          "bad": { "en": "They don't trust you enough to leave their place. They only keep the same distance, a little closer than before.", "uk": "Вони не настільки вам довіряють, щоб покинути своє місце. Просто тримаються на тій самій відстані, хіба трохи ближче." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Back on the road the lady speaks for the first time unasked. Was the man at the inn tall, she asks, with a grey horse? She knew he would be there. She doesn't say how.",
+        "uk": "Уже в дорозі пані вперше озивається сама. Чи той чоловік у заїзді був високий, питає, на сірому коні? Вона знала, що він там буде. Звідки знала, не каже."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her who sent him", "uk": "Спитати, хто його послав" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Her late husband's brothers, she says. They want her land, and a widow's signature is easier to get on a lonely road than in a court.", "uk": "Брати покійного чоловіка, каже вона. Їм потрібна її земля, а вдовин підпис легше видерти на глухій дорозі, ніж у суді." },
+          "bad": { "en": "She says it is not your concern and draws the curtain. The coach goes on in a very loud silence.", "uk": "Вона каже, що це не ваш клопіт, і засуває фіранку. Карета котиться далі в дуже гучній тиші." }
+        },
+        {
+          "label": { "en": "Ask nothing and drive faster", "uk": "Нічого не питати й гнати швидше" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She notices. After a while she opens the window a crack, for the air, she says, and leaves it open.", "uk": "Вона це помічає. Згодом прочиняє віконце, мовляв, по повітря, і так його й лишає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On a rutted stretch the coach loses a wheel pin and sits down on one side like a tired dog. The coachman crawls underneath, swearing. The three riders halt, and for the first time one of them climbs down, as if he would like to help and doesn't dare.",
+        "uk": "На вибоїстому відтинку з колеса вилітає чека, і карета осідає на один бік, мов утомлений пес. Візник, лаючись, лізе під неї. Троє вершників зупиняються, і вперше один із них злазить із коня, ніби й хоче допомогти, та не наважується."
+      },
+      "options": [
+        {
+          "label": { "en": "Get under the coach with the coachman", "uk": "Залізти під карету разом із візником" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "It takes all of you, a stone and a great deal of language. The coachman says he won't forget it, and you believe him.", "uk": "Знадобилися всі ви, камінь і чимало міцних слів. Візник каже, що цього не забуде, і ви йому вірите." }
+        },
+        {
+          "label": { "en": "Call to the rider that you need a strong back", "uk": "Гукнути вершникові, що потрібна дужа спина" },
+          "approach": "oratory", "stake": "standing", "gives": "clue", "risks": "rift",
+          "good": { "en": "He comes and lifts the corner of the coach alone. While the pin goes in he looks at the window, and the lady looks at him. Neither says a word, and plainly they know each other.", "uk": "Він підходить і сам підіймає край карети. Поки забивають чеку, він дивиться на віконце, а пані на нього. Ніхто не каже ні слова, але видно, що вони знайомі." },
+          "bad": { "en": "The eldest calls him back sharply, and he climbs into the saddle again, red to the ears.", "uk": "Найстарший різко кличе його назад, і той знову сідає в сідло, почервонівши аж до вух." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the last stop before the town the lady lifts her veil to drink from the well bucket: young, tired, in black under the grey. On her knees she holds a leather case that she has not let go of once.",
+        "uk": "На останній зупинці перед містом пані підіймає серпанок, щоб напитися з цебра біля криниці: молода, втомлена, під сірим уся в чорному. На колінах у неї шкіряна тека, яку вона жодного разу не випустила з рук."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the eldest rider who they are", "uk": "Спитати найстаршого вершника, хто вони" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "Her brothers, he says. She quarrelled with them over her marriage and swore she'd owe them nothing, ever. So they follow her, and she owes them nothing.", "uk": "Її брати, каже він. Вона посварилася з ними через заміжжя й заприсяглася, що нічим їм не завдячуватиме. Тож вони їдуть слідом, а вона їм нічим не завдячує." },
+          "bad": { "en": "He says it is between them and her, and turns his horse so that you are talking to its tail.", "uk": "Він каже, що це справа між ними й нею, і розвертає коня так, що ви тепер говорите до хвоста." }
+        },
+        {
+          "label": { "en": "Ask to see what is in the leather case", "uk": "Попросити показати, що в шкіряній теці" },
+          "approach": "lore", "stake": "time", "gives": "inside",
+          "good": { "en": "The deed to a farm and a mill, in her own name since her husband died, sealed and witnessed. Whoever holds it holds the land, until a court says otherwise.", "uk": "Грамота на хутір і млин, записана на неї після смерті чоловіка, з печатками й свідками. Хто тримає грамоту, той тримає й землю, поки суд не скаже інакше." },
+          "bad": { "en": "She shows you, but the seals mean nothing to you, and she can see that they don't.", "uk": "Вона показує, але печатки вам нічого не кажуть, і вона це бачить." }
+        },
+        {
+          "label": { "en": "Ask what she means to do in the town", "uk": "Спитати, що вона збирається робити в місті" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The town court, she says, and a notary who doesn't drink with her husband's family. She says it as if it were a prayer she didn't quite believe.", "uk": "До міського суду, каже вона, і до нотаря, який не п'є з родиною її чоловіка. Каже це так, ніби молитву, у яку сама не дуже вірить." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Before the town gate two men in good coats wait across the road, with the tall man behind them. They are her late husband's brothers, they say, and they only want her to come home and sign some papers. Behind the coach the three riders have stopped too, close this time.",
+      "uk": "Перед міською брамою поперек дороги чекають двоє в добрих жупанах, а позаду них той високий. Вони, кажуть, брати її покійного чоловіка й хочуть тільки, щоб вона вернулася додому й підписала деякі папери. Позаду карети зупинилися й троє вершників, цього разу близько."
+    },
+    "options": [
+      { "label": { "en": "Call the three riders up and face the brothers together", "uk": "Покликати трьох вершників і разом стати проти братів" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Turn the coach across the fields to the side gate", "uk": "Повернути карету полем до бічної брами" }, "kind": "safe" },
+      { "label": { "en": "Sell the brothers the lady's leather case", "uk": "Продати братам пані її шкіряну теку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The three riders come up beside the coach, and the brothers suddenly recall urgent business at home. The lady looks at her own brothers for a long time, then lets the eldest help her down at the gate. Nobody says sorry, but they walk in together. The coachman pays you, and the lady adds to it without a word.", "uk": "Троє вершників під'їжджають до карети, і брати чоловіка раптом згадують про нагальні справи вдома. Пані довго дивиться на рідних братів, а тоді дозволяє найстаршому подати їй руку біля брами. Ніхто не просить вибачення, але в місто вони заходять разом. Візник вам платить, а пані мовчки докладає." },
+    "part": { "en": "You reach the town with the widow and her case, and her husband's brothers are left behind for now, promising courts and lawyers. The three riders stop at the gate and don't come in. The coachman pays you only some of what he promised, saying the rest went on the wheel.", "uk": "Ви довозите вдову з її текою до міста, а брати чоловіка поки що лишаються ні з чим, обіцяючи суди й стряпчих. Троє вершників зупиняються біля брами й не заходять. Візник платить вам частину обіцяного, бо решта, каже, пішла на колесо." },
+    "fail": { "en": "Words turn into shoving, a horse bolts, and the coach goes into the ditch. Her husband's brothers ride off with the case, and her own brothers after them. The lady walks into the town on foot, alone, as she wanted, and the coachman won't pay for a ditch.", "uk": "Слова переходять у штовханину, кінь шарахається, і карета летить у рів. Брати чоловіка мчать геть із текою, а її рідні брати за ними. Пані йде до міста пішки, сама, як і хотіла, а візник за рів платити не збирається." },
+    "dark": { "en": "The husband's brothers pay you well for the leather case, and for keeping out of the way. Behind you the three riders come up at a gallop, too late. At the next inn the coachman tells everyone what sort of guards he hired.", "uk": "Брати чоловіка добре платять вам за шкіряну теку й за те, щоб ви не втручалися. Позаду вчвал під'їжджають троє вершників, але запізно. У найближчому заїзді візник усім розповідає, яку варту він найняв." },
+    "refused": { "en": "Behind you the coach rolls on, slower now, and three riders keep their distance from it.", "uk": "За вашою спиною карета котиться далі, тепер повільніше, а троє вершників тримаються від неї на відстані." }
+  }
+}

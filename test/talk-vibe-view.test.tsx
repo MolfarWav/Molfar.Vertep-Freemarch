@@ -30,7 +30,7 @@ describe("the vibe bar", () => {
     expect(lit(renderToStaticMarkup(<VibeBar vibe={5} />))).toBe(5);
     expect(lit(renderToStaticMarkup(<VibeBar vibe={99} />))).toBe(5);
   });
-  test("the mark moves by a fraction of a step; the word is in the tooltip, no number is drawn", () => {
+  test("the mark moves by a fraction of a step; the word and both ends are written over it, no number is drawn", () => {
     const a = renderToStaticMarkup(<VibeBar vibe={0.3} />);
     const b = renderToStaticMarkup(<VibeBar vibe={0.7} />);
     const at = (h: string) => Number(/--tk-vibe-at:([\d.]+)/.exec(h)![1]);
@@ -39,6 +39,9 @@ describe("the vibe bar", () => {
     expect(at(renderToStaticMarkup(<VibeBar vibe={5} />))).toBeCloseTo(10.5 / 11, 2);
     const en = strings.en as Record<string, string>;
     expect(b).toContain(en["talk.vibe.warm"]);
-    expect(b.replace(/<[^>]*>/g, "")).toBe("");
+    const seen = b.replace(/<[^>]*>/g, " ");
+    expect(seen).toContain(en["talk.vibe.low"]);
+    expect(seen).toContain(en["talk.vibe.high"]);
+    expect(seen).not.toMatch(/\d/);
   });
 });

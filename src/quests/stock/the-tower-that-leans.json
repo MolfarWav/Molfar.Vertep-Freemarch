@@ -1,0 +1,222 @@
+{
+  "id": "the-tower-that-leans",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "The tower that leans", "uk": "Вежа, що хилиться" },
+  "asker": { "en": "A chapel warden between two crews", "uk": "Староста каплиці між двома артілями" },
+  "trouble": {
+    "en": "Two crews of masons built our chapel tower turn and turn about, and now they nearly come to blows over who lays the last course and sets the vane. Make peace between them and decide it, before they knock each other off the scaffold.",
+    "uk": "Дві артілі мулярів будували вежу нашої каплиці по черзі, а тепер ледь не б'ються, хто покладе останній ряд і поставить флюгер. Помиріть їх і розсудіть, поки вони не поскидали одне одного з риштовання."
+  },
+  "truth": {
+    "en": "The tower leans. Both masters know it, and each loudly gives the other the honour of finishing, so that the other is up there when someone notices. The fault is soft ground under one corner, and both crews built on it.",
+    "uk": "Вежа хилиться. Обидва майстри це знають, і кожен голосно поступається честю іншому, щоб саме той стояв нагорі, коли хтось помітить. Винна м'яка земля під одним рогом, а будували на ній обидві артілі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the foot of the chapel tower two crews of masons stand on two sides of the scaffold, with a heap of dressed stone and the iron vane between them. The two masters are red in the face and shouting. The warden wrings his hands: they have shouted like this for days, he says, over who is to finish.",
+        "uk": "Біля підніжжя вежі каплиці дві артілі мулярів стоять обабіч риштовання, а між ними купа тесаного каменю й залізний флюгер. Обидва майстри червоні й кричать. Староста заламує руки: вже кілька днів отак кричать, каже він, хто має закінчувати."
+      },
+      "options": [
+        {
+          "label": { "en": "Listen to what they actually shout", "uk": "Послухати, що вони насправді кричать" },
+          "approach": "scouting", "stake": "time", "gives": "heard", "risks": "tired",
+          "good": { "en": "“It is yours by right!” “No, by right it is yours!” Each is shoving the honour at the other like a hot pan.", "uk": "«Це твоє право!» «Ні, по праву це твоє!» Кожен пхає ту честь іншому, наче гарячу сковороду." },
+          "bad": { "en": "Two crews shouting at once is only noise. You catch the word “honour” many times and nothing around it.", "uk": "Дві артілі, що кричать разом, це просто гамір. Ви багато разів чуєте слово «честь» і більше нічого." }
+        },
+        {
+          "label": { "en": "Stand between the crews and calm them", "uk": "Стати між артілями й угамувати їх" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "sour",
+          "good": { "en": "You step into the middle with your hands up. The shouting stops, and both masters look, oddly, a little relieved.", "uk": "Ви виходите на середину з піднятими руками. Крик уривається, і обидва майстри, хоч як дивно, мають трохи полегшений вигляд." },
+          "bad": { "en": "A trowel waved at the other master catches your ear. Both apologise at once, to you and to each other.", "uk": "Кельма, якою махали в бік іншого майстра, зачіпає вам вухо. Обоє одразу перепрошують, і вас, і одне одного." }
+        },
+        { "label": { "en": "Say towers are no business of travellers", "uk": "Сказати, що вежі не справа мандрівників" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Each master takes you aside in turn. The grey one says the other crew laid the foundations, so by custom the last course is theirs. The young one says the grey one is the elder, so by custom the vane is his. Each presses a coin into your palm for a fair judgement, and each glances up at the top of the tower as he does.",
+        "uk": "Кожен майстер по черзі відводить вас убік. Сивий каже, що фундамент клала інша артіль, тож за звичаєм останній ряд їхній. Молодий каже, що сивий старший, тож за звичаєм флюгер ставити йому. Кожен тицяє вам у долоню монету за справедливий суд і кожен при цьому зиркає на верх вежі."
+      },
+      "options": [
+        {
+          "label": { "en": "Give both coins back", "uk": "Повернути обидві монети" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "Both masters take them back with the same face: as if you had refused a rope thrown to a drowning man.", "uk": "Обидва забирають монети з однаковим виразом обличчя: наче ви відмовилися від мотузки, кинутої потопельникові." }
+        },
+        {
+          "label": { "en": "Ask each why he is so generous", "uk": "Спитати кожного, звідки така щедрість" },
+          "approach": "deceit", "stake": "standing", "gives": "wary", "risks": "suspected",
+          "good": { "en": "The grey one talks of custom and looks at his boots. The young one talks of respect and looks at the scaffold. Neither looks at you.", "uk": "Сивий говорить про звичай і дивиться на свої чоботи. Молодий говорить про шану й дивиться на риштовання. На вас не дивиться жоден." },
+          "bad": { "en": "Each says the other has bribed you already and walks off offended, still glancing up.", "uk": "Кожен каже, що інший вас уже підкупив, і йде ображений, не перестаючи зиркати вгору." }
+        },
+        {
+          "label": { "en": "Follow their glance up the tower", "uk": "Глянути туди, куди вони зиркають" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "From here the top looks a shade out of true against the inn's gable behind it. A shade, but more than nothing.", "uk": "Звідси верх вежі здається трішки нерівним на тлі шинкового фронтону позаду. Трішки, але таки є." },
+          "bad": { "en": "You stare up so long you walk into the lime trough. The masters both rush to help, very kindly.", "uk": "Ви так довго дивитеся вгору, що влазите у вапняне корито. Обидва майстри кидаються допомагати, дуже дбайливо." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The warden wants you to see the top course stones laid out ready, and the scaffold is the only way up. On the platforms the apprentices of both crews have chalked something on a hod and rub it out when anyone comes near. Up there the planks talk under your feet.",
+        "uk": "Староста хоче, щоб ви подивилися на розкладене каміння останнього ряду, а нагору веде тільки риштовання. На помостах підмайстри обох артілей щось написали крейдою на ночвах і стирають, щойно хтось підходить. Нагорі дошки під ногами перемовляються."
+      },
+      "options": [
+        {
+          "label": { "en": "Climb to the top and drop a plumb line", "uk": "Вилізти на самий верх і спустити висок" },
+          "approach": "evasion", "stake": "wound", "gives": "inside", "risks": "shaken",
+          "good": { "en": "The plumb bob hangs a full hand's breadth away from the wall at the bottom. The tower is leaning, and not a little.", "uk": "Унизу висок висить на цілу долоню від стіни. Вежа хилиться, і не трохи." },
+          "bad": { "en": "A plank shifts and you hug the tower for some time. It feels sound enough, but it is not upright, and you are not either.", "uk": "Дошка зсувається, і ви якийсь час обіймаєте вежу. Вона наче міцна, але не рівна, як і ви зараз." }
+        },
+        {
+          "label": { "en": "Find out what the apprentices chalked", "uk": "Вивідати, що підмайстри написали крейдою" },
+          "approach": "oratory", "stake": "standing", "gives": "lead", "risks": "closed",
+          "good": { "en": "Bets. Two columns: towards the inn, towards the well. Most coppers are on the inn. Nobody has bet that it stands.", "uk": "Заклади. Два стовпчики: до шинку й до криниці. Найбільше мідяків поставлено на шинок. На те, що вежа встоїть, не поставив ніхто." },
+          "bad": { "en": "They say it is a list of who owes whom a beer. It might be. They rub it out with great care.", "uk": "Кажуть, що це список, хто кому винен пиво. Може, й так. Стирають вони його дуже старанно." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The warden walks you round the chapel, proud as a father. The vane must be up for his daughter's wedding in this very chapel, he says, and he has asked half the district. He talks of the tower all the time and has not looked up at it once. The masters keep well away from him.",
+        "uk": "Староста водить вас довкола каплиці, гордий, як батько. Флюгер має стояти до весілля його доньки, а вінчатимуться саме тут, каже він, і він покликав пів округи. Про вежу він говорить без упину, а глянути на неї вгору не здогадався жодного разу. Майстри тримаються від нього подалі."
+      },
+      "options": [
+        {
+          "label": { "en": "Hint gently that something may be wrong", "uk": "Обережно натякнути, що щось не гаразд" },
+          "approach": "healing", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "He laughs and says masons always grumble, it is how you know they are working. But he looks up, once, quickly, and away.", "uk": "Він сміється й каже, що мулярі завжди бурчать, з того й видно, що працюють. Але один раз швидко зводить очі вгору й відводить." },
+          "bad": { "en": "He hears only that strangers find fault with his chapel, and stays cool with you until evening.", "uk": "Він чує лише, що чужі шукають вади в його каплиці, і решту дня розмовляє з вами холодно." }
+        },
+        {
+          "label": { "en": "Sight the tower against the inn gable", "uk": "Звірити вежу з фронтоном шинку" },
+          "approach": "tactics", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "A stick held at arm's length, the gable's edge, the tower's edge. They part company about halfway up and do not meet again.", "uk": "Патичок на витягнутій руці, ріг фронтону, ріг вежі. Десь посередині вони розходяться й більше не сходяться." },
+          "bad": { "en": "You squint so long that the innkeeper comes out to ask whether you mean to buy the inn.", "uk": "Ви так довго мружитеся, що шинкар виходить спитати, чи ви часом не купуєте шинок." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the foot of the tower the earth by the corner nearest the inn is darker than the rest and gives a little underfoot. Puddles always stand there, the warden says, even when the road is dust. Neither master will come round to that side while you are standing on it.",
+        "uk": "Біля підніжжя вежі земля під рогом, найближчим до шинку, темніша, ніж деінде, і трохи пружинить під ногами. Там завжди стоять калюжі, каже староста, навіть коли дорога суха. Жоден майстер не підходить до того боку, поки ви там стоїте."
+      },
+      "options": [
+        {
+          "label": { "en": "Dig down by the corner", "uk": "Прокопати біля рогу" },
+          "approach": "survival", "stake": "wound", "gives": "truth", "risks": "tired",
+          "good": { "en": "A spade's depth down, old stones in a ring and black mud: a well, filled in long ago. Half the corner stands on it.", "uk": "На штик лопати вглиб старе каміння кільцем і чорне багно: криниця, засипана давним-давно. Пів рогу стоїть на ній." },
+          "bad": { "en": "Water seeps into the hole as fast as you dig it. You come up wet to the elbows and none the wiser.", "uk": "Вода набігає в яму так само швидко, як ви копаєте. Вилазите мокрі по лікті, а знаєте не більше, ніж знали." }
+        },
+        {
+          "label": { "en": "Ask the oldest man what stood here", "uk": "Спитати найстаршого діда, що тут колись було" },
+          "approach": "lore", "stake": "time", "gives": "heard", "risks": "closed",
+          "good": { "en": "A well, he says, a bad one, filled in when he was a boy. He told the masons. Both of them, he adds, at different times.", "uk": "Криниця, каже він, погана, її засипали, коли він був малим. Він казав мулярам. Обом, додає він, у різний час." },
+          "bad": { "en": "He tells you about a cow that fell into something once. It may have been here. It may have been elsewhere.", "uk": "Він розповідає про корову, яка колись кудись упала. Може, тут. А може, деінде." }
+        }
+      ]
+    },
+    {
+      "only_if": "truth",
+      "scene": {
+        "en": "That night you keep watch on the dark corner. First the grey master comes, with a shovel and a sack of rubble, then the young one with the same. They meet over the old well and stand looking at each other for a long time. “So you knew,” says one. “So did you,” says the other.",
+        "uk": "Уночі ви стережете темний ріг. Спершу приходить сивий майстер із лопатою й мішком щебеню, а тоді молодий із тим самим. Вони сходяться над старою криницею й довго дивляться одне на одного. «То ти знав», каже один. «І ти теж», каже другий."
+      },
+      "options": [
+        {
+          "label": { "en": "Step out and join them", "uk": "Вийти до них" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "They do not run. They seem almost glad of witnesses. Rubble in a well, says the grey one, is like bread in a bucket of water.", "uk": "Вони не тікають. Здається, навіть раді свідкам. Щебінь у криницю, каже сивий, усе одно що хліб у відро води." },
+          "bad": { "en": "They each blame the other for bringing you. You spend the night stopping a fight between two men holding shovels.", "uk": "Кожен звинувачує іншого, що привів вас. Решту ночі ви розбороняєте двох чоловіків із лопатами." }
+        },
+        {
+          "label": { "en": "Let them talk it out alone", "uk": "Дати їм поговорити наодинці" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "They talk until the shovels are leaning together against the wall. You hear the word “buttress” more than once.", "uk": "Вони говорять, аж поки лопати не прихиляються до стіни поруч. Слово «контрфорс» ви чуєте не раз." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Next morning the warden's boy runs up: a crack has opened in the plaster above the chapel door. By the time you get there both masters are already at it with lime and trowels, side by side, working very fast and not speaking.",
+        "uk": "Наступного ранку прибігає старостин хлопчик: над дверима каплиці в тиньку з'явилася тріщина. Поки ви добігаєте, обидва майстри вже замазують її вапном, пліч-о-пліч, дуже швидко й мовчки."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the trowels from them and ask why", "uk": "Забрати в них кельми й спитати чому" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "They look at each other, then at you. “It leans,” the young one says at last. The grey one does not deny it.", "uk": "Вони перезираються, тоді дивляться на вас. «Хилиться», нарешті каже молодий. Сивий не заперечує." },
+          "bad": { "en": "They say plaster cracks, it is what plaster is for, and go on working round you.", "uk": "Кажуть, що тиньк тріскається, на те він і тиньк, і працюють далі, обходячи вас." }
+        },
+        {
+          "label": { "en": "Help them so the warden does not see", "uk": "Допомогти, щоб староста не побачив" },
+          "approach": "stealth", "stake": "time", "gives": "ally", "risks": "noticed",
+          "good": { "en": "Three trowels are faster than two. The crack is gone before the warden arrives, and both masters owe you now and know it.", "uk": "Три кельми швидше за дві. Тріщина зникає до того, як надходить староста, і обидва майстри тепер вам винні й про це знають." },
+          "bad": { "en": "The warden arrives while you are holding the lime bucket and asks what you three are up to. Nobody answers well.", "uk": "Староста надходить, коли ви тримаєте відро з вапном, і питає, що це ви втрьох робите. Ніхто не відповідає як слід." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The day before the wedding the warden wants the vane up, and he wants it now. He calls the masters to the foot of the scaffold. Each bows to the other and steps back. Neither will set foot on the ladder. The crews look anywhere but up.",
+        "uk": "Напередодні весілля староста хоче, щоб флюгер стояв, і хоче негайно. Він кличе майстрів до риштовання. Кожен вклоняється іншому й відступає. Жоден не стає на драбину. Артілі дивляться куди завгодно, тільки не вгору."
+      },
+      "options": [
+        {
+          "label": { "en": "Get both crews to own up together", "uk": "Умовити обидві артілі зізнатися разом" },
+          "approach": "oratory", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "One crew alone would be ruined, you tell them; two together are only unlucky. The masters see the sense of it before their men do.", "uk": "Одну артіль, кажете ви, це погубить, а дві разом просто не мали щастя. Майстри розуміють це раніше за своїх людей." },
+          "bad": { "en": "Each crew is willing, if the other goes first. Neither will go first.", "uk": "Кожна артіль згодна, якщо інша почне першою. Першою не хоче жодна." }
+        },
+        {
+          "label": { "en": "Show the masters the apprentices' bets", "uk": "Показати майстрам заклади підмайстрів" },
+          "needs": "lead", "stake": "time", "gives": "clue",
+          "good": { "en": "Both masters go red together. If the boys can see it, they say, so can the wedding guests.", "uk": "Обидва майстри червоніють одночасно. Якщо це бачать хлопці, кажуть вони, то побачать і весільні гості." }
+        },
+        {
+          "label": { "en": "Keep the warden busy with the guests' list", "uk": "Зайняти старосту списком гостей" },
+          "approach": "deceit", "stake": "time", "gives": "owed", "risks": "suspected",
+          "good": { "en": "You find three cousins he has forgotten to ask. He hurries off to ask them and leaves the vane on the ground.", "uk": "Ви знаходите трьох родичів, яких він забув покликати. Він квапиться їх кликати й лишає флюгер на землі." },
+          "bad": { "en": "He says the list is perfect and turns straight back to the ladder.", "uk": "Він каже, що список бездоганний, і одразу повертається до драбини." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The warden stands at the foot of the scaffold with the iron vane in his arms. Above him the tower stands a hand's breadth out of true, plain to anyone who looks. Both masters stand side by side, both crews behind them, all waiting on you like the last stone of the course.",
+      "uk": "Староста стоїть біля риштовання з залізним флюгером в обіймах. Над ним вежа, що відхилилася на долоню, і це видно кожному, хто гляне. Обидва майстри стоять пліч-о-пліч, за ними обидві артілі, і всі дивляться на вас, наче ви останній камінь."
+    },
+    "options": [
+      { "label": { "en": "Get both crews to brace it and tell the warden", "uk": "Змусити обидві артілі підперти вежу й сказати старості" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Have both masters set the vane together", "uk": "Хай обидва майстри ставлять флюгер разом" }, "kind": "safe" },
+      { "label": { "en": "Take one master's silver and name the other", "uk": "Узяти срібло одного майстра й назвати іншого" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The masters tell the warden together. He goes white, sits on the vane and then asks how long. The crews raise a stone buttress at the soft corner, take down the top course and lay it again true. The vane goes up a little late and the wedding guests admire it. The warden pays you, and both masters stand you a drink.",
+      "uk": "Майстри кажуть старості разом. Він біліє, сідає просто на флюгер, а тоді питає, скільки часу треба. Артілі зводять біля м'якого рогу кам'яну підпору, розбирають останній ряд і кладуть його вже рівно. Флюгер стає трохи пізніше, і весільні гості ним милуються. Староста вам платить, а обидва майстри частують."
+    },
+    "part": {
+      "en": "Both masters climb the scaffold together, set the vane together and come down together. The tower leans just as it did, and the warden, whatever he has heard, still has not looked up properly. When he does, there will be two crews to answer, not one. He pays you, puzzled by the masters' sudden friendship.",
+      "uk": "Обидва майстри разом вилазять на риштовання, разом ставлять флюгер і разом спускаються. Вежа хилиться так само, як і хилилася, а староста, хоч би що він чув, досі як слід угору не глянув. Коли гляне, відповідатимуть дві артілі, а не одна. Він вам платить, дивуючись, чого це майстри раптом так здружилися."
+    },
+    "fail": {
+      "en": "The crews argue on the scaffold, a plank slips, and both masters slide down a pole into the lime trough. The whole village comes to look and, for the first time, looks up. The warden sees the lean in front of everyone and blames you for it. Nobody pays.",
+      "uk": "Артілі сперечаються на риштованні, дошка зісковзує, і обидва майстри з'їжджають по стовпу у вапняне корито. Збігається все село й уперше дивиться вгору. Староста бачить, що вежа хилиться, просто при всіх, і винуватить вас. Ніхто не платить."
+    },
+    "dark": {
+      "en": "The grey master's purse is heavier, so you name the young one. He climbs up white-faced. When the warden finally looks up, it is the young crew's name that goes round the district. Masons talk, and they will remember who judged.",
+      "uk": "Гаманець у сивого важчий, тож ви називаєте молодого. Той лізе нагору блідий як стіна. Коли староста нарешті дивиться вгору, по окрузі ходить ім'я молодої артілі. Мулярі язикаті, і вони пам'ятатимуть, хто тут судив."
+    },
+    "refused": {
+      "en": "You leave them shouting at the foot of the tower. From the road you can still hear it, and from the next rise, looking back, you can see the tower too, a shade out of true against the sky.",
+      "uk": "Ви лишаєте їх кричати біля вежі. З дороги ще чути той крик, а з наступного пагорба, озирнувшись, ви бачите й саму вежу, трішки скособочену на тлі неба."
+    }
+  }
+}

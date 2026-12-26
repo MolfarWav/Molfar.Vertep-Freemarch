@@ -1,0 +1,115 @@
+{
+  "id": "the-patient-with-a-knife",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The patient with a knife", "uk": "Поранений із ножем" },
+  "asker": { "en": "A barber-surgeon with bloody cuffs", "uk": "Цирульник у закривавлених рукавах" },
+  "trouble": {
+    "en": "A robber crawled to my fire with a hole in him, and I stitched it. Now he holds my own knife and won't let me go. Keep the fire, change the bandage, he says, very politely. I have patients waiting. Talk him round.",
+    "uk": "До мого вогнища приповз розбійник із діркою в боці, і я її зашив. А тепер він тримає мій же ніж і не відпускає мене. Підкидай дров, міняй пов'язку, каже він, дуже чемно. А на мене чекають хворі. Умовте його."
+  },
+  "truth": {
+    "en": "He told the lord's men where his band camps, and the band found out first. He wants to be handed over alive, and keeps the barber as his guard and witness until the lord's men come.",
+    "uk": "Він виказав панським людям, де табір його ватаги, а ватага дізналася про це першою. Він хоче, щоб його здали живим, і тримає цирульника за сторожа й свідка, поки не прийдуть панські люди."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A fire by the road and a barber-surgeon's cart, his instruments laid out on a cloth. Against the cart wheel sits a lean man with a fresh bandage round his ribs. The barber's own knife lies in his lap, held loosely, almost politely. He nods to you as to guests. The barber wrings his hands and keeps looking down the road toward the village.",
+        "uk": "Вогнище при дорозі й цирульників віз, на полотнині розкладено інструменти. Прихилившись до колеса, сидить худий чоловік зі свіжою пов'язкою на ребрах. Цирульників ніж лежить у нього на колінах, тримає він його легко, мало не чемно. Він киває вам, як гостям. Цирульник ламає руки й раз у раз поглядає на дорогу до села."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the wound as a healer would", "uk": "Оглянути рану, як цілитель" },
+          "approach": "healing", "stake": "time", "gives": "clue",
+          "good": { "en": "A thrust from behind, low, from someone who stood very close. Not a fall, and not a fair fight. The stitching is good.", "uk": "Удар ззаду, низько, від когось, хто стояв зовсім поруч. Не падіння й не чесна бійка. А шов добрий." },
+          "bad": { "en": "As you lean in, the knife moves a finger's breadth. You lean back out again.", "uk": "Щойно ви нахиляєтеся, ніж зсувається на палець. І ви відхиляєтеся назад." }
+        },
+        {
+          "label": { "en": "Ask him straight what he wants", "uk": "Прямо спитати, чого він хоче" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“To be locked up,” he says. “By the right people.” While he says it he is watching the trees, not you.", "uk": "«Щоб мене замкнули», каже він. «Ті, що треба». Кажучи це, він дивиться не на вас, а на дерева." },
+          "bad": { "en": "He smiles and says only: “Company.” The barber whimpers.", "uk": "Він усміхається й каже тільки: «Товариства». Цирульник тихо скиглить." }
+        },
+        { "label": { "en": "Tell the barber you do not argue with knives", "uk": "Сказати цирульникові, що з ножами ви не сперечаєтеся" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "He will let the barber go, he says, once the lord's men come for him. Nobody has sent for them. From the trees comes a whistle, then another answers it from the far side of the road. The robber's knuckles go white on the knife, and the barber drops a pair of tweezers.",
+        "uk": "Цирульника він відпустить, каже, щойно по нього прийдуть панські люди. По них ніхто не посилав. З-за дерев долинає свист, а з того боку дороги йому відповідає другий. Пальці розбійника біліють на руків'ї ножа, а цирульник упускає щипчики."
+      },
+      "options": [
+        {
+          "label": { "en": "Slip into the trees and see who is whistling", "uk": "Прослизнути між дерева й подивитися, хто свистить" },
+          "approach": "scouting", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Two men with clubs at the edge of the wood, watching the fire, then a third. When they see you they melt back without a sound.", "uk": "Двоє з кийками на узліссі дивляться на вогнище, а тоді й третій. Побачивши вас, вони безгучно відступають у темряву." },
+          "bad": { "en": "Brambles take your shins and the whistles move somewhere else. You come back with nothing but scratches.", "uk": "Ожина дере вам гомілки, а свист перебирається деінде. Ви вертаєтеся тільки з подряпинами." }
+        },
+        {
+          "label": { "en": "Bank the fire and roll the cart against the hedge", "uk": "Пригасити вогонь і підкотити віз до живоплоту" },
+          "approach": "tactics", "stake": "time", "gives": "won",
+          "good": { "en": "Now the fire throws no light past the cart, and the hedge guards your backs. The robber nods as a man nods at good work.", "uk": "Тепер вогонь не світить далі воза, а спини вам прикриває живопліт. Розбійник киває, як кивають на добру роботу." },
+          "bad": { "en": "The cart sticks in a rut and you heave at it with the whole wood listening. It moves in the end, a little.", "uk": "Віз застрягає в колії, і ви штовхаєте його, а весь ліс прислухається. Зрештою він таки трохи зрушує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "To pass the time, and keep his eyes on the trees, he tells it flatly. He sold the band's camp to the lord's men for the promise of a fair trial. The band moved first. The lord's men found an empty camp and now think he lied to them too. So the band wants him dead, and the lord's men do not want him at all.",
+        "uk": "Щоб згаяти час і не зводити очей із дерев, він розповідає рівним голосом. Він продав панським людям табір ватаги за обіцянку чесного суду. Ватага встигла перша. Панські люди знайшли порожній табір і тепер думають, що він обдурив і їх. Тож ватага хоче його смерті, а панським людям він узагалі не потрібен."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him for something the lord's men will believe", "uk": "Попросити в нього щось, чому повірять панські люди" },
+          "approach": "lore", "stake": "standing", "gives": "truth",
+          "good": { "en": "With the barber's knife he scratches the band's new camp on a piece of bark: a stream, a fallen oak, a ring of stones.", "uk": "Цирульниковим ножем він видряпує на шматку кори новий табір ватаги: струмок, повалений дуб, коло з каміння." },
+          "bad": { "en": "He cannot decide how far to trust you, and in the end he trusts you with nothing.", "uk": "Він не може вирішити, наскільки вам довіряти, і зрештою нічого вам не довіряє." }
+        },
+        {
+          "label": { "en": "Ask the barber if a patrol uses this road", "uk": "Спитати цирульника, чи їздить цією дорогою дозор" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Every evening, he says, they blow a horn at the crossroads and ride on. If anyone answered it, they might come.", "uk": "Щовечора, каже він, вони сурмлять на перехресті й їдуть далі. Якби хтось озвався, могли б і завернути." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The barber begs to go: a boy with a broken arm, a miller with a tooth, people who paid in advance. The robber shakes his head. The barber goes when the lord's men come, not before; he needs the man who stitched him to say he crawled in wounded and never ran. The whistles are closer now.",
+        "uk": "Цирульник благає відпустити його: хлопчик зі зламаною рукою, мірошник із зубом, люди, що заплатили наперед. Розбійник хитає головою. Цирульник піде, коли прийдуть панські люди, не раніше: йому треба, щоб той, хто його зашивав, сказав, що він приповз поранений і не тікав. Свист уже ближче."
+      },
+      "options": [
+        {
+          "label": { "en": "Offer yourselves as his guard instead of the barber", "uk": "Запропонувати себе за сторожу замість цирульника" },
+          "approach": "leadership", "stake": "standing", "gives": "ally",
+          "good": { "en": "He studies you for some time, then turns the knife and hands it to the barber hilt first. The barber stays anyway, packing very slowly.", "uk": "Він довго на вас дивиться, а тоді обертає ніж і подає цирульникові руків'ям уперед. Цирульник однаково лишається й дуже повільно збирає речі." },
+          "bad": { "en": "“You I did not stitch,” he says, and keeps the knife where it was.", "uk": "«Вас я не зашивав», каже він і тримає ніж, де тримав." }
+        },
+        {
+          "label": { "en": "Take the knife while he watches the trees", "uk": "Забрати ніж, поки він дивиться на дерева" },
+          "approach": "thievery", "stake": "wound", "gives": "inside", "risks": "rift",
+          "good": { "en": "One quick hand and the knife is yours. He does not even turn round. “Good,” he says. “Now you hold it.”", "uk": "Один швидкий рух, і ніж уже у вас. Він навіть не обертається. «Добре», каже. «Тепер тримайте ви»." },
+          "bad": { "en": "He is quicker, wound or no wound. You get a nick across the knuckles and a look you will not soon forget.", "uk": "Він швидший, рана там чи ні. Вам дістається поріз на кісточках і погляд, якого ви не скоро забудете." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The band comes out of the trees: half a dozen men with clubs, and their leader asks politely for “our friend”. He holds up a purse. Far down the road, faint, the evening patrol's horn sounds at the crossroads. The robber gets to his feet with a hand on his stitches. The barber stands behind his cart, his bag in his arms, and does not run.",
+      "uk": "З-за дерев виходить ватага: з півдесятка чоловіків із кийками, і їхній ватажок чемно просить віддати «нашого приятеля». І здіймає гаманець. Ген далеко на дорозі, ледь чутно, сурмить на перехресті ріг вечірнього дозору. Розбійник підводиться, притискаючи руку до шва. Цирульник стоїть за возом, обійнявши торбу, і не тікає."
+    },
+    "options": [
+      { "label": { "en": "Hold the band at the fire until the patrol comes", "uk": "Тримати ватагу біля вогнища, поки не під'їде дозор" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Put him on the barber's horse toward the horn", "uk": "Посадити його на цирульникового коня й послати на ріг" }, "kind": "safe" },
+      { "label": { "en": "Step aside and take the band's purse", "uk": "Відступити й узяти гаманець ватаги" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "Burning brands and the cart between you and them: the band comes on twice and twice thinks better of it, and the horn gets closer. At the sound of hooves they melt into the trees. The robber holds out his wrists to the patrol, and the barber, shaking, says his piece. Then he pays you and goes to his patients.", "uk": "Палаючі головешки й віз між вами й ними: ватага двічі сунеться й двічі передумує, а ріг усе ближче. Почувши копита, вони розчиняються між деревами. Розбійник простягає дозорцям руки, а цирульник, тремтячи, каже своє слово. Потім платить вам і йде до своїх хворих." },
+    "part": { "en": "When it is over the band has gone back into the trees, and the robber is gone too, on the barber's old horse or on his own feet. Whether he reached the horn, nobody knows. The barber counts his instruments, finds them all, and pays you a little out of pure relief.", "uk": "Коли все скінчилося, ватага вже повернулася в ліс, а розбійника теж нема, чи то на старому цирульниковому коні, чи то на своїх двох. Чи дістався він до рогу, ніхто не знає. Цирульник перелічує інструменти, усі на місці, і з самої полегкості трохи вам платить." },
+    "fail": { "en": "The clubs come through the smoke all at once. You are knocked about and bruised, the cart goes over, and when you get up the band is dragging the robber into the dark. The barber is already halfway to the village. Nobody pays you.", "uk": "Кийки вилітають із диму всі разом. Вас добряче штурхають і набивають синців, віз перекидається, а коли ви підводитеся, ватага вже тягне розбійника в темряву. Цирульник уже на півдорозі до села. Вам ніхто не платить." },
+    "dark": { "en": "You step aside and the purse lands in your hands. The band takes the robber without a word. He looks at you once, as at a badly done stitch. The barber packs his cart and will not meet your eyes; on this road nobody will.", "uk": "Ви відступаєте, і гаманець падає вам у руки. Ватага мовчки забирає розбійника. Він дивиться на вас лише раз, як на кепсько накладений шов. Цирульник збирає віз і не дивиться вам в очі, і на цій дорозі вже ніхто не дивитиметься." },
+    "refused": { "en": "You leave the fire to the two of them. Behind you, somewhere in the trees, someone whistles, and someone answers.", "uk": "Ви лишаєте вогнище їм двом. Позаду, десь між деревами, хтось свистить, і хтось озивається." }
+  }
+}

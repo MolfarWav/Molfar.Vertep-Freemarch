@@ -7,17 +7,16 @@
 import { useEffect, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
 import { PlaceIcon } from "@/lib/icons";
-import { TOAST_MS, boot, closeCamp, closeEncounter, dismissMorning, closeGuild, closeSheetView, closeTalk, dismissToast, leaveWorld, eventLine, restartAfterDeath, select, setPanelOpen, setTab, useGame } from "@/game/store";
-import { langPinned, setLangChoice, useLangChoice, useT, type LangChoice } from "@/lib/i18n";
-import { Models } from "@/ui/ModelSettings";
-import { TalkStyle } from "@/ui/TalkStyle";
-import { DexAdmin } from "@/ui/dex/DexAdmin";
+import { TOAST_MS, boot, closeCamp, closeEncounter, dismissMorning, closeGuild, closeSheetView, closeTalk, dismissToast, leaveWorld, eventLine, bandName, placeName, restartAfterDeath, select, setPanelOpen, setTab, useGame } from "@/game/store";
+import { useT } from "@/lib/i18n";
+import { MoreWindow } from "@/ui/settings/Settings";
 import type { SheetRest, SheetStop } from "@/lib/sheet-snap";
-import { setThemeChoice, themePinned, useThemeChoice, type ThemeChoice } from "@/lib/theme";
 import { useBackClose } from "@/lib/use-back-close";
+import { dialogOpen, useDialog } from "@/lib/use-dialog";
+import { useSectionFocus } from "@/lib/use-section-focus";
+import { GameWindow } from "@/ui/GameWindow";
 import { useIsPhone } from "@/lib/use-phone";
-import { setDice, showDice, useDiceOn } from "@/game/dice";
-import { STYLES, setPortraitStyle, usePortraitStyle } from "@/ui/talk/art";
+import { fallenOf } from "@/game/aftermath";
 import { DiceRoll } from "@/ui/dice/DiceRoll";
 import { Encounter } from "@/ui/Encounter";
 import { GuildWindow } from "@/ui/guild/GuildWindow";
@@ -25,8 +24,7 @@ import { CampScene } from "@/ui/camp/CampScene";
 import { MorningCard } from "@/ui/camp/MorningCard";
 import { HeroView, PersonWindow } from "@/ui/hero/HeroView";
 import { Icon } from "@/ui/icons";
-import { downloadRoleplayPackage } from "@/ui/export-roleplay";
-import { Dock, Hud, type Section } from "@/ui/Hud";
+import { Dock, Hud, dockIcon, sectionOf, type Section } from "@/ui/Hud";
 import { MapBoard } from "@/ui/MapBoard";
 import { PlacePop } from "@/ui/PlacePop";
 import { Book } from "@/ui/journal/Book";
@@ -38,6 +36,8 @@ import { closeDungeon, failFight, finishFight, useDungeon } from "@/game/dungeon
 import { DungeonBoard } from "@/ui/dungeon/DungeonBoard";
 import { BattleScreen } from "@/ui/battle/BattleScreen";
 import { TownPanel, atGuildDoor } from "@/ui/town/TownPanel";
+import { Places } from "@/ui/town/Places";
+import { FirstSteps } from "@/ui/FirstSteps";
 import { HeroPanel, NewWorld, emptyHero, heroSpec, type HeroForm } from "@/ui/NewWorld";
 import { Sheet } from "@/ui/Sheet";
 import { WindowBoundary } from "@/ui/WindowBoundary";
@@ -45,23 +45,18 @@ import { Barks } from "@/ui/Barks";
 import { Parting } from "@/ui/party/Mates";
 import { PlaceCard, PlacePeek, TalkView, clockText } from "@/ui/Panels";
 
-// The window of a talk with one person. Escape and the back gesture are the shell's own (`talkOpen` below); a tap on the
-// shade leaves the talk, and focus returns to what was focused before.
-function TalkWindow() {
+// The window of a talk with one person or with the party: over the shade on a wide screen, the whole screen on a phone.
+function TalkWindow({ phone }: { phone: boolean }) {
   const t = useT();
-  const g = useGame();
+  return phone ? <PhoneTalk label={t("talk.tab.talk")} /> : (
+    <GameWindow label={t("talk.tab.talk")} className="tk-window" shade="tk-shade" onClose={closeTalk}><TalkView /></GameWindow>
+  );
+}
+function PhoneTalk({ label }: { label: string }) {
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const before = document.activeElement as HTMLElement | null;
-    box.current?.focus();
-    return () => before?.focus?.();
-  }, []);
+  useDialog(box, closeTalk);
   return (
-    <div className="km-modal tk-shade" onClick={(e) => { if (e.target === e.currentTarget) closeTalk(); }}>
-      <div className="tk-window" role="dialog" aria-modal="true" aria-label={t("talk.tab.talk")} ref={box} tabIndex={-1}>
-        <TalkView />
-      </div>
-    </div>
+    <div className="km-talksheet" role="dialog" aria-modal="true" aria-label={label} ref={box} tabIndex={-1}><div className="km-body"><TalkView /></div></div>
   );
 }
 
@@ -95,171 +90,6 @@ function Toasts() {
   );
 }
 
-// One row of Settings: a label and a group of choices, the current one pressed. `pinned`: the page address fixes it.
-function Choice<T extends string>({ label, value, options, pinned, onPick }: { label: string; value: T; options: { id: T; text: string }[]; pinned: boolean; onPick: (v: T) => void }) {
-  const t = useT();
-  return (
-    <div className="km-setting">
-      <span className="km-sub">{label}</span>
-      <div className="km-seg" role="group" aria-label={label}>
-        {options.map((o) => (
-          <button key={o.id} className={`btn${value === o.id ? " on" : ""}`} aria-pressed={value === o.id} disabled={pinned} onClick={() => onPick(o.id)}>
-            {o.text}
-          </button>
-        ))}
-      </div>
-      {pinned && <span className="km-note">{t("settings.pinned")}</span>}
-    </div>
-  );
-}
-
-// The dice of a roll can be turned off; "try" throws a pair that decides nothing, to see how they look.
-function DiceSetting() {
-  const t = useT();
-  const on = useDiceOn();
-  return (
-    <>
-      <Choice<"on" | "off">
-        label={t("settings.dice")}
-        value={on ? "on" : "off"}
-        pinned={false}
-        onPick={(v) => setDice(v === "on")}
-        options={[
-          { id: "on", text: t("settings.dice.on") },
-          { id: "off", text: t("settings.dice.off") },
-        ]}
-      />
-      {on && <button type="button" className="btn" onClick={() => {
-        const dice = [1 + Math.floor(Math.random() * 6), 1 + Math.floor(Math.random() * 6)];
-        showDice({ what: "try", dice, mod: 0, total: dice[0] + dice[1] });
-      }}>{t("settings.dice.try")}</button>}
-    </>
-  );
-}
-
-// The finish of the talk portraits, while two are under test: the original, 1 idealised, 2 anime.
-function PortraitSetting() {
-  const t = useT();
-  const now = usePortraitStyle();
-  if (STYLES.length < 2) return null;
-  return (
-    <Choice<string>
-      label={t("settings.portraits")}
-      value={now}
-      pinned={false}
-      onPick={setPortraitStyle}
-      options={STYLES.map((id) => ({ id, text: t(`settings.portraits.${id}`) }))}
-    />
-  );
-}
-
-// The encyclopedia's admin screen: a quiet button at the end of Settings. Its Escape closes it alone, not
-// the More card around it.
-function DexButton() {
-  const t = useT();
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="km-dex" onKeyDown={(e) => { if (open && e.key === "Escape") e.stopPropagation(); }}>
-      <button type="button" className="btn" onClick={() => setOpen(true)}>{t("dex.open")}</button>
-      {open && <DexAdmin onClose={() => setOpen(false)} />}
-    </div>
-  );
-}
-
-// Settings: theme and language. "Auto" follows the engine's shell, as before a choice was made.
-function Settings() {
-  const t = useT();
-  const theme = useThemeChoice();
-  const lang = useLangChoice();
-  // a value fixed by the page address shows as the pressed one
-  const themeFixed = themePinned();
-  const langFixed = langPinned();
-  return (
-    <div className="km-settings">
-      <Choice<ThemeChoice>
-        label={t("settings.theme")}
-        value={themeFixed ?? theme}
-        pinned={!!themeFixed}
-        onPick={setThemeChoice}
-        options={[
-          { id: "auto", text: t("settings.auto") },
-          { id: "vertep", text: t("settings.vertep") },
-          { id: "dark", text: t("settings.dark") },
-          { id: "light", text: t("settings.light") },
-        ]}
-      />
-      <Choice<LangChoice>
-        label={t("settings.lang")}
-        value={langFixed ?? lang}
-        pinned={!!langFixed}
-        onPick={setLangChoice}
-        options={[
-          { id: "auto", text: t("settings.auto") },
-          { id: "en", text: "English" },
-          { id: "uk", text: "Українська" },
-        ]}
-      />
-      <DiceSetting />
-      <PortraitSetting />
-      <Models />
-      <TalkStyle />
-      <DexButton />
-    </div>
-  );
-}
-
-// More: Settings, the saved worlds, a new world and the export to Roleplay. Leaving for either saves this world and keeps it (several worlds side by side), so nothing asks first. A bottom sheet on a phone, a small card above the dock on desktop.
-function MoreMenu({ onClose }: { onClose: () => void }) {
-  const t = useT();
-  const [settings, setSettings] = useState(false);
-  const [exporting, setExporting] = useState(false);
-  const [exportNote, setExportNote] = useState("");
-  const box = useRef<HTMLDivElement>(null);
-  const exportNow = async () => {
-    setExporting(true);
-    setExportNote("");
-    try {
-      await downloadRoleplayPackage();
-    } catch (e) {
-      setExportNote(t("hero.export.failed", { why: String((e as Error)?.message || e) }));
-    } finally {
-      setExporting(false);
-    }
-  };
-  useEffect(() => {
-    const before = document.activeElement as HTMLElement | null;
-    box.current?.focus();
-    return () => before?.focus?.();
-  }, []);
-  return (
-    <div className="km-modal km-more" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} onKeyDown={(e) => { if (e.key === "Escape") onClose(); }}>
-      <div className={`km-dialog${settings ? " wide" : ""}`} role="dialog" aria-modal="true" aria-label={t("nav.more")} ref={box} tabIndex={-1}>
-        <h2>{t("nav.more")}</h2>
-        <div className="km-tiles">
-          <button className="km-tile" data-h="settings" onClick={() => setSettings(!settings)} aria-expanded={settings}>
-            <span className="km-ico"><Icon name="settings" /></span>
-            <span>{t("nav.settings")}</span>
-          </button>
-          <button className="km-tile" data-h="worlds" onClick={() => { onClose(); void leaveWorld("list"); }}>
-            <span className="km-ico"><Icon name="map" /></span>
-            <span>{t("log.worlds")}</span>
-          </button>
-          <button className="km-tile" data-h="newworld" onClick={() => { onClose(); void leaveWorld("new"); }}>
-            <span className="km-ico"><Icon name="newworld" /></span>
-            <span>{t("log.newWorld")}</span>
-          </button>
-          <button className="km-tile" data-h="export" disabled={exporting} title={t("hero.export.how")} onClick={() => void exportNow()}>
-            <span className="km-ico"><Icon name="export" /></span>
-            <span>{exporting ? t("hero.export.busy") : t("hero.export.go")}</span>
-          </button>
-        </div>
-        {exportNote && <p className="km-note">{exportNote}</p>}
-        {settings && <Settings />}
-      </div>
-    </div>
-  );
-}
-
 function SectionBody({ section }: { section: Section }) {
   if (isBook(section)) return <Book tab={section} paged={false} />;
   if (section === "hero" || section === "party") return <HeroView phone section={section} />;
@@ -275,7 +105,9 @@ function Fallen() {
   const box = useRef<HTMLDivElement>(null);
   const [hero, setHero] = useState<HeroForm | null>(null);
   const [going, setGoing] = useState(false);
+  useDialog(box, () => false); // the choice is the player's: nothing dismisses it
   useEffect(() => box.current?.focus(), [hero === null]); // eslint-disable-line react-hooks/exhaustive-deps
+  const last = fallenOf(g.st);
   const lang = g.st?.lang || "en";
   const go = async () => {
     if (!hero) return;
@@ -285,10 +117,17 @@ function Fallen() {
   };
   return (
     <div className="km-modal" role="dialog" aria-modal="true" aria-label={t("dead.title")}>
-      <div className={`km-dialog${hero ? " km-fallen-hero" : ""}`} ref={box} tabIndex={-1}>
+      <div className={`km-dialog${hero ? " km-fallen-hero" : " wood"}`} ref={box} tabIndex={-1}>
         <h2>{t("dead.title")}</h2>
         {!hero ? (
           <>
+            {last && (
+              <ul className="km-epitaph">
+                {last.days !== null && <li><Icon name="clock" size={20} line /><span>{t("dead.days", { n: last.days })}</span></li>}
+                <li><Icon name="loss" size={20} line /><span>{t(`dead.by.${last.by === "band" ? "band" : last.by === "beasts" ? "beasts" : last.by === "robbers" ? "robbers" : "other"}`, { name: bandName() })}{last.at ? ` · ${t("dead.near", { place: placeName(last.at) })}` : ""}</span></li>
+                <li><Icon name="next" size={20} line /><span>{t("dead.stays")}</span></li>
+              </ul>
+            )}
             <p className="km-words">{t("dead.text")}</p>
             <div className="km-choices">
               <button className="btn cta" onClick={() => setHero(emptyHero())}>{t("dead.restart")}</button>
@@ -321,11 +160,9 @@ export function App() {
   const playing = g.phase === "ready" && !!g.st;
   const section: Section = g.tab;
   const talkOpen = playing && !!g.talk && !g.encounter;
-  // a window of its own over the game takes Escape for itself
-  const windowOpen = !!g.viewing || g.guildOpen || g.campOpen || !!g.morning;
   const sheetOpen = !town && size !== "peek" && section === "place" && !!g.selected;
   // in a town the phone's sheet comes up for a tapped card or the settlement's own name, and the board stays behind it
-  const townSheet = !!town && (!!town.card || town.info);
+  const townSheet = !!town && (!!town.card || town.info || town.places);
   const log: any[] = playing ? g.st.log : [];
   const last = log.length ? log[log.length - 1] : null;
   const lastT = last ? last.t : 0;
@@ -360,38 +197,27 @@ export function App() {
   useEffect(() => {
     if (!town && g.guildOpen) closeGuild();
   }, [!!town, g.guildOpen]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (!town) return;
-    const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || g.talk || g.encounter || windowOpen) return;
-      if (townSheet) closeTownSheet();
-      else leaveTown();
-    };
-    window.addEventListener("keydown", key);
-    return () => window.removeEventListener("keydown", key);
-  }, [!!town, townSheet, !!g.talk, !!g.encounter, windowOpen]); // eslint-disable-line react-hooks/exhaustive-deps
-
   // the phone's back gesture closes the newest layer (an encounter that waits for a choice is a layer in Encounter.tsx)
   useBackClose(!!town, leaveTown);
   useBackClose(!!dungeon && !dungeon.fight, closeDungeon);
   useBackClose(townSheet, closeTownSheet);
-  useBackClose(talkOpen, closeTalk);
-  useBackClose(moreOpen, () => setMoreOpen(false));
   useBackClose(playing && section !== "place", () => setTab("place"));
   useBackClose(sheetOpen, () => setSize("peek"));
 
-  // Escape closes what the wide screen opened over the map (the town and the encounter have their own)
+  // Escape closes the newest thing: a section, then the town's card and the town, or the chosen place's card. A window over
+  // the game and the encounter take it for themselves
   useEffect(() => {
-    if (phone || town) return;
     const key = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || g.encounter || moreOpen || windowOpen) return;
-      if (talkOpen) closeTalk();
-      else if (section !== "place") setTab("place");
-      else if (g.selected) select(null);
+      if (e.key !== "Escape" || e.defaultPrevented || dialogOpen() || g.encounter) return;
+      if (section !== "place") setTab("place");
+      else if (townSheet) closeTownSheet();
+      else if (town) leaveTown();
+      else if (!phone && g.selected) select(null);
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [phone, !!town, talkOpen, section, g.selected, !!g.encounter, moreOpen, windowOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [phone, !!town, townSheet, section, g.selected, !!g.encounter]); // eslint-disable-line react-hooks/exhaustive-deps
+  useSectionFocus(section, isBook, dockIcon);
 
   if (g.phase === "boot") return <div className="km-root"><p className="km-state">{t("boot.loading")}</p></div>;
   if (g.phase === "error") {
@@ -428,14 +254,13 @@ export function App() {
   // the Hero and Party sections are a window of their own on a wide screen: the sheet and the inventory side by side
   const sheets = section === "hero" || section === "party";
   const heroWindow = !phone && sheets;
-  // a talk, with one person or with the whole party, is a window in the middle of a wide screen
-  const talkWindow = talkOpen && !phone;
   // the Journal is a book in the middle of a wide screen
   const bookWindow = !phone && (isBook(section) || section === "field");
   // a tapped building, gate or townsman, and the town's own facts, open a window in the middle of a wide screen
   const townWindow = !phone && !!town && (!!town.card || town.info) && section === "place" && !talkOpen;
-  const drawer = talkWindow ? null : talkOpen ? "talk" : section !== "place" && !sheets && !bookWindow ? "section" : townSheet && !town?.card && !townWindow && !heroWindow && !bookWindow ? "town" : null;
+  const drawer = talkOpen ? null : section !== "place" && !sheets && !bookWindow ? "section" : townSheet && !town?.card && !town?.places && !townWindow && !heroWindow && !bookWindow ? "town" : null;
   const closeSection = () => setTab("place");
+  const sectionName = t(sectionOf(section).label);
   const closeDrawer = () => (drawer === "section" ? closeSection() : closeTownSheet());
   const closeSheet = () => rest("close");
   const closeMore = () => setMoreOpen(false);
@@ -443,7 +268,7 @@ export function App() {
   return (
     <div className="km-root">
       <div className={`km-mid${phone ? " phone" : ""}${mode ? ` has-${mode}` : ""}${!phone && drawer ? " has-drawer" : ""}${sheets ? " has-hero" : ""}`}>
-        {dungeon ? <DungeonBoard /> : town ? <TownBoard covered={phone && mode === "half"} /> : <MapBoard />}
+        {dungeon ? <DungeonBoard /> : town ? <TownBoard covered={phone && mode === "half"} phone={phone} /> : <MapBoard />}
         <Barks />
         <Hud phone={phone} hideMates={!!town || !!dungeon} />
         {phone && !town && section === "place" && !talkOpen && last && (
@@ -456,11 +281,15 @@ export function App() {
         )}
         {bookWindow && (
           <WindowBoundary key={section} onClose={closeSection}>
-            <aside className="bk-window">
+            <aside className="bk-window" data-section="" tabIndex={-1} aria-label={sectionName}>
               {isBook(section) ? <Book tab={section} paged onClose={closeSection} /> : <FieldBook paged onClose={closeSection} />}
             </aside>
           </WindowBoundary>
         )}
+        {!phone && town?.places && section === "place" && !talkOpen && (
+          <WindowBoundary onClose={closeTownSheet}><aside className="tw-places"><Places /></aside></WindowBoundary>
+        )}
+        {section === "place" && !talkOpen && !dungeon && !townSheet && (!!town || !g.selected) && !g.guildOpen && <FirstSteps phone={phone} />}
         {townWindow && (
           <WindowBoundary onClose={closeTownSheet}>
             <aside className="tw-window">
@@ -472,16 +301,16 @@ export function App() {
         )}
         {heroWindow && (
           <WindowBoundary key={section} onClose={closeSection}>
-            <aside className="hs-window km-glass">
+            <aside className="hs-window wood" data-section="" tabIndex={-1} aria-label={sectionName}>
               <HeroView phone={false} section={section === "party" ? "party" : "hero"} onClose={closeSection} />
             </aside>
           </WindowBoundary>
         )}
         {!phone && drawer && (
-          <WindowBoundary onClose={drawer === "talk" ? closeTalk : closeDrawer}>
-            <aside className="km-drawer km-glass">
-              {drawer !== "talk" && <button className="km-x" onClick={closeDrawer} aria-label={t("town.close")}><Icon name="close" size={18} /></button>}
-              <div className="km-body">{drawer === "talk" ? <TalkView /> : drawer === "town" ? <TownPanel /> : <SectionBody section={section} />}</div>
+          <WindowBoundary onClose={closeDrawer}>
+            <aside className="km-drawer wood">
+              <button className="km-x" onClick={closeDrawer} aria-label={t("town.close")}><Icon name="close" size={18} /></button>
+              <div className="km-body">{drawer === "town" ? <TownPanel /> : <SectionBody section={section} />}</div>
             </aside>
           </WindowBoundary>
         )}
@@ -490,7 +319,7 @@ export function App() {
             <Sheet
               mode={mode}
               stops={section === "place" ? ["peek", "half", "full"] : ["full"]}
-              label={t("nav.sections")}
+              label={sectionName}
               gripLabel={mode === "peek" ? t("sheet.open") : t("sheet.close")}
               expanded={mode !== "peek"}
               onTap={grip}
@@ -502,12 +331,7 @@ export function App() {
         )}
         {!(phone && talkOpen) && <Dock section={section} unseen={unseen} moreOpen={moreOpen} onMore={() => setMoreOpen(true)} />}
       </div>
-      {talkWindow && <WindowBoundary onClose={closeTalk}><TalkWindow /></WindowBoundary>}
-      {phone && talkOpen && (
-        <WindowBoundary onClose={closeTalk}>
-          <div className="km-talksheet"><div className="km-body"><TalkView /></div></div>
-        </WindowBoundary>
-      )}
+      {talkOpen && <WindowBoundary onClose={closeTalk}><TalkWindow phone={phone} /></WindowBoundary>}
       {town && g.guildOpen && (
         <WindowBoundary onClose={closeGuild}><GuildWindow atDoor={atGuildDoor(town)} /></WindowBoundary>
       )}
@@ -518,7 +342,7 @@ export function App() {
       )}
       <Toasts />
       <DiceRoll />
-      {moreOpen && <WindowBoundary onClose={closeMore}><MoreMenu onClose={closeMore} /></WindowBoundary>}
+      {moreOpen && <WindowBoundary onClose={closeMore}><MoreWindow phone={phone} onClose={closeMore} /></WindowBoundary>}
       {g.encounter && (
         <WindowBoundary onClose={g.encounter.phase === "outcome" ? closeEncounter : undefined}>
           <Encounter />

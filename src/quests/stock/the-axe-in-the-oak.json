@@ -1,0 +1,112 @@
+{
+  "id": "the-axe-in-the-oak",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The axe in the oak", "uk": "Сокира в дубі" },
+  "asker": { "en": "A carter with blistered palms", "uk": "Візник зі стертими долонями" },
+  "trouble": {
+    "en": "There's an axe in that oak by the road, sunk to the eye, and a note nailed under it: whoever frees it may keep it. I've pulled till my palms are raw. A good axe, too. You look strong. Try your luck, and I'll hold the horse.",
+    "uk": "У тому дубі при дорозі сидить сокира, загнана по самий обух, а під нею прибита записка: хто витягне, той і забирає. Я тягнув, аж долоні стер. Добра ж сокира. Ви, бачу, дужі. Спробуйте, а я коня потримаю."
+  },
+  "truth": {
+    "en": "The axe belonged to a woodcutter killed by a tree not long ago; he always left it in this oak on his way home. His widow wrote the note so that a stranger would take it. She can neither look at it nor sell it.",
+    "uk": "Сокира належала лісорубові, якого нещодавно привалило деревом; вертаючись додому, він завжди лишав її в цьому дубі. Вдова написала записку, щоб її забрав хтось чужий. Дивитися на неї вона не може, а продати не наважується."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The axe sits in the oak at chest height, the wood swollen round the blade. Under it hangs a note on a bent nail. Across the road stands a cottage with a woodpile, and a shutter that closes as soon as you look that way. The carter spits on his palms again, for show.",
+        "uk": "Сокира сидить у дубі на висоті грудей, деревина набрякла довкола леза. Під нею на погнутому цвяху висить записка. Через дорогу стоїть хата з дровітнею, і віконниця в ній зачиняється, щойно ви туди глянете. Візник знову плює на долоні, більше про людське око."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the note properly", "uk": "Як слід прочитати записку" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "A slow, careful hand, the ink fresh, though the axe has sat here a good while. It does not say “win”, it says “keep”, and “please”, and the please is crossed out.", "uk": "Почерк повільний, старанний, чорнило свіже, хоч сокира сидить тут уже чималенько. Там не «виграє», а «забирає», і ще «будь ласка», і це «будь ласка» закреслено." },
+          "bad": { "en": "The nail gives, the note flutters into the ditch, and the carter fishes it out of the mud. All you can read now is “whoever”.", "uk": "Цвях піддається, записка злітає в рів, і візник виловлює її з багна. Тепер там можна прочитати тільки «хто»." }
+        },
+        {
+          "label": { "en": "Rock the axe out the way woodcutters do", "uk": "Розхитати сокиру, як це роблять лісоруби" },
+          "approach": "survival", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "It gives a finger's width and stops. Whoever drove it in knew the grain. Across the road the shutter opens a crack again.", "uk": "Вона подається на палець і стає. Хто її вганяв, той знав, куди йде волокно. Через дорогу віконниця знову прочиняється на щілинку." },
+          "bad": { "en": "The haft jumps, your hand slides along it, and you leave a strip of skin on the oak. The carter nods wisely: “Same as me.”", "uk": "Топорище смикається, рука зісковзує, і на дубі лишається смужка вашої шкіри. Візник мудро киває: «От і в мене так»." }
+        },
+        { "label": { "en": "Leave the axe to the oak", "uk": "Лишити сокиру дубові" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Up close the haft is worn dark in two places, where two hands held it for years, and a mark is burnt into the haft just below the head: three notches and a ring. The carter says the woodcutter from that cottage was killed by a falling tree not long ago. He says it the way one says the road is muddy.",
+        "uk": "Зблизька видно, що топорище потемніло у двох місцях, де роками лежали дві руки, а на топорищі під самим обухом випалено знак: три зарубки й кружечок. Візник каже, що лісоруба з тієї хати нещодавно привалило деревом. Каже так, як кажуть, що на дорозі болото."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock at the cottage across the road", "uk": "Постукати в хату через дорогу" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "The door opens on the third knock. A woman in a dark shawl lets you in, though she stands so that she cannot see the oak through the doorway.", "uk": "Двері відчиняються з третього стуку. Жінка в темній хустці впускає вас, хоч і стає так, щоб крізь двері не бачити дуба." },
+          "bad": { "en": "The knock is answered by a bolt sliding home. Then nothing, for a long while.", "uk": "На стук відповідає засув, що з брязкотом сідає на місце. А тоді довго нічого." }
+        },
+        {
+          "label": { "en": "Ask the carter what else he knows", "uk": "Розпитати візника, що він ще знає" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Not much. The woodcutter was a quiet man, and he left his axe in this oak every evening so as not to carry it onto his wife's clean floor.", "uk": "Небагато. Лісоруб був мовчазний і щовечора лишав сокиру в цьому дубі, щоб не носити її на жінчину чисту долівку." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "Inside, the cottage is swept bare. A man's coat still hangs by the door. The widow sits with her hands in her lap and says yes, she wrote the note. She cannot look at the thing, she cannot sell it like a turnip at market, and she cannot pull it out herself.",
+        "uk": "У хаті чисто й порожньо. Біля дверей досі висить чоловіча свита. Удова сидить, склавши руки на колінах, і каже, що так, записку написала вона. Дивитися на ту сокиру вона не може, продати її, як ріпу на базарі, теж не може, а витягти сама не годна."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask what she wants done with it", "uk": "Спитати, що з нею зробити" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "“Let it go to someone who works,” she says. “Not onto a wall. Not to a dealer. And not past my window.”", "uk": "«Хай піде до того, хто працює», каже вона. «Не на стіну. Не перекупникові. І не повз моє вікно»." }
+        },
+        {
+          "label": { "en": "Split the logs he left in the yard", "uk": "Порубати колоди, що він лишив у дворі" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You split and stack while she watches from the step. When you finish she brings water and says he stacked it the same way, bark up.", "uk": "Ви рубаєте й складаєте, а вона дивиться з порога. Коли ви закінчуєте, вона виносить води й каже, що він складав так само, корою догори." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The cottage stays shut. You sit down on the stump beside the oak to think, and slowly notice that its top is worn smooth, the way a seat is, and that it faces the cottage window. Somebody used to sit here every evening before going in.",
+        "uk": "Хата так і стоїть зачинена. Ви сідаєте на пень біля дуба подумати й поволі помічаєте, що згори він вичовганий, як буває на сидінні, і дивиться просто на вікно хати. Хтось щовечора сидів тут, перш ніж іти додому."
+      },
+      "options": [
+        {
+          "label": { "en": "Say through the door what you mean to do with the axe", "uk": "Сказати крізь двері, що ви збираєтеся зробити з сокирою" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "No answer comes, but the bolt slides back with a soft click, and stays back.", "uk": "Відповіді нема, але засув тихенько клацає, відсуваючись, і більше не засувається." }
+        },
+        {
+          "label": { "en": "Study the cut to see how the blade went in", "uk": "Вивчити зарубку, щоб зрозуміти, як заходило лезо" },
+          "approach": "tactics", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "It went in at a slant, with the grain. It will come out the same way, worked up and back, not pulled straight out.", "uk": "Воно зайшло навскіс, за волокном. Так само й вийде, якщо водити його вгору й назад, а не тягти просто на себе." },
+          "bad": { "en": "You stare at the bark until the grain swims, and learn mainly that oak is hard.", "uk": "Ви дивитеся на кору, аж волокна пливуть перед очима, і дізнаєтеся здебільшого те, що дуб твердий." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The axe is still in the oak, and the widow has come out as far as her gate, no further, her shawl pulled tight. The carter holds his horse and pretends not to watch. Whatever you do now, you do in front of her.",
+      "uk": "Сокира досі в дубі, а вдова вийшла до хвіртки, але не далі, щільно закутавшись у хустку. Візник тримає коня й удає, що не дивиться. Що б ви тепер не робили, робите це в неї на очах."
+    },
+    "options": [
+      { "label": { "en": "Work it free along the grain and pass it on", "uk": "Вивільнити її за волокном і віддати в добрі руки" }, "kind": "risk", "approach": "survival" },
+      { "label": { "en": "Saw off the haft and leave the blade to the oak", "uk": "Відпиляти топорище, а лезо лишити дубові" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The axe comes out clean, with a sound like a cork leaving a bottle. The carter has a nephew who cuts wood for an inn with a borrowed axe, and takes it to him in both hands. The widow watches it go round the bend, then sends out to you the few coins she had put by for whoever took it.", "uk": "Сокира виходить чисто, з таким звуком, як корок із пляшки. У візника є небіж, що рубає дрова для заїзду позиченою сокирою, і він везе її йому, тримаючи обома руками. Удова дивиться, як вона зникає за поворотом, а тоді передає вам ті кілька монет, які відклала для того, хто її забере." },
+    "part": { "en": "The haft comes away, the blade stays in the oak, and in a few years the bark will close over it. The widow nods once and goes in. A little later the carter brings you a small coin from her, for the trouble.", "uk": "Топорище відходить, лезо лишається в дубі, і за кілька років кора його затягне. Удова раз киває й іде в хату. Трохи згодом візник приносить вам од неї дрібну монету за клопіт." },
+    "fail": { "en": "The haft cracks across the burnt mark, with a noise you will remember. The widow goes in and shuts the door behind her. The carter suddenly finds he has somewhere to be.", "uk": "Топорище тріскає просто через випалений знак, і цей звук ви запам'ятаєте. Удова йде в хату й зачиняє за собою двері. А візник раптом згадує, що йому кудись треба." },
+    "refused": { "en": "You walk on. The carter tries once more, then once more, and you can hear his swearing well past the bend.", "uk": "Ви йдете далі. Візник пробує ще раз, і ще раз, і його лайка довго котиться за вами дорогою." }
+  }
+}

@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
 import * as T from "@/shared/town.js";
-import { goThrough, goToQuarter, leaveTown, showCard, showInfo, town as getTown, useTown, walkTo, type Town } from "@/game/town";
+import { goThrough, goToQuarter, leaveTown, showCard, showInfo, showPlaces, town as getTown, useTown, walkTo, type Town } from "@/game/town";
 import { game, placeName, useGame } from "@/game/store";
 import { keptFigures } from "@/lib/kept";
 import { currentLang, translate as t } from "@/lib/i18n";
@@ -14,6 +14,8 @@ import { bareArt, loadArt, type Art } from "./packs";
 import { partyLooks } from "./party";
 import { usePictures } from "@/game/pictures";
 import { Icon } from "@/ui/icons";
+import { buildingName, gateName, quarterName } from "./names";
+import { quarterIcons, usePlaces } from "./Places";
 import "./town.css";
 
 // `own`: the player has dragged or zoomed it, so it stays where it was put
@@ -28,20 +30,17 @@ const SHEET = 0.58;
 // sheet, where the strip left over is short and the quarter plan fills its upper half
 const CLEAR = 120, LIFT = 56;
 
-export const buildingName = (kind: string): string => T.wordOf((T.BUILDINGS as any)[kind]?.[0], currentLang()) || kind;
-export const buildingLine = (kind: string): string => T.wordOf((T.BUILDINGS as any)[kind]?.[1], currentLang());
-export const quarterName = (t_: Town, id: string): string => T.wordOf((T.QUARTER_NAMES as any)[t_.graph.quarters.find((q: any) => q.id === id)?.type], currentLang());
-/** What lies behind a gate: the quarter next door or the road out. */
-export const gateName = (t_: Town, gate: any): string => (gate.quarter ? quarterName(t_, gate.quarter) : T.wordOf((T.ROAD_NAMES as any)[gate.side], currentLang()));
-
-export function TownBoard({ covered }: { covered: boolean }) {
+const DWELLINGS = ["house", "cottage"];
+export function TownBoard({ covered, phone }: { covered: boolean; phone: boolean }) {
   const town = useTown();
+  const places = usePlaces(town);
   const g = useGame();
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const marker = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLElement>(null);
   const [art, setArt] = useState<Art | null>(null);
+  const [homesOpen, setHomesOpen] = useState(false); // the list of dwellings for a keyboard
   const cams = useRef(new Map<string, Cam>());
   const size = useRef({ w: 0, h: 0, dpr: 1, top: 0 });
   const dirty = useRef(true);
@@ -179,6 +178,7 @@ export function TownBoard({ covered }: { covered: boolean }) {
   // and otherwise only when something changed
   useEffect(() => {
     let raf = 0, drawn = 0, hourSeen = -1;
+    const redraw = () => void (dirty.current = true); // one function: a picture on its way keeps each listener once
     const loop = (time: number) => {
       raf = requestAnimationFrame(loop);
       const t_ = getTown(), cv = canvas.current, a = artRef.current, st = game().st;
@@ -214,7 +214,7 @@ export function TownBoard({ covered }: { covered: boolean }) {
       ctx.setTransform(k, 0, 0, k, cv.width / 2 - cam.x * k, cv.height / 2 - cam.y * k);
       const party = 1 + Math.min(2, (L.companionsOf(st) as any[]).length);
       const members = Array.from({ length: party }, (_, i) => T.behind(t_.walk, i * 1.15));
-      const looks = partyLooks(st, picturesRef.current, () => (dirty.current = true));
+      const looks = partyLooks(st, picturesRef.current, redraw);
       // the signs keep a readable size on the screen when the board is zoomed out
       const signs = Math.max(1, 1 / cam.s);
       Iso.draw(ctx, sc, { members, looks, time, target: t_.target, away: walkingWithUs(st, t_), name: (b: any) => buildingName(b.kind), labelSize: 12.5 * signs });
@@ -329,6 +329,12 @@ export function TownBoard({ covered }: { covered: boolean }) {
 
   if (!town) return null;
   const { graph } = town;
+  // a kind that stands more than once is numbered: forty "House" buttons tell a screen reader nothing
+  const homes = town.plan.buildings.filter((b: any) => DWELLINGS.includes(b.kind));
+  const keyOf = (b: any) => {
+    const twins = town.plan.buildings.filter((o: any) => o.kind === b.kind);
+    return <li key={b.id}><button onClick={() => showCard({ building: b.id })}>{buildingName(b.kind)}{twins.length > 1 ? ` ${twins.indexOf(b) + 1}` : ""}</button></li>;
+  };
   const reset = () => {
     camera(true);
     dirty.current = true;
@@ -337,36 +343,40 @@ export function TownBoard({ covered }: { covered: boolean }) {
     <div className="town-stage" ref={stage} onPointerDown={down} onPointerMove={move} onPointerUp={lift} onPointerCancel={lift} role="application" aria-label={t("town.board", { name: placeName(town.place.id) })}>
       <canvas ref={canvas} />
       <div className="town-marker" ref={marker}><div className="km-party" aria-label={t("map.you")} /></div>
-      {graph.quarters.length > 1 && (
+      {/* a phone has no room for the plan: the quarter's name opens the list of places, which has the other quarters too */}
+      {graph.quarters.length > 1 && phone && (
+        <button className="btn town-quarter" data-map-ctl aria-haspopup="dialog" onClick={() => showPlaces(true)}><Icon name="map" size={16} line /><span>{quarterName(town, town.quarter)}</span></button>
+      )}
+      {graph.quarters.length > 1 && !phone && (
         <nav className="town-quarters" data-map-ctl aria-label={t("town.quartersPlan")}>
           {graph.quarters.map((q: any) => (
             <button key={q.id} style={{ gridColumn: q.at[0] + 1, gridRow: q.at[1] + 1 }} aria-pressed={q.id === town.quarter} onClick={() => goToQuarter(q.id)}>
               {quarterName(town, q.id)}
+              <span className="q" aria-hidden="true">{quarterIcons(places.find((x) => x.quarter === q.id)!).map((icon) => <Icon key={icon} name={icon} size={16} line />)}</span>
               {q.id === town.quarter && <i ref={dot} />}
             </button>
           ))}
         </nav>
       )}
       <div className="km-zoom" data-map-ctl>
-        <button className="ib" onClick={() => zoomAt(size.current.w / 2, size.current.h / 2, 1.3)} aria-label={t("map.zoomIn")}>+</button>
-        <button className="ib" onClick={() => zoomAt(size.current.w / 2, size.current.h / 2, 1 / 1.3)} aria-label={t("map.zoomOut")}>−</button>
+        {!phone && <button className="ib" onClick={() => zoomAt(size.current.w / 2, size.current.h / 2, 1.3)} aria-label={t("map.zoomIn")}>+</button>}
+        {!phone && <button className="ib" onClick={() => zoomAt(size.current.w / 2, size.current.h / 2, 1 / 1.3)} aria-label={t("map.zoomOut")}>−</button>}
         <button className="ib" onClick={reset} aria-label={t("map.center")}><Icon name="aim" size={20} /></button>
       </div>
       <div className="town-foot" data-map-ctl>
+        <button className={`btn${town.places ? " on" : ""}`} aria-expanded={town.places} onClick={() => showPlaces(!town.places)}><Icon name="map" size={26} /><span>{t("places.title")}</span></button>
         <button className="btn town-name" onClick={() => showInfo(true)} aria-label={t("town.about", { name: placeName(town.place.id) })}><Icon name="gate" size={26} /><span>{placeName(town.place.id)}</span></button>
-        <button className="btn" onClick={leaveTown}><Icon name="leave" size={26} /><span>{t("town.leave")}</span></button>
+        <button className="btn" onClick={leaveTown}><Icon name="leave" size={26} /><span>{t(phone ? "town.leaveShort" : "town.leave")}</span></button>
       </div>
       {/* the gates once more, for a keyboard: the signs on the canvas cannot be focused */}
       <ul className="town-keys" data-map-ctl>
         {town.plan.gates.map((gate: any) => (
           <li key={gate.side}><button onClick={() => goThrough(gate.side)}>{`→ ${gateName(town, gate)}`}</button></li>
         ))}
-        {town.plan.buildings.map((b: any, i: number, all: any[]) => {
-          // forty "House" buttons tell a screen reader nothing: a kind that stands more than once is numbered
-          const twins = all.filter((o: any) => o.kind === b.kind);
-          const nth = twins.length > 1 ? ` ${twins.indexOf(b) + 1}` : "";
-          return <li key={b.id}><button onClick={() => showCard({ building: b.id })}>{buildingName(b.kind) + nth}</button></li>;
-        })}
+        {/* the buildings with a trade first; the dwellings, twenty of them and more, wait behind one button */}
+        {town.plan.buildings.filter((b: any) => !DWELLINGS.includes(b.kind)).map(keyOf)}
+        {homes.length > 0 && <li><button aria-expanded={homesOpen} onClick={() => setHomesOpen(!homesOpen)}>{t("town.homes", { n: homes.length })}</button></li>}
+        {homesOpen && homes.map(keyOf)}
       </ul>
     </div>
   );

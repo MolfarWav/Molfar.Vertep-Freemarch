@@ -1,0 +1,222 @@
+{
+  "id": "two-stewards-one-manor",
+  "size": "matter",
+  "doors": ["road", "board"],
+  "title": { "en": "Two stewards, one manor", "uk": "Два управителі на один маєток" },
+  "asker": { "en": "The elder of the manor village", "uk": "Староста панського села" },
+  "trouble": {
+    "en": "Two men came this week, each saying he is the lord's new steward, each with a paper and the lord's mark. Both want the rent by the week's end, and we will not pay twice. Tell us whom to pay, or nobody gets a copper.",
+    "uk": "Цього тижня прийшли двоє, і кожен каже, що він новий панський управитель, у кожного папір із панським знаком. Обидва хочуть чинш до кінця тижня, а двічі ми платити не будемо. Скажіть, кому платити, бо інакше ніхто й мідяка не дістане."
+  },
+  "truth": {
+    "en": "The sick old lord signed both papers himself, to see whom the village would trust. The books are really kept by his old housekeeper, who has done the steward's work for years and has had enough of both men.",
+    "uk": "Хворий старий пан сам підписав обидва папери, щоб побачити, кому довіриться село. А книги насправді веде його стара ключниця: вона роками робить роботу управителя, і обидва ці чоловіки їй уже в печінках сидять."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the village green stand two tables, a few paces apart, and at each sits a steward with a paper bearing the lord's mark. One is young and smooth, in silk sleeves. The other is grey and square, with an old soldier's belt. Nobody stands in front of either table. The elder stands between them, holding his hat.",
+        "uk": "На сільському вигоні за кілька кроків одне від одного стоять два столи, і за кожним сидить управитель із папером, на якому панський знак. Один молодий і гладенький, у шовкових рукавах. Другий сивий і кремезний, зі старим солдатським поясом. Перед жодним столом нікого нема. Між ними стоїть староста з капелюхом у руках."
+      },
+      "options": [
+        {
+          "label": { "en": "Compare the two papers", "uk": "Порівняти обидва папери" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The same shaky hand, the same mark, the same wax. Both are genuine, and both say the bearer is to have the rent.", "uk": "Та сама тремтлива рука, той самий знак, той самий віск. Обидва справжні, і в обох написано, що чинш належить тому, хто папір приніс." },
+          "bad": { "en": "Each steward snatches his paper back the moment the other comes near. You read half of each, upside down.", "uk": "Кожен управитель вихоплює свій папір, щойно наближається інший. Ви встигаєте прочитати по половині, догори дриґом." }
+        },
+        {
+          "label": { "en": "Take the measure of the two men", "uk": "Придивитися до обох чоловіків" },
+          "approach": "scouting", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The young one is the lord's nephew, says the elder, and owes money in three towns. The grey one carried the lord's shield long ago and cannot read his own paper.", "uk": "Молодий панів небіж, каже староста, і винен гроші в трьох містах. Сивий колись носив за паном щит і власного паперу прочитати не може." },
+          "bad": { "en": "Both men notice you staring and each smiles at you as at a vote already cast.", "uk": "Обидва помічають, що ви придивляєтеся, і кожен усміхається вам, як голосові, вже відданому за нього." }
+        },
+        { "label": { "en": "Say the lord's people can sort out the lord's men", "uk": "Сказати, що панських людей хай розсудить пан" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The young steward invites you to his table and pours from a flask. Pay him, he says, and the village pays less this year; he will see to it. He has a fine ledger with a clasp, and he keeps a hand on it while he talks, as if it might fly away.",
+        "uk": "Молодий управитель запрошує вас до свого столу й наливає з баклаги. Заплатіть йому, каже, і цього року село заплатить менше, він подбає. У нього гарна книга із застібкою, і поки говорить, він тримає на ній руку, ніби та може полетіти."
+      },
+      "options": [
+        {
+          "label": { "en": "Get a look inside his ledger", "uk": "Зазирнути в його книгу" },
+          "approach": "thievery", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "Fine paper, a fine clasp, and not a line written in it. He has never kept an account of so much as a copper.", "uk": "Гарний папір, гарна застібка, і жодного рядка. Він зроду не вів рахунку навіть мідякам." },
+          "bad": { "en": "He catches your fingers on the clasp and laughs a little too loud. The flask goes back into his coat.", "uk": "Він ловить ваші пальці на застібці й сміється трохи голосніше, ніж треба. Баклага вертається до нього в кишеню." }
+        },
+        {
+          "label": { "en": "Ask how he will make the rent less", "uk": "Спитати, як він зробить чинш меншим" },
+          "approach": "haggling", "stake": "time", "gives": "wary", "risks": "sour",
+          "good": { "en": "This year less, he says, and next year we shall see. He says “we shall see” the way a fox says it to a hen house.", "uk": "Цього року менше, каже він, а наступного побачимо. Це «побачимо» він каже так, як лисиця каже його курнику." },
+          "bad": { "en": "He says the details are a steward's business and pours you another cup, which is all the answer you get.", "uk": "Він каже, що подробиці справа управителя, і наливає вам іще, і це вся відповідь." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the other table the grey steward sits very straight. He shows you his paper and asks, without shame, what it says: his eyes were never for letters. He knows every field and ditch of the manor, and promises to mend the mill road before anything else. He has no ledger at all.",
+        "uk": "За другим столом сивий управитель сидить дуже рівно. Він показує вам свій папір і без сорому питає, що там написано: очі в нього ніколи не були до грамоти. Він знає кожне поле й кожен рів маєтку й обіцяє насамперед полагодити дорогу до млина. Книги в нього нема зовсім."
+      },
+      "options": [
+        {
+          "label": { "en": "Read his paper aloud to him", "uk": "Прочитати йому папір уголос" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He listens with his eyes shut. The same words as the other's, you tell him. He opens them and says that is very like the old man.", "uk": "Він слухає із заплющеними очима. Ті самі слова, що й у того, кажете ви. Він розплющує очі й каже, що це дуже схоже на старого." }
+        },
+        {
+          "label": { "en": "Test what he knows of the rents", "uk": "Перевірити, що він знає про чинші" },
+          "approach": "deceit", "stake": "standing", "gives": "inside", "risks": "closed",
+          "good": { "en": "Every field, every tenant, every quarrel about every hedge. But where the money goes after it is paid, he has no idea. The housekeeper sees to that, he says.", "uk": "Кожне поле, кожен орендар, кожна сварка за кожен тин. Але куди йдуть гроші, коли їх заплатили, він не знає. Цим опікується ключниця, каже він." },
+          "bad": { "en": "He sees the trap in your question and is hurt. He answers in single words after that.", "uk": "Він бачить у вашому питанні пастку, і йому прикро. Далі він відповідає одним словом." }
+        },
+        {
+          "label": { "en": "Walk the mill road with him", "uk": "Пройти з ним дорогою до млина" },
+          "approach": "survival", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "He shows you every rut by its history. By the mill he is talking to you like an old comrade, and a few villagers have joined the walk.", "uk": "Кожну вибоїну він показує з її історією. Біля млина він уже говорить із вами, як зі старим товаришем, а до прогулянки пристало кілька селян." },
+          "bad": { "en": "The road is as bad as he says, and you prove it, ankle first.", "uk": "Дорога така погана, як він і казав, і ви це доводите власною кісточкою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The manor house is a short walk off. The door is opened by an old housekeeper with a ring of keys at her belt and a thick book under her arm. The lord is too ill to see anyone, she says, and she has heard about the two tables on the green, thank you, she has heard a great deal.",
+        "uk": "Панський дім неподалік. Двері відчиняє стара ключниця зі в'язкою ключів на поясі й грубою книгою під пахвою. Пан надто хворий, щоб когось приймати, каже вона, а про два столи на вигоні вона чула, дякую, чула вже чимало."
+      },
+      "options": [
+        {
+          "label": { "en": "Persuade her to let you see the lord", "uk": "Умовити її пустити вас до пана" },
+          "approach": "oratory", "stake": "standing", "gives": "inside", "risks": "sour",
+          "good": { "en": "She looks you over for a long time, sighs and stands aside. He will like you, she says, not kindly. He likes anybody who makes trouble.", "uk": "Вона довго вас роздивляється, зітхає й відступає вбік. Ви йому сподобаєтеся, каже вона, не надто приязно. Йому подобаються всі, хто робить клопіт." },
+          "bad": { "en": "She says the lord is not a fair to be visited and shuts the door, quite gently, in your faces.", "uk": "Вона каже, що пан не ярмарок, щоб до нього ходити, і досить лагідно зачиняє двері просто перед вами." }
+        },
+        {
+          "label": { "en": "Look at the book under her arm", "uk": "Глянути на книгу в неї під пахвою" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The rent book, open at this week: every house of the village, written up to the last hen, in her own square hand.", "uk": "Книга чиншів, розгорнута на цьому тижні: кожна хата села, записана аж до останньої курки, її власним рівним почерком." },
+          "bad": { "en": "She shifts the book to her other arm and tells you that if you want to read, there is a chapel.", "uk": "Вона перекладає книгу під другу пахву й каже, що як хочеться читати, то є каплиця." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "The old lord lies propped on pillows, thin as a rake and wide awake. He wants to know everything about the green: which table has the bigger crowd. When you say neither, he laughs until he coughs. Yes, he signed both. He wanted to see whom his village would trust. He does not seem to think it was unkind.",
+        "uk": "Старий пан лежить, обкладений подушками, худий, як граблі, і зовсім не сонний. Він хоче знати все про вигін: біля якого столу більше людей. Коли ви кажете, що біля жодного, він сміється, аж кашляє. Так, він підписав обидва. Хотів побачити, кому довірятиме його село. Жорстоким це йому не здається."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him whom he would choose", "uk": "Спитати, кого обрав би він сам" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "Neither, he says. The one who really runs the place is downstairs with the keys, but she would sooner die than be called steward.", "uk": "Жодного, каже він. Той, хто справді всім тут править, сидить унизу з ключами, але вона радше вмре, ніж дасть себе назвати управителем." },
+          "bad": { "en": "He says that would spoil the game, and closes his eyes, smiling, until you leave.", "uk": "Він каже, що тоді вся гра зіпсується, і заплющує очі, усміхаючись, аж поки ви не підете." }
+        },
+        {
+          "label": { "en": "Tell him the village is suffering for his game", "uk": "Сказати, що село страждає через його гру" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "He stops smiling. Then he says, quite quietly, that the village always knew whom to trust, and it was never him.", "uk": "Він перестає всміхатися. А тоді зовсім тихо каже, що село завжди знало, кому вірити, і це ніколи не був він." },
+          "bad": { "en": "He rings for the housekeeper and has you shown out. On the stair she looks as if she agrees with you.", "uk": "Він дзвонить ключниці й велить вас вивести. На сходах вона має такий вигляд, наче з вами згодна." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "A little later the housekeeper comes out onto the step, sets her book down and tells you herself. He signed both papers, the old fox, to see whom the village trusts. Meanwhile she has kept his books longer than either of those two has shaved, and nobody asked her anything.",
+        "uk": "Трохи згодом ключниця виходить на ґанок, кладе книгу на сходинку й сама все вам розповідає. Він підписав обидва папери, старий лис, щоб побачити, кому довіряє село. А тим часом вона веде його книги довше, ніж ті двоє голять бороди, і її ніхто ні про що не питав."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her what she thinks of the two", "uk": "Спитати, що вона думає про тих двох" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "One cannot count, she says, and the other will not. The grey one is honest and the young one is charming, and she has no use for either.", "uk": "Один лічити не вміє, каже вона, а другий не хоче. Сивий чесний, молодий чарівний, а їй не потрібен жоден." },
+          "bad": { "en": "She says it is not her place to think, and picks up her book. Her keys rattle like an opinion.", "uk": "Вона каже, що думати не її справа, і підбирає книгу. Ключі в неї бряжчать, як висловлена думка." }
+        },
+        {
+          "label": { "en": "Carry her book back in for her", "uk": "Віднести її книгу до хати" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "It weighs as much as a small child. She lets you carry it, and on the way in tells you where every copper of the mill rent goes.", "uk": "Вона важить, як мала дитина. Ключниця дозволяє її нести й дорогою розповідає, куди йде кожен мідяк із млинового чиншу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "As you leave, the housekeeper calls you back. She is tired, she says, of men with papers. She sets the rent book on the kitchen table, opens it and turns it to face you. Everything the village owes and has paid is there, and none of it is in either steward's hands.",
+        "uk": "Коли ви вже йдете, ключниця гукає вас назад. Їй набридли, каже, чоловіки з паперами. Вона кладе книгу чиншів на кухонний стіл, розгортає й повертає до вас. Там усе, що село винне й що заплатило, і нічого з цього не в руках жодного з управителів."
+      },
+      "options": [
+        {
+          "label": { "en": "Go through the book with her", "uk": "Переглянути книгу разом із нею" },
+          "approach": "lore", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "Neat to the last hen. The rent comes to her, goes out on the roof, the mill and the lord's medicines, and the rest goes in a locked chest.", "uk": "Охайно, до останньої курки. Чинш приходить до неї, іде на дах, на млин і на панські ліки, а решта лягає в замкнену скриню." },
+          "bad": { "en": "Her hand is neat, but it is very small and there are many years of it. You surface with a headache.", "uk": "Почерк у неї охайний, але дуже дрібний, і років там багато. Ви виринаєте звідти з головним болем." }
+        },
+        {
+          "label": { "en": "Ask her to come to the green", "uk": "Попросити її прийти на вигін" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "She will come, she says, and sit on a bench, and she will not say a word unless someone asks her a sensible question.", "uk": "Вона прийде, каже, і сяде на лаву, і не скаже ні слова, поки хтось не спитає чогось розумного." },
+          "bad": { "en": "She says she will come when she pleases and not when strangers call, and starts on the soup.", "uk": "Вона каже, що прийде, коли сама захоче, а не коли кличуть чужі, і береться варити юшку." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back on the green the two stewards have lost patience with each other. The nephew has sent for friends from town; the grey man has called a few old comrades, slow but very large. The elder hops between the tables. The village has come out to watch, every purse still shut.",
+        "uk": "На вигоні обидва управителі вже втратили терпець одне до одного. Небіж послав по приятелів у місто, а сивий покликав кількох старих товаришів, неквапних, зате здоровенних. Староста підскакує між столами. Село вийшло подивитися, і кожен гаманець досі зав'язаний."
+      },
+      "options": [
+        {
+          "label": { "en": "Get the two men to sit down at one table", "uk": "Посадити обох за один стіл" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You carry one table over to the other. With nothing between them but a jug, they find they have less to shout about.", "uk": "Ви переносите один стіл до другого. Коли між ними тільки глек, з'ясовується, що кричати нема про що." },
+          "bad": { "en": "The nephew's friends arrive as you lift the table. Somebody's boot meets your shin before the jug calms anyone.", "uk": "Небожеві приятелі надходять саме тоді, коли ви піднімаєте стіл. Чийсь чобіт знаходить вашу гомілку раніше, ніж глек когось заспокоює." }
+        },
+        {
+          "label": { "en": "Tell the village what the lord did", "uk": "Розповісти селу, що зробив пан" },
+          "approach": "oratory", "stake": "standing", "gives": "opened", "risks": "sour",
+          "good": { "en": "A long murmur, then laughter. The old fox, someone says, and several heads turn towards the manor road, where a figure with keys is coming.", "uk": "Довгий гомін, тоді сміх. Старий лис, каже хтось, і кілька голів повертаються до дороги від маєтку, де йде хтось із ключами." },
+          "bad": { "en": "Half the village believes you and half thinks you were sent by one of the two. Both stewards say so too.", "uk": "Половина села вам вірить, а половина думає, що вас підіслав хтось із двох. Обидва управителі кажуть те саме." }
+        },
+        {
+          "label": { "en": "Buy a barrel for the old comrades", "uk": "Купити барило для старих товаришів" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "The large slow men sit down round it and lose interest in anything else. The nephew's friends look at them and decide to sit too.", "uk": "Здоровані сідають довкола нього й утрачають цікавість до всього іншого. Небожеві приятелі дивляться на них і теж вирішують сісти." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Two stewards at two tables, and the village with its purses shut. On a bench at the side sits the old housekeeper with the rent book on her knees and her keys in her lap, saying nothing at all. The nephew catches your eye and taps his purse. The elder looks at you. Whatever you say now, the village will do.",
+      "uk": "Два управителі за двома столами, а село із зав'язаними гаманцями. Збоку на лаві сидить стара ключниця з книгою чиншів на колінах і ключами в подолі й не каже ані слова. Небіж ловить ваш погляд і поплескує по гаманцю. Староста дивиться на вас. Що ви зараз скажете, те село й зробить."
+    },
+    "options": [
+      { "label": { "en": "Get the village to pay the housekeeper", "uk": "Умовити село заплатити ключниці" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Have the rent held until the lord names one man", "uk": "Хай чинш полежить, доки пан не назве одного" }, "kind": "safe" },
+      { "label": { "en": "Take the nephew's silver and swing it his way", "uk": "Узяти небожеве срібло й схилити село до нього" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "One after another the villagers walk past both tables and lay their purses on the housekeeper's bench. She writes each one down without looking up. When the lord hears, he laughs until he has to be propped up again and sends down word that the village has chosen well. The elder pays you, and the grey steward shakes your hand.",
+      "uk": "Один за одним селяни проходять повз обидва столи й кладуть гаманці на лаву ключниці. Вона записує кожного, не підводячи очей. Коли пан про це чує, він так сміється, що його доводиться знову обкладати подушками, і переказує, що село обрало добре. Староста вам платить, а сивий управитель тисне руку."
+    },
+    "part": {
+      "en": "In the end the rent goes into the elder's chest to wait until the lord names one man. Both stewards camp on the green, and the housekeeper goes home with her book and her opinion. The elder pays you something for the peace, if not the answer.",
+      "uk": "Зрештою чинш лягає до старостиної скрині й чекає, доки пан не назве когось одного. Обидва управителі отаборюються на вигоні, а ключниця йде додому зі своєю книгою й своєю думкою. Староста дещо вам платить: за спокій, хоч і не за відповідь."
+    },
+    "fail": {
+      "en": "Somebody pushes, the nephew's friends push back, the old comrades wake up, and the two tables are firewood by evening. The village pays nobody and blames you for the broken jug. The housekeeper takes her book home and is not seen again that day.",
+      "uk": "Хтось штовхає, небожеві приятелі штовхають у відповідь, старі товариші прокидаються, і до вечора обидва столи йдуть на дрова. Село нікому не платить і винуватить вас за розбитий глек. Ключниця забирає книгу додому, і того дня її більше не видно."
+    },
+    "dark": {
+      "en": "The nephew's silver is soft in your hand. You tell the village he will lower the rent, and they pay him. The housekeeper lays her keys on his table and walks away. Next year the rent will be higher, and the village will remember who told them to pay.",
+      "uk": "Небожеве срібло приємно лежить у руці. Ви кажете селу, що він зменшить чинш, і люди платять йому. Ключниця кладе свої ключі на його стіл і йде геть. Наступного року чинш буде вищий, а село пам'ятатиме, хто сказав платити."
+    },
+    "refused": {
+      "en": "You leave the elder between two tables. As you go, you see an old woman with a ring of keys coming down the manor road, walking like someone who has had quite enough.",
+      "uk": "Ви лишаєте старосту між двома столами. Ідучи, бачите, як дорогою від маєтку спускається стара жінка з в'язкою ключів, і йде вона, як людина, якій усе вже набридло."
+    }
+  }
+}

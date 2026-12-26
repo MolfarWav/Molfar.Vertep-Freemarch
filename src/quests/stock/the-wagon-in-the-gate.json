@@ -1,0 +1,80 @@
+{
+  "id": "the-wagon-in-the-gate",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A wagon stuck in the gate", "uk": "Віз застряг у брамі" },
+  "asker": { "en": "A pedlar with a crate of eggs", "uk": "Рознощик із ящиком яєць" },
+  "trouble": {
+    "en": "A hay wagon is stuck in the town gate, loaded higher than the arch, and the whole road is waiting behind it. The gatekeeper won't let him throw down one bale: against the rules, he says. My eggs are getting older by the hour. Do something.",
+    "uk": "У міській брамі застряг віз із сіном, навантажений вище за склепіння, і вся дорога стоїть за ним. Воротар не дозволяє скинути жодного тюка: не за правилами, каже. А мої яйця старіють щогодини. Зробіть що-небудь."
+  },
+  "truth": {
+    "en": "The carter loaded high on purpose. The council has promised for years to raise the arch and never has; a stuck wagon is how he makes them look. The gatekeeper is his brother-in-law and in on it.",
+    "uk": "Візник навантажив високо навмисно. Рада роками обіцяє підняти склепіння й нічого не робить, а застряглий віз змусить її нарешті подивитися. Воротар йому свояк і в змові."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The town gate is a low stone arch, and a hay wagon is wedged in it like a cork in a bottle. Behind it wait carts, a herd of goats and a man with a cage of hens. The carter sits on top of his hay chewing a stalk. The gatekeeper stands in front, arms folded: no unloading in the gate, it is in the rules.",
+        "uk": "Міська брама має низьке кам'яне склепіння, і в ньому, мов корок у пляшці, застряг віз із сіном. Позаду чекають вози, стадо кіз і чоловік із кліткою курей. Візник сидить на самій верхівці й жує стеблинку. Воротар стоїть попереду, схрестивши руки: розвантажуватися в брамі заборонено, так у правилах."
+      },
+      "options": [
+        {
+          "label": { "en": "See how the load is tied", "uk": "Подивитися, як зав'язано воза" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "The ropes are tied by a master, the top bales packed so the load stands a hand higher than the arch, no more. Nobody loads like that by accident. It took work to stick this well.", "uk": "Мотузки в'язав майстер, а верхні тюки покладено так, що віз на долоню вищий за склепіння, не більше. Так випадково не вантажать. Щоб так вдало застрягти, треба попрацювати." },
+          "bad": { "en": "You climb a wheel to look, and the carter politely kicks hay in your face. From up there he can see the whole queue, and he waves to it.", "uk": "Ви вилазите на колесо глянути, і візник чемно скидає вам в обличчя жмут сіна. Згори йому видно всю чергу, і він їй махає." }
+        },
+        {
+          "label": { "en": "Read the board of rules by the gate", "uk": "Прочитати дошку з правилами біля брами" },
+          "approach": "lore", "stake": "time", "gives": "lead",
+          "good": { "en": "No unloading in the gate, it says. Below, older and nearly washed out, the council's promise: the arch is to be raised “in the coming year”. Which year, it does not say.", "uk": "«Розвантажуватися в брамі заборонено», пише там. А нижче, старіше й майже змите, обіцянка ради: склепіння піднімуть «наступного року». Котрого саме, дошка не уточнює." },
+          "bad": { "en": "The board is so old the letters have gone grey. You make out “forbidden” three times and nothing else, which is about right for a board of rules.", "uk": "Дошка така стара, що літери посіріли. Ви розбираєте тричі слово «заборонено» й більш нічого, що для дошки з правилами цілком природно." }
+        },
+        { "label": { "en": "Turn round and look for another gate", "uk": "Завернути й пошукати іншу браму" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The queue is turning ugly. A goatherd suggests setting fire to the hay and is talked out of it by everyone standing near the hay. The carter and the gatekeeper exchange a look, short and pleased, the look of two men whose plan is working. Someone behind you mutters that those two are brothers-in-law.",
+        "uk": "Черга лютішає. Козопас пропонує підпалити сіно, і його відмовляють усі, хто стоїть поблизу того сіна. Візник і воротар перезираються, коротко й задоволено, як двоє, чий задум справджується. Хтось позаду бурмоче, що ці двоє свояки."
+      },
+      "options": [
+        {
+          "label": { "en": "Press the gatekeeper about his rules", "uk": "Натиснути на воротаря через його правила" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "He holds out a moment, then drops his voice: the council has promised for a long time. Every wagon stuck here is a wagon they hear about. Let them hear about this one.", "uk": "Він тримається якусь мить, а тоді стишує голос: рада обіцяє вже давно. Про кожен віз, що застряг тут, вона чує. Хай почує й про цей." },
+          "bad": { "en": "He calls you troublemakers, loudly enough for the queue to hear, and the queue, which needs someone to be angry at, picks you.", "uk": "Він гучно, щоб чула черга, називає вас баламутами, і черга, якій треба на когось злитися, обирає вас." }
+        },
+        {
+          "label": { "en": "Climb up to the carter with a jug", "uk": "Вилізти до візника з глечиком" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He takes the jug and tells you all: the arch was this low when his father carted, and his father heard promises too. He will come down when someone from the council comes out.", "uk": "Він бере глечик і розповідає все: склепіння було таке саме низьке, ще як возив його батько, і батько теж чув обіцянки. Злізе, коли вийде хтось із ради." }
+        },
+        {
+          "label": { "en": "Send a boy running to the council house", "uk": "Послати хлопчака бігом до ради" },
+          "stake": "time", "gives": "won",
+          "good": { "en": "The boy runs off, delighted to have a job. Soon a clerk in a velvet cap comes hurrying down the street, looks at the wagon and the queue, and turns the colour of hay.", "uk": "Хлопчак, радий дорученню, мчить геть. Невдовзі вулицею поспішає писар в оксамитовій шапці, дивиться на воза й на чергу і стає кольору сіна." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "A council clerk in a velvet cap stands before the gate at last, come to see why half the road is shouting. He looks at the arch, at the wagon and at the gatekeeper, and asks what exactly the hold-up is. The carter smiles down at him from his hay.",
+      "uk": "Нарешті перед брамою стоїть писар ради в оксамитовій шапці: прийшов з'ясувати, чого кричить пів дороги. Він дивиться на склепіння, на воза, на воротаря й питає, що, власне, сталося. Візник усміхається йому згори, зі свого сіна."
+    },
+    "options": [
+      { "label": { "en": "Rouse the queue to make the clerk promise a higher arch", "uk": "Підбурити чергу, щоб писар пообіцяв вище склепіння" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Get the top bales thrown down and clear the gate", "uk": "Домогтися, щоб скинули верхні тюки, і звільнити браму" }, "kind": "safe" },
+      { "label": { "en": "Tell the clerk the gatekeeper is in on it", "uk": "Сказати писареві, що воротар у змові" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The whole queue shouts the promise at the clerk until he has to say it aloud and chalk it on the board under the old one, this time with his own mark. Then the carter throws down his top bales himself, with a bow. The wagon goes through, and the eggs after it. The pedlar pays you, and the carter waves from the far side.", "uk": "Уся черга вигукує писареві обіцянку, доки він не мусить проказати її вголос і написати крейдою на дошці під старою, цього разу ще й зі своїм знаком. Тоді візник сам скидає верхні тюки, ще й кланяється. Віз проходить, а за ним і яйця. Рознощик вам платить, а візник махає з того боку." },
+    "part": { "en": "The top bales come down, the wagon squeezes through with a groan, and the queue pours after it. The clerk writes something about the gate on his cuff, which may or may not mean anything. The pedlar's eggs are mostly whole, and he pays you a little for that.", "uk": "Верхні тюки летять додолу, віз зі стогоном протискається, і черга сунеться слідом. Писар щось записує про браму собі на манжеті, і це може щось означати, а може й ні. Яйця в рознощика майже всі цілі, і він дає вам за це трохи грошей." },
+    "fail": { "en": "The clerk decides it is a riot and sends for the town guard. The wagon stays in the gate till evening, the queue goes round by the other road, and the pedlar's eggs go home with him, older and unsold. Nobody pays you for any of it.", "uk": "Писар вирішує, що це бунт, і посилає по міську варту. Віз стоїть у брамі до вечора, черга обходить іншою дорогою, а яйця рознощик везе додому, ще старіші й непродані. За все це вам ніхто не платить." },
+    "dark": { "en": "The clerk is glad to have someone to blame. The gatekeeper loses his post on the spot, the carter pays a fine, and the arch stays just as low. The pedlar pays you, and the town will remember for a long while who told on the two brothers-in-law.", "uk": "Писар радий, що є на кого звалити. Воротар одразу втрачає посаду, візник платить штраф, а склепіння лишається таким же низьким. Рознощик вам платить, а в місті ще довго пам'ятатимуть, хто доніс на свояків." },
+    "refused": { "en": "You take the long way round. From far down the road you can still see the hay above the arch, like a yellow hat on a stone head.", "uk": "Ви йдете в обхід. Навіть здалеку видно сіно над склепінням, наче жовтий капелюх на кам'яній голові." }
+  }
+}

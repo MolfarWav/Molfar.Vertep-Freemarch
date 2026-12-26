@@ -21,7 +21,7 @@ describe("plural forms", () => {
   test("the purse and the encounter read right", () => {
     expect([1, 3, 5, 21].map((n) => fill(strings.uk["top.coins"], { n }))).toEqual(["1 монета", "3 монети", "5 монет", "21 монета"]);
     expect(fill(strings.uk["enc.paid"], { n: 1 })).toBe("Ви заплатили 1 монету і пішли далі.");
-    expect(fill(strings.uk["enc.cantPay"], { n: 3 })).toBe("У вас нема 3 монет.");
+    expect(fill(strings.uk["price.short"], { n: 3 })).toBe("бракує 3 монет");
     expect(fill(strings.en["top.coins"], { n: 1 })).toBe("1 coin");
   });
   test("English tokens have two forms, Ukrainian three", () => {

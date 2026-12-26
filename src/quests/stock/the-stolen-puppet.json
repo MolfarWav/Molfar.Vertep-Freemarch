@@ -1,0 +1,103 @@
+{
+  "id": "the-stolen-puppet",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A show without a villain", "uk": "Вистава без лиходія" },
+  "asker": { "en": "A puppeteer with an empty hook", "uk": "Лялькар із порожнім гачком" },
+  "trouble": {
+    "en": "Somebody has stolen my villain: the black one with the hooked nose, the one children love to hate. No villain, no show, and no show, no supper. Find him for me and I'll pay what the hat holds.",
+    "uk": "Хтось украв мого лиходія: того чорного, з гачкуватим носом, якого діти так люблять ненавидіти. Без лиходія нема вистави, а без вистави нема вечері. Знайдіть його, і я заплачу, скільки буде в капелюсі."
+  },
+  "truth": {
+    "en": "A little girl took the puppet to bury it. Her baby brother has screamed every night since the last show, and she believes that with the villain under the ground he will sleep.",
+    "uk": "Ляльку забрала маленька дівчинка, щоб закопати. Її менший братик щоночі кричить відтоді, як побачив виставу, і вона вірить, що коли лиходій буде під землею, малий спатиме."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The puppeteer's booth is pitched at the end of the village, with its curtain half open. Inside, on a row of hooks, hang a king, a goat, a soldier, a fool, and one empty hook. Under it on the ground are small footprints, and a smear of honey where somebody stood on tiptoe.",
+        "uk": "Лялькова буда стоїть на краю села, завіса напіввідкрита. Усередині на гачках висять король, коза, вояк, дурник і один порожній гачок. Під ним на землі маленькі сліди й мазок меду там, де хтось стояв навшпиньки."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the small footprints", "uk": "Піти за маленькими слідами" },
+          "approach": "scouting", "stake": "time", "gives": "lead",
+          "good": { "en": "Bare feet, a child's, with a hop on the left now and then, as if skipping. They cross the green, go under a fence and end at a bean patch.", "uk": "Босі ноги, дитячі, і час від часу підскок на лівій, наче хтось стрибав. Сліди перетинають вигін, пірнають під тин і закінчуються біля квасолі." },
+          "bad": { "en": "The village is full of small bare feet, and after the first fence every one of them goes somewhere else.", "uk": "У селі повно маленьких босих ніг, і після першого ж тину кожна біжить кудись своєю дорогою." }
+        },
+        {
+          "label": { "en": "Ask who was at the last show", "uk": "Розпитати, хто був на останній виставі" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "Everyone was. But one mother left early with a baby screaming fit to burst, the moment the villain leaned out at the front row.", "uk": "Були всі. Але одна мати пішла рано, з немовлям, що аж заходилося від крику, щойно лиходій висунувся до першого ряду." },
+          "bad": { "en": "The village takes the question as a charge of theft. Doors close, one after another.", "uk": "Село сприймає питання як звинувачення в крадіжці. Двері зачиняються одні за одними." }
+        },
+        { "label": { "en": "Suggest he make a villain out of a sock", "uk": "Порадити йому зробити лиходія зі шкарпетки" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Asking from yard to yard, you come to a cottage with a vegetable patch. A woman with red eyes hangs out little shirts. Inside a baby cries steadily, as if it were his trade. By the beans a small girl with a spade sits very busy doing nothing.",
+        "uk": "Розпитуючи від двору до двору, ви доходите до хати з городом. Жінка з червоними очима розвішує маленькі сорочечки. У хаті рівно й старанно плаче немовля, ніби це його ремесло. Біля квасолі сидить маленька дівчинка з лопаткою й з дуже заклопотаним виглядом нічого не робить."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the mother how the baby sleeps", "uk": "Спитати матір, як спить малий" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Nothing ails him but the nights. He has screamed every night since the puppet show, she says, since the black one leaned out of the curtain right at him.", "uk": "Нічого йому не болить, тільки ночі. Кричить щоночі від тієї вистави, каже вона, відколи чорний висунувся з-за завіси просто до нього." },
+          "bad": { "en": "You rock the baby and he screams louder. The mother takes him back with a look you will remember.", "uk": "Ви колишете малого, і він кричить ще дужче. Мати забирає його, глянувши так, що ви запам'ятаєте." }
+        },
+        {
+          "label": { "en": "Sit by the girl and ask about the spade", "uk": "Присісти до дівчинки й спитати про лопатку" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "She says she is planting. Planting what? A bad seed, she says, and looks at you sideways to see whether you understand.", "uk": "Вона каже, що садить. Що садить? Погане насіння, каже, і зиркає на вас скоса: чи зрозуміли." }
+        },
+        {
+          "label": { "en": "Dig where the earth is fresh", "uk": "Розкопати там, де земля свіжа" },
+          "approach": "stealth", "stake": "standing", "gives": "truth", "risks": "suspected", "needs": "lead",
+          "good": { "en": "Under the beans, wrapped in a rag, the villain lies face down, with a stone on his back to keep him there.", "uk": "Під квасолею, загорнутий у ганчірку, лежить лиходій долілиць, а на спині в нього камінець, щоб не виліз." },
+          "bad": { "en": "The mother sees strangers digging up her beans and comes at you with the wet washing.", "uk": "Мати бачить, як чужі розкопують її квасолю, і йде на вас із мокрою білизною." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The puppeteer catches up with you at the cottage gate, out of breath. Children from the whole street have heard there may be no show, and they stand along the fence, solemn. The little girl stands among them, holds her spade like a pike, fresh earth still on the blade, and tells nobody in particular that the black one is under the ground now, for good.",
+        "uk": "Лялькар наздоганяє вас біля хвіртки, захеканий. Діти з усієї вулиці почули, що вистави може не бути, і стоять уздовж тину, поважні. Дівчинка стоїть серед них, тримає лопатку, як списа, на ній ще свіжа земля, і оголошує в нікуди, що чорний тепер під землею, назавжди."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the puppeteer how the villain's story ends", "uk": "Спитати лялькаря, чим закінчується історія лиходія" },
+          "approach": "lore", "stake": "time", "gives": "opened",
+          "good": { "en": "The fool beats him, every time, and he runs off squealing. The girl has never seen the end: her mother carried the children home when the baby screamed.", "uk": "Дурник його лупцює, щоразу, і той тікає з вереском. Кінця дівчинка ніколи не бачила: мати понесла дітей додому, коли малий закричав." },
+          "bad": { "en": "He tells it so long and so proudly that the children along the fence start to yawn, and the girl with them.", "uk": "Він розповідає так довго й так гордо, що діти вздовж тину починають позіхати, а з ними й дівчинка." }
+        },
+        {
+          "label": { "en": "Offer to pay for a new villain to be carved", "uk": "Запропонувати гроші на нового лиходія" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He looks at your coins, then at the children. Carving takes a week, he says. But it is kindly meant, and he pockets them for later.", "uk": "Він дивиться на ваші монети, тоді на дітей. Вирізати треба тиждень, каже. Але це щиро, і він ховає монети на потім." }
+        },
+        {
+          "label": { "en": "Tell the mother quietly what her girl did", "uk": "Тихенько розповісти матері, що зробила її донька" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "The mother sinks onto the doorstep, laughing and crying at once. She will come to the show, she says, and bring both of them.", "uk": "Мати сідає на поріг і водночас сміється й плаче. Вона прийде на виставу, каже, і приведе обох." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The puppeteer looks at you, the children look at the booth, and the girl looks at the ground where the beans grow. There can be a show, or the villain can stay buried, but not both, unless somebody thinks of something.",
+      "uk": "Лялькар дивиться на вас, діти на буду, а дівчинка на землю, де росте квасоля. Може бути вистава, а може лиходій лишитися в землі, але не те й інше разом, хіба що хтось щось вигадає."
+    },
+    "options": [
+      { "label": { "en": "Play the ending for her, with you behind the curtain", "uk": "Зіграти для неї кінець, стоячи за завісою" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Leave him buried and let the fool play both parts", "uk": "Лишити його в землі, а дурникові дати обидві ролі" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The girl digs him up herself. The puppeteer works the fool and you the villain, with her in the front row and the baby on his mother's knee. The villain swaggers, the fool beats him, the villain runs off squealing. The girl laughs harder than anyone. The puppeteer pays you from the hat and hangs the villain back on his hook, earth and all.", "uk": "Дівчинка сама його відкопує. Лялькар веде дурника, а ви лиходія, дівчинка сидить у першому ряду, а малий у матері на колінах. Лиходій пишається, дурник його лупцює, лиходій тікає з вереском. Дівчинка сміється найдужче за всіх. Лялькар платить вам із капелюха й вішає лиходія назад на гачок, як є, увесь у землі." },
+    "part": { "en": "There is a show of sorts, and the children laugh, but the girl sits at the back with her spade across her knees and doesn't. Whether the baby will sleep tonight nobody knows yet. The puppeteer pays you a little from the hat.", "uk": "Вистава таки є, абияка, і діти сміються, а дівчинка сидить позаду з лопаткою на колінах і не сміється. Чи засне малий цієї ночі, ще ніхто не знає. Лялькар трохи вам платить із капелюха." },
+    "fail": { "en": "The villain leans out of the curtain, the girl screams louder than her brother ever did, and the mother drags both children home. Half the street goes after her. The puppeteer packs up his booth and pays nothing for an empty green.", "uk": "Лиходій висовується з-за завіси, дівчинка кричить голосніше, ніж колись її брат, і мати тягне обох дітей додому. Пів вулиці йде слідом. Лялькар згортає буду й за порожній вигін нічого не платить." },
+    "refused": { "en": "Behind you the puppeteer is already pulling an old sock over his hand and looking at it without much hope.", "uk": "За вашою спиною лялькар уже натягає на руку стару шкарпетку й дивиться на неї без особливої надії." }
+  }
+}

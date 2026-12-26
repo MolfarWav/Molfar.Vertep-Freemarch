@@ -6,10 +6,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import * as L from "@/shared/land.js";
 import { chooseEncounter, useGame } from "@/game/store";
-import { chooseQuest, inviteOf, questKind, questPick, lossWords, questScene, rollWord, skipWords } from "@/game/quest";
+import { chooseQuest, inviteOf, questKind, questPick, lossParts, questScene, rollWord, skipWords } from "@/game/quest";
 import { translate as t } from "@/lib/i18n";
 import { QuestScene } from "@/ui/enc/QuestScene";
 import { Icon, type IconName } from "@/ui/icons";
+import { Costs, Why, type Cost } from "@/ui/Price";
 
 const SKIP_AFTER_MS = 8_000;
 /** The storyteller has not answered yet. */
@@ -98,20 +99,20 @@ export function QuestView() {
       {scene.plain && <p className="qv-plain">{t("quest.plain")}{scene.why ? ` (${scene.why})` : ""}</p>}
       <div className="en-choices">
         {scene.choices.map((c: any) => {
-          const meta: [IconName, string][] = [];
-          if (c.cost.coins) meta.push(["coin", t("quest.cost", { n: c.cost.coins })]);
-          if (c.cost.minutes) meta.push(["clock", L.durationWords(c.cost.minutes, st.lang)]);
-          if (c.mode === "roll") meta.push(["dice", t("quest.roll", { word: rollWord(c.odds || 0) })]);
-          if (c.locked) meta.push(["lock", t(`quest.lock.${c.locked}`)]);
+          const meta: Cost[] = [];
+          if (c.cost.coins) meta.push({ icon: "coin", text: t("quest.cost", { n: c.cost.coins }) });
+          if (c.cost.minutes) meta.push({ icon: "clock", text: L.durationWords(c.cost.minutes, st.lang) });
+          if (c.mode === "roll") meta.push({ icon: "dice", text: t("quest.roll", { word: rollWord(c.odds || 0) }) });
           // what going badly would take
-          const risks = (["miss", "nobut", "done"] as const).filter((k) => c.stakes?.[k]).map((k) => t(`quest.risk.${k}`, { what: lossWords(c.stakes[k], st.lang) }));
+          const risks = (["miss", "nobut", "done"] as const).filter((k) => c.stakes?.[k]);
           return (
             <button key={c.action} className="btn qv-choice" disabled={!!c.locked} onClick={() => chooseQuest(c.action)}>
               <Icon name={choiceIcon(c)} size={20} line />
-              <span>
+              <span className="btn-price">
                 <b>{c.label}</b>
-                {!!meta.length && <small>{meta.map(([icon, text]) => <i key={icon}><Icon name={icon} size={13} line />{text}</i>)}</small>}
-                {!!risks.length && <small>{risks.map((text) => <i key={text}><Icon name="heart" size={13} line />{text}</i>)}</small>}
+                {c.locked && <Why>{t(`quest.lock.${c.locked}`)}</Why>}
+                <Costs list={meta} />
+                {risks.map((k) => <Costs key={k} lead={t(`quest.risk.${k}`)} tone={k === "miss" ? "bad" : k === "nobut" ? "warn" : undefined} list={lossParts(c.stakes[k], st.lang)} />)}
               </span>
             </button>
           );

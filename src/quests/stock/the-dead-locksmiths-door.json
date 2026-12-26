@@ -1,0 +1,125 @@
+{
+  "id": "the-dead-locksmiths-door",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The lock that outlived its maker", "uk": "Замок, що пережив свого майстра" },
+  "asker": { "en": "A cloth merchant on pay day", "uk": "Купець-сукнар у день виплати" },
+  "trouble": {
+    "en": "The locksmith who built my strongroom died a few days ago, and the only key went with him, or somewhere. My weavers' wages are inside, due at sundown. Open it without wrecking the door. That door cost more than the house.",
+    "uk": "Слюсар, що робив мою скарбницю, помер кілька днів тому, а єдиний ключ пішов із ним чи кудись подівся. Усередині платня моїм ткачам, і віддати її треба до заходу сонця. Відчиніть, не розбиваючи дверей. Ті двері коштували дорожче за хату."
+  },
+  "truth": {
+    "en": "The locksmith's apprentice could open it, but the merchant once beat him in the street and threw him out. Inside lies a second ledger showing that the merchant cut the weavers' wages and kept the difference.",
+    "uk": "Слюсарів учень міг би її відчинити, але купець колись побив його посеред вулиці й вигнав. А всередині лежить друга книга, з якої видно, що купець урізав ткачам платню й різницю клав собі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The strongroom is in the merchant's cellar, behind an oak door bound in iron, with a brass lock shaped like a frowning face. Upstairs the weavers are gathering in the yard and muttering. The merchant wrings his hands: wages at sundown, the key gone with the dead locksmith, and the door not to be scratched.",
+        "uk": "Скарбниця в купцевому льоху, за дубовими дверима, окутими залізом, із мідним замком у вигляді насупленого обличчя. Нагорі у дворі збираються ткачі й гудуть. Купець заламує руки: платня до заходу сонця, ключ зник разом із покійним слюсарем, а двері дряпати не можна."
+      },
+      "options": [
+        {
+          "label": { "en": "Study the lock", "uk": "Роздивитися замок" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "It is a puzzle lock: three hidden plates and a fourth that is false. No pick will turn it. It was made to open under one pair of hands, trained by the man who made it.", "uk": "Це замок-загадка: три приховані пластини й четверта фальшива. Жодна відмичка його не візьме. Його зроблено під одні руки, навчені тим, хто його робив." },
+          "bad": { "en": "The frowning face bites. A spring snaps at your fingertip, and the merchant cries out, for the door.", "uk": "Насуплене обличчя кусається. Пружина клацає вас по пальцю, а купець скрикує, тільки не за вас, а за двері." }
+        },
+        {
+          "label": { "en": "Ask the weavers about the locksmith", "uk": "Розпитати ткачів про слюсаря" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "He had an apprentice, a lanky lad, until the merchant thrashed him in the street for being slow and threw him out. He sweeps the market now. Somebody spits.", "uk": "Був у нього учень, довготелесий хлопець, поки купець не відлупцював його посеред вулиці за повільність і не вигнав. Тепер він замітає базар. Хтось спльовує." },
+          "bad": { "en": "The weavers say they'll talk when they're paid, and not before.", "uk": "Ткачі кажуть, що говоритимуть, коли їм заплатять, і не раніше." }
+        },
+        { "label": { "en": "Leave the merchant to his door", "uk": "Лишити купця з його дверима" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The locksmith's widow keeps the shop shut, his tools still laid out on the bench as he left them. The key wasn't buried with him, she says, and there never was a spare: he trusted his own hands and nobody else's. She looks at the merchant, who has followed you in, the way you look at a draught.",
+        "uk": "Слюсарева вдова тримає майстерню зачиненою, а його інструмент досі лежить на верстаті, як він його залишив. Ключа з ним не ховали, каже вона, а запасного зроду не було: він довіряв своїм рукам і більше нічиїм. На купця, що зайшов слідом за вами, вона дивиться, як на протяг."
+      },
+      "options": [
+        {
+          "label": { "en": "Search the workshop for the lock's drawing", "uk": "Пошукати в майстерні креслення замка" },
+          "approach": "scouting", "stake": "item_gained", "gives": "clue", "risks": "tired",
+          "good": { "en": "In a drawer under the bench lies the drawing, and with it a little steel file worn to his grip. No key, but now you know what a key would have to do.", "uk": "У шухляді під верстатом лежить креслення, а з ним маленький сталевий напилок, стертий під його руку. Ключа нема, зате тепер ви знаєте, що мав би робити ключ." },
+          "bad": { "en": "You find drawings of every lock in town except this one, and the widow takes them gently out of your hands.", "uk": "Ви знаходите креслення всіх замків у місті, крім цього, і вдова лагідно забирає їх у вас із рук." }
+        },
+        {
+          "label": { "en": "Ask the widow who else knows his locks", "uk": "Спитати вдову, хто ще знає його замки" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Only the apprentice, she says. He could open that one with his eyes shut. She adds, not quite to you, that some people beat the very hands they need.", "uk": "Тільки учень, каже вона. Той замок він відчинив би із заплющеними очима. І додає, ніби не вам, що дехто б'є ті самі руки, без яких не обійдеться." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The apprentice is sweeping the market square, all elbows and knees. He sees the merchant behind you and stops. Yes, he could open that door quicker than a sneeze, he says. No, he won't. Not for that man. He goes back to his broom.",
+        "uk": "Учень замітає базарну площу, самі лікті й коліна. Побачивши за вами купця, він перестає мести. Так, ті двері він відчинив би швидше, ніж чхнути, каже він. Ні, не відчинить. Не для цього чоловіка. І знову береться за мітлу."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him to do it for the weavers' sake", "uk": "Попросити його зробити це заради ткачів" },
+          "approach": "oratory", "stake": "time", "gives": "ally", "risks": "sour",
+          "good": { "en": "He leans on the broom. His mother is a weaver, he says. He'll think about it, which from him is as good as yes.", "uk": "Він спирається на мітлу. Його мати ткаля, каже він. Він подумає, а від нього це майже те саме, що «так»." },
+          "bad": { "en": "He says the weavers can wait, as he once waited for his own pay, and sweeps the dust over your boots.", "uk": "Він каже, що ткачі можуть почекати, як він колись чекав своєї платні, і змітає пил вам на чоботи." }
+        },
+        {
+          "label": { "en": "Pay him from your own purse", "uk": "Заплатити йому з власного гаманця" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He takes it, bites the coin and says it isn't from the merchant, it's from you. A fine line, but he means to walk it.", "uk": "Він бере монету, надкушує її й каже, що це не від купця, а від вас. Різниця тонка, але він її тримається." }
+        },
+        {
+          "label": { "en": "Make the merchant say sorry to him", "uk": "Змусити купця вибачитися перед ним" },
+          "approach": "intimidation", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "The merchant mumbles something to the cobbles. It isn't much of an apology, but it is the first, and the apprentice hears it.", "uk": "Купець бурмоче щось бруківці. Вибачення так собі, але перше, і учень його чує." },
+          "bad": { "en": "The merchant would rather lose the door. He says so loudly, and the whole market hears it.", "uk": "Купець радше втратить двері. Так і каже, голосно, і весь базар це чує." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At dusk the merchant sends for a smith with a sledgehammer after all: better a broken door, he says, than that lad's hands on it. Then the weavers come down the cellar steps, and among them a grey-haired woman leading the apprentice by the ear. “Open it,” she tells him. The merchant goes white.",
+        "uk": "Надвечір купець таки посилає по коваля з молотом: краще вже розбиті двері, каже, ніж руки того хлопця на замку. Аж тут сходами в льох спускаються ткачі, а з ними сива жінка, що веде учня за вухо. «Відчиняй», каже вона йому. Купець блідне."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep the sledgehammer off the door", "uk": "Не підпустити молот до дверей" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "You plant yourselves in front of the door. The smith, who is paid by the blow, shrugs and sits down on his hammer to watch.", "uk": "Ви стаєте перед дверима стіною. Коваль, якому платять за удар, знизує плечима й сідає на свій молот подивитися." },
+          "bad": { "en": "The first swing misses the door and finds your shin, lightly. The smith apologises. The door is still whole.", "uk": "Перший замах минає двері й легенько влучає вам у гомілку. Коваль перепрошує. Двері цілі." }
+        },
+        {
+          "label": { "en": "Watch the merchant while the lad works", "uk": "Стежити за купцем, поки хлопець працює" },
+          "approach": "scouting", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "As the plates click one by one, the merchant edges closer, not to help but to be first inside. His eyes are on a shelf, not on the wage chest.", "uk": "Поки пластини клацають одна за одною, купець присувається ближче, не щоб допомогти, а щоб першим опинитися всередині. Дивиться він на полицю, а не на скриню з платнею." },
+          "bad": { "en": "He catches you watching and gives you a merchant's smile, and from then on watches you instead.", "uk": "Він помічає ваш погляд, дарує вам купецьку усмішку й відтоді стежить уже за вами." }
+        },
+        {
+          "label": { "en": "Hold the lamp for the apprentice", "uk": "Посвітити учневі каганцем" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "He works fast, muttering to the lock as if to an old dog. The weavers hold their breath; so does the merchant, for a different reason.", "uk": "Він працює швидко й бурмоче до замка, як до старого пса. Ткачі тамують подих, купець теж, тільки з іншої причини." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The frowning lock gives with a soft click under the apprentice's fingers, and the door swings open. Inside stands the wage chest, and on the shelf above it a second ledger in the merchant's hand. The eldest weaver reads the first page aloud: a year of wages, each one cut by a quarter. The merchant reaches for it.",
+      "uk": "Насуплений замок тихо клацає під пальцями учня, і двері відчиняються. Усередині скриня з платнею, а на полиці над нею друга книга, писана купцевою рукою. Найстарша з ткачів уголос читає першу сторінку: рік платні, і кожна урізана на чверть. Купець тягнеться до книги."
+    },
+    "options": [
+      { "label": { "en": "Make him pay the weavers in full, what he owes too", "uk": "Змусити його виплатити ткачам усе, і борг теж" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Pay the wages as they stand, give the weavers the ledger", "uk": "Видати платню як є, а книгу віддати ткачам" }, "kind": "safe" },
+      { "label": { "en": "Sell the ledger back to the merchant", "uk": "Продати книгу назад купцеві" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "With the weavers on the stairs and the ledger in the eldest's hands, the merchant counts out every missing quarter and sighs over each one. The apprentice is paid for his trouble, and then so are you, from what is left. The widow sends word that her husband would have liked that.", "uk": "Коли ткачі стоять на сходах, а книга в руках найстаршої, купець відлічує кожну недоплачену чверть і над кожною зітхає. Учневі платять за клопіт, а тоді й вам, із того, що лишилося. Вдова переказує, що її чоловікові це сподобалося б." },
+    "part": { "en": "The weavers get their wages by sundown, still short of what they were owed, and carry the ledger off to argue about later. The merchant keeps his door and loses his sleep. He pays you a little, and the apprentice goes back to his broom.", "uk": "Ткачі дістають платню до заходу сонця, хоч і меншу, ніж їм належить, і забирають книгу, щоб сперечатися про неї потім. Купець лишається з дверима, але без сну. Вам він платить трохи, а учень вертається до мітли." },
+    "fail": { "en": "The merchant snatches the ledger, and it goes into the brazier before anyone can stop him. The weavers get the usual short wages, and the merchant pays you nothing: you were hired to open a door, he says, not his books.", "uk": "Купець вихоплює книгу, і вона летить у жаровню, перш ніж хтось устигає його спинити. Ткачам дають звичну урізану платню, а вам купець не платить нічого: вас наймали відчинити двері, каже він, а не його книги." },
+    "dark": { "en": "The merchant pays you well for the ledger and burns it on the spot. The weavers take their short wages and climb the stairs in silence, and the grey-haired weaver watches you all the way out.", "uk": "Купець щедро платить вам за книгу й одразу її спалює. Ткачі беруть свою урізану платню й мовчки піднімаються сходами, а сива ткаля проводжає вас поглядом аж до воріт." },
+    "refused": { "en": "Upstairs the weavers are still muttering when you leave. Somebody is being sent for a smith.", "uk": "Коли ви йдете, ткачі нагорі досі гудуть. Когось уже посилають по коваля." }
+  }
+}

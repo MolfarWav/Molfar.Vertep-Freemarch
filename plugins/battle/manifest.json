@@ -1,6 +1,6 @@
 {
   "name": "Battle",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "The grid battle as code: a hex board, five fighter types, morale and rout. No model call. Keeps the pictures of the party's figures.",
   "origin": "local",
   "permissions": ["routes", "fs"]

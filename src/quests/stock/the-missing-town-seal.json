@@ -1,0 +1,227 @@
+{
+  "id": "the-missing-town-seal",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "The town seal is missing", "uk": "Зникла міська печатка" },
+  "asker": { "en": "The oldest town councillor", "uk": "Найстарший міський радник" },
+  "trouble": {
+    "en": "Our town seal is gone from the council chest, in the very week the new charter must be sealed. Without the seal there is no charter, and the council is accusing itself. Find it before the sealing day, and quietly, if you can.",
+    "uk": "З міської скрині зникла печатка, і саме цього тижня, коли треба скріпити нову грамоту. Без печатки нема грамоти, а рада тепер звинувачує сама себе. Знайдіть її до дня скріплення, і бажано тихо."
+  },
+  "truth": {
+    "en": "The town clerk hid the seal. The new charter gives the market and its tolls to a cloth merchant, who has bought half the council with gifts. The clerk can prove nothing, so he made sure nothing could be sealed.",
+    "uk": "Печатку сховав міський писар. Нова грамота віддає ринок і мито з нього суконникові, який задарував пів ради. Довести писар нічого не може, тож подбав, щоб нічого не можна було скріпити."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the council room the iron chest stands open and the seal's case inside is empty, its velvet still holding the shape. Councillors stand about accusing one another in low, polite voices. The old councillor who hired you wears a worn coat; about half the others wear new fur collars, all alike.",
+        "uk": "У залі ради стоїть відчинена залізна скриня, а футляр для печатки в ній порожній, і оксамит іще тримає її обрис. Радники стоять гуртками й звинувачують одне одного тихо та чемно. Старий радник, що вас найняв, у затертому каптані, а приблизно половина інших у нових хутряних комірах, однакових."
+      },
+      "options": [
+        {
+          "label": { "en": "Examine the lock of the chest", "uk": "Оглянути замок скрині" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Not forced: opened with its own key and locked again. There are three keys, says the old man: the mayor's, his own and the clerk's.", "uk": "Не зламано: відімкнули своїм ключем і знову замкнули. Ключів три, каже старий: у бурмистра, у нього самого й у писаря." },
+          "bad": { "en": "You poke at the lock until it bites your finger. The councillors stop accusing each other and watch you instead.", "uk": "Ви длубаєтеся в замку, доки він не прищемлює вам пальця. Радники перестають звинувачувати одне одного й дивляться на вас." }
+        },
+        {
+          "label": { "en": "Listen to who accuses whom", "uk": "Послухати, хто кого звинувачує" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The fur collars accuse those without, and the rest accuse nobody. Everyone, in passing, mentions a generous cloth merchant.", "uk": "Хутряні коміри звинувачують тих, хто без комірів, а решта нікого не звинувачує. Усі мимохідь згадують щедрого суконника." },
+          "bad": { "en": "They lower their voices the moment you come near, and raise them again behind your back.", "uk": "Щойно ви підходите, вони стишують голоси, а за вашою спиною знову гомонять." }
+        },
+        { "label": { "en": "Say a lost seal is a matter for the council", "uk": "Сказати, що загублена печатка справа ради" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The cloth merchant receives you in his warm house with wine already poured. He is all sympathy. The sealing must not wait, he says, for the town's sake, and he will pay a fat reward for the seal, more than the council would. The new charter lies on his side table, as if by chance.",
+        "uk": "Суконник приймає вас у своєму теплому домі, і вино вже налите. Він сповнений співчуття. Скріплення не можна відкладати, каже він, заради міста, і за печатку він дасть щедру винагороду, більшу, ніж дала б рада. Нова грамота лежить у нього на столику, наче випадково."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the charter on his side table", "uk": "Прочитати грамоту на його столику" },
+          "approach": "lore", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "The market, its stalls and all its tolls, to the merchant and his heirs, for ever. It is written very beautifully.", "uk": "Ринок, ятки й усе мито з них суконникові та його спадкоємцям, навіки. Написано дуже гарно." },
+          "bad": { "en": "He sees where your eyes are and moves the charter to a drawer, smiling, as one moves a dish away from a cat.", "uk": "Він бачить, куди ви дивитеся, і, усміхаючись, ховає грамоту в шухляду, як відсувають миску від кота." }
+        },
+        {
+          "label": { "en": "Haggle over the size of his reward", "uk": "Поторгуватися за винагороду" },
+          "approach": "haggling", "stake": "standing", "gives": "wary", "risks": "suspected",
+          "good": { "en": "He doubles it without blinking. A man pays that much only for something worth a great deal more to him.", "uk": "Він подвоює її оком не змигнувши. Так платять лише за те, що для тебе варте значно більше." },
+          "bad": { "en": "He takes you for greedy and stops telling you anything, though he keeps refilling your cup.", "uk": "Він вирішує, що ви жадібні, і більше нічого не розповідає, хоч і далі доливає вам вина." }
+        },
+        {
+          "label": { "en": "Drink his wine and say little", "uk": "Пити його вино й мало говорити" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "The wine is good and he talks a great deal. Each fur collar on the council, it seems, was a gift from his own warehouse.", "uk": "Вино добре, а говорить він багато. Кожен хутряний комір у раді, виявляється, подарунок із його комори." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The town clerk lives behind the council house in a narrow house with a narrow yard and a goat. He is old and careful, with ink in the creases of his fingers. The seal will turn up, he says politely, things do. His goat wears a big brass bell, and it has not rung once since you came.",
+        "uk": "Міський писар живе за ратушею у вузькому будиночку з вузьким подвір'ям і козою. Він старий і обачний, у зморшках на пальцях чорнило. Печатка знайдеться, ввічливо каже він, речі завжди знаходяться. На шиї в кози великий мідний дзвіночок, і відколи ви тут, він жодного разу не дзенькнув."
+      },
+      "options": [
+        {
+          "label": { "en": "Talk to him about the new charter", "uk": "Поговорити з ним про нову грамоту" },
+          "approach": "lore", "stake": "standing", "gives": "lead", "risks": "closed",
+          "good": { "en": "He knows it word for word and says the words as if they tasted bad. He copied it out himself, he says, with his own hand.", "uk": "Він знає її слово в слово й вимовляє ці слова так, ніби вони гіркі. Сам її переписував, каже, власною рукою." },
+          "bad": { "en": "He says a clerk copies what he is given and has no opinions. He says it like a man with a great many.", "uk": "Він каже, що писар переписує, що дають, і власної думки не має. Каже так, як людина, що має їх безліч." }
+        },
+        {
+          "label": { "en": "Make friends with the goat", "uk": "Заприязнитися з козою" },
+          "approach": "taming", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "She lets you scratch her ears. The bell is heavy, much too heavy, and something inside it is wrapped in cloth.", "uk": "Вона дозволяє почухати себе за вухами. Дзвіночок важкий, аж надто важкий, і всередині щось загорнуте в ганчірку." },
+          "bad": { "en": "She butts you into the woodpile. The clerk helps you up and does not ask why you were reaching for her neck.", "uk": "Вона штурхає вас рогами просто на дрова. Писар допомагає підвестися й не питає, чого ви тягнулися до її шиї." }
+        },
+        {
+          "label": { "en": "Offer to help him with his copying", "uk": "Запропонувати допомогти йому з переписуванням" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He sets you to copy out the old market rules in a fair hand. The old rules, he says, the ones that still belong to everyone.", "uk": "Він дає вам переписати набіло старі ринкові правила. Ті, каже він, що й досі належать усім." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back in the council room the charter is laid out ready for sealing. At the foot are the names of the councillors who have agreed to it. The old councillor reads them over your shoulder and goes quiet: every one of them is a man in a new fur collar, and one or two of them are his oldest friends.",
+        "uk": "У залі ради вже розкладена грамота, готова до скріплення. Унизу імена радників, які на неї погодилися. Старий радник читає їх через ваше плече й замовкає: усі вони в нових хутряних комірах, а один чи двоє з них його найдавніші друзі."
+      },
+      "options": [
+        {
+          "label": { "en": "Help him take it in", "uk": "Допомогти йому з цим змиритися" },
+          "approach": "healing", "stake": "time", "gives": "ally", "risks": "shaken",
+          "good": { "en": "He sits a long while. Then he says he wanted the seal back to save the council's name, and now he is not sure the council has one.", "uk": "Він довго сидить. Тоді каже, що хотів повернути печатку, аби вберегти добре ім'я ради, а тепер не певен, чи воно в ради є." },
+          "bad": { "en": "He says you have no right to look at council papers, and gathers the charter up with trembling hands.", "uk": "Він каже, що ви не маєте права заглядати в папери ради, і тремтячими руками згортає грамоту." }
+        },
+        {
+          "label": { "en": "Count who signed and who did not", "uk": "Порахувати, хто підписав, а хто ні" },
+          "approach": "tactics", "stake": "standing", "gives": "deal", "risks": "noticed",
+          "good": { "en": "Half and one more. Turn one fur collar back, and the charter falls. Somebody has counted this very carefully.", "uk": "Половина й ще один. Поверніть назад один хутряний комір, і грамота падає. Хтось дуже ретельно це порахував." },
+          "bad": { "en": "A councillor in fur catches you counting and asks loudly who you are working for.", "uk": "Радник у хутрі ловить вас на лічбі й голосно питає, на кого ви працюєте." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The merchant has lost patience. Let the smith cut a new seal, he says, a seal is a seal. The council murmurs that it would do. The old councillor says custom wants the old one. Meanwhile the merchant's men have begun going from house to house, very politely, asking to look in chests.",
+        "uk": "Суконник утратив терпіння. Хай коваль виріже нову печатку, каже він, печатка є печатка. Рада гомонить, що це підійде. Старий радник каже, що за звичаєм потрібна стара. А тим часом суконникові люди дуже чемно ходять від хати до хати й просять дозволу зазирнути до скринь."
+      },
+      "options": [
+        {
+          "label": { "en": "Argue for the old custom before the council", "uk": "Обстояти перед радою старий звичай" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "A charter with a new seal, you say, is a new town, and who would trade with that? The fur collars do not like it, but they cannot say why.", "uk": "Грамота з новою печаткою, кажете ви, то нове місто, і хто з ним торгуватиме? Хутряним комірам це не до вподоби, але чому, вони сказати не можуть." },
+          "bad": { "en": "The council votes for a new seal by half and one more. The old councillor gives you a long, sore look.", "uk": "Рада голосує за нову печатку: половина й ще один. Старий радник довго й гірко на вас дивиться." }
+        },
+        {
+          "label": { "en": "Keep an eye on the clerk's yard", "uk": "Наглядати за писаревим подвір'ям" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "After dark the clerk comes out with a lamp, kneels by the goat and starts, very gently, to unbuckle her collar.", "uk": "Коли смеркає, писар виходить із каганцем, стає навколішки біля кози й дуже обережно розстібає їй нашийник." },
+          "bad": { "en": "The goat sees you over the fence and bleats until every lamp in the street is lit.", "uk": "Коза бачить вас через тин і мекає, поки не засвічуються всі каганці на вулиці." }
+        },
+        {
+          "label": { "en": "Slow the smith down with a long order", "uk": "Затримати коваля довгим замовленням" },
+          "stake": "coins", "gives": "opened",
+          "good": { "en": "You order hinges, nails and a gate latch, all at once and all urgent. The smith says the seal will have to wait its turn.", "uk": "Ви замовляєте завіси, цвяхи й клямку для воріт, усе відразу й усе терміново. Коваль каже, що печатці доведеться почекати своєї черги." }
+        }
+      ]
+    },
+    {
+      "only_if": "inside",
+      "scene": {
+        "en": "You come over the fence and the clerk does not even start. He holds out the goat's bell to you. Inside, wrapped in his handkerchief, is the town seal. The merchant's men will reach his chest by morning, he says, and he would rather it was in your hands than theirs.",
+        "uk": "Ви перелазите через тин, а писар навіть не здригається. Він простягає вам козячий дзвіночок. Усередині, загорнута в його хусточку, міська печатка. До ранку суконникові люди доберуться і до його скрині, каже він, і хай уже вона буде краще у ваших руках, ніж у їхніх."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him why he took it", "uk": "Спитати, навіщо він її взяв" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "sour",
+          "good": { "en": "Because the market is everyone's, he says, and he could prove nothing about the collars. So he made sure nothing could be sealed.", "uk": "Бо ринок належить усім, каже він, а довести щось про коміри він не міг. Тож подбав, щоб нічого не можна було скріпити." },
+          "bad": { "en": "He says only that he is old and tired and would like his handkerchief back one day.", "uk": "Він каже лише, що старий і втомлений і колись хотів би отримати назад свою хусточку." }
+        },
+        {
+          "label": { "en": "Promise him he will not be named", "uk": "Пообіцяти, що його ім'я не прозвучить" },
+          "stake": "standing", "gives": "honest",
+          "good": { "en": "He nods once and goes in. The goat looks at you reproachfully, now that her bell rings.", "uk": "Він раз киває й заходить до хати. Коза дивиться на вас із докором, бо тепер її дзвіночок дзеленчить." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Late that night the clerk himself knocks at your door, holding his goat's brass bell in both hands. Inside it, wrapped in his handkerchief, is the town seal. The merchant's men are three houses from his, he says, and he would rather it was in your hands than theirs.",
+        "uk": "Пізно вночі писар сам стукає у ваші двері, тримаючи обома руками мідний дзвіночок своєї кози. Усередині, загорнута в його хусточку, міська печатка. Суконникові люди вже за три хати від нього, каже він, і хай уже вона буде краще у ваших руках, ніж у їхніх."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him what he hoped to gain", "uk": "Спитати, на що він сподівався" },
+          "approach": "healing", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "Time, he says. A charter not sealed is a charter that can still be read aloud. He could prove nothing, so he stopped the wax instead.", "uk": "На час, каже він. Нескріплену грамоту ще можна прочитати вголос. Довести він нічого не міг, тож зупинив віск." },
+          "bad": { "en": "He says he hoped for nothing, which is what clerks are paid to hope for, and goes back into the dark.", "uk": "Він каже, що ні на що не сподівався, бо за це писарям і платять, і зникає в темряві." }
+        },
+        {
+          "label": { "en": "Hide him and the seal until morning", "uk": "Сховати його й печатку до ранку" },
+          "approach": "stealth", "stake": "wound", "gives": "ally", "risks": "noticed",
+          "good": { "en": "The merchant's men knock at the clerk's door, then at yours, and go away from both. The clerk sleeps on your bench with his boots on.", "uk": "Суконникові люди стукають до писаря, тоді до вас, і йдуть ні з чим. Писар спить на вашій лаві, не скидаючи чобіт." },
+          "bad": { "en": "One of them pushes past you into the room, and you push him back out rather harder than he expected. Elbows on both sides.", "uk": "Один із них протискується повз вас до хати, і ви виштовхуєте його назад сильніше, ніж він чекав. Лікті з обох боків." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Now the seal is with you, and the town is a small place. By morning the merchant knows you have something, and sends a man with an open purse. The old councillor knows it too, and sends a boy to say only that he will be at the hall early, and alone.",
+        "uk": "Тепер печатка у вас, а місто маленьке. Уранці суконник уже знає, що у вас щось є, і присилає чоловіка з розв'язаним гаманцем. Старий радник теж знає й присилає хлопчика сказати тільки, що прийде до зали рано й сам."
+      },
+      "options": [
+        {
+          "label": { "en": "Send the merchant's man away with nothing", "uk": "Відправити суконникового посланця ні з чим" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "He goes, purse still open, looking back twice. The merchant will come to the hall knowing you will not sell.", "uk": "Він іде з розв'язаним гаманцем, двічі озирнувшись. Суконник прийде до зали, знаючи, що ви не продаєтеся." },
+          "bad": { "en": "He leaves the purse on your table on his way out, so that anyone who comes in will see it.", "uk": "Ідучи, він лишає гаманець у вас на столі, щоб кожен, хто зайде, його побачив." }
+        },
+        {
+          "label": { "en": "Meet the old councillor early at the hall", "uk": "Зустрітися зі старим радником у залі рано-вранці" },
+          "approach": "leadership", "stake": "time", "gives": "deal", "risks": "rift",
+          "good": { "en": "He is waiting with two other councillors in worn coats. Three is not many, but they mean to stand up when the time comes.", "uk": "Він чекає з двома іншими радниками в затертих каптанах. Троє не так і багато, але вони збираються встати, коли настане час." },
+          "bad": { "en": "He is waiting alone and frightened. He begs you to give the seal back and let it all go through, for peace.", "uk": "Він чекає сам і наляканий. Благає повернути печатку й дати всьому пройти, заради спокою." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The hall is full. The charter lies open by the candle and the wax is warming. Half the council wears fur collars from the merchant's own warehouse, and he sits among them, smiling. The seal is in your hands in the clerk's handkerchief, and the clerk stands by the door looking at nobody. Somebody has to speak first.",
+      "uk": "Зала повна. Грамота лежить розгорнута біля свічки, і віск уже м'якне. Половина ради в хутряних комірах із суконникової комори, а він сидить між ними й усміхається. Печатка у вас у руках, у писаревій хусточці, а писар стоїть біля дверей і ні на кого не дивиться. Хтось мусить заговорити першим."
+    },
+    "options": [
+      { "label": { "en": "Read the charter aloud and point to the collars", "uk": "Прочитати грамоту вголос і вказати на коміри" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Give the seal to the old councillor, ask for a new reading", "uk": "Віддати печатку старому радникові й просити нового читання" }, "kind": "safe" },
+      { "label": { "en": "Sell the seal to the merchant", "uk": "Продати печатку суконникові" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "You read it slowly: the market, the stalls, all the tolls, for ever. Then you ask whose warehouse the collars came from. One councillor takes his off, then another. The charter fails by a long way, the seal goes back into the chest under three new keys, and the old councillor pays you out of the town's purse.",
+      "uk": "Ви читаєте поволі: ринок, ятки, усе мито, навіки. А тоді питаєте, з чиєї комори ці коміри. Один радник знімає свій, за ним другий. Грамоту відкидають переважною більшістю, печатка вертається до скрині під три нові ключі, а старий радник платить вам із міської каси."
+    },
+    "part": {
+      "en": "The seal goes back into the chest and the charter is put off for a new reading. The merchant is still in town, still smiling, and the fight is not over, but it is not lost today. The old councillor pays you, less than he hoped to.",
+      "uk": "Печатка вертається до скрині, а грамоту відкладають до нового читання. Суконник і досі в місті та досі всміхається, тож боротьба не скінчилася, але сьогодні її не програно. Старий радник вам платить, менше, ніж сподівався."
+    },
+    "fail": {
+      "en": "You start to read, a fur collar shouts that you are the thieves, and the hall believes the louder voice. The seal is taken from your hands, the charter is sealed while you are being shown the door, and nobody pays you.",
+      "uk": "Ви починаєте читати, хутряний комір кричить, що злодії то ви, і зала вірить гучнішому голосові. Печатку забирають у вас із рук, грамоту скріплюють, поки вас виводять за двері, і ніхто вам не платить."
+    },
+    "dark": {
+      "en": "The merchant's purse changes hands under the table and the seal goes into the warm wax. The market is his for ever, or for as long as the town puts up with it. The clerk watches you go, and the town will remember who brought the seal.",
+      "uk": "Суконників гаманець переходить із рук у руки під столом, і печатка лягає в теплий віск. Ринок тепер його навіки, або доки місто це терпітиме. Писар дивиться вам услід, а місто пам'ятатиме, хто приніс печатку."
+    },
+    "refused": {
+      "en": "You leave the council to its polite shouting. On the way out you pass a narrow yard where a goat wears a brass bell that does not ring.",
+      "uk": "Ви лишаєте раду з її чемним галасом. Дорогою повз вузьке подвір'я бачите козу з мідним дзвіночком, який не дзвенить."
+    }
+  }
+}

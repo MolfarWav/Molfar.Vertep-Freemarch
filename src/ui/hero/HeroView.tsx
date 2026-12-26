@@ -3,13 +3,14 @@
 // the world; items move through the land plugin's own moves (`kitMove`), nothing here decides a rule.
 import { useCallback, useEffect, useState } from "react";
 import * as L from "@/shared/land.js";
-import { attrRows, companionOf, derivedOf, fameView, figureOf, kindOf, kitOf, partyFigure, perkById, perkTiles, rankOf, sheetOf, skillRows, titleRows, type Kind, type Kit } from "@/game/hero";
+import { attrRows, companionOf, derivedOf, fameView, kindOf, kitOf, perkById, perkTiles, rankOf, sheetOf, skillRows, titleRows, type Kind, type Kit } from "@/game/hero";
 import { loadPictures, usePictures } from "@/game/pictures";
-import { SAVE_ID, closeSheetView, openSheet, personName, setSheetTab, useGame, type SheetTab } from "@/game/store";
+import { SAVE_ID, closeSheetView, openSheet, personName, placeName, setSheetTab, useGame, type SheetTab } from "@/game/store";
 import { currentLang, useT } from "@/lib/i18n";
 import { useBackClose } from "@/lib/use-back-close";
 import { xpView } from "@/lib/xp";
-import { defsSvg, faceOf, standeeSvg, type Figure } from "@/ui/battle/art";
+import { bustSvg, defsSvg, faceOf, standeeSvg } from "@/ui/battle/art";
+import { standee } from "@/ui/hero/standee";
 import { GameWindow } from "@/ui/GameWindow";
 import { InfoPopup } from "@/ui/InfoPopup";
 import { PlateButton } from "@/ui/PlateButton";
@@ -77,10 +78,10 @@ function useWho(section: Section, person?: string): Who | null {
     const xp = xpView(st.party.xp ?? 0);
     const chips = [{ text: t("hero.past", { calling: t(`hero.calling.${sheet.calling}`) }), tone: "gold" }];
     if (sheet.free > 0) chips.push({ text: t("hero.freePoints", { n: sheet.free }), tone: "cta" });
-    if (sheet.injuries?.length) chips.push({ text: t("hero.injured", { n: sheet.injuries.length }), tone: "" });
-    const fame = fameView(st, lang); // pass P31: the fame tier, and the nickname in place of the top title once anyone has heard of the hero
+    if (sheet.injuries?.length) chips.push({ text: t("hero.injured", { n: sheet.injuries.length }), tone: "hurt" });
+    const fame = fameView(st, lang, placeName); // pass P31: the fame tier, and the nickname in place of the top title once anyone has heard of the hero
     chips.push({ text: t(`fame.tier.${fame.tier}`), tone: `fame f${fame.tier}` });
-    const top = titleRows(st, "hero", lang)[0]; // the most telling title by the name
+    const top = titleRows(st, "hero", lang, placeName)[0]; // the most telling title by the name
     if (top && !fame.nick) chips.push({ text: top.name, tone: "gold" });
     return { who, kind, name: st.party.name || t("battle.hero"), nick: fame.nick ? fame.nickName : "", line: t("top.rank", { rank: xp.rank, level: xp.level }), chips };
   }
@@ -89,7 +90,7 @@ function useWho(section: Section, person?: string): Who | null {
     const top = titleRows(st, who, lang)[0];
     const chips = [{ text: t("hero.past", { calling: t(`hero.calling.${c.sheet.calling}`) }), tone: "gold" }];
     if (c.sheet.free > 0) chips.push({ text: t("hero.freePoints", { n: c.sheet.free }), tone: "cta" });
-    if ((c.sheet as any).injuries?.length) chips.push({ text: t("hero.injured", { n: (c.sheet as any).injuries.length }), tone: "" });
+    if ((c.sheet as any).injuries?.length) chips.push({ text: t("hero.injured", { n: (c.sheet as any).injuries.length }), tone: "hurt" });
     if (top) chips.push({ text: top.name, tone: "gold" });
     return { who, kind, name: c.name, line: `${t("hero.companion")} · ${t("top.rank", { rank: c.rank, level: c.level })}`, chips };
   }
@@ -97,11 +98,6 @@ function useWho(section: Section, person?: string): Who | null {
   return { who, kind, name: personName(who), line: L.roleName(p.role, lang), chips: p.traits.map((x: string) => ({ text: L.traitName(x, lang) })) };
 }
 
-const standee = (st: any, who: string, name: string): Figure => ({
-  id: who, side: "us", type: figureOf(st, who)?.type || "line", name, cmd: true, hero: who === "hero", beast: null, who,
-  ...partyFigure(st.seed, who, figureOf(st, who)?.type || "line", companionOf(st, who)?.sex),
-  count: 1, max: 1, hp: 1, morale: 70, guard: false, braced: false, c: 0, r: 0,
-});
 
 function Head({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
   const t = useT();
@@ -109,12 +105,13 @@ function Head({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
   const pictures = usePictures();
   const person = me.kind === "person";
   const avatar = !person && faceOf({ cmd: true, side: "us", who: me.who }, pictures) ? pictures[me.who] : "";
+  const bust = person ? null : bustSvg(standee(g.st, me.who, me.name), pictures);
   const mate = me.kind === "companion" ? (companionOf(g.st, me.who) as { xp?: number } | null) : null;
   const xp = me.kind === "hero" ? xpView(g.st.party.xp ?? 0) : mate ? xpView(mate.xp ?? 0) : null;
   return (
     <div className="hs-head">
       <button type="button" className="hs-ava" disabled={person} onClick={() => onPick({ k: "ava" })} aria-label={t("hero.avatar")}>
-        {avatar ? <img src={avatar} alt="" /> : <span className="hs-initial">{me.name.slice(0, 1)}</span>}
+        {avatar ? <img src={avatar} alt="" /> : bust ? <span className="hs-bust" dangerouslySetInnerHTML={{ __html: bust }} /> : <span className="hs-initial">{me.name.slice(0, 1)}</span>}
         <span className="hs-lbl">{t("hero.avatar")}</span>
       </button>
       <button type="button" className="hs-mini" disabled={person} onClick={() => onPick({ k: "mini" })} aria-label={t("hero.mini")}>
@@ -134,7 +131,7 @@ function Head({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
           person && <div className="km-sub">{t("hero.seenOnly")}</div>
         )}
         {me.kind === "hero" && xp && <LevelTable rank={xp.rank} />}
-        <div className="hs-chips">{me.chips.map((c) => <span key={c.text} className={`hs-chip ${c.tone || ""}`}>{c.text}</span>)}</div>
+        <div className="hs-chips">{me.chips.map((c) => c.tone === "hurt" ? <button key={c.text} type="button" className="hs-chip hurt" onClick={() => onPick({ k: "wounds" })}>{c.text}</button> : <span key={c.text} className={`hs-chip ${c.tone || ""}`}>{c.text}</span>)}</div>
       </div>
     </div>
   );
@@ -145,7 +142,7 @@ function Head({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
 function Fame() {
   const t = useT();
   const g = useGame();
-  const f = fameView(g.st, currentLang());
+  const f = fameView(g.st, currentLang(), placeName);
   const span = f.next == null ? 1 : Math.max(1, f.next - f.from);
   const into = f.next == null ? 100 : Math.round((100 * Math.max(0, f.pts - f.from)) / span);
   const fx = (r: { k: string; v: string }) => t(`fame.fx.${r.k}`, { v: r.v });
@@ -197,7 +194,7 @@ function Titles({ me }: { me: Who }) {
   const t = useT();
   const g = useGame();
   const [open, setOpen] = useState(false);
-  const rows = titleRows(g.st, me.who, currentLang());
+  const rows = titleRows(g.st, me.who, currentLang(), placeName);
   // all of them behind one button, so the sheet stays short however many a hero earns
   return (
     <section className="hs-blk">
@@ -213,7 +210,7 @@ function Titles({ me }: { me: Who }) {
           <ul className="hs-titles">
             {rows.map((r) => (
               <li key={r.id}>
-                <b>{r.name}</b>
+                <b>{r.mark && <SheetIcon id={r.mark} size={18} />}{r.name}</b>
                 <small>{r.fx.map((f) => t(`title.fx.${f.k}`, { v: f.v })).join(" · ")}{r.against ? ` · ${t("title.fx.against")}` : ""}</small>
               </li>
             ))}
@@ -283,6 +280,7 @@ function Attributes({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
               <b className={a.bonus > 0 ? "up" : a.bonus < 0 ? "dn" : a.value === null ? "unknown" : ""}>{a.value === null ? "?" : a.value}</b>
               <span>{t(`hero.attr.${a.id}`)}</span>
             </span>
+            {a.wound > 0 && <span className="hs-wound" title={t("hero.wounds")}>−{a.wound}</span>}
             {free > 0 && a.base < L.RULES.sheet.attrMax && <span className="hs-plus" aria-hidden="true">+</span>}
           </button>
         ))}
@@ -297,7 +295,9 @@ function Numbers({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
   const d = derivedOf(g.st, me.who);
   const show = (v: number | null) => (me.kind === "person" ? "?" : v === null ? "—" : String(v));
   const rows: [string, string][] = [
-    ["hp", d.hp ? `${d.hp[0]}/${d.hp[1]}${d.fight ? ` · ${t("hero.inFight", { a: d.fight[0], b: d.fight[1] })}` : ""}` : show(null)],
+    // two counts, each under its own name: health on the map, the hero's alone, and vigour in a battle
+    ...(me.kind === "hero" ? [["hp", d.hp ? `${d.hp[0]}/${d.hp[1]}` : show(null)] as [string, string]] : []),
+    ["fight", ((v) => (v ? `${Math.max(0, Math.ceil(v[0]))}/${v[1]}` : show(null)))(me.kind === "hero" ? d.fight : d.hp)],
     ["morale", show(d.morale)],
     ["init", show(d.init)],
     ["armour", show(d.armour)],
@@ -308,7 +308,7 @@ function Numbers({ me, onPick }: { me: Who; onPick: (s: Sel) => void }) {
     <div className="hs-der">
       {rows.map(([id, v]) => (
         <button key={id} type="button" onClick={() => onPick({ k: "derived", id })}>
-          <SheetIcon id={id} size={26} />
+          <SheetIcon id={id === "fight" ? "hp" : id} size={26} />
           <span><b>{v}</b><small>{t(`hero.der.${id}`)}</small></span>
         </button>
       ))}
@@ -580,7 +580,7 @@ export function HeroView({ phone, onClose, person, section = "hero" }: { phone: 
 export function PersonWindow({ who, phone }: { who: string; phone: boolean }) {
   const t = useT();
   return (
-    <GameWindow label={`${t("hero.tab.sheet")}: ${personName(who)}`} className="hs-pop" onClose={closeSheetView}>
+    <GameWindow label={`${t("hero.tab.sheet")}: ${personName(who)}`} className="hs-pop wood" onClose={closeSheetView}>
       <HeroView phone={phone} person={who} onClose={closeSheetView} />
     </GameWindow>
   );

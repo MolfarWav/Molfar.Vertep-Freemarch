@@ -1,0 +1,112 @@
+{
+  "id": "the-dowsers-circles",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The dowser goes round and round", "uk": "Лозоходець ходить колами" },
+  "asker": { "en": "A farmer who hired a dowser", "uk": "Хазяїн, що найняв лозоходця" },
+  "trouble": {
+    "en": "I paid a dowser to find water for a new well. Three days now he has walked in circles round my yard with his forked stick, found nothing, and eaten at my table. Find out if he is a cheat. If he is, see him off.",
+    "uk": "Я заплатив лозоходцеві, щоб знайшов воду під нову криницю. Третій день він ходить колами по моєму двору зі своєю рогатиною, нічого не знайшов, а за столом у мене їсть. Дізнайтеся, чи він не шахрай. Як шахрай, то проженіть."
+  },
+  "truth": {
+    "en": "He found strong water on the first day, but just across the fence, under the field of the neighbour the farmer has not spoken to in years. He keeps circling and hopes the two make peace before he has to say it.",
+    "uk": "Добру воду він знайшов іще першого дня, тільки за тином, під полем сусіда, з яким хазяїн роками не розмовляє. Тож ходить колами й сподівається, що ті двоє помиряться раніше, ніж йому доведеться про це сказати."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "In the farmer's yard an old man with a forked hazel stick walks a slow ring, always the same one; the grass on it is trodden flat. The farmer stands by the cart with his arms folded. Each time the dowser passes the far fence, he walks a little faster, as if somebody there owed him money.",
+        "uk": "На хазяйському подвір'ї старий із ліщиновою рогатиною поволі ходить по колу, і щоразу по тому самому: трава там уже втоптана. Хазяїн стоїть біля воза, склавши руки. Щоразу, як лозоходець проходить повз дальній тин, він прискорює крок, наче там хтось винен йому грошей."
+      },
+      "options": [
+        {
+          "label": { "en": "Walk the ring behind him and watch the stick", "uk": "Пройти коло слідом і стежити за лозою" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "By the far fence the stick dips hard, and his knuckles go white holding it up. Across the fence lies a field with a newer, better house on it.", "uk": "Біля дальнього тину лоза різко хилиться донизу, і в старого аж біліють кісточки, так він її тримає. За тином поле, а на ньому новіша й багатша хата." },
+          "bad": { "en": "After the twentieth ring you are dizzy and the dowser is not. The farmer laughs for the first time in three days.", "uk": "Після двадцятого кола у вас паморочиться в голові, а в лозоходця ні. Хазяїн уперше за три дні сміється." }
+        },
+        {
+          "label": { "en": "Ask the farmer about the far fence", "uk": "Спитати хазяїна про дальній тин" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He spits. That field is his neighbour's, and they have not said a word to each other since a quarrel over a cow. A dead cow, long ago.", "uk": "Він спльовує. Те поле сусідове, і вони й словом не перекинулися відтоді, як посварилися через корову. Дохлу корову, ще бозна-коли." },
+          "bad": { "en": "He says the fence is none of your business, and he is paying for water, not for questions.", "uk": "Він каже, що тин вас не обходить, і платить він за воду, а не за розпитування." }
+        },
+        { "label": { "en": "Say water is not the guild's trade", "uk": "Сказати, що вода не гільдійська справа" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "Once he has started on his neighbour, the farmer cannot stop: the cow, the healer who came too late, who said what at whose wedding. Across the fence the neighbour is mending a rake that does not need it and hearing every word.",
+        "uk": "Раз почавши про сусіда, хазяїн уже не може спинитися: корова, коновал, що прийшов запізно, хто що кому сказав на чиєму весіллі. За тином сусід лагодить граблі, які того не потребують, і чує кожне слово."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the neighbour for his side of it", "uk": "Спитати сусіда, як воно було з його боку" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "His side is the same cow and the same wedding, told backwards. He ends by saying the farmer's well water always tasted of frogs.", "uk": "У нього та сама корова й те саме весілля, тільки навиворіт. А на кінець він каже, що в хазяїновій криниці вода завжди тхнула жабами." }
+        },
+        {
+          "label": { "en": "Get both old men to the fence at once", "uk": "Звести обох дідів біля тину" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "They stand either side of the fence and argue about the cow. Years of silence, and now neither will be the one to walk away.", "uk": "Вони стоять по два боки тину й сваряться про корову. Роками мовчали, а тепер жоден не хоче піти першим." },
+          "bad": { "en": "The neighbour turns his back, the farmer turns his, and both blame you for the bad air.", "uk": "Сусід обертається спиною, хазяїн своєю, і обидва винуватять вас, що повітря зіпсувалося." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The dowser stops for a drink from the farmer's old well, which is mostly mud. He drinks, makes a face, and says to nobody in particular that good water is close, very close, closer than some people would like.",
+        "uk": "Лозоходець зупиняється напитися зі старої хазяйської криниці, де здебільшого мул. П'є, кривиться й каже ні до кого, що добра вода близько, дуже близько, ближче, ніж декому хотілося б."
+      },
+      "options": [
+        {
+          "label": { "en": "Take the dowser aside and press him", "uk": "Відвести лозоходця вбік і натиснути" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "closed",
+          "good": { "en": "He gives in quickly, almost glad. Water, a strong vein, a stone's throw past the fence. He has not dared to say whose field it is under.", "uk": "Він здається швидко, ніби навіть радий. Вода є, добра жила, за кидок каменя від тину. Тільки сказати, під чиїм полем, він не наважився." },
+          "bad": { "en": "He clutches his stick and says the water is shy and will not come for shouting. Then he walks his ring twice as slowly.", "uk": "Він стискає рогатину й каже, що вода сором'язлива й на крик не йде. І ходить своє коло вдвічі повільніше." }
+        },
+        {
+          "label": { "en": "Look for the signs of water yourselves", "uk": "Самим пошукати прикмети води" },
+          "approach": "survival", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Rushes along the far fence, a patch of ground that never quite dries, midges dancing low. Water, all right, and on the wrong side of the fence.", "uk": "Очерет уздовж дальнього тину, латка землі, що ніяк не просихає, мошва танцює низько. Вода є, тільки не по тім боці тину." },
+          "bad": { "en": "You find a damp patch, dig a little, and strike the farmer's old cesspit. The smell follows you about.", "uk": "Ви знаходите вологу латку, трохи копаєте й натрапляєте на хазяїнову стару вигрібну яму. Дух іде за вами слідом." }
+        },
+        {
+          "label": { "en": "Pay the dowser off for an honest word", "uk": "Заплатити лозоходцеві за чесне слово" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He takes the coins, sighs, and points his stick over the fence. Then he points it at the farmer, and shrugs.", "uk": "Він бере монети, зітхає й показує рогатиною за тин. Потім показує нею на хазяїна й знизує плечима." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The dowser has stopped by the far fence, his stick dipping so hard toward the neighbour's field that it nearly pulls him over, and he will not walk any more. The farmer wants an answer now: water, or his money back. Across the fence the neighbour has come out to look, as if by chance, with a spade.",
+      "uk": "Лозоходець зупинився біля дальнього тину, лоза так тягне його до сусідового поля, що мало не валить з ніг, і ходити він більше не хоче. Хазяїн хоче відповіді негайно: або вода, або гроші назад. За тином, ніби випадково, вийшов глянути сусід, і з лопатою."
+    },
+    "options": [
+      { "label": { "en": "Broker one well on the line, for both", "uk": "Домовитися про одну криницю на межі, для обох" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Tell the farmer to dig deeper at home", "uk": "Порадити хазяїнові копати глибше в себе" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The two old men argue for an age about exactly where the line runs, which is the most they have talked in years. The well goes on it, a bucket for each side. The farmer pays the dowser, then you, and even sends a jug over the fence.",
+      "uk": "Двоє дідів довго сперечаються, де саме проходить межа, і це найдовша їхня розмова за багато років. Криницю копають просто на межі, по відру з кожного боку. Хазяїн платить лозоходцеві, тоді вам і навіть передає через тин глечик."
+    },
+    "part": {
+      "en": "In the end the farmer digs deeper in his own yard, on the dowser's word that a thin vein may run there too. He pays you a little, the dowser less, and the fence stays as silent as before.",
+      "uk": "Зрештою хазяїн копає глибше у власному дворі, бо лозоходець каже, що й там може бути тоненька жилка. Вам він платить трохи, лозоходцеві ще менше, а тин мовчить, як і мовчав."
+    },
+    "fail": {
+      "en": "The farmer hears only that the water is his neighbour's, calls the dowser a liar and you his helpers. The money stays in his purse, and the forked stick comes over the fence after you.",
+      "uk": "Хазяїн чує тільки те, що вода сусідова, обзиває лозоходця брехуном, а вас його поплічниками. Гроші лишаються в гаманці, а рогатина летить через тин вам услід."
+    },
+    "refused": {
+      "en": "The dowser goes on walking his ring. Behind you the farmer counts aloud what each turn of it is costing him.",
+      "uk": "Лозоходець ходить далі своїм колом. За спиною хазяїн уголос рахує, у скільки йому обходиться кожен оберт."
+    }
+  }
+}

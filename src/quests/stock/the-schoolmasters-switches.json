@@ -1,0 +1,81 @@
+{
+  "id": "the-schoolmasters-switches",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The switch that goes missing", "uk": "Різка, що зникає" },
+  "asker": { "en": "A schoolmaster with chalky sleeves", "uk": "Учитель із рукавами в крейді" },
+  "trouble": {
+    "en": "Every evening I cut a fresh switch and lay it on my desk, and every morning it is gone. I've turned out the children's pockets, I've spoken to their parents. Somebody in this village is laughing at me.",
+    "uk": "Щовечора я зрізаю свіжу різку й кладу на стіл, а вранці її вже нема. Я вивертав дітям кишені, говорив із батьками. Хтось у цьому селі з мене сміється."
+  },
+  "truth": {
+    "en": "His old mother takes the switches and burns them in her stove. She was beaten in this same school as a girl, and she will not have it done under her roof.",
+    "uk": "Різки забирає його стара мати й палить у своїй печі. Дівчинкою її били в цій самій школі, і під своїм дахом вона такого не допустить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "One room with benches, a stove and a desk. Behind the desk a door leads to the schoolmaster's own rooms, where his old mother lives. He shows you the bare desk and the fresh cut on the hazel by the gate. The children are out in the yard at their break, and the room smells of chalk and of something burnt.",
+        "uk": "Одна кімната з лавами, піччю й столом. За столом двері до вчителевих покоїв, де живе його стара мати. Він показує вам порожній стіл і свіжий зріз на ліщині біля хвіртки. Діти саме бігають надворі на перерві, а в кімнаті пахне крейдою та чимось паленим."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep watch on the desk through the night", "uk": "Чатувати біля столу всю ніч" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "In the grey before the children come, the house door opens, not the school one. Somebody small and slow takes the switch and goes back the same way. It is not a child's step.", "uk": "Сірим досвітком, ще до дітей, відчиняються двері з хати, а не шкільні. Хтось невеличкий і повільний бере різку й іде назад тим самим шляхом. Хода не дитяча." },
+          "bad": { "en": "You doze off on a bench. When you wake the switch is gone, and the schoolmaster is looking at you through the window.", "uk": "Ви задрімали на лаві. Коли прокидаєтеся, різки вже нема, а вчитель дивиться на вас крізь вікно." }
+        },
+        {
+          "label": { "en": "Ask the children who takes it", "uk": "Розпитати дітей, хто її бере" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The smallest girl says the switch goes “to the warm place”, and the others hush her so hard that she bursts into tears.", "uk": "Найменша дівчинка каже, що різка йде «туди, де тепло», і решта так на неї шикає, що вона аж плаче." },
+          "bad": { "en": "They stare at their feet. Later two mothers come round to ask why strangers are questioning their children.", "uk": "Вони дивляться собі під ноги. А згодом приходять дві матері й питають, чого це чужі люди допитують їхніх дітей." }
+        },
+        { "label": { "en": "Say that switches are his own business", "uk": "Сказати, що різки то його клопіт" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The old mother sits by her stove in the back room, knitting. It is warm there, and it smells of green wood burnt too fast. She offers you milk, asks whether her son has found his stick yet, and smiles at her needles.",
+        "uk": "Стара мати сидить біля своєї печі в задній кімнаті й плете. Тут тепло, і пахне сирим деревом, яке згоріло надто швидко. Вона пригощає вас молоком, питає, чи син уже знайшов свою палицю, і всміхається до спиць."
+      },
+      "options": [
+        {
+          "label": { "en": "Rake through the ashes in her stove", "uk": "Поворушити попіл у її печі" },
+          "approach": "scouting", "stake": "wound", "gives": "clue",
+          "good": { "en": "Among the ashes lie the charred ends of peeled hazel rods, a good handful of them. Nobody burns green hazel for the heat.", "uk": "У попелі лежать обгорілі кінчики обчищених ліщинових прутів, добра жменя. Сиру ліщину для тепла ніхто не палить." },
+          "bad": { "en": "The poker is hotter than it looks. The old woman tuts, wraps your fingers in a wet rag and moves your chair away from the stove.", "uk": "Кочерга гарячіша, ніж здається. Стара цмокає, обмотує вам пальці мокрою ганчіркою й відсуває ваш стілець від печі." }
+        },
+        {
+          "label": { "en": "Ask her what this school was like when she was small", "uk": "Спитати, якою була ця школа, коли вона була мала" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "In this very room, she says, and holds out her hands. The knuckles are crooked. “The old master liked hazel.” She says nothing about the switches now, and she doesn't need to.", "uk": "У цій самій кімнаті, каже вона, і простягає руки. Кісточки покручені. «Старий учитель любив ліщину». Про теперішні різки вона нічого не каже, та й не треба." }
+        },
+        {
+          "label": { "en": "Tell her you saw who came for the switch", "uk": "Сказати їй, що ви бачили, хто приходив по різку" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour", "needs": "lead",
+          "good": { "en": "She puts down her knitting. “Then you'll tell him,” she says, and it is not a question. “Good. I never could.”", "uk": "Вона відкладає плетиво. «То ви йому скажете», не питає, а стверджує вона. «От і добре. Я так і не змогла»." },
+          "bad": { "en": "She says her old legs could never manage the school door, and asks you to leave her to her knitting.", "uk": "Вона каже, що її старим ногам до шкільних дверей не дійти, і просить лишити її з плетивом." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The schoolmaster comes in with a new switch, freshly cut and peeled, and asks whether you have found his thief. His mother goes on knitting, rather faster. The children's voices are already in the yard.",
+      "uk": "Учитель заходить із новою різкою, щойно зрізаною й обчищеною, і питає, чи знайшли ви злодія. Мати далі плете, тільки швидше. Із подвір'я вже чути дитячі голоси."
+    },
+    "options": [
+      { "label": { "en": "Get him to sit down and hear his mother out", "uk": "Умовити його сісти й вислухати матір" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Tell him a magpie has taken a liking to hazel", "uk": "Сказати, що ліщину вподобала сорока" }, "kind": "safe" },
+      { "label": { "en": "Point at her and take his reward", "uk": "Показати на неї й забрати винагороду" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He sits on a child's bench, far too big for it, and listens. When she has done he looks at the switch in his hand for a long while, then puts it in her stove himself. He pays you, and the children come in to a desk with nothing on it but chalk.", "uk": "Він сідає на дитячу лаву, завелику для нього, і слухає. Коли вона договорює, він довго дивиться на різку в руці, а тоді сам кидає її в піч. Він вам платить, а діти заходять до школи, де на столі нічого, крім крейди." },
+    "part": { "en": "He nods, not quite convinced, says that from now on he'll lock the desk, and pays you a little. At the door his mother presses your hand and gives you a long look.", "uk": "Він киває, хоч і не надто переконаний, каже, що відтепер замикатиме стіл, і дає вам трохи грошей. На порозі мати міцно тисне вам руку й довго дивиться." },
+    "fail": { "en": "He hears only that his mother is a thief, and shouts it, and she shouts back. The children stand in the doorway with their mouths open, and you leave without your pay.", "uk": "Він чує тільки те, що мати злодійка, і кричить про це, а вона кричить у відповідь. Діти стоять у дверях, пороззявлявши роти, а ви йдете без плати." },
+    "dark": { "en": "He pays you in front of the parents and tells them the thief is found. His mother keeps knitting and does not look up as you pass. The next morning there are two switches on the desk.", "uk": "Він платить вам при батьках і оголошує, що злодія знайдено. Мати далі плете й не підводить очей, коли ви проходите. Наступного ранку на столі лежать уже дві різки." },
+    "refused": { "en": "He goes out to the hazel with his knife, and from the back room you hear the stove door creak open, ready.", "uk": "Він іде з ножем до ліщини, а із задньої кімнати чути, як рипнули дверцята печі, наготові." }
+  }
+}

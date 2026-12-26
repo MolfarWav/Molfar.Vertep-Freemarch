@@ -1,7 +1,8 @@
 // The Hero screen's view of a person (src/game/hero.ts): what it shows comes from the sheet, the kit and the battle's
 // figures, and every word it asks for by a computed key exists.
 import { describe, expect, test } from "bun:test";
-import { attrRows, bondsOf, derivedOf, figureOf, findItem, itemFacts, kindOf, perkTiles, personOf, skillRows } from "../src/game/hero";
+import { attrRows, bondsOf, derivedOf, figureOf, findItem, itemFacts, kindOf, perkTiles, personOf, skillRows, titleMark, titleRows } from "../src/game/hero";
+import icons from "../src/ui/art/sheet-icons.json";
 import { strings } from "../src/lib/strings";
 import * as B from "../src/shared/battle.js";
 import * as L from "../src/shared/land.js";
@@ -163,5 +164,26 @@ describe("map health grows the hero's health in a fight", () => {
     delete party.hpMax;
     const b: any = B.createBattle({ seed: "s", party, foe: { kind: "beasts", strength: 1, count: 1 } });
     expect(b.units.find((u: any) => u.who === "hero").per).toBe(start);
+  });
+});
+
+describe("the sheet's marks beside titles of the same meaning", () => {
+  test("a mark is a painted sheet icon, and a title with no such meaning has none", () => {
+    const at = (icons as any).icons as Record<string, number>;
+    for (const id of [...Object.keys(L.TITLES), "slayer:wolves", "dread:men"]) {
+      const m = titleMark(id);
+      if (m) expect(at[m]).toBeDefined();
+    }
+    expect(titleMark("oathkeeper")).toBe("mark_oathkeeper");
+    expect(titleMark("faithless")).toBe("mark_turncloak");
+    expect(titleMark("slayer:wolves")).toBe("mark_beast_slayer");
+    expect(titleMark("dread:men")).toBeUndefined();
+    expect(titleMark("chatterbox")).toBeUndefined();
+  });
+  test("the hero's title rows carry the mark", () => {
+    const { state: st } = L.newWorld({ seed: "marks", lang: "en" }) as any;
+    st.party.feats = { ev: { vowkept: Math.ceil(6 * L.RULES.titles.scale) } };
+    const rows = titleRows(st, "hero", "en");
+    expect(rows.find((r) => r.id === "oathkeeper")?.mark).toBe("mark_oathkeeper");
   });
 });

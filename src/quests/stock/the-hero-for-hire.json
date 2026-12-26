@@ -1,0 +1,139 @@
+{
+  "id": "the-hero-for-hire",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The hero they paid for", "uk": "Герой, за якого заплатили" },
+  "asker": { "en": "A reeve with a receipt", "uk": "Староста з розпискою" },
+  "trouble": {
+    "en": "The whole village scraped its purses to hire a famous name against the boar in the ravine. What came is an old drunk who sleeps in our inn. Is he the man from the songs or a cheat? Find out before the boar takes another garden.",
+    "uk": "Ми всім селом наскладали грошей, щоб найняти славетного вояка проти вепра в яру. А приїхав старий п'яничка, що спить у нашому шинку. Чи це той, що з пісень, чи шахрай? Дізнайтеся, поки вепр не переорав ще один город."
+  },
+  "truth": {
+    "en": "He is the famous man, grown old. His squire did most of the deeds and let him have the songs, and the squire, grey himself now, still follows him in secret and does the hard part.",
+    "uk": "Він і є той славетний, тільки постарів. Більшість подвигів звершив його зброєносець, а пісні віддав йому, і досі, сам уже сивий, потай ходить слідом і робить найважче."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The inn's back room: a grey man asleep with his boots on and a jug in his arms. His sword hangs on a nail, and the scabbard has gone rusty. The reeve says the boar from the ravine has torn up another garden, and the village wants to know whether to trust this man or throw him out.",
+        "uk": "Задня кімната шинку: сивий чоловік спить у чоботях, обійнявши глек. Меч висить на цвяху, піхви взялися іржею. Староста каже, що вепр із яру переорав ще один город, і село хоче знати, чи вірити цьому чоловікові, чи гнати його в шию."
+      },
+      "options": [
+        {
+          "label": { "en": "Look over his kit while he sleeps", "uk": "Роздивитися його спорядження, поки спить" },
+          "approach": "thievery", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The sword is old and dull. But his shirt is mended in small, careful stitches that are not his, and by the bed lies a fresh loaf he never bought. Somebody looks after him.", "uk": "Меч старий і тупий. Зате сорочку йому залатано дрібними, акуратними стібками, явно не його рукою, а біля ліжка лежить свіжа хлібина, якої він не купував. Хтось про нього дбає." },
+          "bad": { "en": "He opens one eye and asks whether you are buying or stealing. Then he goes back to sleep, holding the jug tighter.", "uk": "Він розплющує одне око й питає, купуєте ви чи крадете. Тоді знову засинає, тільки глек обіймає міцніше." }
+        },
+        {
+          "label": { "en": "Wake him and ask about his famous deeds", "uk": "Розбудити й розпитати про його подвиги" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "He tells them well, the way songs are told. Twice he says “he” instead of “I”, corrects himself, and drinks.", "uk": "Розповідає він гарно, як співають пісні. Двічі каже «він» замість «я», виправляється й п'є." },
+          "bad": { "en": "He tells them so loudly and for so long that the inn empties, and the reeve eyes you as though you'd paid him too.", "uk": "Він розповідає так гучно й так довго, що шинок порожніє, а староста дивиться на вас, наче це ви йому заплатили." }
+        },
+        { "label": { "en": "Tell the reeve the village bought what it bought", "uk": "Сказати старості, що село купило те, що купило" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Later, somebody takes bread from the inn's kitchen door: a lean figure in a hooded cloak with a bow on his back. The cook says he comes every day, takes only what he needs and leaves exactly the right coins on the step. She thinks he is a poacher, and a very polite one.",
+        "uk": "Згодом хтось бере хліб біля кухонних дверей шинку: худорлявий чоловік у плащі з каптуром, із луком за плечима. Кухарка каже, що він приходить щодня, бере тільки потрібне й лишає на порозі рівно стільки грошей, скільки слід. Вона гадає, що то браконьєр, і дуже чемний."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the hooded man", "uk": "Піти за чоловіком у каптурі" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "He goes straight to the edge of the ravine, to a camp with no fire, and sits down to watch the boar's trail, as he plainly has a hundred times before.", "uk": "Він іде просто на край яру, до табору без вогню, і сідає стежити за кабанячою стежкою, як той, хто робив це все життя." },
+          "bad": { "en": "At the edge of the trees he turns and waits until you feel foolish. Then he is simply not there.", "uk": "На узліссі він обертається й чекає, поки вам не стане ніяково. А тоді його просто нема." }
+        },
+        {
+          "label": { "en": "Ask the cook what else she knows of him", "uk": "Розпитати кухарку, що вона ще про нього знає" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Only that he always asks how “the old man” slept, and whether he has eaten anything that didn't come out of a jug.", "uk": "Тільки те, що він завжди питає, як спав «старий» і чи їв він щось, крім того, що в глеку." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "In the cold camp three sharpened stakes are laid out, and a spare bowstring is wound on a stick. The hooded man is as grey as the sleeper at the inn, and his hands are scarred the way only a spear shaft scars them. He has heard you, of course, and waits for you to speak first.",
+        "uk": "У таборі без вогню розкладено три загострені кілки, а на паличку намотано запасну тятиву. Чоловік у каптурі такий самий сивий, як той, що спить у шинку, а руки в нього в рубцях, які лишає тільки ратище. Він вас, звісно, почув і чекає, щоб ви заговорили першими."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him who he is to the old man", "uk": "Спитати, ким він доводиться старому" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "His squire, once. “I was the better spear, he was the better man for songs,” he says. “Songs feed you. Spears don't.” He has followed him ever since, at a distance.", "uk": "Колись був його зброєносцем. «Я краще володів списом, а він краще годився для пісень», каже він. «Пісні годують, списи ні». Відтоді й ходить за ним, на відстані." },
+          "bad": { "en": "He says he is a poacher, just as the cook thinks, and asks you to keep off his trail.", "uk": "Він каже, що браконьєр, як і думає кухарка, і просить не топтати йому стежку." }
+        },
+        {
+          "label": { "en": "Help him drive the stakes into the trail", "uk": "Допомогти йому вбити кілки на стежці" },
+          "approach": "survival", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "You work without talking, the way people work who know what a boar does to a careless leg. When the stakes are in he nods once, as to people he would stand beside.", "uk": "Ви працюєте мовчки, як ті, хто знає, що вепр робить із необачною ногою. Коли кілки вбито, він коротко киває, як тим, поруч із ким став би." },
+          "bad": { "en": "A stake slips and skins your palm. He binds it quickly and well, and sends you back to the village.", "uk": "Кілок вислизає й здирає вам шкіру на долоні. Він швидко й уміло її перев'язує і відсилає вас назад у село." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the end the old man wakes, drinks water for once and walks to the ravine with half the village behind him. At the first trees he stops and whistles twice. From the trees a whistle answers. He walks on as if nothing had happened.",
+        "uk": "Зрештою старий прокидається, уперше п'є воду замість вина й іде до яру, а за ним півсела. Біля перших дерев він спиняється й двічі свистить. З-поміж дерев йому відповідають свистом. Він іде далі, ніби нічого й не сталося."
+      },
+      "options": [
+        {
+          "label": { "en": "Go into the trees towards the answering whistle", "uk": "Піти поміж дерев на той свист" },
+          "approach": "scouting", "stake": "wound", "gives": "truth", "risks": "noticed",
+          "good": { "en": "You find a grey man with a bow, and he sees you a moment later than he would like. “His squire,” he says, as if naming a trade. “Still.”", "uk": "Ви знаходите сивого чоловіка з луком, а він помічає вас на мить пізніше, ніж хотів би. «Його зброєносець», каже він, наче називає ремесло. «Досі»." },
+          "bad": { "en": "Brambles and a ditch. You come out on the trail behind the old man, scratched all over, and the villagers think you were hiding.", "uk": "Ожина й рів. Ви виходите на стежку позаду старого, подряпані, а селяни думають, що ви ховалися." }
+        },
+        {
+          "label": { "en": "Walk beside the old man and keep him talking", "uk": "Іти поруч зі старим і не давати йому мовчати" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He talks about the boar's habits, sensibly and well. Then, quietly: “My legs are gone, not my head. Don't tell them that part.”", "uk": "Він розповідає про вепрові звички, тямущо й до ладу. А тоді тихо: «Ноги вже не ті, а голова ще та. Тільки їм не кажіть»." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boar's trail runs down into the ravine, churned and fresh. The old man has come down with his sword out, the villagers keep well back, and somewhere above the trail someone else moves along with you, quietly, the way good hunters move. The boar is close: you can smell it.",
+        "uk": "Кабаняча стежка спускається в яр, розрита й свіжа. Старий спустився сюди з оголеним мечем, селяни тримаються далеченько позаду, а десь над стежкою разом із вами тихо рухається ще хтось, як рухаються добрі мисливці. Вепр близько: аж чути його дух."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the ground for where it will break out", "uk": "Вгадати зі слідів, звідки він вирветься" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "It is lying up in the hazel at the bend and will come out from above, straight at the old man, because he smells of wine.", "uk": "Він залягає в ліщині на закруті й вийде згори, просто на старого, бо від того тхне вином." },
+          "bad": { "en": "The tracks cross and recross. You pick a side, and the grunt comes from the other.", "uk": "Сліди плутаються й перехрещуються. Ви обираєте один бік, а рохкання долинає з другого." }
+        },
+        {
+          "label": { "en": "Send the villagers back up the slope", "uk": "Відіслати селян назад угору" },
+          "approach": "leadership", "stake": "standing", "gives": "won", "risks": "rift",
+          "good": { "en": "They grumble and go. Now nobody will be underfoot, and nobody will see too much.", "uk": "Вони бурчать, але йдуть. Тепер ніхто не плутатиметься під ногами й ніхто не побачить зайвого." },
+          "bad": { "en": "Half go and half stay to watch, and those who stay argue loudly about whether they've been cheated.", "uk": "Половина йде, половина лишається дивитися, і ті, що лишилися, голосно сперечаються, чи їх ошукали." }
+        },
+        {
+          "label": { "en": "Signal the squire where to stand", "uk": "Подати зброєносцеві знак, де стати" },
+          "stake": "time", "gives": "inside", "needs": "truth",
+          "good": { "en": "A low whistle and a nod at the thicket. From above comes the faintest creak of a bow being drawn.", "uk": "Тихий свист і кивок на хащі. Згори долинає ледь чутний рип натягнутого лука." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The thicket bursts and the boar comes out, huge and fast, straight for the old man. He plants his feet and lifts his sword like a man in a song. Above the trail a bow creaks. Whatever happens in the next breath, the whole village will be singing it.",
+      "uk": "Хащі тріщать, і вепр вилітає, величезний і бистрий, просто на старого. Той розставляє ноги й підіймає меча, як у пісні. Над стежкою рипить лук. Хоч що станеться за мить, про це співатиме все село."
+    },
+    "options": [
+      { "label": { "en": "Close in beside the old man and finish it together", "uk": "Стати пліч-о-пліч зі старим і добити звіра разом" }, "kind": "risk", "approach": "tactics" },
+      { "label": { "en": "Keep back and leave the shot to the archer above", "uk": "Триматися позаду й лишити постріл лучникові згори" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The boar meets the old man's sword, your blows and an arrow all at once, and goes down. The old man sits on it, very pale, and says loudly that it was a joint effort. The hooded archer is gone before anyone turns round. The reeve pays you, and later the old man drinks to “him”, and nobody asks who.", "uk": "Вепр наражається водночас на меч старого, на ваші удари й на стрілу й падає. Старий сідає на нього, дуже блідий, і голосно каже, що то була спільна робота. Лучника в каптурі вже нема, ще ніхто й не обернувся. Староста вам платить, а згодом старий п'є за «нього», і ніхто не питає, за кого." },
+    "part": { "en": "An arrow from nowhere drops the boar a step short of the old man's sword. The village cheers him, and he lets them, glancing up at the trees. The reeve pays you less, since the hero did the work.", "uk": "Стріла нізвідки валить вепра за крок від меча старого. Село славить героя, і він не заперечує, тільки поглядає на дерева. Староста платить вам менше: роботу ж бо зробив герой." },
+    "fail": { "en": "The boar goes through all of you, the old man included, and away down the ravine. The old man is carried home with a gashed leg, the village wants its money back, and nobody pays you.", "uk": "Вепр проноситься крізь вас усіх, і крізь старого теж, і зникає в яру. Старого несуть додому з розпоротою ногою, село вимагає гроші назад, а вам ніхто не платить." },
+    "refused": { "en": "The reeve sighs and goes to wake the old man himself. From the ravine comes a grunt that sounds a lot like laughter.", "uk": "Староста зітхає й іде будити старого сам. З яру долинає рохкання, дуже схоже на сміх." }
+  }
+}

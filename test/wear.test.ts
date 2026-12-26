@@ -80,6 +80,24 @@ describe("wear", () => {
     L.wearKits(st, [], "yesbut");
     expect(L.conditionOf(f.fighter.kit.worn.armour)).toBe(was);
   });
+  test("before a fight the broken worn pieces of the hero and the companions with the party are named", () => {
+    const { st } = town();
+    expect(L.brokenWorn(st, "en")).toEqual([]);
+    st.party.kit.worn.armour = { id: "a1", base: "mail", q: 1, known: true, hp: 0 };
+    st.party.kit.worn.helmet = { id: "h1", base: "helmet", q: 1, known: true, hp: 12 }; // worn, not broken
+    const f = st.fighters[0];
+    f.fighter.kit = L.emptyKit();
+    f.fighter.kit.worn.weapon = { id: "w1", base: "spear", q: 1, known: false, hp: 0 };
+    st.party.mates = [{ who: "c1", id: f.id, terms: "member", w: 1, hp: 1, away: null }];
+    const en = L.brokenWorn(st, "en");
+    expect(en.map((x: any) => [x.who, x.slot])).toEqual([["hero", "armour"], [f.id, "weapon"]]);
+    expect(en[0].name).toBe(L.itemTitle("mail", 1, "en"));
+    expect(en[1].name.startsWith("gear (")).toBe(true); // a piece not yet known is not named
+    expect(L.brokenWorn(st, "uk")[1].name.startsWith("спорядження (")).toBe(true);
+    // a companion away does not stand in the fight
+    st.party.mates[0].away = { until: st.clock.t + 1440 };
+    expect(L.brokenWorn(st, "en").map((x: any) => x.who)).toEqual(["hero"]);
+  });
   test("a snapshot keeps the condition, clamps it, and old items stay whole", () => {
     const { st } = town();
     const raw = JSON.parse(JSON.stringify(st.party.kit));

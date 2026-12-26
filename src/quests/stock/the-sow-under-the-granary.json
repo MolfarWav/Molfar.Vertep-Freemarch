@@ -1,0 +1,90 @@
+{
+  "id": "the-sow-under-the-granary",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "The sow who will not come out", "uk": "Льоха, що не хоче вилазити" },
+  "asker": { "en": "A farmer with a bitten boot", "uk": "Хазяїн із покусаним чоботом" },
+  "trouble": {
+    "en": "My best sow has crawled under the granary and will not come out. She bit my lad, she bit the dog, she bit my boot. The buyer comes for her today and has paid half already. You look like people who do not mind teeth.",
+    "uk": "Моя найкраща льоха залізла під комору й не вилазить. Покусала хлопця, покусала собаку, покусала мені чобіт. Сьогодні по неї приїде покупець, а половину він уже заплатив. Ви схожі на людей, які не бояться зубів."
+  },
+  "truth": {
+    "en": "She is farrowing under there, and dragging her out now would kill the litter. His old mother knows and has told him twice. He will not hear it from her, because she has been right about everything all year.",
+    "uk": "Вона там пороситься, і якщо витягти її зараз, поросята загинуть. Стара мати хазяїна це знає й казала йому двічі. Та від неї він слухати не хоче, бо цілий рік вона в усьому мала рацію."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The granary stands on stout posts, a crawl's height above the ground, and in the dark under it lies a huge spotted sow, grunting. The farmer's lad nurses a bandaged hand, the dog sulks by the well. On the bench the farmer's old mother shells dry beans and says something. “Not now, mother,” says the farmer.",
+        "uk": "Комора стоїть на товстих стовпах, якраз так, щоб пролізти рачки, а в темряві під нею лежить здоровенна плямиста льоха й рохкає. Хазяйський хлопець колисає перев'язану руку, собака дметься біля криниці. На лаві стара мати хазяїна лущить сухі боби й щось каже. «Не тепер, мамо», відказує хазяїн."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl under the granary for a look", "uk": "Залізти під комору й подивитися" },
+          "approach": "taming", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "She has dragged straw down through the gaps in the floor and made a deep nest. She is not angry. She is busy, and breathing hard, and she wants you gone.", "uk": "Вона понастягувала соломи крізь шпари в підлозі й намостила собі глибоке гніздо. Вона не зла. Вона зайнята, важко дихає й хоче, щоб ви забиралися." },
+          "bad": { "en": "She lunges, and you leave backwards and fast, with a bruised shin and a fine set of tooth marks on your boot to match the farmer's.", "uk": "Вона кидається, і ви вилазите задом і дуже швидко, із синцем на гомілці й гарним відбитком зубів на чоботі, точнісінько як у хазяїна." }
+        },
+        {
+          "label": { "en": "Sit by the old woman and ask her", "uk": "Підсісти до старої й спитати її" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "“She is making a bed, any fool can see it,” she says, and splits a pod. “And any fool could hear it, if he listened to his mother.” She does not look at her son.", "uk": "«Вона ж кубло моститься, це й дурень бачить», каже стара й розлущує стручок. «І дурень би почув, якби матір слухав». На сина вона не дивиться." }
+        },
+        { "label": { "en": "Wish the farmer luck with his sow", "uk": "Побажати хазяїнові щастя з його льохою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The buyer will be here by evening, says the farmer, and he has spent the half already, on a roof. He fetches a rope and a pole. Then from under the granary comes a thin, high squeal, and another. “There, she has eaten something,” says the farmer. His mother snorts.",
+        "uk": "Покупець приїде надвечір, каже хазяїн, а половину він уже витратив, на дах. Він приносить мотузку й жердину. І тут із-під комори долинає тонкий, пронизливий вереск, а за ним ще один. «Ось бачите, з'їла щось», каже хазяїн. Мати пирхає."
+      },
+      "options": [
+        {
+          "label": { "en": "Crawl under the granary and help her", "uk": "Залізти під комору й допомогти їй" },
+          "approach": "healing", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "You clear the straw from one wet little snout, then another. Seven of them, then eight. She lets you work and only watches you with one small eye.", "uk": "Ви очищаєте від соломи один мокрий п'ятачок, тоді другий. Семеро, восьмеро. Льоха дає вам поратися й тільки стежить за вами маленьким оком." },
+          "bad": { "en": "She will not have you near, and you crawl out with your elbows scraped raw. Under there the squealing goes on without you.", "uk": "Близько вона вас не підпускає, і ви вилазите з обдертими ліктями. Там, унизу, вереск триває й без вас." }
+        },
+        {
+          "label": { "en": "Make the farmer look for himself", "uk": "Змусити хазяїна глянути самому" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He goes under on his belly and comes out grey with dust and very quiet. “Why did you not say?” he asks his mother. “I did,” she says. “Twice.”", "uk": "Він лізе на череві й вилазить сірий від пилу й від того, що побачив. «Чого ж ви не казали?» питає він матір. «Казала», відповідає вона. «Двічі»." },
+          "bad": { "en": "He says he did not hire you to give him orders on his own farm, and goes off to sharpen the end of the pole.", "uk": "Він каже, що не наймав вас, щоб ви ним командували в його ж господарстві, і йде загострювати кінець жердини." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "A cart stops at the gate and the buyer climbs down, a breeder from the next village with a stick and no patience. Under the granary the sow lies on her side with a row of piglets at her belly, and anyone who bends down can see them. The farmer looks at you. His mother looks at the farmer.",
+      "uk": "Біля воріт спиняється віз, і з нього злазить покупець, свинар із сусіднього села, з палицею й без жодного терпцю. Під коморою на боці лежить льоха, при череві в неї рядок поросят, і кожен, хто нахилиться, їх побачить. Хазяїн дивиться на вас. Мати дивиться на хазяїна."
+    },
+    "options": [
+      { "label": { "en": "Sell the buyer the sow and the litter, later", "uk": "Продати покупцеві льоху з приплодом, тільки згодом" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Send the buyer home on the farmer's promise", "uk": "Відправити покупця додому під хазяйське слово" }, "kind": "safe" },
+      { "label": { "en": "Haul her out for the buyer anyway", "uk": "Таки витягти її для покупця" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The breeder goes down on his knees, counts, and comes up beaming. He will take the sow when the litter is weaned, and two piglets for his waiting, and he calls the deal a better one than he came for. The farmer pays you. His mother says nothing at all, which he finds worse than anything.",
+      "uk": "Свинар стає навколішки, лічить і підводиться сяючи. Він забере льоху, коли поросят відлучать, і ще двох поросят за чекання, і каже, що це вигідніше, ніж він приїхав купувати. Хазяїн вам платить. Мати не каже нічого, і для нього це найгірше."
+    },
+    "part": {
+      "en": "The buyer drives off grumbling with a promise and the farmer's best ham as a pledge. The sow keeps her litter. The farmer finds you a few coins, and for the first time this year asks his mother what she thinks.",
+      "uk": "Покупець їде, бурчачи, з обіцянкою й найкращим хазяйським окостом у заставу. Льоха лишається з поросятами. Хазяїн знаходить для вас кілька монет і вперше за рік питає матір, що вона про це думає."
+    },
+    "fail": {
+      "en": "The breeder hears “later” and wants his half back at once, and the half is a roof by now. The two of them shout across the gate until the cart leaves. Nobody pays you. Under the granary the piglets drink and do not care.",
+      "uk": "Почувши «згодом», свинар вимагає половину назад негайно, а половина вже давно стала дахом. Вони кричать один на одного через ворота, доки віз не від'їжджає. Вам ніхто не платить. Під коморою поросята ссуть, і їм до того байдуже."
+    },
+    "dark": {
+      "en": "With a rope and a sack over her head you drag her out and up onto the cart. The buyer pays, the farmer pays you. Under the granary the squealing goes thin. The old woman puts down her beans and goes into the house, and shuts the door.",
+      "uk": "Накинувши їй на голову мішок, ви мотузкою витягаєте льоху й закочуєте на віз. Покупець платить, хазяїн платить вам. Під коморою вереск слабне. Стара відкладає боби, йде до хати й зачиняє за собою двері."
+    },
+    "refused": {
+      "en": "As you leave, the farmer and his lad are going at the granary with the pole from both sides. On the bench the old woman goes on shelling beans.",
+      "uk": "Коли ви йдете, хазяїн із хлопцем уже штрикають під комору жердиною з обох боків. На лаві стара й далі лущить боби."
+    }
+  }
+}

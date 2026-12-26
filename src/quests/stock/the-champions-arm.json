@@ -1,0 +1,171 @@
+{
+  "id": "the-champions-arm",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The champion's arm", "uk": "Рука чемпіона" },
+  "asker": { "en": "The champion's old trainer", "uk": "Старий борець, що вчив чемпіона" },
+  "trouble": {
+    "en": "Every few years our two villages wrestle for the common meadow, and the bout is in three days. Our champion has broken his arm. I need a wrestler, or a reason to put it off, or a miracle. The guild has the first two, I hope.",
+    "uk": "Що кілька років наші два села борються за спільний луг, і до поєдинку три дні. А наш чемпіон зламав руку. Мені потрібен борець, або причина відкласти бій, або диво. Перші два, сподіваюся, у гільдії знайдуться."
+  },
+  "truth": {
+    "en": "The arm is sound. The other village's reeve paid the champion to lose, and he took the money for his sick mother. Then he found he could not lose on purpose, so he bound up the arm instead.",
+    "uk": "Рука ціла. Війт сусіднього села заплатив чемпіонові, щоб той програв, і він узяв гроші на лікування хворої матері. А потім зрозумів, що навмисне програти не зможе, і замотав руку в лубки."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The champion sits on a bench in his yard, his right arm in a sling and splinted from wrist to elbow, looking as sorry as a very big man can. His old trainer tells the matter again: the bout for the meadow is in three days, the other side has a fresh young wrestler, and nobody else here could stand against him for a count of three.",
+        "uk": "Чемпіон сидить на лаві у дворі, права рука на перев'язі, у лубках від зап'ястя до ліктя, і вигляд у нього такий нещасний, який тільки може мати дуже великий чоловік. Старий борець ще раз пояснює справу: до бою за луг три дні, у сусідів новий молодий борець, а більше тут ніхто не встоїть проти нього й поки порахують до трьох."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the arm", "uk": "Оглянути руку" },
+          "approach": "healing", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The splint is good work, and so is the bandage. But when you press the elbow he forgets to wince, and then remembers, a little late.", "uk": "Лубки зроблені добре, і пов'язка теж. Але коли ви натискаєте на лікоть, він забуває скривитися, а тоді згадує, трохи запізно." },
+          "bad": { "en": "He roars at your first touch, and the trainer pulls you away and apologises to the arm.", "uk": "Від першого ж дотику він реве, і старий відтягає вас та перепрошує руку." }
+        },
+        {
+          "label": { "en": "Ask how it broke and who set it", "uk": "Спитати, як зламав і хто складав" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Fell off the hayloft, he says, and set it himself. The trainer frowns: the bonesetter lives two doors down and has heard nothing of it.", "uk": "Упав із сінника, каже, і склав сам. Старий хмуриться: костоправ живе через дві хати й нічого про це не чув." }
+        },
+        { "label": { "en": "Say the meadow is a quarrel between villages, not yours", "uk": "Сказати, що луг то сварка сіл, а не ваша" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "suspected",
+      "scene": {
+        "en": "The champion's friends, three broad lads, walk you to the gate and remark how long and pleasant the road is from here. The trainer apologises for them, but not very hard.",
+        "uk": "Друзі чемпіона, троє кремезних хлопців, проводжають вас до хвіртки й зауважують, яка звідси довга й приємна дорога. Старий за них перепрошує, але не надто старанно."
+      },
+      "options": [
+        {
+          "label": { "en": "Stand your ground at the gate", "uk": "Не зрушити з місця біля хвіртки" },
+          "approach": "intimidation", "stake": "wound", "gives": "honest", "risks": "shaken",
+          "good": { "en": "They look at one another and decide it isn't worth it. One mutters that their friend hasn't been himself lately, and then they all go quiet.", "uk": "Вони перезираються й вирішують, що воно того не варте. Один бурмоче, що їхній товариш останнім часом сам не свій, і всі замовкають." },
+          "bad": { "en": "Three pairs of hands are quicker than one argument. You land in the nettles by the fence.", "uk": "Три пари рук швидші за будь-яку суперечку. Ви опиняєтеся в кропиві під тином." }
+        },
+        {
+          "label": { "en": "Wrestle the biggest of them, for fun", "uk": "Позмагатися з найбільшим, задля розваги" },
+          "approach": "tactics", "stake": "wound", "gives": "won", "risks": "tired",
+          "good": { "en": "You go down twice and put him down once, on the third bout, by a trick. The others laugh and slap your backs. Strangers who wrestle are not quite strangers.", "uk": "Двічі ви падаєте, а на третій раз кладете його хитрим прийомом. Решта регоче й ляскає вас по спинах. Чужі, що вміють боротися, вже не зовсім чужі." },
+          "bad": { "en": "He puts you down three times, gently, as one would a sack of flour, and asks whether you have had enough.", "uk": "Він тричі кладе вас на землю, дбайливо, як мішок борошна, і питає, чи вам досить." }
+        },
+        {
+          "label": { "en": "Stand them a round at the tavern", "uk": "Пригостити їх у корчмі" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Over a mug they admit they don't like it either. Their friend broke nothing, they'd almost swear to it, but he won't say a word to them.", "uk": "За кухлем вони зізнаються, що їм це теж не до вподоби. Нічого їхній товариш не ламав, вони б майже присягнули, але він їм і слова не каже." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "The trainer walks you round the common meadow: the best grass for half a day's walk, and a judging post in the middle with the old rule cut into it. By that rule, he says, a village that sends nobody gives up its claim, and the other side's reeve knows the rule by heart.",
+        "uk": "Старий водить вас довкола спільного лугу: найкраща трава на пів дня ходу, а посередині суддівський стовп, на якому вирізано давнє правило. За тим правилом, каже він, село, яке нікого не виставить, утрачає право, і війт сусідів знає це правило напам'ять."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the whole rule on the post", "uk": "Прочитати на стовпі все правило" },
+          "approach": "lore", "stake": "time", "gives": "opened", "risks": "tired",
+          "good": { "en": "Below the part everyone knows: the judge may put a bout off once, if a wrestler is truly hurt and somebody swears to it.", "uk": "Нижче від того, що всі знають: суддя може раз відкласти бій, якщо борця справді покалічено і хтось у тому присягне." },
+          "bad": { "en": "The letters are old and the moss is young. You make out “village”, “meadow” and something that might be “goat”.", "uk": "Літери старі, а мох молодий. Ви розбираєте «село», «луг» і щось схоже на «козу»." }
+        },
+        {
+          "label": { "en": "Ask the trainer whom else he could send", "uk": "Спитати старого, кого ще він міг би виставити" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "Nobody, he says, and then, ashamed: himself, at his age. You like him for saying it.", "uk": "Нікого, каже він, а тоді, засоромившись: хіба себе, у його літа. І за це він вам одразу до вподоби." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the far edge of the meadow the other village's wrestler warms up where everyone can see: a young ox of a man. Their reeve, a dry fellow with a purse on a chain, strolls over to say how sorry he is about the arm. He heard about it, he says, almost before it happened.",
+        "uk": "На дальньому краю лугу сусідський борець розминається так, щоб усі бачили: молодий бичок, а не чоловік. Їхній війт, сухенький чоловічок із гаманцем на ланцюжку, підходить сказати, як йому шкода руки. Він про неї почув, каже, мало не раніше, ніж це сталося."
+      },
+      "options": [
+        {
+          "label": { "en": "Size up their wrestler", "uk": "Придивитися до їхнього борця" },
+          "approach": "tactics", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "Strong, and slow to turn to his left. A clever man half his weight could put him down, if he knew.", "uk": "Сильний, але повільно повертається ліворуч. Спритний чоловік удвічі легший міг би його покласти, якби знав." },
+          "bad": { "en": "You stare so hard that he notices, flexes for your benefit, and the crowd laughs at your faces.", "uk": "Ви так витріщаєтеся, що він помічає, напинає м'язи спеціально для вас, і всі навколо сміються з ваших облич." }
+        },
+        {
+          "label": { "en": "Drink with their reeve", "uk": "Випити з їхнім війтом" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "Two mugs in, he boasts that some bouts are won before they start, and that coins come cheaper than meadows. Then he looks into his mug and stops.", "uk": "Після другого кухля він хвалиться, що деякі бої виграють іще до початку і що гроші дешевші за луки. Тоді зазирає в кухоль і замовкає." },
+          "bad": { "en": "He drinks yours as well as his own and tells you nothing at all, very cheerfully.", "uk": "Він випиває і свій кухоль, і ваш, і дуже весело нічого вам не розповідає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The champion's mother lives behind the smithy, and she is ill: a dry cough through the shutters, and the healer's boy runs to her door twice while you watch. On her line hangs a new blanket of good wool, far too good for this street.",
+        "uk": "Мати чемпіона живе за кузнею, і вона хвора: крізь віконниці чути сухий кашель, а знахарів хлопчина за той час, що ви дивитеся, двічі прибігає до її дверей. На мотузку в неї висить нова ковдра з доброї вовни, як на цю вулицю, то занадто добра."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the mother how she pays the healer", "uk": "Спитати матір, чим вона платить знахареві" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "Her son pays, she says proudly: he has come into money. She doesn't know from where. She doesn't ask, it makes him cross.", "uk": "Син платить, каже вона з гордістю: розжився грошима. Звідки, вона не знає. І не питає, бо він сердиться." },
+          "bad": { "en": "She coughs, says her son's money is nobody's business, and coughs at you through the shutter until you leave.", "uk": "Вона кашляє, каже, що синові гроші нікого не обходять, і кашляє на вас крізь віконницю, поки ви не підете." }
+        },
+        {
+          "label": { "en": "Help the healer's boy carry his basket", "uk": "Допомогти знахаревому хлопцеві з кошиком" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "On the way he chatters: the reeve from across the meadow paid for the first visit himself, and the champion for every one since.", "uk": "Дорогою він теревенить: за перший візит заплатив сам війт із-за лугу, а за всі наступні вже чемпіон." }
+        },
+        {
+          "label": { "en": "Follow the reeve when he passes her house", "uk": "Піти за війтом, коли він ітиме повз її хату" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed", "needs": "lead",
+          "good": { "en": "He doesn't stop at her door. He goes on to the champion's yard: a word over the fence, a purse passed across it, and he walks off whistling.", "uk": "Біля її дверей він не спиняється, а йде далі, до чемпіонового двору: слово через тин, гаманець через тин, і він іде собі, насвистуючи." },
+          "bad": { "en": "He turns at the smithy and greets you very warmly by the doorpost, as if you were old friends. Then he goes home the long way.", "uk": "Біля кузні він обертається й дуже тепло вітається з вами, наче ви давні друзі. А тоді йде додому кружною дорогою." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the eve of the bout the champion sits alone by the trough, soaking the arm that may or may not need it. The trainer has given up and gone to drink. Whatever is going to be done has to be done tonight.",
+        "uk": "Напередодні бою чемпіон сидить сам біля корита й мочить у воді руку, якій це, може, й не треба. Старий махнув рукою й пішов пити. Що б не робити, робити треба цього вечора."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell the champion what you know", "uk": "Сказати чемпіонові, що ви знаєте" },
+          "stake": "time", "gives": "honest", "needs": "truth",
+          "good": { "en": "He doesn't deny it. He took the money for his mother, then found he couldn't lose on purpose, not in front of everyone. So he broke his arm instead, with a bandage.", "uk": "Він не заперечує. Узяв гроші заради матері, а потім зрозумів, що навмисне програти не зможе, тільки не при всіх. Тож зламав руку, пов'язкою." }
+        },
+        {
+          "label": { "en": "Teach a village lad a trick or two", "uk": "Навчити сільського хлопця кількох прийомів" },
+          "approach": "leadership", "stake": "wound", "gives": "ally", "risks": "tired",
+          "good": { "en": "One lad, quick and not too proud, has the best of them by the end of the evening and grins. The champion watches from the trough and stops pretending not to.", "uk": "Один хлопець, моторний і не надто гордий, до кінця вечора опановує найкращий із них і шкірить зуби. Чемпіон дивиться з-біля корита й більше не вдає, що не дивиться." },
+          "bad": { "en": "The lad learns to fall very well, and so do you, several times. That is all anybody learns.", "uk": "Хлопець дуже добре навчився падати, і ви теж, кілька разів. Більше ніхто нічого не навчився." }
+        },
+        {
+          "label": { "en": "Ask the judge to put the bout off", "uk": "Попросити суддю відкласти бій" },
+          "approach": "lore", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "The judge says a delay needs an oath that the champion is hurt, and looks at you to see who will swear it. Nobody hurries.", "uk": "Суддя каже, що для відкладення треба присягти, що чемпіон покалічений, і дивиться на вас: хто присягатиме. Ніхто не поспішає." },
+          "bad": { "en": "The judge turns out to be the other reeve's cousin and finds the request very funny.", "uk": "Суддя виявляється двоюрідним братом сусідського війта, і йому це прохання дуже смішне." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The meadow is full: both villages, the judge at his post, the reeve with his purse, the young ox pulling off his shirt. The champion stands at the edge in his sling. For the second time the judge asks who wrestles for this side.",
+      "uk": "На лузі повно людей: обидва села, суддя біля стовпа, війт із гаманцем, молодий бичок стягує сорочку. Чемпіон стоїть скраю зі своєю перев'яззю. Суддя вдруге питає, хто бореться за цей бік."
+    },
+    "options": [
+      { "label": { "en": "Get the champion out of the sling and into the ring", "uk": "Витягти чемпіона з перев'язі й вивести в коло" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Talk the judge into splitting the meadow this time", "uk": "Умовити суддю цього разу поділити луг" }, "kind": "safe" },
+      { "label": { "en": "Tell the reeve what you know, and take his coins to keep it", "uk": "Сказати війтові, що ви знаєте, і взяти гроші за мовчанку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The champion pulls off the sling in front of everyone, throws the reeve what is left of his money, and wrestles. It takes a long time and both men end up in the trough, but the meadow stays at home. The trainer pays you out of the village chest, crying a little, which he blames on the dust.", "uk": "Чемпіон при всіх зриває перев'язь, кидає війтові те, що лишилося від його грошей, і виходить на бій. Борються довго, обидва опиняються в кориті, але луг лишається вдома. Старий платить вам із громадської скрині й трохи плаче, а каже, що то від пилу." },
+    "part": { "en": "This time the meadow is shared, by the judge's word: each village mows its half. Nobody is pleased and nobody is shamed. The trainer pays you part of what he promised.", "uk": "Цього разу луг ділять, за словом судді: кожне село косить свою половину. Ніхто не радий, але й ніхто не осоромлений. Старий платить вам частину обіцяного." },
+    "fail": { "en": "The champion can't bring himself to do it. The sling stays on, nobody steps into the ring, and the meadow goes across by the old rule. The reeve's purse stays where it is, and the trainer pays nothing for talk.", "uk": "Чемпіон так і не наважується. Перев'язь лишається на руці, у коло ніхто не виходить, і луг за давнім правилом переходить до сусідів. Війтів гаманець лишається там, де був, а старий за балачки не платить нічого." },
+    "dark": { "en": "The reeve pays you to keep quiet, and pays well. The champion stands at the edge in his sling while the meadow goes to the other village. In both villages people wonder aloud for a long time what the strangers were paid for.", "uk": "Війт платить вам за мовчанку, і платить щедро. Чемпіон стоїть скраю з перев'яззю, а луг відходить сусідам. І в одному селі, і в другому ще довго вголос гадають, за що ж то заплатили чужинцям." },
+    "refused": { "en": "Behind you the trainer is already measuring the village boys by their shoulders and finding none of them broad enough.", "uk": "За вашою спиною старий уже міряє сільських хлопців за плечима й жодного не знаходить достатньо широкого." }
+  }
+}

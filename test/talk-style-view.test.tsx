@@ -20,7 +20,7 @@ describe("the talk style editor", () => {
   });
   test("the simple tab draws the variables as buttons, the default picks pressed", () => {
     const html = renderToStaticMarkup(<TalkStyle initial={presets} />);
-    expect(html).toContain("Talk style");
+    expect(html).toContain("Preset");
     expect(html).toContain("Freemarch Souls · stock");
     expect(html).toMatch(/aria-pressed="true"[^>]*>Medium</);
     expect(html).toContain("Temperature");

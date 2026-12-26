@@ -87,6 +87,7 @@ describe("promises", () => {
     expect((L.meetVow(st, id) as any).events[0].k).toBe("vowkept");
     expect(p.bond.trust).toBeGreaterThan(trust);
     expect(L.vowOf(st, id)).toBeNull();
+    expect(st.party.feats?.ev?.vowkept).toBe(1); // counted for the hero's titles
   });
   test("a sum and a thing are handed over, and only when they are there", () => {
     const { st, id } = town();

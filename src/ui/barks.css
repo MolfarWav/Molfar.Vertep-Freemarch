@@ -6,17 +6,17 @@
 }
 .km-bark {
   --mate: var(--cta);
-  display: flex; align-items: flex-start; gap: 10px; padding: 8px 14px 10px 8px; border-radius: 18px 18px 18px 5px; font-size: 13.5px; line-height: 1.35; color: #f3e6c6;
+  display: flex; align-items: flex-start; gap: 10px; padding: 8px 14px 10px 8px; border-radius: 12px 12px 12px 8px; font-size: var(--fs-m); line-height: 1.35; color: #f3e6c6;
   background: linear-gradient(180deg, rgba(56, 41, 28, 0.96), rgba(30, 21, 14, 0.96)); border: 1px solid color-mix(in srgb, var(--mate) 50%, rgba(232, 182, 90, 0.2));
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 232, 184, 0.12); text-shadow: 0 1px 2px #000a;
   animation: km-bark-in 180ms ease-out, km-bark-out 450ms ease-in calc(var(--life, 5000ms) - 450ms) forwards;
 }
 /* the avatar is the companion's face as in the ring on top of the map (the picture the player gave, else the initial), ringed in their hue */
 .km-bark-ava { flex: none; width: 40px; height: 40px; padding: 2px; border-radius: 50%; background: var(--mate); box-shadow: 0 0 0 2px rgba(20, 14, 9, 0.9), 0 2px 5px rgba(0, 0, 0, 0.55); }
-.km-bark-ava .km-face { font-size: 17px; text-shadow: none; }
+.km-bark-ava .km-face { font-size: var(--fs-l); text-shadow: none; }
 .km-bark-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding-top: 1px; }
 .km-bark-body > span { overflow-wrap: anywhere; }
-.km-bark strong { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.03em; color: color-mix(in srgb, var(--mate) 78%, #fff); }
+.km-bark strong { display: block; font-size: var(--fs-s); font-weight: 700; letter-spacing: 0.03em; color: color-mix(in srgb, var(--mate) 78%, #fff); }
 .km-mate-c1 { --mate: var(--h-guild, #fbbf24); }
 .km-mate-c2 { --mate: var(--h-people, #a78bfa); }
 .km-mate-c3 { --mate: var(--h-map, #34d399); }
@@ -26,27 +26,27 @@
    barks' bubbles; gains green, losses red, growth (levels, skills, perks, titles, fame) gold */
 .km-haulstack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
 .km-haul {
-  display: flex; flex-direction: column; gap: 3px; min-width: 150px; padding: 7px 12px 8px 8px; border-radius: 8px; font-size: 13px; line-height: 1.3; color: #f3e6c6;
+  display: flex; flex-direction: column; gap: 3px; min-width: 150px; padding: 7px 12px 8px 8px; border-radius: 8px; font-size: var(--fs-m); line-height: 1.3; color: #f3e6c6;
   background: linear-gradient(180deg, rgba(48, 36, 22, 0.96), rgba(26, 19, 12, 0.96)); border: 1px solid rgba(232, 182, 90, 0.35);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 232, 184, 0.12); text-shadow: 0 1px 2px #000a;
   animation: km-bark-in 180ms ease-out, km-bark-out 450ms ease-in calc(var(--life, 5000ms) - 450ms) forwards;
 }
 .km-haul-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.km-haul-ico { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 6px; background: rgba(255, 232, 184, 0.08); color: #e8b65a; overflow: hidden; }
+.km-haul-ico { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: rgba(255, 232, 184, 0.08); color: #e8b65a; overflow: hidden; }
 .km-haul-ico .hs-item, .km-haul-ico .hs-pi { width: 24px; height: 24px; }
 .km-haul-ico .hs-glyph { width: 18px; height: 18px; }
 .km-haul-n { flex: none; min-width: 2.2em; font-weight: 700; font-variant-numeric: tabular-nums; }
 .km-haul-row.in .km-haul-n { color: #8fd694; }
 .km-haul-row.out .km-haul-n { color: #f08b7a; }
 .km-haul-what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.km-haul-what small { margin-left: 6px; font-size: 11.5px; color: rgba(243, 230, 198, 0.62); }
+.km-haul-what small { margin-left: 6px; font-size: var(--fs-s); color: rgba(243, 230, 198, 0.62); }
 .km-haul-what b { font-weight: 700; color: #e8c784; }
 .km-haul-row.grow .km-haul-n { color: #f2c75c; }
-.km-haul-more { padding-left: 34px; font-size: 12px; color: rgba(243, 230, 198, 0.7); }
+.km-haul-more { padding-left: 34px; font-size: var(--fs-s); color: rgba(243, 230, 198, 0.7); }
 @media (prefers-reduced-motion: reduce) {
   .km-bark, .km-haulstack { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
 .km-haul { animation: km-bark-out 1ms linear calc(var(--life, 5000ms) - 1ms) forwards; }
 }
 
 /* the party chat: a companion's line carries their name */
-.km-line.them .km-by { display: block; font-size: 11px; font-weight: 700; color: var(--mate, var(--cta)); margin-bottom: 2px; }
+.km-line.them .km-by { display: block; font-size: var(--fs-s); font-weight: 700; color: var(--mate, var(--cta)); margin-bottom: 2px; }

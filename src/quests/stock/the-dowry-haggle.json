@@ -1,0 +1,126 @@
+{
+  "id": "the-dowry-haggle",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "Three days over one cow", "uk": "Три дні торгу за одну корову" },
+  "asker": { "en": "A worn-out matchmaker", "uk": "Зморена сваха" },
+  "trouble": {
+    "en": "Three days now the two families have haggled over the dowry: a cow, then half a cow, then the calf she hasn't had yet. The feast is cooked and going off under the cloths. Make them agree, or at least shout less. I've run out of words.",
+    "uk": "Уже третій день дві родини торгуються за посаг: корова, потім пів корови, потім теля, якого вона ще не привела. Учту наварили, і вона псується під рушниками. Помиріть їх або хоч зробіть, щоб менше кричали. У мене вже слова скінчилися."
+  },
+  "truth": {
+    "en": "The bride and groom married in secret a month ago, sure their families would never agree. They feed the haggling, hoping it breaks down and both fathers say “do as you like” before anyone learns.",
+    "uk": "Наречені тайкома побралися ще місяць тому, певні, що родини ніколи не домовляться. Тепер вони підживлюють торг, сподіваючись, що той зірветься й обидва батьки махнуть рукою, перш ніж хтось дізнається."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Two tables in one yard, with a washing line strung between them like a border. At one sits the bride's father, at the other the groom's, and each speaks only to the matchmaker. The feast waits under cloths, and the flies have found it. The cow herself is tied to the fence, chewing. The bride and groom sit apart, oddly calm.",
+        "uk": "Два столи в одному дворі, а між ними, мов кордон, натягнуто мотузку для білизни. За одним сидить батько нареченої, за другим батько нареченого, і кожен говорить лише до свахи. Учта чекає під рушниками, і мухи її вже знайшли. Сама корова прив'язана до тину й жує. Наречені сидять окремо й дивно спокійні."
+      },
+      "options": [
+        {
+          "label": { "en": "Hear out the bride's father", "uk": "Вислухати батька нареченої" },
+          "approach": "oratory", "stake": "time", "gives": "heard", "risks": "sour",
+          "good": { "en": "He'd give the cow gladly, he says, only the groom's father said his cows have short legs. Who told him? Somebody did. It reached him yesterday.", "uk": "Він би охоче віддав і корову, каже, але ж батько нареченого сказав, що в нього корови коротконогі. Хто переказав? Та хтось. Учора дійшло." },
+          "bad": { "en": "He hears you out instead, and then you hear him, for an hour, on the history of his family's cows.", "uk": "Він вислуховує вас, а тоді вже ви годину слухаєте його: про всіх корів його роду від прадіда." }
+        },
+        {
+          "label": { "en": "Look over the cow they're fighting about", "uk": "Оглянути корову, за яку сваряться" },
+          "approach": "taming", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "She is old, dry and good-natured. Nobody could want her for milk. What they want is not a cow but to win.", "uk": "Вона стара, ялова й лагідна. Для молока таку ніхто б не хотів. Їм треба не корова, а перемога." },
+          "bad": { "en": "She is old, but her kick is not. Both fathers watch you limp away with exactly the same satisfaction.", "uk": "Вона стара, а от копито в неї молоде. Обидва батьки з однаковим задоволенням дивляться, як ви кульгаєте геть." }
+        },
+        { "label": { "en": "Leave them to their cow", "uk": "Лишити їх із їхньою коровою" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The matchmaker draws you aside. Yesterday the fathers nearly shook hands. Then overnight the groom's father heard that the bride's granny had called his pigs thin, and the bride's father heard something about his roof. Every morning brings a fresh insult, and nobody owns up to carrying it.",
+        "uk": "Сваха відводить вас набік. Учора батьки мало не вдарили по руках. А за ніч батько нареченого почув, ніби бабця нареченої назвала його свиней худими, а батько нареченої почув щось про свій дах. Щоранку з'являється свіжа образа, і ніхто не зізнається, що її приніс."
+      },
+      "options": [
+        {
+          "label": { "en": "Trace the newest insult to its teller", "uk": "Простежити, хто приніс найсвіжішу образу" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "You carry a made-up reply to each side and watch who is keenest to pass it on. Both trails end at the young ones: she tells her father, he tells his.", "uk": "Ви несете кожній стороні вигадану відповідь і дивитеся, кому найбільше кортить її переказати. Обидві стежки ведуть до молодих: вона переказує своєму батькові, він своєму." },
+          "bad": { "en": "Your made-up reply goes round the yard and comes back as a real one, only worse. Now both fathers want to know who you are.", "uk": "Ваша вигадана відповідь обходить двір і вертається вже справжньою, тільки гіршою. Тепер обидва батьки хочуть знати, хто ви такі." }
+        },
+        {
+          "label": { "en": "Keep an eye on the bride and groom", "uk": "Понаглядати за нареченими" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "At the well, when they think nobody sees, he fills her bucket and she touches his hand. On a string round her neck hangs a ring. They look married already.", "uk": "Біля криниці, коли думають, що ніхто не бачить, він наливає їй відро, а вона торкається його руки. На шиї в неї на шнурку перстень. Вони вже схожі на подружжя." },
+          "bad": { "en": "The bride catches you looking and asks loudly whether strangers stare at every girl. Her father joins in at once.", "uk": "Наречена помічає ваш погляд і голосно питає, чи чужі завжди так витріщаються на дівчат. Її батько одразу підхоплює." }
+        },
+        {
+          "label": { "en": "Stand both fathers a drink at the same table", "uk": "Почастувати обох батьків за одним столом" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "Each drinks so as not to be outdone. For a while they talk about the price of hay almost like neighbours.", "uk": "Кожен п'є, щоб не поступитися другому. Якийсь час вони говорять про ціну на сіно майже як сусіди." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A carter from the next village pulls up at the gate to water his horse. He sees the bride and groom and calls out cheerfully, “Well, how's married life?” The bride drops a jug. The groom laughs far too loudly. Luckily both fathers are shouting at that moment.",
+        "uk": "Біля воріт зупиняється напоїти коня візник із сусіднього села. Побачивши наречених, він весело гукає: «Ну що, як подружнє життя?» Наречена впускає глечик. Наречений сміється аж надто голосно. На щастя, обидва батьки саме в цю мить кричать."
+      },
+      "options": [
+        {
+          "label": { "en": "Catch the carter before he says more", "uk": "Перехопити візника, поки не бовкнув більше" },
+          "approach": "tactics", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "At the trough he tells you everything: a wayside chapel a month ago, he was the witness, and they paid him in sausage. He thought everybody knew.", "uk": "Біля напувалки він розповідає все: придорожня каплиця місяць тому, він був за свідка, а заплатили йому ковбасою. Він думав, що всі знають." },
+          "bad": { "en": "By the time you reach the trough he's off, still waving, and the matchmaker is looking at you very hard.", "uk": "Поки ви дістаєтеся до напувалки, він уже їде, махаючи на прощання, а сваха дуже пильно на вас дивиться." }
+        },
+        {
+          "label": { "en": "Talk to the young pair alone", "uk": "Поговорити з молодими наодинці" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "They own up, holding hands under the table. Married a month. Their fathers agree on nothing, so they hoped the haggling would fall apart and both would wave it all away.", "uk": "Вони зізнаються, тримаючись під столом за руки. Місяць як побралися. Батьки ні про що не домовляться, тож молоді сподівалися, що торг розвалиться й обидва махнуть рукою." },
+          "bad": { "en": "They deny everything in one voice, and after that they don't speak to you at all.", "uk": "Вони в один голос усе заперечують, і відтоді з вами більше не розмовляють." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The fathers have found a new quarrel: whose relatives sit nearer the head of the table, at a feast that may never be eaten. The matchmaker says the cooked meat won't last another day. The bride and groom watch you from the well, afraid you will speak and afraid you won't.",
+        "uk": "Батьки знайшли нову сварку: чия рідня сидітиме ближче до покуття на учті, якої, може, й не буде. Сваха каже, що зварене м'ясо ще одного дня не витримає. Наречені стежать за вами від криниці: бояться, що ви скажете, і бояться, що змовчите."
+      },
+      "options": [
+        {
+          "label": { "en": "Find out what each father really wants", "uk": "З'ясувати, чого насправді хоче кожен батько" },
+          "approach": "haggling", "stake": "time", "gives": "deal", "risks": "tired",
+          "good": { "en": "Neither wants the cow. Each wants to be seen giving more than the other. It's pride, not price, and pride can be split down the middle.", "uk": "Корова не потрібна жодному. Кожен хоче, щоб бачили, як він дає більше за другого. Річ не в ціні, а в гонорі, а гонор можна поділити навпіл." },
+          "bad": { "en": "Each of them tells you, at length, what the other one wants.", "uk": "Кожен довго й докладно розповідає вам, чого хоче другий." }
+        },
+        {
+          "label": { "en": "Win the mothers over", "uk": "Привернути на свій бік матерів" },
+          "approach": "leadership", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "The mothers guessed long ago: the bride's mother saw the ring a month back and said nothing. They will help, they say, as long as you do the talking.", "uk": "Матері давно здогадалися: мати нареченої побачила перстень ще місяць тому й змовчала. Вони допоможуть, кажуть, тільки говорити доведеться вам." },
+          "bad": { "en": "The mothers close ranks behind their husbands, and now there are four people shouting.", "uk": "Матері стають стіною за своїми чоловіками, і тепер кричать уже четверо." }
+        },
+        {
+          "label": { "en": "Promise the pair you won't give them away", "uk": "Пообіцяти молодим, що не видасте їх" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "The groom lets out a breath he has been holding for a month. “Then we'll tell it ourselves,” says the bride, “if you stand by us.”", "uk": "Наречений видихає так, ніби місяць тримав подих. «Тоді ми самі все скажемо», каже наречена, «якщо ви станете поруч»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Evening. The two fathers stand at the washing line, red in the face, ready for one last round, and the old cow chews between them. The pair who, as the whole yard nearly heard, are married already sit by the well with a ring on a string. The matchmaker presses her stick into your hands: she can't manage another word.",
+      "uk": "Вечір. Обидва батьки стоять біля мотузки, червоні, готові зійтися востаннє, а між ними жує стара корова. Молоді, які, як мало не почув цілий двір, уже одружені, сидять біля криниці з перснем на шнурку. Сваха тицяє вам до рук свій ціпок: вона більше й слова не вимовить."
+    },
+    "options": [
+      { "label": { "en": "Let the young pair tell it, and make the fathers laugh", "uk": "Дати молодим усе розповісти й розсмішити батьків" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Split the dowry down the middle and serve the feast", "uk": "Поділити посаг навпіл і подати учту" }, "kind": "safe" },
+      { "label": { "en": "Sell the secret to the groom's father", "uk": "Продати таємницю батькові нареченого" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The bride tells it, the groom holds her hand, and for a moment both fathers look fit to burst. Then the groom's father says he never wanted that cow, and the bride's father says he never meant to give it. They laugh till they cough, the feast comes out from under the cloths, and the matchmaker pays you twice, once from each side.", "uk": "Наречена розповідає, наречений тримає її за руку, і якусь мить здається, що обох батьків зараз розірве. Аж тут батько нареченого каже, що ніколи й не хотів тієї корови, а батько нареченої каже, що й не збирався її віддавати. Вони регочуть до кашлю, учту виносять з-під рушників, а сваха платить вам двічі, від кожної сторони." },
+    "part": { "en": "The dowry is split down the middle, the feast is eaten a little sour, and both fathers go home sure they lost. Whatever the young pair say now, nobody is in the mood to make a fuss. You get a little from the matchmaker and a great deal of cold meat.", "uk": "Посаг ділять навпіл, учту з'їдають трохи кислуватою, і обидва батьки йдуть додому певні, що програли. Хоч би що тепер сказали молоді, сваритися вже ні в кого нема сили. Вам дістається трохи грошей від свахи й ціла гора холодного м'яса." },
+    "fail": { "en": "The bride starts to tell it, her father hears “a month ago”, and the washing line comes down with both fathers tangled in it. The feast goes to the dogs, the cow wanders off, and the matchmaker takes her stick back without a word about pay.", "uk": "Наречена починає розповідати, її батько чує «місяць тому», і мотузка падає разом з обома батьками, що в ній заплуталися. Учту розтягують собаки, корова кудись бреде, а сваха забирає свій ціпок і про плату не згадує." },
+    "dark": { "en": "The groom's father pays you well and walks to the line smiling: a bride who wed without her father's word needs no dowry at all. The bride's family leaves the yard in shame, and the young pair stare at you as though you had sold the cow and them with it.", "uk": "Батько нареченого щедро вам платить і з усмішкою йде до мотузки: дівчині, що вийшла заміж без батькового слова, посаг ні до чого. Рідня нареченої з ганьбою покидає двір, а молоді дивляться на вас так, ніби ви продали корову, а заразом і їх." },
+    "refused": { "en": "As you leave, the matchmaker is explaining to the cow that it is all her fault. The cow does not argue.", "uk": "Ідучи, ви чуєте, як сваха пояснює корові, що в усьому винна вона. Корова не сперечається." }
+  }
+}

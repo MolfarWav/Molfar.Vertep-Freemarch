@@ -1,0 +1,80 @@
+{
+  "id": "the-cobblers-dog",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Boots on the cobbler's step", "uk": "Чоботи на шевцевому порозі" },
+  "asker": { "en": "The cobbler's neighbour", "uk": "Шевцева сусідка" },
+  "trouble": {
+    "en": "The cobbler's dog steals boots off our doorsteps, one at a time, always the worn ones. The cobbler swears his dog would never. Then they turn up in his shop, mended, and we pay to get them back. Half the street has paid him this month.",
+    "uk": "Шевців пес краде з наших порогів чоботи, по одному, і завжди стоптані. Швець божиться, що його пес не такий. А потім чоботи знаходяться в нього в майстерні, полатані, і ми платимо, щоб їх забрати. Цього місяця вже пів вулиці заплатило."
+  },
+  "truth": {
+    "en": "The cobbler gives his dog a bone for every boot left on his step, for luck. The dog has learned that boots on the step mean bones. The cobbler thinks people leave them for mending, mends them, and takes his pay in good faith.",
+    "uk": "Швець дає псові кістку за кожен чобіт, залишений на порозі, на щастя. Пес затямив: чоботи на порозі, значить, кістка. А швець думає, що люди лишають їх полагодити, лагодить і чесно бере плату."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The street is a row of small houses with boots set out on every step to air. At the end is the cobbler's shop with its door open, and on the step lies a fat brown dog with a cheerful face, thumping its tail at everyone who passes. On a nail above it hangs a bag of bones.",
+        "uk": "Вулиця: ряд невеликих хат, і на кожному порозі провітрюються чоботи. У кінці шевська майстерня з відчиненими дверима, а на порозі лежить гладкий рудий пес із веселою мордою й гупає хвостом на кожного перехожого. Над ним на цвяху висить торбинка з кістками."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the dog from behind a fence", "uk": "Постежити за псом з-за тину" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The dog trots down the street, sniffs every step, picks the most worn boot, carries it to the cobbler's step, sets it down neatly and sits gazing up at the bag on the nail.", "uk": "Пес трюхикає вулицею, обнюхує кожен поріг, вибирає найстоптаніший чобіт, несе його до шевцевого порога, акуратно кладе й сідає, задерши морду до торбинки на цвяху." },
+          "bad": { "en": "The dog spots you before you spot it, and follows you about all morning, wagging and carrying nothing at all.", "uk": "Пес помічає вас раніше, ніж ви його, і цілий ранок ходить за вами, метляючи хвостом і не несучи геть нічого." }
+        },
+        {
+          "label": { "en": "Ask the cobbler about the boots", "uk": "Розпитати шевця про чоботи" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "The cobbler is warm and open about it: people leave boots on his step every morning, he mends them, they come and pay. The dog gets a bone for every boot; it brings a shop luck.", "uk": "Швець розповідає щиро й привітно: щоранку люди лишають чоботи на його порозі, він лагодить, вони приходять і платять. А псові кістка за кожен чобіт, на щастя майстерні." },
+          "bad": { "en": "He hears an insult to his dog in it, and the dog, hearing its master's voice go cold, growls at you too.", "uk": "Він сприймає це як образу для свого пса, а пес, почувши, як холоне голос хазяїна, теж на вас гарчить." }
+        },
+        { "label": { "en": "Leave the street to its boots", "uk": "Лишити вулицю з її чоботами" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Next morning two worn boots stand on the cobbler's step, and they are not a pair. The cobbler is already reaching for his awl, humming. Beside them sits his dog, tail sweeping the step, eyes on the bag of bones.",
+        "uk": "Наступного ранку на шевцевому порозі стоять два стоптані чоботи, і не до пари. Швець, мугикаючи, уже тягнеться по шило. Поруч сидить пес, мете хвостом поріг і не зводить очей із торбинки з кістками."
+      },
+      "options": [
+        {
+          "label": { "en": "Set an old boot of your own out on a step", "uk": "Виставити на поріг власний старий чобіт" },
+          "approach": "taming", "stake": "time", "gives": "clue",
+          "good": { "en": "The dog has it within moments. It carries your boot to the cobbler's step, lays it beside the others and looks at the bag on the nail.", "uk": "Пес хапає його за мить. Він несе ваш чобіт до шевцевого порога, кладе поруч з іншими й дивиться на торбинку на цвяху." },
+          "bad": { "en": "The dog sniffs your boot, sneezes and leaves it where it stands. Even a dog has standards.", "uk": "Пес обнюхує ваш чобіт, чхає й лишає його, де стояв. Навіть у пса є свої мірки." }
+        },
+        {
+          "label": { "en": "Find out whose boots these are", "uk": "Розшукати, чиї це чоботи" },
+          "approach": "scouting", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "One is the baker's wife's, the other the carter's. Both lost a boot last week, and both paid the cobbler for one that “turned up at his shop”.", "uk": "Один чобіт пекаревої жінки, другий візника. Обоє минулого тижня недорахувалися чобота й обоє платили шевцеві за той, що «знайшовся в майстерні»." },
+          "bad": { "en": "Half the street claims each boot, and the other half says you are the ones who took them.", "uk": "Пів вулиці впізнає кожен чобіт як свій, а друга половина каже, що це ви їх і взяли." }
+        },
+        {
+          "label": { "en": "Ask the cobbler to hold back the bone this morning", "uk": "Попросити шевця сьогодні не давати кістки" },
+          "stake": "time", "gives": "truth", "needs": "heard",
+          "good": { "en": "The dog waits, looks at the bag, looks at the cobbler, then trots off and brings another boot. Then a third. The cobbler slowly sits down on his bench.", "uk": "Пес чекає, дивиться на торбинку, дивиться на шевця, а тоді біжить і приносить іще один чобіт. Потім третій. Швець повільно сідає на свою лаву." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The neighbours have gathered at the cobbler's door, each holding one boot, and the cobbler stands in it with his awl. Just then the dog trots up from the end of the street with a boot in its mouth, lays it at their feet, very pleased with itself, and looks up at the bag of bones. Somebody laughs, and somebody does not.",
+      "uk": "Сусіди зібралися біля шевцевих дверей, кожен з одним чоботом у руці, а швець стоїть на порозі з шилом. Аж тут із кінця вулиці дріботить пес із чоботом у зубах, кладе його людям під ноги, страшенно задоволений собою, і задирає морду до торбинки з кістками. Хтось сміється, а хтось ні."
+    },
+    "options": [
+      { "label": { "en": "Settle who owes whom for the mending", "uk": "Владнати, хто кому скільки винен за лагодження" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Show the street the dog's game, bone by bone", "uk": "Показати вулиці песячу гру, кістка за кісткою" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Talk the street into keeping its boots indoors", "uk": "Умовити вулицю тримати чоботи в хаті" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "By the end the whole street is laughing, the cobbler loudest and reddest. He pays back what he took for mending boots nobody asked him to mend, and from now on keeps the bones in a box. The neighbours pay you, and so does he.", "uk": "Зрештою сміється вся вулиця, а найголосніше швець, червоний як буряк. Він повертає гроші за лагодження чобіт, яких ніхто не просив лагодити, і відтепер тримає кістки в скриньці. Сусіди вам платять, і він теж." },
+    "part": { "en": "The street agrees to keep its boots indoors, and the cobbler to keep his bones in a box. Who owes whom for the mending will keep the street quarrelling, in a friendly way, for a long while. The neighbours pay you a little.", "uk": "Вулиця погоджується тримати чоботи в хаті, а швець кістки в скриньці. А через те, хто кому винен за лагодження, вулиця ще довго по-дружньому сперечатиметься. Сусіди дають вам трохи грошей." },
+    "fail": { "en": "The street decides that the cobbler trained his dog on purpose. Boots are thrown at his door, and the dog fetches every one of them back to his step, which proves it to everybody. Nobody pays you.", "uk": "Вулиця вирішує, що швець навчив пса навмисне. На його двері летять чоботи, а пес зносить кожен із них назад на поріг, і це всім усе доводить. Вам ніхто не платить." },
+    "refused": { "en": "As you go, the dog trots past you with a boot in its mouth. It looks very much like one of yours.", "uk": "Коли ви йдете, повз вас трюхикає пес із чоботом у зубах. Чобіт дуже схожий на ваш." }
+  }
+}

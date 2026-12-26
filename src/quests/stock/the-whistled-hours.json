@@ -1,0 +1,95 @@
+{
+  "id": "the-whistled-hours",
+  "size": "trifle",
+  "doors": ["road", "board"],
+  "title": { "en": "Who whistles the hours", "uk": "Хто висвистує години" },
+  "asker": { "en": "An elder who has not slept", "uk": "Староста, що не спав" },
+  "trouble": {
+    "en": "Every hour of the night someone whistles in our street, sharp as a kettle. Once, twice, five times. The children count along, the dogs join in, and nobody sleeps. Catch that bird for me. I will pay you, if I stay awake that long.",
+    "uk": "Щогодини вночі хтось свистить на нашій вулиці, різко, як чайник. Раз, двічі, п'ять разів. Діти рахують разом із ним, собаки підтягують, і ніхто не спить. Спіймайте мені цю пташку. Я заплачу, якщо раніше не засну."
+  },
+  "truth": {
+    "en": "The old night watchman has lost his voice. He whistles the hours instead of calling them, so nobody notices and gives his post to a younger man. He meant to tell the elder and was too ashamed.",
+    "uk": "Старий нічний сторож утратив голос. Він висвистує години замість вигукувати їх, щоб ніхто не помітив і не віддав посаду молодшому. Він збирався сказати старості, та посоромився."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The elder walks you down the only street. Shutters are shut tight, with rags stuffed in the cracks. The whistling comes only at night, he says, and never from the same yard twice: by the time a man is out with a stick, it is somewhere else. And the watchman? Asleep now, of course. He walks the street at night.",
+        "uk": "Староста веде вас єдиною вулицею. Віконниці щільно зачинені, у шпарини напхано ганчір'я. Свист буває тільки вночі, каже він, і ніколи двічі з того самого двору: поки чоловік вискочить із палицею, свистить уже деінде. А сторож? Зараз спить, звісно. Він же ходить вулицею вночі."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the children what they count", "uk": "Розпитати дітей, що вони рахують" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Last night it went once, then twice, then three times, says a boy, and so on till it got light. His sister adds that it whistles like a clock, only clocks do not cough.", "uk": "Минулої ночі свиснуло раз, потім двічі, потім тричі, каже хлопчик, і так аж до світанку. Його сестра додає, що свистить воно, як годинник, тільки годинники не кашляють." }
+        },
+        {
+          "label": { "en": "Look for tracks under the windows", "uk": "Пошукати сліди під вікнами" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Under every window, the same boots, worn down at the heel, and a round mark beside them, the end of a staff. Whoever whistles walks the whole street, end to end, at a steady pace.", "uk": "Під кожним вікном ті самі чоботи зі стоптаними підборами, а збоку круглий слід від кінця ціпка. Хто б не свистів, він проходить усю вулицю від краю до краю, рівним кроком." },
+          "bad": { "en": "Every man in the village has been under those windows hunting the whistler. You find a hundred boot prints and one lost button.", "uk": "Під тими вікнами вже побувало все село, ловлячи свистуна. Ви знаходите сотню слідів і один загублений ґудзик." }
+        },
+        { "label": { "en": "Advise them to sleep with their ears plugged", "uk": "Порадити спати, заткнувши вуха" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Night comes, and you wait in the street. Near the well a thin, sharp whistle sounds, then again. At the far end a dog answers, and a woman shouts something about pillows. A shadow with a staff and a lantern turns the corner, unhurried, as if the street belonged to it.",
+        "uk": "Настає ніч, і ви чекаєте на вулиці. Десь біля криниці лунає тонкий різкий свист, а тоді ще раз. У дальньому кінці озивається собака, і якась жінка кричить щось про подушки. Тінь із ціпком і ліхтарем неквапом завертає за ріг, ніби вулиця належить їй."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the lantern", "uk": "Піти за ліхтарем" },
+          "approach": "stealth", "stake": "wound", "gives": "inside", "risks": "noticed",
+          "good": { "en": "You get close enough to see: the watchman, staff, lantern, a reed whistle at his lips. He whistles, stops, rubs his throat as if it hurt, and walks on.", "uk": "Ви підходите так близько, що все видно: сторож, ціпок, ліхтар, очеретяна свистілка біля губ. Він свистить, зупиняється, розтирає горло, ніби воно болить, і йде далі." },
+          "bad": { "en": "In the dark you find a water butt with your knee. The lantern goes out at once, and the street stays empty and silent for the rest of the night.", "uk": "У темряві ви знаходите коліном діжку з водою. Ліхтар одразу гасне, і до ранку вулиця стоїть порожня й тиха." }
+        },
+        {
+          "label": { "en": "Play lost travellers and ask him the way", "uk": "Прикинутися заблуканими й спитати дорогу" },
+          "approach": "deceit", "stake": "time", "gives": "truth", "risks": "suspected",
+          "good": { "en": "He tries to tell you, and only a croak comes out, like a door hinge. He goes red, points with his staff and, out of habit, whistles three times.", "uk": "Він пробує відповісти, але виходить тільки скрип, як у дверної завіси. Сторож червоніє, показує ціпком і за звичкою тричі свистить." },
+          "bad": { "en": "He takes one look at you, decides you are the whistlers, and chases you down the street with his staff, without a word and very fast.", "uk": "Він кидає на вас один погляд, вирішує, що свистуни це ви, і жене вас вулицею з ціпком, мовчки й дуже прудко." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the morning the watchman sits on his doorstep, winding a woollen rag round his throat. A reed whistle lies on his knee; he sees you and slips it up his sleeve. Over the fence a broad young neighbour asks every passer-by how much longer the old man will last at his post.",
+        "uk": "Уранці сторож сидить на порозі й обмотує горло вовняною ганчіркою. На коліні в нього лежить очеретяна свистілка; побачивши вас, він ховає її в рукав. З-за тину широкоплечий сусідський парубок допитується в кожного перехожого, чи довго ще старий протримається на посаді."
+      },
+      "options": [
+        {
+          "label": { "en": "Brew him something for the throat", "uk": "Зварити йому щось для горла" },
+          "approach": "herbalism", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "Mallow and honey, warm. He drinks it, grimaces, and says “thank you” in something almost like a voice. Then he whispers you the rest: he would rather whistle than lose the street.", "uk": "Калачики з медом, теплі. Він п'є, кривиться й каже «дякую» чимось майже схожим на голос. А тоді пошепки розповідає решту: краще вже свистіти, ніж утратити вулицю." },
+          "bad": { "en": "The brew comes out the colour of a pond. He sniffs it, thanks you with a nod and, when you turn round, quietly pours it out for the hens.", "uk": "Відвар виходить кольору ставка. Він нюхає, дякує кивком, а щойно ви відвертаєтеся, тихенько виливає його курям." }
+        },
+        {
+          "label": { "en": "Ask him to come to the elder with you", "uk": "Попросити його піти з вами до старости" },
+          "approach": "oratory", "stake": "standing", "gives": "deal", "risks": "closed",
+          "good": { "en": "He scratches in the dust with the end of his staff: no voice, no post. Then, under it: he will come, if you do the talking.", "uk": "Він дряпає кінцем ціпка в поросі: нема голосу, нема посади. А нижче: прийде, якщо говоритимете ви." },
+          "bad": { "en": "He shakes his head and looks past you. Whatever you say, he has decided not to hear it, and he has no voice to argue with.", "uk": "Він хитає головою й дивиться повз вас. Хоч би що ви казали, він вирішив цього не чути, а сперечатися йому нічим." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The elder gathers the street at his gate: tired faces, creases from pillows. The watchman stands there with his staff and a rag round his throat, a reed whistle sticking out of his sleeve. The broad young neighbour is there too, ready to call the hours himself, and loudly.",
+      "uk": "Староста скликає вулицю до своїх воріт: втомлені обличчя, сліди від подушок на щоках. Сторож стоїть із ціпком і ганчіркою на горлі, з рукава стирчить очеретяна свистілка. Тут і широкоплечий сусід, готовий хоч зараз вигукувати години сам, і гучно."
+    },
+    "options": [
+      { "label": { "en": "Talk the street into keeping its watchman, whistle and all", "uk": "Умовити вулицю лишити свого сторожа, хай і зі свистілкою" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Let the neighbour call the hours until the old man mends", "uk": "Хай сусід вигукує години, доки старий не одужає" }, "kind": "safe" },
+      { "label": { "en": "Point at the watchman and take the fee for the catch", "uk": "Показати на сторожа й узяти плату за впійманого" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The street agrees to keep its watchman. From now on he whistles once at each hour, low, without counting, and the young neighbour walks the rounds with him and carries the lantern. The children are put out. The elder pays you and falls asleep on the bench before you have gone.", "uk": "Вулиця погоджується лишити свого сторожа. Відтепер він свистить щогодини один раз, тихо, без лічби, а сусідський парубок ходить із ним і носить ліхтар. Діти розчаровані. Староста вам платить і засинає на лаві ще до того, як ви підете." },
+    "part": { "en": "The old man keeps his staff, and the young neighbour gets the calling for now, until the voice comes back, if it does. The street sleeps, more or less. The elder pays you less than he promised, yawning between the coins.", "uk": "Старий лишається при ціпку, а вигукувати години поки що буде сусід, доки не вернеться голос, якщо вернеться. Вулиця спить, більш-менш. Староста платить вам менше, ніж обіцяв, і позіхає між монетами." },
+    "fail": { "en": "The street wants sleep, not stories. They take the whistle off the old man and hand the staff to the neighbour that very night. He calls the hours like a bull, and the elder, who still cannot sleep, pays you nothing.", "uk": "Вулиці потрібен сон, а не історії. У старого забирають свистілку, а ціпок того ж вечора віддають сусідові. Той вигукує години, як бугай, і староста, який і далі не може заснути, не платить вам нічого." },
+    "dark": { "en": "The elder pays for the catch. The neighbour gets the post that same night and calls the hours loud enough to wake the next village. The old man hangs his whistle on a nail, and the street looks at you without much warmth.", "uk": "Староста платить за впійманого. Сусід того ж вечора отримує посаду й вигукує години так, що чути в сусідньому селі. Старий вішає свистілку на цвях, а вулиця дивиться на вас без особливої теплоти." },
+    "refused": { "en": "That night, far behind you, a thin whistle carries over the roofs: once, twice, three times. Somewhere a pillow hits a shutter.", "uk": "Тієї ночі далеко позаду над дахами лине тонкий свист: раз, два, три. Десь подушка влучає у віконницю." }
+  }
+}

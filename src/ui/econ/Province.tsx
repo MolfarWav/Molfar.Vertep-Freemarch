@@ -4,7 +4,7 @@
 import { useState } from "react";
 import * as L from "@/shared/land.js";
 import { investWork, openRoad, payDues, personName, placeName, plotBuild, plotStore, tradeCart, tradeLots, tradePlot, tradeShare, useGame } from "@/game/store";
-import { currentLang, translate as t } from "@/lib/i18n";
+import { currentLang, translate as t, refusal } from "@/lib/i18n";
 import { Icon } from "@/ui/icons";
 import { PlateButton } from "@/ui/PlateButton";
 import { InfoPopup } from "@/ui/InfoPopup";
@@ -75,7 +75,7 @@ export function LotMarket({ placeId }: { placeId: string }) {
   if (!open) {
     return (
       <div className="km-actions">
-        <PlateButton icon="coin" label={t("lots.open")} disabled={!!block} title={block ? t(`lots.err.${block}`) : undefined} onClick={() => setOpen(true)} />
+        <PlateButton icon="coin" label={t("lots.open")} disabled={!!block} title={block ? refusal("lots.err", block) : undefined} onClick={() => setOpen(true)} />
       </div>
     );
   }
@@ -94,7 +94,7 @@ export function LotMarket({ placeId }: { placeId: string }) {
         <span className="tk-purse"><Icon name="bag" size={18} line />{t("lots.load", { n: load, cap })}</span>
       </div>
       {!cargo.cart && <p className="km-note">{t("lots.noCart")}</p>}
-      {block && <p className="km-note">{t(`lots.err.${block}`)}</p>}
+      {block && <p className="km-note">{refusal("lots.err", block)}</p>}
       <div className="km-seg pv-qty" role="group" aria-label={t("lots.qty")}>
         {QTY.map((n) => (
           <button key={n} type="button" className={`btn${qty === n ? " on" : ""}`} aria-pressed={qty === n} onClick={() => setQty(n)}>{n === 20 ? t("lots.all") : n}</button>
@@ -155,7 +155,7 @@ export function Stakes({ placeId }: { placeId: string }) {
   if (!open) {
     return (
       <div className="km-actions">
-        <PlateButton icon="pay" label={t("stakes.open")} disabled={!!block} title={block ? t(`lots.err.${block}`) : undefined} onClick={() => setOpen(true)} />
+        <PlateButton icon="pay" label={t("stakes.open")} disabled={!!block} title={block ? refusal("lots.err", block) : undefined} onClick={() => setOpen(true)} />
       </div>
     );
   }
@@ -187,7 +187,7 @@ export function Stakes({ placeId }: { placeId: string }) {
       <div className="pv-bar">
         <span className="tk-purse"><Icon name="coin" size={18} line />{t("trade.purse", { n: purse })}</span>
       </div>
-      {block && <p className="km-note">{t(`lots.err.${block}`)}</p>}
+      {block && <p className="km-note">{refusal("lots.err", block)}</p>}
       {owes > 0 && node.liege && (
         <div className="km-actions">
           <PlateButton icon="pay" label={t("stakes.dues", { n: owes })} disabled={!!block || purse < owes} onClick={() => payDues(placeId)} />

@@ -112,6 +112,10 @@ export const RULES = {
     scale: 5, slayer: 60, dread: 200, close: 0.25, big: 8, small: 2, eventRoom: 40,
     cap: { vibe: 1, flee: 3, persuade: 2, loot: 0.25, buy: 0.15, sell: 0.15 },
     named: { from: 8, chance: 0.35 },
+    // a lair of a pack at this strength or more is a named monster's this often, by its own seed
+    namedLair: { from: 7, chance: 0.5 },
+    // attacks on one settlement beaten off before its people call the hero its Shield, and how much warmer they open a talk
+    town: 5, townVibe: 0.5,
     kind: { slayer: { hit: 5, dmg: 1.1 }, dread: { hit: 5, dmg: 1.15, fear: 2 } },
   },
   // a creature's hp and attack multipliers per point of Endurance and Might over or under 3 (CREATURES)
@@ -155,7 +159,11 @@ export const RULES = {
   // `beasts`: counts only against beasts. Every `perMod` points are +1 to the roll (one point of the roll moves the quick
   // win chance by 12 to 17 points), up to `cap`.
   quickPerks: {
-    gain: { duellist: 6, butcher: 3, long_guard: 8, hook: 2, steady_aim: 2, quick_draw: 4, skirmisher_s_eye: 4, warm_hearth: 4, iron_discipline: 2, pin: 3, flame_wall: 6, orders: 7 },
+    gain: { duellist: 6, butcher: 3, long_guard: 8, hook: 2, steady_aim: 2, quick_draw: 4, skirmisher_s_eye: 4, warm_hearth: 4, iron_discipline: 2, pin: 3, flame_wall: 6, orders: 7,
+      // the spells: what each school rank adds to a mage companion's party, the mean over five foes, `--spells` 600
+      // battles a cell, 2026-12-26; one worth less than 2 points is left out, and so are the first ranks, which the plain party's mage already has
+      fireball: 7, immolate: 10, wildfire: 8, firestorm: 3, healing_tide: 7, ice_storm: 6, wellspring: 5, rockfall: 2, earthquake: 12,
+      lightning: 5, chain_lightning: 3, thunderclap: 2, tempest: 8, dread: 2, life_drain: 6, pestilence: 11, hearth_glow: 3, circle_of_wards: 3 },
     beasts: { beast_lore: 8 },
     perMod: 15,
     cap: 2,
@@ -171,12 +179,28 @@ export const RULES = {
   // mace or spear, a fire or curses witch); the numbers are rounded means and the spread between families is a few points
   // either way. Every `perMod` points are 1 on the roll, rounded, within `cap` either way. Bands of men keep 0: their
   // armour and actives left the grid's odds where they were (85/59/29 at strengths 4/6/8).
+  // Orcs and monsters (from strength 6), golems and mythic beasts (from 8) are measured where they live: the mean of their cells from strength 6 or 8 to 10, the plain party (mod 1) at 6 and 7 and a mod 3
+  // party at 8 to 10, 1000 battles a cell, `--foes --parties=sword --mod=3 --strengths=8,9,10`. Mythic's -45 is still a
+  // floor (one cell above 5%: 5% at strength 8).
+  // The whole table was then checked where each family lives (strengths 4 to 10, six parties, 300 battles a
+  // cell) by what the roll does with it, since only a whole step of `perMod` is felt: next to wolves nine families already
+  // stood on their best step, and only spiders (-6 to 0) and vermin (-7 to -10) moved. A plain mean of the cells would have
+  // put boars at -16 and the dead at 22, and both fit worse.
   quickFoes: {
-    family: { wolves: 0, boars: -9, vermin: -7, dead: 28, monsters: -2, goblins: 16, spiders: -6, orcs: -18, golems: 16, folk: -8, mythic: -38 },
-    kind: { lead: { weak: 15, resist: -18, much: -30 }, mates: { weak: 6, resist: -3, much: -12 } },
+    family: { wolves: 0, boars: -9, vermin: -10, dead: 28, monsters: -9, goblins: 16, spiders: 0, orcs: -23, golems: -19, folk: -8, mythic: -45 },
+    kind: { lead: { weak: 15, resist: -18, much: -30 }, mates: { weak: 8, resist: -12, much: -27 }, arch: { weak: 8, resist: -11, much: -15 }, mage: { weak: 6, resist: -7, much: -8 } },
+    // a pack a named monster leads: the mean of ten families at strengths 8 to 10 where the plain pack left the
+    // grid between 20% and 70%, `--named`
+    named: -17,
     perMod: 15,
     cap: 3,
   },
+  // The quick fight and what the party wears, in points of the grid's win chance: a figure's attack
+  // multiplier over 1 (`atk`: one more whole weapon's worth; the hero, a companion), and the share of every hit its armour
+  // cuts (`cut`, a figure of either kind). Measured 2026-12-26 with `bun scripts/simulate-battle.ts 600 --gear`: the
+  // hero's attack x0.7 -19, x1.4 +20; both companions' x0.7 -20, x1.4 +23; the hero in full armour (a cut of 0.3) +11,
+  // both companions +20 (+25 against men, +10 against wolves). Every `perMod` points are 1 on the roll, within `cap`.
+  quickGear: { atk: { lead: 55, mates: 30 }, cut: 35, perMod: 15, cap: 3 },
   smallHumanShare: 0.3, // share of local road and camp fights against robbers
   // Who waits on the road or by the fire, by how far the cell is from a road: beside it, off it,
   // deep country. Mostly a small group of one to three; now and then a full gang or a pack with its big one.
@@ -487,7 +511,7 @@ export const RULES = {
     // At `warn` or less the log warns once; at 0 it is broken: it gives no attack, armour or attribute until mended, and
     // is worth `value` of its price at 0, rising with its condition. A smith (`trades`) mends it for `repair` of its
     // worth when it is wholly worn, by the share missing.
-    wear: { slots: { weapon: 1, offhand: 0.8, armour: 1, helmet: 0.6, gloves: 0.5, boots: 0.4 }, fight: { full: 2, yesbut: 3, nobut: 4, miss: 5 }, fled: 1, quality: [1.4, 1, 0.75, 0.55], warn: 25, value: 0.4, repair: 0.5, trades: ["smith"] },
+    wear: { slots: { weapon: 1, offhand: 0.8, armour: 1, helmet: 0.6, gloves: 0.5, boots: 0.4 }, fight: { full: 2, yesbut: 3, nobut: 4, miss: 5 }, fled: 1, quality: [1.4, 1, 0.75, 0.55], warn: 25, value: 0.4, repair: 0.5, trades: ["smith"], brokenAtk: 0.7 },
   },
   // A paid healer: a priest or a herbalist treats the party's untreated injuries for `price` coins each, as a
   // day of the party's own healer would (a grave one becomes serious). First guesses.
@@ -506,7 +530,7 @@ export const RULES = {
   // counts once per `deedEvery` minutes. A gain stops at `cap` by the deed's weight: everyday work makes a friend, not
   // a sworn one. Standing has `tiers` sections of `tierStep` points of (trust + respect + affection) / 3 each way.
   // `jitter` is the seeded spread of the temperament numbers around what role and traits give.
-  soul: { startMin: -20, startMax: 20, bondMin: -100, bondMax: 100, deedEvery: 1440, cap: { routine: 40, significant: 70, pivotal: 100 }, tiers: 5, tierStep: 20, jitter: 10 },
+  soul: { startMin: -20, startMax: 20, bondMin: -100, bondMax: 100, deedEvery: 1440, cap: { routine: 40, significant: 70, pivotal: 100 }, tiers: 5, tierStep: 20, jitter: 10, temper: [10, 30, 50, 70, 90], temperShift: 30 },
   // Townsfolk (every number is a first guess). A passer-by becomes a person on the first talk.
   // `trust` (warmth of the bond) opens "help"; a help is a short quest, offered again after `helpEvery` minutes; after
   // one help and `joinWarmth` the hero may ask them to come (2d6 + helps + standing tier, `joinTarget`).
@@ -705,6 +729,7 @@ export const RULES = {
     foeLess: [0, 0, 0.05, 0.1, 0.15],
     sought: [0, 0, 0.35, 0.55, 0.75],
     soughtVibe: 1,
+    told: 3, // titles past the nickname that a talk's prompt names
     dreadNick: -15,
     laughNick: 15,
     // the share of the standing earned in another province that still counts here, by steps over the world's graph (1, 2, 3,
@@ -4073,12 +4098,14 @@ export function gearOf(kit, set = 1) {
     const it = x && itemOf(x.base);
     if (!it || (slot === "offhand" && it.slot === "weapon")) continue;
     const s = itemStats(x);
+    // a broken weapon still strikes, but worse than any whole one
+    if (slot === "weapon" && s.broken) atk *= RULES.items.wear.brokenAtk;
     if (s.atk) atk *= s.atk;
     if (s.armour) armour += s.armour;
     for (const [a, n] of Object.entries(s.attr)) attr[a] = (attr[a] || 0) + n;
   }
   const hi = held && itemOf(held.base), oi = worn.offhand && itemOf(worn.offhand.base);
-  const off = hi && oi && oi.slot === "weapon" && hi.hands !== 2 && oi.hands !== 2 ? { skill: oi.skill, atk: itemStats(worn.offhand).atk || 1 } : null;
+  const off = hi && oi && oi.slot === "weapon" && hi.hands !== 2 && oi.hands !== 2 ? { skill: oi.skill, atk: itemStats(worn.offhand).atk || RULES.items.wear.brokenAtk } : null;
   return { skill: (hi && hi.skill) || null, atk, armour, attr, ...(off ? { off } : {}) };
 }
 // The other weapon sets of a kit: `gearOf` for each set past the first that holds a weapon or an off-hand
@@ -4644,6 +4671,40 @@ export function rollSoul(seed, person) {
   const start = Object.fromEntries(DISPOSITION.map((k) => [k, clamp(role.start[k] || 0, RULES.soul.startMin, RULES.soul.startMax)]));
   if (role.class === "hostile") start.hostility = clamp(role.start.hostility || 0, 0, 100);
   return { v: 1, class: role.class, pronouns: "they", aliases: [person.name].filter(Boolean), start, traits: lean(SOUL_TRAITS, "traits"), spectra: lean(SPECTRA, "spectra"), triggers: cues("triggers"), values: cues("values"), ratedBy: "auto" };
+}
+// The temperament read from a companion's story: for a trait or a spectrum the place of the model's word in its
+// list, 0 to 4 (the voice plugin's `TEMPER_WORDS`). Known keys and whole places only; null when none is left.
+export function cleanTemper(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const out = {};
+  for (const k of [...SOUL_TRAITS, ...SPECTRA]) if (Number.isInteger(raw[k]) && raw[k] >= 0 && raw[k] < RULES.soul.temper.length) out[k] = raw[k];
+  return Object.keys(out).length ? out : null;
+}
+/** A soul moved toward the words read from the story: each number goes to its word's value, but no farther than
+ *  `RULES.soul.temperShift` from what the role and the card traits rolled. The middle word says that the story is silent on
+ *  it, so the rolled number stays. */
+export function shapeSoul(soul, temper) {
+  const S = RULES.soul;
+  const move = (part) => Object.fromEntries(Object.entries(soul[part] || {}).map(([k, v]) => [k, Object.prototype.hasOwnProperty.call(temper, k) && temper[k] !== (S.temper.length - 1) / 2 ? clamp(v + Math.max(-S.temperShift, Math.min(S.temperShift, S.temper[temper[k]] - v)), 0, 100) : v]));
+  return { ...soul, traits: move("traits"), spectra: move("spectra") };
+}
+/** Takes the reading for a companion, once: a soul does not change in play after that. */
+export function takeTemper(st, personId, raw) {
+  const p = fighterById(st, personId);
+  const temper = cleanTemper(raw);
+  if (!p || !p.soul || !(st.party.mates || []).some((m) => m.id === p.id)) return { ok: false, error: "no_mate" };
+  if (p.temper) return { ok: false, error: "taken" };
+  if (!temper) return { ok: false, error: "bad_temper" };
+  p.temper = temper;
+  p.soul = shapeSoul(p.soul, temper);
+  return { ok: true };
+}
+// The soul and the reading of one fighter or townsman in a page's snapshot: the stored ones, or a first reading taken since.
+function soulKept(out, raw, old, seed) {
+  const soul = old ? old.soul : rollSoul(seed, out);
+  const temper = (old && old.temper) || cleanTemper(raw.temper);
+  if (temper) out.temper = temper;
+  return temper && !(old && old.temper) ? shapeSoul(soul, temper) : soul;
 }
 // The bond a person starts with: the soul's seed, as Roleplay's `startChar` makes the first chat state.
 export function bondFrom(soul) {
@@ -6411,7 +6472,7 @@ export const companyById = (st, id) => (st.companies || []).find((c) => c.id ===
 
 // ---------- lairs on the map ----------
 // `st.lairs`: { id, x, y, ri (rank index), foe (as a contract's: robbers or a pack), found, cd (minutes until it stops the
-// party again) }. `st.lairSeq` numbers them and `st.lairNext` is when the next one grows. A world made before lairs existed gets
+// party again), boss? (the named monster whose lair it is) }. `st.lairSeq` numbers them and `st.lairNext` is when the next one grows. A world made before lairs existed gets
 // its lairs the first time the page asks the plugin to move it (`ensureLairs`).
 export const lairById = (st, id) => (st.lairs || []).find((l) => l.id === id) || null;
 // The foe of a lair as the pause and the encounter screens keep it.
@@ -6544,12 +6605,23 @@ function lairRank(st, at) {
   const d = town ? cheb(at, [town.x, town.y]) : 0;
   return clamp(Math.floor((d - L.fromTown) / L.rankStep) + dangerRanks(st), 0, lairRankCap(st));
 }
+// Whose lair it is, when a named monster's: a strong pack's, by the lair's own seed, a name that is free.
+function lairBoss(st, l) {
+  const N = RULES.titles.namedLair;
+  if (l.foe.kind !== "beasts" || l.foe.strength < N.from) return null;
+  const r = rng(st.seed, "lair-boss", l.id);
+  return r() < N.chance ? freeMonster(st, FAMILIES.includes(l.foe.family) ? l.foe.family : "wolves", r) : null;
+}
+/** The named monster of a lair the party has stood before, as an id for `monsterName`, else null. */
+export const lairBossKnown = (st, l) => (l && l.boss && (own(st.field && st.field.places, l.id)?.opened || []).some((o) => o.how === "seen") ? l.boss : null);
 // Puts a lair at a cell (the rank by distance unless given) and returns it.
 function addLair(st, at, ri, found) {
   st.lairSeq = (st.lairSeq || 0) + 1;
   const rank = ri == null ? lairRank(st, at) : ri;
   const lair = { id: `l${st.lairSeq}`, x: at[0], y: at[1], ri: rank, foe: lairFoe(st, rank, 1000 + st.lairSeq), found: !!found, cd: 0 };
   if (!Array.isArray(st.lairs)) st.lairs = [];
+  const boss = lairBoss(st, lair);
+  if (boss) lair.boss = boss;
   st.lairs.push(lair);
   return lair;
 }
@@ -7230,6 +7302,12 @@ export function noteMeeting(st, m) {
     for (const s of saw) if (CREATURES[id].skills.includes(s) && !(e.skills || []).includes(s)) e.skills = [...(e.skills || []), s];
     const after = bookLevel(st, id);
     if (after > before) rose.push({ id, level: BOOK_LEVELS[after] });
+    // a named one led them: the day it was met, and the day it was beaten
+    if (m.named && monsterName(m.named, "en") && monsterKind(m.named) === id) {
+      const all = isRec(e.named) ? e.named : (e.named = {});
+      const one = own(all, m.named) || (all[m.named] = { met: t });
+      if (m.won && one.won == null) one.won = t;
+    }
   }
   return rose;
 }
@@ -7332,6 +7410,11 @@ const TITLE_ROWS = [
   ["sour_face", "word", "h", "ev.offended>=15", {vibe: -0.5}, {}, "Sour-face", "Кислопикий"],
   ["peacemaker", "word", "h", "persuaded>=10 tone.threat<=0", {vibe: 0.25}, {morale: -2}, "the Peacemaker", "Миротворець"],
   ["two_faced", "word", "h", "tone.warm>=30 tone.threat>=10", {persuade: 1, vibe: -0.25}, {}, "the Two-faced", "Дволикий"],
+  // promises to people (`st.vows`): a breaker's name ends once more are kept than broken
+  ["word_keeper", "word", "h", "ev.vowkept>=2 ev.vowkept>ev.vowbroken*3", {persuade: 1}, {}, "the Word-keeper", "Хазяїн слова"],
+  ["oathkeeper", "word", "h", "ev.vowkept>=6 ev.vowbroken<=1", {persuade: 1, vibe: 0.25}, {}, "the Oathkeeper", "Вірний слову"],
+  ["promise_breaker", "word", "h", "ev.vowbroken>=1 ev.vowbroken>ev.vowkept", {vibe: -0.25}, {}, "the Promise-breaker", "Пустобрех"],
+  ["faithless", "word", "h", "ev.vowbroken>=3 ev.vowbroken>ev.vowkept*2", {vibe: -0.5, persuade: -1}, {}, "the Faithless", "Віроломний"],
   ["market_magpie", "coin", "h", "ev.bought>=50", {buy: -0.03}, {}, "the Market Magpie", "Базарна сорока"],
   ["spendthrift", "coin", "h", "ev.bought>=150", {buy: -0.05, vibe: 0.1}, {}, "the Spendthrift", "Марнотрат"],
   ["packrat", "coin", "h", "ev.itemgot>=100", {sell: 0.05}, {}, "the Packrat", "Барахольник"],
@@ -7441,7 +7524,7 @@ const TITLE_LADDERS = [
   ["monster_hunter", "beast_lord_bane"], ["trap_foot", "trap_magnet"], ["deathless", "unkillable_cockroach"], ["wanderer", "everywhere"],
   ["wildwalker", "moss_bed"], ["hollow_belly", "wolfs_belly"], ["stew_lord", "walking_pantry"], ["chatterbox", "gossip"], ["honey_mouth", "sugar_lips"],
   ["blunt_log", "truth_teller"], ["nosy", "listener"], ["thug", "dread_voice"], ["charmer", "heart_thief"], ["silver_tongue", "golden_tongue"],
-  ["walking_insult", "sour_face"], ["market_magpie", "spendthrift"], ["easy_purse", "tollpayer"], ["guild_hand", "guildsworn", "guild_legend"],
+  ["walking_insult", "sour_face"], ["word_keeper", "oathkeeper"], ["promise_breaker", "faithless"], ["market_magpie", "spendthrift"], ["easy_purse", "tollpayer"], ["guild_hand", "guildsworn", "guild_legend"],
   ["errand_runner", "fixer"], ["good_neighbour", "folk_hero"], ["questor", "tale_maker"], ["climber", "high_rank"], ["quick_study", "jack_of_all"],
   ["loyal_hand", "shadow"], ["potion_sot", "pot_licker"], ["lucky_fool", "lucky_shirt"],
 ];
@@ -7457,6 +7540,7 @@ const parseEarn = (s) => String(s).split(" ").filter(Boolean).map((t) => {
 /** Every title by id: { id, group, who, earn, w (world effects), b (battle effects), en, uk, weight, order }. */
 export const TITLES = {};
 TITLE_ROWS.forEach(([id, group, who, earn, w, b, en, uk], order) => {
+  if (TITLES[id]) throw new Error(`title ${id} twice in the table`); // a second row would silently replace the first
   const terms = parseEarn(earn);
   const weight = Math.max(0, ...terms.filter((x) => x.op[0] === ">" && x.n != null).map((x) => x.n));
   TITLES[id] = { id, group, who, earn: terms, w, b, en, uk, weight, order };
@@ -7475,7 +7559,10 @@ const featAt = (f, path) => {
   return num(v);
 };
 const kindTitle = (id) => /^(slayer|dread):([a-z]+)$/.exec(String(id));
+// "shield:<place id>": the Shield of one settlement, earned by the attacks on it the hero beat off (`feats.towns`).
+const shieldOf = (id) => (/^shield:([A-Za-z0-9_-]{1,40})$/.exec(String(id)) || [])[1] || null;
 const titleWeight = (id) => {
+  if (shieldOf(id)) return RULES.titles.town * RULES.titles.scale * 2;
   const m = kindTitle(id);
   return m ? RULES.titles[m[1]] * 2 : TITLES[id] ? TITLES[id].weight : 0;
 };
@@ -7490,6 +7577,7 @@ export function titlesOf(feats, who = "h") {
     if (n >= T.dread) out.push(`dread:${k}`);
     else if (n >= T.slayer) out.push(`slayer:${k}`);
   }
+  if (who === "h") for (const k of Object.keys(f.towns && typeof f.towns === "object" ? f.towns : {})) if (num(f.towns[k]) >= T.town && shieldOf(`shield:${k}`)) out.push(`shield:${k}`);
   const holds = (x) => {
     const a = featAt(f, x.path);
     const b = x.n != null ? x.n : featAt(f, x.by) * x.k;
@@ -7515,6 +7603,7 @@ export function titleWorld(st, key) {
 export function titleEffects(id) {
   const m = kindTitle(id);
   if (m) return { w: {}, b: { ...RULES.titles.kind[m[1]] }, against: m[2] };
+  if (shieldOf(id)) return { w: { home: RULES.titles.townVibe }, b: {}, place: shieldOf(id) };
   return TITLES[id] ? { w: { ...TITLES[id].w }, b: { ...TITLES[id].b } } : { w: {}, b: {} };
 }
 // Change one holder's counts and say in the journal what titles that earned or lost. `who`: "hero" or a fighter's id.
@@ -7535,15 +7624,38 @@ const addFeat = (f, path, n = 1) => {
 };
 // One count of the hero's (a talk, a tone, a counted journal event).
 const heroFeat = (st, events, path) => { if (st.party) countFeat(st, events, "hero", st.party, (f) => addFeat(f, path)); };
+// An attack on a settlement beaten off by the hero: a raid fought at it, or a raiding party on its way to it.
+const heldTown = (st, events, placeId) => { if (placeById(st, placeId)) heroFeat(st, events, ["towns", placeId]); };
 // A named monster: a beast leader from `RULES.titles.named.from` strength, by the encounter's own seed, so
-// the board, the card and the count agree. Its id "<family>:<n>" names it (`monsterName`).
+// the board, the card and the count agree. Its id "<family>:<n>" names it (`monsterName`). At a lair it is the lair's own
+// (`boss`), the same at every visit. One that the party has beaten does not come back, and one that has a lair
+// is met there and nowhere else.
 export function namedMonster(st, ps = st.pause) {
   const N = RULES.titles.named;
-  if (!ps || ps.kind !== "beasts" || ps.count || num(ps.strength) < N.from) return null;
+  if (!ps || ps.kind !== "beasts" || ps.count) return null;
+  const lair = ps.lair && lairById(st, ps.lair);
+  if (lair) return lair.boss || null;
+  if (num(ps.strength) < N.from) return null;
   const family = FAMILIES.includes(ps.family) ? ps.family : "wolves";
   const r = rng(st.seed, "named", num(ps.t));
   if (r() >= N.chance) return null;
-  return `${family}:${Math.floor(r() * MONSTER_NAMES[family].length)}`;
+  return freeMonster(st, family, r);
+}
+// A name of the family nobody has beaten and no lair holds, or null when none is left.
+function freeMonster(st, family, r) {
+  const n = MONSTER_NAMES[family].length, first = Math.floor(r() * n);
+  for (let i = 0; i < n; i++) {
+    const id = `${family}:${(first + i) % n}`;
+    const seen = monsterMet(st, id);
+    if (!(seen && seen.won != null) && !(st.lairs || []).some((l) => l.boss === id)) return id;
+  }
+  return null;
+}
+// The creature a named monster is (its family's big one), and what the field book holds of it: { met, won? }, world times.
+const monsterKind = (id) => (PACKS[String(id).split(":")[0]] || PACKS.wolves)[1];
+export function monsterMet(st, id) {
+  const e = st.field && st.field.creatures && st.field.creatures[monsterKind(id)];
+  return (e && e.named && Object.prototype.hasOwnProperty.call(e.named, id) && e.named[id]) || null;
 }
 // One fight, counted for the hero and for every companion in it. `how`: "won", "lost" or "fled"; `ctx.kind` and
 // `ctx.family` say whom it was against; `more`: { band, strength } of a fight that was fought.
@@ -7564,6 +7676,7 @@ function tallyFight(st, events, ctx, how, more = {}) {
     if (hero && st.party.hpMax && st.party.hp / st.party.hpMax <= T.close) addFeat(f, ["close"]);
     if (nightAt(st.clock.t)) addFeat(f, ["night"]);
     if (raid) addFeat(f, ["raids"]);
+    if (hero && raid && placeById(st, st.pause.place)) addFeat(f, ["towns", st.pause.place]);
     if (ctx.dungeon) addFeat(f, ["deep"]);
     if (ctx.lair) addFeat(f, ["lairs"]);
     if (strength >= T.big) addFeat(f, ["big"]);
@@ -7581,7 +7694,8 @@ function tallyFight(st, events, ctx, how, more = {}) {
 // A page's counts, clamped against bugs and stale pages only, as the field book's are: they only grow, by no more than
 // `room` in a snapshot (talks and journal events, which take no clock time, by `RULES.titles.eventRoom` more); a kind of
 // win never outnumbers the wins. Null when nothing was ever counted.
-function cleanFeats(raw, stored, room) {
+// `places`: the ids of the province's places, for the hero's `towns`; a companion has none.
+function cleanFeats(raw, stored, room, places) {
   const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {});
   const s = obj(stored), r = obj(raw);
   const grow = (a, b, n) => clamp(b == null ? num(a) : b, num(a), num(a) + n);
@@ -7603,6 +7717,13 @@ function cleanFeats(raw, stored, room) {
     }
     if (Object.keys(o).length) out[m] = o;
   }
+  // the settlements held: those stored, in any province, and new ones of this one; never more than the wins
+  const st = obj(s.towns), rt = obj(r.towns), towns = {};
+  for (const k of new Set([...Object.keys(st), ...Object.keys(rt).filter((x) => places && places.has(x))])) {
+    const n = Math.min(num(out.won), grow(st[k], rt[k], room));
+    if (n && shieldOf(`shield:${k}`)) towns[k] = n;
+  }
+  if (Object.keys(towns).length) out.towns = towns;
   return Object.keys(out).length ? out : null;
 }
 // The page's book, clamped against bugs and stale pages only: known ids, counts that only grow and by no
@@ -7626,6 +7747,16 @@ function cleanField(raw, stored, oldT, newT) {
     // the skills seen in a fight: what was stored stays, a sent one counts if the creature has it
     const skills = [...new Set([...(Array.isArray(base.skills) ? base.skills : []), ...(Array.isArray(r && r.skills) ? r.skills : [])])].filter((x) => CREATURES[id].skills.includes(x));
     if (skills.length) e.skills = skills;
+    // the named ones met: of this creature's kind; the first meeting and the win never move once stored
+    const named = {}, bs = isRec(base.named) ? base.named : {}, rs = isRec(r && r.named) ? r.named : {};
+    for (const k of new Set([...Object.keys(bs), ...Object.keys(rs)])) {
+      if (!monsterName(k, "en") || monsterKind(k) !== id) continue;
+      const a = own(bs, k) || {}, b = isRec(own(rs, k)) ? rs[k] : {};
+      const met = a.met != null ? a.met : clamp(b.met, 0, newT);
+      const won = a.won != null ? a.won : b.won != null ? clamp(b.won, met, newT) : null;
+      named[k] = { met, ...(won != null ? { won } : {}) };
+    }
+    if (Object.keys(named).length) e.named = named;
     creatures[id] = e;
   }
   return { creatures };
@@ -7774,7 +7905,7 @@ function lastOf(st, sec, id) {
     const hall = guild ? placeById(st, x.place) : null;
     return { ...out, ...(hall && hall.found ? { home: hall.id, homeName: text(hall.name, 60) } : {}), mood: factionStanding(st, band ? "band" : guild ? "guild" : id) };
   }
-  if (lairById(st, id)) return { ...out, name: "", kind: "lair", foe: x.foe.kind === "robbers" ? "robbers" : FAMILIES.includes(x.foe.family) ? x.foe.family : "wolves" };
+  if (lairById(st, id)) return { ...out, name: "", kind: "lair", foe: x.foe.kind === "robbers" ? "robbers" : FAMILIES.includes(x.foe.family) ? x.foe.family : "wolves", ...(x.boss ? { boss: x.boss } : {}) };
   if (siteById(st, id)) return { ...out, kind: x.kind, site: 1 };
   const lord = holderOf(st, x);
   const lp = lord && personById(st, lord);
@@ -8793,7 +8924,7 @@ function cleanEcon(raw, prev, st, grid) {
   if (grid) layRoads(grid, built, t);
   const links = grid ? econLinks(st, grid) : (base && base.links) || [];
   // what the caravans carry today: only caravans of the roads, between two nodes, goods of the list; a cart the page
-  // dropped keeps the stored one
+  // dropped keeps the stored one, but not one of a day gone by: its load has reached its end (`econArrive`)
   const nodeOk = (id) => nodes.some((n) => n.place === id);
   const carts = {};
   const rawCarts = raw.carts && typeof raw.carts === "object" ? raw.carts : {};
@@ -8801,7 +8932,7 @@ function cleanEcon(raw, prev, st, grid) {
     if (!/^cv\d{1,3}$/.test(id) || !c || typeof c !== "object" || !nodeOk(c.a) || !nodeOk(c.b) || c.a === c.b) continue;
     carts[id] = { day: Math.round(num(c.day)), a: c.a, b: c.b, ab: goods(c.ab, 2 * E.haul, 0, true), ba: goods(c.ba, 2 * E.haul, 0, true) };
   }
-  for (const [id, c] of Object.entries((base && base.carts) || {})) if (!carts[id] && nodeOk(c.a) && nodeOk(c.b)) carts[id] = JSON.parse(JSON.stringify(c));
+  for (const [id, c] of Object.entries((base && base.carts) || {})) if (!carts[id] && c.day >= num(raw.day) && nodeOk(c.a) && nodeOk(c.b)) carts[id] = JSON.parse(JSON.stringify(c));
   return {
     v: 1,
     spec: { seed: st.seed, archetype: ECON_ARCHETYPES.includes(spec.archetype) ? spec.archetype : (base && base.spec.archetype) || (grid ? archetypeOf(grid) : "border") },
@@ -10272,21 +10403,24 @@ export function nickPhrase(st, lang, id) {
   const nick = id === undefined ? fameNow(st).nick : id;
   if (!nick) return "";
   const l = langOf(lang || st.lang);
-  const t = titleName(nick, l);
+  const t = titleName(nick, l, st);
   const name = text(st.party && st.party.name, 40);
   if (l === "uk") return name ? `${name} ${t}` : t;
   const the = /^the /i.test(t) ? t : `the ${t}`;
   return name ? `${name} ${the}` : the.replace(/^t/, "T");
 }
-const fameNames = (id) => (id ? { en: titleName(id, "en"), uk: titleName(id, "uk") } : null);
+const fameNames = (id, st) => (id ? { en: titleName(id, "en", st), uk: titleName(id, "uk", st) } : null);
+// The other names the talk may know the hero by: the most telling titles past the nickname, kept with the last
+// word so that voice can say them; none before the land has heard of the hero.
+const fameOthers = (st, now) => (now.tier >= 1 && st.party ? heroTitles(st).filter((id) => id !== now.nick).slice(0, RULES.fame.told).map((id) => fameNames(id, st)) : []);
 // Compare fame with the last word the journal gave, and tell a change once: a new tier (`fame`, n 1 up or -1 down, with
 // the nickname), a new nickname at the same tier (`nick`), or the name turning ill or clearing (`repute`, n -1 ill, 1 clear). A world without the last word, or with one from before this was added (no `v`), takes it silently.
-const fameWordOf = (now) => ({ v: 2, tier: now.tier, nick: now.nick, nn: fameNames(now.nick), bad: now.bad ? 1 : 0 });
+const fameWordOf = (now, st) => ({ v: 2, tier: now.tier, nick: now.nick, nn: fameNames(now.nick, st), more: fameOthers(st, now), bad: now.bad ? 1 : 0 });
 function updateFame(st, events) {
   if (!st.party) return;
   const now = fameNow(st);
   const was = st.fame && Number.isInteger(st.fame.tier) && st.fame.v === 2 ? st.fame : null;
-  st.fame = fameWordOf(now);
+  st.fame = fameWordOf(now, st);
   if (!was || !events) return;
   if (now.tier !== was.tier) emit(st, events, { k: "fame", a: FAME_TIERS[now.tier], ...(now.nick ? { b: now.nick } : {}), n: now.tier > was.tier ? 1 : -1 });
   else if (now.nick && now.nick !== was.nick) emit(st, events, { k: "nick", b: now.nick });
@@ -10298,10 +10432,10 @@ function cleanFame(raw, prev, st) {
   const ok = (w) => w && typeof w === "object" && Number.isInteger(w.tier) && w.v === 2;
   const pick = ok(raw) ? raw : ok(prev) ? prev : null;
   const now = fameNow(st);
-  if (!pick) return fameWordOf(now);
+  if (!pick) return fameWordOf(now, st);
   const held = st.party ? heroTitles(st) : [];
   const nick = typeof pick.nick === "string" && held.includes(pick.nick) ? pick.nick : now.nick;
-  return { v: 2, tier: clamp(pick.tier, 0, 4), nick, nn: fameNames(nick), bad: pick.bad ? 1 : 0 };
+  return { v: 2, tier: clamp(pick.tier, 0, 4), nick, nn: fameNames(nick, st), more: fameOthers(st, { ...now, nick }), bad: pick.bad ? 1 : 0 };
 }
 
 // ---------- meeting and fights ----------
@@ -10312,6 +10446,28 @@ function partyMod(st) {
 export function fightOdds(st, strength) {
   return bandOdds(quickFightMod(st, strength));
 }
+// The numbers the encounter's buttons show before a choice; the rolls below use the same ones.
+/** The chance, 0..1, that 2d6 + `mod` reaches `need`. */
+export function rollChance(need, mod) {
+  let n = 0;
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (a + b + mod >= need) n += 1;
+  return n / 36;
+}
+/** What the party adds to a run from a fight. */
+export const fleeMod = (st) => 1 + checkMod(st.party.sheet, "stealth") + titleWorld(st, "flee");
+/** What a run from this pause has to reach: the band (and its raid) is harder to shake off. */
+export const fleeNeed = (ps) => (ps && (ps.kind === "band" || ps.kind === "raid") ? 8 : 7);
+/** What the party adds to a threat on the road. */
+export const threatMod = (st) => checkMod(st.party.sheet, "intimidation") + (st.party.mates || []).length;
+/** What a fight takes by its band: health (the one-roll fight only; a grid battle counts its own wounds) and a share of the purse. */
+export const FIGHT_COST = { miss: { hp: 2, purse: 0.5 }, nobut: { hp: 1, purse: 0.2 }, yesbut: { hp: 1, purse: 0 }, full: { hp: 0, purse: 0 } };
+/** The coins a fight of this pause ending in `band` takes. No pause is a dungeon's fight, which pays in wounds only, as does a
+ *  robbery of the party's own. */
+export function fightToll(st, band) {
+  const ps = st.pause, share = FIGHT_COST[band].purse;
+  if (!ps || ps.rob || !share) return 0;
+  return Math.ceil(st.party.purse * (ps.guards !== undefined || ps.town ? RULES.crime.fine.taken : share));
+}
 // A quick fight uses the same opponent count as the field battle. `company` permits solo balance checks until hiring exists.
 export function quickCountAdjustment(foes, allies) {
   const party = Math.max(1, allies);
@@ -10320,7 +10476,7 @@ export function quickCountAdjustment(foes, allies) {
 }
 export function quickFightMod(st, strength, company) {
   const ps = st.pause;
-  const base = partyMod(st) - (strength - 6) - levelFightMod(ps && (ps.kind === "band" || ps.kind === "raid") ? roamLevel(st, st.band) : ps && ps.level) + perkFightMod(st, company) + foeFightMod(st, company);
+  const base = partyMod(st) - (strength - 6) - levelFightMod(ps && (ps.kind === "band" || ps.kind === "raid") ? roamLevel(st, st.band) : ps && ps.level) + perkFightMod(st, company) + foeFightMod(st, company) + gearFightMod(st, company);
   if (!ps || !["band", "raid", "beasts", "robbers"].includes(ps.kind)) return base;
   const foes = ps.kind === "robbers" ? (ps.count || ps.size || 1) : ps.kind === "beasts" ? (ps.count || (strength >= 6 ? 4 : 3)) : st.band.size;
   const allies = 1 + (company == null ? companionsOf(st).length : Math.max(0, Math.floor(company)));
@@ -10418,14 +10574,15 @@ export function foeFightParts(figures, foe) {
   if (!foe || foe.kind !== "beasts") return { gain: 0, kinds: [], mod: 0 };
   const family = ownKey(PACKS, foe.family) ? foe.family : "wolves";
   const shares = packShares({ ...foe, family });
-  let gain = num(F.family[family]);
+  let gain = num(F.family[family]) + (foe.named ? F.named : 0);
   const kinds = [];
   for (const [i, f] of (figures || []).entries()) {
-    const w = F.kind[i === 0 ? "lead" : "mates"];
     // the best of the figure's weapon sets against this pack: the held one wins a tie
     let kind = null, g = -Infinity;
     for (const gear of [f.gear, ...(Array.isArray(f.sets) ? f.sets : [])]) {
       const k = figureDamage(gear, f.type);
+      const type = (gear && ownKey(QUICK_GEAR_TYPES, gear.skill) && QUICK_GEAR_TYPES[gear.skill]) || f.type;
+      const w = F.kind[i === 0 ? "lead" : type === "arch" || type === "mage" ? type : "mates"];
       const v = shares.reduce((n, [id, share]) => n + share * num(w[KIND_STEP[num(CREATURES[id].resist?.[k])]]), 0);
       if (v > g) { kind = k; g = v; }
     }
@@ -10438,8 +10595,21 @@ export function foeFightParts(figures, foe) {
 export function foeFightMod(st, company) {
   const ps = st && st.party ? st.pause : null;
   if (!ps || ps.kind !== "beasts") return 0;
-  return foeFightParts(perkFightFigures(st, company), { kind: "beasts", family: ps.family || "wolves", strength: ps.strength, count: ps.count }).mod;
+  return foeFightParts(perkFightFigures(st, company), { kind: "beasts", family: ps.family || "wolves", strength: ps.strength, count: ps.count, named: !!namedMonster(st, ps) }).mod;
 }
+// ---------- the quick fight's gear modifier ----------
+// What armour points cut of every hit: a copy of the battle's `RULES.armour` and `armourTier`, as plugins cannot import
+// each other. test/quick-fight-gear.test.ts keeps them equal.
+export const QUICK_ARMOUR = { tiers: [1, 2, 4, 5, 7, 8], cut: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3] };
+export const armourCut = (points) => QUICK_ARMOUR.cut[QUICK_ARMOUR.tiers.filter((t) => num(points) >= t).length];
+// What the weapons in hand and the armour of the party's figures do to the one-roll fight (`RULES.quickGear`), the figures
+// given as `perkFightFigures` gives them (the hero first). A plain whole weapon and no armour is 0; a broken weapon costs.
+export function gearFightParts(figures) {
+  const G = RULES.quickGear;
+  const gain = (figures || []).reduce((n, f, i) => (f.gear ? n + ((num(f.gear.atk) || 1) - 1) * G.atk[i === 0 ? "lead" : "mates"] + armourCut(f.gear.armour) * G.cut : n), 0);
+  return { gain: Math.round(gain * 100) / 100, mod: clamp(gain / G.perMod, -G.cap, G.cap) || 0 };
+}
+export const gearFightMod = (st, company) => (st && st.party ? gearFightParts(perkFightFigures(st, company)).mod : 0);
 // ---------- injuries: who falls is hurt (CHARACTER-SHEET section 4) ----------
 // The sheet of the hero ("hero") or of a companion by their `who`, with the id the log names them by.
 function woundSheet(st, who) {
@@ -10545,6 +10715,27 @@ export function wearKits(st, events, band) {
       else if (before > W.warn && after <= W.warn) emit(st, events, ev);
     }
   }
+}
+// The worn pieces that are broken on whoever would stand in a fight now: the hero and the companions who are
+// with the party. The encounter card names them before a fight, since a broken piece gives no attack, armour or
+// attribute until a smith mends it. `lang` words each one as the log does.
+export function brokenWorn(st, lang) {
+  const out = [];
+  const kits = [{ kit: st.party && st.party.kit, who: "hero" }];
+  for (const m of (st.party && st.party.mates) || []) {
+    if (m.away != null) continue;
+    const p = fighterById(st, m.id);
+    if (p && p.fighter && p.fighter.kit) kits.push({ kit: p.fighter.kit, who: p.id });
+  }
+  for (const { kit, who } of kits) {
+    for (const slot of Object.keys(RULES.items.wear.slots)) {
+      const item = kit && kit.worn && kit.worn[slot];
+      if (!item || !wears(item.base) || conditionOf(item) > 0) continue;
+      const name = item.known ? itemTitle(item.base, item.q, lang === "uk" ? "uk" : "en", item.look) : lang === "uk" ? "спорядження" : "gear";
+      out.push({ who, slot, name: who === "hero" ? name : `${name} (${nameOf(st, who)})` });
+    }
+  }
+  return out;
 }
 // What mending costs at a smith: each worn piece of the party (the hero's kit first, then the companions'), with the
 // coins it takes. A broken or worn piece in the bag counts too.
@@ -10751,13 +10942,13 @@ function settleFight(st, grid, events, band, total, ctx, hpLeft) {
   if (deadly) {
     // no wounds to count: the party is gone
   } else if (band === "miss") {
-    hurt(2);
-    lose(0.5);
+    hurt(FIGHT_COST.miss.hp);
+    lose(FIGHT_COST.miss.purse);
   } else if (band === "nobut") {
-    hurt(1);
-    lose(0.2);
+    hurt(FIGHT_COST.nobut.hp);
+    lose(FIGHT_COST.nobut.purse);
   } else if (band === "yesbut") {
-    hurt(1);
+    hurt(FIGHT_COST.yesbut.hp);
     res.loot = ["band", "robbers"].includes(ctx.kind) && !ctx.rob ? between(r, 5, 15) : 0;
   } else res.loot = ["band", "robbers"].includes(ctx.kind) && !ctx.rob ? between(r, 10, 25) : 0;
   const won = band === "yesbut" || band === "full";
@@ -10888,6 +11079,7 @@ function settleFight(st, grid, events, band, total, ctx, hpLeft) {
     const down = st.raids.find((x) => x.id === ctx.sortie);
     st.raids = st.raids.filter((x) => x.id !== ctx.sortie);
     emit(st, events, { k: "sortiedown" });
+    heldTown(st, events, down.place);
     stirDanger(st, "won");
     // the village it went for is grateful
     if (placeById(st, down.place)) {
@@ -11283,6 +11475,7 @@ export const questSizeFits = (frame, size) => (frame === "gen" ? RULES.questGenS
 export function resolve(st, grid, choice, opts) {
   const ps = st.pause;
   if (!ps) return { ok: false, error: "no pause" };
+  const monster = namedMonster(st, ps); // read before the fight: a beaten one's lair is gone after it
   if (ps.kind === "site") {
     if (choice !== "explore" && choice !== "pass") return { ok: false, error: "bad choice" };
     st.pause = null;
@@ -11349,7 +11542,7 @@ export function resolve(st, grid, choice, opts) {
       result = { kind: "pay", toll };
     } else if (choice === "flee") {
       const dice = [];
-      const total = roll2d6(st, "flee", dice) + 1 + checkMod(p.sheet, "stealth") + titleWorld(st, "flee");
+      const total = roll2d6(st, "flee", dice) + fleeMod(st);
       const roll = rollOf("flee", dice, total, 8);
       if (total >= 8) {
         b.cooldown = st.clock.t + 6 * 60;
@@ -11382,7 +11575,7 @@ export function resolve(st, grid, choice, opts) {
     }
     if (choice === "flee" && ps.extort) {
       const dice = [];
-      const total = roll2d6(st, "flee", dice) + 1 + checkMod(p.sheet, "stealth") + titleWorld(st, "flee");
+      const total = roll2d6(st, "flee", dice) + fleeMod(st);
       const roll = rollOf("flee", dice, total, 7);
       if (total >= 7) {
         st.guardsCd = st.clock.t + RULES.crime.guards.letBe;
@@ -11398,7 +11591,7 @@ export function resolve(st, grid, choice, opts) {
       if (!result) return { ok: false, error: "cannot_pay" };
     } else if (choice === "flee") {
       const dice = [];
-      const total = roll2d6(st, "flee", dice) + 1 + checkMod(p.sheet, "stealth") + titleWorld(st, "flee");
+      const total = roll2d6(st, "flee", dice) + fleeMod(st);
       const roll = rollOf("flee", dice, total, 7);
       if (total >= 7) {
         st.guardsCd = st.clock.t + RULES.crime.guards.letBe;
@@ -11411,7 +11604,7 @@ export function resolve(st, grid, choice, opts) {
   } else if (ps.kind === "beasts" || ps.kind === "robbers") {
     if (choice === "flee") {
       const dice = [];
-      const total = roll2d6(st, "flee", dice) + 1 + checkMod(p.sheet, "stealth") + titleWorld(st, "flee");
+      const total = roll2d6(st, "flee", dice) + fleeMod(st);
       const roll = rollOf("flee", dice, total, 7);
       if (total >= 7) {
         tallyFight(st, events, { kind: ps.kind, family: ps.family }, "fled");
@@ -11450,7 +11643,7 @@ export function resolve(st, grid, choice, opts) {
       p.rest = null;
       deedTo(st, headOf(st, ps.place), "abandoned_her");
       const dice = [];
-      const total = roll2d6(st, "flee", dice) + 1 + checkMod(p.sheet, "stealth") + titleWorld(st, "flee");
+      const total = roll2d6(st, "flee", dice) + fleeMod(st);
       const roll = rollOf("flee", dice, total, 8);
       if (total >= 8) {
         cool(6);
@@ -11465,7 +11658,7 @@ export function resolve(st, grid, choice, opts) {
   }
   if ((choice === "flee" && result.ok) || (ps.kind === "raid" && choice === "hide")) markSkill(st, events, "stealth", ps.t);
   // the field book: whatever the choice, the party has met them; a won fight counts toward what it learns
-  if (ps.kind === "beasts") result.book = noteMeeting(st, { family: ps.family, strength: ps.strength, count: ps.count, t: ps.t, ground: ps.terrain, won: !!(result.fight && ["yesbut", "full"].includes(result.fight.band)) });
+  if (ps.kind === "beasts") result.book = noteMeeting(st, { named: monster, family: ps.family, strength: ps.strength, count: ps.count, t: ps.t, ground: ps.terrain, won: !!(result.fight && ["yesbut", "full"].includes(result.fight.band)) });
   st.pause = null;
   return { ok: true, result, events };
 }
@@ -12081,7 +12274,7 @@ function robFailed(st, grid, events, ps) {
 function threaten(st, grid, events, ps, toEnd) {
   const R = RULES.crime.rob[ps.victim] || RULES.crime.rob.pilgrim;
   const dice = [];
-  const total = roll2d6(st, "threaten", dice) + checkMod(st.party.sheet, "intimidation") + (st.party.mates || []).length;
+  const total = roll2d6(st, "threaten", dice) + threatMod(st);
   const roll = rollOf("threaten", dice, total, R.need);
   if (total >= R.need) return { kind: "threaten", ok: true, total, roll, coins: robDone(st, grid, events, ps, RULES.crime.threatShare, true) };
   return { kind: "threaten", ok: false, total, roll, fight: applyFight(st, grid, events, ps.strength, 1, robCtx(ps, toEnd)) };
@@ -12511,10 +12704,12 @@ export function vibeStart(st, personId) {
   // how their place lives: cooler where bread is dear or people are restless, warmer where it is rich
   const M = RULES.econ.mood;
   const mood = econPlaceStates(st, p.place || (p.folk && p.folk.home) || null).reduce((a, k) => a + (M[k] || 0), 0);
+  // the people of a settlement whose Shield the hero is
+  const shield = heroTitles(st).includes(`shield:${p.place || (p.folk && p.folk.home)}`) ? RULES.titles.townVibe : 0;
   // the calling's quirks: a lord's man who knows the deserter's face, a village that fears the witch
   const C = RULES.calling;
   const quirk = (knowsHeroFace(st, p) ? C.deserter.vibe : 0) + (fearsHero(st, p.place || (p.folk && p.folk.home) || null) ? C.witch.vibe : 0);
-  return round2(Math.max(-V.startMax, Math.min(V.startMax, standingOf(p.bond || bondFrom(p.soul)).tier * V.start + titleWorld(st, "vibe") + sought + mood + quirk)));
+  return round2(Math.max(-V.startMax, Math.min(V.startMax, standingOf(p.bond || bondFrom(p.soul)).tier * V.start + titleWorld(st, "vibe") + sought + mood + quirk + shield)));
 }
 /** How much a tone moves this person, 1 for anyone plain: the temperament numbers (`lean`, from 50 either way) and
  *  the card's cues on the tone's deed (a curious person prizes being asked, a bitter one feels a cold shoulder more).
@@ -13577,7 +13772,7 @@ function cleanFolk(raw, st, prev) {
       if (w && ROAD_ID.test(String(w.id)) && Array.isArray(w.at) && w.at.length === 2) out.folk.road = { id: String(w.id), at: [clamp(w.at[0], 0, 4096), clamp(w.at[1], 0, 4096)], t: clamp(w.t, 0, t), ...(typeof w.co === "string" && ID.test(w.co) ? { co: w.co } : {}) };
       const look = cleanLook(p.look, old && old.look);
       if (look) out.look = look;
-      out.soul = old ? old.soul : rollSoul(st.seed, out);
+      out.soul = soulKept(out, p, old, st.seed);
       out.bond = cleanBond(p.bond, { soul: out.soul, bond: old?.bond });
       out.deeds = cleanDeeds(p.deeds, t);
       const seen = cleanSeen(p.seen, t, old && old.seen);
@@ -13676,7 +13871,7 @@ function cleanFighters(raw, st, prev, room = 0) {
     // A guild fighter keeps the face bound at the first talk, as townsfolk do.
     const look = cleanLook(p.look, old && old.look);
     if (look) out.look = look;
-    out.soul = old ? old.soul : rollSoul(st.seed, out);
+    out.soul = soulKept(out, p, old, st.seed);
     out.bond = cleanBond(p.bond, { soul: out.soul, bond: old?.bond });
     out.deeds = cleanDeeds(p.deeds, t);
     const seen = cleanSeen(p.seen, t, old && old.seen);
@@ -14035,6 +14230,7 @@ function usedSkills(st, events, used, encounter) {
 export function resolveBattle(st, grid, outcome, opts) {
   const ps = st.pause;
   if (!ps || !["band", "beasts", "raid", "robbers"].includes(ps.kind)) return { ok: false, error: "no pause" };
+  const monster = namedMonster(st, ps); // read before the fight: a beaten one's lair is gone after it
   if (!outcome || !BANDS.includes(outcome.band)) return { ok: false, error: "bad choice" };
   const events = [];
   const p = st.party;
@@ -14058,7 +14254,7 @@ export function resolveBattle(st, grid, outcome, opts) {
       awardXp(st, events, RULES.xpDefend, "defend");
     } else p.rest = null;
   }
-  if (ps.kind === "beasts") f.book = noteMeeting(st, { family: ps.family, strength: ps.strength, count: ps.count, t: ps.t, ground: ps.terrain, won: !outcome.fled && (f.band === "yesbut" || f.band === "full"), seen: outcome.seen });
+  if (ps.kind === "beasts") f.book = noteMeeting(st, { named: monster, family: ps.family, strength: ps.strength, count: ps.count, t: ps.t, ground: ps.terrain, won: !outcome.fled && (f.band === "yesbut" || f.band === "full"), seen: outcome.seen });
   st.pause = null;
   return { ok: true, result: { kind: "battle", fled: !!outcome.fled, fight: f }, events };
 }
@@ -15056,8 +15252,8 @@ const EV = {
     healed: (s, e) => `${e.a === "hero" ? "Your" : `${nameOf(s, e.a)}'s`} injury has healed (${ATTR_EN[e.c] || e.c}).`,
     scarred: (s, e) => `${e.a === "hero" ? "Your" : `${nameOf(s, e.a)}'s`} injury has healed, but it left a scar: ${ATTR_EN[e.c] || e.c} −1 for good.`,
     matewants: (s, e) => `${nameOf(s, e.a)} would like to stay with you.`,
-    title: (s, e) => (e.a === "hero" ? `You are called ${titleName(e.b, "en")} now.` : `${nameOf(s, e.a)} is called ${titleName(e.b, "en")} now.`),
-    titlelost: (s, e) => (e.a === "hero" ? `Nobody calls you ${titleName(e.b, "en")} any more.` : `Nobody calls ${nameOf(s, e.a)} ${titleName(e.b, "en")} any more.`),
+    title: (s, e) => (e.a === "hero" ? `You are called ${titleName(e.b, "en", s)} now.` : `${nameOf(s, e.a)} is called ${titleName(e.b, "en", s)} now.`),
+    titlelost: (s, e) => (e.a === "hero" ? `Nobody calls you ${titleName(e.b, "en", s)} any more.` : `Nobody calls ${nameOf(s, e.a)} ${titleName(e.b, "en", s)} any more.`),
     repute: (s, e) => (num(e.n) < 0 ? "Word of you turns ill: people trust you less, and prices rise for you." : "The ill talk of you dies down."),
     fame: (s, e) => (num(e.n) < 0 ? `Talk of you fades. Fame: ${fameWord(FAME_TIERS.indexOf(e.a), "en")}.` : `Word of you spreads. Fame: ${fameWord(FAME_TIERS.indexOf(e.a), "en")}.${e.b ? ` People call you ${nickPhrase(s, "en", e.b)}.` : ""}`),
     nick: (s, e) => `People call you ${nickPhrase(s, "en", e.b)} now.`,
@@ -15254,8 +15450,8 @@ const EV = {
     healed: (s, e) => `${e.a === "hero" ? "Ваша травма" : `Травма (${nameOf(s, e.a)})`} загоїлася (${ATTR_UK[e.c] || e.c}).`,
     scarred: (s, e) => `${e.a === "hero" ? "Ваша травма" : `Травма (${nameOf(s, e.a)})`} загоїлася, але лишила шрам: ${ATTR_UK[e.c] || e.c} −1 назавжди.`,
     matewants: (s, e) => `Хоче залишитися з вами: ${nameOf(s, e.a)}.`,
-    title: (s, e) => (e.a === "hero" ? `Тепер вас звуть так: ${titleName(e.b, "uk")}.` : `Нове звання (${nameOf(s, e.a)}): ${titleName(e.b, "uk")}.`),
-    titlelost: (s, e) => (e.a === "hero" ? `Вас більше не звуть так: ${titleName(e.b, "uk")}.` : `Звання більше нема (${nameOf(s, e.a)}): ${titleName(e.b, "uk")}.`),
+    title: (s, e) => (e.a === "hero" ? `Тепер вас звуть так: ${titleName(e.b, "uk", s)}.` : `Нове звання (${nameOf(s, e.a)}): ${titleName(e.b, "uk", s)}.`),
+    titlelost: (s, e) => (e.a === "hero" ? `Вас більше не звуть так: ${titleName(e.b, "uk", s)}.` : `Звання більше нема (${nameOf(s, e.a)}): ${titleName(e.b, "uk", s)}.`),
     repute: (s, e) => (num(e.n) < 0 ? "Про вас пішла лиха слава: вам менше вірять, і ціни для вас ростуть." : "Лихі розмови про вас стихають."),
     fame: (s, e) => (num(e.n) < 0 ? `Про вас говорять дедалі менше. Слава: ${fameWord(FAME_TIERS.indexOf(e.a), "uk")}.` : `Про вас пішла слава. Слава: ${fameWord(FAME_TIERS.indexOf(e.a), "uk")}.${e.b ? ` Люди звуть вас ${nickPhrase(s, "uk", e.b)}.` : ""}`),
     nick: (s, e) => `Тепер люди звуть вас ${nickPhrase(s, "uk", e.b)}.`,
@@ -15441,8 +15637,18 @@ const EV = {
   },
 };
 // A title's name in a language; a kind's by the kind it hunts.
-export function titleName(id, lang) {
+// `st` names the settlement of a "Shield of ..." title: from the state, or from the field book when it lies in another
+// province; without it the title keeps a plain word.
+export function titleName(id, lang, st) {
   const i = lang === "uk" ? 1 : 0;
+  const at = shieldOf(id);
+  if (at) {
+    const kept = st && own(st.field && st.field.places, at)?.last;
+    const pl = st && (placeById(st, at) || kept);
+    const name = pl ? text(pl.name, 60) : "";
+    const uk = pl && pl.kind === "town" ? "міста" : "села";
+    return i ? (name ? `Щит ${uk} ${name}` : `Щит ${uk}`) : name ? `the Shield of ${name}` : "the Shield of a village";
+  }
   const m = kindTitle(id);
   if (m) return KIND_NAMES[m[2]] ? KIND_NAMES[m[2]][(m[1] === "dread" ? 2 : 0) + i] : String(id);
   return TITLES[id] ? (i ? TITLES[id].uk : TITLES[id].en) : String(id);
@@ -15676,6 +15882,19 @@ function boundSkills(next, stored, oldT, newT) {
 // positions, ids) from the stored state and takes only the mutable fields, clamped.
 const cell = (grid, c, fallback) => (Array.isArray(c) && passable(grid, clamp(c[0], 0, grid.w - 1), clamp(c[1], 0, grid.h - 1)) ? [clamp(c[0], 0, grid.w - 1), clamp(c[1], 0, grid.h - 1)] : fallback);
 const cells = (grid, list) => (Array.isArray(list) ? list.slice(0, RULES.pathMax).map((c) => cell(grid, c, null)).filter(Boolean) : []);
+// The party's own way is planned through land it has not seen (`planPath`), so it may lead over water it knows nothing of:
+// such a cell stays, and the walk finds out there and plans again (`stepOnce` never enters a closed cell). Only a gap ends
+// the way: a cell taken out of the middle would let the party step over a river after a reload.
+function wayCells(grid, list, from) {
+  const out = [];
+  let at = from;
+  for (const c of Array.isArray(list) ? list.slice(0, RULES.pathMax) : []) {
+    if (!Array.isArray(c) || !inGrid(grid, c[0], c[1]) || !Number.isInteger(c[0]) || !Number.isInteger(c[1]) || cheb(at, c) !== 1) break;
+    out.push([c[0], c[1]]);
+    at = c;
+  }
+  return out;
+}
 // The stranger and the trouble a model told for a road quest, as voice's `cleanPremise` gives them, cut to
 // its bounds; null when there is no title, asker or trouble. Words only: nothing in it moves a number.
 function cleanRoadPremise(pr) {
@@ -15754,6 +15973,10 @@ function cleanLairs(raw, prev, grid, cap = RULES.lairs.maxRank) {
     if (!f) continue;
     seen.add(l.id);
     out.push({ id: l.id, x: f.at[0], y: f.at[1], ri: Math.round(clamp(l.ri, 0, cap)), foe: f.foe, found: !!l.found, cd: f.cd });
+    // its named monster: the stored lair's own; a lair new in this snapshot brings one of its pack, if nobody else has it
+    const was = (Array.isArray(prev) ? prev : []).find((x) => x.id === l.id);
+    const boss = was ? was.boss : f.foe.kind === "beasts" && f.foe.strength >= RULES.titles.namedLair.from && monsterName(l.boss, "en") && String(l.boss).split(":")[0] === f.foe.family ? l.boss : null;
+    if (boss && !out.some((x) => x.boss === boss)) out[out.length - 1].boss = boss;
   }
   return out;
 }
@@ -15859,6 +16082,7 @@ function cleanHunt(c, grid) {
   const need = Math.round(clamp(c.need, 1, 20));
   return { area: { x: Math.round(clamp(a.x, 0, grid.w - 1)), y: Math.round(clamp(a.y, 0, grid.h - 1)), r: Math.round(clamp(a.r, 1, 12)) }, foe: { kind: "beasts", strength: Math.round(clamp(f.strength, 1, 12)), family: FAMILIES.includes(f.family) ? f.family : "wolves" }, need, got: Math.round(clamp(c.got, 0, need)) };
 }
+const seenOk = (seen, grid) => Array.isArray(seen) && seen.length === grid.h && seen.every((r) => typeof r === "string" && r.length === grid.w && /^[01]+$/.test(r));
 export function mergeSnapshot(prev, raw, grid) {
   if (!raw || typeof raw !== "object") return null;
   const st = migrateProgress(JSON.parse(JSON.stringify(prev)));
@@ -15874,7 +16098,10 @@ export function mergeSnapshot(prev, raw, grid) {
   const written = cleanHeroProfile(rp.profile);
   if (written) p.profile = written;
   p.at = cell(grid, rp.at, p.at);
-  p.path = cells(grid, rp.path);
+  // what the party has seen: the page's map, else the stored one (`st.seen` is taken over below)
+  const map = seenOk(raw.seen, grid) ? raw.seen : st.seen;
+  const unseen = (x, y) => !(map && map[y] && map[y][x] === "1");
+  p.path = wayCells(grid, rp.path, p.at);
   p.leg = Math.max(0, Math.min(1000, num(rp.leg)));
   const rest = rp.rest;
   p.rest = rest && ["camp", "inn"].includes(rest.kind) && num(rest.until) > st.clock.t
@@ -15933,7 +16160,7 @@ export function mergeSnapshot(prev, raw, grid) {
   st.whoSeq = clamp(raw.whoSeq, st.whoSeq || 0, 1e7);
   const featRoom = 2 + Math.max(0, Math.ceil((st.clock.t - storedT) / 30)); // a fight takes more than half an hour, at most
   st.fighters = cleanFighters(raw.fighters, st, st.fighters, featRoom) || st.fighters || [];
-  const feats = cleanFeats(rp.feats, p.feats, featRoom);
+  const feats = cleanFeats(rp.feats, p.feats, featRoom, new Set((prev.places || []).map((x) => x.id)));
   if (feats) p.feats = feats;
   st.folkSeq = clamp(raw.folkSeq, st.folkSeq || 0, 1e7);
   st.folk = cleanFolk(raw.folk, st, st.folk) || st.folk || [];
@@ -15953,9 +16180,9 @@ export function mergeSnapshot(prev, raw, grid) {
   st.stays = (Array.isArray(raw.stays) ? raw.stays : []).slice(0, RULES.staysMax).filter((v) => v && ID.test(v.id) && prev.places.some((pl) => pl.id === v.place && SETTLED.includes(pl.kind))).map((v) => ({ id: v.id, place: v.place, until: clamp(v.until, 0, 1e8), discount: !!v.discount }));
   p.pts = clamp(rp.pts, 0, 1e6);
   const d = rp.dest;
-  p.dest = d && typeof d === "object" && passable(grid, clamp(d.x, 0, grid.w - 1), clamp(d.y, 0, grid.h - 1)) ? { x: clamp(d.x, 0, grid.w - 1), y: clamp(d.y, 0, grid.h - 1), place: typeof d.place === "string" && ID.test(d.place) ? d.place : null } : null;
+  p.dest = d && typeof d === "object" && (passable(grid, clamp(d.x, 0, grid.w - 1), clamp(d.y, 0, grid.h - 1)) || unseen(clamp(d.x, 0, grid.w - 1), clamp(d.y, 0, grid.h - 1))) ? { x: clamp(d.x, 0, grid.w - 1), y: clamp(d.y, 0, grid.h - 1), place: typeof d.place === "string" && ID.test(d.place) ? d.place : null } : null;
   p.visited = (Array.isArray(rp.visited) ? rp.visited : []).filter((x) => prev.places.some((q) => q.id === x)).slice(0, 40);
-  if (Array.isArray(raw.seen) && raw.seen.length === grid.h && raw.seen.every((r) => typeof r === "string" && r.length === grid.w && /^[01]+$/.test(r))) st.seen = raw.seen.slice();
+  if (seenOk(raw.seen, grid)) st.seen = raw.seen.slice();
   p.seenPaid = Number.isFinite(Number(rp.seenPaid)) && rp.seenPaid != null ? clamp(rp.seenPaid, 0, grid.w * grid.h) : seenCount(st);
   p.leads = (Array.isArray(rp.leads) ? rp.leads : []).filter((x) => prev.places.some((q) => q.id === x) && !p.visited.includes(x)).slice(0, 40);
   for (const pl of st.places) {
@@ -16040,7 +16267,7 @@ export function mergeSnapshot(prev, raw, grid) {
   st.houses = cleanHouses(raw.houses, st.houses, prev.people);
   st.sites = cleanSites(raw.sites, prev.sites, grid);
   st.siteSeq = clamp(raw.siteSeq, prev.siteSeq || 0, 1e7);
-  st.lost = Object.fromEntries(Object.entries(raw.lost && typeof raw.lost === "object" ? raw.lost : prev.lost || {}).slice(0, 40).filter(([k]) => ID.test(k)).map(([k, v]) => [k, clamp(v, 0, 1e8)]));
+  st.lost = Object.fromEntries(Object.entries(raw.lost && typeof raw.lost === "object" ? raw.lost : prev.lost || {}).slice(0, 40).filter(([k]) => ROAD_ID.test(k)).map(([k, v]) => [k, clamp(v, 0, 1e8)]));
   st.job = raw.job === undefined ? (prev.job ? cleanJob(prev.job, st) : null) : cleanJob(raw.job, st);
   st.guest = cleanGuest(raw.guest === undefined ? prev.guest : raw.guest, st, "with");
   st.guestAsk = cleanGuest(raw.guestAsk === undefined ? prev.guestAsk : raw.guestAsk, st, "asks");

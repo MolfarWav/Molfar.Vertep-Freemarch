@@ -1,0 +1,109 @@
+{
+  "id": "the-pig-in-a-sack",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The piglet that mews", "uk": "Порося, яке нявчить" },
+  "asker": { "en": "A shopkeeper with a sack", "uk": "Крамар із мішком" },
+  "trouble": {
+    "en": "This dealer sold me a piglet in a sack at the fair. I opened it at home, and out came a cat, and a cross one. He swears it squealed when he tied it. I want my money back, or the pig.",
+    "uk": "Оцей перекупник продав мені на ярмарку порося в мішку. Розв'язав я вдома, а звідти кіт, та ще й злющий. А він божиться, що воно рохкало, як він зав'язував. Хай віддає гроші або свиню."
+  },
+  "truth": {
+    "en": "While the shopkeeper drank at the inn on the way home, his wife swapped the piglet for the inn's cat: she will not have a pig in their rooms above the shop. The piglet is in the inn's sty.",
+    "uk": "Поки крамар пив у корчмі дорогою додому, його дружина підмінила порося корчемним котом: свині в їхніх кімнатах над крамницею вона не хоче. Порося тепер у корчемному хліві."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "On the road a shopkeeper has caught up with a pig dealer and holds him by the sleeve; in his other hand a sack hisses and bulges. The dealer swears he tied a pink piglet in it with his own hands. The shopkeeper's wife stands a little apart and finds the hedge very interesting.",
+        "uk": "Крамар наздогнав на шляху свинаря й тримає його за рукав, а в другій руці в нього мішок, що сичить і ходить ходором. Свинар божиться, що власноруч зав'язав туди рожеве порося. Крамарева дружина стоїть віддалік і дуже уважно роздивляється живопліт."
+      },
+      "options": [
+        {
+          "label": { "en": "Look inside the sack", "uk": "Зазирнути в мішок" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "A big tabby, well fed, with a red string round its neck. Somebody's house cat, not a stray picked up to cheat with.", "uk": "Великий смугастий кіт, ситий, із червоною ниткою на шиї. Чийсь хатній, а не приблуда, якого підібрали, щоб ошукати." },
+          "bad": { "en": "The cat comes out before your hands go in, and leaves by way of your arms.", "uk": "Кіт вилазить раніше, ніж ви встигаєте сунути руку, і тікає просто по ваших руках." }
+        },
+        {
+          "label": { "en": "Ask the dealer to show how he ties a sack", "uk": "Попросити свинаря показати, як він зав'язує мішок" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Three turns and a loop, a dealer's knot, done without looking. The knot on this sack is a plain double one that any child can tie.", "uk": "Три оберти й петля, свинарський вузол, зав'язаний наосліп. А на цьому мішку простий подвійний, такий і дитина зав'яже." }
+        },
+        { "label": { "en": "Leave them to their sack", "uk": "Хай самі розбираються зі своїм мішком" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Where did the sack go between the fair and home? Straight home, says the shopkeeper, but for an hour at the inn by the crossroads, where it lay under the bench. His wife says the inn was full of cats, and suddenly starts talking about the dough she left rising at home.",
+        "uk": "Де був мішок між ярмарком і домом? Просто додому, каже крамар, хіба що годинку посиділи в корчмі на роздоріжжі, і мішок лежав під лавою. Дружина каже, що в корчмі тих котів повно, і раптом заводить мову про діжу з тістом, що лишилася вдома."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the innkeeper whether a cat went missing", "uk": "Спитати корчмаря, чи не пропав у нього кіт" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He has been calling his mouser since he opened the shutters. And yes, the shopkeeper's wife borrowed a sack from him, about so big, for onions.", "uk": "Він гукає свого мишолова відтоді, як відчинив корчму. І так, крамарева дружина позичала в нього мішок, отакий завбільшки, на цибулю." },
+          "bad": { "en": "He hears that his inn steals pigs and will not pour you so much as water.", "uk": "Він чує в цьому, що в його корчмі крадуть свиней, і не наллє вам навіть води." }
+        },
+        {
+          "label": { "en": "Walk a little way with the wife", "uk": "Пройтися трохи з дружиною" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "She says only that a pig is a filthy beast and the rooms over the shop smell of cheese as it is. Then she goes red and walks faster.", "uk": "Вона каже тільки, що свиня то бридка тварюка, а кімнати над крамницею й так тхнуть сиром. Тоді червоніє й прискорює крок." }
+        }
+      ]
+    },
+    {
+      "only_if": "heard",
+      "scene": {
+        "en": "Behind the inn's woodpile the wife stops and grips your sleeve. The piglet is in the inn's sty, she whispers; the stable boy took a coin to keep quiet. If her husband learns it here, on the road, half the street will laugh at him by supper.",
+        "uk": "За корчемною дровітнею дружина зупиняється й хапає вас за рукав. Порося в корчемному хліві, шепоче вона, конюх узяв монету й мовчить. Як чоловік дізнається отут, на шляху, то до вечері з нього вже півулиці реготатиме."
+      },
+      "options": [
+        {
+          "label": { "en": "Promise to keep her name out of it", "uk": "Пообіцяти, що її не згадають" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "She breathes out and tells you the rest: the cat is the inn's mouser, and it bites anybody but the innkeeper.", "uk": "Вона видихає й розповідає решту: кіт корчемний, мишолов, і кусає всіх, крім корчмаря." }
+        },
+        {
+          "label": { "en": "Fetch the piglet out of the sty", "uk": "Витягти порося з хліва" },
+          "approach": "stealth", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "One pink piglet among the sow's own, tucked under an arm, protesting the whole way out.", "uk": "Одне рожеве порося серед свинячого виводку, під пахвою, і верещить усю дорогу назад." },
+          "bad": { "en": "The sow has views on strangers in her sty, and she shares them with your knees.", "uk": "Льоха має свою думку про чужих у хліві й ділиться нею з вашими колінами." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Everyone ends up at the crossroads by the inn: the dealer red with insult, the shopkeeper red with drink, the wife pale, and the sack, which has stopped hissing and started to purr. The road is filling with people who have nothing better to do than watch.",
+      "uk": "Усі врешті опиняються на роздоріжжі біля корчми: свинар червоний від образи, крамар червоний від пива, дружина бліда, а мішок перестав сичати й почав муркотіти. На шляху вже збираються люди, яким нема чого робити, крім як дивитися."
+    },
+    "options": [
+      { "label": { "en": "Tell the story back so nobody loses face", "uk": "Розповісти все так, щоб ніхто не осоромився" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Open the sack and see where the cat runs", "uk": "Розв'язати мішок і глянути, куди побіжить кіт" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Side with the shopkeeper and take a cut", "uk": "Стати за крамаря й узяти свою частку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The swap comes out gently, and the piglet comes out of the inn's sty. The shopkeeper laughs louder than anyone, and agrees that a pig lives in the yard, not upstairs. The cat goes home to its bowl. The dealer pays you for his good name, the shopkeeper for the show.",
+      "uk": "Підміна з'ясовується лагідно, а порося з'являється з корчемного хліва. Крамар регоче найгучніше й погоджується, що свиня житиме в дворі, а не нагорі. Кіт іде до своєї миски. Свинар платить вам за добре ім'я, крамар за видовище."
+    },
+    "part": {
+      "en": "The dealer gives back half the money, the shopkeeper keeps the cat, and neither quite believes the other. They part without a fight, though, and somebody still hands you a few coins for the trouble.",
+      "uk": "Свинар повертає половину грошей, крамар лишає собі кота, і жоден до кінця не вірить другому. Зате розходяться без бійки, і хтось таки тицяє вам кілька монет за клопіт."
+    },
+    "fail": {
+      "en": "In all the shouting the sack comes open, and the cat is away into the hedge, and with it any proof of anything. The two men go on shouting; the wife leads her husband home by the elbow, and nobody thanks you.",
+      "uk": "Серед крику мішок розв'язується, кіт зникає в живоплоті, а з ним і будь-які докази. Чоловіки далі кричать один на одного, дружина веде свого додому під лікоть, і ніхто вам не дякує."
+    },
+    "dark": {
+      "en": "You swear you saw the dealer's sly look at the fair. He pays back every coin and a fee for you on top, and leaves with a cheat's name. The wife looks at you a long while and says nothing at all.",
+      "uk": "Ви присягаєтеся, що бачили на ярмарку, як свинар хитро зиркав. Він повертає все до монети й доплачує вам за клопіт, а йде вже з ім'ям шахрая. Дружина довго дивиться на вас і не каже ані слова."
+    },
+    "refused": {
+      "en": "Behind you the sack hisses, the men shout, and the wife says loudly that it is all the dealer's fault. Somebody, at least, is glad you left.",
+      "uk": "За спиною сичить мішок, кричать чоловіки, а дружина голосно каже, що в усьому винен свинар. Принаймні хтось радий, що ви пішли."
+    }
+  }
+}

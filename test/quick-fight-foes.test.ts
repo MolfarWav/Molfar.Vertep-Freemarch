@@ -37,14 +37,18 @@ test("weak spots raise the gain and resistances lower it", () => {
   const of = (hero: string, family: string, mates?: any[]) => L.foeFightParts(party(weapon(hero), mates), { kind: "beasts", family });
   // the dead: crush is a weak spot, pierce a strong resistance (the archer's arrows meet it too)
   const dead = of("sword", "dead");
-  expect(dead.kinds).toEqual([{ kind: "cut", gain: 0 }, { kind: "pierce", gain: F.kind.mates.much }, { kind: "arcana", gain: 0 }]);
+  expect(dead.kinds).toEqual([{ kind: "cut", gain: 0 }, { kind: "pierce", gain: F.kind.arch.much }, { kind: "arcana", gain: 0 }]);
   expect(of("mace", "dead").gain - dead.gain).toBe(F.kind.lead.weak);
   expect(of("spear", "dead").gain - dead.gain).toBe(F.kind.lead.much);
   // golems: a sword's cut is resisted, a mace's crush finds the weak spot
   expect(of("mace", "golems").gain - of("sword", "golems").gain).toBe(F.kind.lead.weak - F.kind.lead.resist);
   // a companion's school counts at the companions' weight
-  expect(of("sword", "spiders", [hunter(), witch("fire")]).gain - of("sword", "spiders").gain).toBe(F.kind.mates.weak);
-  expect(of("sword", "vermin", [hunter(), witch("curses")]).gain - of("sword", "vermin").gain).toBe(F.kind.mates.resist);
+  expect(of("sword", "spiders", [hunter(), witch("fire")]).gain - of("sword", "spiders").gain).toBe(F.kind.mage.weak);
+  expect(of("sword", "vermin", [hunter(), witch("curses")]).gain - of("sword", "vermin").gain).toBe(F.kind.mage.resist);
+  // a companion with a spear in hand weighs more than an archer whose arrows meet the same hide
+  const spearman = { type: "spear", sheet: L.newSheet("sellsword", { attrs: false }) };
+  expect(of("sword", "dead", [spearman, witch()]).kinds[1]).toEqual({ kind: "pierce", gain: F.kind.mates.much });
+  expect(F.kind.mates.much).toBeLessThan(F.kind.arch.much);
   expect(F.kind.lead.weak).toBeGreaterThan(0);
   expect(F.kind.lead.resist).toBeLessThan(0);
   expect(F.kind.lead.much).toBeLessThan(F.kind.lead.resist);

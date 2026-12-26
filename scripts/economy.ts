@@ -5,7 +5,7 @@
 // The headless run also prints the province's side (phase 3): caravans lost on the roads, the lords' coin and men, the
 // villages' debts to their lords and the nodes whose bread is dear (price 1.5 or more). The investor bot (phase 7)
 // puts its coins over a reserve into the province; `stakes` shows where the party's money went.
-import { play, type BotStyle } from "./headless";
+import { forcedWounds, play, type BotStyle } from "./headless";
 import * as L from "../plugins/land/plugin.js";
 
 const args = process.argv.slice(2);
@@ -51,6 +51,6 @@ for (const style of ["cautious", "brawler", "spender", "investor"] as BotStyle[]
     // where the party's money went (phase 7): stakes in works, shares in caravans, a plot
     const h = st.party.holdings;
     const stakes = h && { works: h.works.map((w: any) => w.work).join(" "), shares: h.shares.reduce((a: number, x: any) => a + x.coins, 0), plot: h.plot ? h.plot.coins : 0 };
-    console.log(JSON.stringify({ econ, stakes, days, style, seed, attempt: grid.attempt, rivers: grid.rivers.length, firstContractDay: stats.firstContractDay, purse: st.party.purse, emptyDays: stats.emptyDays, maxEmptyDays: stats.maxEmptyDays, income: st.ledger.in, spending: st.ledger.out, contracts: stats.contractsDone, rank: st.party.rank, level: st.party.level, downed: stats.downs }));
+    console.log(JSON.stringify({ econ, stakes, days, style, seed, attempt: grid.attempt, rivers: grid.rivers.length, firstContractDay: stats.firstContractDay, purse: st.party.purse, emptyDays: stats.emptyDays, maxEmptyDays: stats.maxEmptyDays, income: st.ledger.in, spending: st.ledger.out, contracts: stats.contractsDone, rank: st.party.rank, level: st.party.level, downed: stats.downs, ...(process.env.BOT_INJURY ? { wounds: { ...forcedWounds }, open: L.healerList(st).length } : {}) }));
   }
 }

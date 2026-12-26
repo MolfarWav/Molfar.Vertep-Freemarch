@@ -77,7 +77,7 @@ export function Sheet({ mode, stops, label, gripLabel, expanded, onTap, onRest, 
 
   const showBody = mode !== "peek" || (live !== null && live > peekH.current + 24);
   return (
-    <section ref={box} className={`km-sheet ${mode}${live !== null ? " dragging" : ""}`} style={live !== null ? { height: live } : undefined} aria-label={label}>
+    <section ref={box} className={`km-sheet wood ${mode}${live !== null ? " dragging" : ""}`} style={live !== null ? { height: live } : undefined} aria-label={label} data-section="" tabIndex={-1}>
       <button
         className="km-grip"
         onPointerDown={down}

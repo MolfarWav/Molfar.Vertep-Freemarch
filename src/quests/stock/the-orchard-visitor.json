@@ -1,0 +1,96 @@
+{
+  "id": "the-orchard-visitor",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "One apple from every tree", "uk": "По яблуку з кожного дерева" },
+  "asker": { "en": "The orchard's new owner", "uk": "Новий господар саду" },
+  "trouble": {
+    "en": "Every night someone takes one apple from every tree in my orchard. One! Not a basket, not a branch. That is not hunger, that is mockery. I paid good money for this orchard. Find out who does it and put a stop to it.",
+    "uk": "Щоночі хтось зриває по одному яблуку з кожного дерева в моєму саду. По одному! Не кошик, не гілку. То не голод, то знущання. Я віддав за цей сад добрі гроші. Дізнайтеся, хто це робить, і покладіть цьому край."
+  },
+  "truth": {
+    "en": "The old grafter who planted the orchard tastes one apple from each grafted branch to see which grafts took. He means to tell the new owner what to cut back, but the owner never asked him, and he is too proud to offer.",
+    "uk": "Старий садівник, що посадив і прищепив цей сад, куштує по яблуку з кожної щепленої гілки, щоб знати, які щепи прийнялися. Він хоче сказати новому господареві, що зрізати, але той його ні про що не питав, а сам старий напрошуватися не стане."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "Rows of old trees, well kept by somebody once. On every tree you find one fresh stalk scar, always on a branch with an old ring in the bark and a faded knot of bast round it. The owner walks behind you counting trees under his breath, as if some might be missing too.",
+        "uk": "Ряди старих дерев, колись кимось добре доглянутих. На кожному дереві ви знаходите один свіжий слід від плодоніжки, і завжди на гілці зі старим рубцем на корі та вицвілим вузликом лика. Господар іде за вами й рахує дерева собі під ніс, ніби й вони можуть пропасти."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at how the apples were taken", "uk": "Подивитися, як зривали яблука" },
+          "approach": "scouting", "stake": "time", "gives": "clue",
+          "good": { "en": "Cut, not pulled, with a sharp knife and a steady hand. And never from a plain branch, only from the ones with the bast knots.", "uk": "Зрізано, не зірвано, гострим ножем і твердою рукою. І ніколи зі звичайної гілки, тільки з тих, що з вузликами лика." },
+          "bad": { "en": "You climb for a better look, and the branch drops you into the nettles by the fence. The owner counts it among his losses.", "uk": "Ви вилазите, щоб краще роздивитися, і гілка скидає вас у кропиву під тином. Господар дописує це до свого переліку збитків." }
+        },
+        {
+          "label": { "en": "Ask the neighbours over the fence", "uk": "Розпитати сусідів через тин" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "They say the old man who planted every one of these trees lives at the end of the lane. The heirs sold the orchard over his head, and nobody asked him a thing.", "uk": "Кажуть, що дід, який посадив тут кожне дерево, живе в кінці провулка. Спадкоємці продали сад через його голову, і ніхто його ні про що не спитав." },
+          "bad": { "en": "The neighbours have had plenty to say about the new owner since he came, and none of it to you.", "uk": "Відколи новий господар тут оселився, сусідам є що про нього сказати, але не вам." }
+        },
+        { "label": { "en": "Say apples are not worth a night's sleep", "uk": "Сказати, що яблука не варті безсонної ночі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "You wait among the trees after dark. Near midnight a stooped shape comes in through a gap in the fence with a shuttered lantern. At each tree it stops, cuts one apple, bites, chews, spits, and cuts a notch in a stick from the bundle under its arm.",
+        "uk": "Ви чекаєте між деревами, коли стемніє. Ближче до півночі крізь дірку в тину заходить згорблена постать із прикритим ліхтарем. Біля кожного дерева вона зупиняється, зрізає яблуко, надкушує, жує, спльовує й робить зарубку на паличці з в'язки під пахвою."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow the shape home", "uk": "Піти за постаттю додому" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "It leads you down the lane to a hut at the very end, goes in and lights a candle. Through the window you see sticks, hundreds of them, hanging from the rafters.", "uk": "Вона веде вас провулком до хатини в самому кінці, заходить і запалює свічку. Крізь вікно видно палички, сотні паличок, що звисають із крокв." },
+          "bad": { "en": "A dog by the fence decides you are the thief. By the time you are free of it, the lantern is gone.", "uk": "Собака під тином вирішує, що злодій тут ви. Поки ви від нього відбиваєтеся, ліхтар зникає." }
+        },
+        {
+          "label": { "en": "Step out and take it by the arm", "uk": "Вийти й узяти постать під руку" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "An old man. He does not run. He hands you the apple he was chewing and says: “That one did not take. Tell him to cut it back to the second bud.”", "uk": "Це дід. Він не тікає. Простягає вам надкушене яблуко й каже: «Оця не прийнялася. Скажіть йому, хай зріже до другої бруньки»." },
+          "bad": { "en": "The lantern swings, its shutter catches your fingers, and the shape is out through the fence faster than a stooped back should allow.", "uk": "Ліхтар гойдається, його заслінка прищемлює вам пальці, а постать вислизає крізь тин швидше, ніж годилося б такій згорбленій спині." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "The hut smells of apples and bast. Bundles of notched sticks hang from every rafter, each tied with a knot like those on the trees. An old man sits at the table cutting a fresh notch, and does not seem surprised to have visitors.",
+        "uk": "У хатині пахне яблуками й ликом. З кожної крокви звисають в'язки зарубаних паличок, і кожна зав'язана таким самим вузликом, як на деревах. За столом сидить дід, різьбить нову зарубку й, здається, анітрохи не дивується гостям."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the notches with him", "uk": "Розібрати з ним зарубки" },
+          "approach": "lore", "stake": "time", "gives": "truth",
+          "good": { "en": "One notch, the graft took; two, it did not. He grafted every tree out there and has tasted them every year since. This year nobody asked him, so he tastes them at night.", "uk": "Одна зарубка, щепа прийнялася; дві, ні. Він щепив там кожне дерево й щороку їх куштує. Цьогоріч його ніхто не питав, тож він куштує вночі." },
+          "bad": { "en": "The notches mean nothing to you, and he does not explain them to people who come in without knocking.", "uk": "Зарубки вам нічого не кажуть, а тим, хто заходить без стуку, він пояснювати не збирається." }
+        },
+        {
+          "label": { "en": "Tell him the owner is angry", "uk": "Сказати йому, що господар сердиться" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "“He should be,” says the old man. “Half his trees are grafted wrong for this ground. I would have told him. He never came.”", "uk": "«Ще б пак», каже дід. «Половину його дерев щеплено не під цю землю. Я б йому сказав. Він не прийшов»." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the morning the owner walks the rows with a stick, and finds an old man already there among the trees, a bundle of sticks under his arm, as if he had come to work. Neither speaks first. Both look at you.",
+      "uk": "Уранці господар обходить ряди з палицею й бачить, що між деревами вже стоїть дід із в'язкою паличок під пахвою, ніби прийшов на роботу. Жоден не озивається першим. Обидва дивляться на вас."
+    },
+    "options": [
+      { "label": { "en": "Strike a bargain: his sticks for a share of the crop", "uk": "Домовитися: його палички за частку врожаю" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Say who he is and leave them to it", "uk": "Сказати, хто він, і лишити їх самих" }, "kind": "safe" },
+      { "label": { "en": "Hand the old man over as the thief", "uk": "Видати діда як злодія" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The owner grumbles, then listens, then fetches a ladder. By noon the old man is telling him which branches to cut, and the owner is writing it down. You are paid for the thief you found, who turned out to be worth more than the apples.", "uk": "Господар бурчить, тоді слухає, тоді йде по драбину. Ополудні дід уже показує, які гілки різати, а господар записує. Вам платять за знайденого злодія, який виявився дорожчим за яблука." },
+    "part": { "en": "The two of them stand apart and speak in short, stiff words. It may come to something, or it may not. The owner pays you a little for ending the nightly visits, if not the way he wanted.", "uk": "Вони стоять нарізно й перемовляються короткими, сухими словами. Може, з цього щось і вийде, а може, й ні. Господар трохи вам платить за те, що нічні гості скінчилися, хоч і не так, як йому хотілося." },
+    "fail": { "en": "You praise the old man's sticks to the owner, the owner calls them firewood, and the old man walks off with his bundle and does not come back. The apples are safe now. The owner pays nothing for that.", "uk": "Ви хвалите господареві дідові палички, господар називає їх трісками на розпал, і дід іде геть зі своєю в'язкою й більше не вертається. Яблука тепер цілі. Господар за це нічого не платить." },
+    "dark": { "en": "The owner hauls the old man before the elder as a thief and pays you for the catch. The bundles of sticks end up in the stove. Before long half the grafts will fail, and nobody will know why.", "uk": "Господар тягне діда до старости як злодія й платить вам за впійманого. В'язки паличок ідуть у піч. Незабаром половина щеп не прийметься, і ніхто не знатиме чому." },
+    "refused": { "en": "You leave the owner to count his trees. Tonight, no doubt, someone will take one apple from each, and taste it, and spit.", "uk": "Ви лишаєте господаря рахувати свої дерева. Цієї ночі, певно, хтось знову зріже по яблуку з кожного, надкусить і сплюне." }
+  }
+}

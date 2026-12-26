@@ -1,0 +1,95 @@
+{
+  "id": "the-eggs-go-missing",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Empty nests at first light", "uk": "Порожні гнізда вдосвіта" },
+  "asker": { "en": "A farmwife with an empty basket", "uk": "Хазяйка з порожнім кошиком" },
+  "trouble": {
+    "en": "Every morning my hens' nests are empty. Not a shell, not a feather out of place. It's a fox, a clever one, and I want it hunted. My son says I count wrong. I've counted eggs longer than he's been alive.",
+    "uk": "Щоранку гнізда в моїх курей порожні. Ні тобі шкаралупки, ні пір'їнки. Це лис, хитрющий, і я хочу, щоб його вполювали. Син каже, що я погано рахую. Я яйця рахую довше, ніж він живе на світі."
+  },
+  "truth": {
+    "en": "Her grandson takes the eggs at first light to pay the sexton, who teaches him his letters in secret. The boy's father says reading is for idlers.",
+    "uk": "Яйця вдосвіта забирає її онук: ними він платить паламареві, який потай учить його грамоти. Батько хлопця каже, що читання для ледарів."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A neat hen house with a latch on the inside and a ditch round the fence. The hens are fat and calm, not at all like hens that a fox visits. The farmwife shows you the empty nests one by one, as if they were witnesses, and asks when you will bring her the brush.",
+        "uk": "Охайний курник, засувка зсередини, довкола тину рів. Кури ситі й спокійні, зовсім не такі, до яких навідується лис. Хазяйка показує вам порожні гнізда одне за одним, наче свідків, і питає, коли ви принесете їй лисячий хвіст."
+      },
+      "options": [
+        {
+          "label": { "en": "Look for the fox's tracks", "uk": "Пошукати лисячі сліди" },
+          "approach": "hunting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "There is no fox. There are small bare footprints in the dust by the door, and the latch has been lifted from outside with a twig, very neatly, many times.", "uk": "Лиса нема. Є маленькі босі сліди в поросі біля дверей, а засувку не раз підважували знадвору прутиком, дуже акуратно." },
+          "bad": { "en": "You find the tracks of every creature on the farm, most of them your own, and spend a long while on your knees.", "uk": "Ви знаходите сліди всієї живності на подвір'ї, здебільшого власні, і довго повзаєте навколішки." }
+        },
+        {
+          "label": { "en": "Sit in the hen house and wait for the thief", "uk": "Засісти в курнику й чекати злодія" },
+          "stake": "time", "gives": "lead",
+          "good": { "en": "Before first light the latch lifts. A boy slips in, fills his shirt with eggs so gently that not one hen stirs, and slips off down the lane.", "uk": "Ще вдосвіта засувка підіймається. Хлопчина прослизає досередини, набирає повну пазуху яєць так обережно, що жодна курка не ворухнеться, і зникає провулком." }
+        },
+        { "label": { "en": "Tell her foxes are not your trade", "uk": "Сказати, що лиси не ваше ремесло" }, "refuse": true }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "You follow the shirt full of eggs to a crooked house behind the chapel. The sexton opens before the boy can knock, takes the eggs in his hat and asks whether his grandmother has noticed yet. Then he hands the boy a slate, and the boy bends over it with his tongue between his teeth.",
+        "uk": "Ви йдете за повною пазухою до похиленої хатини за каплицею. Паламар відчиняє раніше, ніж хлопець устигає постукати, забирає яйця в капелюх і питає, чи бабуся ще нічого не помітила. Тоді дає хлопцеві грифельну дощечку, і той схиляється над нею, прикусивши язика."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the sexton what the eggs pay for", "uk": "Спитати паламаря, за що ці яйця" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "For letters, he says, and the boy has a good head for them. His father forbids it: a farmer who reads is an idler. “I have no hens,” the sexton adds, “and he has no coins.”", "uk": "За грамоту, каже він, а голова в хлопця світла. Батько заборонив: хлібороб, що читає, то ледар. «У мене курей нема», додає паламар, «а в нього нема ні гроша»." }
+        },
+        {
+          "label": { "en": "Listen to the lesson under the window", "uk": "Послухати урок під вікном" },
+          "approach": "stealth", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "The boy reads slowly, then less slowly. He has got as far as whole words. The word he is proudest of is “egg”.", "uk": "Хлопець читає поволі, тоді вже не так поволі. Він дійшов до цілих слів. Найбільше він пишається словом «яйце»." },
+          "bad": { "en": "A cat jumps from the sill onto your back. The sexton shuts the shutter, and the lesson goes on in a whisper.", "uk": "Кіт стрибає з підвіконня вам на спину. Паламар зачиняє віконницю, і урок далі йде пошепки." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "In the farmhouse kitchen the farmwife's grandson eats his porridge with his eyes half shut. There is chalk on his fingers and a bit of eggshell in his hair. His father, in from the field for a crust, grumbles that the boy sleeps far too much and will come to nothing.",
+        "uk": "На кухні хазяйчин онук сьорбає кашу, ледве розплющуючи очі. На пальцях у нього крейда, у волоссі шматочок шкаралупи. Батько, що заскочив із поля по шматок хліба, бурчить, що малий забагато спить і нічого з нього не вийде."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the boy quietly where he goes so early", "uk": "Тихенько спитати малого, куди він ходить так рано" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "shaken",
+          "good": { "en": "He glances at his father's back and whispers: to the sexton, for letters, and he pays in eggs. He begs you not to tell, and then asks whether you can read.", "uk": "Він зиркає на батькову спину й шепоче: до паламаря, по грамоту, а платить яйцями. Просить не казати, а тоді питає, чи ви вмієте читати." },
+          "bad": { "en": "He gulps down his porridge and runs, and the farmwife asks what you said to frighten the child.", "uk": "Він хапцем доїдає й тікає, а хазяйка питає, чим ви налякали дитину." }
+        },
+        {
+          "label": { "en": "Look at what is chalked on the cellar door", "uk": "Глянути, що написано крейдою на дверях льоху" },
+          "stake": "time", "gives": "clue",
+          "good": { "en": "Rows of crooked letters, and under them, done with care, the word “hen”. Somebody is teaching him, and it isn't anybody in this house.", "uk": "Рядки кривих літер, а під ними старанно виведене слово «курка». Хтось його вчить, і явно не з цієї хати." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The boy's father hears the word “eggs” and asks whom to thrash. The boy stands behind his grandmother's apron. At the gate hovers the sexton, come to ask why his pupil is late, looking as guilty as the boy. The farmwife looks at you, since you were the ones who went looking, and so does everyone else.",
+      "uk": "Батько хлопця чує слово «яйця» й питає, кого тут лупцювати. Малий ховається за бабусин фартух. Біля воріт тупцяє паламар, що прийшов спитати, чому учень спізнюється, і вигляд у нього такий самий винуватий, як у малого. Хазяйка дивиться на вас, бо це ж ви шукали, і всі інші теж."
+    },
+    "options": [
+      { "label": { "en": "Let the boy read something aloud to his father", "uk": "Хай малий прочитає батькові щось уголос" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Blame a fox and mend the latch", "uk": "Звалити все на лиса й полагодити засувку" }, "kind": "safe" },
+      { "label": { "en": "Tell the father everything, sexton and all", "uk": "Розповісти батькові все, і про паламаря теж" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The boy reads the egg tally off his grandmother's board, row by row, and then the mark burnt into his father's cart. The father says nothing for a good while. Then he asks how many eggs letters cost, and says he'll pay the sexton himself. The farmwife pays you for the fox.", "uk": "Малий читає з бабусиної дощечки, скільки було яєць, рядок за рядком, а тоді ще й тавро на батьковому возі. Батько довго мовчить. Потім питає, скільки яєць коштує грамота, і каже, що платитиме паламареві сам. Хазяйка платить вам за лиса." },
+    "part": { "en": "The latch is mended and the eggs stay in the nests. The father grumbles and lets the matter drop, and the boy will go on with his letters, though he'll have to find another way to pay. The farmwife gives you a little and looks at her grandson for a long time.", "uk": "Засувку полагоджено, і яйця лишаються в гніздах. Батько побурчить і дасть цьому спокій, а малий учитиметься далі, хоч платити доведеться якось інакше. Хазяйка дає вам трохи грошей і довго дивиться на онука." },
+    "fail": { "en": "The father pulls the slate from the boy's shirt and snaps it over his knee. The farmwife weeps for her eggs and her grandson both, and nobody pays for a fox that never was.", "uk": "Батько видирає в малого з-за пазухи дощечку й ламає об коліно. Хазяйка плаче і за яйцями, і за онуком, а за лиса, якого не було, ніхто не платить." },
+    "dark": { "en": "The father thanks you with a coin and goes off to the chapel with a stick. From now on the eggs stay in the nests. So does the boy, at first light, in his bed, staring at the wall.", "uk": "Батько дякує вам монетою й іде до каплиці з ціпком. Відтепер яйця лишаються в гніздах. А малий удосвіта лежить у ліжку й дивиться в стіну." },
+    "refused": { "en": "The farmwife sighs and goes to borrow the neighbours' dog, which has never caught anything but fleas.", "uk": "Хазяйка зітхає й іде позичати в сусідів собаку, який зроду нічого не впіймав, крім бліх." }
+  }
+}

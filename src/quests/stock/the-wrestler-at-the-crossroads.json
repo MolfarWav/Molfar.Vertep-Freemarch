@@ -1,0 +1,131 @@
+{
+  "id": "the-wrestler-at-the-crossroads",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The wrestler on the milestone", "uk": "Борець на верстовому стовпі" },
+  "asker": { "en": "A carter with a sore back", "uk": "Візник із забитою спиною" },
+  "trouble": {
+    "en": "A man the size of a shed sits on the milestone at the crossroads. Nobody passes till they wrestle him, and the loser pays a coin. He's very polite about it. So far he's thrown everyone, my back included, and the queue keeps growing.",
+    "uk": "На верстовому стовпі на роздоріжжі сидить чолов'яга завбільшки з повітку. Ніхто не проїде, поки з ним не побореться, а хто програв, платить монету. Він дуже чемний. Поки що поклав на лопатки всіх, мою спину теж, а черга все довшає."
+  },
+  "truth": {
+    "en": "He built the stone culverts under this road for the lord and was never paid: the steward said the money was spent. He takes his wage one traveller at a time, a notch for each coin. The steward is in the queue.",
+    "uk": "Він мурував для пана кам'яні пропусти під цією дорогою, а платні так і не дістав: управитель сказав, що гроші витрачено. Тепер він бере своє з кожного подорожнього, по зарубці за монету. Управитель стоїть у черзі."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At the crossroads a huge man sits on the milestone with a notched stick across his knees. Carts wait on every road. One by one the travellers step onto a patch of cleared grass, are thrown with great care, helped up, dusted off and relieved of one coin. He cuts a notch for each. The carter rubs his back and explains.",
+        "uk": "На роздоріжжі на верстовому стовпі сидить велетень, а на колінах у нього ціпок, увесь у зарубках. На кожній дорозі чекають вози. Подорожні по одному виходять на розчищений клапоть трави, де їх дуже обережно кидають, підводять, обтрушують і позбавляють однієї монети. На кожну він робить зарубку. Візник тре спину й пояснює."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch how he throws", "uk": "Подивитися, як він кидає" },
+          "approach": "tactics", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "He never hurts anyone: he has dug the stones out of that grass himself. And he watches the notches more than the travellers, like a man near the end of a long count.", "uk": "Він нікого не калічить: каміння з тієї трави він сам повиколупував. І на зарубки дивиться більше, ніж на подорожніх, як людина, що доходить кінця довгої лічби." },
+          "bad": { "en": "You watch so closely that he takes you for the next in line, and you are on the grass before you can explain.", "uk": "Ви так пильно придивляєтеся, що він вважає вас наступними, і ви опиняєтеся на траві, не встигнувши нічого пояснити." }
+        },
+        {
+          "label": { "en": "Ask him what the coins are for", "uk": "Спитати, на що йому монети" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "“Wages,” he says, and nothing more. But as he says it he looks at the stone culvert under the road.", "uk": "«Платня», каже він, і більше нічого. Але, кажучи це, дивиться на кам'яний пропуст під дорогою." },
+          "bad": { "en": "He says that whoever asks instead of wrestling has lost already, and the queue laughs.", "uk": "Він каже, що хто питає замість боротися, той уже програв, і черга сміється." }
+        },
+        { "label": { "en": "Take the long way round", "uk": "Поїхати в обхід" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the queue sits a stout man in a plain cloak with the hood well up, who keeps trying to turn his cart round, but the road behind him is blocked. The carter mutters that the big man looked at that one longest of all. Children are selling water along the line.",
+        "uk": "У черзі сидить огрядний чоловік у простому плащі з насунутим каптуром і все намагається завернути віз, але дорогу позаду заступили. Візник бурмоче, що велетень на цього дивився найдовше. Уздовж черги діти продають воду."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the culverts under the road", "uk": "Роздивитися пропусти під дорогою" },
+          "approach": "scouting", "stake": "wound", "gives": "lead", "risks": "tired",
+          "good": { "en": "Fine stonework, every arch true, and in each keystone the same mason's mark: a fist. The same fist is cut into the top of his stick.", "uk": "Добра кладка, кожна арка рівна, і на кожному замковому камені той самий знак муляра: кулак. Такий самий кулак вирізано на верхівці його ціпка." },
+          "bad": { "en": "You climb down the bank, slip on wet stones and come up with a grazed knee and a boot full of ditch.", "uk": "Ви спускаєтеся з насипу, посковзуєтеся на мокрому камінні й вилазите з подертим коліном і повним чоботом рову." }
+        },
+        {
+          "label": { "en": "Strike up a talk with the hooded man", "uk": "Заговорити з чоловіком у каптурі" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "He says he deals in wool. His fingers are inky to the knuckle, his purse bears a lord's mark, and he asks three times whether there is another road.", "uk": "Каже, що торгує вовною. Пальці в нього в чорнилі до самих кісточок, на гаманці панський знак, і він тричі питає, чи нема іншої дороги." },
+          "bad": { "en": "He gives you a wool merchant's smile and turns his back, and the hood comes down lower still.", "uk": "Він усміхається вам, як і належить торговцеві вовною, і повертається спиною, а каптур насуває ще нижче." }
+        },
+        {
+          "label": { "en": "Wrestle him yourselves", "uk": "Самим із ним поборотися" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "You last longer than anybody today. He laughs, sets you down as gently as a sack of eggs and says you may pass for nothing.", "uk": "Ви тримаєтеся довше за всіх сьогодні. Він сміється, кладе вас на траву обережно, як мішок яєць, і каже, що вам можна проїхати задарма." },
+          "bad": { "en": "The sky turns over, the grass comes up to meet you, and a large hand politely takes a coin.", "uk": "Небо перевертається, трава кидається назустріч, а велика рука чемно забирає монету." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "When the queue takes a rest, the big man sits down by the culvert and shows you the stick: a notch for every coin, and near the top a long cut for the wage he was promised for every culvert on this road. The notches have nearly reached the cut. “Three more,” he says. “Then I go home.”",
+        "uk": "Коли черга перепочиває, велетень сідає біля пропуску й показує вам ціпок: зарубка на кожну монету, а ближче до верху довга риска, платня, яку йому обіцяли за всі пропуски на цій дорозі. Зарубки майже дійшли до риски. «Ще три», каже він. «І піду додому»."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask who promised him the wage", "uk": "Спитати, хто обіцяв йому платню" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "The lord's steward, who said afterwards that the money had gone on the road. Stout, he says, with ink on his fingers. He doesn't look towards the queue, and doesn't need to.", "uk": "Панський управитель, який потім сказав, що гроші пішли на дорогу. Огрядний, каже велетень, пальці в чорнилі. На чергу він не дивиться, і не треба." }
+        },
+        {
+          "label": { "en": "Buy him bread and water from the children", "uk": "Купити йому в дітей хліба й води" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "He eats like a man who has sat on a milestone for hours, and says you are the first ever to feed the toll instead of paying it.", "uk": "Він їсть, як людина, що не одну годину сидить на стовпі, і каже, що ви перші, хто це мито нагодував, а не заплатив." }
+        },
+        {
+          "label": { "en": "Count his notches against the culverts", "uk": "Звірити зарубки з пропусками" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "Seven culverts at a mason's going rate, near enough. He hasn't taken a coin over, and he has been honest to the last notch.", "uk": "Сім пропусків за звичайною мулярською ціною, майже до монети. Зайвої монети він не взяв і чесно рахував до останньої зарубки." },
+          "bad": { "en": "The sums go wrong somewhere around the fourth culvert, and he watches you count on your fingers with great patience.", "uk": "Десь на четвертому пропуску лічба збивається, і він дуже терпляче дивиться, як ви рахуєте на пальцях." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At last the hooded man reaches the head of the queue. He holds out a coin at arm's length and says he would rather not wrestle. The big man stands up, looks at him for a long while and says, quite softly, “Good day, steward.” The whole queue goes quiet.",
+        "uk": "Нарешті чоловік у каптурі доходить до початку черги. Простягає монету на всю довжину руки й каже, що боротися не хотів би. Велетень підводиться, довго на нього дивиться й зовсім тихо каже: «Добридень, управителю». Уся черга замовкає."
+      },
+      "options": [
+        {
+          "label": { "en": "Get between them before it turns ugly", "uk": "Стати між ними, поки не дійшло до біди" },
+          "approach": "intimidation", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "You stand between a frightened man and a very large one, and both of them, oddly, look relieved.", "uk": "Ви стаєте між наляканим чоловіком і дуже великим, і обидва, хоч як дивно, ніби відчувають полегкість." },
+          "bad": { "en": "The big man moves you aside like a gate, not roughly, but your shoulder remembers it for a long time.", "uk": "Велетень відсуває вас, як ворітця, не грубо, але плече ще довго це пам'ятає." }
+        },
+        {
+          "label": { "en": "Ask the steward quietly where the money went", "uk": "Тихо спитати управителя, куди поділися гроші" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "He whispers that he had his orders: the lord wanted a hunting lodge, and the road could wait. He has dreaded this crossroads for a long time.", "uk": "Він шепоче, що мав наказ: панові був потрібен мисливський будиночок, а дорога могла й зачекати. Цього роздоріжжя він боїться вже давно." },
+          "bad": { "en": "He announces loudly that he has never seen this man in his life. The big man laughs, and not kindly.", "uk": "Він голосно заявляє, що зроду цього чоловіка не бачив. Велетень сміється, і зовсім не по-доброму." }
+        },
+        {
+          "label": { "en": "Tell the big man what a fight with a steward costs", "uk": "Сказати велетневі, чого коштує бійка з управителем" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He knows: the gallows, or near enough. “I only want my wage,” he says, and sits back down on the milestone.", "uk": "Він знає: шибениця або щось близьке до неї. «Я хочу тільки свою платню», каже він і знову сідає на стовп." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The steward stands on the patch of grass, sweating in his good boots under the plain cloak. The big man waits with his stick, three notches short of the long cut. The queue watches from every road. The steward's purse, with the lord's mark on it, hangs heavy at his belt, and he holds it with both hands.",
+      "uk": "Управитель стоїть на клапті трави й потіє в добрих чоботях під простим плащем. Велетень чекає з ціпком, якому до довгої риски бракує трьох зарубок. Черга дивиться з усіх доріг. Управителів гаманець із панським знаком важко висить на поясі, і він тримається за нього обома руками."
+    },
+    "options": [
+      { "label": { "en": "Get the steward to pay the rest in front of them all", "uk": "Змусити управителя при всіх доплатити решту" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Talk the big man into letting him pass and going home", "uk": "Умовити велетня пропустити його й іти додому" }, "kind": "safe" },
+      { "label": { "en": "Sell the steward a way round by the field path", "uk": "Продати управителеві обхідну стежку через поле" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The steward counts out the coins with the whole crossroads watching, and then, because the queue starts to clap, a few more. The big man cuts three notches, snaps the stick across his knee and shakes your hands. The carter and the queue put something in your hat, and so does the steward, with a very sour face.", "uk": "Управитель відлічує монети під поглядами всього роздоріжжя, а тоді, бо черга починає плескати, докидає ще кілька. Велетень робить три зарубки, ламає ціпок об коліно й тисне вам руки. Візник і черга кидають дещо вам у шапку, і управитель теж, із дуже кислим обличчям." },
+    "part": { "en": "Before long the crossroads is clear. The big man walks off down his own road with his stick, short of his full wage and saying it will have to do, and the steward hurries the other way. The carter pays you a little, for his back's sake.", "uk": "Невдовзі роздоріжжя вільне. Велетень іде своєю дорогою з ціпком, не добравши повної платні, і каже, що хай уже так, а управитель квапиться в протилежний бік. Візник дає вам трохи грошей, бодай за свою спину." },
+    "fail": { "en": "The steward shouts that he is being robbed, the queue takes sides, and somebody's cart ends up in the ditch. The big man picks up his stick and goes back to his milestone, and the carter decides you are the reason his day is ruined. Nobody pays.", "uk": "Управитель кричить, що його грабують, черга ділиться на два табори, і чийсь віз опиняється в рові. Велетень бере ціпок і вертається на свій стовп, а візник вирішує, що день йому зіпсували саме ви. Ніхто не платить." },
+    "dark": { "en": "The steward pays handsomely, and you lead his cart away across the fields by a path the big man cannot leave the crossroads to guard. Behind you he calls after the steward by his title, and after you by a worse one.", "uk": "Управитель платить щедро, і ви виводите його віз полями стежкою, яку велетень не може стерегти, бо не покине роздоріжжя. Позаду він гукає вслід управителеві його титул, а вам дещо гірше." },
+    "refused": { "en": "You take the long road round. It costs half a day, and for a long while behind you there is a polite thud, and then the clink of a coin.", "uk": "Ви їдете довгою дорогою в обхід. Вона забирає пів дня, і ще довго позаду чути чемне гупання, а за ним дзенькіт монети." }
+  }
+}

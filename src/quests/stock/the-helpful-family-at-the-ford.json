@@ -1,0 +1,75 @@
+{
+  "id": "the-helpful-family-at-the-ford",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The helpers at the ford", "uk": "Помічники на броді" },
+  "asker": { "en": "A father with a coil of rope", "uk": "Батько з мотком мотузки" },
+  "trouble": {
+    "en": "There's a soft spot in the middle of the ford, and every other cart sinks to the axle in it. My lads and I pull them out for a coin, but there are more than we can manage. Take a rope and share the coins. Honest work, if wet.",
+    "uk": "Посеред броду є м'яке місце, і в ньому кожен другий віз сідає по вісь. Ми з хлопцями витягаємо їх по монеті з воза, але вже не встигаємо. Беріть мотузку, поділимося. Робота чесна, хоч і мокра."
+  },
+  "truth": {
+    "en": "The family dug the soft spot themselves, at night. The youngest boy is ashamed of it and keeps marking it with a willow stick; his brothers keep pulling the stick up.",
+    "uk": "Яму вночі викопала сама родина. Наймолодшому хлопцеві соромно, і він раз у раз позначає її вербовою палицею, а брати щоразу цю палицю висмикують."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The ford is ankle deep at the edges. In the middle a cart is down to its axle and the ox is bellowing. The father and three big sons haul it out with ropes, take a coin, and the next cart is already rolling down the bank. The youngest son, a small boy, stands mid-stream holding a willow stick like a flag.",
+        "uk": "Біля берегів брід по кісточки. Посередині віз осів по вісь, і віл ревма реве. Батько й троє здорованів-синів витягають його мотузками, беруть монету, а з берега вже котиться наступний віз. Наймолодший син, малий хлопчик, стоїть посеред течії з вербовою палицею, мов із прапором."
+      },
+      "options": [
+        {
+          "label": { "en": "Take a rope and haul with them", "uk": "Узяти мотузку й тягти разом із ними" },
+          "stake": "time", "gives": "inside",
+          "good": { "en": "You haul out three carts; the father keeps the coins in his hat. Each time the boy's stick stands just where the next wheel will drop, and each time a brother yanks it out.", "uk": "Ви витягаєте три вози, а монети батько складає в капелюх. Щоразу палиця хлопчика стоїть саме там, куди впаде наступне колесо, і щоразу хтось із братів її висмикує." }
+        },
+        {
+          "label": { "en": "Wade across and feel the bottom", "uk": "Перейти брід і помацати дно" },
+          "approach": "survival", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "The bottom is firm gravel everywhere but one spot, a neat square of soft mud with straight edges. Streams do not dig with spades.", "uk": "Дно скрізь тверде, з гравію, крім одного місця: рівненького квадрата м'якого мулу з прямими краями. Струмки лопатами не копають." },
+          "bad": { "en": "You find the soft spot with your whole leg, and the father is very kind about pulling you out. He does not even ask for a coin. This time.", "uk": "Ви знаходите м'яке місце всією ногою, і батько дуже люб'язно вас витягає. Навіть монети не просить. Цього разу." }
+        },
+        { "label": { "en": "Cross upstream and leave them to it", "uk": "Перейти вище за течією й лишити їх" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At noon the family eats on the bank. The father counts coins in his hat and speaks very warmly of the stream. The brothers wrestle in the grass. The youngest sits apart with his wet stick and does not eat, and whenever a cart appears on the far bank, he flinches.",
+        "uk": "Опівдні родина обідає на березі. Батько лічить монети в капелюсі й дуже тепло відгукується про струмок. Брати борюкаються в траві. Наймолодший сидить осторонь зі своєю мокрою палицею й не їсть, а щойно на тому березі з'являється віз, здригається."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit down by the youngest and wait", "uk": "Сісти біля наймолодшого й почекати" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "closed",
+          "good": { "en": "He talks to his stick, not to you. They dug it by night with father's spade. He marks it so carts go round; his brothers pull it up and cuff him. He wants no coins from them.", "uk": "Він говорить до палиці, не до вас. Копали вночі, батьковою лопатою. Він позначає яму, щоб вози обминали, а брати висмикують палицю й штурхають його. Тих грошей він не хоче." },
+          "bad": { "en": "The father sees you sitting with the boy and calls him over at once to coil rope. The boy goes without looking back.", "uk": "Батько помічає вас біля хлопця й одразу кличе його змотувати мотузку. Малий іде, не озираючись." }
+        },
+        {
+          "label": { "en": "Look at the spade by their cart", "uk": "Роздивитися лопату біля їхнього воза" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "suspected",
+          "good": { "en": "Grey mud has dried on the spade right up the handle, the same grey as the soft spot, and not a speck of the bank's brown.", "uk": "На лопаті аж до держака засох сірий мул, такий самий сірий, як у ямі, і ані крихти бурої землі з берега." },
+          "bad": { "en": "The eldest brother picks up the spade and leans on it, watching you, until your eyes turn elsewhere of their own accord.", "uk": "Старший брат бере лопату й спирається на неї, не зводячи з вас очей, доки ви не знаходите, на що інше подивитися." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "A new cart comes down the bank: an old woman's, with a load of turnips and a thin pony, heading straight for the soft spot. In the clear water at its edges you can see it now: straight sides, the bite of a spade. The youngest has planted his stick again, the biggest brother is wading out to pull it, and the father reaches for his rope.",
+      "uk": "З берега спускається новий віз: старенька з ріпою й худим коником, просто на м'яке місце. У прозорій воді тепер видно його краї: рівні стінки, сліди лопати. Наймолодший знову встромив палицю, найбільший брат бреде її висмикнути, а батько тягнеться по мотузку."
+    },
+    "options": [
+      { "label": { "en": "Stand by the stick and dare the brothers to pull it", "uk": "Стати біля палиці, і хай брати спробують її висмикнути" }, "kind": "risk", "approach": "intimidation" },
+      { "label": { "en": "Lead the pony round the hole by the bridle", "uk": "Обвести коника довкола ями за вуздечку" }, "kind": "safe" },
+      { "label": { "en": "Take a rope and a share of the hat", "uk": "Узяти мотузку й частку з капелюха" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You stand by the stick, and the carters on both banks come and stand with you. The brothers look at their father, the father looks into his hat, and then the whole family fills the hole with gravel while the youngest stamps it flat. The father pays you, sourly, as he promised, and the old woman crosses without wetting her axle.", "uk": "Ви стаєте біля палиці, і візники з обох берегів підходять і стають поруч. Брати дивляться на батька, батько дивиться в капелюх, а тоді вся родина засипає яму гравієм, і наймолодший її втоптує. Батько кисло платить вам, як і обіцяв, а старенька переїжджає, не замочивши й осі." },
+    "part": { "en": "The old woman's cart goes round the soft spot, and so do the next two. The hole stays where it is, and so does the family, but the boy's stick now stays up a little longer each time. The father pays you a little, mostly to be rid of you.", "uk": "Віз старенької обминає м'яке місце, а за ним і наступні два. Яма лишається на місці, родина теж, але палиця хлопця тепер стоїть щоразу трохи довше. Батько дає вам трохи грошей, здебільшого щоб ви пішли." },
+    "fail": { "en": "The pony shies, the cart drops into the hole to the axle and the turnips go bobbing downstream. The father hauls her out for a coin, her last one. The brothers laugh, and the boy throws his stick into the water. Nobody pays you.", "uk": "Коник сахається, віз сідає в яму по вісь, і ріпа гойдається вниз за течією. Батько витягає стареньку за монету, останню її. Брати регочуть, а хлопець жбурляє палицю у воду. Вам ніхто не платить." },
+    "dark": { "en": "You haul with them till evening. The hat fills up, your share is a good one, and the boy's stick floats away downstream. The carters on this road will remember the ford, and who stood in it with the family.", "uk": "Ви тягнете з ними до вечора. Капелюх повнішає, ваша частка добра, а палиця хлопця пливе за водою. Візники на цій дорозі запам'ятають брід і тих, хто стояв у ньому з цією родиною." },
+    "refused": { "en": "You cross upstream on a fallen tree. Below you a cart sinks with a splash, and the father's voice rings out cheerfully: “One coin!”", "uk": "Ви переходите вище по поваленому дереву. Унизу з плюскотом сідає віз, і бадьоро лунає батьків голос: «Одна монета!»" }
+  }
+}

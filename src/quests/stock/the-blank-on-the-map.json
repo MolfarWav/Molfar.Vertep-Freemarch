@@ -1,0 +1,167 @@
+{
+  "id": "the-blank-on-the-map",
+  "size": "adventure",
+  "doors": ["board"],
+  "title": { "en": "The blank on the map", "uk": "Біла пляма на мапі" },
+  "asker": { "en": "A mapmaker spotted with ink", "uk": "Картограф у чорнильних плямах" },
+  "trouble": {
+    "en": "Every map of this district has a blank in the middle: a wood nobody has drawn. I mean to draw it. The locals have stolen my stakes twice and sent me the wrong way three times. I need guards who will not get lost.",
+    "uk": "На кожній мапі цієї округи посередині біла пляма: ліс, якого ніхто не намалював. Я хочу його намалювати. Місцеві двічі покрали мої кілки й тричі послали мене не туди. Мені потрібна охорона, яка не заблукає."
+  },
+  "truth": {
+    "en": "Families who ran from a lord's levy have lived hidden in that wood for years, and the villages round it feed them in secret. The mapmaker means no harm, but his map would show the steward exactly where to send his men.",
+    "uk": "У тому лісі роками ховаються родини, що втекли від панського набору, а довколишні села потай їх годують. Картограф лихого не замишляє, та його мапа покаже управителеві, куди саме слати людей."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The mapmaker meets you at the guild board with a satchel of rolled sheets and a bundle of new stakes. Beyond the last fences the wood begins, and on every sheet he unrolls, that same place is white. The women at the well have stopped talking to watch you.",
+        "uk": "Картограф зустрічає вас біля дошки гільдії з торбою згорнутих аркушів і в'язкою нових кілків. За останніми тинами починається ліс, і на кожному аркуші, який він розгортає, це місце біле. Жінки біля криниці замовкли й дивляться на вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Look through the old maps in his satchel", "uk": "Переглянути старі мапи з його торби" },
+          "approach": "lore", "stake": "time", "gives": "clue",
+          "good": { "en": "The oldest sheet shows a track and a clearing in that wood. Every newer one leaves it white, as if each mapmaker in turn had agreed to forget it.", "uk": "На найстарішому аркуші в тому лісі є стежка й галявина. А кожен новіший лишає його білим, наче всі картографи по черзі змовилися про нього забути." },
+          "bad": { "en": "The sheets curl up and fight you. By the time you have one flat, he has rolled them all away again, eager to start.", "uk": "Аркуші скручуються й не даються. Поки ви розпрямляєте один, він уже все згорнув назад, так йому кортить рушати." }
+        },
+        {
+          "label": { "en": "Ask the women at the well about the wood", "uk": "Розпитати жінок біля криниці про ліс" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "They say the wood is all bog and wolves, nothing worth drawing. They say it all together, the way people say a thing they have practised.", "uk": "Кажуть, що в лісі саме болото й вовки, і малювати там нема чого. Кажуть усі разом, як кажуть те, що добре завчили." },
+          "bad": { "en": "They pick up their buckets and go, all at once. One looks back to remember your faces.", "uk": "Вони беруть відра й ідуть, усі разом. Одна озирається, щоб запам'ятати ваші обличчя." }
+        },
+        { "label": { "en": "Say you do not guard ink", "uk": "Сказати, що чорнило ви не охороняєте" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Inside the wood the track forks, then forks again, and at each fork a fresh branch has been dragged across one of the ways. The mapmaker plants a stake and writes. Somewhere ahead a dog barks once and is hushed.",
+        "uk": "У лісі стежка розгалужується, тоді ще раз, і на кожній розвилці одну з доріг перегороджено свіжою гілкою. Картограф забиває кілок і записує. Десь попереду раз гавкає собака, і його враз утихомирюють."
+      },
+      "options": [
+        {
+          "label": { "en": "Creep toward the hushed dog", "uk": "Підкрастися туди, де втихомирили собаку" },
+          "approach": "stealth", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Past a thicket and a ditch you see smoke rising out of the ground itself: a roof of turf, then another, and children's shirts on a line between two trees.", "uk": "За хащею й ровом ви бачите, як дим іде просто з-під землі: дах із дерну, тоді ще один, а між двома деревами на мотузці дитячі сорочки." },
+          "bad": { "en": "A twig snaps under you, and a long low whistle runs from tree to tree ahead. Somebody knows you are here now.", "uk": "Під вами хрускає гілка, і попереду від дерева до дерева біжить довгий тихий посвист. Тепер хтось знає, що ви тут." }
+        },
+        {
+          "label": { "en": "Pull the branches aside and keep to the worn track", "uk": "Відтягти гілля й триматися второваної стежки" },
+          "approach": "scouting", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Under each branch the track is trodden smooth by many feet, not by deer. You keep the mapmaker on it.", "uk": "Під кожною гілкою стежку втоптали гладко, і то не олені, а багато людських ніг. Ви тримаєте картографа на ній." },
+          "bad": { "en": "One branch hides brambles, the next a wasps' nest. The mapmaker writes something down; you hope it is not about you.", "uk": "Під однією гілкою ожина, під наступною осине гніздо. Картограф щось записує, і ви сподіваєтеся, що не про вас." }
+        },
+        {
+          "label": { "en": "Let him plant his stakes and say nothing", "uk": "Хай забиває кілки, а ви мовчіть" },
+          "stake": "time", "gives": "wary",
+          "good": { "en": "He plants six stakes and writes six notes. By the sixth you notice that the first has already gone.", "uk": "Він забиває шість кілків і робить шість записів. На шостому ви помічаєте, що першого вже нема." }
+        }
+      ]
+    },
+    {
+      "only_if": "lead",
+      "scene": {
+        "en": "From behind a hazel you can count the turf roofs: half a dozen, a pen of goats, and a man splitting wood who stops at every sound. Nobody here has ever been drawn. Behind you the mapmaker has already taken out his pencil.",
+        "uk": "З-за ліщини можна полічити дернові дахи: з півдесятка, ще кошара з козами й чоловік, що коле дрова й завмирає від кожного звуку. Цих людей ніхто ніколи не малював. Позаду вас картограф уже дістав олівець."
+      },
+      "options": [
+        {
+          "label": { "en": "Pull the mapmaker back into the hazel", "uk": "Відтягти картографа назад у ліщину" },
+          "approach": "evasion", "stake": "wound", "gives": "won", "risks": "noticed",
+          "good": { "en": "You get him down just as the woodsplitter looks your way. The man stares at the hazel a long time, then goes back to his logs.", "uk": "Ви пригинаєте його саме тоді, як дроворуб дивиться в ваш бік. Той довго вдивляється в ліщину, а тоді знову береться до колод." },
+          "bad": { "en": "He stumbles and swears, and the woodsplitter's axe stops in the air. A moment later the clearing is empty, as if it had sunk into the ground.", "uk": "Він спотикається й лається, і сокира дроворуба завмирає в повітрі. За мить галявина порожня, наче крізь землю провалилася." }
+        },
+        {
+          "label": { "en": "Go down and speak to the woodsplitter", "uk": "Спуститися й заговорити з дроворубом" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He hears you out, axe on his shoulder. They ran here from the lord's levy, three families, and the villages bring them salt. “Draw us,” he says, “and draw our graves beside us.”", "uk": "Він вислуховує вас, тримаючи сокиру на плечі. Три родини втекли сюди від панського набору, а села носять їм сіль. «Малюйте нас», каже він. «І могили наші поруч»." },
+          "bad": { "en": "He calls out one word, and men step from the trees with sticks to see you off, politely.", "uk": "Він гукає одне слово, і з-за дерев виходять чоловіки з палицями, щоб чемно вас провести." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Where the track narrows, an old man sits on a stump with a basket of eggs, as if he had been waiting for you. He offers the mapmaker an egg and asks him, very kindly, what a map is for and who will look at it.",
+        "uk": "Там, де стежка звужується, на пні сидить дід із кошиком яєць, ніби чекав на вас. Він пропонує картографові яйце й дуже лагідно питає, для чого мапа і хто на неї дивитиметься."
+      },
+      "options": [
+        {
+          "label": { "en": "Let the mapmaker answer for himself", "uk": "Хай картограф відповідає сам" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The mapmaker says the lord's steward pays well for good maps. The old man nods and nearly drops his basket.", "uk": "Картограф каже, що панський управитель добре платить за добрі мапи. Дід киває й мало не впускає кошика." }
+        },
+        {
+          "label": { "en": "Press the old man for the truth", "uk": "Натиснути на діда, щоб сказав правду" },
+          "approach": "intimidation", "stake": "standing", "gives": "truth", "risks": "rift",
+          "good": { "en": "He gives in quietly: there are families in there who ran from the levy, and the villages feed them. He begs you not to tell the steward. He asks the mapmaker nothing at all.", "uk": "Він тихо здається: там ховаються родини, що втекли від набору, а села їх годують. Він благає не казати управителеві. А в картографа вже нічого не питає." },
+          "bad": { "en": "He gets up, takes his basket and says he is only an old man selling eggs, which nobody believes, and goes.", "uk": "Він підводиться, бере кошик і каже, що він лише старий, який продає яйця, чому ніхто не вірить, і йде собі." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back in the village the steward's clerk waits at the inn, a purse on the table, asking how the mapping goes. The mapmaker looks at the purse a long time. The innkeeper, pouring for him, spills the beer and does not wipe it up.",
+        "uk": "У селі в корчмі вже чекає управителів писар, гаманець на столі, і питає, як просувається мапа. Картограф довго дивиться на гаманець. Корчмар, наливаючи йому, розхлюпує пиво й не витирає."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw the clerk out about the levy", "uk": "Розговорити писаря про набір" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "The clerk lets slip that the steward is short of men for the levy and has heard of runaways hiding in some wood. He taps the purse.", "uk": "Писар прохоплюється, що управителеві бракує людей для набору й він чув про втікачів, які ховаються в якомусь лісі. І постукує пальцем по гаманцю." },
+          "bad": { "en": "The clerk smiles and says he does not discuss the steward's business with hired guards.", "uk": "Писар усміхається й каже, що справ управителя з найманою охороною не обговорює." }
+        },
+        {
+          "label": { "en": "Knock your beer over the mapmaker's sheets", "uk": "Перекинути кухоль на картографові сьогоднішні аркуші" },
+          "approach": "thievery", "stake": "standing", "gives": "opened", "risks": "noticed",
+          "good": { "en": "A whole mug across the day's work. The ink runs into a fine grey nothing, and the mapmaker wails. The innkeeper brings you another, free.", "uk": "Цілий кухоль на денну роботу. Чорнило розпливається в сіре ніщо, і картограф аж зойкає. Корчмар приносить вам іще один, задарма." },
+          "bad": { "en": "The clerk catches your elbow before the mug tips. The sheets stay dry, and now he watches you.", "uk": "Писар перехоплює ваш лікоть, перш ніж кухоль перекинувся. Аркуші сухі, а він тепер за вами стежить." }
+        },
+        {
+          "label": { "en": "Tell the mapmaker plainly who lives there", "uk": "Прямо сказати картографові, хто там живе" },
+          "stake": "time", "gives": "ally", "needs": "truth",
+          "good": { "en": "He listens, then pushes the purse back across the table without opening it, as if it had started to smell.", "uk": "Він слухає, а тоді, не розв'язуючи, відсуває гаманець через стіл, наче той почав смердіти." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "That evening the mapmaker sits by a candle with his notes and whatever is left of his sheets, deciding what to show the clerk in the morning. The dark line of the wood shows in the window. Someone has left a basket of eggs at your door without a word.",
+        "uk": "Увечері картограф сидить при свічці над нотатками й тим, що лишилося від його аркушів, і вирішує, що вранці показати писареві. У вікно видно темну смугу лісу. Хтось мовчки лишив біля ваших дверей кошик яєць."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him why he wanted the blank filled", "uk": "Спитати, навіщо йому та пляма" },
+          "approach": "oratory", "stake": "standing", "gives": "won", "risks": "sour",
+          "good": { "en": "Nobody remembers a mapmaker for the parts everybody drew, he says. He wanted one place that was his. He looks at the eggs for a long time.", "uk": "Ніхто не пам'ятає картографа за те, що малювали всі, каже він. Він хотів, щоб бодай одне місце було його. І довго дивиться на яйця." },
+          "bad": { "en": "He says it is his trade and his business, and turns his back to the candle so you cannot see the sheets.", "uk": "Він каже, що це його ремесло і його справа, і повертається до свічки спиною, щоб ви не бачили аркушів." }
+        },
+        {
+          "label": { "en": "Keep an eye on the clerk through the night", "uk": "Цілу ніч пильнувати писаря" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "tired",
+          "good": { "en": "The clerk does not go to bed. He sits in the inn yard waiting for the mapmaker's light to go out, and you sit in the dark waiting with him.", "uk": "Писар не лягає спати. Він сидить на подвір'ї корчми й чекає, поки в картографа згасне світло, а ви сидите в темряві й чекаєте разом із ним." },
+          "bad": { "en": "You doze off on the woodpile and wake with a crick in your neck and no idea where the clerk spent the night.", "uk": "Ви задрімали на дровах і прокидаєтеся з затерплою шиєю, не маючи гадки, де писар провів ніч." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "In the morning the clerk comes for the map. The mapmaker holds his roll, looks at the wood through the window, then at you, and for the first time asks what you think he should hand over.",
+      "uk": "Уранці писар приходить по мапу. Картограф тримає згорток, дивиться у вікно на ліс, тоді на вас і вперше питає, що, на вашу думку, йому віддати."
+    },
+    "options": [
+      { "label": { "en": "Help him draw the wood as bog with nothing in it", "uk": "Допомогти намалювати ліс як болото, де нічого нема" }, "kind": "risk", "approach": "deceit" },
+      { "label": { "en": "Tell him to turn down the purse and leave it blank", "uk": "Порадити відмовитися від гаманця й лишити пляму білою" }, "kind": "safe" },
+      { "label": { "en": "Let him hand over the true map, and take your share", "uk": "Хай віддає справжню мапу, а ви берете свою частку" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The clerk takes away a handsome map of the wood: bog, reeds, a ruined hut, not worth a single man of the levy. The mapmaker pays you well and asks you quietly never to tell anyone it is the finest lie he ever drew.", "uk": "Писар забирає гарну мапу лісу: болото, очерет, розвалена хатина, і жодного рекрута там не знайдеш. Картограф щедро вам платить і тихенько просить нікому не казати, що це найкраща брехня, яку він будь-коли малював." },
+    "part": { "en": "The mapmaker hands the clerk nothing he can use and leaves the purse where it lies. The blank stays blank. He pays you less than he had planned, out of his own thin purse, and says this wood can be somebody else's fame.", "uk": "Картограф не дає писареві нічого путнього й не торкається гаманця. Пляма лишається білою. Він платить вам менше, ніж збирався, зі свого худенького гаманця, і каже, що цей ліс хай прославить когось іншого." },
+    "fail": { "en": "The clerk takes one look at your bog and laughs, then asks for the mapmaker's field notes, which are full of tracks and stakes and not a single reed. He takes the notes as they are. Nobody pays you, and the village blames you as if you had held the pencil.", "uk": "Писареві досить одного погляду на ваше болото, щоб засміятися. Він вимагає польові нотатки картографа, а там стежки й кілки, і жодної очеретини. Нотатки він забирає, як є. Ніхто вам не платить, а село косо зиркає на вас, наче олівець тримали ви." },
+    "dark": { "en": "The clerk pays for the map and you take your share. Soon the steward's men ride into the wood with ropes. Nobody in the village will sell you bread after that.", "uk": "Писар платить за мапу, а ви берете свою частку. Невдовзі управителеві люди їдуть у ліс із мотузками. Відтоді ніхто в селі не продасть вам і хлібини." },
+    "refused": { "en": "You leave him at the board, unrolling his sheets for whoever passes. The white place in the middle stays white for now.", "uk": "Ви лишаєте його біля дошки розгортати аркуші перед кожним, хто проходить. Біле місце посередині поки що лишається білим." }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "the-wooden-leg",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "The wooden leg", "uk": "Дерев'яна нога" },
+  "asker": { "en": "A man with one leg on a bench", "uk": "Одноногий чоловік на лаві" },
+  "trouble": {
+    "en": "I nodded off on this bench for a moment, and when I woke my leg was gone. The wooden one; the other's still here. Who steals a man's leg? I can't even chase him. Find it, and I'll pay you, and stand you a drink if I can hop that far.",
+    "uk": "Я на хвилинку задрімав на цій лаві, а прокинувся вже без ноги. Без дерев'яної, друга на місці. Хто ж краде в людини ногу? Я й навздогін не кинуся. Знайдіть її, я заплачу, ще й випивку поставлю, якщо доскачу до шинку."
+  },
+  "truth": {
+    "en": "The carpenter who made the leg took it back, gently, because he was never paid. Long ago the man gave his son the money to settle it, and the son lost it at dice and has said nothing.",
+    "uk": "Ногу забрав тесля, який її робив, обережно, бо йому так і не заплатили. Батько давно дав синові гроші, щоб розрахуватися, а син програв їх у кості й мовчить."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The man sits on a bench by the road with his trouser leg knotted below the knee. In the dust beside the bench there is a clean round print where the peg stood, and boot marks around it. His son, a big young fellow, has already run up and down the road twice, swearing to break the thief's arms.",
+        "uk": "Чоловік сидить на лаві край дороги, холошу зав'язано вузлом під коліном. У поросі біля лави чистий круглий відбиток там, де стояла дерев'янка, а довкола сліди чобіт. Його син, здоровий парубок, уже двічі пробіг дорогою туди й назад, присягаючись поламати злодієві руки."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the tracks around the bench", "uk": "Прочитати сліди довкола лави" },
+          "approach": "scouting", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "One pair of boots came and went, slowly, on tiptoe, with sawdust caught in the tread. The thief was in no hurry; he crept the way people creep round a sleeping child.", "uk": "Одна пара чобіт підійшла й пішла, повільно, навшпиньках, і в рубцях підошов застрягла тирса. Злодій не поспішав: він скрадався так, як скрадаються біля сонної дитини." },
+          "bad": { "en": "The son has stamped over everything. You find his tracks, his tracks again, and a dog's.", "uk": "Син усе затоптав. Ви знаходите його сліди, знову його сліди й ще собачі." }
+        },
+        {
+          "label": { "en": "Ask who made the leg", "uk": "Спитати, хто зробив ногу" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "The carpenter at the end of the village, maple, feel how smooth. Paid for? Of course: his boy took the money round. The son is suddenly very interested in the sky.", "uk": "Тесля з кінця села, гарна робота, клен, помацайте, яка гладенька. Чи заплачено? Аякже: син відніс гроші. Син раптом дуже зацікавлюється небом." }
+        },
+        { "label": { "en": "Wish him luck and walk on", "uk": "Побажати йому щастя й іти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "There is one carpenter in the village, and his yard smells of shavings. Legs for stools and tables stand in rows, and among them, against the wall, one that is not for any stool: worn, polished by a knee, with a leather strap. The carpenter planes a board and does not look up. The son has followed you and stays outside the gate.",
+        "uk": "Тесля в селі один, і його подвір'я пахне стружкою. Рядами стоять ніжки для ослонів і столів, а серед них під стіною одна, що не від ослона: стерта, відполірована коліном, із шкіряним ременем. Тесля стругає дошку й голови не підводить. Син пішов слідом за вами й лишився за ворітьми."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the carpenter why it is here", "uk": "Спитати теслю, чому вона тут" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "He puts down the plane. He waited long for his money, and the son kept swearing it was coming. Then he heard the lad lost a fat purse at dice. So he took his work back, gently.", "uk": "Він відкладає рубанок. Довго чекав він своїх грошей, а син усе божився, що ось-ось. Аж почув, що хлопець програв у кості тугий гаманець. От і забрав свою роботу, обережно." },
+          "bad": { "en": "“Ask your questions in your own yard.” He goes on planing, and each stroke is louder than the last.", "uk": "«Розпитуйте у своєму дворі». Він стругає далі, і кожен рух гучніший за попередній." }
+        },
+        {
+          "label": { "en": "Corner the son outside the gate", "uk": "Притиснути сина за ворітьми" },
+          "approach": "intimidation", "stake": "wound", "gives": "honest", "risks": "shaken",
+          "good": { "en": "He sags like an empty sack. The money, yes. The dice, yes. He meant to win it back twice over and pay with something on top. He has not told his father.", "uk": "Він обм'якає, як порожній мішок. Гроші, так. Кості, так. Хотів відігратися вдвічі й віддати з лишком. Батькові не казав." },
+          "bad": { "en": "He shoves you into the woodpile, hard, and runs off down the lane. You come out with a splinter you would rather not discuss.", "uk": "Він щосили штовхає вас на купу дров і тікає провулком. Ви вибираєтеся зі скалкою, про яку краще не розповідати." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Back at the bench: the man with his knotted trouser leg, the carpenter with the wooden leg under his arm, and the son between them, red to the ears, nothing in his pockets but dice. The carpenter wants his money, the father wants his leg, and the son wants the road to swallow him.",
+      "uk": "Знову біля лави: чоловік із зав'язаною холошею, тесля з дерев'яною ногою під пахвою, а між ними син, червоний до вух, у кишенях самі кості. Тесля хоче грошей, батько хоче ногу, а син ладен крізь землю провалитися."
+    },
+    "options": [
+      { "label": { "en": "Strike a deal: the son works off the debt", "uk": "Домовитися, що син відробить борг" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Talk the carpenter into giving the leg back for now", "uk": "Умовити теслю поки що віддати ногу" }, "kind": "safe" },
+      { "label": { "en": "Call the carpenter a thief before the village", "uk": "Назвати теслю злодієм при всьому селі" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The son spits on his palms: he will plane boards in the yard until the leg is paid for, and his father will keep an eye on him from a stool the carpenter puts out. The carpenter straps the leg on with his own hands and fixes the strap. The man pays you from his purse and swears the drink is still owed, once he can beat you to the inn.", "uk": "Син плює на долоні: стругатиме дошки в теслі, доки нога не буде сплачена, а батько наглядатиме з ослінчика, який тесля для нього винесе. Тесля сам пристібає ногу й підтягує ремінь. Чоловік платить вам із гаманця й божиться, що випивка за ним, щойно він обжене вас до шинку." },
+    "part": { "en": "The leg goes back on, and the debt stays, but the carpenter agrees to wait for it. Nobody is pleased with the son, least of all the son. The man pays you a little; the drink, he says, will have to wait.", "uk": "Нога повертається на місце, а борг лишається, та тесля погоджується почекати. Сином ніхто не задоволений, а найменше він сам. Чоловік дає вам трохи грошей і каже, що з випивкою доведеться почекати." },
+    "fail": { "en": "Everyone talks at once. The father learns about the dice from the carpenter's shouting, and the son runs off down the road. The carpenter keeps the leg until his money comes, and the man sits on his bench looking at the road his son took.", "uk": "Усі говорять разом. Про кості батько дізнається з теслиного крику, і син утікає дорогою. Тесля лишає ногу в себе, доки не побачить грошей, а чоловік сидить на лаві й дивиться на дорогу, якою пішов син." },
+    "dark": { "en": "You swear the carpenter is a thief. The village takes the leg from his yard by force, the father pays you what he has, and the son, saved, keeps quiet. The carpenter shuts his gate, and the village remembers who started it.", "uk": "Ви божитеся, що тесля злодій. Село силою забирає ногу з його двору, батько віддає вам, що має, а врятований син мовчить. Тесля зачиняє ворота, а село запам'ятовує, з кого все почалося." },
+    "refused": { "en": "Behind you the son is still shouting about broken arms. The man on the bench has gone quiet and looks at his son as if adding something up.", "uk": "Позаду син і далі кричить про поламані руки. Чоловік на лаві замовк і дивиться на сина так, ніби щось підраховує." }
+  }
+}

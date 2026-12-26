@@ -3,10 +3,10 @@
    is edged in red, one the client refused in black. */
 .qs-block { margin-bottom: 14px; }
 .qs-block:last-child { margin-bottom: 2px; }
-.qs-block h3 { display: flex; align-items: center; gap: 10px; margin: 6px 0 6px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #7a5326; }
+.qs-block h3 { display: flex; align-items: center; gap: 10px; margin: 6px 0 6px; font-size: var(--fs-s); letter-spacing: 0.1em; text-transform: uppercase; color: #7a5326; }
 .qs-block h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(90, 60, 20, 0.45), transparent); order: 1; }
-.qs-block h3 b { order: 2; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; color: #fff6df; background: #8a5412; letter-spacing: 0; }
-.qs-none { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.qs-block h3 b { order: 2; font-size: var(--fs-s); font-weight: 700; padding: 1px 8px; border-radius: 999px; color: #fff6df; background: #8a5412; letter-spacing: 0; }
+.qs-none { margin: 4px 0 0; color: var(--muted); font-size: var(--fs-m); }
 
 .qs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .qs-job { display: flex; align-items: center; gap: 11px; padding: 8px 10px 8px 8px; border-radius: 12px; border: 1px solid rgba(90, 60, 20, 0.35);
@@ -16,10 +16,10 @@
 .qs-seal { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; color: #6e5030;
   background: radial-gradient(circle at 35% 30%, rgba(255, 250, 235, 0.8), rgba(217, 191, 138, 0.85)); box-shadow: inset 0 0 0 1.5px rgba(90, 60, 20, 0.45), 0 1px 2px rgba(60, 36, 12, 0.35); }
 .qs-seal img { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(60, 36, 12, 0.5)); }
-.qs-seal b { font-family: var(--serif); font-size: 20px; }
+.qs-seal b { font-family: var(--serif); font-size: var(--fs-xl); }
 .qs-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.qs-line { font-family: var(--serif); font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
-.qs-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12px; color: var(--muted); }
+.qs-line { font-family: var(--serif); font-size: var(--fs-l); line-height: 1.3; overflow-wrap: anywhere; }
+.qs-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: var(--fs-s); color: var(--muted); }
 .qs-meta svg { flex: none; color: #8a5412; }
 .qs-job.late .qs-meta { color: #a8321f; font-weight: 600; }
 .qs-go { flex: none; align-self: center; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: 0; border-radius: 50%; }
@@ -28,13 +28,13 @@
 .qs-block .jr-log { margin-top: 2px; }
 
 /* the dock's count: how many jobs are on hand; beside the "new" dot it takes the other corner */
-.km-dock .km-count { position: absolute; top: -3px; right: -9px; min-width: 16px; height: 16px; padding: 0 4px; display: grid; place-items: center; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1; color: #2a1d12; background: var(--h-guild, #fbbf24); border: 2px solid #2a1d12; text-shadow: none; }
+.km-dock .km-count { position: absolute; top: -3px; right: -9px; min-width: 16px; height: 16px; padding: 0 4px; display: grid; place-items: center; border-radius: 999px; font-size: var(--fs-s); font-weight: 800; line-height: 1; color: #2a1d12; background: var(--h-guild, #fbbf24); border: 2px solid #2a1d12; text-shadow: none; }
 .km-dock .km-dot ~ .km-count { right: auto; left: -9px; }
 
 @media (max-width: 767px) {
   .qs-seal { width: 42px; height: 42px; }
   .qs-seal img { width: 36px; height: 36px; }
-  .qs-line { font-size: 14.5px; }
+  .qs-line { font-size: var(--fs-m); }
   .qs-go { min-height: 44px; min-width: 44px; }
 }
 /* the errand asked for in a talk: "Begin" when the party stands in its village */

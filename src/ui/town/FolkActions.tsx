@@ -4,7 +4,8 @@ import * as L from "@/shared/land.js";
 import { askFolk, attackHere, extortHere, helpFolk } from "@/game/folk";
 import { questMode } from "@/game/quest";
 import { useGame } from "@/game/store";
-import { currentLang, translate as t } from "@/lib/i18n";
+import { currentLang, translate as t, refusal } from "@/lib/i18n";
+import { Why } from "@/ui/Price";
 
 export function FolkActions({ p }: { p: any }) {
   const st = useGame().st;
@@ -15,23 +16,26 @@ export function FolkActions({ p }: { p: any }) {
   const blocks = questMode() === "assembled";
   const help: string | null = blocks ? L.helpBlock(st, p.id) : null;
   const join: string | null = L.joinBlock(st, p.id);
-  // one line of why not: the join's once they have been helped, the help's before that
-  const stays = join !== "child" ? join : null;
-  const why = p.folk.helps || !blocks ? stays || help : help || stays;
   // crimes in a settlement: squeeze a merchant, or attack anyone; the watch answers
   const squeeze: string | null | undefined = p.folk.kind === "merchant" ? L.extortBlock(st, p.id) : undefined;
   const attack: string | null = L.attackBlock(st, p.id);
+  const act = (label: string, block: string | null, run: () => void, note?: string) => (
+    <div className="km-folkact">
+      <button className={`btn${note ? " danger" : ""}`} disabled={!!block} onClick={run}>{label}</button>
+      {block ? <Why>{refusal("folk.err", block)}</Why> : note && <small>{note}</small>}
+    </div>
+  );
   return (
     <div className="km-folk">
-      <div className="km-rowbtns">
-        {blocks && <button className="btn" disabled={!!help} onClick={() => helpFolk(p.id)}>{t("folk.help")}</button>}
-        {join !== "child" && <button className="btn" disabled={!!join} onClick={() => askFolk(p.id)}>{t("folk.ask")}</button>}
-        {squeeze !== undefined && <button className="btn danger" disabled={!!squeeze} title={t(squeeze ? `folk.err.${squeeze}` : "folk.extortNote")} onClick={() => extortHere(p.id)}>{t("folk.extort")}</button>}
-        <button className="btn danger" disabled={!!attack} title={t(attack ? `folk.err.${attack}` : "folk.attackNote")} onClick={() => attackHere(p.id)}>{t("folk.attack")}</button>
-      </div>
-      <div className="km-sub km-folkline">
-        <span>{L.tierName(L.standingOf(p.bond).tier, currentLang())} · {t("folk.helps", { n: p.folk.helps })}</span>
-        {why && <span className="km-why">{t(`folk.err.${why}`)}</span>}
+      <p className="km-sub km-folkline">{t("folk.standing", { word: L.tierName(L.standingOf(p.bond).tier, currentLang()) })}{p.folk.helps > 0 && ` ${t("folk.helps", { n: p.folk.helps })}`}</p>
+      {/* each button carries its own reason, with what to do about it */}
+      {blocks && act(t("folk.help"), help, () => helpFolk(p.id))}
+      {join !== "child" && act(t("folk.ask"), join, () => askFolk(p.id))}
+      {/* the crimes stand apart, at the bottom, in the colour of danger, and say what they bring */}
+      <div className="km-crimes">
+        <span className="km-crimes-head">{t("folk.crimes")}</span>
+        {squeeze !== undefined && act(t("folk.extort"), squeeze, () => extortHere(p.id), t("folk.extortNote"))}
+        {act(t("folk.attack"), attack, () => attackHere(p.id), t("folk.attackNote"))}
       </div>
     </div>
   );

@@ -197,12 +197,125 @@ describe("Fill empty: the name check", () => {
   test("a capitalised word inside a sentence must be a known name, in any case ending", () => {
     expect(V.strangersIn("Friend of Corvin Ashgrove.", known)).toEqual(["Corvin", "Ashgrove"]);
     expect(V.strangersIn("Works for Hale Brandt and Mara's family.", known)).toEqual([]);
+    // the vowel changes in the cases: Двір, Двору; Яблунів, Яблуневі
+    expect(V.strangersIn("Повернеться до Сірого Двору, а тоді в Яблуневі.", new Set(["сірий", "двір", "яблунів"]))).toEqual([]);
+    expect(V.strangersIn("Повернеться до Старого Броду.", new Set(["сірий", "двір"]))).toEqual(["Старого", "Броду"]);
     expect(V.strangersIn("Cousin of Мара зі Степної.", new Set(["мара", "степна"]))).toEqual([]);
     expect(V.strangersIn("Син Богдана.", new Set(["богдан"]))).toEqual([]);
     expect(V.strangersIn("A cousin in the south. He left in spring.", known)).toEqual([]);
   });
+  test("a name that opens two sentences is a stranger too; a common opener or a word also written small is not", () => {
+    expect(V.strangersIn("Corvin taught her the sling. Corvin is gone now.", known)).toEqual(["Corvin"]);
+    expect(V.strangersIn("Корній навчив її. Корній загинув узимку.", known)).toEqual(["Корній"]);
+    expect(V.strangersIn("Mara taught her. Mara is gone now.", known)).toEqual([]);
+    expect(V.strangersIn("She sings. She laughs. They stay.", known)).toEqual([]);
+    expect(V.strangersIn("Вона співає. Вона сміється.", known)).toEqual([]);
+    expect(V.strangersIn("Bread first. Bread always, and bread again.", known)).toEqual([]);
+    expect(V.strangersIn("Corvin taught her. He left.", known)).toEqual([]); // once at a start: still slips through
+    expect(V.strangersIn("Corvin left. Ask Corvin.", known)).toEqual(["Corvin"]);
+  });
   test("the plugin stays inside the sandbox: no Unicode property escapes", async () => {
     const src = await Bun.file("plugins/voice/plugin.js").text();
     expect(src.includes("\\p{")).toBe(false);
+  });
+});
+
+// Companions, the hero and the soul's words
+describe("Fill empty: a companion", () => {
+  function hired(host: any) {
+    const { st } = world(host);
+    const f = st.fighters[0];
+    st.party.mates = [{ who: "c1", id: f.id, terms: "member", w: 1, hp: 1, away: null }];
+    f.place = null;
+    host.files.set("saves/w1/state.json", JSON.stringify(st));
+    return { st, f };
+  }
+  const CARD = { look: "Lean, a scar on the chin.", manner: "Dry and quick.", wants: "A roof of her own.", secret: "Deserted once.", speech: "short, dry" };
+  const mate = (f: any) => ({ who: "c1", id: f.id, name: f.name, type: f.fighter.type });
+  test("the draft is asked against the companion's own card and written back into it", () => {
+    const host = fakeHost();
+    const { f } = hired(host);
+    call(host, "POST", "/voice/w1/mate", { mate: mate(f) }, () => json(CARD));
+    expect(wordsOf(host).party.c1.card).toMatchObject(CARD);
+    const r = call(host, "POST", "/voice/w1/fill", { person: f.id }, () => json(ALL));
+    expect(Object.keys(r.json.draft.fields).sort()).toEqual(["backstory", "fears"]);
+    const prompt = host.asked.at(-1).messages[1].content as string;
+    expect(prompt).toContain("Lean, a scar on the chin.");
+    expect(prompt).toContain("as a companion");
+    expect(prompt.length).toBeLessThanOrEqual(V.BUDGET.fill + 80);
+    const got = call(host, "POST", "/voice/w1/fill", { person: f.id, step: "accept" }).json.card;
+    expect(got).toMatchObject({ ...CARD, fears: ALL.fears, backstory: ALL.backstory });
+    expect(wordsOf(host).party.c1).toMatchObject({ name: f.name, type: f.fighter.type, card: got });
+    // the same person in a talk of their own
+    expect(wordsOf(host).people[f.id].card).toEqual(got);
+  });
+  test("someone the hero already talked to keeps their card when they join; a card of taken fields alone is still completed", () => {
+    const host = fakeHost();
+    const { f } = hired(host);
+    const words = wordsOf(host);
+    words.people[f.id] = { name: f.name, card: CARD };
+    host.files.set("saves/w1/words.json", JSON.stringify(words));
+    expect(call(host, "POST", "/voice/w1/mate", { mate: mate(f) }, () => { throw new Error("must not ask"); }).json.card).toEqual(CARD);
+    expect(wordsOf(host).party.c1.card).toEqual(CARD);
+    const other = fakeHost();
+    const { f: g } = hired(other);
+    const w2 = wordsOf(other);
+    w2.people[g.id] = { name: g.name, card: { fears: "Deep water." } };
+    other.files.set("saves/w1/words.json", JSON.stringify(w2));
+    expect(call(other, "POST", "/voice/w1/mate", { mate: mate(g) }, () => json(CARD)).json.card).toMatchObject({ ...CARD, fears: "Deep water." });
+  });
+  const READ = { dominance: "Assertive", confidence: "cocksure", shyness: "bold", patience: "restless", curiosity: "noble", introvert_extrovert: "quiet", cautious_reckless: "daring", secret: "x" };
+  test("the temperament words come from closed lists, at a low temperature, and store nothing", () => {
+    const host = fakeHost();
+    const { f, st } = hired(host);
+    const before = JSON.stringify([...host.files.entries()]);
+    const r = call(host, "POST", "/voice/w1/soul", { person: f.id }, () => json(READ));
+    expect(r.json.temper).toEqual({ dominance: 3, confidence: 4, shyness: 0, patience: 1, introvert_extrovert: 1, cautious_reckless: 3 });
+    expect(host.asked.at(-1).presetParams.temperature).toBe(0.3);
+    expect((host.asked.at(-1).messages[1].content as string).length).toBeLessThanOrEqual(V.BUDGET.soul + 80);
+    expect(JSON.stringify([...host.files.entries()])).toBe(before);
+    // too few words from the lists is no reading; a stranger has none asked
+    expect(call(host, "POST", "/voice/w1/soul", { person: f.id }, () => json({ dominance: "assertive" })).json.plain).toBe(true);
+    expect(call(host, "POST", "/voice/w1/soul", { person: st.people[0].id }).status).toBe(404);
+  });
+  test("land takes one reading, within its bounds, and the snapshot keeps it", () => {
+    const host = fakeHost();
+    const { st, f } = hired(host);
+    const grid = JSON.parse(host.files.get("saves/w1/grid.json")!);
+    const page = JSON.parse(JSON.stringify(st));
+    const p = page.fighters[0];
+    const was = p.soul;
+    expect(Object.keys(V.TEMPER_WORDS).sort()).toEqual([...Object.keys(was.traits), ...Object.keys(was.spectra)].sort());
+    for (const l of Object.values(V.TEMPER_WORDS) as string[][]) expect(l.length).toBe(L.RULES.soul.temper.length);
+    expect(L.takeTemper(page, page.people[0].id, { dominance: 4 }).ok).toBe(false);
+    expect(L.takeTemper(page, f.id, { dominance: 9, luck: 2 }).ok).toBe(false);
+    expect(L.takeTemper(page, f.id, { dominance: 4, pessimist_optimist: 0, patience: 2 }).ok).toBe(true); // 2: the story is silent
+    const S = L.RULES.soul;
+    expect(p.soul.traits.dominance).toBe(Math.min(100, was.traits.dominance + Math.min(S.temperShift, 90 - was.traits.dominance)));
+    expect(p.soul.spectra.pessimist_optimist).toBe(Math.max(was.spectra.pessimist_optimist - S.temperShift, 10));
+    expect(p.soul.traits.patience).toBe(was.traits.patience);
+    expect(L.takeTemper(page, f.id, { dominance: 0 })).toEqual({ ok: false, error: "taken" });
+    const kept: any = L.mergeSnapshot(st, page, grid)!;
+    expect(kept.fighters[0].temper).toEqual({ dominance: 4, pessimist_optimist: 0, patience: 2 });
+    expect(kept.fighters[0].soul).toEqual(p.soul);
+    // a later page cannot read it anew, and numbers sent without a reading are not taken
+    const again = JSON.parse(JSON.stringify(kept));
+    again.fighters[0].temper = { dominance: 0 };
+    again.fighters[0].soul.traits.dominance = 1;
+    expect((L.mergeSnapshot(kept, again, grid) as any).fighters[0]).toMatchObject({ temper: { dominance: 4 }, soul: p.soul });
+  });
+});
+
+describe("Fill empty: the hero", () => {
+  test("a hero on the road is described by the road so far, and what is written stays", () => {
+    const ask = V.heroAsk({ name: "Ada", sex: "f", calling: "witch", lang: "uk", profile: { look: "Grey eyes." }, now: { days: 40, rank: "D", titles: ["the Unbroken", "x".repeat(90)] } });
+    expect(ask).toContain("40 days");
+    expect(ask).toContain("guild rank D");
+    expect(ask).toContain("the Unbroken");
+    expect(ask).toContain("Grey eyes.");
+    expect(ask).not.toContain("poor and unknown");
+    expect(ask).not.toContain('"look",');
+    expect(ask.length).toBeLessThanOrEqual(V.BUDGET.hero);
+    expect(V.heroAsk({ name: "Ada", calling: "witch" })).toContain("poor and unknown");
   });
 });

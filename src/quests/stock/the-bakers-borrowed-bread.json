@@ -1,0 +1,76 @@
+{
+  "id": "the-bakers-borrowed-bread",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Bread from someone else's oven", "uk": "Хліб із чужої печі" },
+  "asker": { "en": "A neighbour with a suspicious loaf", "uk": "Сусідка з підозрілою хлібиною" },
+  "trouble": {
+    "en": "Our baker's bread is not his bread this week. Good bread, mind, but someone else's good. The crust is wrong, the holes are wrong. Half the street says he puts something in it. I want to know what, before I eat another loaf.",
+    "uk": "Цього тижня в нашого пекаря хліб не його. Добрий, нічого не скажу, але добрий по-чужому. Скоринка не та, дірочки не ті. Пів вулиці каже, що він щось туди підсипає. Хочу знати що, перш ніж з'їм іще одну хлібину."
+  },
+  "truth": {
+    "en": "His oven has cracked. He walks to the next village before dawn, buys their baker's loaves and sells them as his own, at a loss, too ashamed to say he cannot bake.",
+    "uk": "Його піч тріснула. Ще вдосвіта він ходить у сусіднє село, купує хліб у тамтешнього пекаря й продає як свій, собі на збиток, бо соромиться визнати, що не може пекти."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The bakery smells of bread, as it should. The baker, a big man floured to the elbows, smiles too much and talks about yeast. The loaves on his shelf are round and high. Your neighbour holds one up to the window: the crust is darker than his, she says, and there is a seed baked into the bottom, which he never uses.",
+        "uk": "У пекарні пахне хлібом, як і годиться. Пекар, здоровань у борошні по лікті, забагато всміхається й розводиться про закваску. Хлібини на полиці круглі й високі. Сусідка підносить одну до вікна: скоринка темніша, ніж у нього, каже вона, а на споді запечене зернятко, якого він зроду не кладе."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the seed in the crust", "uk": "Роздивитися зернятко в скоринці" },
+          "approach": "herbalism", "stake": "time", "gives": "clue",
+          "good": { "en": "Caraway, a pinch of it. The next village over bakes with caraway; this one never has, says your neighbour, and she should know, she has eaten bread here all her life.", "uk": "Кмин, дрібка. У сусідньому селі печуть із кмином, а тут ніколи, каже сусідка, і їй можна вірити: вона їсть тутешній хліб усе життя." },
+          "bad": { "en": "You chew thoughtfully. It is bread, very good bread. Your neighbour sighs, as though you had let her down in person.", "uk": "Ви задумливо жуєте. Це хліб. Дуже добрий хліб. Сусідка дивиться на вас так, ніби ви підвели особисто її." }
+        },
+        {
+          "label": { "en": "Order a great many loaves at once", "uk": "Замовити відразу дуже багато хліба" },
+          "approach": "deceit", "stake": "standing", "gives": "lead", "risks": "suspected",
+          "good": { "en": "He goes pale at the order, then says yes too quickly and asks whether noon would do. A baker who bakes at dawn has no need to wait till noon.", "uk": "Від такого замовлення він блідне, тоді надто швидко погоджується й питає, чи можна до обіду. Пекареві, що пече вдосвіта, нема чого чекати обіду." },
+          "bad": { "en": "He looks you up and down and asks what travellers want with so much bread. You have no good answer, and he notices.", "uk": "Він міряє вас поглядом і питає, нащо мандрівникам стільки хліба. Доброї відповіді у вас немає, і він це помічає." }
+        },
+        { "label": { "en": "Eat the bread and ask no questions", "uk": "Їсти хліб і не питати" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Before dawn the street is dark. Behind the bakery the oven is cold to the hand, and there is a crack in its side a finger wide, stuffed with clay that has fallen out again. Then the back door creaks, and the baker comes out with two empty sacks on his shoulder and sets off out of the village on foot.",
+        "uk": "До світанку ще далеко, вулиця темна. За пекарнею піч холодна на дотик, а в її боці тріщина завширшки з палець, замазана глиною, яка знову повипадала. Тоді рипають задні двері, і пекар із двома порожніми мішками на плечі виходить і пішки рушає геть із села."
+      },
+      "options": [
+        {
+          "label": { "en": "Follow him down the road", "uk": "Піти за ним дорогою" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "In the next village he knocks at a bakehouse and comes out with full sacks. The baker there asks, not unkindly, how much longer. On the way back he carries bread and eats none.", "uk": "У сусідньому селі він стукає до пекарні й виходить із повними мішками. Тамтешній пекар незлобливо питає, чи довго ще так. Дорогою назад він несе хліб і не відламує ні скоринки." },
+          "bad": { "en": "A dog in a yard decides you are thieves. The baker turns, sees you, and walks on very fast, the sacks bouncing on his back.", "uk": "Пес у чиємусь дворі вирішує, що ви злодії. Пекар обертається, бачить вас і дуже швидко йде далі, аж мішки підскакують на спині." }
+        },
+        {
+          "label": { "en": "Look into the crack in the oven", "uk": "Зазирнути в тріщину печі" },
+          "approach": "lore", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "The crack runs right through to the hearth. It can be mended, with good clay and two days of drying, but not by a man who must have bread on his shelf every morning.", "uk": "Тріщина йде аж до череня. Залатати можна, доброю глиною й двома днями сушіння, але не тому, хто щоранку мусить мати хліб на полиці." },
+          "bad": { "en": "You poke at the crack, and a piece of oven falls on your foot. Now it is a bigger crack.", "uk": "Ви колупаєте тріщину, і шматок печі падає вам на ногу. Тепер тріщина ще більша." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "At sunrise the baker is back at his counter, laying out loaves from the sacks that left the village empty, while behind him the cold, cracked oven tells its own tale to anyone who looks. Your neighbour is already at the door with half the street. The baker sees you and waits.",
+      "uk": "Зі сходом сонця пекар знову за прилавком, розкладає хліб із тих самих мішків, що вийшли з села порожніми, а позаду холодна потріскана піч розповідає все кожному, хто гляне. Сусідка вже на порозі з половиною вулиці. Пекар бачить вас і чекає."
+    },
+    "options": [
+      { "label": { "en": "Help him own up, and get the street to mend his oven", "uk": "Допомогти йому зізнатися й підбити вулицю полагодити піч" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Let him say the oven is mending and leave it there", "uk": "Хай скаже, що піч лагодиться, і на тому край" }, "kind": "safe" },
+      { "label": { "en": "Call him a cheat in front of the street", "uk": "Назвати його ошуканцем перед усією вулицею" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "He tells them himself, flour, shame and all. The street is quiet a moment; then the potter fetches clay and the smith's boy fetches bricks, and by evening the oven is patched and drying. For two days the street eats the next village's bread, knowingly. Then out comes a loaf of his own, with no seed in the bottom, and your neighbour pays you, chewing.", "uk": "Він розповідає сам, із борошном, соромом і всім іншим. Вулиця якусь мить мовчить, а тоді гончар несе глину, ковалів хлопець цеглу, і надвечір піч залатана й сохне. Два дні вулиця свідомо їсть хліб із сусіднього села. А тоді виходить перша власна хлібина, без зернятка на споді, і сусідка, жуючи, вам платить." },
+    "part": { "en": "He says only that his oven is poorly and he buys in while it mends, and leaves out the rest. The street grumbles and buys from him anyway. He loses a little less than before. Your neighbour pays you a little, still sniffing the crust.", "uk": "Він каже тільки, що піч занедужала і, поки її лагодять, хліб він купує, а решту оминає. Вулиця бурчить, але купує в нього однаково. Втрачає він тепер трохи менше. Сусідка платить вам трохи, усе ще принюхуючись до скоринки." },
+    "fail": { "en": "He tries, trips over the word “cracked” and says “new recipe” instead. Now the street wants the recipe. He closes his shutters, and your neighbour pays nothing for a mystery that has only grown.", "uk": "Він пробує, спотикається на слові «тріснула» і каже натомість «новий рецепт». Тепер вулиця хоче рецепт. Пекар зачиняє віконниці, а сусідка нічого не платить за таємницю, яка тільки побільшала." },
+    "dark": { "en": "The street hears “cheat” and nothing after it. They buy their bread in the next village now, straight from the other baker, and the cracked oven stays cracked. Your neighbour pays you, delighted; the baker shuts his door, and a good word about you does not last long here.", "uk": "Вулиця чує «ошуканець» і далі вже не слухає. Тепер по хліб ходять просто до пекаря в сусіднє село, а тріснута піч так і лишається тріснутою. Сусідка радо вам платить, пекар зачиняє двері, а добре слово про вас тут довго не тримається." },
+    "refused": { "en": "Leaving before dawn, you pass a big man on the road with two empty sacks on his shoulder, walking the wrong way for a baker.", "uk": "Виходячи вдосвіта, ви минаєте на дорозі здорованя з двома порожніми мішками на плечі. Іде він зовсім не туди, куди мав би йти пекар." }
+  }
+}

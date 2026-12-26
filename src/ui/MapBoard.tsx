@@ -3,7 +3,7 @@
 // the cells nobody has seen, the engine's painted place icons over it, the party and the band as markers.
 // Pan, pinch and wheel follow MolfarWav/Molfar.Vertep-Roleplay 167575b7, src/components/chat/place-map-board.tsx
 // (the gesture logic, simplified: no node drag, no levels).
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
 import { lairPic, lairStyle } from "@/ui/lair-art";
 import { enterTown, settlementKind } from "@/game/town";
@@ -20,7 +20,8 @@ import { countryHere } from "@/ui/map-country";
 import { HH, HW, TOP, boardSize, groundMatrix, proj, unproj } from "@/ui/map-iso";
 import { DEEP, edgeTop, paintEdge, rimKey, rimOf } from "@/ui/map-edge";
 import { coverStacks, fronts } from "@/ui/map-depth";
-import { setMapView, setProvLayer, useMapView, useProvLayer } from "@/game/map-view";
+import { setMapView, setProvLayer, useLook, useMapView, useProvLayer } from "@/game/map-view";
+import { useIsPhone } from "@/lib/use-phone";
 import { ProvinceLines, provPinClass, ProvinceKey } from "@/ui/econ/ProvinceLayer";
 import { FOE, LevelTag, MiniStack, RaidMini, useBandMinis, usePartyMinis } from "@/ui/MapMinis";
 import { FoeToken, GLYPHS, MapToken } from "@/ui/MapToken";
@@ -28,6 +29,7 @@ import { EscortStrip } from "@/ui/Escort";
 import { MapLife, MoverChip } from "@/ui/MapLife";
 import { Ambient, MapSites } from "@/ui/MapSites";
 import { CrossChip, MapBorders } from "@/ui/MapBorders";
+import { TripCosts, useTrip } from "@/ui/TripCosts";
 
 const CELL = 16; // board units per grid cell
 const PX = 8; // canvas pixels per grid cell (the canvas is shown stretched and smooth: a soft, painted look)
@@ -122,6 +124,8 @@ export function MapBoard() {
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef<Gesture | null>(null);
   const centered = useRef(false);
+  const phone = useIsPhone();
+  const [layers, setLayers] = useState(false); // a phone: the small menu of the map's layers
   const [picked, setPicked] = useState<string | null>(null); // whose name a tap on the map shows
 
   const seenN = st ? st.seen.join("") : "";
@@ -226,6 +230,14 @@ export function MapBoard() {
     ro.observe(stage);
     return () => ro.disconnect();
   }, [centerOn, st]);
+
+  const look = useLook();
+  const looked = useRef(look.n); // what was asked for before this board opened is not asked again
+  useEffect(() => {
+    const p = look.n !== looked.current && getGame().st ? L.placeById(getGame().st, look.place) : null;
+    looked.current = look.n;
+    if (p) centerOn(p.x + 0.5, p.y + 0.5);
+  }, [look, centerOn]);
 
   const zoomAt = useCallback((factor: number, cx?: number, cy?: number) => {
     const stage = stageRef.current;
@@ -332,6 +344,12 @@ export function MapBoard() {
     gs.moved = true;
     setView((v) => ({ ...v, x: gs.vx + (e.clientX - gs.sx), y: gs.vy + (e.clientY - gs.sy) }));
   };
+  // a place chosen by a tap or from the keyboard; a second choice of the settlement the party stands in goes inside
+  const choosePlace = (id: string) => {
+    const cur = getGame(), place = L.placeById(cur.st, id);
+    if (cur.selected === id && place && settlementKind(place.kind) && cur.st.party.at[0] === place.x && cur.st.party.at[1] === place.y) return void enterTown(place);
+    select(id);
+  };
   const end = (e: React.PointerEvent) => {
     if (!pointers.current.delete(e.pointerId)) return;
     const gs = gesture.current;
@@ -346,17 +364,13 @@ export function MapBoard() {
     // a tap on a site names it and offers the way there
     const site = gs.site && L.siteById(getGame().st, gs.site);
     if (site) return void previewTo(site.x, site.y);
-    if (gs.tapId) {
-      // a second tap on the settlement the party stands in goes inside
-      const cur = getGame(), place = L.placeById(cur.st, gs.tapId);
-      if (cur.selected === gs.tapId && place && settlementKind(place.kind) && cur.st.party.at[0] === place.x && cur.st.party.at[1] === place.y) return void enterTown(place);
-      return void select(gs.tapId);
-    }
+    if (gs.tapId) return choosePlace(gs.tapId);
     const [cx, cy] = cellAt(e.clientX, e.clientY);
     if (cx < 0 || cy < 0 || cx >= grid.w || cy >= grid.h) return clearPreview();
     previewTo(cx, cy);
   };
 
+  const toChosen = useTrip(g.selected);
   const found = st ? st.places.filter((p: any) => p.found && !p.cleared) : []; // a cleared dungeon leaves the map
   if (!st || !grid) return null;
   const inv = 1 / view.k;
@@ -366,6 +380,8 @@ export function MapBoard() {
   const pathPts = (from: number[], path: number[][]) => [from, ...path].map((c) => pt(c[0], c[1]).join(",")).join(" ");
   const party = st.party;
   const pv = g.preview;
+  // the way to a tapped cell, or to the chosen place while its card shows the price of the walk: one dotted line for both
+  const way = pv || (st.escort || (party.dest && party.dest.place === g.selected) ? null : toChosen);
   const lastSeen = L.bandLastSeen(g.st, grid);
   const bandLvl = L.roamLevel(st, st.band); // over the band's heads
   const area = (r: number): [number, number] => (iso ? [r * HW * Math.SQRT2, r * HH * Math.SQRT2] : [r * CELL, r * CELL]);
@@ -406,7 +422,7 @@ export function MapBoard() {
           {["km-casing", ""].map((frame) => (
             <g key={frame}>
               {party.path.length > 0 && <polyline points={pathPts(party.at, party.path)} className={`km-route ${frame}`} />}
-              {pv && <polyline points={pathPts(party.at, pv.path)} className={`km-route km-ghost ${frame}`} />}
+              {way && <polyline points={pathPts(party.at, way.path)} className={`km-route km-ghost ${frame}`} />}
               {pv && <ellipse cx={dest[0]} cy={dest[1]} rx={5} ry={iso ? 2.5 : 5} className={`km-dest ${frame}`} />}
             </g>
           ))}
@@ -415,7 +431,7 @@ export function MapBoard() {
           const sel = g.selected === p.id;
           const [px, py] = pt(p.x, p.y);
           return (
-            <button key={p.id} className={`km-pin km-pin-${p.kind}${sel ? " sel" : ""}${iso && built.has(p.id) ? " km-drawn" : ""}${prov ? provPinClass(st, p.id) : ""}`} data-place={p.id} style={{ left: px, top: py }} aria-label={`${placeName(p.id)}, ${L.kindName(p.kind, currentLang())}`}>
+            <button key={p.id} className={`km-pin km-pin-${p.kind}${sel ? " sel" : ""}${iso && built.has(p.id) ? " km-drawn" : ""}${prov ? provPinClass(st, p.id) : ""}`} data-place={p.id} style={{ left: px, top: py }} onClick={(e) => { if (e.detail === 0) choosePlace(p.id); /* Enter or Space; a tap is the stage's own */ }} aria-label={`${placeName(p.id)}, ${L.kindName(p.kind, currentLang())}`}>
               {iso && built.has(p.id) ? <span className="km-clusterhit" /> : <PlaceIcon kind={p.kind} id={p.id} />}
               {(labelOn || sel) && <span className="km-pinname">{placeName(p.id)}</span>}
             </button>
@@ -424,13 +440,18 @@ export function MapBoard() {
         {/* the lairs the party has seen: robbers' hideouts and the dens of packs */}
         {(st.lairs || []).filter((l: any) => l.found).map((l: any) => {
           const [lx, ly] = pt(l.x, l.y);
-          const name = t(l.foe?.kind === "robbers" ? "map.lairRobbers" : "map.lairBeasts");
+          // a named monster's lair goes by its name once the party has stood before it
+          const boss = L.monsterName(L.lairBossKnown(st, l), currentLang());
+          const name = boss ? t("map.lairOf", { name: boss }) : t(l.foe?.kind === "robbers" ? "map.lairRobbers" : "map.lairBeasts");
           const family = l.foe?.kind === "robbers" ? "robbers" : l.foe?.family || "wolves";
           const pic = lairPic(iso ? "lair" : "lairIcon", family, l.id);
           const title = `${name} · ${L.RULES.ranks[l.ri] || "F"}`;
           // a painted lair stands on the board and grows with the zoom, as the sprites of the ground do; the token is the fallback
           return pic
-            ? <div key={l.id} className={`km-lairpic km-lair-${family}`} role="img" aria-label={name} title={title} style={{ left: lx, top: ly, ...lairStyle(pic, iso ? 64 : 30) }} />
+            ? <Fragment key={l.id}>
+                <div className={`km-lairpic km-lair-${family}`} role="img" aria-label={name} title={title} style={{ left: lx, top: ly, ...lairStyle(pic, iso ? 64 : 30) }} />
+                {boss && <span className="km-lairname" style={{ left: lx, top: ly }}>{boss}</span>}
+              </Fragment>
             : <FoeToken key={l.id} foe={l.foe} colour={FOE} label={title} style={{ left: lx, top: ly }} />;
         })}
         {/* a raiding party out of a lair, while the party can see it */}
@@ -466,8 +487,9 @@ export function MapBoard() {
         )}
       </div>
       {pv && (
-        <div className="km-gochip" data-map-ctl>
-          <button className="btn cta" onClick={goPreview}>{t(pv.path.some((c: number[]) => !L.isSeen(g.st, c[0], c[1])) ? "travel.goEst" : "travel.go", { time: L.durationWords(pv.minutes, currentLang()) })}</button>
+        <div className="km-gochip km-tripchip" data-map-ctl>
+          <TripCosts trip={pv} rest />
+          <button className="btn cta" onClick={goPreview}>{t(pv.guess ? "travel.goEst" : "travel.go", { time: L.durationWords(pv.minutes, currentLang()) })}</button>
           <button className="ib danger" onClick={clearPreview} aria-label={t("common.cancel")}><Icon name="close" size={18} /></button>
         </div>
       )}
@@ -483,11 +505,19 @@ export function MapBoard() {
       {!pv && !st.escort && <CrossChip />}
       {prov && <ProvinceKey />}
       <div className="km-zoom" data-map-ctl>
-        <button className="ib" onClick={() => zoomAt(1.3)} aria-label={t("map.zoomIn")}>+</button>
-        <button className="ib" onClick={() => zoomAt(1 / 1.3)} aria-label={t("map.zoomOut")}>−</button>
+        {!phone && <button className="ib" onClick={() => zoomAt(1.3)} aria-label={t("map.zoomIn")}>+</button>}
+        {!phone && <button className="ib" onClick={() => zoomAt(1 / 1.3)} aria-label={t("map.zoomOut")}>−</button>}
         <button className="ib" onClick={() => centerOn(party.at[0] + 0.5, party.at[1] + 0.5)} aria-label={t("map.center")}><Icon name="aim" size={20} /></button>
-        <button className={`ib km-provbtn${prov ? " on" : ""}`} onClick={() => setProvLayer(!prov)} aria-pressed={prov} aria-label={t("prov.layer")} title={t("prov.layerHint")}><Icon name="map" size={20} /></button>
-        <button className="ib km-viewbtn" onClick={switchView} aria-label={t(iso ? "map.viewFlat" : "map.viewIso")} title={t(iso ? "map.viewFlat" : "map.viewIso")}>{iso ? "2D" : "3D"}</button>
+        {!phone && <button className={`ib km-provbtn${prov ? " on" : ""}`} onClick={() => setProvLayer(!prov)} aria-pressed={prov} aria-label={t("prov.layer")} title={t("prov.layerHint")}><Icon name="map" size={20} /></button>}
+        {!phone && <button className="ib km-viewbtn" onClick={switchView} aria-label={t(iso ? "map.viewFlat" : "map.viewIso")} title={t(iso ? "map.viewFlat" : "map.viewIso")}>{iso ? "2D" : "3D"}</button>}
+        {/* a phone zooms with two fingers, so the edge of the map keeps two buttons */}
+        {phone && <button className={`ib km-provbtn${prov || layers ? " on" : ""}`} onClick={() => setLayers(!layers)} aria-expanded={layers} aria-label={t("map.layers")}><Icon name="map" size={20} /></button>}
+        {phone && layers && (
+          <div className="km-layers" role="group" aria-label={t("map.layers")}>
+            <button className="btn" aria-pressed={prov} onClick={() => { setProvLayer(!prov); setLayers(false); }}><Icon name="guild" size={18} line />{t("prov.layer")}</button>
+            <button className="btn" onClick={() => { switchView(); setLayers(false); }}><Icon name="map" size={18} line />{t(iso ? "map.viewFlat" : "map.viewIso")}</button>
+          </div>
+        )}
       </div>
     </div>
   );

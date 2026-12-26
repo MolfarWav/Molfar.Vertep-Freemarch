@@ -61,3 +61,12 @@ export function setProvLayer(on: boolean): void {
   layerSubs.forEach((s) => s());
 }
 export const useProvLayer = (): boolean => useSyncExternalStore((cb) => (layerSubs.add(cb), () => void layerSubs.delete(cb)), provLayer);
+
+// A place the page wants in the middle of the map: the board moves there (MapBoard). `n` makes the same place count again.
+let look = { place: "", n: 0 };
+const lookSubs = new Set<() => void>();
+export function showOnMap(place: string): void {
+  look = { place, n: look.n + 1 };
+  lookSubs.forEach((s) => s());
+}
+export const useLook = (): { place: string; n: number } => useSyncExternalStore((cb) => (lookSubs.add(cb), () => void lookSubs.delete(cb)), () => look);

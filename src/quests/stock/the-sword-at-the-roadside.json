@@ -1,0 +1,139 @@
+{
+  "id": "the-sword-at-the-roadside",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A good sword, going cheap", "uk": "Добрий меч, задешево" },
+  "asker": { "en": "A boy selling a sword", "uk": "Хлопчак, що продає меча" },
+  "trouble": {
+    "en": "This carter says I stole the sword. I did not! It is a good sword and I am asking almost nothing for it. Buy it, or at least tell him to let go of my collar.",
+    "uk": "Оцей візник каже, що я вкрав меча. Не крав я! Меч добрий, і прошу я за нього майже нічого. Купіть його, або хоч скажіть, щоб він відпустив мій комір."
+  },
+  "truth": {
+    "en": "The sword is his grandmother's: as a girl she carried it in a war nobody here believes women fought in. She told him to sell it only to someone who would hear her story and believe it. He is too shy to tell it.",
+    "uk": "Меч бабин: дівчиною вона ходила з ним на війну, а тут ніхто не вірить, що там воювали жінки. Вона звеліла продати його лише тому, хто вислухає її історію й повірить. А хлопець надто сором'язливий, щоб її розповісти."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "A boy sits on a milestone with a sword across his knees, wrapped in sacking. The blade is old but cared for; the price he asks would not buy a decent knife. A carter has him by the collar and is shouting for the watch: no farm boy owns a thing like that.",
+        "uk": "На верстовому стовпчику сидить хлопчак, а на колінах у нього меч, загорнутий у мішковину. Клинок старий, але доглянутий, а ціна така, що й доброго ножа не купиш. Візник тримає хлопця за комір і гукає варту: сільський хлопчисько такої речі мати не може."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the sword over", "uk": "Роздивитися меча" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "An old army blade, reground many times. The grip has been rewound narrow, as if for a small hand. On the guard, scratched small, a mark like a crow's foot.", "uk": "Старий армійський клинок, не раз переточений. Руків'я перемотане вузько, ніби під малу руку. На гарді дрібно видряпано знак, схожий на воронячу лапу." },
+          "bad": { "en": "You admire it so long that the carter decides you mean to buy stolen goods, and now he shouts at you as well.", "uk": "Ви милуєтеся ним так довго, що візник вирішує, ніби ви збираєтеся купити крадене, і тепер кричить і на вас." }
+        },
+        {
+          "label": { "en": "Get the carter to let go of the boy", "uk": "Змусити візника відпустити хлопця" },
+          "approach": "intimidation", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "He lets go, saying you will answer for it if the sword is stolen. But he lets go.", "uk": "Він відпускає, приказуючи, що ви ще відповісте, якщо меч крадений. Але відпускає." },
+          "bad": { "en": "He lets go of the boy to grab your sleeve instead, and half the road stops to watch.", "uk": "Він відпускає хлопця, щоб ухопити за рукав уже вас, і півдороги зупиняється подивитися." }
+        },
+        { "label": { "en": "Walk on, it is not your sword", "uk": "Іти далі, меч не ваш" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The boy will not say where the sword comes from. His ears go red, and he mumbles that it has to be sold, that the money hardly matters, and that there is something he is meant to tell whoever buys it, and he cannot.",
+        "uk": "Звідки меч, хлопець не каже. Червоніє аж по вуха й мимрить, що його треба продати, що гроші тут не головне і що покупцеві він має дещо розповісти, але не може."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask him what he is meant to tell", "uk": "Спитати, що саме він має розповісти" },
+          "approach": "oratory", "stake": "standing", "gives": "honest", "risks": "sour",
+          "good": { "en": "A story, his grandmother's. He knows it from the stove, but his tongue ties at telling it to a stranger, so he keeps dropping the price and hoping somebody will ask.", "uk": "Історію, бабину. Він чув її біля печі сто разів, але язик заплітається від думки розповісти чужим, тож він тільки збиває ціну й сподівається, що хтось спитає." },
+          "bad": { "en": "He shuts up like a clam and holds the sword tighter.", "uk": "Він замикається, як мушля, і ще міцніше стискає меча." }
+        },
+        {
+          "label": { "en": "Give him a bun and wait", "uk": "Дати йому булку й почекати" },
+          "stake": "coins", "gives": "ally",
+          "good": { "en": "He eats it in four bites. Then, with his mouth full, he says it was his grandmother who taught him to clean a blade with sand and lard, and goes red all over again.", "uk": "Він з'їдає її за чотири укуси. А тоді з повним ротом каже, що чистити клинок піском і салом його навчила бабуся, і знову червоніє." }
+        },
+        {
+          "label": { "en": "Look at his hands and boots", "uk": "Глянути на його руки й чоботи" },
+          "stake": "time", "gives": "heard",
+          "good": { "en": "Village boots, village hands, a blister from a hoe. He has never held a sword to fight with; he holds this one the way you hold somebody else's baby.", "uk": "Сільські чоботи, сільські руки, мозоля від сапи. Меча до бою він зроду не тримав, а цей тримає так, як тримають чужу дитину." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The carter has not gone. He waits by his cart, certain the watch will come along the road any moment, and tells everyone who passes what he thinks of farm boys with soldiers' swords.",
+        "uk": "Візник не поїхав. Він чекає біля воза, певний, що варта от-от надійде шляхом, і кожному перехожому розповідає, що думає про сільських хлопчаків із вояцькими мечами."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask passers-by about the mark on the guard", "uk": "Розпитати перехожих про знак на гарді" },
+          "needs": "clue", "stake": "time", "gives": "lead",
+          "good": { "en": "An old drover knows it: the mark of a company that marched from these parts to the old war. He knew every man who came back, he says, and none was this boy's grandfather.", "uk": "Старий гуртовик знає цей знак: воронячу лапу носила сотня, що ходила звідси на ту давню війну. Він знав кожного, хто з неї вернувся, каже він, і жоден не був цьому хлопцеві дідом." }
+        },
+        {
+          "label": { "en": "Go and see the boy's house", "uk": "Піти глянути на хлопцеву хату" },
+          "approach": "scouting", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "A cottage at the edge of the village. On the bench by the door a small old woman sits very straight, oiling an empty scabbard. On the wall behind her, a peg with nothing on it.", "uk": "Хатинка на краю села. На призьбі сидить маленька бабця, рівно, як свічка, і змащує порожні піхви. На стіні за нею кілочок, а на ньому нічого." },
+          "bad": { "en": "A dog sees you off before the gate, and from the road the boy shouts at you not to go there.", "uk": "Пес проганяє вас іще до хвіртки, а зі шляху хлопець кричить, щоб ви туди не ходили." }
+        },
+        {
+          "label": { "en": "Tell the carter the sword is yours", "uk": "Сказати візникові, що меч ваш" },
+          "approach": "deceit", "stake": "standing", "gives": "deal", "risks": "suspected",
+          "good": { "en": "The carter grumbles that he might have known, and goes back to his cart. The boy stares at you, mouth open, plainly wondering what else you lie about.", "uk": "Візник бурчить, що міг би й сам здогадатися, і вертається до воза. Хлопець витріщається на вас, роззявивши рота, і явно гадає, у чому ще ви брешете." },
+          "bad": { "en": "Then why is a boy selling it, the carter asks, and you find you have no good answer.", "uk": "А чого ж тоді його продає хлопчисько, питає візник, і доброї відповіді у вас не знаходиться." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Down the road, on a stick, comes a small old woman, upright as a post. A neighbour has told her the boy is still sitting at the milestone with a crowd round him. She sees the carter, the people and the sword, and stops where she is.",
+        "uk": "Шляхом, спираючись на ціпок, іде маленька бабця, рівна, як стовп. Сусід сказав їй, що онук досі сидить біля верстового стовпчика, а довкола нього юрба. Вона бачить візника, людей і меча й зупиняється, де стояла."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her, before everyone, whose sword it is", "uk": "Спитати її при всіх, чий це меч" },
+          "approach": "leadership", "stake": "standing", "gives": "opened", "risks": "rift",
+          "good": { "en": "“Mine,” she says. The carter laughs. She does not, and after a moment neither does he.", "uk": "«Мій», каже вона. Візник регоче. Вона ні, і за хвилю він теж замовкає." },
+          "bad": { "en": "She looks you up and down and says she tells it to a buyer, not to the road.", "uk": "Вона міряє вас поглядом і каже, що розповідає це покупцеві, а не шляхові." }
+        },
+        {
+          "label": { "en": "Give her the milestone and listen", "uk": "Посадити її на стовпчик і послухати" },
+          "stake": "time", "gives": "truth",
+          "good": { "en": "She tells it short: a girl with her plait cut off, her brother's coat, a company marching to the old war, a sword she kept after. The boy stares at his boots, red to the ears.", "uk": "Вона розповідає коротко: дівчина з обрізаною косою, братова свита, сотня йде на ту давню війну, а потім меч лишився їй. Хлопець дивиться під ноги, червоний аж по вуха." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "An old woman, her grandson, a sword and a road full of people who have stopped to listen. The carter still says no farm boy owns a sword like that. The old woman says nothing, and waits to see who here is worth selling it to.",
+      "uk": "Стара бабця, її онук, меч і шлях, повний людей, що спинилися послухати. Візник і далі каже, що сільський хлопчисько такого меча мати не може. Бабця мовчить і чекає, чи знайдеться тут хтось вартий того, щоб йому продати."
+    },
+    "options": [
+      { "label": { "en": "Get the road to hear her out and believe her", "uk": "Домогтися, щоб шлях її вислухав і повірив" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Find a buyer who will hear the story first", "uk": "Знайти покупця, що спершу вислухає історію" }, "kind": "risk", "approach": "haggling" },
+      { "label": { "en": "Buy it at the boy's price and resell it", "uk": "Купити за хлопцеву ціну й перепродати" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "She tells it on the milestone, short and dry, and the road listens to the end. The carter is the first to say he believes her, loudly, as if he never doubted it. The sword goes to a buyer who asks for the story twice, at a price she names herself, and out of it you are paid whether you like it or not.",
+      "uk": "Вона розповідає на стовпчику, коротко й сухо, і шлях слухає до кінця. Візник перший каже, що вірить їй, і голосно, ніби ніколи й не сумнівався. Меч дістається покупцеві, що просить розповісти двічі, за ціну, яку бабця називає сама, і з тих грошей вам платять, хоч-не-хоч."
+    },
+    "part": {
+      "en": "The sword is sold for a fair price, or nearly, and the carter lets the theft go. Whether the buyer believed a word of the old woman's story is hard to say: he listened politely and counted his coins. You are given a few coins and a long look.",
+      "uk": "Меча продано за чесну ціну, ну, майже чесну, і візник більше не каже про крадіжку. Чи повірив покупець бабиній історії, сказати важко: слухав він чемно, а лічив гроші уважно. Вам дають кілька монет і довгий погляд."
+    },
+    "fail": {
+      "en": "Voices rise, the carter laughs at the very idea, and half the road laughs with him. The old woman takes the sword from the boy without a word and walks home with it, and nobody pays anybody.",
+      "uk": "Голоси гучнішають, візник регоче з самої думки, а з ним і півшляху. Бабця мовчки забирає в онука меча й несе додому, і ніхто нікому не платить."
+    },
+    "dark": {
+      "en": "You buy the sword at the boy's own price and sell it at the next forge for four times as much, without a word of whose it was. What the old woman says about you on that road stays on that road, and it is not kind.",
+      "uk": "Ви купуєте меча за хлопцеву ціну й продаєте в найближчій кузні вчетверо дорожче, ані словом не згадавши, чий він. А що бабця каже про вас на тому шляху, те там і лишається, і добрим його не назвеш."
+    },
+    "refused": {
+      "en": "Behind you the carter goes on shouting for the watch, and the boy goes on holding the sword.",
+      "uk": "За спиною візник і далі гукає варту, а хлопець і далі тримає меча."
+    }
+  }
+}

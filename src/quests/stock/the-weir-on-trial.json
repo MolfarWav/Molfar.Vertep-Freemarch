@@ -1,0 +1,246 @@
+{
+  "id": "the-weir-on-trial",
+  "size": "matter",
+  "doors": ["board"],
+  "title": { "en": "The weir on trial", "uk": "Суд за греблю" },
+  "asker": { "en": "A widow called before the moot", "uk": "Вдова, яку кличуть на сход" },
+  "trouble": {
+    "en": "Tomorrow the moot judges me. They say I moved the boards of the mill weir in the night and flooded the meadows. The miller swears he saw my lamp there. Nobody will speak for me, so I put my last coins on the guild board.",
+    "uk": "Завтра сход судитиме мене. Кажуть, що я вночі пересунула дошки на млиновій греблі й затопила луки. Мірошник божиться, що бачив там мій ліхтар. Заступитися нікому, тож останні гроші я віддала на гільдійську дошку."
+  },
+  "truth": {
+    "en": "The meadows flood because the new lord's dam downstream holds the river back. The steward knows, and the miller is paid to keep quiet. The widow was at the weir that night, but only to take fish from his trap.",
+    "uk": "Луки заливає, бо новий пан нижче за течією загатив річку, і вода стоїть. Управитель це знає, а мірошникові платять, щоб мовчав. Удова тієї ночі справді була біля греблі, але тільки брала рибу з його верші."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The widow sits on the bench outside her cottage by the mill weir, her hands in her lap. Beyond the weir the meadows lie grey under water to the fences, and the village cows stand along the road, offended. Tomorrow the moot will say she moved the weir boards. The fine they talk of is her cottage.",
+        "uk": "Вдова сидить на лаві біля своєї хати коло млинової греблі, склавши руки на колінах. За греблею луки сіріють під водою аж до тинів, а сільські корови стоять уздовж дороги й ображено мукають. Завтра сход скаже, що вона пересунула дошки на греблі. Штраф, про який ідеться, це її хата."
+      },
+      "options": [
+        {
+          "label": { "en": "Look at the boards of the weir", "uk": "Оглянути дошки на греблі" },
+          "approach": "scouting", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "The pins that hold the boards are rusted into their holes. Nobody has moved these boards in years, least of all by night.", "uk": "Кілки, що тримають дошки, прикипіли іржею до гнізд. Цих дощок ніхто не рухав уже багато років, а вночі й поготів." },
+          "bad": { "en": "The planks are slimy and the water cold. You find out how cold, up to the waist, and the widow fetches a towel.", "uk": "Дошки слизькі, а вода холодна. Наскільки холодна, ви дізнаєтеся по пояс, і вдова несе рушник." }
+        },
+        {
+          "label": { "en": "Walk the edge of the flood", "uk": "Пройти краєм повені" },
+          "approach": "survival", "stake": "time", "gives": "heard", "risks": "shaken",
+          "good": { "en": "The water does not run, it stands, like a pond. And the highest line of drowned grass is downstream, not by the weir.", "uk": "Вода не біжить, а стоїть, мов у ставку. І найвища смуга затопленої трави нижче за течією, а не біля греблі." },
+          "bad": { "en": "The ground gives under you and you sink to the knee. A cow watches you get out and moos something rude.", "uk": "Земля під ногами подається, і ви грузнете по коліно. Корова дивиться, як ви вибираєтеся, і мукає щось образливе." }
+        },
+        { "label": { "en": "Say a moot's matters are for the moot", "uk": "Сказати, що справи сходу вирішує сход" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The miller is round and pink and wears new boots. In his yard a new millstone is being dressed. Yes, he saw her lamp at the weir that night, he says, and he will swear it before the moot. He says it to the millstone, not to you.",
+        "uk": "Мірошник круглий, рожевий і в нових чоботях. У дворі в нього каменяр насікає нове жорно. Так, тієї ночі він бачив біля греблі її ліхтар, каже він, і присягне в цьому перед сходом. Говорить він це до жорна, а не до вас."
+      },
+      "options": [
+        {
+          "label": { "en": "Press him on exactly what he saw", "uk": "Допитатися, що саме він бачив" },
+          "approach": "intimidation", "stake": "standing", "gives": "lead", "risks": "sour",
+          "good": { "en": "A lamp, he says, by the trap. By the boards, he corrects himself. By the trap and then by the boards. He is sweating into his collar.", "uk": "Ліхтар, каже він, біля верші. Тобто біля дощок, поправляється. Біля верші, а тоді біля дощок. У нього аж комір мокрий." },
+          "bad": { "en": "He calls his two big sons out of the mill, and they stand behind him folding their arms, which ends the talk.", "uk": "Він гукає з млина двох здорованів-синів, і ті стають у нього за спиною, схрестивши руки. На цьому розмова закінчується." }
+        },
+        {
+          "label": { "en": "Price the new millstone with the stonecutter", "uk": "Розпитати каменяра, скільки коштує жорно" },
+          "approach": "haggling", "stake": "time", "gives": "clue", "risks": "noticed",
+          "good": { "en": "More than this mill earns in years, says the stonecutter, and paid in good silver, all at once, quite lately.", "uk": "Більше, ніж цей млин заробляє за кілька років, каже каменяр, і заплачено добрим сріблом, усе відразу, зовсім недавно." },
+          "bad": { "en": "The stonecutter says it is rude to ask, and the miller hears you asking.", "uk": "Каменяр каже, що про таке питати непристойно, а мірошник чує, що ви питаєте." }
+        },
+        {
+          "label": { "en": "Buy a measure of flour and chat", "uk": "Купити мірку борошна й побалакати" },
+          "stake": "coins", "gives": "owed",
+          "good": { "en": "Over the flour bin his wife sighs that the widow was always welcome to a fish or two from the trap. Then she looks at her husband and stops.", "uk": "Над засіком мірошничиха зітхає, що вдові завжди дозволяли взяти рибину-другу з верші. А тоді глипає на чоловіка й замовкає." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "On the green the meadow owners have gathered, angry, their grazing spoiled and their cows on the road. The widow's cottage is small, says one, but it would cover something. Another says she was always odd, living by the water alone. They want it settled tomorrow, and settled her way or theirs.",
+        "uk": "На вигоні зібралися власники лук, злі, бо пасовисько пропало, а корови на дорозі. Хата в удови маленька, каже один, але щось та покриє. Інший каже, що вона завжди була дивна, живе сама біля води. Вони хочуть, щоб завтра все вирішилося, так чи інак."
+      },
+      "options": [
+        {
+          "label": { "en": "Cool their tempers before the moot", "uk": "Остудити їх до сходу" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "rift",
+          "good": { "en": "You ask who of them has ever lifted a weir board alone. Nobody has. One or two begin to look at the widow's arms, and then at their own.", "uk": "Ви питаєте, хто з них хоч раз сам підіймав дошку на греблі. Ніхто. Дехто починає поглядати на вдовині руки, а тоді на свої." },
+          "bad": { "en": "They hear a stranger taking her side and close ranks. Now they want the cottage and an apology from you.", "uk": "Вони чують, що чужинці стали на її бік, і гуртуються ще тісніше. Тепер їм треба і хату, і ваших вибачень." }
+        },
+        {
+          "label": { "en": "Show them the water stands, not runs", "uk": "Показати їм, що вода стоїть, а не біжить" },
+          "needs": "heard", "stake": "time", "gives": "deal",
+          "good": { "en": "You throw a stick in by the weir. It does not float away; it turns slowly on the spot. Several men scratch their heads.", "uk": "Ви кидаєте біля греблі патичок. Він не пливе, а поволі крутиться на місці. Кілька чоловіків чешуть потилиці." }
+        },
+        {
+          "label": { "en": "Help drive the cows to dry grazing", "uk": "Допомогти перегнати корів на сухе пасовисько" },
+          "approach": "taming", "stake": "time", "gives": "owed", "risks": "tired",
+          "good": { "en": "The cows go where you want them, which surprises everyone. The owners are a little kinder after that.", "uk": "Корови йдуть, куди вам треба, і всі цьому дивуються. Після цього господарі стають трохи лагідніші." },
+          "bad": { "en": "The cows go everywhere except where you want them, and one goes into the flood. You go in after her.", "uk": "Корови розбігаються куди завгодно, тільки не туди, а одна лізе у воду. Ви лізете за нею." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Downstream the river slows and widens, and the drowned meadows go on further than the village thinks. A long walk on, a fresh bank of earth and stakes has been thrown right across the river. The lord's men are still tamping the top of it, and behind it the water stands brimful and still.",
+        "uk": "Нижче за течією річка сповільнюється й розливається, і затоплені луки тягнуться далі, ніж думають у селі. Далеко звідти поперек річки насипано свіжий вал із землі й паль. Панські люди ще втоптують його верх, а за ним вода стоїть по самі вінця й не ворушиться."
+      },
+      "options": [
+        {
+          "label": { "en": "Watch the work from the reeds", "uk": "Поспостерігати за роботою з очерету" },
+          "approach": "stealth", "stake": "time", "gives": "inside", "risks": "noticed",
+          "good": { "en": "The overseer talks of a fish pond for the new lord and a mill of his own. The village upstream, he laughs, will never think to walk this far.", "uk": "Наглядач розповідає про рибний став для нового пана й про власний панський млин. Село вгорі, сміється він, ніколи не здогадається зайти так далеко." },
+          "bad": { "en": "The reeds are full of mud and one heron, who takes offence loudly. The diggers look up and see you.", "uk": "В очереті повно багна й одна чапля, яка дуже голосно обурюється. Землекопи підводять голови й бачать вас." }
+        },
+        {
+          "label": { "en": "Talk with the diggers at their dinner", "uk": "Поговорити із землекопами за обідом" },
+          "approach": "deceit", "stake": "standing", "gives": "truth", "risks": "suspected",
+          "good": { "en": "As travellers asking for work you hear it all: the bank was the steward's order, and the miller upstream has been paid so nobody asks.", "uk": "Як мандрівці, що шукають роботи, ви чуєте все: вал звели з наказу управителя, а мірошникові вгорі заплатили, щоб ніхто не питав." },
+          "bad": { "en": "One question about the miller too many, and they stop chewing and ask who sent you.", "uk": "Ви ставите на одне питання про мірошника більше, ніж треба. Вони перестають жувати й питають, хто вас послав." }
+        },
+        {
+          "label": { "en": "Gauge how high the bank holds the water", "uk": "Прикинути, на скільки вал піднімає воду" },
+          "approach": "tactics", "stake": "wound", "gives": "clue", "risks": "tired",
+          "good": { "en": "By the marks on the stakes, the river stands a full forearm higher than it should. That is exactly the depth on the village meadows.", "uk": "За мітками на палях річка стоїть на добрий лікоть вище, ніж має. Саме така глибина й на сільських луках." },
+          "bad": { "en": "You lean out over the stakes to read the marks and a stake leans with you. You read them from below.", "uk": "Ви перехиляєтеся через палі, щоб роздивитися мітки, а одна паля перехиляється разом із вами. Читаєте вже знизу." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A rider comes along the bank: the steward, neat and cool, with his gloves in one hand. He has heard there are travellers asking questions. The bank is the lord's affair, he says, on the lord's land, and the village moot has its own matter to settle tomorrow. He hopes you will not miss your road.",
+        "uk": "Берегом під'їжджає вершник: управитель, охайний і холодний, із рукавичками в руці. Він чув, що якісь мандрівники розпитують. Вал це панська справа на панській землі, каже він, а сільський сход завтра має власну справу. Він сподівається, що ви не затримаєтеся тут і рушите далі."
+      },
+      "options": [
+        {
+          "label": { "en": "Play simple travellers who took a wrong turn", "uk": "Удати простих мандрівників, що збилися з дороги" },
+          "approach": "deceit", "stake": "standing", "gives": "won", "risks": "suspected",
+          "good": { "en": "You ask him the way twice, wrongly, and admire his horse. He decides you are fools and stops worrying about you.", "uk": "Ви двічі не так питаєте в нього дорогу й захоплюєтеся його конем. Він вирішує, що ви дурні, і більше про вас не турбується." },
+          "bad": { "en": "He is not fooled. He smiles and says he will be at the moot tomorrow, and so, he expects, will you.", "uk": "Його не проведеш. Він усміхається й каже, що завтра буде на сході, і, як він гадає, ви теж." }
+        },
+        {
+          "label": { "en": "Ask him straight whether the village knows", "uk": "Прямо спитати, чи знає про це село" },
+          "approach": "oratory", "stake": "standing", "gives": "wary", "risks": "sour",
+          "good": { "en": "He does not answer that. He says only that the widow should have kept her hands off the miller's fish, and rides off.", "uk": "На це він не відповідає. Каже тільки, що вдові слід було не чіпати мірошникової риби, і їде геть." },
+          "bad": { "en": "He says the lord does not explain his banks to wanderers, and has two of the diggers walk you back up the river.", "uk": "Він каже, що пан не пояснює своїх валів волоцюгам, і звелить двом землекопам провести вас назад угору." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Back at her cottage the widow has lit the stove and laid out bread for you. When you ask where she really was that night, she busies herself with the bread knife. There are fish scales on the table, swept into a little heap, and she sees you see them.",
+        "uk": "Удома вдова розпалила піч і поклала для вас хліб. Коли ви питаєте, де вона насправді була тієї ночі, вона береться заклопотано різати хліб. На столі рибна луска, згорнута в купку, і вдова бачить, що ви це помітили."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her gently to tell you the truth", "uk": "Лагідно попросити її сказати правду" },
+          "approach": "healing", "stake": "time", "gives": "honest", "risks": "shaken",
+          "good": { "en": "She puts the knife down. Yes, she was at the weir, she says, red to the ears. Not at the boards.", "uk": "Вона кладе ножа. Так, вона була біля греблі, каже вона, почервонівши до вух. Але не біля дощок." },
+          "bad": { "en": "She says an old woman's nights are her own, and cuts the bread so hard the knife sticks in the board.", "uk": "Вона каже, що ночі старої жінки належать тільки їй, і так ріже хліб, що ніж застрягає в дошці." }
+        },
+        {
+          "label": { "en": "Say nothing and eat her bread", "uk": "Нічого не казати й їсти її хліб" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "The bread is good. She watches you eat it, and something in her shoulders lets go.", "uk": "Хліб смачний. Вона дивиться, як ви їсте, і її плечі потроху опускаються." }
+        }
+      ]
+    },
+    {
+      "only_if": "honest",
+      "scene": {
+        "en": "She was at the miller's fish trap, she says, with her lamp. Her husband built that trap, and when he died the miller let her take a fish or two a week. Lately he stopped allowing it, and she went anyway. She would rather lose the cottage than say so before the whole village.",
+        "uk": "Вона була біля мірошникової верші, каже вона, з ліхтарем. Ту вершу ще її чоловік сплів, і коли він помер, мірошник дозволяв їй брати рибину-другу на тиждень. Недавно перестав дозволяти, а вона все одно ходила. Їй легше втратити хату, ніж сказати таке при всьому селі."
+      },
+      "options": [
+        {
+          "label": { "en": "Persuade her to say it at the moot", "uk": "Умовити її сказати це на сході" },
+          "approach": "oratory", "stake": "standing", "gives": "truth", "risks": "sour",
+          "good": { "en": "A fish is a fish, you say, and a cottage is a cottage. She laughs despite herself and says she will, if you stand next to her.", "uk": "Риба є риба, кажете ви, а хата є хата. Вона мимоволі сміється й каже, що скаже, якщо ви стоятимете поруч." },
+          "bad": { "en": "She will not shame herself over a fish, she says, and will hear no more.", "uk": "Вона каже, що через рибу ганьбитися не буде, і на тому край." }
+        },
+        {
+          "label": { "en": "Promise to keep the fish out of it", "uk": "Пообіцяти, що про рибу ніхто не почує" },
+          "stake": "time", "gives": "deal",
+          "good": { "en": "She breathes out. Whatever happens tomorrow, she says, she owes you a fish.", "uk": "Вона видихає. Хоч би що сталося завтра, каже вона, рибина за нею." }
+        }
+      ]
+    },
+    {
+      "otherwise": true,
+      "scene": {
+        "en": "Later the miller's wife comes to the door with a covered dish and will not come in. The widow takes fish from the trap, she whispers, always has, and her man used to let her. That is all he saw that night. She is ashamed of him, and she hurries off before anyone sees her here.",
+        "uk": "Згодом до дверей приходить мірошничиха з накритою мискою й до хати не заходить. Удова бере рибу з верші, шепоче вона, завжди брала, і чоловік дозволяв. Тільки це він тієї ночі й бачив. Їй за нього соромно, і вона поспішає геть, поки її тут ніхто не побачив."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask her to say so at the moot", "uk": "Попросити її сказати це на сході" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "closed",
+          "good": { "en": "She will not stand up against him, she says. But if anyone asks her straight, she will not lie either.", "uk": "Проти чоловіка вона не виступить, каже. Але якщо хтось спитає її прямо, брехати теж не буде." },
+          "bad": { "en": "She shakes her head so hard her kerchief slips, and is gone.", "uk": "Вона так мотає головою, що з неї сповзає хустка, і зникає." }
+        },
+        {
+          "label": { "en": "Thank her and take the dish", "uk": "Подякувати й узяти миску" },
+          "stake": "time", "gives": "owed",
+          "good": { "en": "It is fish. She does not seem to see the joke, and you do not point it out.", "uk": "Там риба. Вона, здається, не помічає жарту, а ви не кажете." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Late in the night the miller himself comes along the dark lane and stops at the widow's gate. He has not come to gloat. He is afraid of tomorrow: a lie before the whole village, with his hand raised, is not the same as keeping quiet for silver. He asks you, not her, what he should do.",
+        "uk": "Пізно вночі темним провулком приходить сам мірошник і зупиняється біля вдовиної хвіртки. Він прийшов не зловтішатися. Він боїться завтрашнього дня: брехати перед усім селом, піднявши руку, не те саме, що мовчати за срібло. Він питає вас, а не її, що йому робити."
+      },
+      "options": [
+        {
+          "label": { "en": "Tell him plainly what he should do", "uk": "Прямо сказати йому, що робити" },
+          "approach": "leadership", "stake": "standing", "gives": "inside", "risks": "rift",
+          "good": { "en": "Say what you saw, you tell him, and no more. He nods slowly, like a man pulling a tooth with his own hand.", "uk": "Скажіть, що бачили, і не більше, кажете ви. Він поволі киває, як людина, що сама собі рве зуба." },
+          "bad": { "en": "He hears an order from strangers and stiffens. He goes home to think it over, which means to his silver.", "uk": "Він чує наказ від чужих і настовбурчується. Іде додому подумати, тобто до свого срібла." }
+        },
+        {
+          "label": { "en": "Remind him what that silver buys", "uk": "Нагадати, що купує те срібло" },
+          "approach": "intimidation", "stake": "wound", "gives": "won", "risks": "shaken",
+          "good": { "en": "A new millstone, you say, and a widow's cottage. He flinches as if you had struck him, and does not argue.", "uk": "Нове жорно, кажете ви, і вдовину хату. Він здригається, наче ви його вдарили, і не сперечається." },
+          "bad": { "en": "He swings at you in the dark, misses, and you both end up in the nettles by the gate. He limps home in silence.", "uk": "Він замахується на вас у темряві, маже, і ви обоє опиняєтеся в кропиві біля хвіртки. Додому він шкутильгає мовчки." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The moot sits on the green: the elder, the meadow owners, the widow on a stool, the miller with his hat crushed in his hands. The steward has taken the seat by the elder, and has let you see, with a pat on his purse, that quiet travellers do well here. Downstream the new bank still holds the river, half a morning's walk away, if anyone could be made to go and look.",
+      "uk": "На вигоні засідає сход: староста, власники лук, вдова на ослінчику, мірошник зі зім'ятим капелюхом у руках. Управитель сів поруч зі старостою й, поплескавши по гаманцю, дав вам зрозуміти, що мовчазним мандрівникам тут добре ведеться. Нижче за течією новий вал і далі тримає річку, за пів ранку ходу, якби хтось змусив людей піти й подивитися."
+    },
+    "options": [
+      { "label": { "en": "Lead the whole moot downstream to see the bank", "uk": "Повести весь сход униз річкою до валу" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Ask the moot to wait until the water goes down", "uk": "Попросити сход зачекати, поки вода спаде" }, "kind": "safe" },
+      { "label": { "en": "Take the steward's silver and let her pay", "uk": "Узяти срібло управителя, а платить хай вона" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": {
+      "en": "The whole moot walks downstream, grumbling, and stops at the bank in silence. The steward has nothing to say that the water does not say louder. The widow is cleared, the miller mumbles out his part, and the meadow owners go off to argue with the lord instead. The widow pays you, and the village adds to it.",
+      "uk": "Увесь сход, бурчачи, суне вниз річкою й мовчки зупиняється біля валу. Управителеві нічого сказати, вода каже голосніше. З удови знімають вину, мірошник вимимрює своє, а власники лук ідуть сперечатися вже з паном. Вдова вам платить, а громада ще й докидає."
+    },
+    "part": {
+      "en": "In the end the moot puts the matter off until the water goes down and the boards can be looked at properly. The widow keeps her cottage for now, and the steward keeps his bank for now. She pays you what she can, a thin purse, and thanks you for the time.",
+      "uk": "Зрештою сход відкладає справу, доки вода не спаде й дошки можна буде як слід оглянути. Вдова поки що лишається у своїй хаті, а управитель поки що при своєму валу. Вона платить вам, скільки може, а це небагато, і дякує за виграний час."
+    },
+    "fail": {
+      "en": "Half the moot will not walk anywhere, the other half sets off and turns back at the first wet field. The miller swears his oath. The widow is fined her cottage, and the village says the strangers only made it worse. Nobody pays you.",
+      "uk": "Половина сходу нікуди йти не хоче, а друга половина рушає й вертається з першого ж мокрого поля. Мірошник присягає. Удову штрафують хатою, а в селі кажуть, що чужинці тільки все зіпсували. Ніхто вам не платить."
+    },
+    "dark": {
+      "en": "The steward's silver is heavy and his smile is light. You say nothing of the bank, the widow is fined her cottage, and the miller cannot look at you. People here will remember whose side you came down on.",
+      "uk": "Срібло в управителя важке, а усмішка легка. Ви мовчите про вал, удову штрафують хатою, а мірошник не може на вас дивитися. Тут пам'ятатимуть, на чий бік ви стали."
+    },
+    "refused": {
+      "en": "You leave the widow on her bench. Later you hear that the moot fined her and that the water went down, all by itself, a few days after the lord's new pond was full.",
+      "uk": "Ви лишаєте вдову на лаві. Згодом чуєте, що сход її оштрафував, а вода спала сама собою, за кілька днів після того, як наповнився новий панський став."
+    }
+  }
+}

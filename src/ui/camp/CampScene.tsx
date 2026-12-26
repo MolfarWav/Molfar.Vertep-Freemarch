@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as L from "@/shared/land.js";
 import { assignJob, campPreview, closeCamp, isNight, openParty, startCamp, useGame, type CampPlan } from "@/game/store";
 import { usePictures } from "@/game/pictures";
-import { translate as t } from "@/lib/i18n";
+import { translate as t, refusal } from "@/lib/i18n";
 import { GameWindow } from "@/ui/GameWindow";
 import { Face } from "@/ui/Hud";
 import { CELLS, CampBoard, LIFT, VIEW, crewAt, pct } from "@/ui/camp/CampBoard";
@@ -77,7 +77,7 @@ export function CampScene() {
   const choose = (job: string, who: string | null) => {
     const err = assignJob(job, who);
     const p = person(who ?? jobs[job]);
-    setNote(err ? t(`camp.err.${err}`) : who ? t("camp.assigned", { name: p?.name || "", job: t(`camp.job.${job}`) }) : t("camp.freed", { where: t(`camp.${job}`) }));
+    setNote(err ? refusal("camp.err", err) : who ? t("camp.assigned", { name: p?.name || "", job: t(`camp.job.${job}`) }) : t("camp.freed", { where: t(`camp.${job}`) }));
     setOpen(null);
   };
   // what tonight's supper will be, in the order the rules take it (`supper` in plugins/land: a hunter, else a ration, else none)
@@ -105,7 +105,7 @@ export function CampScene() {
   const first = useRef<HTMLButtonElement>(null);
   useEffect(() => { if (menu) first.current?.focus(); }, [menu]);
   return (
-    <GameWindow label={t("camp.title")} className="camp-win" onClose={closeCamp}>
+    <GameWindow label={t("camp.title")} className="camp-win wood" onClose={closeCamp}>
       <div className="camp-head">
         <h2>{t("camp.title")}</h2>
         <span className="camp-sub">{t("camp.where", { n: t(`camp.danger.${danger}`) })}</span>

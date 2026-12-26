@@ -1,0 +1,74 @@
+{
+  "id": "the-mule-that-stops",
+  "size": "trifle",
+  "doors": ["road"],
+  "title": { "en": "A mule that waits at crossroads", "uk": "Мул, що чекає на перехрестях" },
+  "asker": { "en": "A pedlar with a pack of ribbons", "uk": "Рознощик зі стрічками" },
+  "trouble": {
+    "en": "My new mule sits down at every crossroads, right in the middle, and will not budge for a good while. Then up it gets and walks on as if nothing happened. I have ribbons to sell at the market today, and there are many crossroads before it.",
+    "uk": "Мій новий мул на кожному перехресті сідає посеред дороги й довгенько не зрушує з місця. А тоді встає й іде собі далі, наче нічого й не було. Мені сьогодні на торг зі стрічками, а перехресть до нього ой як багато."
+  },
+  "truth": {
+    "en": "The mule belonged to a carter of coffins, who stopped at every crossroads to say a short prayer for the one in the back. The carter has died, and the mule still waits for the prayer to end.",
+    "uk": "Мул належав візникові, що возив домовини: на кожному перехресті той спинявся й коротко молився за того, хто лежав на возі. Візника вже нема, а мул і досі чекає, поки скінчиться молитва."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "At a crossroads a grey mule sits in the very middle of the dust like a dog waiting for its supper, a pack of ribbons on its back. The pedlar hauls on the halter with both hands, heels dug in. The mule looks past him at nothing in particular, patient as a stone.",
+        "uk": "На перехресті, у самій куряві посеред дороги, сидить сірий мул, мов пес, що чекає вечері, а на спині в нього клунок зі стрічками. Рознощик тягне за повід обома руками, упершись п'ятами. Мул дивиться повз нього кудись у далечінь, терплячий, як камінь."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the mule over", "uk": "Оглянути мула" },
+          "approach": "bestiary", "stake": "wound", "gives": "clue", "risks": "shaken",
+          "good": { "en": "It is sound, well fed and in no pain. In its mane are the frayed ends of a plaited black ribbon, the kind tied on a horse that draws a coffin.", "uk": "Мул здоровий, ситий, і ніщо йому не болить. У гриві вплетено обтріпані кінці чорної стрічки, такої, як в'яжуть коневі, що везе домовину." },
+          "bad": { "en": "The mule lets you look at everything but its back legs, and uses them to tell you so.", "uk": "Мул дає вам роздивитися все, крім задніх ніг, і саме ними про це й повідомляє." }
+        },
+        {
+          "label": { "en": "Ask the pedlar where he bought it", "uk": "Спитати рознощика, де він купив мула" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "From a widow in a village back along the road, and cheap. She said it was “used to slow work” and cried a little, which he took for joy at the price.", "uk": "У вдови в селі, що лишилося позаду, і дешево. Вона сказала, що мул «звиклий до неспішної роботи», і трохи поплакала, а він подумав, що з радощів за ціну." },
+          "bad": { "en": "He takes offence: it was a bargain, and you are as good as saying he was cheated.", "uk": "Він ображається: це ж був вигідний торг, а ви натякаєте, що його обдурили." }
+        },
+        { "label": { "en": "Wish them both a good road and walk on", "uk": "Побажати обом доброї дороги й піти далі" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "After a long while the mule gets up by itself, shakes its ears and walks on, and you walk with it. At the next crossroads it sits down again, on the same spot in the middle, and lowers its head. A farmer driving the other way slows his cart, looks at the mule and takes off his cap.",
+        "uk": "Згодом мул сам підводиться, струшує вухами й рушає далі, і ви йдете поруч. На наступному перехресті він знову сідає, на тому самому місці посередині, і схиляє голову. Селянин, що їде назустріч, притримує воза, дивиться на мула й знімає шапку."
+      },
+      "options": [
+        {
+          "label": { "en": "Ask the farmer why he took off his cap", "uk": "Спитати селянина, чого це він зняв шапку" },
+          "approach": "oratory", "stake": "time", "gives": "truth", "risks": "rift",
+          "good": { "en": "The farmer explains: “That is the coffin carter's mule. The old man said a short prayer at every crossroads for the one in the back. He has gone himself now. The mule keeps on.”", "uk": "Селянин пояснює: «Це мул візника, що возив домовини. Старий на кожному перехресті коротко молився за того, хто позаду. Сам уже відійшов, а мул і досі своє»." },
+          "bad": { "en": "He puts his cap back on, clicks to his horse and drives round you without a word.", "uk": "Він знову натягає шапку, цмокає до коня й об'їжджає вас мовчки." }
+        },
+        {
+          "label": { "en": "Say a few quiet words over the crossroads yourselves", "uk": "Самим тихо проказати кілька слів над перехрестям" },
+          "approach": "rites", "stake": "standing", "gives": "won", "risks": "noticed",
+          "good": { "en": "As soon as you fall silent, the mule gets up, shakes its ears and walks on. The pedlar's jaw drops.", "uk": "Щойно ви замовкаєте, мул підводиться, струшує вухами й іде. У рознощика відвисає щелепа." },
+          "bad": { "en": "You mumble the wrong words, or the right ones wrongly. The mule waits politely for the proper ones, and passers-by stop to watch.", "uk": "Ви бурмочете не ті слова, а може, ті, але не так. Мул чемно чекає правильних, а перехожі спиняються подивитися." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "Ahead the road forks again, and past that again, and the market will not wait. At this crossroads the mule sits down once more. A woman passing with a basket sees it and says quietly, to nobody, that the coffin carter's mule still keeps his prayers. The pedlar looks at you, then at the long road.",
+      "uk": "Попереду дорога знову розходиться, а далі ще й ще, і торг чекати не буде. На цьому перехресті мул знову сідає. Жінка з кошиком, проходячи повз, бачить його й тихо, сама до себе, каже, що мул візника, який возив домовини, досі тримається його молитов. Рознощик дивиться на вас, а тоді на довгу дорогу."
+    },
+    "options": [
+      { "label": { "en": "Teach the pedlar a short prayer for the crossroads", "uk": "Навчити рознощика короткої молитви для перехресть" }, "kind": "risk", "approach": "rites" },
+      { "label": { "en": "Wait out every stop and walk on beside it", "uk": "Перечікувати кожну зупинку й іти поруч далі" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "By the third crossroads the pedlar knows the prayer by heart and says it faster each time, and the mule gets up at the last word as if on a string. He reaches the market with his ribbons and more prayers in him than he has said in years, and pays you gladly.", "uk": "До третього перехрестя рознощик уже знає молитву напам'ять і щоразу проказує її швидше, а мул на останньому слові встає, мов на шворці. Він приходить на торг зі своїми стрічками й таким запасом молитов, якого не мав уже багато років, і радо вам платить." },
+    "part": { "en": "The mule keeps most of its stops, and you keep walking beside it. You reach the market late, the pedlar out of breath and half his ribbons sold on the way to people who stopped to stare. He pays you a little and grumbles at every crossroads.", "uk": "Мул і далі спиняється майже на кожному перехресті, а ви й далі йдете поруч. На торг ви приходите пізно, рознощик захеканий, а пів стрічок він продав дорогою тим, хто зупинявся подивитися. Він дає вам трохи грошей і бурчить на кожному перехресті." },
+    "fail": { "en": "At the fourth crossroads the pedlar loses his temper and lashes the mule. It sits harder, the pack tips into the ditch, and ribbons of every colour float away down it. Nobody pays you, and the mule sits on.", "uk": "На четвертому перехресті рознощик не витримує й шмагає мула. Той сідає ще твердіше, клунок перекидається в рів, і стрічки всіх кольорів пливуть ним геть. Вам ніхто не платить, а мул сидить собі далі." },
+    "refused": { "en": "From the next rise you look back: the mule is still sitting at the crossroads, and the pedlar has sat down beside it.", "uk": "Коли ви озираєтеся з наступного пагорба, мул досі сидить на перехресті, а рознощик сів поруч із ним." }
+  }
+}

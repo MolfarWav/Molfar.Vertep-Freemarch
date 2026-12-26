@@ -8,6 +8,7 @@ import * as L from "@/shared/land.js";
 import * as D from "@/shared/dungeon.js";
 import { battleOutcome, closeBattle, openBattle } from "@/game/battle";
 import { showDice } from "@/game/dice";
+import { heroSex } from "@/game/hero";
 import { SAVE_ID, game, markDirty, pauseGame, select, toast, worldChanged } from "@/game/store";
 import { MOCK } from "@/lib/api";
 import { translate as t } from "@/lib/i18n";
@@ -261,6 +262,13 @@ export function descend(): void {
   }
   emit();
 }
+/** The way back to where this floor was entered, and its minutes; null at the entrance itself or when no known way leads there. */
+export function wayOut(d: Dungeon): { path: Cell[]; minutes: number } | null {
+  const [x, y] = d.plan.entry as Cell;
+  if (d.run.at[0] === x && d.run.at[1] === y) return null;
+  const path = D.pathTo(d.plan, d.run, [x, y]) as Cell[] | null;
+  return path?.length ? { path, minutes: path.length * D.RULES.minutes.step } : null;
+}
 /** The way out: at the entrance of the first floor the party leaves; on a lower floor it goes up the stairs. */
 export function leave(): void {
   const d = cur;
@@ -290,7 +298,7 @@ function startFight(spec: any): void {
     const setup: any = L.dungeonBattleSetup(g.st, g.grid, d.place.id, spec, d.plan.theme);
     if (!setup) throw new Error("no setup");
     d.fight = spec;
-    openBattle(setup, SAVE_ID, t(spec.boss ? "dg.fight.boss" : "dg.fight.title"));
+    openBattle(setup, SAVE_ID, t(spec.boss ? "dg.fight.boss" : "dg.fight.title"), heroSex(g.st));
   } catch (e) {
     console.error("freemarch: the dungeon fight did not start", e);
     d.fight = spec;

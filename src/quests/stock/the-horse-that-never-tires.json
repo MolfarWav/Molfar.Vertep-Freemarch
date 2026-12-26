@@ -1,0 +1,121 @@
+{
+  "id": "the-horse-that-never-tires",
+  "size": "adventure",
+  "doors": ["road"],
+  "title": { "en": "The horse that never tires", "uk": "Кінь, що не знає втоми" },
+  "asker": { "en": "A horse dealer who keeps losing", "uk": "Баришник, що програє раз у раз" },
+  "trouble": {
+    "en": "One bay has won every race at this fair since morning and is never even blown. My horses are good horses. Either that is no horse, or he feeds it something. Find out before I bet my last mare on the final race.",
+    "uk": "Від самого ранку на цьому ярмарку один гнідий виграє всі перегони й навіть не захекується. Мої коні теж не абищо. Або то не кінь, або господар його чимось підгодовує. З'ясуйте, поки я не поставив на останні перегони свою останню кобилу."
+  },
+  "truth": {
+    "en": "There are two bays, twins. Their owner swaps them behind his tent between races. The groom who holds the second one wants out.",
+    "uk": "Гнідих двоє, вони близнюки. Господар міняє їх за своїм наметом між перегонами. Конюх, що тримає другого, хоче з цього вирватися."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The fair's racing ground: a rope, dust, men shouting odds. A bay gelding wins again and trots back as dry as a loaf. His owner, a jolly man with rings on every finger, collects the bets. His tent stands just behind, its flaps tied shut. The dealer who has lost three times today pulls you aside by the sleeve.",
+        "uk": "Перегони на ярмарку: мотузка, порох, чоловіки вигукують ставки. Гнідий мерин знову перемагає й повертається підтюпцем, сухий, як хлібина. Його господар, веселий чоловік із перснями на кожному пальці, збирає виграш. Одразу позаду стоїть його намет із зав'язаним входом. Баришник, що сьогодні програв уже тричі, відтягує вас за рукав."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the bay over after his race", "uk": "Оглянути гнідого після перегонів" },
+          "approach": "bestiary", "stake": "time", "gives": "clue",
+          "good": { "en": "He has hardly sweated. A white star on his forehead runs off in a little tail to the left. You keep that in mind.", "uk": "Він ледве спітнів. Біла зірочка на лобі збігає маленьким хвостиком ліворуч. Ви це запам'ятовуєте." },
+          "bad": { "en": "The owner waves you off: nobody touches the champion. He says it with a smile and two large friends.", "uk": "Господар відганяє вас: чемпіона ніхто не чіпає. Каже він це з усмішкою і з двома дебелими приятелями поруч." }
+        },
+        {
+          "label": { "en": "Watch the owner's tent between races", "uk": "Стежити за наметом господаря між перегонами" },
+          "approach": "scouting", "stake": "standing", "gives": "heard", "risks": "noticed",
+          "good": { "en": "Before every race the bay is led behind the tent to drink, and every time he comes back in a fresh blanket.", "uk": "Перед кожними перегонами гнідого заводять за намет напитися, і щоразу він повертається під свіжою попоною." },
+          "bad": { "en": "The owner's friends ask what you find so interesting about a tent. They stand in your way for the rest of the hour.", "uk": "Господареві приятелі питають, що такого цікавого ви бачите в наметі. І до кінця години стоять у вас на дорозі." }
+        },
+        { "label": { "en": "Tell him some horses are just better", "uk": "Сказати йому, що бувають просто кращі коні" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "Between races a thin groom with a nervous face leads the bay behind the owner's tent “to drink”, and brings him out again in another blanket. The next race is being called. The dealer keeps turning his last mare's halter in his hands.",
+        "uk": "Між перегонами худий конюх із переляканим обличчям веде гнідого за господарів намет «напоїти» й виводить уже під іншою попоною. Скликають на наступні перегони. Баришник раз у раз крутить у руках оброть своєї останньої кобили."
+      },
+      "options": [
+        {
+          "label": { "en": "Bet a coin on the bay to get near the owner", "uk": "Поставити монету на гнідого, щоб підібратися до господаря" },
+          "stake": "coins", "gives": "inside",
+          "good": { "en": "Winners are his favourite company. He pours you wine and boasts. When you praise the horse's star, he says “which one?” and laughs a little too loud.", "uk": "Переможці для нього найкраща компанія. Він наливає вам вина й хвалиться. Коли ви хвалите зірочку коня, він питає «котру?» і сміється трохи загучно." }
+        },
+        {
+          "label": { "en": "Slip round behind the tent", "uk": "Прослизнути за намет" },
+          "approach": "stealth", "stake": "wound", "gives": "opened", "risks": "noticed",
+          "good": { "en": "Two bays, alike as two boots: one dark with sweat, one fresh and dry. The groom holding them sees you and does not shout.", "uk": "Двоє гнідих, схожі, як два чоботи: один мокрий від поту, другий свіжий і сухий. Конюх, що їх тримає, бачить вас і не кричить." },
+          "bad": { "en": "A tent rope takes your ankle, and the owner's dog takes the rest of the matter. You limp back to the rope.", "uk": "Мотузка від намету чіпляє вас за кісточку, а решту справи довершує господарів пес. Ви шкутильгаєте назад до перегонової мотузки." }
+        },
+        {
+          "label": { "en": "Chat with the groom at the water trough", "uk": "Заговорити з конюхом біля корита" },
+          "approach": "oratory", "stake": "time", "gives": "lead",
+          "good": { "en": "He is paid by the day, he says, and has not seen a day's pay for longer than he can remember. Then he looks over his shoulder and stops.", "uk": "Платять йому поденно, каже він, але поденної плати він не бачив уже бозна відколи. Тоді озирається через плече й замовкає." },
+          "bad": { "en": "He fills his bucket without a word and goes back behind the tent, glancing at you twice.", "uk": "Він мовчки набирає відро й іде назад за намет, двічі на вас озирнувшись." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "While the owner is busy counting, the groom finds you himself. He holds the second horse, he says, for a copper a day he has not seen in a long while. If it comes out, the owner will swear it was the groom's own trick. He wants out, but his wage and his bundle are in the owner's tent.",
+        "uk": "Поки господар заклопотано рахує гроші, конюх сам вас знаходить. Він тримає другого коня, каже, за мідяк на день, якого давно не бачив. Якщо все випливе, господар забожиться, що то конюхова витівка. Він хоче піти, але його платня й клуночок у господаревому наметі."
+      },
+      "options": [
+        {
+          "label": { "en": "Get his bundle out of the tent for him", "uk": "Витягти його клуночок із намету" },
+          "approach": "thievery", "stake": "wound", "gives": "ally", "risks": "suspected",
+          "good": { "en": "In under the flap and out again with a bundle the size of a cat. The groom hugs it as if it were one.", "uk": "Під полою всередину й назад із клуночком завбільшки з кота. Конюх притискає його до себе, ніби то й справді кіт." },
+          "bad": { "en": "You come out with the bundle and a long scratch from the tent peg. One of the owner's friends saw the tail end of it.", "uk": "Ви вилазите з клуночком і довгою подряпиною від кілка. Один із господаревих приятелів таки побачив кінець цієї справи." }
+        },
+        {
+          "label": { "en": "Ask him how the swap is done", "uk": "Спитати, як саме роблять підміну" },
+          "approach": "lore", "stake": "time", "gives": "truth",
+          "good": { "en": "Twins from one mare. One star tails left, the other right; nobody looks that close. The fresh one always runs the last race.", "uk": "Близнюки від однієї кобили. В одного зірочка хвостиком ліворуч, у другого праворуч, так близько ніхто не придивляється. Останні перегони завжди біжить свіжий." },
+          "bad": { "en": "He loses his nerve halfway through and says it was all a joke, and you have never seen him before.", "uk": "На півслові він утрачає відвагу й каже, що то все жарт і що він вас бачить уперше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The last and biggest race of the day is called. Everyone bets, and the dealer is ready to put up his last mare. The owner's bay walks to the line in a clean blanket. Behind the tent, out of sight of the crowd, the groom stands at the head of the other one.",
+        "uk": "Скликають на останні й найбільші перегони дня. Ставлять усі, і баришник готовий поставити свою останню кобилу. Господарів гнідий іде до лінії під чистою попоною. За наметом, де натовп не бачить, конюх тримає за вуздечку другого."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep the dealer from betting his mare", "uk": "Не дати баришникові поставити кобилу" },
+          "approach": "leadership", "stake": "standing", "gives": "deal", "risks": "sour",
+          "good": { "en": "He argues, then gives in, and ties the mare to your belt as if you might change his mind again.", "uk": "Він сперечається, тоді здається й прив'язує кобилу до вашого пояса, ніби ви знову можете його переконати." },
+          "bad": { "en": "He calls you a jinx and goes to bet anyway, and now he is cross with you as well as poor.", "uk": "Він обзиває вас наврочниками і таки йде ставити, і тепер він на вас ще й сердитий, а не тільки бідний." }
+        },
+        {
+          "label": { "en": "Smudge chalk on the bay's hoof at the line", "uk": "Мазнути крейдою гнідому по копиту біля лінії" },
+          "approach": "deceit", "stake": "time", "gives": "won",
+          "good": { "en": "One friendly pat, one white smudge on the near fore. Nobody saw. Now that horse is that horse, whatever happens behind any tent.", "uk": "Одне дружнє поплескування, і на лівому передньому біла пляма. Ніхто не бачив. Тепер цей кінь саме цей, хай що там діється за наметами." },
+          "bad": { "en": "The owner catches your wrist, laughing, and asks if you are blessing his horse. He keeps an eye on you after that.", "uk": "Господар, сміючись, ловить вас за зап'ясток і питає, чи ви, бува, не благословляєте його коня. Далі він не спускає з вас очей." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The fresh bay stands at the line. Behind the tent the tired one waits with the groom, still dark with sweat: two horses alike as two boots, one star tailing left, one right. Everyone who has lost today is at the rope, and the owner raises his ringed hand to start the race.",
+      "uk": "Свіжий гнідий стоїть біля лінії. За наметом із конюхом чекає втомлений, ще мокрий від поту: два коні, схожі, як два чоботи, в одного зірочка хвостиком ліворуч, у другого праворуч. Усі, хто сьогодні програв, стоять біля мотузки, а господар здіймає руку в перснях, щоб дати старт."
+    },
+    "options": [
+      { "label": { "en": "Lead the tired twin out beside the fresh one", "uk": "Вивести втомленого близнюка поруч зі свіжим" }, "kind": "risk", "approach": "taming" },
+      { "label": { "en": "Keep the dealer's mare out of it and let them run", "uk": "Вберегти кобилу баришника й дати їм бігти" }, "kind": "safe" },
+      { "label": { "en": "Bet all you have on the bay", "uk": "Поставити на гнідого все, що маєте" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The tired twin walks out quietly at your side and stops nose to nose with his brother. The crowd goes silent, then laughs, then stops laughing. The bets are paid back out of the owner's purse, and the groom's wage with them. The dealer keeps his mare and pays you, still staring at the two stars.", "uk": "Утомлений близнюк смирно виходить поруч із вами й зупиняється ніс до носа з братом. Натовп замовкає, потім регоче, потім перестає реготати. Ставки повертають із господаревого гаманця, а з ними й конюхову платню. Баришник лишає свою кобилу й платить вам, усе ще витріщаючись на дві зірочки." },
+    "part": { "en": "The dealer keeps his mare, and not much more. Whatever anyone noticed, the race is run, the bay wins it, and the owner pockets the day's takings. The dealer pays you a little for the mare's sake.", "uk": "Баришник лишає свою кобилу, але не більше. Хай хто що помітив, перегони відбуваються, гнідий перемагає, а господар ховає в кишеню денний виторг. Баришник трохи вам платить, заради кобили." },
+    "fail": { "en": "The tired twin will not be led and drags you through the crowd backwards. The owner shouts that you tried to nobble his horse, and the fair's warden sees you off the ground. By the time you look back, the dealer has bet his mare. Nobody pays you.", "uk": "Утомлений близнюк не дається вести й тягне вас задом наперед крізь натовп. Господар кричить, що ви хотіли зіпсувати йому коня, і ярмарковий наглядач випроваджує вас із поля. Коли ви озираєтеся, баришник уже поставив кобилу. Вам ніхто не платить." },
+    "dark": { "en": "You put everything on the bay and the bay wins, as he always does. The owner winks at you while he collects. The dealer walks off without his mare and without a word. At this fair you would not be sold a horseshoe now.", "uk": "Ви ставите все на гнідого, і гнідий, як завжди, перемагає. Збираючи виграш, господар вам підморгує. Баришник іде геть без кобили й без жодного слова. На цьому ярмарку вам тепер і підкови не продадуть." },
+    "refused": { "en": "You leave him with his halter and his doubts. Behind you the bay wins again, and is not even blown.", "uk": "Ви лишаєте його з обротю й сумнівами. Позаду гнідий знову перемагає й навіть не захекується." }
+  }
+}

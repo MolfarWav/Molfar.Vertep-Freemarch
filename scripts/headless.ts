@@ -54,6 +54,75 @@ function upkeep(st: any, style: BotStyle) {
     if (priest.ok) L.payHealer(st, priest.id);
   }
 }
+// A haul, only with BOT_HAUL=1, so the default runs and their baselines stay as they were: the bot buys the
+// lots still owed at the nearest place that can spare them (a cart from the town first when its hands cannot hold them),
+// walks to the place that asked, and land sells them on arrival (`econErrandAt`). It gives the haul up when no place
+// can spare the good or the purse cannot pay for it.
+const HAUL_BOT = process.env.BOT_HAUL === "1";
+// Forced injuries, only with BOT_INJURY=<days>: every that many world days the hero takes one fall's injury
+// roll (light, serious or grave, as a fight would roll it), so a run shows the bot paying a healer (`spending.healer`).
+const INJURY_EVERY = Number(process.env.BOT_INJURY || 0);
+export const forcedWounds: Record<string, number> = {}; // the forced rolls by severity, for the summary
+export const haulDrops: Record<string, number> = {}; // why the bot gave hauls up, for the summary
+const giveUp = (st: any, c: any, why: string) => { haulDrops[why] = (haulDrops[why] || 0) + 1; haulsLeft.add(c.id); L.dropContract(st, c.id); };
+// the nearest found place, not the one that asked, that can spare `want` lots of the good for at most `coins`
+function haulSource(st: any, c: any, want: number, coins: number): { x: any; q: { n: number; coins: number } } | null {
+  const at = st.party.at;
+  const far = (x: any) => Math.max(Math.abs(x.x - at[0]), Math.abs(x.y - at[1]));
+  return st.places
+    .filter((x: any) => x.id !== c.target && x.found && L.econNode(st, x.id))
+    .map((x: any) => ({ x, q: L.lotQuote(st, x.id, c.good, want, "buy") }))
+    .filter((s: any) => s.q.n >= want && s.q.coins <= coins)
+    .sort((a: any, b: any) => far(a.x) - far(b.x))[0] || null;
+}
+// whether the bot takes a haul from the board: a place spares the lots and the purse pays for them and for a cart when
+// the party's hands cannot hold them; a haul it gave up once is not taken again
+const haulsLeft = new Set<string>();
+function canHaul(st: any, c: any, town: any): boolean {
+  if (haulsLeft.has(c.id)) return false;
+  const cargo = L.cargoOf(st);
+  const want = c.need - (c.got || 0);
+  const cart = !cargo.cart && L.cargoCap(st) - L.cargoLots(cargo) < want ? L.cartPrice(st, town.id) : 0;
+  if (cargo.cart && L.cargoCap(st) - L.cargoLots(cargo) < want) return false;
+  const src = haulSource(st, c, want, st.party.purse - cart);
+  return !!src;
+}
+// a walk the haul needs; a place the party cannot walk to ends the haul
+function go(st: any, grid: any, c: any, to: any): void {
+  const r: any = L.travelTo(st, grid, to.x, to.y);
+  if (!r.ok) giveUp(st, c, `no way: ${r.error}`);
+}
+function haulErrand(st: any, grid: any, c: any, town: any): void {
+  const p = st.party;
+  const left = c.need - (c.got || 0);
+  const cargo = L.cargoOf(st);
+  const have = cargo.lots[c.good] || 0;
+  const target = L.placeById(st, c.target);
+  const here = L.placeAtCell(st, p.at[0], p.at[1]);
+  if (have >= left) {
+    // standing there already (arrival sold nothing then): sell where it is asked
+    if (here?.id === target.id) { if (!(L.tradeLots(st, target.id, c.good, left, "sell") as any).ok) giveUp(st, c, "sell refused"); }
+    else go(st, grid, c, target);
+    return;
+  }
+  const want = left - have;
+  // no room for the lots: a cart from the town, or the haul is given up
+  if (L.cargoCap(st) - L.cargoLots(cargo) < want) {
+    if (cargo.cart) return giveUp(st, c, "cart full");
+    if (here?.id !== town.id) return go(st, grid, c, town);
+    if (p.purse < L.cartPrice(st, town.id)) giveUp(st, c, "no coins for a cart");
+    else if (!(L.tradeCart(st, "buy") as any).ok) giveUp(st, c, "cart refused");
+    return;
+  }
+  const src = haulSource(st, c, want, p.purse);
+  if (!src) return giveUp(st, c, "no place spares it");
+  if (here?.id === src.x.id) {
+    const r: any = L.tradeLots(st, src.x.id, c.good, want, "buy");
+    if (!r.ok) giveUp(st, c, `buy refused: ${r.error}`);
+    return;
+  }
+  go(st, grid, c, src.x);
+}
 function errand(st: any, grid: any) {
   const p = st.party;
   if (p.path.length || p.rest) return;
@@ -63,6 +132,7 @@ function errand(st: any, grid: any) {
   if (st.escort) return; // the caravan leads
   if (active.length) {
     const c = active[0];
+    if (c.kind === "haul") return haulErrand(st, grid, c, town);
     if (c.kind === "escort") {
       if (!atTown) L.travelTo(st, grid, town.x, town.y);
       else if (!(L.startEscort(st, grid, c.id) as any).ok) L.dropContract(st, c.id);
@@ -102,10 +172,11 @@ function errand(st: any, grid: any) {
     if (best && L.travelTo(st, grid, best[0], best[1]).ok) return;
   }
   if (p.pts % 5 !== 0) p.wandered = false;
-  const rank: any = { scout: 0, carry: 1, tax: 1, clear: 2, remove: 3, quest: 4, hunt: 5, escort: 6 };
+  const rank: any = { scout: 0, carry: 1, tax: 1, haul: 1, clear: 2, remove: 3, quest: 4, hunt: 5, escort: 6 };
   if (process.env.BOT_FIRST && rank[process.env.BOT_FIRST] != null) rank[process.env.BOT_FIRST] = -1; // a check of one kind: the bot takes it before the others
-  // the bot does not go underground and does not trade lots: dungeon contracts and hauls stay on the board for a person
-  for (const c of st.guild.board.filter((x: any) => !x.taken && !x.done && !["survey", "delve", "haul"].includes(x.kind)).sort((x: any, y: any) => rank[x.kind] - rank[y.kind]).slice(0, 2)) L.takeContract(st, c.id);
+  // the bot does not go underground: dungeon contracts stay on the board for a person; hauls too, unless BOT_HAUL=1
+  const skip = HAUL_BOT ? ["survey", "delve"] : ["survey", "delve", "haul"];
+  for (const c of st.guild.board.filter((x: any) => !x.taken && !x.done && !skip.includes(x.kind) && (x.kind !== "haul" || canHaul(st, x, town))).sort((x: any, y: any) => rank[x.kind] - rank[y.kind]).slice(0, 2)) L.takeContract(st, c.id);
 }
 
 export function play(seed: string, days: number, lang: string, print: boolean, style: BotStyle = "default", shape: any = null) {
@@ -135,8 +206,15 @@ export function play(seed: string, days: number, lang: string, print: boolean, s
   const fameDays: { day: number; pts: number; tier: number; rank: string }[] = [];
   let lastDay = 0;
   const end = days * 1440;
+  let woundDay = Math.floor(st.clock.t / 1440);
+  for (const k of Object.keys(forcedWounds)) delete forcedWounds[k]; // one run's own rolls
   while (st.clock.t < end) {
     samplePurse();
+    const today = Math.floor(st.clock.t / 1440);
+    if (INJURY_EVERY > 0 && !st.pause && !st.dead && today - woundDay >= INJURY_EVERY) {
+      woundDay = today;
+      for (const w of L.woundFallen(st, [], [{ who: "hero" }])) forcedWounds[w.sev] = (forcedWounds[w.sev] || 0) + 1;
+    }
     const guild = L.placeById(st, st.guild.place);
     if (!st.pause && st.party.at[0] === guild.x && st.party.at[1] === guild.y) {
       for (const c of st.guild.board.filter((x: any) => x.done && x.refused)) L.settleContract(st, c.id, style === "brawler" ? "press" : style === "spender" ? "leave" : "half");
@@ -245,6 +323,7 @@ if (import.meta.main) {
   const by = Object.entries(st.xpBy || {}).sort((a: any, b: any) => b[1] - a[1]);
   console.log(`xp by source: ${by.map(([k, v]: any) => `${k} ${v} (${Math.round((100 * v) / Math.max(1, st.party.xp))}%)`).join(", ")}`);
   console.log(`contracts by kind, offered / done: ${Object.keys({ ...kinds.offered, ...kinds.done }).sort().map((k) => `${k} ${kinds.offered[k] || 0}/${kinds.done[k] || 0}`).join(", ")}`);
+  if (HAUL_BOT) console.log(`hauls given up: ${Object.entries(haulDrops).map(([k, n]) => `${k} ${n}`).join(", ") || "none"}`);
   console.log(`pay kinds offered: ${Object.entries(payKinds).sort().map(([k, n]) => `${k} ${n}`).join(", ")}`);
   console.log(`board empty at daily sample: ${[...boardDays.values()].filter((x) => !x).length}/${boardDays.size}; contract coins ${st.ledger.in.contract}; rank E day ${reached.E?.toFixed(1) ?? "not reached"}; rank B day ${reached.B?.toFixed(1) ?? "not reached"}`);
   const kit: any = st.party.kit;

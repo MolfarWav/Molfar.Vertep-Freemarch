@@ -1,0 +1,99 @@
+{
+  "id": "the-chalk-marks",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "Chalk on the doors", "uk": "Крейда на дверях" },
+  "asker": { "en": "A housewife with a wet rag", "uk": "Господиня з мокрою ганчіркою" },
+  "trouble": {
+    "en": "Every morning there are chalk marks on our doors: circles, crosses, little teeth. I scrub mine off and next day it's back. The whole street says that's how sick houses get marked. Find who draws them before we all burn our doors.",
+    "uk": "Щоранку на наших дверях крейдяні знаки: кружечки, хрестики, дрібні зубчики. Я свій зішкрібаю, а назавтра він знову там. Уся вулиця каже, що так мітять хати, де пошесть. Знайдіть, хто малює, поки ми не попалили двері."
+  },
+  "truth": {
+    "en": "Beggars' signs: a circle for a kind house, teeth for a dog, a cross for a mean one. A one-legged beggar marks the street for those who come after him. The asker's door has the cross, and she has never given anyone a crust.",
+    "uk": "Це жебрацькі знаки: кружечок там, де дають, зубчики там, де пес, хрестик там, де скупі. Одноногий жебрак мітить вулицю для тих, хто прийде після нього. На дверях замовниці хрестик, і вона ще нікому не дала й скоринки."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The street is out with buckets. On every second door there is a small chalk sign, neat and low, about where a sitting man's hand would reach: a circle here, a row of teeth there. On the asker's own door, a thick cross, scrubbed so often that the paint around it is gone. A neighbour has nailed a horseshoe over hers, to be safe.",
+        "uk": "Уся вулиця вийшла з відрами. На кожних других дверях маленький крейдяний знак, охайний і низенько, приблизно там, куди сягне рука того, хто сидить: тут кружечок, там рядок зубчиків. На дверях самої замовниці жирний хрест, відшкрябаний стільки разів, що довкола нього вже злізла фарба. Сусідка про всяк випадок прибила над своїми підкову."
+      },
+      "options": [
+        {
+          "label": { "en": "Read the signs door by door, as a whole", "uk": "Прочитати знаки від дверей до дверей, усі разом" },
+          "approach": "lore", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "There is an order to it. Teeth wherever there is a dog in the yard, every time. Circles where a bench stands by the door. Sickness does not care about dogs.", "uk": "Тут є лад. Зубчики всюди, де на подвір'ї пес, без жодного винятку. Кружечки там, де біля дверей стоїть лава. А пошесті до собак байдуже." },
+          "bad": { "en": "You count circles until they dance in front of your eyes. The asker decides you are counting the dead in advance.", "uk": "Ви рахуєте кружечки, аж вони пливуть перед очима. Замовниця вирішує, що ви наперед лічите покійників." }
+        },
+        {
+          "label": { "en": "Ask the street's children what they have seen", "uk": "Розпитати вуличних дітлахів, що вони бачили" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "closed",
+          "good": { "en": "A small boy has seen it: a man with one leg, sitting on the ground, drawing with a lump of chalk tied to the end of his crutch.", "uk": "Один малий бачив: чоловік з однією ногою сидить на землі й малює грудкою крейди, прив'язаною до кінця милиці." },
+          "bad": { "en": "The children decide you are the ones who draw the marks, and run off shrieking to tell their mothers.", "uk": "Дітлахи вирішують, що знаки малюєте ви, і з вереском біжать розповісти мамам." }
+        },
+        { "label": { "en": "Say chalk is a matter for a broom, not a blade", "uk": "Сказати, що крейда справа для віника, а не для меча" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At the end of the street, by the well, beggars sit on a plank bench: an old woman with a cup, a blind man with a dog, and a one-legged man whose crutch is white at the tip. They stop talking as you come near. The asker, who has followed you, says loudly that she has never seen these people in her life.",
+        "uk": "У кінці вулиці, біля криниці, на лаві з дошки сидять жебраки: стара з кухлем, сліпий із собакою й одноногий чоловік, у якого кінець милиці білий. Коли ви підходите, вони замовкають. Замовниця, що йшла за вами слідом, голосно каже, що зроду цих людей не бачила."
+      },
+      "options": [
+        {
+          "label": { "en": "Sit with the beggars and share your food", "uk": "Сісти до жебраків і поділитися харчами" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "The one-legged man eats, wipes his fingers and draws on the plank: a circle, teeth, a cross. “For those who come after us,” he says. “Where to knock, and where not to bother.”", "uk": "Одноногий їсть, витирає пальці й малює вам на дошці: кружечок, зубчики, хрестик. «Для тих, хто прийде після нас», каже. «Де стукати, а де й не варто»." }
+        },
+        {
+          "label": { "en": "Catch the one-legged man at his drawing", "uk": "Підстерегти одноногого, коли малюватиме" },
+          "approach": "stealth", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "In the dark he goes door to door, slow on his crutch: a circle for the baker, who gave him a crust today, and on the asker's door, after a little thought, the cross again, thicker.", "uk": "Поночі він шкутильгає від дверей до дверей: кружечок пекареві, що дав йому сьогодні шматок, а на дверях замовниці, трохи подумавши, знову хрест, ще жирніший." },
+          "bad": { "en": "His crutch is quicker than you think. He sees you, sits down on the nearest doorstep and draws nothing at all.", "uk": "Милиця в нього спритніша, ніж здається. Він вас помічає, сідає на найближчий поріг і нічого не малює." }
+        },
+        {
+          "label": { "en": "Tell the one-legged man you know it's him", "uk": "Сказати одноногому, що знаєте: це він" },
+          "approach": "intimidation", "stake": "standing", "gives": "opened", "risks": "sour", "needs": "heard",
+          "good": { "en": "He doesn't deny it. He only asks whether you have come to scrub the signs off him as well.", "uk": "Він не заперечує. Тільки питає, чи ви прийшли й з нього ці знаки змити." },
+          "bad": { "en": "He takes it for a threat. The beggars get up together and leave, and the bench is empty.", "uk": "Він сприймає це як погрозу. Жебраки разом підводяться й ідуть, і лава порожніє." }
+        }
+      ]
+    },
+    {
+      "only_if": "ally",
+      "scene": {
+        "en": "Fed and talkative, the one-legged man asks a favour in return. He is not sure of one door, he says, and it troubles him to be unfair. Would you knock at the cross, looking hungry, and see what you get? He will draw whatever you tell him.",
+        "uk": "Ситий і балакучий, одноногий просить про послугу навзаєм. Щодо одних дверей він не певен, каже, і не хоче бути несправедливим. Чи не постукаєте ви туди, де хрест, з голодним виглядом, і не глянете, що вам дадуть? Що скажете, те він і намалює."
+      },
+      "options": [
+        {
+          "label": { "en": "Knock at her door in rags and ask for bread", "uk": "Постукати до неї в лахмітті й попросити хліба" },
+          "approach": "deceit", "stake": "standing", "gives": "clue", "risks": "suspected",
+          "good": { "en": "She opens, looks you over without knowing you, and shuts the door so hard the chalk dust flies. The cross, it seems, is fair.", "uk": "Вона відчиняє, оглядає вас, не впізнавши, і так грюкає дверима, що з них летить крейдяний пил. Хрест, схоже, чесний." },
+          "bad": { "en": "She knows you at once and wants to hear why the people she hired are begging at her door.", "uk": "Вона одразу вас упізнає й хоче знати, чого це найняті нею люди жебрають під її дверима." }
+        },
+        {
+          "label": { "en": "Say you won't spy on the woman who hired you", "uk": "Сказати, що не шпигуватимете за тією, хто вас найняла" },
+          "stake": "time", "gives": "honest",
+          "good": { "en": "He nods as if that were the right answer to some other question, and draws a small circle on the bench by your hand.", "uk": "Він киває, ніби це правильна відповідь на якесь інше питання, і малює маленький кружечок на лаві біля вашої руки." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The street gathers at the asker's door, where the cross is fresh again. Some want the beggars driven off before the sickness spreads, and by the well the beggars are packing their cups. On his way past, the one-legged man takes a crust from the baker's wife and chalks a small circle on her door without stopping. The asker stands with her arms folded and waits for you to say who has cursed her.",
+      "uk": "Вулиця збирається біля дверей замовниці, де хрест знову свіжий. Дехто хоче прогнати жебраків, поки пошесть не пішла далі, а на лаві біля криниці жебраки вже збирають свої кухлі. Одноногий, проходячи повз, бере в пекарихи скоринку й, не спиняючись, малює на її дверях маленький кружечок. Замовниця стоїть, схрестивши руки, і чекає, коли ви скажете, хто її прокляв."
+    },
+    "options": [
+      { "label": { "en": "Explain the signs to the whole street, cross and all", "uk": "Пояснити всій вулиці знаки, і хрест теж" }, "kind": "risk", "approach": "lore" },
+      { "label": { "en": "Say the marks are harmless and leave the rest unsaid", "uk": "Сказати, що знаки нешкідливі, а решту не казати" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You tell it plainly: the circles, the teeth, the cross. The street laughs, then looks at the asker, and the laughter dies. She goes red, goes inside and comes back with half a loaf, which she pushes into the one-legged man's hands without a word. The street pays you for an honest answer, and she pays her share too, though not kindly.", "uk": "Ви розповідаєте все як є: кружечки, зубчики, хрест. Вулиця регоче, тоді дивиться на замовницю, і сміх стихає. Вона червоніє, іде в хату й виносить пів хлібини, яку мовчки тицяє одноногому в руки. Вулиця платить вам за чесну відповідь, і вона свою частку теж, хоч і без особливої ласки." },
+    "part": { "en": "The street believes you that chalk is not sickness, and stops listening there. The buckets go home, the beggars stay on their bench, and the asker scrubs her cross every morning still. You get a modest fee for putting the fear to rest.", "uk": "Вулиця вірить вам, що крейда не пошесть, і на тому слухати перестає. Відра вертаються по хатах, жебраки лишаються на своїй лаві, а замовниця й далі щоранку шкребе свій хрест. Вам дають скромну плату за те, що вгамували страх." },
+    "fail": { "en": "The street hears only “beggars” and “marks” and decides it is a curse after all. The beggars are chased off with brooms, and you with them, as their friends. The cross stays on the door: now a neighbour draws it, out of spite.", "uk": "Вулиця чує тільки «жебраки» та «знаки» й вирішує, що це таки прокляття. Жебраків проганяють мітлами, а з ними й вас, як їхніх спільників. Хрест на дверях лишається: тепер його малює сусідка, на зло." },
+    "refused": { "en": "Behind you somebody is already painting a door white, the whole of it, to be safe.", "uk": "За вашою спиною хтось уже білить свої двері, від низу до самого верху, про всяк випадок." }
+  }
+}

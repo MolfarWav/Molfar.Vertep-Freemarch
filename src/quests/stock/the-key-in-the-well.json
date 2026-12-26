@@ -1,0 +1,80 @@
+{
+  "id": "the-key-in-the-well",
+  "size": "trifle",
+  "doors": ["board"],
+  "title": { "en": "A key at the bottom of the well", "uk": "Ключ на дні криниці" },
+  "asker": { "en": "A housewife with a coil of rope", "uk": "Господиня з мотком мотузки" },
+  "trouble": {
+    "en": "I dropped the key to my chest down the well. My whole dowry is in that chest, my good shawl, everything. Somebody has to go down for it. Every man in the yard has found a bad back this morning.",
+    "uk": "Я впустила в криницю ключ від скрині. А в скрині весь мій посаг, добра хустка, усе. Хтось мусить спуститися по нього. А в усіх чоловіків на подвір'ї сьогодні зранку, як на зло, болять спини."
+  },
+  "truth": {
+    "en": "She dropped nothing; the key is in her apron. The water has tasted foul for days because something dead is down there, and nobody would clean the shared well. She hoped a dowry would get somebody down.",
+    "uk": "Нічого вона не впускала, ключ у неї в кишені фартуха. Вода вже кілька днів гидка на смак, бо внизу щось мертве, а чистити спільну криницю ніхто не хотів. Вона сподівалася, що заради посагу хтось таки спуститься."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The well in the middle of the shared yard has a wooden roof and a long rope, and the housewife stands by it wringing her hands. Neighbours pass with buckets and do not stop; one tips hers out by the fence and makes a face. A boy tells you the water has been bad for days, but that is the old well, it is always like that.",
+        "uk": "Посеред спільного подвір'я стоїть криниця під дерев'яним дашком, із довгою мотузкою, а господиня біля неї ламає руки. Сусіди проходять із відрами й не спиняються; одна виливає воду під тин і кривиться. Хлопчак каже вам, що вода вже кілька днів погана, але це ж стара криниця, вона завжди така."
+      },
+      "options": [
+        {
+          "label": { "en": "Draw a bucket and look at the water", "uk": "Витягти відро й подивитися на воду" },
+          "approach": "healing", "stake": "time", "gives": "clue", "risks": "tired",
+          "good": { "en": "The water is cloudy and smells sweet and wrong, of something gone bad. Nobody should be drinking this, dowry or no dowry.", "uk": "Вода каламутна й тхне солодкувато й недобре, чимось зіпсованим. Таку пити не можна, хоч із посагом, хоч без." },
+          "bad": { "en": "You taste it bravely and spend a while behind the shed. The neighbours nod: it is always like that.", "uk": "Ви хоробро куштуєте її й якийсь час проводите за повіткою. Сусіди кивають: вона завжди така." }
+        },
+        {
+          "label": { "en": "Ask whose turn it is to clean the well", "uk": "Спитати, чия черга чистити криницю" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "sour",
+          "good": { "en": "Everybody is certain it is somebody else's turn, and nobody remembers the last cleaning. The housewife, one woman says, has gone on about it for days, and they all laughed.", "uk": "Кожен певен, що черга когось іншого, а коли криницю чистили востаннє, ніхто не пригадає. А господиня, каже одна жінка, уже кілька днів про це товче, і всі з неї сміялися." },
+          "bad": { "en": "The neighbours decide you want paying for the job and walk off with their buckets before you can say otherwise.", "uk": "Сусіди вирішують, що ви хочете грошей за роботу, і розходяться з відрами, перш ніж ви встигаєте заперечити." }
+        },
+        { "label": { "en": "Leave the key where it lies", "uk": "Хай ключ лежить, де лежить" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "A second rope is found, and a plank to sit on. The housewife fusses over the knots, talking without a pause about her shawl. Once, out of habit, her hand goes to her apron pocket, and she pulls it back quickly, as if the pocket were hot.",
+        "uk": "Знаходиться друга мотузка й дошка, щоб на ній сидіти. Господиня метушиться біля вузлів і безупинно торочить про свою хустку. Одного разу її рука за звичкою пірнає в кишеню фартуха, і вона швидко її висмикує, ніби кишеня гаряча."
+      },
+      "options": [
+        {
+          "label": { "en": "Keep an eye on her apron pocket", "uk": "Придивитися до кишені її фартуха" },
+          "approach": "scouting", "stake": "time", "gives": "truth", "risks": "noticed",
+          "good": { "en": "A key ring shows at the edge of the pocket. She sees you see it, goes pink, and puts a finger to her lips.", "uk": "З кишені визирає кільце ключа. Вона помічає, що ви його бачите, рожевіє й прикладає палець до губ." },
+          "bad": { "en": "She catches you staring at her apron and asks loudly what sort of people you are.", "uk": "Вона помічає, що ви витріщаєтеся на її фартух, і голосно питає, що ви за люди такі." }
+        },
+        {
+          "label": { "en": "Go down the well on the rope", "uk": "Спуститися в криницю по мотузці" },
+          "approach": "evasion", "stake": "wound", "gives": "opened", "risks": "shaken",
+          "good": { "en": "Halfway down the smell is thick enough to lean on. In the mud at the bottom lies a drowned cat, and no key anywhere. You come up green, and sure of it.", "uk": "На півдорозі сморід такий густий, що хоч спирайся на нього. На дні, у мулі, лежить утоплений кіт, а ключа нема й близько. Ви вибираєтеся нагору зелені, але певні." },
+          "bad": { "en": "The rope burns your palms, and you come up with nothing but a smell in your sleeves that the whole yard can share.", "uk": "Мотузка обдирає вам долоні, і ви вибираєтеся нагору ні з чим, хіба що з таким духом у рукавах, що вистачить на все подвір'я." }
+        },
+        {
+          "label": { "en": "Tell the neighbours what the water smells of", "uk": "Сказати сусідам, чим тхне вода" },
+          "stake": "time", "gives": "ally", "needs": "clue",
+          "good": { "en": "The women go quiet, sniff their own buckets, then look at the housewife, who all at once is no longer wringing her hands.", "uk": "Жінки замовкають, нюхають власні відра, а тоді дивляться на господиню, яка раптом перестала ламати руки." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The housewife stands by the well with the rope, the neighbours behind her, all of them looking down into the dark. Key or no key, something dead lies in the mud at the bottom, and now that the bucket has stirred it you can smell it from the rim. Somebody has to bring it up, and the backs in the yard are still bad.",
+      "uk": "Господиня стоїть біля криниці з мотузкою, за нею сусіди, і всі дивляться вниз, у темряву. Хоч є там ключ, хоч нема, а на дні в мулі лежить щось мертве, і тепер, коли відро скаламутило воду, сморід чути вже від цямрини. Хтось мусить витягти його нагору, а спини на подвір'ї досі болять."
+    },
+    "options": [
+      { "label": { "en": "Go down, bring up the dead thing and scrape the bottom", "uk": "Спуститися, витягти мертвечину й вичистити дно" }, "kind": "risk", "approach": "survival" },
+      { "label": { "en": "Get the whole yard to clean the well together", "uk": "Підбити все подвір'я чистити криницю гуртом" }, "kind": "risk", "approach": "leadership" },
+      { "label": { "en": "Bring up the dead thing and leave the rest to them", "uk": "Витягти мертвечину, а решту лишити їм" }, "kind": "safe" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "The drowned cat is buried behind the shed, the bottom is scraped down to clean sand, and the first clear bucket goes round the yard. The housewife takes the key out of her apron at last and opens her chest to fetch the coins she promised you. Nobody asks her about the key twice.", "uk": "Утопленого кота ховають за повіткою, дно вичищають до чистого піску, і перше відро прозорої води йде по колу. Господиня нарешті дістає з фартуха ключ і відмикає скриню, щоб вийняти обіцяні вам гроші. Про ключ її двічі ніхто не питає." },
+    "part": { "en": "The dead cat comes up and the water gets better, if not good. The yard grumbles about whose turn it will be next time, and the housewife gives you a few coins without a word about her key.", "uk": "Мертвого кота витягають, і вода стає кращою, хоч і не доброю. Подвір'я бурчить, чия черга буде наступного разу, а господиня дає вам трохи грошей і з незворушним обличчям мовчить про свій ключ." },
+    "fail": { "en": "The rope slips, the bucket goes down after a key that was never there, and the yard goes home sure the well is cursed. The housewife now boils every drop, and fumes. Nobody pays you.", "uk": "Мотузка вислизає, відро летить на дно слідом за ключем, якого там ніколи не було, і подвір'я розходиться, певне, що криниця проклята. Господиня тепер кип'ятить кожну краплю й кипить сама. Вам ніхто не платить." },
+    "refused": { "en": "Behind you something else falls into the well with a loud splash, and the housewife calls the whole yard again.", "uk": "За вашими спинами в криницю з гучним плюскотом падає ще щось, і господиня знову скликає все подвір'я." }
+  }
+}

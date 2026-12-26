@@ -1,0 +1,131 @@
+{
+  "id": "the-lord-comes-tomorrow",
+  "size": "adventure",
+  "doors": ["road", "board"],
+  "title": { "en": "The lord comes tomorrow", "uk": "Пан приїде завтра" },
+  "asker": { "en": "A reeve with whitewash on his sleeves", "uk": "Війт із вапном на рукавах" },
+  "trouble": {
+    "en": "Our new young lord comes tomorrow, his first visit ever. We've scrubbed the well and whitewashed the fences, and there's still the mill, the bridge and the goat. Help us make a good showing. I'll pay, if he leaves us anything to pay with.",
+    "uk": "Завтра вперше приїздить наш новий молодий пан. Ми вже вишкребли криницю й побілили паркани, а ще ж млин, кладка й коза. Допоможіть показатися з кращого боку. Заплачу, якщо після нього буде з чого."
+  },
+  "truth": {
+    "en": "The young lord is already here, a day early, dressed as a traveller and lodging at the inn, to see the village as it is. He is enjoying himself enormously.",
+    "uk": "Молодий пан уже тут, на день раніше: перебраний за подорожнього, зупинився в корчмі, щоб побачити село таким, яке воно є. І страшенно тим тішиться."
+  },
+  "layers": [
+    {
+      "scene": {
+        "en": "The whole village is at it: fences whitewashed, children scrubbed, a goat being washed against its will. The reeve explains, out of breath: the young lord's first visit, tomorrow. On the bench outside the inn a young traveller in a dusty coat sits eating a pear and watching all of it with delight.",
+        "uk": "Усе село при ділі: паркани біляться, дітей шорують, а козу миють проти її волі. Війт, захекавшись, пояснює: завтра молодий пан уперше приїздить. На лаві біля корчми сидить молодий подорожній у запорошеному плащі, їсть грушу й дивиться на все це із захватом."
+      },
+      "options": [
+        {
+          "label": { "en": "Take charge of the preparations", "uk": "Узятися керувати приготуваннями" },
+          "approach": "leadership", "stake": "time", "gives": "won", "risks": "tired",
+          "good": { "en": "Within the hour the goat is dry, the fences are white and the children are clean, more or less. The reeve looks at you as at a miracle.", "uk": "За годину коза суха, паркани білі, а діти чисті, більш-менш. Війт дивиться на вас, як на диво." },
+          "bad": { "en": "You set three people to whitewash the same fence, and the goat escapes straight into the fresh paint. The traveller applauds.", "uk": "Ви ставите трьох людей білити той самий паркан, а коза втікає просто у свіже вапно. Подорожній плескає в долоні." }
+        },
+        {
+          "label": { "en": "Ask the traveller what's so funny", "uk": "Спитати подорожнього, що його так смішить" },
+          "approach": "oratory", "stake": "standing", "gives": "heard", "risks": "suspected",
+          "good": { "en": "“Everything,” he says. Then he asks what the old lord was like, and the steward, and whether the mill ever turns. He asks a great deal about the steward.", "uk": "«Усе», каже він. Тоді розпитує, яким був старий пан, а який управитель, і чи млин узагалі колись крутиться. Про управителя питає особливо багато." },
+          "bad": { "en": "He offers you half his pear and nothing else. The reeve hisses at you to stop bothering guests.", "uk": "Він пропонує вам пів груші й більше нічого. Війт сичить, щоб ви не чіплялися до гостей." }
+        },
+        { "label": { "en": "Leave them to their whitewash", "uk": "Лишити їх із їхнім вапном" }, "refuse": true }
+      ]
+    },
+    {
+      "scene": {
+        "en": "The reeve shows you what can't be scrubbed: a mill wheel broken for years, a footbridge crossed only by faith, and the steward's men, who take an extra sack from every cart. The plan is to hang painted cloth over the wheel and keep the lord off the bridge. The traveller has tagged along “to help”.",
+        "uk": "Війт показує те, що не відшкребеш: колесо млина, зламане ще бозна-коли, кладку, якою ходять хіба з молитвою, і управителевих людей, що з кожного воза беруть зайвий мішок. План такий: завісити колесо мальованим полотном, а пана на кладку не пускати. Подорожній плентається слідом, «щоб допомогти»."
+      },
+      "options": [
+        {
+          "label": { "en": "Hang the painted cloth over the wheel", "uk": "Завісити колесо мальованим полотном" },
+          "approach": "deceit", "stake": "time", "gives": "inside", "risks": "suspected",
+          "good": { "en": "From the road it looks almost like a wheel. The traveller laughs until he has to sit down on the bank.", "uk": "З дороги воно майже схоже на колесо. Подорожній сміється так, що мусить сісти на березі." },
+          "bad": { "en": "The cloth slips into the mill race and floats away, painted side up, looking very fine indeed.", "uk": "Полотно сповзає в млинівку й пливе за водою мальованим боком догори, і вигляд у нього справді гарний." }
+        },
+        {
+          "label": { "en": "Shore up the footbridge properly", "uk": "Як слід підперти кладку" },
+          "approach": "tactics", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "Two new props and a plank from the reeve's own barn. The bridge no longer needs faith, only care.", "uk": "Дві нові підпори й дошка з війтової ж клуні. Тепер на кладці потрібна не молитва, а тільки обережність." },
+          "bad": { "en": "The old plank gives under you on the second trip, and you finish the job wet to the waist.", "uk": "На другому заході стара дошка під вами тріскає, і ви закінчуєте роботу мокрі по пояс." }
+        },
+        {
+          "label": { "en": "Ask the miller why the wheel was never mended", "uk": "Спитати мірошника, чому колесо досі не полагодили" },
+          "stake": "standing", "gives": "clue",
+          "good": { "en": "Every year the steward's men collect money for a carpenter, and every year no carpenter comes. Behind you, the traveller has stopped laughing.", "uk": "Щороку управителеві люди збирають гроші на теслю, і щороку жоден тесля не приходить. Подорожній позаду вас перестав сміятися." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "In the evening the traveller stands drinks for the whole inn, and the talk turns, as talk will, to the old lord and the steward. Over the third mug people say things they would never say tomorrow. The reeve sweats and keeps kicking people under the table. The traveller listens to every word.",
+        "uk": "Увечері подорожній пригощає всю корчму, і розмова, як воно буває, сходить на старого пана й управителя. За третім кухлем люди кажуть таке, чого завтра нізащо б не сказали. Війт пітніє й раз у раз штурхає когось під столом. Подорожній ловить кожне слово."
+      },
+      "options": [
+        {
+          "label": { "en": "Look the traveller over", "uk": "Придивитися до подорожнього" },
+          "approach": "scouting", "stake": "time", "gives": "lead", "risks": "noticed",
+          "good": { "en": "Good boots under the dust, soft hands, and on a cord under his shirt a signet ring, which he tucks away when he sees you looking.", "uk": "Під курявою добрі чоботи, м'які руки, а на шнурку під сорочкою перстень-печатка, який він ховає, помітивши ваш погляд." },
+          "bad": { "en": "He looks you over at the same moment, raises his mug to you, and you both pretend nothing happened.", "uk": "Тієї ж миті він сам вас роздивляється, підносить до вас кухоль, і ви обоє вдаєте, що нічого не сталося." }
+        },
+        {
+          "label": { "en": "Steer the talk away before people say too much", "uk": "Перевести розмову, поки не наговорили зайвого" },
+          "approach": "oratory", "stake": "standing", "gives": "ally", "risks": "sour",
+          "good": { "en": "You start a long story about a goat. The reeve stops sweating and joins in, and the traveller, oddly, looks a little disappointed.", "uk": "Ви починаєте довгу історію про козу. Війт перестає пітніти й підхоплює, а подорожній, хоч як дивно, ніби трохи розчарований." },
+          "bad": { "en": "Nobody wants your goat story. The miller says what he thinks of the steward anyway, loudly.", "uk": "Вашої історії про козу ніхто не хоче. Мірошник однаково голосно каже, що думає про управителя." }
+        },
+        {
+          "label": { "en": "Buy a round back and keep your ears open", "uk": "Пригостити у відповідь і слухати" },
+          "stake": "coins", "gives": "deal",
+          "good": { "en": "The traveller grins at you as at fellow plotters and asks who in the village really works the hardest. He listens to that answer longest of all.", "uk": "Подорожній усміхається вам на всі зуби, як спільникам, і питає, хто в селі насправді працює найтяжче. Цю відповідь він слухає найдовше." }
+        }
+      ]
+    },
+    {
+      "scene": {
+        "en": "At dawn the stable boy runs into the square: the traveller's horse wears the young lord's brand on its rump. The reeve sinks onto the rim of the well. Whatever was hidden and whatever was said at the inn last night, the lord has seen and heard, and now he comes out of the inn yawning and very cheerful.",
+        "uk": "На світанку на майдан прибігає конюшок: на крупі в коня подорожнього панське тавро. Війт сідає на цямрину криниці. Усе, що ховали, і все, що вчора наговорили в корчмі, пан уже бачив і чув, а тепер він виходить із корчми, позіхаючи, і страшенно веселий."
+      },
+      "options": [
+        {
+          "label": { "en": "Speak to him before the reeve does", "uk": "Поговорити з ним раніше за війта" },
+          "approach": "leadership", "stake": "standing", "gives": "honest", "risks": "rift",
+          "good": { "en": "You tell him the village meant well and was frightened. He says he knows, and that he hasn't enjoyed himself so much in years.", "uk": "Ви кажете йому, що село хотіло як краще й просто злякалося. Він каже, що знає, і що давно так не тішився." },
+          "bad": { "en": "He listens politely and says he will make up his own mind, thank you.", "uk": "Він чемно вислуховує й каже, що думку складе сам, дякую." }
+        },
+        {
+          "label": { "en": "Calm the reeve down", "uk": "Заспокоїти війта" },
+          "stake": "time", "gives": "ally",
+          "good": { "en": "You sit with him by the well until his hands stop shaking. He says that if he is to be hanged he would like his good shirt, and goes to fetch it.", "uk": "Ви сидите з ним біля криниці, поки в нього не перестають тремтіти руки. Він каже, що коли вже вішатимуть, то хай у святковій сорочці, і йде по неї." }
+        },
+        {
+          "label": { "en": "Catch the steward's men before they slip off", "uk": "Перейняти управителевих людей, поки не дременули" },
+          "approach": "hunting", "stake": "wound", "gives": "opened", "risks": "tired",
+          "good": { "en": "They are behind the mill, loading a cart with sacks that are not theirs. They stop when you lean on the cart.", "uk": "Вони за млином вантажать на віз мішки, які їм не належать. Коли ви спираєтеся на віз, вони завмирають." },
+          "bad": { "en": "When you get there the cart is hidden again, sacks and all, and one of them throws a sack at you for good measure.", "uk": "Поки ви туди добігаєте, віз уже знову сховано разом із мішками, а один із них ще й жбурляє у вас мішком на додачу." }
+        }
+      ]
+    }
+  ],
+  "final": {
+    "scene": {
+      "en": "The young lord stands in the square in his dusty coat with a pear in his hand, the reeve and half the village before him and the mill with its broken wheel behind. He says he would like to be shown the village, and smiles, and nobody knows whether that is good or bad. The steward's men stand at the back, very still.",
+      "uk": "Молодий пан стоїть на майдані в запорошеному плащі, з грушею в руці; перед ним війт і півсела, а позаду млин зі зламаним колесом. Він каже, що хотів би, аби йому показали село, і всміхається, і ніхто не знає, добре це чи погано. Управителеві люди стоять позаду, зовсім нерухомо."
+    },
+    "options": [
+      { "label": { "en": "Show him the village as it is: wheel, bridge and sacks", "uk": "Показати йому село як є: колесо, кладку й мішки" }, "kind": "risk", "approach": "oratory" },
+      { "label": { "en": "Put on the showing as planned and let him play along", "uk": "Влаштувати показ, як задумали, і дати йому підіграти" }, "kind": "safe" },
+      { "label": { "en": "Sell him the gossip on who said what last night", "uk": "Продати йому плітки, хто що вчора казав" }, "kind": "dark" }
+    ]
+  },
+  "endings": {
+    "win": { "en": "You walk him over the bridge, round the wheel and up to the steward's men, and the village, seeing you do it, starts telling him the rest. He writes it all down on the back of the reeve's welcome speech and says a carpenter will come. Before the lord can change his mind, the reeve pays you twice what he promised.", "uk": "Ви ведете його через кладку, повз колесо й до управителевих людей, і село, бачачи це, починає розповідати йому решту. Він усе записує на звороті війтової вітальної промови й каже, що тесля приїде. Поки пан не передумав, війт платить вам удвічі більше, ніж обіцяв." },
+    "part": { "en": "The lord is shown a good deal and keeps a perfectly straight face throughout. He leaves at noon with a basket of eggs and his own opinion of everything. The reeve pays you a little, still not sure whether it went well.", "uk": "Панові показують чимало, і він увесь час тримає цілком поважне обличчя. Опівдні він їде з кошиком яєць і власною думкою про все. Війт дає вам трохи грошей і досі не знає, чи все минулося добре." },
+    "fail": { "en": "Halfway round, the miller and the steward's men come to blows, the goat joins in, and the lord leaves early with his eyebrows raised. The reeve pays nobody, least of all you.", "uk": "На півдорозі мірошник зчіплюється з управителевими людьми, до бійки долучається коза, і пан їде раніше, звівши брови. Війт не дає нікому ні гроша, а вам і поготів." },
+    "dark": { "en": "The lord pays well for a list of names and what each of them said about the old lord over the third mug. He thanks you very kindly. The village doesn't know yet what you sold him, but it will.", "uk": "Пан добре платить за перелік імен і за те, що кожен казав про старого пана за третім кухлем. Він дуже щиро вам дякує. Село ще не знає, що ви йому продали, але дізнається." },
+    "refused": { "en": "Behind you the goat bolts through the fresh whitewash again. On the bench outside the inn, a young traveller laughs till he chokes on his pear.", "uk": "За вашою спиною коза знову мчить крізь свіже вапно. На лаві біля корчми молодий подорожній регоче так, що аж давиться грушею." }
+  }
+}

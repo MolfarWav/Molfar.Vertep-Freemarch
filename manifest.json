@@ -1,6 +1,6 @@
 {
   "name": "Freemarch",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "kind": "app",
   "description": "A strategy and tactics RPG on a world map: a small party, guild work, hex battles, trade, dungeons and a province that lives on without you.",
   "author": "Molfar Vertep",
@@ -8,8 +8,8 @@
   "origin": "local",
   "engine": ">=1.0.0",
   "parts": {
-    "ui": "0.11.0",
-    "game": "0.12.0",
+    "ui": "0.12.0",
+    "game": "0.13.0",
     "art": "0.9.0"
   }
 }

@@ -19,7 +19,7 @@ export function MorningCard() {
   const p = g.st.party;
   const max = L.RULES.stamina.max;
   return (
-    <GameWindow label={t("morning.title")} className="camp-win camp-morning" onClose={dismissMorning}>
+    <GameWindow label={t("morning.title")} className="camp-win wood camp-morning" onClose={dismissMorning}>
       <div className="camp-head"><h2>{t("morning.title")}</h2></div>
       <img className="camp-vignette" src={PICTURE[m.pic] || morning} alt="" />
       <p className="camp-note" role="status">{t(`morning.${m.pic}`)}</p>
